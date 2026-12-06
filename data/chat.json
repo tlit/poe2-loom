@@ -471,6 +471,106 @@
    ],
    "error": false,
    "text": "The board has no new cards since the last pass, so this is a refresh: folding in the consumer options, the Living Lightning change and the gotcha file, then updating memory.\n\nRefreshed and remembered. The board had no new cards, so this pass folded in everything decided since the first grok.\n\n**What changed in the chart.**\n\n- **Verdict** now names the per-tick ignite, the Empire's Grasp pull, and points at the gotcha file as the main risk.\n- **Elemental Discharge** is relabelled as the ignite consumer slot, marked Int-scaled and effectively free, with the three ignite-scaled replacements listed on the node: His Winnowing Flame, Flame Pillar on Cross Slash, Snap in Cast on Charm Use.\n- **Changes** carries the confirmed Living Lightning damage-type change and the support rework outline.\n- **Gaps** adds the gotcha file as a high-severity item so it stays visible until filled.\n- **Next steps** now read: swap Ambrosia for Scouring Flame, fix the Blasphemy socket, drop Elemental Discharge and pick a consumer or none, the day-one Living Lightning check, the Cast on Charm Use payload, the in-game tests, and the diff procedure.\n- **Readings** include the gotcha note card.\n\nValidation passes: 28 nodes, 46 edges, no dangling references, no over-long summaries.\n\n**Memory** now records that you are not attached to Elemental Discharge, the ranked consumer options with no decision yet, the confirmed Living Lightning change and its contingency, alongside the earlier settled decisions and the gotcha file pointer."
+  },
+  {
+   "role": "user",
+   "text": "go over the build description again and rewrite it with more links, e.g. purple flames of chayual, ignite magnitude, ward. Unknowns can be its own section below that",
+   "ts": 1796578341874
+  },
+  {
+   "role": "user",
+   "text": "think it got stuck",
+   "ts": 1796578548544
+  },
+  {
+   "role": "assistant",
+   "ts": 1796578648160,
+   "tools": [
+    "Running node tools/poe2db.mjs codex 2>&1 | grep -E \"^(Xoph|Vorana|Withering|Withered|Wil",
+    "Reading codex.js",
+    "Searching for \"flow-verdict|\\.flow-title-wrap\"",
+    "Reading flow.js",
+    "Reading flow.js",
+    "Reading index.html",
+    "Reading style.css",
+    "Editing analysis.json",
+    "Editing flow.js",
+    "Editing index.html",
+    "Editing style.css",
+    "Running jq -r '.verdict | split(\"\\n\\n\") | length' data/analysis.json && grep -n \"export ",
+    "Reading core.js"
+   ],
+   "error": false,
+   "text": "Picking it back up. First checking whether that snapshot run landed before the session dropped.\n\nThe helper matches, so the Flow view should have reloaded with the new description.\n\n**What changed.** The build description in the Flow view is now four paragraphs plus an Unknowns section. Every gem, unique and mechanic in it is written by its Codex name, so Loom links it to poe2db with a hover card: Flame Breath, Ignite, Flame of Chayula, Runic Ward, Remnants, Xoph's Pyre, Explosive Transmutation, Withered, Combo, Rage and the rest. Two things you asked for could not become links. Flames of Chayula in the plural does not match the Codex name, so the text says \"each Flame\" and \"the Flame stack\" instead. Ignite Magnitude has no poe2db page, so Ignite carries the link and the magnitude keyword sits in the tree-keyword line.\n\n**Snapshots added.** Fifteen more pages went into the Codex for this, including Xoph's Pyre, Vorana's Siege, Withering Touch, Withered, Wildwood's Gifts, Remnants, Rage, The Unborn Lich and Living Lightning. Power Charge and Ancient Bloom have no card on poe2db, so those two words stay plain.\n\n**Small app change** to make the section possible. The description used to be dropped into a single paragraph with newlines collapsed. The Flow view now splits it on blank lines into paragraphs, and a paragraph beginning \"Unknowns\" renders as a small-caps heading with one bullet per line. Three files touched: flow.js, index.html and style.css, all under public, so the page reloaded itself. No server restart needed.\n\n**The Unknowns section** lists eight items: Kalguuran gems going core, compounding Ignite and talisman access, chaos feeding the Ignite via Xoph's Pyre or Threads of Chaos, Into the Breach and Choice of Power surviving the rework, Fireflower still triggering a Ruby Charm, Living Lightning II bundles staying minions, Withered still boosting hits, and The Hollow Mask keeping ally sharing and the reservation efficiency. It points at the gotcha file for the workarounds."
+  },
+  {
+   "role": "user",
+   "text": "the build desc on the flow page should persist across board and passive tabs. Gotchas can be its own section somewhere. Make the desc scrollable so it doesnt take up much space",
+   "ts": 1796578758435
+  },
+  {
+   "role": "assistant",
+   "ts": 1796578812147,
+   "tools": [
+    "Reading index.html",
+    "Reading main.js",
+    "Searching for \"^\\.(topbar|tabs|app|view|views|main|layout|side|flow-main|fl\"",
+    "Searching for \"analysis|'/data|data/|express|static\"",
+    "Searching for \"^(:root|#main|#stage|#counsel|header#top|#top|body\\.no-couns\"",
+    "Reading core.js",
+    "Searching for \"export function setView|export function on\\b|export function\""
+   ],
+   "error": true,
+   "text": "I'll move the description out of the Flow header into a strip that shows on every tab, with a Build/Gotchas switch and a capped, scrolling body. Reading the layout first.\n\nYou've hit your session limit · resets 7:40pm (Europe/London)"
+  },
+  {
+   "role": "user",
+   "text": "the workarounds.\n\nthe build desc on the flow page should persist across board and passive tabs. Gotchas can be its own section somewhere. Make the desc scrollable so it doesnt take up much space",
+   "ts": 1796586418933
+  },
+  {
+   "role": "assistant",
+   "ts": 1796586620747,
+   "tools": [
+    "Editing reading.js",
+    "Editing index.html",
+    "Editing index.html",
+    "Editing index.html",
+    "Editing flow.js",
+    "Editing main.js",
+    "Editing main.js",
+    "Editing style.css",
+    "Editing style.css",
+    "Reading CLAUDE.md",
+    "Editing analysis.json",
+    "Editing prompts.mjs",
+    "Editing prompts.mjs",
+    "Editing CLAUDE.md",
+    "Editing CLAUDE.md",
+    "Running jq -r '\"gotchas \\(.gotchas|length) verdict-paras \\(.verdict|split(\"\\n\\n\")|length",
+    "Running jq -r '\"gotchas \\(.gotchas|length) verdict-paras \\(.verdict|split(\"\\n\\n\")|length"
+   ],
+   "error": false,
+   "text": "Done. The page should have reloaded itself with the strip in place.\n\n**What you get.**\n\n- **A Reading strip** sits between the header and the view area, so it stays put across Board, Flow, Passive Tree and Range. Left is the build title, then a Build and Gotchas switch, then a Hide button. The tab and the open or closed state are remembered.\n- **Build** shows the description in four paragraphs inside a box capped at about 130 px that scrolls. Codex names link and hover as before.\n- **Gotchas** lists the twelve 1.0 unknowns, numbered, each with a severity tag, title and status. Click one to open its rows: why it is unconfirmed, the confirm commands, the workaround, and the knock-on effects on the rest of the setup. Wreck items carry a red bar, dents amber, rough ones bronze. The footer line says when the list was last checked and points at the long-form file.\n- **Flow's own header** now carries only the title and its tools, since the description lives in the strip.\n\n**Where the data lives.** The gotchas are now a `gotchas` array in the analysis file, alongside a one-line note. The markdown file stays as the long-form copy and I updated CLAUDE.md to say the two must be kept in step. The analysis schema in the prompts module gained the same field with a rule to carry entries forward until data settles them. That file only feeds the Analyse prompt, so it takes effect the next time Loom is started.\n\n**Not verified.** I could not run a syntax check on the three changed modules because running node directly needs approval in this session. The JSON validated, with 12 gotchas, 4 paragraphs and the same 28 nodes and 46 edges as before. If the page comes up blank or the console shows an error, tell me and I will fix it."
+  },
+  {
+   "role": "user",
+   "text": "FYI the living lightning are consuming combo i built myself using whichever werewolf skill it was, rather than any combo they had. Minions cannot have combo but can apparently spend it pre1.0",
+   "ts": 1796586637054
+  },
+  {
+   "role": "assistant",
+   "ts": 1796586687329,
+   "tools": [
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing gotchas-1.0.md",
+    "Editing build-ignite-remnants-chayula.md",
+    "Running jq -r '\"gotchas \\(.gotchas|length) nodes \\(.nodes|length) edges \\(.edges|length)"
+   ],
+   "error": false,
+   "text": "Noted, and that changes the reading of the risk. Updating the chart, the gotcha and memory.\n\nCorrected everywhere. The mechanism is now recorded as: Cross Slash builds your Combo, Culmination II on the bundles lets their melee attack spend it, Ailith's Chimes pays you Power Charges per Combo spent.\n\nThat reframes the 1.0 risk. The question is no longer whether the bundles stay minions, it is whether their attack still counts as a melee attack that Culmination can support. The confirmed change makes bundles take the damage type of the skill that triggered them, and Explosive Transmutation is a spell. Spell-typed bundles would shed Culmination, and the charge engine with it.\n\nThe first workaround therefore changed too. Move Living Lightning II onto Flame Breath, which is an attack, so the bundles stay attack-typed and the pair may still attach. Empowered breath already gains lightning, so it triggers them. Only if that fails do Culmination and Ailith's go onto Cross Slash directly. The knock-on is that the explosions then spawn nothing, so your minion count drops to the manifestations.\n\nUpdated in the Gotchas tab entry six, the long-form file, the Living Lightning and set-two nodes in the Flow chart, and memory."
   }
  ]
 }

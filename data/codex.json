@@ -660,6 +660,49 @@
     }
    }
   },
+  "Decay": {
+   "name": "Decay",
+   "slug": "Decay",
+   "url": "https://poe2db.tw/us/Decay",
+   "kind": "item",
+   "icon": null,
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T17:33:15.658Z",
+     "type": "",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Id: MapDecay"
+      },
+      {
+       "c": "prop",
+       "t": "Biomes: Island, Forest, Swamp, Grass, Breach Stronghold"
+      },
+      {
+       "c": "prop",
+       "t": "Act: Endgame"
+      },
+      {
+       "c": "prop",
+       "t": "Area Level: 65"
+      },
+      {
+       "c": "prop",
+       "t": "Boss Fights: The Fungus Behemoth"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "flavour",
+       "t": "Spores dance through the air in search of new hosts."
+      }
+     ]
+    }
+   }
+  },
   "Despair": {
    "name": "Despair",
    "slug": "Despair",
@@ -2407,6 +2450,45 @@
     }
    }
   },
+  "Living_Lightning": {
+   "name": "Living Lightning",
+   "slug": "Living_Lightning",
+   "url": "https://poe2db.tw/us/Living_Lightning",
+   "kind": "support",
+   "icon": "/codex-icons/Living_Lightning.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T17:33:13.577Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Spell, Attack, Melee, Trigger, Lightning, Duration, Chaining"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Living Lightning"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Int"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports Skills which Hit. Living Lightning bundles are created when dealing Lightning damage with Supported Skills - bundles of living electricity that target nearby enemies with Chaining bolts. Enemies will not directly engage these bundles of lightning, and can pass through them. Cannot Support Skills used by Minions."
+      },
+      {
+       "c": "mod",
+       "t": "Trigger Living Lightning on dealing Lightning Damage with Supported Skill"
+      }
+     ]
+    }
+   }
+  },
   "Living_Lightning_II": {
    "name": "Living Lightning II",
    "slug": "Living_Lightning_II",
@@ -2500,6 +2582,56 @@
       {
        "c": "mod",
        "t": "Minions disperse after {{3}} Attacks"
+      }
+     ]
+    }
+   }
+  },
+  "Magnified_Area_II": {
+   "name": "Magnified Area II",
+   "slug": "Magnified_Area_II",
+   "url": "https://poe2db.tw/us/Magnified_Area_II",
+   "kind": "support",
+   "icon": "/codex-icons/Magnified_Area_II.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T17:33:10.757Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "AoE"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Increased Area of Effect"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 3 (Item Level 33)"
+      },
+      {
+       "c": "prop",
+       "t": "Cost Multiplier: 130%"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Int"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports any skill with an area of effect, making it larger."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills have {{45}}% increased Area of Effect"
       }
      ]
     }
@@ -2838,6 +2970,54 @@
       {
        "c": "implicit",
        "t": "{{+(14—18)}}% to Block chance"
+      }
+     ]
+    }
+   }
+  },
+  "Rage": {
+   "name": "Rage",
+   "slug": "Rage",
+   "url": "https://poe2db.tw/us/Rage",
+   "kind": "mechanic",
+   "icon": null,
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T17:33:07.341Z",
+     "type": "Mechanic",
+     "lines": [
+      {
+       "c": "desc",
+       "t": "Rage grants 1% more Attack damage per 1 Rage. By default, you have 30 maximum Rage and lose 1 Rage every 0.2 seconds. Rage loss is paused for 4 seconds upon gaining Rage, or after taking damage."
+      },
+      {
+       "c": "desc",
+       "t": "Only one Hit every 0.5 seconds can cause you to gain Rage."
+      },
+      {
+       "c": "desc",
+       "t": "Rage and Darkness fight for control of your emotions. Gaining Rage while you have Darkness will cause you to lose Darkness if there isn't space for both, and vice versa.Version 1.0.0"
+      }
+     ]
+    }
+   }
+  },
+  "Remnants": {
+   "name": "Remnants",
+   "slug": "Remnants",
+   "url": "https://poe2db.tw/us/Remnants",
+   "kind": "mechanic",
+   "icon": null,
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T17:33:04.661Z",
+     "type": "Mechanic",
+     "lines": [
+      {
+       "c": "desc",
+       "t": "Remnants are lingering objects in the world which are generally created by player Skills. Walking over a Remnant collects it to grant a bonus based on the type of Remnant. Remnants will generally disappear if not collected for some time."
       }
      ]
     }
@@ -3684,6 +3864,52 @@
     }
    }
   },
+  "Stun_II": {
+   "name": "Stun II",
+   "slug": "Stun_II",
+   "url": "https://poe2db.tw/us/Stun_II",
+   "kind": "support",
+   "icon": "/codex-icons/Stun_II.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T17:33:09.058Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Category: Stun"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 4 (Item Level 45)"
+      },
+      {
+       "c": "prop",
+       "t": "Cost Multiplier: 120%"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Str"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports any skill that Hits Enemies, causing it to build up Stun more quickly."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Hits with Supported Skills cause {{70}}% more Stun buildup"
+      }
+     ]
+    }
+   }
+  },
   "The_Brass_Dome": {
    "name": "The Brass Dome",
    "slug": "The_Brass_Dome",
@@ -3829,6 +4055,106 @@
     }
    }
   },
+  "The_Unborn_Lich": {
+   "name": "The Unborn Lich",
+   "slug": "The_Unborn_Lich",
+   "url": "https://poe2db.tw/us/The_Unborn_Lich",
+   "kind": "unique",
+   "icon": "/codex-icons/The_Unborn_Lich.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T17:33:11.854Z",
+     "type": "Ravenous Staff",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Staves"
+      },
+      {
+       "c": "prop",
+       "t": "Quality: +20%"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level 65, 114 Int"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "implicit",
+       "t": "Grants Skill: Feast of Flesh"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "{{(60—80)}}% increased Desecrated Modifier magnitudes"
+      },
+      {
+       "c": "mod",
+       "t": "[Custom Desecrated prefix]"
+      },
+      {
+       "c": "mod",
+       "t": "[Lich's Desecrated prefix]"
+      },
+      {
+       "c": "mod",
+       "t": "[Lich's Desecrated suffix]"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "flavour",
+       "t": "In ghastly pits beneath the world,"
+      },
+      {
+       "c": "flavour",
+       "t": "Kulemak grows countless new bodies,"
+      },
+      {
+       "c": "flavour",
+       "t": "each more powerful than the last."
+      },
+      {
+       "c": "flavour",
+       "t": "Not all of his abominations survive."
+      }
+     ]
+    }
+   }
+  },
+  "Verisium": {
+   "name": "Verisium",
+   "slug": "Verisium",
+   "url": "https://poe2db.tw/us/Verisium",
+   "kind": "item",
+   "icon": "/codex-icons/Verisium.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T17:33:17.715Z",
+     "type": "",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Stackable Currency"
+      },
+      {
+       "c": "prop",
+       "t": "Stack Size: 1 / 1000"
+      }
+     ]
+    }
+   }
+  },
   "Verisium_Manifestations": {
    "name": "Verisium Manifestations",
    "slug": "Verisium_Manifestations",
@@ -3969,7 +4295,7 @@
    "eras": {
     "pre": {
      "version": "0.5.5e",
-     "fetched": "2026-12-06T17:26:36.042Z",
+     "fetched": "2026-12-06T17:32:58.860Z",
      "type": "Support",
      "lines": [
       {
@@ -4108,7 +4434,7 @@
    "eras": {
     "pre": {
      "version": "0.5.5e",
-     "fetched": "2026-12-06T17:26:40.050Z",
+     "fetched": "2026-12-06T17:33:03.286Z",
      "type": "Buff",
      "lines": [
       {
@@ -4228,7 +4554,7 @@
    "eras": {
     "pre": {
      "version": "0.5.5e",
-     "fetched": "2026-12-06T17:26:42.690Z",
+     "fetched": "2026-12-06T17:33:01.888Z",
      "type": "Mechanic",
      "lines": [
       {
@@ -4248,7 +4574,7 @@
    "eras": {
     "pre": {
      "version": "0.5.5e",
-     "fetched": "2026-12-06T17:26:44.319Z",
+     "fetched": "2026-12-06T17:33:00.547Z",
      "type": "Support",
      "lines": [
       {
@@ -4354,7 +4680,7 @@
    "eras": {
     "pre": {
      "version": "0.5.5e",
-     "fetched": "2026-12-06T17:26:47.006Z",
+     "fetched": "2026-12-06T17:32:57.164Z",
      "type": "Support",
      "lines": [
       {

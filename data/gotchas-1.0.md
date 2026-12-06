@@ -44,11 +44,19 @@ Severity: **wreck** = engine gone, **dent** = a layer gone, **rough** = numbers 
 - Knock-on: Bijouborne loses its reason to exist; swap to a life/res belt. Charm effect nodes become free points.
 - Status: _unfilled_
 
-## 6. Living Lightning bundles are no longer minions — **dent**
-- Why unconfirmed: confirmed they deal attack/spell damage matching the trigger; nobody has said whether they remain minions.
-- Confirm: `diff "Living Lightning II"`, `patch 1.0.0 --grep "Living Lightning"`.
-- Workaround: move Culmination II + Ailith's Chimes to Cross Slash. Move Living Lightning to Flame Breath so it scales with attack damage and the Flame chaos.
-- Knock-on: Hollow Mask ally sharing reaches only the manifestations; minion count drops to ~10-12.
+## 6. Living Lightning bundles stop taking Culmination, or stop spending your Combo — **dent**
+- How it works today: the bundles' melee attack takes Culmination II and spends Combo *you* built with
+  Cross Slash (minions cannot hold Combo but can expend it); Ailith's Chimes turns that into your Power
+  Charges.
+- Why unconfirmed: confirmed they deal attack/spell damage matching the trigger. Bundles off Explosive
+  Transmutation (a spell) would count as spell damage, and Culmination supports melee attacks only.
+  Whether they remain minions is also unsaid.
+- Confirm: `diff "Living Lightning II"`, `patch 1.0.0 --grep "Living Lightning|Combo"`.
+- Workaround: move Living Lightning II onto Flame Breath (an attack) so the bundles stay attack damage;
+  empowered breath gains lightning to trigger it. If the pair still will not attach, put Culmination II +
+  Ailith's Chimes on Cross Slash itself.
+- Knock-on: on the breath the bundles scale with your attack damage and the Flame chaos. Explosions spawn
+  nothing, so minions fall to the 10-12 manifestations and Hollow Mask sharing reaches only them.
 - Status: _unfilled_
 
 ## 7. Wither becomes damage-over-time only by default — **rough**
