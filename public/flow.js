@@ -1,6 +1,7 @@
 // The Flow view: draws the analysis as a left-to-right chart of gems, gear and
 // passives feeding mechanics and payoffs, with item-tooltip style details.
 import { state, api, on, emit, h, $, $$, esc, clamp, setView, toast } from './core.js';
+import { codexIn } from './codex.js';
 
 const W = 236, H = 78, GX = 132, GY = 26;
 const TYPES = {
@@ -46,9 +47,11 @@ const icon = (type) => {
 const canvas = $('#flow-canvas'), world = $('#flow-world'), nodesEl = $('#flow-nodes'), edgesEl = $('#flow-edges'), side = $('#flow-side');
 const view = { x: 40, y: 40, k: 1 };
 let graph = null, selected = null, era = 'all';
+// 'lr' = left to right, 'tb' = top to bottom (sources at the top, payoffs at the bottom)
+let dir = localStorage.getItem('loom.flow.dir') === 'tb' ? 'tb' : 'lr';
 
 // ---------- layout ----------
-function layout(an) {
+function layout(an, vertical = false) {
   const nodes = (an.nodes || []).filter((n) => n && n.id).map((n) => ({ ...n, type: TYPES[n.type] ? n.type : 'mechanic' }));
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const seen = new Set();
@@ -109,11 +112,13 @@ function layout(an) {
 
   // coordinates: stack each layer, then pull nodes towards their neighbours.
   // Each pass re-sorts the layer by where its nodes want to be, so order and position never fight.
-  const STEP = H + GY;
-  layers.forEach((L, li) => L.forEach((n, i) => { n.x = li * (W + GX); n.y = (i - (L.length - 1) / 2) * STEP; }));
+  // p runs along the flow (one step per layer), c across it. Left to right: p = x, c = y. Top down: swapped.
+  const CROSS = vertical ? W : H, CGAP = vertical ? 30 : GY, PSTEP = vertical ? H + 92 : W + GX;
+  const STEP = CROSS + CGAP;
+  layers.forEach((L, li) => L.forEach((n, i) => { n.p = li * PSTEP; n.c = (i - (L.length - 1) / 2) * STEP; }));
   for (let it = 0; it < 12; it++) {
     for (const L of it % 2 ? [...layers].reverse() : layers) {
-      const want = new Map(L.map((n) => { const ns = neigh.get(n.id); return [n.id, ns.length ? ns.reduce((s, m) => s + byId.get(m).y, 0) / ns.length : n.y]; }));
+      const want = new Map(L.map((n) => { const ns = neigh.get(n.id); return [n.id, ns.length ? ns.reduce((s, m) => s + byId.get(m).c, 0) / ns.length : n.c]; }));
       L.sort((a, b) => want.get(a.id) - want.get(b.id));
       // place in order with minimum spacing, then slide the whole run back so the average error is zero
       const placed = [];
@@ -124,7 +129,7 @@ function layout(an) {
         if (err > 0 && slack >= 0) placed[i] -= Math.min(err / 2, Math.max(0, placed[i] - (i ? placed[i - 1] + STEP : -Infinity)));
       }
       const shift = placed.reduce((s, v, i) => s + (v - want.get(L[i].id)), 0) / (L.length || 1);
-      L.forEach((n, i) => { n.y = placed[i] - shift; });
+      L.forEach((n, i) => { n.c = placed[i] - shift; });
     }
   }
   // pack separate sub-graphs together so unrelated chains do not drift apart
@@ -133,17 +138,48 @@ function layout(an) {
   const groups = [...new Set(comp.values())].map((id) => nodes.filter((n) => comp.get(n.id) === id)).sort((a, b) => b.length - a.length);
   let cursor = 0;
   for (const g of groups) {
-    const top = Math.min(...g.map((n) => n.y)), bottom = Math.max(...g.map((n) => n.y)) + H;
-    g.forEach((n) => { n.y += cursor - top; });
-    cursor += bottom - top + GY * 2.2;
+    const top = Math.min(...g.map((n) => n.c)), bottom = Math.max(...g.map((n) => n.c)) + CROSS;
+    g.forEach((n) => { n.c += cursor - top; });
+    cursor += bottom - top + CGAP * 2.2;
   }
+  nodes.forEach((n) => { if (vertical) { n.x = n.c; n.y = n.p; } else { n.x = n.p; n.y = n.c; } });
   const minX = Math.min(...nodes.map((n) => n.x)), minY = Math.min(...nodes.map((n) => n.y));
   nodes.forEach((n) => { n.x -= minX; n.y -= minY; });
   const bounds = { w: Math.max(...nodes.map((n) => n.x)) + W, h: Math.max(...nodes.map((n) => n.y)) + H };
-  return { nodes, edges, byId, bounds };
+  return { nodes, edges, byId, bounds, vertical };
 }
 
 function edgeGeometry(a, b) {
+  return graph?.vertical ? edgeDown(a, b) : edgeAcross(a, b);
+}
+
+const mid = (x1, y1, c1, c2, x2, y2) => {
+  const t = 0.5, u = 1 - t;
+  return {
+    d: `M${x1} ${y1} C${c1[0]} ${c1[1]}, ${c2[0]} ${c2[1]}, ${x2} ${y2}`,
+    mx: u * u * u * x1 + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * x2,
+    my: u * u * u * y1 + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * y2,
+  };
+};
+
+// top down: leave from the bottom edge, arrive on the top edge
+function edgeDown(a, b) {
+  let x1 = a.x + W / 2, y1 = a.y + H, x2 = b.x + W / 2, y2 = b.y, c1, c2;
+  if (b.y > a.y) {
+    const dy = Math.max(40, (y2 - y1) * 0.5);
+    c1 = [x1, y1 + dy]; c2 = [x2, y2 - dy];
+  } else if (b.y === a.y) { // same row: loop out below
+    y2 = b.y + H;
+    const bulge = 44 + Math.abs(x2 - x1) * 0.12;
+    c1 = [x1, y1 + bulge]; c2 = [x2, y2 + bulge];
+  } else { // backwards
+    const dy = 80;
+    c1 = [x1 + (x2 > x1 ? 90 : -90), y1 + dy]; c2 = [x2 + (x2 > x1 ? -90 : 90), y2 - dy];
+  }
+  return mid(x1, y1, c1, c2, x2, y2);
+}
+
+function edgeAcross(a, b) {
   let x1 = a.x + W, y1 = a.y + H / 2, x2 = b.x, y2 = b.y + H / 2, c1, c2;
   if (b.x > a.x) {
     const dx = Math.max(50, (x2 - x1) * 0.5);
@@ -156,10 +192,7 @@ function edgeGeometry(a, b) {
     const dx = 90;
     c1 = [x1 + dx, y1 + (y2 > y1 ? 70 : -70)]; c2 = [x2 - dx, y2 + (y2 > y1 ? -70 : 70)];
   }
-  const t = 0.5, u = 1 - t;
-  const mx = u * u * u * x1 + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * x2;
-  const my = u * u * u * y1 + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * y2;
-  return { d: `M${x1} ${y1} C${c1[0]} ${c1[1]}, ${c2[0]} ${c2[1]}, ${x2} ${y2}`, mx, my };
+  return mid(x1, y1, c1, c2, x2, y2);
 }
 
 // ---------- rendering ----------
@@ -172,24 +205,36 @@ function fit() {
   const r = canvas.getBoundingClientRect();
   if (!r.width) return;
   const pad = 60;
-  view.k = clamp(Math.min((r.width - pad * 2) / graph.bounds.w, (r.height - pad * 2) / graph.bounds.h), 0.25, 1.15);
+  // top down, fit the width and let the chart scroll downwards rather than shrinking it to nothing
+  view.k = graph.vertical
+    ? clamp(Math.min((r.width - pad * 2) / graph.bounds.w, Math.max((r.height - pad * 2) / graph.bounds.h, 0.55)), 0.25, 1.15)
+    : clamp(Math.min((r.width - pad * 2) / graph.bounds.w, (r.height - pad * 2) / graph.bounds.h), 0.25, 1.15);
   view.x = (r.width - graph.bounds.w * view.k) / 2;
   view.y = (r.height - graph.bounds.h * view.k) / 2;
+  if (graph.vertical && graph.bounds.h * view.k > r.height - pad * 2) view.y = pad;
   applyView();
 }
 
+function paintDir() {
+  const b = $('#flow-orient');
+  if (!b) return;
+  b.classList.toggle('on', dir === 'tb');
+  b.title = dir === 'tb' ? 'Chart runs top to bottom. Click for left to right.' : 'Chart runs left to right. Click for top to bottom.';
+  $('#flow-orient-label').textContent = dir === 'tb' ? 'Top down' : 'Left to right';
+}
+
+// The description itself lives in the Reading strip above every view (reading.js).
 function render() {
   const an = state.analysis;
   $('#view-flow').classList.toggle('empty', !an);
   if (!an || !an.nodes?.length) {
     graph = null; nodesEl.replaceChildren(); edgesEl.innerHTML = '';
-    $('#flow-title').textContent = 'No reading yet';
-    $('#flow-verdict').textContent = an ? (an.verdict || 'The analysis has no nodes yet.') : 'Add cards to the board, then press Analyse.';
+    $('#flow-title').textContent = an ? 'The analysis has no nodes yet' : 'No reading yet';
     renderSide(); return;
   }
-  graph = layout(an);
+  graph = layout(an, dir === 'tb');
+  paintDir();
   $('#flow-title').textContent = an.title || 'Build reading';
-  $('#flow-verdict').textContent = an.verdict || '';
 
   const defs = Object.entries(EDGES).map(([k, v]) => `<marker id="arr-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.500 9 5 1 8.500Z" fill="${v.color}"/></marker>`).join('');
   let svg = `<defs>${defs}</defs>`;
@@ -220,8 +265,28 @@ function render() {
 
   $('#flow-legend').innerHTML =
     Object.entries(EDGES).filter(([k]) => graph.edges.some((e) => e.kind === k)).map(([, v]) => `<span><i style="background:${v.color}"></i>${v.label}</span>`).join('') || '';
-  paint(); renderSide();
+  paint(); paintArt(); renderSide();
   requestAnimationFrame(fit);
+}
+
+// Game art from the Codex: a node named after a skill, support or unique shows its icon instead of the
+// generic type glyph. A node that names several (e.g. "Burgeon II, Momentum") shows the first large and
+// up to three more as small pips.
+const withArt = (n) => codexIn(n.label).filter((e) => e.icon);
+function paintArt() {
+  if (!graph) return;
+  $$('.fnode', nodesEl).forEach((el) => {
+    const n = graph.byId.get(el.dataset.id);
+    const slot = $('.fnode-icon', el);
+    const art = n && n.type !== 'gap' ? withArt(n) : [];
+    const key = art.map((e) => e.slug).join('|');
+    el.classList.toggle('has-art', art.length > 0);
+    if ((slot.dataset.art || '') === key) return;
+    slot.dataset.art = key;
+    slot.innerHTML = !art.length ? icon(n.type)
+      : `<img class="fnode-art kind-${art[0].kind}" src="${esc(art[0].icon)}" alt="" draggable="false">` +
+        (art.length > 1 ? `<span class="fnode-pips">${art.slice(1, 4).map((e) => `<img src="${esc(e.icon)}" alt="" title="${esc(e.name)}" draggable="false">`).join('')}</span>` : '');
+  });
 }
 
 function paint(hover) {
@@ -256,12 +321,13 @@ function renderSide() {
       return `<div class="tip-link" data-go="${esc(other.id)}"><span style="color:${EDGES[e.kind].color}">${out ? '→' : '←'} ${esc(EDGES[e.kind].label)}</span> ${esc(other.label)}${e.label ? `<em> · ${esc(e.label)}</em>` : ''}</div>`;
     }).join('');
     const cards = (n.cards || []).map((id) => state.board.cards.find((c) => c.id === id)).filter(Boolean);
+    const art = n.type === 'gap' ? [] : withArt(n);
     const thumbs = cards.map((c) => c.type === 'note'
       ? `<button class="tip-card note" data-card="${c.id}">note</button>`
       : `<button class="tip-card" data-card="${c.id}"><img src="${esc(c.src)}" alt=""></button>`).join('');
     side.innerHTML = `
       <div class="tip" style="--c:${t.color}">
-        <div class="tip-head"><div class="tip-name">${esc(n.label)}</div><div class="tip-kind">${t.label}</div></div>
+        <div class="tip-head">${art.length ? `<div class="side-art">${art.map((e) => `<a href="${esc(e.url)}" target="_blank" rel="noopener" data-codex="${esc(e.slug)}" class="kind-${e.kind}"><img src="${esc(e.icon)}" alt="${esc(e.name)}"></a>`).join('')}</div>` : ''}<div class="tip-name">${esc(n.label)}</div><div class="tip-kind">${t.label}</div></div>
         <div class="tip-meta">${n.era ? `<span class="era-${n.era}">${ERA[n.era] || esc(n.era)}</span>` : ''}<span>${esc(n.confidence || 'solid')}</span></div>
         ${n.summary ? `<div class="tip-sep"></div><div class="tip-sum">${esc(n.summary)}</div>` : ''}
         ${n.detail?.length ? `<div class="tip-sep"></div>${tipLines(n.detail)}` : ''}
@@ -315,10 +381,17 @@ export function initFlow() {
   }, { passive: false });
 
   $('#flow-fit').onclick = fit;
+  $('#flow-orient').onclick = () => {
+    dir = dir === 'tb' ? 'lr' : 'tb';
+    localStorage.setItem('loom.flow.dir', dir);
+    render();
+  };
+  paintDir();
   $$('#flow-era button').forEach((b) => { b.onclick = () => { era = b.dataset.era; $$('#flow-era button').forEach((x) => x.classList.toggle('on', x === b)); paint(); }; });
   $('#flow-stop').onclick = () => api('/api/stop', { method: 'POST' }).catch((e) => toast(e.message, 'bad'));
 
   on('analysis', () => { selected = null; render(); });
+  on('codex-loaded', () => { paintArt(); if (selected) renderSide(); });
   on('run', showRun);
   on('view', (v) => { if (v === 'flow') requestAnimationFrame(fit); });
   window.addEventListener('resize', () => { if (state.view === 'flow') fit(); });

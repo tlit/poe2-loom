@@ -6,6 +6,8 @@ import { initTree } from './tree.js';
 import { initChat } from './chat.js';
 import { initRange } from './range.js';
 import { initCodex, loadCodex } from './codex.js';
+import { initReading } from './reading.js';
+import { openPaste } from './paste.js';
 
 async function loadBoard() { state.board = await api('/api/board'); $('#build-name').value = state.board.name || ''; emit('board'); }
 async function loadAnalysis() {
@@ -36,6 +38,7 @@ function onRun(m) {
 async function analyse() {
   if (state.run?.kind === 'analyse') return api('/api/stop', { method: 'POST' });
   if (!state.board.cards.length && !Object.values(state.board.trees || {}).some((t) => t.allocated?.length)) return toast('Put something on the board first: drop or paste a screenshot.');
+  if (state.agent?.agent === 'paste') { if (await openPaste('analyse')) setView('flow'); return; }
   try {
     await api('/api/analyse', { method: 'POST' });
     setView('flow');
@@ -53,12 +56,15 @@ function connect() {
     else if (m.type === 'analysis') loadAnalysis();
     else if (m.type === 'trees') emit('trees-changed');
     else if (m.type === 'codex') loadCodex();
+    else if (m.type === 'settings') loadAgent();
     else if (m.type === 'run') onRun(m);
   };
 }
 
+async function loadAgent() { state.agent = (await api('/api/status')).agent; emit('agent'); }
+
 async function boot() {
-  initBoard(); initFlow(); initRange();
+  initBoard(); initFlow(); initRange(); initReading();
   on('focus-card', (id) => requestAnimationFrame(() => focusCard(id)));
   on('save-state', (s) => { const el = $('#save-state'); el.textContent = s === 'error' ? 'not saved' : s; el.dataset.s = s; });
 
@@ -71,9 +77,8 @@ async function boot() {
   await loadBoard();
   await loadAnalysis();
   const status = await api('/api/status');
-  state.claude = status.claude;
+  state.agent = status.agent;
   state.run = status.run ? { kind: status.run.kind, log: status.run.log.filter((e) => e.type !== 'start') } : null;
-  if (!status.claude) toast('Claude Code CLI not found, so Analyse and Counsel are off. See README.', 'bad');
 
   const hash = location.hash.slice(1);
   setView(['board', 'flow', 'tree', 'range'].includes(hash) ? hash : localStorage.getItem('loom.view') || 'board');

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Loom · Path of Exile 2 build stitching</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -39,11 +40,27 @@
     <button id="btn-analyse" class="btn-gold" title="Have Claude read every card and chart how the build fits together">
       <span class="btn-glyph">◆</span><span id="btn-analyse-label">Analyse</span>
     </button>
-    <button id="btn-counsel" class="btn-ghost" title="Show or hide the chat with Claude">Counsel</button>
+    <button id="btn-counsel" class="btn-ghost" title="Show or hide the chat">Counsel</button>
   </div>
 </header>
 
 <main id="main">
+  <div id="stage-col">
+
+  <!-- READING: the build description and 1.0 gotchas, above every view -->
+  <section id="reading" class="reading">
+    <div class="reading-head">
+      <h2 id="reading-title" class="reading-title">No reading yet</h2>
+      <div class="seg" id="reading-tabs">
+        <button data-tab="build" class="on">Build</button>
+        <button data-tab="gotchas">Gotchas</button>
+      </div>
+      <span class="spacer"></span>
+      <button class="btn-mini" id="reading-toggle">Hide</button>
+    </div>
+    <div id="reading-body" class="reading-body"></div>
+  </section>
+
   <div id="stage">
 
     <!-- BOARD -->
@@ -91,7 +108,6 @@
         <div class="flow-head">
           <div class="flow-title-wrap">
             <h2 id="flow-title">No reading yet</h2>
-            <p id="flow-verdict">Add cards to the board, then press Analyse.</p>
           </div>
           <div class="flow-tools">
             <div class="seg" id="flow-era">
@@ -99,6 +115,7 @@
               <button data-era="pre">Today</button>
               <button data-era="one">1.0</button>
             </div>
+            <button class="btn-mini flow-orient" id="flow-orient"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h4v3H3zM9 10h4v3H9zM5 6v3h6v1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span id="flow-orient-label">Left to right</span></button>
             <button class="btn-mini" id="flow-fit">Fit</button>
           </div>
         </div>
@@ -155,15 +172,19 @@
       <aside id="range-panel" class="range-panel"></aside>
     </section>
   </div>
+  </div>
 
   <!-- COUNSEL (chat) -->
   <aside id="counsel">
     <div class="counsel-head">
       <div>
         <h2>Counsel</h2>
-        <p id="counsel-sub">Claude Code, working inside this repo</p>
+        <p id="counsel-sub">Working inside this folder</p>
       </div>
-      <button class="btn-mini" id="chat-reset" title="Forget this conversation and start a new one">New thread</button>
+      <div class="counsel-tools">
+        <select id="agent-pick" class="agent-pick" aria-label="Who runs Analyse and Counsel"></select>
+        <button class="btn-mini" id="chat-reset" title="Forget this conversation and start a new one">New thread</button>
+      </div>
     </div>
     <div id="chat-log" class="chat-log"></div>
     <form id="chat-form" class="chat-form">

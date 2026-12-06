@@ -65,20 +65,28 @@ asked to set the sandbox up from the build, read radii off the cards or poe2db (
 - `data/images/`: uploaded screenshots, named by content hash.
 - `data/readings.json`: cached transcription per image file `{ name, type, text }`.
 - `data/analysis.json`: what the Flow view draws. Schema is in `lib/prompts.mjs` (nodes, edges, keywords,
-  avoid, gaps, changes, next, questions). Editing this file updates the open page at once, so you can revise
-  the chart directly when the player asks for a tweak.
+  avoid, gaps, changes, gotchas, next, questions). Editing this file updates the open page at once, so you can
+  revise the chart directly when the player asks for a tweak. `verdict` is the build description shown in the
+  Reading strip above every view (blank lines split paragraphs); `gotchas[]` are the unconfirmed 1.0 changes
+  that would break the build, each with a workaround, shown on the strip's Gotchas tab. The long-form copy
+  is `data/gotchas-1.0.md`; keep the two in step.
 - `data/codex.json` and `data/codex-icons/`: the Codex (see above). Written by `tools/poe2db.mjs`; the page reloads it live.
 - `data/trees/*.json`: imported passive trees in the `loom-tree/1` shape (see `lib/tree.mjs`).
 - `data/chat.json`: the Counsel thread.
 
 ## The app
 Zero-dependency Node server plus a no-build page.
-- `server.mjs`: static files, board/upload/tree APIs, SSE live events, and the bridge that runs `claude -p`
-  for Analyse and Counsel. `lib/prompts.mjs` holds both prompts. `lib/tree.mjs` normalises tree data.
+- `server.mjs`: static files, board/upload/tree APIs, SSE live events, and the Analyse and Counsel runs.
+  `lib/prompts.mjs` holds the prompts. `lib/tree.mjs` normalises tree data.
+- `lib/agents.mjs` runs the chosen agent: Claude Code (`claude -p`), OpenAI Codex (`codex exec`, briefed by
+  `AGENTS.md`), or none (copy-and-paste: a chat site gets a self-contained prompt and the player pastes the
+  reply back). The choice is `data/settings.json` `{ agent: auto|claude|codex|paste }`. Prompts must work
+  for all three: do not assume Claude-only tool names in them.
 - `public/`: `index.html`, `style.css`, `core.js` (state, bus, helpers), `board.js`, `flow.js`, `tree.js`,
-  `chat.js`, `range.js`, `codex.js` (auto-links and hover cards), `main.js`.
+  `chat.js`, `range.js`, `codex.js` (auto-links and hover cards), `reading.js` (the description and gotchas
+  strip), `paste.js` (copy-and-paste mode), `main.js`.
 - Saving any file in `public/` reloads the open page automatically. Changes to `server.mjs` or `lib/` need a
-  restart: tell the player to close and rerun `start.cmd` (you cannot restart it from the Counsel chat).
+  restart: tell the player to close Loom and start it again (you cannot restart it from the Counsel chat).
 - Keep it dependency-free and keep the look: dark stone, bronze and gold trim, serif small caps for headings,
   item-tooltip styling for details. British spelling in UI text.
 - Do not commit unless asked.

@@ -1,6 +1,6 @@
 // Shared state, a tiny event bus, and helpers used by every view.
 export const clientId = Math.random().toString(36).slice(2, 10);
-export const state = { board: null, analysis: null, readings: {}, trees: [], run: null, claude: true, view: 'board' };
+export const state = { board: null, analysis: null, readings: {}, trees: [], run: null, agent: null, view: 'board' };
 
 const subs = new Map();
 export const on = (type, fn) => { if (!subs.has(type)) subs.set(type, []); subs.get(type).push(fn); };

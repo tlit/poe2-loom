@@ -1,6 +1,6 @@
 // The Codex: every skill, support, unique and mechanic snapshotted from poe2db (data/codex.json).
 // Any mention of one, anywhere on the page, becomes a link to its poe2db page with a tooltip card on hover.
-import { api, esc, clamp, $ } from './core.js';
+import { api, esc, clamp, emit } from './core.js';
 
 let entries = [];          // [{ name, slug, url, kind, icon, eras }]
 let bySlug = new Map();
@@ -136,6 +136,18 @@ function hide() { clearTimeout(showTimer); shownFor = null; if (pop) pop.hidden 
 export async function loadCodex() {
   try { index(await api('/api/codex')); } catch { index(null); }
   relink();
+  emit('codex-loaded');
+}
+
+// Codex entries named in a piece of text, in the order they appear (longest name wins where names overlap).
+export function codexIn(text) {
+  if (!pattern || !text) return [];
+  const out = [];
+  for (const m of String(text).matchAll(pattern)) {
+    const e = byName.get(m[1].toLowerCase());
+    if (e && !out.includes(e)) out.push(e);
+  }
+  return out;
 }
 
 export async function initCodex() {
