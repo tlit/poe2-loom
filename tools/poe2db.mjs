@@ -7,6 +7,8 @@
 //   node tools/poe2db.mjs v1 --grep "minion"          search the 1.0.0 page (dev statements about 1.0)
 //   node tools/poe2db.mjs patch 0.5.5                 a patch-notes page (Version_0.5.5)
 //   node tools/poe2db.mjs snap Spark "Orb of Storms"  save era-stamped snapshots (do this for the build's skills before 1.0 lands)
+//   node tools/poe2db.mjs snap --all                    re-snapshot everything in the Codex (run again once 1.0 is live)
+//   node tools/poe2db.mjs codex | forget "Name"         list the Codex, or drop an entry
 //   node tools/poe2db.mjs diff Spark                  pre-1.0 snapshot vs the 1.0 snapshot, once both exist
 //
 // How the eras work:
@@ -18,77 +20,16 @@
 //     before launch is a developer statement, not shipped data.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const CACHE = path.join(path.resolve(process.env.LOOM_DATA || path.join(ROOT, 'data')), 'poe2db');
-const BASE = 'https://poe2db.tw/us/';
-const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
-const MAX_AGE_H = 12;
+import { ROOT, CACHE, status as readStatus, page as readPage, eraLabel, fileName, readCodex, writeCodex, snapshot } from '../lib/poe2db.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args.splice(i, 2)[1] : undefined; };
 const has = (name) => { const i = args.indexOf(`--${name}`); if (i >= 0) args.splice(i, 1); return i >= 0; };
-const grep = flag('grep'), full = has('full'), refresh = has('refresh');
+const grep = flag('grep'), full = has('full'), refresh = has('refresh'), all = has('all');
 const [cmd, ...rest] = args;
-
-const slugName = (name) => name.trim().replace(/\s+/g, '_');
-const fileName = (name) => `${slugName(name).replace(/[^A-Za-z0-9_.'-]/g, '-')}.txt`;
-const verKey = (v) => { const m = String(v).match(/^(\d+)\.(\d+)\.(\d+)([a-z]?)/); return m ? [Number(m[1]), Number(m[2]), Number(m[3]), m[4] || ''] : [0, 0, 0, '']; };
-const verCmp = (a, b) => { const x = verKey(a), y = verKey(b); for (let i = 0; i < 4; i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1; return 0; };
-
-async function get(name) {
-  const r = await fetch(BASE + encodeURI(slugName(name)), { headers: { 'User-Agent': UA, 'Accept-Language': 'en' }, redirect: 'follow' });
-  if (r.status === 404) throw new Error(`poe2db has no page called "${slugName(name)}". Check the exact in-game name (spaces become underscores).`);
-  if (!r.ok) throw new Error(`poe2db answered ${r.status} for ${slugName(name)}`);
-  return await r.text();
-}
-
-const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', times: '×' };
-function toText(html) {
-  let s = html.replace(/<(script|style|noscript|svg|head)\b[\s\S]*?<\/\1>/gi, ' ');
-  const main = s.search(/<main\b|id="mw-content-text"|class="page-content/i);
-  if (main > 0) s = s.slice(s.indexOf('>', main) + 1);
-  s = s.replace(/<li\b[^>]*>/gi, '\n- ').replace(/<\/(td|th)>/gi, ' | ').replace(/<(br|\/p|\/div|\/tr|\/h[1-6]|\/li|\/table|hr)\b[^>]*>/gi, '\n').replace(/<h[1-6]\b[^>]*>/gi, '\n## ')
-    .replace(/<[^>]+>/g, '')
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
-    .replace(/&([a-z]+);/gi, (m, n) => ENT[n.toLowerCase()] ?? m);
-  const out = [];
-  for (const line of s.split('\n')) {
-    const t = line.replace(/[ \t ]+/g, ' ').replace(/( \| )+$/, '').trim();
-    if (!t || t === '-' || t === '|' || /^[\w-]*">$/.test(t)) continue;
-    if (out[out.length - 1] !== t) out.push(t);
-  }
-  return out.join('\n');
-}
-
-// Live and upcoming versions, read from the home page's version list.
-async function status() {
-  const stamp = path.join(CACHE, 'status.json');
-  try { const s = JSON.parse(fs.readFileSync(stamp, 'utf8')); if (!refresh && Date.now() - s.at < 3600e3) return s; } catch { /* fetch */ }
-  const html = await get('');
-  const upcoming = new Set();
-  for (const m of html.matchAll(/Version_(\d+\.\d+\.\d+[a-z]?)"[^>]*>\s*Starts in/g)) upcoming.add(m[1]);
-  const all = [...new Set([...html.matchAll(/Version_(\d+\.\d+\.\d+[a-z]?)/g)].map((m) => m[1]))].sort(verCmp).reverse();
-  const live = all.find((v) => !upcoming.has(v)) || 'unknown';
-  const s = { at: Date.now(), live, upcoming: [...upcoming], era: verCmp(live, '1.0.0') >= 0 ? 'one' : 'pre', versions: all.slice(0, 14) };
-  fs.mkdirSync(CACHE, { recursive: true });
-  fs.writeFileSync(stamp, JSON.stringify(s), 'utf8');
-  return s;
-}
-
-const eraLabel = (s) => (s.era === 'one' ? `1.0 ERA (live ${s.live})` : `PRE-1.0 (live ${s.live}${s.upcoming.length ? `; ${s.upcoming.join(', ')} not released yet` : ''})`);
-
-async function page(name, { force = refresh } = {}) {
-  const s = await status();
-  const file = path.join(CACHE, s.era, fileName(name));
-  if (!force && fs.existsSync(file) && Date.now() - fs.statSync(file).mtimeMs < MAX_AGE_H * 3600e3) return { text: fs.readFileSync(file, 'utf8'), file, s, cached: true };
-  const body = toText(await get(name));
-  const text = `# poe2db: ${slugName(name)}\n# source: ${BASE}${slugName(name)}\n# fetched: ${new Date().toISOString()}\n# stats on this page are: ${eraLabel(s)}\n\n${body}`;
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, text, 'utf8');
-  return { text, file, s, cached: false };
-}
+const status = () => readStatus({ refresh });
+const page = (name) => readPage(name, { force: refresh, refresh });
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function show(text, { head = 110 } = {}) {
   const lines = text.split('\n');
@@ -125,11 +66,33 @@ try {
   } else if (cmd === 'patch') {
     console.log(show((await page(`Version_${rest[0]}`)).text, { head: 400 }));
   } else if (cmd === 'snap') {
-    if (!rest.length) throw new Error('Name one or more pages to snapshot.');
-    for (const name of rest) {
-      try { const p = await page(name, { force: true }); console.log(`saved ${p.s.era === 'one' ? '1.0' : 'pre-1.0'} snapshot (${p.s.live}): ${path.relative(ROOT, p.file)}`); }
-      catch (e) { console.log(`skipped ${name}: ${e.message}`); }
+    // Saves the era-stamped text snapshot and files the tooltip card in the Codex (data/codex.json),
+    // which is what makes the page link the name and show its card on hover.
+    const codex = readCodex();
+    const list = rest.length ? rest : all ? Object.values(codex.entries).map((e) => e.name) : null;
+    if (!list || !list.length) throw new Error('Name one or more pages to snapshot, or use --all to re-snapshot everything in the Codex.');
+    let n = 0;
+    for (const name of list) {
+      if (n++) await pause(700); // be gentle with the site
+      try {
+        const r = await snapshot(name, codex);
+        const era = r.p.s.era === 'one' ? '1.0' : 'pre-1.0';
+        console.log(r.card ? `saved ${era} snapshot (${r.p.s.live}): ${r.card.name} [${r.card.kind}] -> Codex` : `saved ${era} text snapshot of ${name}, but the page has no item card, so it is not in the Codex`);
+        writeCodex(codex);
+      } catch (e) { console.log(`skipped ${name}: ${e.message}`); }
     }
+  } else if (cmd === 'codex') {
+    const codex = readCodex();
+    const es = Object.values(codex.entries);
+    if (!es.length) console.log('The Codex is empty. Use: snap "Name" ...');
+    for (const e of es) console.log(`${e.name}  [${e.kind}]  ${Object.entries(e.eras).map(([k, v]) => `${k === 'one' ? '1.0' : 'pre-1.0'} @ ${v.version}`).join(', ')}  ${e.url}`);
+  } else if (cmd === 'forget') {
+    const codex = readCodex();
+    for (const name of rest) {
+      const key = Object.keys(codex.entries).find((k) => k.toLowerCase() === name.trim().replace(/\s+/g, '_').toLowerCase());
+      if (key) { delete codex.entries[key]; console.log(`removed ${key} from the Codex (its text snapshots are kept)`); } else console.log(`${name} is not in the Codex`);
+    }
+    writeCodex(codex);
   } else if (cmd === 'diff') {
     const name = rest.join(' ');
     const read = (era) => { try { return fs.readFileSync(path.join(CACHE, era, fileName(name)), 'utf8').split('\n').filter((l) => !l.startsWith('#')); } catch { return null; } };
@@ -138,7 +101,7 @@ try {
     const a = new Set(pre), b = new Set(one);
     const gone = pre.filter((l) => !b.has(l)), added = one.filter((l) => !a.has(l));
     console.log(`# ${name}: pre-1.0 -> 1.0\n${gone.length || added.length ? '' : 'No differences.\n'}${gone.map((l) => `- ${l}`).join('\n')}\n${added.map((l) => `+ ${l}`).join('\n')}`);
-  } else throw new Error(`Unknown command "${cmd}". Commands: status, page, v1, patch, snap, diff.`);
+  } else throw new Error(`Unknown command "${cmd}". Commands: status, page, v1, patch, snap, codex, forget, diff.`);
 } catch (e) {
   console.error(`poe2db: ${e.message}`);
   process.exitCode = 1;

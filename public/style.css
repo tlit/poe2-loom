@@ -371,3 +371,29 @@ body.no-counsel #counsel { display: none; }
 .dlg-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
 
 @media (max-width: 1250px) { :root { --counsel-w: 340px; } .brand-sub { display: none; } .flow-side { width: 290px; } }
+
+/* Codex: poe2db links and their hover cards */
+:root { --cx-skill: #3fb8ae; --cx-support: #6aa7d8; --cx-unique: #c9703a; --cx-mechanic: var(--gold); --cx-item: #c8c8c8; }
+.codex-link { color: var(--cx-skill); text-decoration: underline dotted color-mix(in srgb, currentColor 55%, transparent); text-underline-offset: 3px; cursor: help; }
+a.codex-link { cursor: pointer; }
+a.codex-link:hover { text-decoration-style: solid; filter: brightness(1.25); }
+.codex-link[data-kind="support"] { color: var(--cx-support); }
+.codex-link[data-kind="unique"] { color: var(--cx-unique); }
+.codex-link[data-kind="mechanic"] { color: var(--gold); }
+.codex-link[data-kind="item"] { color: var(--cx-item); }
+.codex-pop { background: #0a0908; position: fixed; z-index: 9000; width: max-content; min-width: 260px; max-width: min(430px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow: hidden; pointer-events: none; font: 13px/1.45 var(--ui); }
+.codex-pop[hidden] { display: none; }
+.codex-pop .tip-head { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.cx-icon { width: 38px; height: 38px; object-fit: contain; flex: none; filter: drop-shadow(0 2px 4px #000); }
+.cx-body { padding-top: 8px; }
+.cx-prop { padding: 0 14px; color: var(--muted); font-size: 12.5px; }
+.cx-prop b { color: var(--text); font-weight: 500; }
+.cx-qhead { margin-top: 6px; letter-spacing: .08em; text-transform: uppercase; font-size: 10.5px; }
+.cx-desc { padding: 0 16px; font: 500 15.5px/1.35 var(--prose); color: color-mix(in srgb, var(--c) 55%, var(--text)); }
+.codex-pop .tip-line b { color: #c3caff; font-weight: 600; }
+.cx-quality { opacity: .85; }
+.cx-gone { color: var(--muted); text-decoration: line-through; }
+.is-new { background: linear-gradient(90deg, transparent, rgba(224,178,92,.14), transparent); }
+.is-new::before { content: "1.0 "; color: var(--one); font-size: 9.5px; letter-spacing: .1em; }
+.cx-era { padding: 0 6px; border: 1px solid currentColor; }
+.cx-era.era-pre { color: var(--pre); } .cx-era.era-one { color: var(--one); }

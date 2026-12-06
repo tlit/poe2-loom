@@ -25,7 +25,9 @@ const F = {
   analysis: path.join(DATA, 'analysis.json'),
   readings: path.join(DATA, 'readings.json'),
   chat: path.join(DATA, 'chat.json'),
+  codex: path.join(DATA, 'codex.json'),
 };
+const CODEX_ICONS = path.join(DATA, 'codex-icons');
 const DEFAULT_BOARD = { name: 'Untitled build', cards: [], split: 0.5, trees: {}, activeTree: null };
 
 const ANALYSE_TOOLS = ['Read', 'Glob', 'Grep', 'WebSearch', 'WebFetch', 'Bash(node tools/tree-search.mjs:*)', 'Bash(node tools/poe2db.mjs:*)', 'Bash(node tools/poeninja.mjs:*)'];
@@ -77,6 +79,7 @@ fs.watch(DATA, (_, name) => {
     } catch { /* mid-write */ }
   });
   if (name === 'analysis.json' || name === 'readings.json') soon('analysis', () => broadcast({ type: 'analysis' }));
+  if (name === 'codex.json') soon('codex', () => broadcast({ type: 'codex' }), 400);
 });
 fs.watch(TREES, () => soon('trees', () => broadcast({ type: 'trees' }), 400));
 
@@ -307,6 +310,9 @@ async function route(req, res) {
     return send(res, 200, { src: `/images/${name}` });
   }
   if (p.startsWith('/images/') && m === 'GET') return serveFile(res, IMAGES, p.slice('/images/'.length));
+
+  if (p === '/api/codex' && m === 'GET') return send(res, 200, readJson(F.codex, { version: 1, entries: {} }));
+  if (p.startsWith('/codex-icons/') && m === 'GET') return serveFile(res, CODEX_ICONS, p.slice('/codex-icons/'.length));
 
   if (p === '/api/analysis' && m === 'GET') return send(res, 200, { analysis: readJson(F.analysis, null), readings: readJson(F.readings, {}) });
   if (p === '/api/analyse' && m === 'POST') {

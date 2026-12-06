@@ -1,0 +1,1599 @@
+# poe2db: Ignite
+# source: https://poe2db.tw/us/Ignite
+# fetched: 2026-12-06T17:25:54.035Z
+# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+
+- ignited buff
+- Ignite Ref /164
+- Ignite Acronym
+Ignited
+Debuff inflicts Fire damage over time
+base_ignite_damage_taken_per_minute
+BuffIcon
+BuffGroupsID
+31
+IsBuffDefinition
+1
+BuffMergeModesID
+13
+##
+Codebase ignite damage taken per minuteIsPublic0IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable1StatSemantics3
+## Ignite Ref /164
+## Ignite
+Ignite is an Ailment that deals Fire damage over time, and lasts for 4 seconds by default.
+The chance for a Hit to Ignite a target is determined by the total Magnitude of Flammability on the target, including the amount added by that Hit.
+Fire damage from Hits Contributes to the Magnitude of Ignite, so Hits dealing more Fire damage inflict stronger Ignites.
+The base Magnitude of Ignite is Fire damage per second equal to 20% of the Fire damage dealt by the Hit that inflicted it. This is calculated using the final damage dealt by the Hit, but not any modifiers on the target that affect how much damage they will take from the Hit. This Magnitude is not further affected by any modifiers to the damage you deal.
+Modifiers and Debuffs that affect the enemy's ability to mitigate damage (such as Shock) can affect the damage the enemy takes from Ignite, but any such modifiers that specifically apply to Hit damage (such as Penetration) do not affect Ignite damage.
+Amulets Body Armours Boots Bows Charms Gloves Helmets Quivers Rings Staves
+Cloak of Flame Silk Robe
+Body Armours
+Requires: Level 22, 37 Int
++(30—50) to maximum Energy Shield
++(30—50)% to Fire Resistance
+(30—50)% reduced Ignite Duration on you
+50% of Physical Damage taken as Fire Damage
+25 to 35 Fire Thorns damage
+The Searing Touch Pyrophyte Staff
+Staves
+Requires: Level 16, 31 Int
+Grants Skill: Solar Orb
+(80—120)% increased Fire Damage
+(10—20)% increased Cast Speed
+100% increased Flammability Magnitude
+100% increased Ignite Magnitude
+Ignites you inflict spread to other Enemies that stay within 1.5 metres for 1 second
+Radiant Grief Lace Hood
+Helmets
+Quality: +20%
+Evasion Rating: (181-201)
+Requires: Level 16, 25 Dex
+Grants Skill: Level 19 Radiance
+(80—100)% increased Evasion Rating
++45 to maximum Life
++(15—25)% to Fire Resistance
+30% increased Light Radius
+Increases and Reductions to Light Radius also apply to Ignite Magnitude
+Yoke of Suffering Bloodstone Amulet
+Amulets
+Requires: Level 18
++(30—40) to maximum Life
++(10—15)% to all Elemental Resistances
+(15—30)% increased Elemental Damage
+Enemies take (15—20)% increased Damage for each Elemental Ailment type among
+your Ailments on them
+(30—40)% reduced Duration of Ignite, Shock and Chill on Enemies
+Fireflower Solar Amulet
+Amulets
+Requires: Level 52
++(10—15) to Spirit
+(10—15)% increased Rarity of Items found
++(1—4) to Level of all Fire Skills
+(30—40)% increased Mana Regeneration Rate
+Take 100 Fire Damage when you Ignite an Enemy
+Ashrend Pathfinder Coat
+Body Armours
+Requires: Level 11, 21 Dex
++(40—60) to maximum Life
++(10—20) to Strength
++(30—40)% to Fire Resistance
+Cannot be Ignited
+-10 Physical Damage taken from Attack Hits
+Birth of Fury Stone Greaves
+Boots
+Requires: Level 33, 45 Str
+20% increased Movement Speed
++(40—60) to maximum Life
++(20—30)% to Fire Resistance
+Drop Ignited Ground while moving, which lasts 8 seconds and Ignites as though dealing Fire Damage equal to 10% of your maximum Life
+Shackles of the Wretched Aged Cuffs
+Gloves
+Requires: Level 16, 13 Str, 13 Int
+(30—50)% increased Armour and Energy Shield
+You cannot be Chilled for 6 seconds after being Chilled
+You cannot be Frozen for 6 seconds after being Frozen
+You cannot be Ignited for 6 seconds after being Ignited
+You cannot be Shocked for 6 seconds after being Shocked
+Curses you inflict are reflected back to you
+The Three Dragons Solid Mask
+Helmets
+Requires: Level 45, 36 Dex, 36 Int
+(40—60)% increased Evasion and Energy Shield
++(10—20)% to all Elemental Resistances
+Fire Damage from Hits Contributes to Shock Chance instead of Flammability and Ignite Magnitudes
+Cold Damage from Hits Contributes to Flammability and Ignite Magnitudes instead of Chill Magnitude or Freeze Buildup
+Lightning Damage from Hits Contributes to Freeze Buildup instead of Shock Chance
+Bronzebeard Horned Crown
+Helmets
+Requires: Level 10, 10 Str, 10 Int
+10% reduced Movement Speed
+(50—100)% increased Armour and Energy Shield
++100 to maximum Life
+(35—50)% reduced Effect of Chill on you
+(35—50)% reduced Magnitude of Ignite on you
+(35—50)% reduced effect of Shock on you
+Blackgleam Fire Quiver
+Quivers
+Requires: Level 8
+Adds 3 to 5 Fire damage to Attacks
+Adds (3—5) to (6—9) Fire damage to Attacks
+Attacks Gain (5—10)% of Damage as Extra Fire Damage
++(30—50) to maximum Mana
+50% increased Flammability Magnitude
+Projectiles Pierce all Ignited enemies
+Cracklecreep Ruby Ring
+Rings
+Requires: Level 8
++(20—30)% to Fire Resistance
+(20—30)% increased Fire Damage
+(3.1—6) Life Regeneration per second
+(20—30)% increased Mana Regeneration Rate
+Ignites you inflict spread to other Enemies that stay within 1.5 metres for 1 second
+Blessed Bonds Linen Wraps
+Gloves
+Requires: Level 56, 13 Dex, 13 Int
++(60—100) to Evasion Rating
++(30—50) to maximum Energy Shield
+Gain (25—35) Mana per enemy killed
+Inflict Cold Exposure on Igniting an Enemy
+Inflict Fire Exposure on Shocking an Enemy
+Inflict Lightning Exposure on Critical Hit
+The Mutable Star Cleric Vestments
+Body Armours
+Requires: Level 45, 41 Str, 41 Int
+(100—150)% increased Armour and Energy Shield
+(50—100)% increased Energy Shield Recharge Rate
+(25—35) Life Regeneration per second
+(30—50)% reduced Ignite Duration on you
+Defend against Hits as though you had 1% more Armour per 1% current Energy Shield
+(30—50)% reduced Duration of Bleeding on You
+Blackflame Amethyst Ring
+Rings
+Requires: Level 20
++(7—13)% to Chaos Resistance
+(15—30)% increased Mana Regeneration Rate
+Ignite you inflict deals Chaos Damage instead of Fire Damage
+(80—100)% increased Ignite Magnitude
+(60—75)% reduced Ignite Duration on Enemies
+Withered you inflict also increases Fire Damage taken
+Withered does not expire on Enemies Ignited by you
+use unique blackflame ignite effect [1]
+Beira's Anguish Dousing Charm
+Charms
+Requires: Level 32
+Used when you become Ignited
+(20—25)% Chance to gain a Charge when you kill an enemy
+Creates Ignited Ground for 4 seconds when used, Igniting enemies as though dealing Fire damage equal to 500% of your maximum Life
+Berek's Pass Two-Stone Ring
+Rings
+Requires: Level 42
++(12—16)% to Fire and Cold Resistances
++(10—20) to Strength and Intelligence
++(10—20)% to Fire and Cold Resistances
+Regenerate (1—2)% of maximum Life per second while Ignited
+Wind Skills which can be boosted by Elemental Ground Surfaces count
+as being boosted by Chilled Ground
+Fairgraves' Curse Artillery Bow
+Bows
+Requires: Level 45, 80 Dex
+Grants Skill: Level 11 Phantasmal Arrow
+50% reduced Projectile Range
+Adds (76—98) to (126—193) Fire Damage
+(30—50)% increased Flammability Magnitude
+(10—20)% increased Ignite Magnitude
+30% reduced Life Recovery rate
+-30 Physical Damage taken from Hits
+Attack Hits inflict Spectral Fire for 8 seconds
+Periphery Heartwood Shortbow
+Bows
+Requires: Level 67, 134 Dex
+Grants Skill: Level 16 Azmerian Swarms
+Adds (48—59) to (75—97) Fire Damage
+Adds (35—53) to (65—80) Cold Damage
+Adds (1—8) to (123—152) Lightning Damage
+(8—14)% increased Attack Speed
+Elemental Damage from Hits Contributes to Flammability, Ignite, and Chill Magnitudes, Freeze Buildup, and Shock Chance
+Painter's Servant Fists of Stone
+Requires: Level 1
+Gain (6—15)% of Lightning damage as Extra Physical damage
+Gain (6—15)% of Cold damage as Extra Physical damage
+Gain (6—15)% of Fire damage as Extra Physical damage
+Physical damage from Hits Contributes to Flammability and
+Ignite Magnitudes, Freeze Buildup, and Shock Chance
+Candlemaker Fists of Stone
+Requires: Level 1
+(10—15)% more Global Evasion Rating and Energy Shield
+Attacks Gain (4—7)% of Damage as Extra Fire Damage
+Attacks Gain (4—7)% of Damage as Extra Cold Damage
++(2—3)% to Maximum Fire Resistance
++(15—25)% to Fire Resistance
+(30—50)% increased Chill Duration on you
+Enemies Ignited or Chilled by you have (-25—-15)% to Elemental Resistances
+Rise of the PhoenixBurning Enemies you kill have a (5—10)% chance to Explode, dealing a
+tenth of their maximum Life as Fire Damage
+25% increased Flammability Magnitude
++1 to Level of all Fire Skills
+Regenerate 3% of maximum Life per second while Ignited
+Shackles of the Wretched(10—20)% increased Curse Magnitudes
+(10—20)% increased Freeze Duration on Enemies
+(20—40)% increased Ignite Magnitude
+(20—40)% increased Magnitude of Shock you inflict
+(20—40)% increased Magnitude of Chill you inflict
+(10—15)% increased Damage per Curse on you
+Shackles of the Wretched Fists of Stone(20—50)% chance to Avoid being Chilled
+(20—30)% reduced effect of Curses on you
+(10—20)% increased Damage with Hits per Curse on Enemy
+Regenerate (5—15)% of maximum Life per second while Frozen
+(20—50)% chance to Avoid being Ignited
+(20—50)% chance to Avoid being Shocked
+Benevolence Commander Sword
+One Hand Sword
+Physical Damage: 40-54
+Chaos Damage: 144-295
+Critical Hit Chance: 15.74%
+Attacks per Second: 1.45
+Requires: Level 54, 44 Str, 62 Dex
+Grants Skill: Level 20 Tear Through Reality
+[RallyAura|Rallies] for 11% of Weapon Damage
++10.74% to Critical Hit Chance
+Adds 144 to 295 Chaos damage
+212% increased Magnitude of Ignite inflicted with this weapon
+[KeystoneChaosIncarnate|Chaos Incarnate]
+Blueflame Bracers Goldcast Cuffs
+Gloves
+Armour: 115
+Energy Shield: 35
+Requires: Level 33, 24 Str, 24 Int
+Grants Skill: Level 19 Frostflame
+134% increased Armour and Energy Shield
+100% of Fire Damage Converted to Cold Damage
++23% to Fire Resistance
++21% to Cold Resistance
+Cold Damage from Hits also Contributes to Flammability and Ignite Magnitudes
+Concussive Trap
+Attack
+AoE, Trap, Trigger, Duration, Payoff, Hazard, Wind
+Tier: 3
+Level: 20 (Max)
+Cost: 60 Mana
+Cooldown Time: 6.00s (3 uses)
+Requires: Level 90, 86 Dex, 86 Int
+Requires: Trap
+Throw a Trap that emits a forceful blast wave when Triggered, causing significant Heavy Stun buildup. Frozen targets Hit have their icy coating shattered into an explosion, Ignited targets release a cone of embers that Spread the Ignite as Ignited Ground, and any gas clouds in the area are expanded.
+Fan The Flames
+Support
+Spell, Attack, AoE, Trigger, Fire
+Category: Fan The Flames
+Support Requirements: +5 Str (5)
+Supports Wind Skills which Hit. Hits with Supported Skills against Ignited targets Trigger a fiery explosion, dealing damage to that target and targets in a cone behind them.
+Fire Trap
+Attack
+AoE, Trap, Trigger, Fire, Detonator, Hazard
+Tier: 5
+Level: 13
+Cost: 38 Mana
+Cooldown Time: 6.00s (2 uses)
+Requires: Level 52, 51 Dex, 51 Int
+Requires: Trap
+Throw a Trap that deals Fire damage when Triggered and is particularly effective at Igniting targets.
+Frostflame
+Spell
+Buff, Persistent, Trigger, Cold, Fire, Duration
+Level: 19
+Requires: Level 84
+While active, ice latches onto enemies you Ignite, rapidly Freezing them but preventing them from being Ignited further until the Ignite expires.
+Miracle Apparatus
+Trap
+Physical Damage: 32-54
+Fire Damage: 7-10
+Critical Hit Chance: 10.00%
+Attacks per Second: 1.85
+Requires: Level 53, 23 Dex, 23 Int
+Grants Skill: Shrapnel Trap
+Ignites you inflict spread to other Enemies that
+stay within 1.5 metres for 1 second
+Adds 18 to 35 Physical Damage
+12% increased Attack Speed
+Grants 3 Life per Enemy Hit
+Gain 35 Mana per enemy killed
+Molten Forge
+Attack
+AoE, Slam, Trigger, Sustained, Duration
+Level: 1
+Cost: 14 Mana
+Cooldown Time: 6.00s
+Attack Damage: 90%
+Requires: One Hand Mace, Two Hand Mace
+Call down an Anvil from the sky, Slamming into the ground after a delay. Striking the Anvil creates a damaging shockwave, and builds up Forged in Flame on your Weapon, causing your Slam Skills to deal bonus Fire damage. When Ignited, the Anvil's shockwaves have increased area of effect and extra Fire Damage.
+Oro's Sacrifice Twilight Longsword
+Two Hand Sword
+Fire Damage: 248-384
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.51
+Requires: Level 54, 62 Str, 44 Dex
+Grants Skill: Level 19 Infernal Step
+Bejewelled
+No Physical Damage
+Adds 248 to 384 Fire Damage
+21% increased Attack Speed
+Hits with this Weapon always Ignite targets that are on Full Life
+Gain 12% of Damage as Extra Fire Damage per [SacrificialFlame|Sacrificial Flame]
+Gain 1 Frenzy Charge every 1 second while at maximum [SacrificialFlame|Sacrificial Flame]
+Pestilent Volley
+Attack
+AoE, Projectile, Chaos, Duration, Payoff
+Tier: 3
+Level: 13
+Cost: 38 Mana
+Attack Speed: 75% of base
+Attack Damage: 44%
+Requires: Level 52, 51 Dex, 51 Int
+Requires: Dagger
+Jump back and throw multiple knives, which stick into their target or terrain and explode after a short delay. Knives lodged in a Poisoned enemy create a Gas Cloud in the same area, Spreading the largest active Poison affecting the enemy the knife lodged in. The cloud will detonate if hit by a Detonator skill or Ignited Ground, creating a fiery explosion.
+Poison Trap
+Attack
+AoE, Trap, Trigger, Fire, Chaos, Detonator, Hazard
+Tier: 7
+Level: 13
+Cost: 24 Mana
+Cooldown Time: 3.00s (3 uses)
+Requires: Level 52
+Requires: Trap
+Throw a Trap that spews Poisonous gas when Triggered. The cloud will detonate if hit by a Detonator skill or Ignited Ground, creating a fiery explosion.
+Summon Infernal Hound
+Minion
+Persistent, Command, Fire
+Level: 20 (Max)
+Requires: Level 90
+Summon a Reviving Infernal Hound which Ignites enemies near it. Can be Commanded to explode on a target
+Tear Through Reality
+Attack
+AoE, Melee, Fire, Chaos, Duration
+Level: 20 (Max)
+Cost: 37 Mana
+Cooldown Time: 4.00s
+Attack Speed: 147% of base
+Attack Damage: 572%
+Requires: Level 90
+Requires: One Hand Sword, Two Hand Sword
+Dash through an enemy or target location, dealing damage as you travel. Can be used in Ready Stance to slash a tear in reality, causing chaotic flames to wash out over nearby enemies until the tear closes.
+Desert RuneStack Size: 1 / 10
+Requires: Level 15
+Martial Weapon: Adds 7 to 11 Fire Damage
+Wand or Staff: Gain 8% of Damage as Extra Fire Damage
+Armour: +14% to Fire Resistance
+Bonded:
+Martial Weapon: 30% increased Ignite Magnitude
+Wand or Staff: 30% increased Ignite Magnitude
+Armour: +20 to maximum Life, +20 to maximum Mana
+Lesser Desert RuneStack Size: 1 / 10
+Martial Weapon: Adds 4 to 6 Fire Damage
+Wand or Staff: Gain 6% of Damage as Extra Fire Damage
+Armour: +10% to Fire Resistance
+Bonded:
+Martial Weapon: 30% increased Ignite Magnitude
+Wand or Staff: 30% increased Ignite Magnitude
+Armour: +20 to maximum Life, +20 to maximum Mana
+Greater Desert RuneStack Size: 1 / 10
+Requires: Level 30
+Martial Weapon: Adds 13 to 16 Fire Damage
+Wand or Staff: Gain 10% of Damage as Extra Fire Damage
+Armour: +18% to Fire Resistance
+Bonded:
+Martial Weapon: 30% increased Ignite Magnitude
+Wand or Staff: 30% increased Ignite Magnitude
+Armour: +20 to maximum Life, +20 to maximum Mana
+Perfect Desert RuneStack Size: 1 / 10
+Requires: Level 50
+Martial Weapon: Adds 17 to 20 Fire Damage
+Wand or Staff: Gain 12% of Damage as Extra Fire Damage
+Armour: +22% to Fire Resistance
+Bonded:
+Martial Weapon: 30% increased Ignite Magnitude
+Wand or Staff: 30% increased Ignite Magnitude
+Armour: +20 to maximum Life, +20 to maximum Mana
+Soul Core of PuhuarteStack Size: 1 / 10
+Limited to: 1
+Martial Weapon: 40% increased Ignite Magnitude
+Gloves: +2% to Maximum Fire Resistance
+Dousing CharmLasts 3 Second
+Consumes 30 of 40 Charges on use
+Currently has 40 Charges
+Grants Immunity to Ignite
+Requires: Level 32
+Used when you become Ignited
+Runeforged Lace HoodEvasion Rating: 90
+Runic Ward: 72
+Requires: Level 38, 54 Dex
+(30—50)% increased Ignite Magnitude
+Runemastered Gothic QuarterstaffFire Damage: 118-196
+Critical Hit Chance: 12%
+Attacks per Second: 1.4
+Weapon Range: 1.4
+Requires: Level 55, 76 Dex, 31 Int
+local weapon implicit hidden % base damage is fire [100]
+Ignites you inflict deal Damage (30—40)% faster
+The Runefather's AlloyStack Size: 1 / 10
+Removes a random modifier and augments a Rare item with a new guaranteed modifier
+Mace: (60—75)% chance for Skills to retain 40% of Glory on use
+Quarterstaff: Tempest Bells are destroyed after an additional (4—5) Hits
+Spear: +(8—10) to Weapon Range
+Talisman: Lightning Damage from Hits also Contributes to Flammability and Ignite Magnitudes
+Rune of Vital FlameStack Size: 1 / 10
+Limited to: 1
+Requires: Level 15
+One Hand Mace, Two Hand Mace or Talisman: Adds 13 to 16 Fire Damage, 15% of Skill Mana Costs Converted to Life Costs
+Bonded:
+One Hand Mace, Two Hand Mace or Talisman: 30% increased Ignite Magnitude
+Legacy of AshrendLimited to: 1 Aldur's Legacy
+Requires: Level 65
+Body Armours: Cannot be Ignited, -10 Physical Damage taken from Attack Hits
+Bonded:
+Body Armours: +35% to Fire Resistance
+Volatile Dead
+Spell, AoE, Fire, Repeatable
+Consume a Corpse to create a volatile core that seeks out enemies and Ignites enemies near it. The core explodes at the end of its duration.
+Incinerate
+Spell, AoE, Sustained, Fire, Duration, Channelling
+Gain fuel by spending Mana on any Skill, then use the accumulated fuel to conjure a torrent of Fire from your hand, Igniting enemies in front of you. The flames grow stronger the longer you Channel. Consumes a Fire Infusion if possible to also create Ignited Ground. Cannot gain fuel while using this skill.
+Ball Lightning
+Spell, AoE, Projectile, Sustained, Lightning, Duration, Chaining, Repeatable
+Fire a slow-moving Projectile that moves through enemies. The Projectile itself does not Hit enemies, but repeatedly discharges bolts of Lightning at nearby enemies. Consumes a Fire Infusion if possible to slow down over time, create Ignited Ground as it travels, and explode dealing Fire damage in an Area after it dissipates.
+Herald of Ash
+Buff, Persistent, AoE, Fire, Duration, Herald
+While active, enemies you sufficiently Overkill with non-Herald Attacks will cause an explosion that Ignites nearby enemies based on the Overkill damage dealt.
+Rolling Magma
+Attack, Shapeshift, Wyvern, AoE, Projectile, Fire, Detonator
+Shapeshift into a Wyvern and lob a ball of magma that deals area damage as it hits the ground. The skillChains, bouncing forward to deal damage multiple times. Impacts on Molten Fissures or Volcanos will activate them as though they were Slammed.
+Wildfire
+Support, AoE, Fire
+Supports any skill that Hits enemies, Spreading Ignites it inflicts to nearby enemies after a delay.
+Immolate
+Support, Fire, Payoff
+Supports Attacks, granting them extra Fire damage against Ignited enemies but making them unable to Ignite enemies themselves.
+Infernal Legion I
+Support, Minion, AoE, Fire
+Supports skills which create Minions which can be damaged, causing them and enemies near them to Ignite. The damage of the Ignite is based on the Life of the supported Minion.
+Infernal Legion II
+Support, Minion, AoE, Fire
+Supports skills which create Minions which can be damaged, causing them and enemies near them to Ignite. The damage of the Ignite is based on the Life of the supported Minion.
+Infernal Legion III
+Support, Minion, AoE, Fire
+Supports skills which create Minions which can be damaged, causing them and enemies near them to Ignite. The damage of the Ignite is based on the Life of the supported Minion.
+Flame Wall
+Spell, AoE, Fire, Duration, Repeatable
+Create a wall of Fire in front of you, which Ignites everything within its area. Any Projectiles fired through the wall by you and Allies deal added Fire damage. Consumes a Lightning Infusion if possible to also add Lightning damage to the Projectiles.
+Ignite I
+Support, Fire
+Supports any skill that Hits enemies, making it more likely to Ignite.
+Ignite II
+Support, Fire
+Supports any skill that Hits enemies, making it more likely to Ignite.
+Ignite III
+Support, Fire
+Supports any skill that Hits enemies, making it more likely to Ignite and causing inflicted Ignites to deal their damage more quickly.
+Searing Flame I
+Support, Fire
+Supports any skill that Hits enemies, causing inflicted Ignites to deal more damage but its Hits to deal less damage.
+Searing Flame II
+Support, Fire
+Supports any skill that Hits enemies, causing inflicted Ignites to deal more damage but its Hits to deal less damage.
+Eternal Flame I
+Support, Fire
+Supports any skill that Hits enemies, causing its Ignites to be inflicted less often but last longer.
+Eternal Flame II
+Support, Fire
+Supports any skill that Hits enemies, causing its Ignites to last longer.
+Eternal Flame III
+Support, Fire
+Supports any skill that Hits enemies, causing it to refresh Ignites on Critical Hit.
+Cast on Ignite
+Buff, Persistent, Trigger, Fire, Meta
+While active, gains Energy when you Ignite enemies and triggers socketed spells on reaching maximum Energy.
+Cast on Elemental Ailment
+Buff, Persistent, Trigger, Lightning, Cold, Fire, Meta
+While active, gains Energy when you Freeze, Shock, or Ignite enemies, and triggers socketed spells on reaching maximum Energy.
+Oil Grenade
+Attack, AoE, Projectile, Grenade, Fire, Duration
+Fire a bouncing Grenade that bursts in a spray of Oil when the fuse expires or when it impacts an Enemy, dealing minimal damage but covering the ground and nearby enemies in Oil. Oil created this way can be Ignited by Detonator Skills or Ignited Ground.
+Detonating Arrow
+Attack, AoE, Projectile, Fire, Channelling, Detonator, Staged, Repeatable
+Channel to charge up before firing off a burning arrow. At maximum stages, the arrow will create a Detonating explosion at the end of its flight.
+Phantasmal Arrow
+Attack, AoE, Projectile, Fire, Duration, Repeatable
+Fires an arrow that embeds where it lands for a short duration. At the end of the duration, the arrow explodes in spectral flame, turning it to ashes and damaging enemies, with a high chance to Ignite. Igniting any enemy with the Explosion also applies Ignite to enemies within range.
+Gas Arrow
+Attack, AoE, Projectile, Fire, Chaos, Duration, Repeatable
+Fire a noxious arrow at the ground, creating a cloud of flammable poisonous gas at the end of its flight. The cloud will detonate if hit by a Detonator skill or if an Ignited enemy touches it, creating a fiery explosion.
+Solar Orb
+Spell, AoE, Sustained, Fire, Duration, Orb, Repeatable
+Create a fiery Orb that periodically releases fiery pulses. Enemies that are very close to the Orb are Ignited. Flameblast can target a Solar Orb to be centred on the Orb instead of your location.
+Snap
+Spell, AoE, Lightning, Cold, Fire, Payoff, Remnant, Repeatable
+Consume the elemental energy from a Frozen, Shocked or Ignited enemy, creating an elemental blast that leaves behind an Infusion Remnant. The blast will spread to other enemies affected by the same Ailment, but those blasts cannot spread further. Can also be cast on a Frostbolt to create a larger cold blast.
+Frostfire
+Support, Cold, Fire, Payoff
+Supports any skill that Hits enemies, causing it to Consume Freeze on Igniting a Frozen enemy to boost the effect of the Ignite. Cannot support skills that Consume Freeze or Ignite.
+Stormfire
+Support, Lightning, Fire
+Supports any skill that Hits enemies. Enemies Shocked by Supported Skills take a percentage of damage from Ignite as Lightning damage as well as Fire damage.
+Elemental Discharge
+Support, Spell, AoE, Trigger, Lightning, Cold, Fire, Payoff
+Supports any Spell that Hits enemies, causing it to Consume Elemental Ailments on hit to trigger an Elemental Discharge. Cannot support the skills of Minions or skills which already Consume Elemental Ailments.
+Fiery Death
+Support, Spell, AoE, Trigger, Fire
+Supports any skill that Hits enemies, causing enemies it Ignites to have a chance to explode on death.
+Explosive Spear
+Attack, AoE, Projectile, Fire, Duration, Detonator, Repeatable
+Hurl a single payload Spear that pierces through enemies and lodges in terrain where it lands. The Spear will explode at the end of its Detonation Time or if Detonated. Consumes a Frenzy Charge if you have one to explode immediately, dealing more damage in a cross-shaped area and creating Ignited Ground.
+Elemental Siphon
+Attack, Melee, Strike, Lightning, Cold, Fire, Duration
+Dash to an enemy and nullify their Resistance. Hitting an enemy with positive Elemental Resistance will reduce their highest Elemental Resistance to 0 for a duration and triggers Infuse Weapon, granting your Spear the maximum possible Surges corresponding to the removed Resistance. If this skill doesn't remove any Resistances, its cooldown is reset. This skill cannot be Ancestrally Boosted.
+Black Powder Blitz
+Buff, Persistent, AoE, Physical, Fire, Detonator, Travel
+Replaces your dodge roll with an explosive-assisted leap, firing off a round from your prosthetic cannon leg that Blinds and Ignites enemies in the area you escape from. The explosion will cause any Grenades in its area of effect to also explode.
+Molten Blast
+Attack, AoE, Projectile, Fire
+Gouge molten rock from the ground and fling it at the target. The Projectile explodes on collision, damaging enemies and scattering shrapnel in a cone behind it.
+Hydra Familiar
+Minion, Buff, Persistent, Trigger, Meta
+While active, a companion Hydra will rear up from your body and regularly cast socketed Projectile Spells at nearby Shocked, Frozen, and Ignited enemies.
+[DNT] Hammer of Ngamahu
+Attack, AoE, Melee, Slam, Duration, Conditional
+[DNT] Build Glory by Break Armour and Igniting enemies. When you have maximum Glory you may entreat the Ancestors to crush your enemies, manifesting a massive hammer that falls from the sky onto your target, Slamming into the ground after a short duration and dealing immense damage based on your weapon.
+Explosive Shot
+Attack, AoE, Ammunition, Projectile, Fire, Detonator
+Load your Crossbow with flaming bolts that explode on impact. The explosion will cause any Grenades in its area of effect to also explode.
+Incendiary Shot
+Attack, AoE, Ammunition, Projectile, Fire, Merging
+Load your Crossbow with flaming bolts that fragment in flight, damaging and Igniting enemies on hit and in a small cone behind their final target. These fragments can Merge.
+Explosive Concoction
+Attack, AoE, Projectile, Fire
+Consume charges from your Mana Flask to throw a flask that explodes, dealing Fire Attack damage in an area. Additional smaller flasks are thrown at nearby Ignited Enemies. This damage is not based on your unarmed damage, so this is not considered an Unarmed Attack.
+Fire Exposure
+Support, Fire, Duration
+Supports any skill that Hits enemies, causing it to inflict Exposure when Igniting.
+Summon Infernal Hound
+Minion, Companion, Persistent, Fire
+Activate to summon a Reviving Infernal Hound which Ignites enemies near it.
+Ruzhan's Reckoning
+Command, AoE, Fire
+Elemental Invocation
+Buff, Persistent, Trigger, Lightning, Cold, Fire, Invocation, Meta
+While active, gains Energy when you Freeze, Shock or Ignite an enemy. Using the Invocation once sufficient Energy is gathered will consume the Energy to trigger socketed Spells, and can trigger them multiple times if it has enough Energy.
+Burning Inscription
+Support, AoE, Trigger, Fire
+Shard Scavenger
+Buff, Persistent, Physical, Lightning, Cold, Fire, Duration
+While active, Consuming Freeze, Shock, Ignite, or Fully Broken Armour on an enemy reloads your Crossbow, restores one cooldown use for your Grenades and grants a Buff causing Crossbow Attacks to not consume bolts for a duration. This can only occur once every few seconds.
+Flamepierce
+Support, Projectile, Fire
+Supports Skills which can fire Projectiles. Initial Projectile created by Supported Skills will always Pierce Ignited Enemies, but Supported Skills cannot inflict Ignite themselves.
+Syzygy
+Support, Attack, Melee, Slam, Fire
+Supports Slam Skills you use yourself. Hits from Supported Skills are considered Crushing Blows against Enemies which are both Ignited and Fully Armour Broken. Hits with Supported Skills that Heavily Stun Ignited and Fully Armour Broken Enemies will Intimidate them.
+Cool Headed
+Support, Buff, Persistent
+Supports Persistent Buff Skills, causing Ignite applied to you to last for a shorter duration while the Supported Skill is active.
+Volcanic Eruption
+Support, Attack, AoE, Melee, Strike, Projectile, Trigger, Fire
+Supports Melee Strike Skills you use yourself. Supported Skills trigger Volcanic Eruption on Hit against Ignited Enemies.
+Herald of Ash
+Buff, Persistent, AoE, Fire, Duration, Herald
+While active, enemies you sufficiently Overkill with non-Herald Attacks will cause an explosion that Ignites nearby enemies based on the Overkill damage dealt.
+Spear of Solaris
+Attack, AoE, Projectile, Sustained, Fire, Conditional
+Build Glory by inflicting Freeze, Shock or Ignite on enemies. When you have maximum Glory you may call forth the Azmeri goddess Solaris, jumping backwards and throwing your Spear in the air. On landing the spear deals heavy damage in an area, then calls a divine skybeam that pulses periodically and creates expanding Ignited Ground. Modifiers to number of Projectiles fired do not apply to this skill.
+Elemental Sundering
+Attack, AoE, Melee, Lightning, Cold, Fire, Nova, Payoff
+Plunge your Spear into the ground to emit a pulse that Consumes Freeze, Shock and Ignite on a number of nearby enemies, Allies and Corpses. The pulse itself deals no damage, but each Ailment Consumed causes an explosion of the corresponding elemental damage type.
+Oil Barrage
+Attack, Shapeshift, Wyvern, AoE, Projectile, Sustained, Channelling
+Shapeshift into a Wyvern and spit Oil at enemies, creating Oil Ground where the Projectiles land. Consumes Power Charges if possible to instead Channel a sustained barrage of electrified Oil that does not create Oil Ground. Projectiles are fired in sequence, allowing multiple Projectiles to Hit the same target.
+Flame Breath
+Attack, Shapeshift, Wyvern, AoE, Sustained, Fire, Duration, Channelling, Detonator
+Shapeshift into a Wyvern and take to the skies, immolating enemies with a jet of fire. Channelling ends after a short amount of time but can be prolonged by spending Rage. Consumes a Power Charge if possible to Empower the Skill, Gaining extra Lightning damage and spending Rage more slowly.
+Pinnacle of Power
+Spell, Buff, Lightning, Cold, Fire, Duration, Conditional
+Consume all Power Charges to master the elements, gaining Elemental Damage and the ability to apply Elemental Ailments with other damage types. Can only be used while you have maximum Power Charges.
+Flame Pillar
+Support, AoE, Trigger, Fire
+Supports any Skill you use yourself which can cause Damaging Hits. Supported Skills Consume Ignite on Hit to create pillars of flame, but cannot themselves inflict Ignite. Cannot Support Skills which already Consume Ignite, and does not modify the Skills of Minions.
+Xoph's Pyre
+Support, Lineage, Fire, Chaos
+Supports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Contribute to Ignites.
+Arbiter's Ignition
+Support, Lineage, Spell, Fire
+Supports Fire Spell Skills causing you to gain Elemental Archon when Igniting with them.
+Ancestral Cry
+Warcry, Attack, Buff, AoE, Melee, Slam, Projectile, Trigger, Fire, Duration, Nova, Conditional
+Perform a Warcry using Glory gained by Igniting enemies to turn you into an embodiment of Kaom. While embodying Kaom, you Trigger Volcanic Steps while travelling, Melee Strikes and Slams are Ancestrally Boosted, and your Melee Strikes Trigger Volcanic Eruption.
+His Winnowing Flame
+Spell, AoE, Trigger, Fire, Payoff
+Conjure an abyssal scythe that sweeps across the targeted area, dealing Fire damage to enemies and Consuming Ignite to create pillars of flame. Cannot be Triggered.
+Siphon Elements
+Buff, Persistent, Lightning, Cold, Fire, Remnant
+While active, has a chance to create an Infusion Remnant when you Freeze, Shock or Ignite a target.
+Fan The Flames
+Support, Attack, AoE, Trigger, Fire
+Supports Wind Skills which Hit enemies. Hits with Supported Skills against Ignited enemies Trigger a fiery explosion, dealing damage to that enemy and enemies in a cone behind them.
+Fan The Flames II
+Support, Attack, AoE, Trigger, Fire
+Supports Wind Skills which Hit enemies. Hits with Supported Skills against Ignited enemies Trigger a fiery explosion, dealing damage to that enemy and enemies in a cone behind them. The explosion Spreads the initial enemy's Ignite to other enemies Hit.
+Catha's Brilliance
+Support, Lineage, Minion, AoE, Fire
+Supports skills which create Companions, causing enemies near them to be Blinded and Ignited. The damage of the Ignite is based on the Life of the supported Minion.
+Frostflame Nova
+Spell, AoE, Cold, Fire, Nova, Repeatable
+Unleash a wave of volatile ice that feeds on flames. While the wave doesn't deal damage, the ice latches onto Ignited enemies, refreshing the duration of their active Ignite and rapidly Freezing them but preventing them from being Ignited further until the Ignite expires.
+Scouring Flame
+Support, Fire
+Supports any skill that Hits enemies, causing inflicted Ignites to deal more damage but the skill to gain a Runic Ward cost.
+Loyal Hellhound
+Ascendancy: Infernalist
+Character: Witch
+Grants Skill: Summon Infernal Hound
+number of infernal familiars allowed [1]
+Ruzhan's Reckoning
+Ascendancy: Disciple of Varashta
+Character: Sorceress
+Grants Skill: Ruzhan's Reckoning
+Explosive Concoction
+Ascendancy: Pathfinder
+Character: Ranger
+Grants Skill: Explosive Concoction
+Crystallised Immunities
+Liquid Emotions: Isolation, Isolation, Suffering
+Immune to Chill if a majority of your Socketed Support Gems are Blue
+Immune to Ignite if a majority of your Socketed Support Gems are Red
+Immune to Shock if a majority of your Socketed Support Gems are Green
+Heatproof
+Liquid Emotions: Disgust, Disgust, Greed
+10% increased Armour
++30% of Armour also applies to Fire Damage
+30% reduced Magnitude of Ignite on you
+Fan the Flames
+Liquid Emotions: Suffering, Paranoia, Despair
+25% reduced Ignite Duration on you
+40% increased Elemental Ailment Threshold
+Molten Carapace
+Liquid Emotions: Guilt, Disgust, Suffering
+50% increased Armour while Ignited
++2% to Maximum Fire Resistance while Ignited
+50% increased Fire Damage while Ignited
+One With Flame
+Liquid Emotions: Greed, Greed, Isolation
+50% reduced Magnitude of Ignite on you
+Melting Flames
+Liquid Emotions: Fear, Paranoia, Paranoia
+Enemies Ignited by you permanently take 1% increased Fire Damage for each second they have ever been Ignited by you, up to a maximum of 10%
+Self Immolation
+Liquid Emotions: Suffering, Despair, Fear
+Ignites you cause are reflected back to you
+40% reduced Magnitude of Ignite on you
+Immolation
+Liquid Emotions: Ire, Despair, Disgust
+25% increased Ignite Magnitude
++10 to Strength
+Slow Burn
+Liquid Emotions: Guilt, Suffering, Paranoia
+20% increased Ignite Magnitude
+20% increased Ignite Duration on Enemies
+Firestarter
+Liquid Emotions: Greed, Isolation, Guilt
+80% increased Flammability Magnitude
+Enemies Ignited by you have -5% to Fire Resistance
+Burnout
+Liquid Emotions: Isolation, Greed, Paranoia
+Ignites you inflict deal Damage 15% faster
+Extinguishing Exhalation
+Liquid Emotions: Suffering, Despair, Paranoia
+Remove Ignite when you Warcry
+Total Incineration
+Liquid Emotions: Guilt, Isolation, Suffering
+10% increased Ignite Duration on Enemies
+25% increased Damage with Hits against Ignited Enemies
+Sigil of Fire
+Liquid Emotions: Suffering, Guilt, Ire
+30% increased Damage with Hits against Ignited Enemies
+Burn Away
+Liquid Emotions: Fear, Disgust, Disgust
+15% increased Fire Damage
+10% increased Ignite Magnitude
+Damage Penetrates 10% Fire Resistance
+Echoing Flames
+Liquid Emotions: Guilt, Suffering, Disgust
+30% increased Elemental Damage if you've Ignited an Enemy Recently
+Fulmination
+Liquid Emotions: Suffering, Suffering, Greed
+80% increased Flammability Magnitude
+40% increased Damage with Hits against Ignited Enemies
+Dread Engineer's Concoction
+Liquid Emotions: Suffering, Greed, Guilt
+35% increased Magnitude of Ignite against Poisoned enemies
+Engineered Blaze
+Liquid Emotions: Ire, Despair, Isolation
+4% increased Area of Effect for Attacks per Enemy you've Ignited in the last 8 seconds, up to 40%
+Arsonist
+Liquid Emotions: Isolation, Greed, Despair
+Ignites you inflict deal Damage 18% faster
+Searing Heat
+Liquid Emotions: Despair, Suffering, Disgust
+100% increased Flammability Magnitude
+Ignites you inflict deal Damage 10% faster
+Flamekeeper
+Liquid Emotions: Guilt, Ire, Ire
+20% increased Fire Damage
+15% increased Ignite Magnitude
+30% reduced Magnitude of Ignite on you
+Exploit
+Liquid Emotions: Disgust, Envy, Isolation
+25% increased Damage with Hits against Enemies affected by Elemental Ailments
+15% increased Duration of Ignite, Shock and Chill on Enemies
+Flamewalker
+Liquid Emotions: Suffering, Fear, Greed
+40% reduced Magnitude of Ignite on you
+Gain 15% of Damage as Extra Fire Damage while on Ignited Ground
+Flesh Withstands
+30% increased Mana Regeneration Rate while Shocked
++500 to Armour while Frozen
+21% increased Stun Threshold
+21% increased Elemental Ailment Threshold
+30% increased Life Regeneration rate while Ignited
+Requires The Unseen Path
+Blackflame Covenant
+Fire Spells Convert 100% of Fire Damage to Chaos Damage
+Chaos Damage from Fire Spells Contributes to Flammability and Ignite Magnitudes
+Ignite inflicted with Fire Spells deals Chaos Damage instead of Fire Damage
+Bringer of Flame
+Ascendancy: Infernalist
+Character: Witch
+All Damage from you and Allies in your Presence
+contributes to Flammability and Ignite Magnitudes
+Grinning Immolation
+Ascendancy: Infernalist
+Character: Witch
+Become Ignited when you deal a Critical Hit, taking 15% of your maximum Life and Energy Shield as Fire Damage per second
+50% more Critical Damage Bonus
+Stormtossed Voyager
++2% to Maximum Lightning Resistance
+10% reduced Ignite Duration on you
+## Fire Damage
+Fire damage is one of the five Damage Types. It is reduced by Fire Resistance. Fire Hits inflict Flammability based on how much Fire damage is dealt, which provides a chance to Ignite.
+## Ailments
+Ailments are a family of common Debuffs associated with specific damage types. The list of Ailments is: Bleeding, Ignite, Chill, Freeze, Shock, Electrocute, and Poison.
+## Damaging Ailments
+Ailments that deal damage are Bleeding, Ignite, and Poison.
+## Elemental Ailments
+Elemental Ailments are Ignite, Chill, Freeze, Shock, and Electrocute.
+## Flammability
+Flammability is a Debuff that provides the chance for Hits to Ignite the target. It is not itself an Ailment, but is closely associated with Ignite, which is.
+Fire damage from Hits Contributes to the Magnitude of Flammability, so Hits that deal more Fire damage will Ignite more often.
+The base Magnitude of Flammability is 1% chance to Ignite the target for every 5% of the target's Ailment Threshold dealt as Fire damage. Flammability from a Hit is applied before that hit checks whether it should Ignite the target, and so will affect that chance for that Hit to Ignite.
+Since chance for Hits to Ignite comes from Flammability on the target, modifiers which increase the chance to inflict Ailments will increase the Magnitude of Flammability inflicted.
+Effects which do not Hit targets, but Ignite as if they had, such as Ignited Ground, also inflict Flammability, but do not roll a random chance to Ignite. Such effects will only Ignite once the total Flammability on the target reaches 50%.
+Multiple instances of Flammability stack, raising the chance for Hits to Ignite the target up to 100%. Each instance of Flammability has its own independent duration, lasting 8 seconds by default.
+## Burning
+Enemies taking Fire damage over time are Burning. Usually this occurs because the enemy is Ignited.
+## Ignited Ground
+Ignited Ground repeatedly inflicts Flammability on enemies as long as they are standing on it, Igniting them when it reaches 50%. By default, Ignited Ground lasts for 4 seconds and has a radius of 2 metres unless otherwise specified.
+## Aggravated Ignite
+Ignite that has been Aggravated deals 100% extra damage.
+Once an Ignite has been Aggravated, it will remain Aggravated until its duration expires.
+Just like Bleeding, each Ignite Debuff can be Aggravated, or not, independently of others on the target.
+## Damage Conversion
+Damage can be converted from one type to another. This causes it to deal the new damage type, scale with modifiers to the new damage type, and no longer scale with modifiers to the old damage type.
+For example, Fire damage converted to Lightning now scales with Lightning damage modifiers and causes Shock, but no longer scales with Fire damage modifiers or causes Ignite.
+Conversion is a two step process. Conversion inherent to Skills occurs first, then Conversion from all other sources. Damage over time cannot be converted.
+## Covered in Oil
+Enemies covered in Oil have their movement speed Slowed, are inflicted with Exposure and have 200% more Magnitude of Flammability inflicted on them.
+Ignited Ground or Detonator Skills will Ignite Oil-covered enemies. This removes the Oil, but the Exposure will remain for the duration of that Ignite.
+## Oil Ground
+Enemies standing in Oil Ground have their movement speed Slowed and are inflicted with Exposure.
+Ignited enemies, Ignited Ground, or Detonator Skills that touch the Oil cause it to catch fire, Igniting enemies instead of Slowing them, but still inflicting the Exposure.
+## Unbound Fury
+Chilling, Shocking, or Igniting Enemies grants 1 Unbound Fury. Freezing or Electrocuting Enemies grants 6 Unbound Fury.
+## Damage Contributing to Ailments
+By default, specific Ailments are calculated based on only specific damage types, such as only the Fire damage of a Hit mattering when inflicting Ignite.
+Allowing another damage type to contribute to an Ailment means that all damage of the relevant types is summed when performing calculations for that Ailment.
+For Ailments that use Hit damage to determine Ailment chance or buildup, this means that the damage type becomes capable of inflicting that Ailment. For Ailments that only use Hit damage to determine Ailment Magnitude (i.e. Bleeding and Poison), you still need a way to apply those Ailments (e.g. a source of Bleeding or Poison chance).
+## Spectral Fire
+Targets affected by a Spectral Fire Debuff do not take damage from Ignite. Instead that damage feeds the Spectral Fire. When the Spectral Fire Debuff expires or the target dies, the Spectral Fire explodes, dealing all the damage it has absorbed to all enemies within 1.8m, including the affected target. Damage modifiers do not apply to the explosion.
+## Blackflame Covenant
+Fire Spells Convert 100% of Fire Damage to Chaos Damage
+Chaos Damage from Fire Spells Contributes to Flammability and Ignite Magnitudes
+Ignite inflicted with Fire Spells deals Chaos Damage instead of Fire Damage
+## Unravelling
+While affected by Unravelling, your Chaos Damage randomly either also contributes to Freeze buildup, Flammability and Ignite Magnitudes, or Shock chance - changing which it contributes to every two seconds.
+## Compounding Ignite
+When Igniting a target which has already been Ignited by the same use of this Skill, the existing Ignite is removed to boost the new Ignite, multiplying its Magnitude by the total number of Ignites compounded this way.
+Ignites cannot Compound when reflected, or when applied by Oil Ground that has been Ignited. They will neither remove existing Ignite, nor get any boost to Ignite Magnitude.
+## Ignite
+Ignite is an Ailment that deals Fire damage over time, and lasts for 4 seconds by default.
+The chance for a Hit to Ignite a target is determined by the total Magnitude of Flammability on the target, including the amount added by that Hit.
+Fire damage from Hits Contributes to the Magnitude of Ignite, so Hits dealing more Fire damage inflict stronger Ignites.
+The base Magnitude of Ignite is Fire damage per second equal to 20% of the Fire damage dealt by the Hit that inflicted it. This is calculated using the final damage dealt by the Hit, but not any modifiers on the target that affect how much damage they will take from the Hit. This Magnitude is not further affected by any modifiers to the damage you deal.
+Modifiers and Debuffs that affect the enemy's ability to mitigate damage (such as Shock) can affect the damage the enemy takes from Ignite, but any such modifiers that specifically apply to Hit damage (such as Penetration) do not affect Ignite damage.
+## Skill Gem /30
+Volatile Dead
+Consume a Corpse to create a volatile core that seeks out enemies and Ignites enemies near it. The core explodes at the end of its duration.
+Incinerate
+Gain fuel by spending Mana on any Skill, then use the accumulated fuel to conjure a torrent of Fire from your hand, Igniting enemies in front of you. The flames grow stronger the longer you Channel. Consumes a Fire Infusion if possible to also create Ignited Ground. Cannot gain fuel while using this skill.
+Ball Lightning
+Fire a slow-moving Projectile that moves through enemies. The Projectile itself does not Hit enemies, but repeatedly discharges bolts of Lightning at nearby enemies. Consumes a Fire Infusion if possible to slow down over time, create Ignited Ground as it travels, and explode dealing Fire damage in an Area after it dissipates.
+Herald of Ash
+While active, enemies you sufficiently Overkill with non-Herald Attacks will cause an explosion that Ignites nearby enemies based on the Overkill damage dealt.
+Rolling Magma
+Shapeshift into a Wyvern and lob a ball of magma that deals area damage as it hits the ground. The skillChains, bouncing forward to deal damage multiple times. Impacts on Molten Fissures or Volcanos will activate them as though they were Slammed.
+Flame Wall
+Create a wall of Fire in front of you, which Ignites everything within its area. Any Projectiles fired through the wall by you and Allies deal added Fire damage. Consumes a Lightning Infusion if possible to also add Lightning damage to the Projectiles.
+Oil Grenade
+Fire a bouncing Grenade that bursts in a spray of Oil when the fuse expires or when it impacts an Enemy, dealing minimal damage but covering the ground and nearby enemies in Oil. Oil created this way can be Ignited by Detonator Skills or Ignited Ground.
+Phantasmal Arrow
+Fires an arrow that embeds where it lands for a short duration. At the end of the duration, the arrow explodes in spectral flame, turning it to ashes and damaging enemies, with a high chance to Ignite. Igniting any enemy with the Explosion also applies Ignite to enemies within range.
+Gas Arrow
+Fire a noxious arrow at the ground, creating a cloud of flammable poisonous gas at the end of its flight. The cloud will detonate if hit by a Detonator skill or if an Ignited enemy touches it, creating a fiery explosion.
+Solar Orb
+Create a fiery Orb that periodically releases fiery pulses. Enemies that are very close to the Orb are Ignited. Flameblast can target a Solar Orb to be centred on the Orb instead of your location.
+Snap
+Consume the elemental energy from a Frozen, Shocked or Ignited enemy, creating an elemental blast that leaves behind an Infusion Remnant. The blast will spread to other enemies affected by the same Ailment, but those blasts cannot spread further. Can also be cast on a Frostbolt to create a larger cold blast.
+Explosive Spear
+Hurl a single payload Spear that pierces through enemies and lodges in terrain where it lands. The Spear will explode at the end of its Detonation Time or if Detonated. Consumes a Frenzy Charge if you have one to explode immediately, dealing more damage in a cross-shaped area and creating Ignited Ground.
+Elemental Siphon
+Dash to an enemy and nullify their Resistance. Hitting an enemy with positive Elemental Resistance will reduce their highest Elemental Resistance to 0 for a duration and triggers Infuse Weapon, granting your Spear the maximum possible Surges corresponding to the removed Resistance. If this skill doesn't remove any Resistances, its cooldown is reset. This skill cannot be Ancestrally Boosted.
+Black Powder Blitz
+Replaces your dodge roll with an explosive-assisted leap, firing off a round from your prosthetic cannon leg that Blinds and Ignites enemies in the area you escape from. The explosion will cause any Grenades in its area of effect to also explode.
+Molten Blast
+Gouge molten rock from the ground and fling it at the target. The Projectile explodes on collision, damaging enemies and scattering shrapnel in a cone behind it.
+Incendiary Shot
+Load your Crossbow with flaming bolts that fragment in flight, damaging and Igniting enemies on hit and in a small cone behind their final target. These fragments can Merge.
+Explosive Concoction
+Consume charges from your Mana Flask to throw a flask that explodes, dealing Fire Attack damage in an area. Additional smaller flasks are thrown at nearby Ignited Enemies. This damage is not based on your unarmed damage, so this is not considered an Unarmed Attack.
+Summon Infernal Hound
+Activate to summon a Reviving Infernal Hound which Ignites enemies near it.
+Ruzhan's Reckoning
+Shard Scavenger
+While active, Consuming Freeze, Shock, Ignite, or Fully Broken Armour on an enemy reloads your Crossbow, restores one cooldown use for your Grenades and grants a Buff causing Crossbow Attacks to not consume bolts for a duration. This can only occur once every few seconds.
+Herald of Ash
+While active, enemies you sufficiently Overkill with non-Herald Attacks will cause an explosion that Ignites nearby enemies based on the Overkill damage dealt.
+Spear of Solaris
+Build Glory by inflicting Freeze, Shock or Ignite on enemies. When you have maximum Glory you may call forth the Azmeri goddess Solaris, jumping backwards and throwing your Spear in the air. On landing the spear deals heavy damage in an area, then calls a divine skybeam that pulses periodically and creates expanding Ignited Ground. Modifiers to number of Projectiles fired do not apply to this skill.
+Elemental Sundering
+Plunge your Spear into the ground to emit a pulse that Consumes Freeze, Shock and Ignite on a number of nearby enemies, Allies and Corpses. The pulse itself deals no damage, but each Ailment Consumed causes an explosion of the corresponding elemental damage type.
+Oil Barrage
+Shapeshift into a Wyvern and spit Oil at enemies, creating Oil Ground where the Projectiles land. Consumes Power Charges if possible to instead Channel a sustained barrage of electrified Oil that does not create Oil Ground. Projectiles are fired in sequence, allowing multiple Projectiles to Hit the same target.
+Flame Breath
+Shapeshift into a Wyvern and take to the skies, immolating enemies with a jet of fire. Channelling ends after a short amount of time but can be prolonged by spending Rage. Consumes a Power Charge if possible to Empower the Skill, Gaining extra Lightning damage and spending Rage more slowly.
+Pinnacle of Power
+Consume all Power Charges to master the elements, gaining Elemental Damage and the ability to apply Elemental Ailments with other damage types. Can only be used while you have maximum Power Charges.
+His Winnowing Flame
+Conjure an abyssal scythe that sweeps across the targeted area, dealing Fire damage to enemies and Consuming Ignite to create pillars of flame. Cannot be Triggered.
+Siphon Elements
+While active, has a chance to create an Infusion Remnant when you Freeze, Shock or Ignite a target.
+Walking Calamity
+Build Glory by gaining Rage while already at maximum Rage. When you have maximum Glory, roar to the heavens to bring them down upon your enemies. For the duration of the Skill, meteors rain down around you and you Gain Fire damage and Rage regeneration. This Skill's effects are suppressed if you leave Bear form, but will resume if you return to Bear form before the duration expires.
+Frostflame Nova
+Unleash a wave of volatile ice that feeds on flames. While the wave doesn't deal damage, the ice latches onto Ignited enemies, refreshing the duration of their active Ignite and rapidly Freezing them but preventing them from being Ignited further until the Ignite expires.
+## Skill Gem Quality /4
+Explosive Concoction
+Throw additional Projectiles at up to (0—2) Ignited Enemies
+Herald of Ash
+An additional +(0—5)% of Overkill damage contributes to base Ignite damage
+Incinerate
+(0—20)% more Ignite duration
+Siphon Elements
++(0—2)% chance per Power to spawn a Cold Remnant on
+Freezing a target+(0—2)% chance to spawn a Fire Remnant on
+Igniting a non-Ignited target+(0—2)% chance to spawn a Lightning Remnant on
+Shocking a non-Shocked target
+## Support Gem /29
+Wildfire
+Supports any skill that Hits enemies, Spreading Ignites it inflicts to nearby enemies after a delay.
+Immolate
+Supports Attacks, granting them extra Fire damage against Ignited enemies but making them unable to Ignite enemies themselves.
+Infernal Legion I
+Supports skills which create Minions which can be damaged, causing them and enemies near them to Ignite. The damage of the Ignite is based on the Life of the supported Minion.
+Infernal Legion II
+Supports skills which create Minions which can be damaged, causing them and enemies near them to Ignite. The damage of the Ignite is based on the Life of the supported Minion.
+Infernal Legion III
+Supports skills which create Minions which can be damaged, causing them and enemies near them to Ignite. The damage of the Ignite is based on the Life of the supported Minion.
+Ignite I
+Supports any skill that Hits enemies, making it more likely to Ignite.
+Ignite II
+Supports any skill that Hits enemies, making it more likely to Ignite.
+Ignite III
+Supports any skill that Hits enemies, making it more likely to Ignite and causing inflicted Ignites to deal their damage more quickly.
+Searing Flame I
+Supports any skill that Hits enemies, causing inflicted Ignites to deal more damage but its Hits to deal less damage.
+Searing Flame II
+Supports any skill that Hits enemies, causing inflicted Ignites to deal more damage but its Hits to deal less damage.
+Eternal Flame I
+Supports any skill that Hits enemies, causing its Ignites to be inflicted less often but last longer.
+Eternal Flame II
+Supports any skill that Hits enemies, causing its Ignites to last longer.
+Eternal Flame III
+Supports any skill that Hits enemies, causing it to refresh Ignites on Critical Hit.
+Frostfire
+Supports any skill that Hits enemies, causing it to Consume Freeze on Igniting a Frozen enemy to boost the effect of the Ignite. Cannot support skills that Consume Freeze or Ignite.
+Stormfire
+Supports any skill that Hits enemies. Enemies Shocked by Supported Skills take a percentage of damage from Ignite as Lightning damage as well as Fire damage.
+Elemental Discharge
+Supports any Spell that Hits enemies, causing it to Consume Elemental Ailments on hit to trigger an Elemental Discharge. Cannot support the skills of Minions or skills which already Consume Elemental Ailments.
+Fiery Death
+Supports any skill that Hits enemies, causing enemies it Ignites to have a chance to explode on death.
+Burning Inscription
+Flamepierce
+Supports Skills which can fire Projectiles. Initial Projectile created by Supported Skills will always Pierce Ignited Enemies, but Supported Skills cannot inflict Ignite themselves.
+Syzygy
+Supports Slam Skills you use yourself. Hits from Supported Skills are considered Crushing Blows against Enemies which are both Ignited and Fully Armour Broken. Hits with Supported Skills that Heavily Stun Ignited and Fully Armour Broken Enemies will Intimidate them.
+Cool Headed
+Supports Persistent Buff Skills, causing Ignite applied to you to last for a shorter duration while the Supported Skill is active.
+Volcanic Eruption
+Supports Melee Strike Skills you use yourself. Supported Skills trigger Volcanic Eruption on Hit against Ignited Enemies.
+Flame Pillar
+Supports any Skill you use yourself which can cause Damaging Hits. Supported Skills Consume Ignite on Hit to create pillars of flame, but cannot themselves inflict Ignite. Cannot Support Skills which already Consume Ignite, and does not modify the Skills of Minions.
+Xoph's Pyre
+Supports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Contribute to Ignites.
+Arbiter's Ignition
+Supports Fire Spell Skills causing you to gain Elemental Archon when Igniting with them.
+Fan The Flames
+Supports Wind Skills which Hit enemies. Hits with Supported Skills against Ignited enemies Trigger a fiery explosion, dealing damage to that enemy and enemies in a cone behind them.
+Fan The Flames II
+Supports Wind Skills which Hit enemies. Hits with Supported Skills against Ignited enemies Trigger a fiery explosion, dealing damage to that enemy and enemies in a cone behind them. The explosion Spreads the initial enemy's Ignite to other enemies Hit.
+Catha's Brilliance
+Supports skills which create Companions, causing enemies near them to be Blinded and Ignited. The damage of the Ignite is based on the Life of the supported Minion.
+Scouring Flame
+Supports any skill that Hits enemies, causing inflicted Ignites to deal more damage but the skill to gain a Runic Ward cost.
+## Item mods /8
+Name | Level | Pre/Suf | Description | Weight
+of Damping | 21 | Suffix | (36—40)% reduced Ignite Duration on you Elemental Fire Ailment | body_armour 1
+default 0
+of Quashing | 37 | Suffix | (41—45)% reduced Ignite Duration on you Elemental Fire Ailment | body_armour 1
+default 0
+of Quelling | 50 | Suffix | (46—50)% reduced Ignite Duration on you Elemental Fire Ailment | body_armour 1
+default 0
+of Quenching | 64 | Suffix | (51—55)% reduced Ignite Duration on you Elemental Fire Ailment | body_armour 1
+default 0
+of Dousing | 76 | Suffix | (56—60)% reduced Ignite Duration on you Elemental Fire Ailment | body_armour 1
+default 0
+| 1 | Unique | (45—65)% increased Ignite Magnitude Damage Elemental Fire Ailment | wand 1
+staff 1
+default 0
+Katla's | 45 | Prefix | (20—34)% increased Ignite Magnitude Damage Elemental Fire Ailment | decay 1
+default 0
+Katla's | 75 | Prefix | (35—50)% increased Ignite Magnitude Damage Elemental Fire Ailment | decay 1
+default 0
+## Monsters mods /16
+Name | Level | Pre/Suf | Description | Weight
+of Ignition | 12 | Suffix | Hits always Ignite
+All Damage from Hits Contributes to Flammability and Ignite Magnitudes | fire_affinity 1
+default 1
+| 1 | Unique | 100% increased chance to Shock
+active skill ignite effect +% final [33] |
+| 1 | Unique | base chance to ignite % [100] Elemental Fire Ailment |
+| 1 | Unique | base chance to ignite % [50] Elemental Fire Ailment |
+| 1 | Unique | 100% chance to Avoid being Ignited Elemental Fire Ailment |
+| 1 | Unique | 100% chance to Avoid being Chilled
+100% chance to Avoid being Frozen
+100% chance to Avoid being Ignited
+Unaffected by Shock Elemental Fire Cold Lightning Ailment |
+| 1 | Unique | 100% chance to Avoid being Ignited Elemental Fire Cold Lightning Ailment |
+Arsonist's Touch | 1 | Torment | +25% to Fire Resistance
+Gain 25% of Physical Damage as Extra Fire Damage
+base chance to ignite % [10] Damage Physical Elemental Fire Resistance Ailment | default 1
+Arsonist's Grip | 1 | Torment | +40% to Fire Resistance
+Gain 60% of Physical Damage as Extra Fire Damage
+base chance to ignite % [25] Damage Physical Elemental Fire Resistance Ailment | default 1
+| 1 | Unique | ignite art variation [1] |
+| 1 | Unique | ignite art variation [2] |
+| 1 | Unique | base chance to ignite % [25] Elemental Fire Ailment |
+Three Hands Talisman | 1 | Talisman | 50% chance to Freeze
+50% chance to Shock
+Gain 30% of Physical Damage as Extra Damage of a random Element
+base chance to ignite % [50] Damage Physical Elemental Fire Cold Lightning Ailment |
+| 1 | Unique | self bleed duration +% final [-50]
+self ignite duration +% final [-50]
+self poison duration +% final [-50] Physical Elemental Fire Chaos Attack Ailment |
+| 1 | Unique | Gain 50% of Physical Damage as Extra Fire Damage
+All Damage from Hits Contributes to Flammability and Ignite Magnitudes
+base chance to ignite % [100] Damage Physical Elemental Fire Ailment |
+| 1 | Unique | 50% chance to Avoid being Chilled
+50% chance to Avoid being Frozen
+50% chance to Avoid being Ignited
+50% chance to Avoid being Shocked
+50% chance to Avoid being Poisoned
+50% chance to Avoid Bleeding Ailment |
+## Map mods /15
+Name | Level | Pre/Suf | Description | Weight
+of Flames | 1 | Suffix | Area has patches of Ignited Ground
+Monsters have 15% more Effectiveness
+15% more Waystones found in Area
+ground fire art variation [1033]
+map ground effect patches per 100 tiles [4]
+map ground effect radius [20] | map_key_low 1
+default 0
+Flaming | 1 | Suffix | Area has patches of Ignited Ground
+Monsters have 15% more Effectiveness
+15% more Waystones found in Area
+ground fire art variation [1033]
+map ground effect patches per 100 tiles [5]
+map ground effect radius [20] | map_key_medium 1
+default 0
+Flaming | 1 | Suffix | Area has patches of Ignited Ground
+Monsters have 15% more Effectiveness
+15% more Waystones found in Area
+ground fire art variation [1033]
+map ground effect patches per 100 tiles [6]
+map ground effect radius [20] | map_key_high 1
+default 0
+Flaming | 1 | Suffix | Area has patches of Ignited Ground
+Monsters have 15% more Effectiveness
+15% more Waystones found in Area
+ground fire art variation [1033]
+map ground effect patches per 100 tiles [7]
+map ground effect radius [20] | map_key_highest 1
+default 0
+Conflagrating | 69 | Unique | Found Items have (1—3)% chance to drop Corrupted in Area
+Area contains 2 additional packs of Corrupted Vaal Monsters
+All Monster Damage from Hits always Ignites
+map item drop quantity +% [15] Elemental Fire Ailment | secret_area 1
+default 0
+of Flames | 1 | Unique | Area has patches of Ignited Ground
+6% increased Rarity of Items found
+4% increased Pack Size
+map ground effect patches per 100 tiles [20]
+map ground effect radius [14]
+map item drop quantity +% [10] Damage Elemental Fire | low_tier_map 1
+expedition_logbook 0
+primordial_map 0
+default 0
+of Flames | 1 | Unique | Area has patches of Ignited Ground
+6% increased Rarity of Items found
+4% increased Pack Size
+map ground effect patches per 100 tiles [16]
+map ground effect radius [12]
+map item drop quantity +% [10] Damage Elemental Fire | top_tier_map 0
+expedition_logbook 1
+default 0
+of Flames | 68 | Unique | Area has patches of Ignited Ground
+6% increased Rarity of Items found
+4% increased Pack Size
+map ground effect patches per 100 tiles [20]
+map ground effect radius [14]
+map item drop quantity +% [10] Damage Elemental Fire | top_tier_map 0
+expedition_logbook 1
+default 0
+of Flames | 1 | Unique | Area has patches of Ignited Ground
+6% increased Rarity of Items found
+4% increased Pack Size
+map ground effect patches per 100 tiles [24]
+map ground effect radius [16]
+map item drop quantity +% [10] Damage Elemental Fire | mid_tier_map 1
+expedition_logbook 0
+primordial_map 0
+default 0
+of Flames | 73 | Unique | Area has patches of Ignited Ground
+6% increased Rarity of Items found
+4% increased Pack Size
+map ground effect patches per 100 tiles [24]
+map ground effect radius [16]
+map item drop quantity +% [10] Damage Elemental Fire | top_tier_map 0
+expedition_logbook 1
+default 0
+of Flames | 1 | Unique | Area has patches of Ignited Ground
+6% increased Rarity of Items found
+4% increased Pack Size
+map ground effect patches per 100 tiles [28]
+map ground effect radius [18]
+map item drop quantity +% [10] Damage Elemental Fire | top_tier_map 1
+maven_map 0
+expedition_logbook 0
+primordial_map 0
+default 0
+of Flames | 1 | Unique | Area has patches of Ignited Ground
+6% increased Rarity of Items found
+map ground effect patches per 100 tiles [28]
+map ground effect radius [18]
+map item drop quantity +% [10] Damage Elemental Fire | top_tier_map 0
+maven_map 1
+primordial_map 1
+default 0
+of Flames | 78 | Unique | Area has patches of Ignited Ground
+6% increased Rarity of Items found
+4% increased Pack Size
+map ground effect patches per 100 tiles [28]
+map ground effect radius [18]
+map item drop quantity +% [10] Damage Elemental Fire | top_tier_map 0
+expedition_logbook 1
+default 0
+Conflagrating | 1 | Unique | All Monster Damage from Hits always Ignites
+6% increased Rarity of Items found
+4% increased Pack Size
+map item drop quantity +% [10] Elemental Fire Ailment | secret_area 0
+unique_map 0
+maven_map 0
+expedition_logbook 0
+primordial_map 0
+default 1
+Conflagrating | 1 | Unique | All Monster Damage from Hits always Ignites
+6% increased Rarity of Items found
+map item drop quantity +% [10] Elemental Fire Ailment | secret_area 0
+unique_map 0
+maven_map 1
+primordial_map 1
+default 0
+## Delve Area mods /3
+Name | Level | Pre/Suf | Description | Weight
+| 52 | DelveArea | Area has patches of Ignited Ground
+10% increased Quantity of Items found in this Area
+6% increased Rarity of Items found in this Area
+4% increased Pack size
+map ground effect patches per 100 tiles [24]
+map ground effect radius [16] Damage Elemental Fire | default 1
+| 173 | DelveArea | Area has patches of Ignited Ground
+10% increased Quantity of Items found in this Area
+6% increased Rarity of Items found in this Area
+4% increased Pack size
+map ground effect patches per 100 tiles [28]
+map ground effect radius [18] Damage Elemental Fire | default 1
+| 92 | DelveArea | All Monster Damage from Hits always Ignites
+10% increased Quantity of Items found in this Area
+6% increased Rarity of Items found in this Area
+4% increased Pack size Elemental Fire Ailment | default 1
+## Heist Area mods /5
+Name | Level | Pre/Suf | Description | Weight
+Conflagrating | 46 | Prefix | All Monster Damage from Hits always Ignites
+heist contract alert level +% final [-4]
+heist contract lockdown timer +% [4]
+heist monster spawner alive limit +% [4]
+map item drop quantity +% [10]
+map item drop rarity +% [6] Elemental Fire Ailment | default 1
+of Flames | 46 | Suffix | Area has patches of Ignited Ground
+heist contract alert level +% final [-4]
+heist contract lockdown timer +% [4]
+heist monster spawner alive limit +% [4]
+map ground effect patches per 100 tiles [16]
+map ground effect radius [12]
+map item drop quantity +% [10]
+map item drop rarity +% [6] Damage Elemental Fire | default 1
+of Flames | 68 | Suffix | Area has patches of Ignited Ground
+heist contract alert level +% final [-4]
+heist contract lockdown timer +% [4]
+heist monster spawner alive limit +% [4]
+map ground effect patches per 100 tiles [20]
+map ground effect radius [14]
+map item drop quantity +% [10]
+map item drop rarity +% [6] Damage Elemental Fire | default 1
+of Flames | 73 | Suffix | Area has patches of Ignited Ground
+heist contract alert level +% final [-4]
+heist contract lockdown timer +% [4]
+heist monster spawner alive limit +% [4]
+map ground effect patches per 100 tiles [24]
+map ground effect radius [16]
+map item drop quantity +% [10]
+map item drop rarity +% [6] Damage Elemental Fire | default 1
+of Flames | 78 | Suffix | Area has patches of Ignited Ground
+heist contract alert level +% final [-4]
+heist contract lockdown timer +% [4]
+heist monster spawner alive limit +% [4]
+map ground effect patches per 100 tiles [28]
+map ground effect radius [18]
+map item drop quantity +% [10]
+map item drop rarity +% [6] Damage Elemental Fire | default 1
+## Misc mods /14
+Name | Level | Domain | Pre/Suf | Description | Weight
+| 1 | Flask | Unique | Used when you become Ignited |
+| 1 | Strongbox | Suffix | strongbox construct has monsterignitechanceincrease1 [1] | strongbox_robot_rare_guard 1
+default 0
+of Suffering | 1 | Jewel | Suffix | (5—10)% increased Duration of Ignite, Shock and Chill on Enemies Elemental Fire Cold Lightning Ailment | dexjewel 1
+default 0
+Burning | 1 | Jewel | Prefix | (5—15)% increased Ignite Magnitude Damage Elemental Fire Ailment | strjewel 1
+intjewel 1
+default 0
+of Suffering | 1 | Jewel | Suffix | Notable Passive Skills in Radius also grant (3—5)% increased Duration of Ignite, Shock and Chill on Enemies Elemental Fire Cold Lightning Ailment | dex_radius_jewel 1
+default 0
+Burning | 1 | Jewel | Prefix | Notable Passive Skills in Radius also grant (3—7)% increased Ignite Magnitude Damage Elemental Fire Ailment | str_radius_jewel 1
+int_radius_jewel 1
+default 0
+| 1 | Jewel | Unique | Small Passive Skills in Radius also grant (4—6)% reduced Ignite Duration on you Elemental Fire Ailment |
+| 1 | Jewel | Unique | base chance to ignite % [2] Elemental Fire Ailment |
+of the Flameruler | 1 | Jewel | Unique | (30—35)% reduced Ignite Duration on you Elemental Fire Ailment | default 1
+of Burning | 1 | Jewel | Unique | (6—8)% increased Ignite Duration on Enemies
+base chance to ignite % [3,5] Elemental Fire Ailment | not_str 1
+default 1
+| 1 | Jewel | Unique | (10—20)% increased Movement Speed while Ignited Speed |
+of Amanamu | 65 | Abyss | Suffix | (20—30)% reduced Ignite Duration on you amanamu Elemental Fire Ailment | boots 1
+belt 1
+default 0
+amanamu_mod 1
+Amanamu's | 65 | Abyss | Prefix | (20—30)% increased Magnitude of Ignite if you've consumed an Endurance Charge Recently amanamu Ailment | ring 1
+default 0
+amanamu_mod 1
+Amanamu's | 65 | Abyss | Prefix | (86—99)% increased Fire Damage
+(14—23)% increased Ignite Magnitude amanamu Elemental Fire Ailment | warstaff 1
+default 0
+amanamu_mod 1
+## Item /7
+Dousing CharmLasts 3 Second
+Consumes 30 of 40 Charges on use
+Currently has 40 Charges
+Grants Immunity to Ignite
+Requires: Level 32
+Used when you become Ignited
+Runeforged Lace HoodEvasion Rating: 90
+Runic Ward: 72
+Requires: Level 38, 54 Dex
+(30—50)% increased Ignite Magnitude
+Runemastered Gothic QuarterstaffFire Damage: 118-196
+Critical Hit Chance: 12%
+Attacks per Second: 1.4
+Weapon Range: 1.4
+Requires: Level 55, 76 Dex, 31 Int
+local weapon implicit hidden % base damage is fire [100]
+Ignites you inflict deal Damage (30—40)% faster
+Thane Myrk's Rune of SummerStack Size: 1 / 10
+Limited to: 1
+Requires: Level 50
+Martial Weapon: Adds 23 to 34 Fire Damage to Attacks against Ignited Enemies
+Bonded:
+Martial Weapon: +2% to Maximum Fire Resistance
+Soul Core of PuhuarteStack Size: 1 / 10
+Limited to: 1
+Martial Weapon: 40% increased Ignite Magnitude
+Gloves: +2% to Maximum Fire Resistance
+The Runefather's AlloyStack Size: 1 / 10
+Removes a random modifier and augments a Rare item with a new guaranteed modifier
+Mace: (60—75)% chance for Skills to retain 40% of Glory on use
+Quarterstaff: Tempest Bells are destroyed after an additional (4—5) Hits
+Spear: +(8—10) to Weapon Range
+Talisman: Lightning Damage from Hits also Contributes to Flammability and Ignite Magnitudes
+Legacy of AshrendLimited to: 1 Aldur's Legacy
+Requires: Level 65
+Body Armours: Cannot be Ignited, -10 Physical Damage taken from Attack Hits
+Bonded:
+Body Armours: +35% to Fire Resistance
+## Unique /21
+Amulets Body Armours Boots Bows Charms Gloves Helmets Quivers Rings Spears Staves
+Cloak of Flame Silk Robe
+Body Armours
+Requires: Level 22, 37 Int
++(30—50) to maximum Energy Shield
++(30—50)% to Fire Resistance
+(30—50)% reduced Ignite Duration on you
+50% of Physical Damage taken as Fire Damage
+25 to 35 Fire Thorns damage
+The Searing Touch Pyrophyte Staff
+Staves
+Requires: Level 16, 31 Int
+Grants Skill: Solar Orb
+(80—120)% increased Fire Damage
+(10—20)% increased Cast Speed
+100% increased Flammability Magnitude
+100% increased Ignite Magnitude
+Ignites you inflict spread to other Enemies that stay within 1.5 metres for 1 second
+Radiant Grief Lace Hood
+Helmets
+Quality: +20%
+Evasion Rating: (181-201)
+Requires: Level 16, 25 Dex
+Grants Skill: Level 19 Radiance
+(80—100)% increased Evasion Rating
++45 to maximum Life
++(15—25)% to Fire Resistance
+30% increased Light Radius
+Increases and Reductions to Light Radius also apply to Ignite Magnitude
+Yoke of Suffering Bloodstone Amulet
+Amulets
+Requires: Level 18
++(30—40) to maximum Life
++(10—15)% to all Elemental Resistances
+(15—30)% increased Elemental Damage
+Enemies take (15—20)% increased Damage for each Elemental Ailment type among
+your Ailments on them
+(30—40)% reduced Duration of Ignite, Shock and Chill on Enemies
+Fireflower Solar Amulet
+Amulets
+Requires: Level 52
++(10—15) to Spirit
+(10—15)% increased Rarity of Items found
++(1—4) to Level of all Fire Skills
+(30—40)% increased Mana Regeneration Rate
+Take 100 Fire Damage when you Ignite an Enemy
+Ashrend Pathfinder Coat
+Body Armours
+Requires: Level 11, 21 Dex
++(40—60) to maximum Life
++(10—20) to Strength
++(30—40)% to Fire Resistance
+Cannot be Ignited
+-10 Physical Damage taken from Attack Hits
+Birth of Fury Stone Greaves
+Boots
+Requires: Level 33, 45 Str
+20% increased Movement Speed
++(40—60) to maximum Life
++(20—30)% to Fire Resistance
+Drop Ignited Ground while moving, which lasts 8 seconds and Ignites as though dealing Fire Damage equal to 10% of your maximum Life
+Shackles of the Wretched Aged Cuffs
+Gloves
+Requires: Level 16, 13 Str, 13 Int
+(30—50)% increased Armour and Energy Shield
+You cannot be Chilled for 6 seconds after being Chilled
+You cannot be Frozen for 6 seconds after being Frozen
+You cannot be Ignited for 6 seconds after being Ignited
+You cannot be Shocked for 6 seconds after being Shocked
+Curses you inflict are reflected back to you
+The Three Dragons Solid Mask
+Helmets
+Requires: Level 45, 36 Dex, 36 Int
+(40—60)% increased Evasion and Energy Shield
++(10—20)% to all Elemental Resistances
+Fire Damage from Hits Contributes to Shock Chance instead of Flammability and Ignite Magnitudes
+Cold Damage from Hits Contributes to Flammability and Ignite Magnitudes instead of Chill Magnitude or Freeze Buildup
+Lightning Damage from Hits Contributes to Freeze Buildup instead of Shock Chance
+Bronzebeard Horned Crown
+Helmets
+Requires: Level 10, 10 Str, 10 Int
+10% reduced Movement Speed
+(50—100)% increased Armour and Energy Shield
++100 to maximum Life
+(35—50)% reduced Effect of Chill on you
+(35—50)% reduced Magnitude of Ignite on you
+(35—50)% reduced effect of Shock on you
+Blackgleam Fire Quiver
+Quivers
+Requires: Level 8
+Adds 3 to 5 Fire damage to Attacks
+Adds (3—5) to (6—9) Fire damage to Attacks
+Attacks Gain (5—10)% of Damage as Extra Fire Damage
++(30—50) to maximum Mana
+50% increased Flammability Magnitude
+Projectiles Pierce all Ignited enemies
+Cracklecreep Ruby Ring
+Rings
+Requires: Level 8
++(20—30)% to Fire Resistance
+(20—30)% increased Fire Damage
+(3.1—6) Life Regeneration per second
+(20—30)% increased Mana Regeneration Rate
+Ignites you inflict spread to other Enemies that stay within 1.5 metres for 1 second
+The Mutable Star Cleric Vestments
+Body Armours
+Requires: Level 45, 41 Str, 41 Int
+(100—150)% increased Armour and Energy Shield
+(50—100)% increased Energy Shield Recharge Rate
+(25—35) Life Regeneration per second
+(30—50)% reduced Ignite Duration on you
+Defend against Hits as though you had 1% more Armour per 1% current Energy Shield
+(30—50)% reduced Duration of Bleeding on You
+Blackflame Amethyst Ring
+Rings
+Requires: Level 20
++(7—13)% to Chaos Resistance
+(15—30)% increased Mana Regeneration Rate
+Ignite you inflict deals Chaos Damage instead of Fire Damage
+(80—100)% increased Ignite Magnitude
+(60—75)% reduced Ignite Duration on Enemies
+Withered you inflict also increases Fire Damage taken
+Withered does not expire on Enemies Ignited by you
+use unique blackflame ignite effect [1]
+Saitha's Spear Barbed Spear
+Spears
+Requires: Level 33, 20 Str, 47 Dex
+Grants Skill: Spear Throw
+Bleeding you inflict deals Damage (10—20)% faster
+Adds (14—26) to (27—32) Physical Damage
+Adds (33—41) to (47—53) Fire Damage
+(15—25)% chance to cause Bleeding on Hit
+Aggravating any Bleeding with this Weapon also Aggravates all Ignites on the target
+(25—40)% chance to Aggravate Bleeding on Hit
+Beira's Anguish Dousing Charm
+Charms
+Requires: Level 32
+Used when you become Ignited
+(20—25)% Chance to gain a Charge when you kill an enemy
+Creates Ignited Ground for 4 seconds when used, Igniting enemies as though dealing Fire damage equal to 500% of your maximum Life
+Berek's Pass Two-Stone Ring
+Rings
+Requires: Level 42
++(12—16)% to Fire and Cold Resistances
++(10—20) to Strength and Intelligence
++(10—20)% to Fire and Cold Resistances
+Regenerate (1—2)% of maximum Life per second while Ignited
+Wind Skills which can be boosted by Elemental Ground Surfaces count
+as being boosted by Chilled Ground
+Berek's Respite Two-Stone Ring
+Rings
+Requires: Level 42
++(12—16)% to Fire and Lightning Resistances
++(10—20) to Strength and Dexterity
++(10—20)% to Fire and Lightning Resistances
+(15—25)% increased Critical Damage Bonus while Shocked
+Wind Skills which can be boosted by Elemental Ground Surfaces count
+as being boosted by Ignited Ground
+The Taming Prismatic Ring
+Rings
+Requires: Level 42
++(7—10)% to all Elemental Resistances
++(10—20)% to all Elemental Resistances
+(10—20)% increased Damage for each type of Elemental Ailment on Enemy
+Wind Skills which can be boosted by Elemental Ground Surfaces can be boosted by multiple Elemental Ground Surfaces
+Wind Skills which can be boosted by Elemental Ground Surfaces count
+as being boosted by Ignited, Shocked, and Chilled Ground
+Fairgraves' Curse Artillery Bow
+Bows
+Requires: Level 45, 80 Dex
+Grants Skill: Level 11 Phantasmal Arrow
+50% reduced Projectile Range
+Adds (76—98) to (126—193) Fire Damage
+(30—50)% increased Flammability Magnitude
+(10—20)% increased Ignite Magnitude
+30% reduced Life Recovery rate
+-30 Physical Damage taken from Hits
+Attack Hits inflict Spectral Fire for 8 seconds
+Periphery Heartwood Shortbow
+Bows
+Requires: Level 67, 134 Dex
+Grants Skill: Level 16 Azmerian Swarms
+Adds (48—59) to (75—97) Fire Damage
+Adds (35—53) to (65—80) Cold Damage
+Adds (1—8) to (123—152) Lightning Damage
+(8—14)% increased Attack Speed
+Elemental Damage from Hits Contributes to Flammability, Ignite, and Chill Magnitudes, Freeze Buildup, and Shock Chance
+## Passive /29
+Crystallised Immunities
+Liquid Emotions: Isolation, Isolation, Suffering
+Immune to Chill if a majority of your Socketed Support Gems are Blue
+Immune to Ignite if a majority of your Socketed Support Gems are Red
+Immune to Shock if a majority of your Socketed Support Gems are Green
+Heatproof
+Liquid Emotions: Disgust, Disgust, Greed
+10% increased Armour
++30% of Armour also applies to Fire Damage
+30% reduced Magnitude of Ignite on you
+Fan the Flames
+Liquid Emotions: Suffering, Paranoia, Despair
+25% reduced Ignite Duration on you
+40% increased Elemental Ailment Threshold
+Molten Carapace
+Liquid Emotions: Guilt, Disgust, Suffering
+50% increased Armour while Ignited
++2% to Maximum Fire Resistance while Ignited
+50% increased Fire Damage while Ignited
+One With Flame
+Liquid Emotions: Greed, Greed, Isolation
+50% reduced Magnitude of Ignite on you
+Melting Flames
+Liquid Emotions: Fear, Paranoia, Paranoia
+Enemies Ignited by you permanently take 1% increased Fire Damage for each second they have ever been Ignited by you, up to a maximum of 10%
+Self Immolation
+Liquid Emotions: Suffering, Despair, Fear
+Ignites you cause are reflected back to you
+40% reduced Magnitude of Ignite on you
+Immolation
+Liquid Emotions: Ire, Despair, Disgust
+25% increased Ignite Magnitude
++10 to Strength
+Slow Burn
+Liquid Emotions: Guilt, Suffering, Paranoia
+20% increased Ignite Magnitude
+20% increased Ignite Duration on Enemies
+Firestarter
+Liquid Emotions: Greed, Isolation, Guilt
+80% increased Flammability Magnitude
+Enemies Ignited by you have -5% to Fire Resistance
+Burnout
+Liquid Emotions: Isolation, Greed, Paranoia
+Ignites you inflict deal Damage 15% faster
+Extinguishing Exhalation
+Liquid Emotions: Suffering, Despair, Paranoia
+Remove Ignite when you Warcry
+Total Incineration
+Liquid Emotions: Guilt, Isolation, Suffering
+10% increased Ignite Duration on Enemies
+25% increased Damage with Hits against Ignited Enemies
+Burning Nature
+Liquid Emotions: Greed, Isolation, Greed
+25% increased Fire Damage
+15% increased Ignite Duration on Enemies
+Sigil of Fire
+Liquid Emotions: Suffering, Guilt, Ire
+30% increased Damage with Hits against Ignited Enemies
+Burn Away
+Liquid Emotions: Fear, Disgust, Disgust
+15% increased Fire Damage
+10% increased Ignite Magnitude
+Damage Penetrates 10% Fire Resistance
+Echoing Flames
+Liquid Emotions: Guilt, Suffering, Disgust
+30% increased Elemental Damage if you've Ignited an Enemy Recently
+Fulmination
+Liquid Emotions: Suffering, Suffering, Greed
+80% increased Flammability Magnitude
+40% increased Damage with Hits against Ignited Enemies
+Dread Engineer's Concoction
+Liquid Emotions: Suffering, Greed, Guilt
+35% increased Magnitude of Ignite against Poisoned enemies
+Engineered Blaze
+Liquid Emotions: Ire, Despair, Isolation
+4% increased Area of Effect for Attacks per Enemy you've Ignited in the last 8 seconds, up to 40%
+Arsonist
+Liquid Emotions: Isolation, Greed, Despair
+Ignites you inflict deal Damage 18% faster
+Searing Heat
+Liquid Emotions: Despair, Suffering, Disgust
+100% increased Flammability Magnitude
+Ignites you inflict deal Damage 10% faster
+Flamekeeper
+Liquid Emotions: Guilt, Ire, Ire
+20% increased Fire Damage
+15% increased Ignite Magnitude
+30% reduced Magnitude of Ignite on you
+Pyromancer
+Liquid Emotions: Guilt, Guilt, Guilt
+20% increased Fire Damage
+10% increased Cast Speed while Ignited
+5% reduced Movement Speed Penalty from using Fire Skills while moving
+Exploit
+Liquid Emotions: Disgust, Envy, Isolation
+25% increased Damage with Hits against Enemies affected by Elemental Ailments
+15% increased Duration of Ignite, Shock and Chill on Enemies
+Flamewalker
+Liquid Emotions: Suffering, Fear, Greed
+40% reduced Magnitude of Ignite on you
+Gain 15% of Damage as Extra Fire Damage while on Ignited Ground
+Flesh Withstands
+30% increased Mana Regeneration Rate while Shocked
++500 to Armour while Frozen
+21% increased Stun Threshold
+21% increased Elemental Ailment Threshold
+30% increased Life Regeneration rate while Ignited
+Requires The Unseen Path
+Blackflame Covenant
+Fire Spells Convert 100% of Fire Damage to Chaos Damage
+Chaos Damage from Fire Spells Contributes to Flammability and Ignite Magnitudes
+Ignite inflicted with Fire Spells deals Chaos Damage instead of Fire Damage
+Desert's Scorn
+Liquid Emotions: Contempt, Fear, Suffering
+Enemies standing on Chilled Ground take 25% increased Fire Damage
+Enemies standing on Ignited Ground take 25% increased Cold Damage
+## Ascendancy Passive /2
+Bringer of Flame
+Ascendancy: Infernalist
+Character: Witch
+All Damage from you and Allies in your Presence
+contributes to Flammability and Ignite Magnitudes
+Grinning Immolation
+Ascendancy: Infernalist
+Character: Witch
+Become Ignited when you deal a Critical Hit, taking 15% of your maximum Life and Energy Shield as Fire Damage per second
+50% more Critical Damage Bonus
+## Timeless Jewel Passive /2
+Ignite Chance
+base chance to ignite % [3,6]
+Stormtossed Voyager
++2% to Maximum Lightning Resistance
+10% reduced Ignite Duration on you
+## Timeless Jewel Passive Additions /2
+Faction | Category | Show Full Descriptions | Code
+Vaal | Notable
+| base chance to ignite % [3,6] | vaal_small_chance_to_ignite
+Karui | Notable
+| Ignites you inflict deal Damage 10% faster | karui_notable_add_faster_burn
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

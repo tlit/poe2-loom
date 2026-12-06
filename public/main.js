@@ -5,6 +5,7 @@ import { initFlow } from './flow.js';
 import { initTree } from './tree.js';
 import { initChat } from './chat.js';
 import { initRange } from './range.js';
+import { initCodex, loadCodex } from './codex.js';
 
 async function loadBoard() { state.board = await api('/api/board'); $('#build-name').value = state.board.name || ''; emit('board'); }
 async function loadAnalysis() {
@@ -51,6 +52,7 @@ function connect() {
     else if (m.type === 'board') { if (m.origin !== clientId) loadBoard(); }
     else if (m.type === 'analysis') loadAnalysis();
     else if (m.type === 'trees') emit('trees-changed');
+    else if (m.type === 'codex') loadCodex();
     else if (m.type === 'run') onRun(m);
   };
 }
@@ -79,6 +81,7 @@ async function boot() {
   await Promise.all([initTree(), initChat()]);
   paintRun(); emit('run');
   connect();
+  initCodex();
 }
 
 boot().catch((e) => { console.error(e); toast(`Loom failed to start: ${e.message}`, 'bad'); });

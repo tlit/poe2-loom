@@ -33,8 +33,17 @@ Every claim you make belongs to one era. Keep them apart, and say which one you 
 - Before launch, snapshot the build's skills and uniques (`node tools/poe2db.mjs snap "Name" ...`). After
   launch, snapshot again and `diff` to show exactly what changed.
 
+## The Codex: poe2db links and hover cards
+`data/codex.json` holds a tooltip card for every skill, support, unique and mechanic snapshotted with
+`node tools/poe2db.mjs snap "Name" ...` (list with `codex`). Loom turns every mention of a Codex name, in
+chat, the Flow view and its panels, into a link to the poe2db page with the card on hover.
+- Write Codex names exactly as in game ("Flame Breath", "Burgeon II"); in Loom do not add your own links.
+- Outside Loom (editor, terminal) write the first mention as a markdown link to the entry's `url`.
+- Before you mention a skill, support or unique that is not in the Codex, snapshot it. Use the
+  `codex-snapshot` skill to sweep the whole build, and run `snap --all` once 1.0 is live.
+
 ## Lookup tools
-- `node tools/poe2db.mjs status | page "Name" [--grep x] | v1 --grep x | patch 0.5.5 | snap ... | diff "Name"`
+- `node tools/poe2db.mjs status | page "Name" [--grep x] | v1 --grep x | patch 0.5.5 | snap ... | snap --all | codex | forget "Name" | diff "Name"`
 - `node tools/poeninja.mjs leagues | meta [league] | link [league] --class X --skills "A,B" --sort dps`.
   Use the `ninja-meta` skill for anything about what other players run. poe.ninja's build search is
   protected by bot verification: never try to get round it; produce a link and ask for screenshots.
@@ -58,6 +67,7 @@ asked to set the sandbox up from the build, read radii off the cards or poe2db (
 - `data/analysis.json`: what the Flow view draws. Schema is in `lib/prompts.mjs` (nodes, edges, keywords,
   avoid, gaps, changes, next, questions). Editing this file updates the open page at once, so you can revise
   the chart directly when the player asks for a tweak.
+- `data/codex.json` and `data/codex-icons/`: the Codex (see above). Written by `tools/poe2db.mjs`; the page reloads it live.
 - `data/trees/*.json`: imported passive trees in the `loom-tree/1` shape (see `lib/tree.mjs`).
 - `data/chat.json`: the Counsel thread.
 
@@ -66,7 +76,7 @@ Zero-dependency Node server plus a no-build page.
 - `server.mjs`: static files, board/upload/tree APIs, SSE live events, and the bridge that runs `claude -p`
   for Analyse and Counsel. `lib/prompts.mjs` holds both prompts. `lib/tree.mjs` normalises tree data.
 - `public/`: `index.html`, `style.css`, `core.js` (state, bus, helpers), `board.js`, `flow.js`, `tree.js`,
-  `chat.js`, `range.js`, `main.js`.
+  `chat.js`, `range.js`, `codex.js` (auto-links and hover cards), `main.js`.
 - Saving any file in `public/` reloads the open page automatically. Changes to `server.mjs` or `lib/` need a
   restart: tell the player to close and rerun `start.cmd` (you cannot restart it from the Counsel chat).
 - Keep it dependency-free and keep the look: dark stone, bronze and gold trim, serif small caps for headings,
