@@ -3,6 +3,8 @@
 A board for stitching a Path of Exile 2 build together across the 1.0 launch, with an AI analyst (Claude Code,
 Codex, or any chat site by copy and paste).
 
+![The Flow view: how the build's gear, skills and mechanics feed each other](docs/screenshots/flow.webp)
+
 ## Run it
 Double-click `start.cmd`, or run `node server.mjs --open`. It serves http://localhost:4712.
 Needs Node 20+. No install step and no dependencies.
@@ -38,16 +40,39 @@ Loom is a fan-made tool, not affiliated with or endorsed by Grinding Gear Games.
   screenshots in, or hover a zone and press Ctrl+V. Drag cards around and between zones, resize from the
   corner, double-click an image to enlarge, double-click empty space for a note. Click a card's chips to say
   what it is and, in 1.0, how sure it is. Delete removes the selected card.
-- **Analyse.** Claude reads every card and draws how the build fits together in the **Flow** view: gear and
-  passives feed skills, skills feed mechanics and payoffs. The side panel lists passive-tree keywords to aim
-  for, gaps, what 1.0 changes, and next steps. Click a node for its details.
-- **Counsel.** Chat with Claude Code running in this folder. It can see the board, search the web, import
+
+  ![The board: today's gear and skills on the left, leaked 1.0 information on the right, Counsel alongside](docs/screenshots/board.webp)
+
+- **Analyse.** The analyst reads every card and draws how the build fits together in the **Flow** view: gear
+  and passives feed skills, skills feed mechanics and payoffs. Nodes show the game art for the skills and
+  items they name. The side panel lists passive-tree keywords to aim for, gaps, what 1.0 changes, and next
+  steps. Click a node for its details. *Left to right* switches the chart to run top down.
+
+  | Node details | Top down |
+  |---|---|
+  | ![A selected node with its gem art, stats and connections](docs/screenshots/flow-inspector.webp) | ![The same chart running top to bottom](docs/screenshots/flow-top-down.webp) |
+
+- **poe2db cards.** Every skill, support, unique and mechanic snapshotted from poe2db (the Codex) is linked
+  wherever it is mentioned. Hover for its in-game tooltip, stamped with the game version it came from; after
+  1.0, changed lines are marked.
+
+  ![Hovering Flame Breath shows its poe2db tooltip card](docs/screenshots/hover-card.webp)
+
+- **Counsel.** Chat with the analyst running in this folder. It can see the board, search the web, import
   the passive tree and edit this app. Page changes appear live.
+- **Copy and paste.** Without Claude Code or Codex, Analyse and Counsel open a dialog: copy the prompt, drag
+  the screenshots into any chat site, paste the reply back.
+
+  ![The copy-and-paste dialog: prompt, screenshots to attach, and a box for the reply](docs/screenshots/copy-paste.webp)
+
 - **Passive Tree.** A light viewer for imported trees: search by keyword, click to allocate. Import from
   Path of Building data, a URL or a file.
-
 - **Range.** A top-down sandbox in metres: your Presence, minions in and out of it, minions' own Presence,
   and skill areas such as explosion size. Drag things about; type in tooltip numbers.
+
+  | Passive tree | Range |
+  |---|---|
+  | ![The passive tree viewer](docs/screenshots/passive-tree.webp) | ![Presence and an explosion radius with minions and enemies](docs/screenshots/range.webp) |
 
 ## Command-line tools
     node tools/tree-ingest.mjs --list-pob
