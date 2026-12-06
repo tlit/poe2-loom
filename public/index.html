@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loom · Path of Exile 2 build stitching</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="top">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" class="sigil" aria-hidden="true">
+      <circle cx="20" cy="20" r="17.5" fill="none" stroke="currentColor" stroke-width="1"/>
+      <path d="M20 4 L33 20 L20 36 L7 20 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M7 20 H33 M20 4 V36" stroke="currentColor" stroke-width=".7" opacity=".55"/>
+      <circle cx="20" cy="20" r="3.2" fill="currentColor"/>
+    </svg>
+    <div>
+      <div class="brand-name">Loom</div>
+      <div class="brand-sub">Path of Exile 2 · build stitching</div>
+    </div>
+  </div>
+
+  <input id="build-name" class="build-name" spellcheck="false" placeholder="Name this build" aria-label="Build name">
+
+  <nav class="tabs" role="tablist">
+    <button data-view="board" class="tab">Board</button>
+    <button data-view="flow" class="tab">Flow</button>
+    <button data-view="tree" class="tab">Passive Tree</button>
+    <button data-view="range" class="tab">Range</button>
+  </nav>
+
+  <div class="top-right">
+    <span id="save-state" class="save-state" title="Everything is saved to the data folder">saved</span>
+    <button id="btn-analyse" class="btn-gold" title="Have Claude read every card and chart how the build fits together">
+      <span class="btn-glyph">◆</span><span id="btn-analyse-label">Analyse</span>
+    </button>
+    <button id="btn-counsel" class="btn-ghost" title="Show or hide the chat with Claude">Counsel</button>
+  </div>
+</header>
+
+<main id="main">
+  <div id="stage">
+
+    <!-- BOARD -->
+    <section id="view-board" class="view">
+      <div class="zone" data-zone="pre">
+        <div class="zone-head">
+          <div>
+            <h2>As It Stands</h2>
+            <p>pre-1.0 · the game and your character today</p>
+          </div>
+          <div class="zone-tools">
+            <span class="zone-count" data-count="pre"></span>
+            <button class="btn-mini" data-note="pre">+ Note</button>
+            <button class="btn-mini" data-tidy="pre" title="Arrange cards in a neat grid">Tidy</button>
+          </div>
+        </div>
+        <div class="zone-canvas" data-canvas="pre">
+          <div class="zone-plane" data-plane="pre"></div>
+          <div class="zone-empty">Drop screenshots here<br><span>or hover and press Ctrl+V to paste</span></div>
+        </div>
+      </div>
+      <div id="zone-split" class="zone-split" title="Drag to resize"></div>
+      <div class="zone" data-zone="one">
+        <div class="zone-head">
+          <div>
+            <h2>1.0</h2>
+            <p>released · confirmed · leaked</p>
+          </div>
+          <div class="zone-tools">
+            <span class="zone-count" data-count="one"></span>
+            <button class="btn-mini" data-note="one">+ Note</button>
+            <button class="btn-mini" data-tidy="one" title="Arrange cards in a neat grid">Tidy</button>
+          </div>
+        </div>
+        <div class="zone-canvas" data-canvas="one">
+          <div class="zone-plane" data-plane="one"></div>
+          <div class="zone-empty">Drop 1.0 reveals here<br><span>patch notes, leaks, new gems, the new tree</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLOW -->
+    <section id="view-flow" class="view">
+      <div class="flow-main">
+        <div class="flow-head">
+          <div class="flow-title-wrap">
+            <h2 id="flow-title">No reading yet</h2>
+            <p id="flow-verdict">Add cards to the board, then press Analyse.</p>
+          </div>
+          <div class="flow-tools">
+            <div class="seg" id="flow-era">
+              <button data-era="all" class="on">All</button>
+              <button data-era="pre">Today</button>
+              <button data-era="one">1.0</button>
+            </div>
+            <button class="btn-mini" id="flow-fit">Fit</button>
+          </div>
+        </div>
+        <div id="flow-canvas" class="flow-canvas">
+          <div id="flow-world" class="flow-world">
+            <svg id="flow-edges" class="flow-edges" width="10" height="10"></svg>
+            <div id="flow-nodes"></div>
+          </div>
+          <div id="flow-legend" class="flow-legend"></div>
+          <div id="flow-progress" class="flow-progress" hidden>
+            <div class="progress-card">
+              <div class="progress-orb"></div>
+              <h3>Reading the board</h3>
+              <div id="flow-log" class="progress-log"></div>
+              <button class="btn-mini" id="flow-stop">Stop</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside id="flow-side" class="flow-side"></aside>
+    </section>
+
+    <!-- TREE -->
+    <section id="view-tree" class="view">
+      <div class="tree-bar">
+        <select id="tree-select" title="Which tree"></select>
+        <select id="tree-class" title="Class"></select>
+        <select id="tree-asc" title="Ascendancy"></select>
+        <input id="tree-search" type="search" placeholder="Search nodes and stats…  (Enter to frame the matches)" spellcheck="false">
+        <span id="tree-info" class="tree-info"></span>
+        <span class="spacer"></span>
+        <button class="btn-mini" id="tree-fit">Fit</button>
+        <button class="btn-mini" id="tree-reset">Clear points</button>
+        <button class="btn-mini" id="tree-import">Import tree…</button>
+        <button class="btn-mini danger" id="tree-delete" title="Remove this imported tree">Remove</button>
+      </div>
+      <div class="tree-wrap">
+        <canvas id="tree-canvas"></canvas>
+        <div id="tree-tip" class="tip tree-tip" hidden></div>
+        <div id="tree-empty" class="tree-empty" hidden>
+          <h3>No passive tree imported yet</h3>
+          <p>Import one from Path of Building's data, a URL, or a saved file.</p>
+          <button class="btn-gold" id="tree-import-2">Import tree…</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RANGE -->
+    <section id="view-range" class="view">
+      <div class="range-wrap">
+        <canvas id="range-canvas"></canvas>
+        <div class="range-hint">Drag minions, enemies and the target · drag empty space to pan · scroll to zoom</div>
+      </div>
+      <aside id="range-panel" class="range-panel"></aside>
+    </section>
+  </div>
+
+  <!-- COUNSEL (chat) -->
+  <aside id="counsel">
+    <div class="counsel-head">
+      <div>
+        <h2>Counsel</h2>
+        <p id="counsel-sub">Claude Code, working inside this repo</p>
+      </div>
+      <button class="btn-mini" id="chat-reset" title="Forget this conversation and start a new one">New thread</button>
+    </div>
+    <div id="chat-log" class="chat-log"></div>
+    <form id="chat-form" class="chat-form">
+      <textarea id="chat-input" rows="2" placeholder="Ask about the build, or tell me to change this app…" spellcheck="true"></textarea>
+      <div class="chat-actions">
+        <span class="chat-hint">Enter to send · Shift+Enter for a new line</span>
+        <button type="button" id="chat-stop" class="btn-mini" hidden>Stop</button>
+        <button type="submit" id="chat-send" class="btn-gold small">Send</button>
+      </div>
+    </form>
+  </aside>
+</main>
+
+<div id="drag-layer"></div>
+<div id="toasts"></div>
+
+<div id="lightbox" hidden><img alt=""></div>
+
+<dialog id="dlg-import" class="dlg">
+  <form method="dialog" id="import-form">
+    <h3>Import a passive tree</h3>
+    <label class="field"><span>From Path of Building (PoE2) data</span>
+      <div class="row"><select id="imp-pob"><option value="">Loading versions…</option></select></div>
+    </label>
+    <div class="or">or</div>
+    <label class="field"><span>From a URL (a tree JSON, or a page that embeds one)</span>
+      <input id="imp-url" type="url" placeholder="https://…">
+    </label>
+    <div class="or">or</div>
+    <label class="field"><span>From a saved file</span>
+      <input id="imp-file" type="file" accept=".json,.js,.html,.txt">
+    </label>
+    <div class="row two">
+      <label class="field"><span>Label</span><input id="imp-label" placeholder="e.g. 1.0 launch"></label>
+      <label class="field"><span>Which side</span>
+        <select id="imp-era"><option value="one">1.0</option><option value="pre">Today (pre-1.0)</option></select>
+      </label>
+    </div>
+    <p id="imp-msg" class="dlg-msg"></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn-mini" id="imp-cancel">Cancel</button>
+      <button type="submit" class="btn-gold small" id="imp-go">Import</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

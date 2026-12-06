@@ -1,0 +1,291 @@
+// The board: two zones (today / 1.0) holding image cards and notes you can drag about.
+import { state, api, saveBoard, on, emit, uid, h, $, $$, clamp, toast } from './core.js';
+
+const KINDS = ['auto', 'skill', 'support', 'gear', 'passive', 'mechanic', 'other'];
+const SOURCES = ['released', 'confirmed', 'leaked', 'rumour'];
+const planes = { pre: $('[data-plane="pre"]'), one: $('[data-plane="one"]') };
+const canvases = { pre: $('[data-canvas="pre"]'), one: $('[data-canvas="one"]') };
+const dragLayer = $('#drag-layer');
+const pointer = { x: 0, y: 0 };
+let selected = null;
+let busyDrag = false;
+
+const cards = () => state.board.cards;
+const topZ = () => cards().reduce((m, c) => Math.max(m, c.z || 0), 0);
+const fileOf = (card) => (card.src || '').split('/').pop();
+const readingOf = (card) => state.readings[fileOf(card)];
+
+function zoneAt(x, y) {
+  for (const z of ['pre', 'one']) {
+    const r = canvases[z].getBoundingClientRect();
+    if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return z;
+  }
+  return null;
+}
+
+function fitPlanes() {
+  for (const z of ['pre', 'one']) {
+    let w = 0, ht = 0;
+    for (const el of planes[z].children) { w = Math.max(w, el.offsetLeft + el.offsetWidth); ht = Math.max(ht, el.offsetTop + el.offsetHeight); }
+    planes[z].style.minWidth = `${w + 160}px`;
+    planes[z].style.minHeight = `${ht + 200}px`;
+    const n = cards().filter((c) => c.zone === z).length;
+    canvases[z].classList.toggle('empty', n === 0);
+    $(`[data-count="${z}"]`).textContent = n ? `${n} card${n === 1 ? '' : 's'}` : '';
+  }
+}
+
+function select(id) {
+  selected = id;
+  $$('.card').forEach((el) => el.classList.toggle('selected', el.dataset.id === id));
+}
+
+function removeCard(card) {
+  state.board.cards = cards().filter((c) => c.id !== card.id);
+  $(`.card[data-id="${card.id}"]`)?.remove();
+  if (selected === card.id) selected = null;
+  fitPlanes(); saveBoard();
+}
+
+function cardEl(card) {
+  const reading = readingOf(card);
+  const kind = card.kind && card.kind !== 'auto' ? card.kind : reading?.type || 'auto';
+  const el = h('div', {
+    class: `card ${card.type === 'note' ? 'is-note' : 'is-image'} kind-${kind}${card.id === selected ? ' selected' : ''}`,
+    dataset: { id: card.id },
+    style: { left: `${card.x}px`, top: `${card.y}px`, width: `${card.w}px`, zIndex: card.z || 1 },
+  });
+
+  const kindChip = h('button', {
+    class: 'chip chip-kind', title: 'What this is. Click to change (auto lets Claude decide)',
+    onclick: () => { card.kind = KINDS[(KINDS.indexOf(card.kind || 'auto') + 1) % KINDS.length]; replace(card); saveBoard(); },
+  }, card.kind && card.kind !== 'auto' ? card.kind : reading?.type ? `${reading.type}` : 'auto');
+  const bar = h('div', { class: 'card-bar' }, card.type === 'note' ? h('span', { class: 'chip chip-note' }, 'note') : kindChip);
+  if (card.zone === 'one') {
+    bar.append(h('button', {
+      class: `chip chip-src src-${card.source || 'confirmed'}`, title: 'How sure this is. Click to change',
+      onclick: () => { card.source = SOURCES[(SOURCES.indexOf(card.source || 'confirmed') + 1) % SOURCES.length]; replace(card); saveBoard(); },
+    }, card.source || 'confirmed'));
+  }
+  bar.append(h('span', { class: 'grip' }), h('button', { class: 'card-x', title: 'Remove (Delete)', onclick: () => removeCard(card) }, '×'));
+  el.append(bar);
+
+  if (card.type === 'note') {
+    const ta = h('textarea', { class: 'note-text', placeholder: 'Write a note: a patch-note line, a plan, a question…', spellcheck: false, value: card.text || '' });
+    const grow = () => { ta.style.height = 'auto'; ta.style.height = `${ta.scrollHeight}px`; };
+    ta.addEventListener('input', () => { card.text = ta.value; grow(); fitPlanes(); saveBoard(); });
+    el.append(ta);
+    requestAnimationFrame(grow);
+  } else {
+    const img = h('img', { src: card.src, draggable: false, alt: card.label || reading?.name || 'card image' });
+    img.addEventListener('load', fitPlanes);
+    img.addEventListener('dblclick', () => emit('lightbox', card.src));
+    el.append(img);
+    el.append(h('input', {
+      class: 'card-label', value: card.label || '', placeholder: reading?.name || 'name…', spellcheck: false,
+      oninput: (e) => { card.label = e.target.value; saveBoard(); },
+    }));
+  }
+
+  const handle = h('div', { class: 'card-resize', title: 'Drag to resize' });
+  handle.addEventListener('pointerdown', (e) => startResize(e, card, el));
+  el.append(handle);
+
+  el.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button, input, textarea, .card-resize')) { select(card.id); return; }
+    startDrag(e, card, el);
+  });
+  return el;
+}
+
+function replace(card) {
+  const old = $(`.card[data-id="${card.id}"]`);
+  const fresh = cardEl(card);
+  if (old && old.parentElement === planes[card.zone]) old.replaceWith(fresh);
+  else { old?.remove(); planes[card.zone].append(fresh); }
+  fitPlanes();
+  return fresh;
+}
+
+function startDrag(e, card, el) {
+  if (e.button !== 0) return;
+  e.preventDefault();
+  select(card.id);
+  const r = el.getBoundingClientRect();
+  const off = { x: e.clientX - r.left, y: e.clientY - r.top };
+  let moved = false;
+  const move = (ev) => {
+    if (!moved) {
+      if (Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 4) return;
+      moved = true; busyDrag = true;
+      dragLayer.append(el);
+      el.classList.add('dragging');
+    }
+    el.style.left = `${ev.clientX - off.x}px`;
+    el.style.top = `${ev.clientY - off.y}px`;
+    const z = zoneAt(ev.clientX, ev.clientY);
+    for (const k of ['pre', 'one']) canvases[k].classList.toggle('drop-target', k === z && k !== card.zone);
+  };
+  const up = (ev) => {
+    window.removeEventListener('pointermove', move);
+    for (const k of ['pre', 'one']) canvases[k].classList.remove('drop-target');
+    if (!moved) return;
+    busyDrag = false;
+    const zone = zoneAt(ev.clientX, ev.clientY) || card.zone;
+    const pr = planes[zone].getBoundingClientRect();
+    if (zone !== card.zone && zone === 'one' && !card.source) card.source = 'confirmed';
+    card.zone = zone;
+    card.x = Math.max(0, Math.round(ev.clientX - off.x - pr.left));
+    card.y = Math.max(0, Math.round(ev.clientY - off.y - pr.top));
+    card.z = topZ() + 1;
+    el.remove();
+    replace(card);
+    saveBoard();
+  };
+  window.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', up, { once: true });
+}
+
+function startResize(e, card, el) {
+  e.preventDefault(); e.stopPropagation();
+  const startX = e.clientX, startW = card.w;
+  const move = (ev) => { card.w = clamp(Math.round(startW + ev.clientX - startX), 120, 1100); el.style.width = `${card.w}px`; };
+  const up = () => { window.removeEventListener('pointermove', move); fitPlanes(); saveBoard(); };
+  window.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', up, { once: true });
+}
+
+// ---------- adding things ----------
+function spot(zone, i = 0) {
+  const r = canvases[zone].getBoundingClientRect();
+  const pr = planes[zone].getBoundingClientRect();
+  const inside = pointer.x >= r.left && pointer.x <= r.right && pointer.y >= r.top && pointer.y <= r.bottom;
+  const x = inside ? pointer.x - pr.left - 40 : 28 + canvases[zone].scrollLeft + (cards().filter((c) => c.zone === zone).length % 6) * 30;
+  const y = inside ? pointer.y - pr.top - 20 : 28 + canvases[zone].scrollTop + (cards().filter((c) => c.zone === zone).length % 6) * 30;
+  return { x: Math.max(8, Math.round(x + i * 30)), y: Math.max(8, Math.round(y + i * 30)) };
+}
+
+const naturalSize = (src) => new Promise((res) => { const im = new Image(); im.onload = () => res({ w: im.naturalWidth, h: im.naturalHeight }); im.onerror = () => res({ w: 300, h: 200 }); im.src = src; });
+
+async function addImage(blob, zone, i = 0) {
+  if (!/^image\//.test(blob.type)) return toast('Only images can be dropped on the board.', 'bad');
+  const at = spot(zone, i);
+  try {
+    const { src } = await api('/api/upload', { method: 'POST', raw: { body: blob, type: blob.type } });
+    const size = await naturalSize(src);
+    const card = { id: uid(), type: 'image', zone, src, x: at.x, y: at.y, w: clamp(Math.round(size.w * 0.6), 180, 340), label: '', kind: 'auto', z: topZ() + 1 };
+    if (zone === 'one') card.source = 'confirmed';
+    cards().push(card);
+    planes[zone].append(cardEl(card));
+    select(card.id); fitPlanes(); saveBoard();
+  } catch (e) { toast(`Upload failed: ${e.message}`, 'bad'); }
+}
+
+function addNote(zone, text = '') {
+  const at = spot(zone);
+  const card = { id: uid(), type: 'note', zone, x: at.x, y: at.y, w: 260, text, z: topZ() + 1 };
+  if (zone === 'one') card.source = 'confirmed';
+  cards().push(card);
+  const el = cardEl(card);
+  planes[zone].append(el);
+  select(card.id); fitPlanes(); saveBoard();
+  if (!text) el.querySelector('textarea').focus();
+}
+
+function tidy(zone) {
+  const order = (c) => (c.type === 'note' ? 99 : KINDS.indexOf(c.kind && c.kind !== 'auto' ? c.kind : readingOf(c)?.type || 'auto'));
+  const list = cards().filter((c) => c.zone === zone).sort((a, b) => order(a) - order(b) || a.y - b.y || a.x - b.x);
+  if (!list.length) return;
+  const colW = 264, gap = 18, pad = 24;
+  const cols = Math.max(1, Math.floor((canvases[zone].clientWidth - pad * 2 + gap) / (colW + gap)));
+  const heights = new Array(cols).fill(pad);
+  for (const c of list) { c.w = colW; $(`.card[data-id="${c.id}"]`).style.width = `${colW}px`; }
+  requestAnimationFrame(() => {
+    for (const c of list) {
+      const el = $(`.card[data-id="${c.id}"]`);
+      const col = heights.indexOf(Math.min(...heights));
+      c.x = pad + col * (colW + gap); c.y = heights[col];
+      heights[col] += el.offsetHeight + gap;
+      el.style.left = `${c.x}px`; el.style.top = `${c.y}px`;
+    }
+    canvases[zone].scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+    fitPlanes(); saveBoard();
+  });
+}
+
+// ---------- wiring ----------
+export function renderBoard() {
+  if (busyDrag) return;
+  for (const z of ['pre', 'one']) planes[z].replaceChildren(...cards().filter((c) => c.zone === z).map(cardEl));
+  $('#view-board').style.setProperty('--split', state.board.split ?? 0.5);
+  requestAnimationFrame(fitPlanes);
+}
+
+export function focusCard(id) {
+  const el = $(`.card[data-id="${id}"]`);
+  if (!el) return;
+  select(id);
+  el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' });
+  el.classList.add('flash');
+  setTimeout(() => el.classList.remove('flash'), 1400);
+}
+
+export function initBoard() {
+  window.addEventListener('pointermove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
+
+  for (const z of ['pre', 'one']) {
+    const cv = canvases[z];
+    cv.addEventListener('dragover', (e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; cv.classList.add('drop-target'); });
+    cv.addEventListener('dragleave', () => cv.classList.remove('drop-target'));
+    cv.addEventListener('drop', (e) => {
+      e.preventDefault(); cv.classList.remove('drop-target');
+      pointer.x = e.clientX; pointer.y = e.clientY;
+      const files = [...e.dataTransfer.files].filter((f) => f.type.startsWith('image/'));
+      if (files.length) files.forEach((f, i) => addImage(f, z, i));
+      else {
+        const text = e.dataTransfer.getData('text/plain');
+        if (text) addNote(z, text); else toast('Nothing usable in that drop. Try saving the image first, or paste it.', 'bad');
+      }
+    });
+    cv.addEventListener('pointerdown', (e) => { if (e.target === cv || e.target === planes[z]) select(null); });
+    cv.addEventListener('dblclick', (e) => { if (e.target === cv || e.target === planes[z]) { pointer.x = e.clientX; pointer.y = e.clientY; addNote(z); } });
+    $(`[data-note="${z}"]`).addEventListener('click', () => addNote(z));
+    $(`[data-tidy="${z}"]`).addEventListener('click', () => tidy(z));
+  }
+
+  document.addEventListener('paste', (e) => {
+    if (state.view !== 'board') return;
+    const typing = e.target.closest?.('input, textarea');
+    const items = [...(e.clipboardData?.items || [])];
+    const images = items.filter((i) => i.type.startsWith('image/')).map((i) => i.getAsFile()).filter(Boolean);
+    const zone = zoneAt(pointer.x, pointer.y) || 'pre';
+    if (images.length) { e.preventDefault(); images.forEach((f, i) => addImage(f, zone, i)); return; }
+    if (typing) return;
+    const text = e.clipboardData?.getData('text/plain');
+    if (text?.trim()) { e.preventDefault(); addNote(zone, text.trim()); }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (state.view !== 'board' || !selected || e.target.closest('input, textarea')) return;
+    if (e.key === 'Delete' || e.key === 'Backspace') { const c = cards().find((x) => x.id === selected); if (c) removeCard(c); }
+  });
+
+  // divider between the two zones
+  const split = $('#zone-split');
+  split.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    const box = $('#view-board').getBoundingClientRect();
+    const move = (ev) => { state.board.split = clamp((ev.clientX - box.left) / box.width, 0.18, 0.82); $('#view-board').style.setProperty('--split', state.board.split); };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', () => { window.removeEventListener('pointermove', move); saveBoard(); }, { once: true });
+  });
+
+  const lb = $('#lightbox');
+  on('lightbox', (src) => { lb.querySelector('img').src = src; lb.hidden = false; });
+  lb.addEventListener('click', () => { lb.hidden = true; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.hidden = true; });
+
+  on('board', renderBoard);
+  on('readings', renderBoard);
+  on('view', (v) => { if (v === 'board') requestAnimationFrame(fitPlanes); });
+}

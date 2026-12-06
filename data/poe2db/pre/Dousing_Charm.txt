@@ -1,0 +1,105 @@
+# poe2db: Dousing_Charm
+# source: https://poe2db.tw/us/Dousing_Charm
+# fetched: 2026-12-06T16:04:16.608Z
+# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+
+- utility_charm_burning_immunity buff
+- utility_charm_ignite_immunity buff
+- Dousing Charm FourCharm4
+- Unique /1
+Dousing Charm
+All Burning has been removed from you, and Burning cannot be inflicted on you.
+BuffGroupsID
+31
+IsBuffDefinition
+1
+BuffMergeModesID
+3
+Dousing Charm
+All Ignite has been removed from you, and Ignite cannot be inflicted on you.
+BuffGroupsID
+31
+IsBuffDefinition
+1
+BuffMergeModesID
+3
+## Buff Related /1
+tbl | code | mod
+UtilityFlaskBuffs | | Immune to Ignite
+Dousing Charm
+Charms
+Lasts 3 Second
+Consumes 30 of 40 Charges on use
+Currently has 40 Charges
+Grants Immunity to Ignite
+Requires: Level 32
+Used when you become Ignited
+Used automatically when condition is met. Can only hold charges while in belt. Refill at Wells or by killing monsters.
+DropLevel
+32
+BaseType
+Dousing Charm
+Class
+Charms
+Flags
+CanBeCorrupted, CanHaveAspects
+Type
+Metadata/Items/Flasks/FourCharm4
+Tags
+utility_flask, flask
+Icon
+Art/2DItems/Charms/Basetypes/DousingCharm
+## Used when you become Ignited
+FamilyFlaskEnchantmentDomainsFlask (2)GenerationTypeUnique (3)Stats
+- local flask use on affected by ignite 1 — 1 Local
+Base.base_level
+1
+Base.tag
+default, flask, utility_flask
+Base.x_size
+1
+Base.y_size
+2
+Base.description_text
+ItemDescriptionFlask, ItemDescriptionFlaskUtility1
+Quality.max_quality
+20
+Charges.max_charges
+2
+Mods.stat_description_list
+Data/StatDescriptions/stat_descriptions.csd
+Mods.enable_rarity
+normal, magic, unique
+Mods.disable_rarity
+rare
+Mods.inventory_type
+Flask
+Usable.use_type
+Usable
+Usable.action
+flask
+## Unique /1
+Charms
+Beira's Anguish Dousing Charm
+Charms
+Requires: Level 32
+Used when you become Ignited
+(20—25)% Chance to gain a Charge when you kill an enemy
+Creates Ignited Ground for 4 seconds when used, Igniting enemies as though dealing Fire damage equal to 500% of your maximum Life
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

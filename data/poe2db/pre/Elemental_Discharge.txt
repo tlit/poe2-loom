@@ -1,0 +1,146 @@
+# poe2db: Elemental_Discharge
+# source: https://poe2db.tw/us/Elemental_Discharge
+# fetched: 2026-12-06T16:03:30.716Z
+# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+
+- Elemental Discharge SupportGemElementalDischarge
+- Supported Gem /73
+Elemental Discharge
+Support
+Spell, AoE, Trigger, Lightning, Cold, Fire, Payoff
+Category: Elemental Discharge
+Tier: 3 (Item Level 33)
+Support Requirements: +5 Int
+Supports any Spell that Hits enemies, causing it to Consume Elemental Ailments on hit to trigger an Elemental Discharge. Cannot support the skills of Minions or skills which already Consume Elemental Ailments.
+Support
+Supported Skills Cannot inflict Freeze, Shock or Ignite
+Supported Skills Consume Freeze, Shock and Ignite on hit to trigger Elemental Discharge
+Elemental Discharge
+Cost: 0 Mana
+Cooldown Time: 1.00 s
+Cast Time: 1.00 sec
+Critical Hit Chance: 10.00%
+Triggered when supported skill Consumes Ignite, Shock, or Freeze, to deal damage of Types matching the Consumed Ailments.
+Only deals Damage of Elements matching Consumed Ailments
+Deals no Damage of other Damage Types
+40% to 60% of your Intelligence as Fire Damage
+80% to 120% of your Intelligence as Cold Damage
+1% to 120% of your Intelligence as Lightning Damage
+Discharge radius is 2 metres
+is area damage [1]
+triggered by supported spell consuming ignite freeze shock on hit [1]
+Place into a Skill's Support Gem socket in the Skills Panel to apply its effects to that Skill. You cannot have multiple Support Gems of the same Category socketed within one Skill.
+Show hidden stats
+## Skill Gems /1
+Tier | Gems
+5 | Arc, Thunderstorm
+## Family
+Catalysing Elements
+## From /1
+Uncut Support Gem (Level 3)
+## Level Effect /1
+Acronym
+Hit, Trigger, Minion, Ailment, Ignite, Freeze, Shock, Consume, Hits
+Id
+ElementalDischarge
+BaseType
+Elemental Discharge
+Class
+Support Gems
+ItemType
+Metadata/Items/Gems/SupportGemElementalDischarge
+## Version history /2
+Version | Changes
+0.2.0g | * Most Skills that have no mana cost which you don't cast yourself are now also granted a hidden no skill cost stat preventing them from gaining additional costs, such as from Lich's Eldritch Empowerment Notable Passive Skill. Examples include Elemental Discharge, Impending Doom's Doom Blast and Blink. Spells you cast yourself granted from Wands and Staves will still be able to get additional costs.
+0.1.1 | * Fixed a bug where Mana Flare, Elemental Discharge, and the version of Ember Fusillade triggered by Dusk Vigil were not considered triggered skills (and therefore could be supported by some supports they don't apply to triggered skills)
+## Supported Gem /73
+- Allow Type: Spell, Damage, AND
+- Excluded Type: SkillConsumesFreeze, SkillConsumesIgnite, OR, SkillConsumesShock, OR, SupportedByElementalDischarge, NOT, AND
+FireboltLaunch a fiery Projectile towards a target. The Projectile explodes on impact, damaging foes in a small area.
+Ice NovaConjure a wave of ice in all directions, Knocking Back enemies based on how close they are to you. Casting Ice Nova targeting near a Frostbolt Projectile will cause it to originate from the Frostbolt instead of you. Consumes a Cold Infusion if possible to leave a patch of Chilled Ground.
+Detonate DeadCause a Corpse to violently explode, damaging surrounding enemies.
+Volatile DeadConsume a Corpse to create a volatile core that seeks out enemies and Ignites enemies near it. The core explodes at the end of its duration.
+SparkLaunch a spray of sparking Projectiles that travel erratically along the ground until they hit an enemy or expire. Consumes a Cold Infusion if possible to fire many sparks in a circle.
+Frost WallCreate a wall of Ice Crystals which holds back enemies. The Crystals explode if sufficiently damaged, or if pushed hard enough, damaging nearby enemies. Consumes a Lightning Infusion if possible to add another Lightning explosion if destroyed.
+Enervating NovaUnleash a Nova of Lightning damage to Electrocute enemies. Enemies close to you take no damage while enemies at the edge of the ring take significantly more damage. Enemies Hit can be Electrocuted by all Lightning damage for a short duration.
+Lightning WarpTarget an enemy to either teleport inside the target's body if they are under the Cull threshold, causing it to violently explode, or to apply a Debuff to them, which will cause the same effect if that enemy falls under the Cull threshold during its duration. Can also be used on Ball Lightning Projectiles. On teleport, the target is destroyed, and the explosion deals Lightning damage to surrounding enemies. If targeting an enemy, the explosion also creates Shocked Ground. Creates a Lightning Infusion on successful use. Highlights enemies that can be Culled.
+FirestormRain a storm of flaming bolts over the targeted area. Can Consume all three types of Elemental Infusion, creating a much larger storm when Fire-Infused, causing lightning bolts when Lightning-Infused, and raining ice bolts when Cold-Infused.
+Power SiphonAttempt to rip the lifeforce from an enemy. Enemies within Culling range will be highlighted and instantly killed on Hit, granting a Power Charge. Can only target Enemies in Culling range.
+ArcAn arc of Lightning stretches from the caster to a targeted enemy and Chains on to other nearby enemies. Consumes a Lightning Infusion if possible to deal more damage and Chain further.
+Arctic ArmourWhile active, conjures an icy barrier that gains stages over time. While the barrier has stages, Melee Attacks that hit you will remove a stage to cause a burst of ice that deals Cold Spell damage to the attacker.
+IncinerateGain fuel by spending Mana on any Skill, then use the accumulated fuel to conjure a torrent of Fire from your hand, Igniting enemies in front of you. The flames grow stronger the longer you Channel. Consumes a Fire Infusion if possible to also create Ignited Ground. Cannot gain fuel while using this skill.
+FlameblastChannel to build destructive energy around you. Releasing the energy causes a devastating explosion that is larger and more intense the longer you Channel for.
+Ball LightningFire a slow-moving Projectile that moves through enemies. The Projectile itself does not Hit enemies, but repeatedly discharges bolts of Lightning at nearby enemies. Consumes a Fire Infusion if possible to slow down over time, create Ignited Ground as it travels, and explode dealing Fire damage in an Area after it dissipates.
+Bone OfferingImpale a Skeleton on a bone spike to shield your Minions while the spike remains, reducing the amount of damage taken from Hits. Taking a Hit that deals damage above a certain threshold will cause that Minion's shield to absorb all damage from that Hit, then explode. The bone spike is itself a Minion, and shields itself. If it dies, shields on your other Minions disappear.
+Frost BombCreate a pulsing Orb of frost. Each pulse inflicts Elemental Exposure on nearby enemies. When the Orb's duration ends, it Detonates, dealing Cold damage to surrounding enemies and leaving behind a Cold Infusion.
+Orb of StormsCreate an Orb of electricity that fires Chaining Lightning bolts at nearby enemies. The Orb leaves behind a Lightning Infusion Remnant when it expires.
+Essence DrainFire a Projectile that applies a powerful Chaos damage over time debuff to enemies it hits.
+FrostboltFire a slow-moving Piercing Projectile that is effective at Chilling enemies and explodes on colliding with terrain.
+Dark PactSacrifice the life of a Minion to deal Chaos damage in an area around it. If you have no Minions, your own life is sacrificed instead.
+Abyssal PactSacrifice some of a damageable Minion's life to deal Physical damage in an area around it.
+Skeletal Frost MageActivate to summon Reviving Skeletal Frost Mages that can envelop your Minions in an icy shield on Command.
+Skeletal Storm MageActivate to summon Reviving Skeletal Storm Mages that can call down a lightning strike on dead Skeletons on Command.
+SoulrendFire a Piercing Projectile that seeks out enemies. Enemies hit are inflicted with a Debuff that Hinders them and deals Chaos damage over time for a short duration.
+Flame WallCreate a wall of Fire in front of you, which Ignites everything within its area. Any Projectiles fired through the wall by you and Allies deal added Fire damage. Consumes a Lightning Infusion if possible to also add Lightning damage to the Projectiles.
+HexblastDetonate a Curse on every enemy in an area, causing explosions of Chaos damage but removing the Curse. Can only detonate Curses for which at least half of the duration has expired.
+ExsanguinateExpel your own blood as Chaining blood tendrils in a cone in front of you. Enemies Hit by the tendrils take Physical damage and are inflicted with Bleeding.
+ReapConjure a bloody scythe that sweeps across the targeted area, dealing Physical damage to enemies and applying Critical Weakness. Cannot be Triggered.
+Eye of WinterFire a single Eye Projectile which does not Hit enemies. The Eye constantly releases damaging shard Projectiles in a spiral as it flies. If the Eye passes over an Elemental Ground Surface or Orb, it will take on that surface's effect causing shards to deal more damage of the corresponding Type.
+Lightning ConduitCall down Lightning to hit all enemies in a cone in front of you, dealing significantly more damage to Shocked enemies. If there is a Shocked enemy in the target area, additional lightning bolts are distributed among the targets hit. Targeting close to you will cause you to jump back as you cast.
+Galvanic FieldGain a Buff that boosts your Shock chance. Shocking an enemy consumes the Buff to attach an Orb of electricity to that enemy. The Orb fires bolts of electricity at nearby enemies until it expires.
+CometCall down a mass of ice from the sky, dealing high damage at the targeted location. Targeting close to you will cause you to jump back as you cast. Consumes a Fire Infusion if possible to cause a devastating blast of ice and fire.
+[DNT] Crushing Earth[DNT] Convene the surrounding earth into an immense boulder to crash down, dealing high damage at the targeted location after a short delay.
+Lightning BoltCall down a Shocking bolt of Lightning to strike enemies in a small area.
+Chaos BoltFire a burst of Chaos energy at the target.
+Coiling BoltsSimultaneously fires a Physical Projectile and a Chaos Projectile at the target. These projectiles Chain through any number of Cursed targets.
+BonestormChannel to conjure a swarm of bone spikes in the air, then release to fire them at enemies and explode. Shrapnel Impales enemies Hit, causing subsequent Attack Hits against those targets to deal extra damage. Consumes your Power Charges to cause much larger explosions.
+Bone CageRaise a ring of bone spikes around you. The spikes are destroyed when enemies touch them, damaging and Pinning those enemies. Raising a new ring of spikes destroys the previous one.
+UnearthRaise spikes of bone from the earth in front of you, damaging enemies. The bones of Corpses and dead Reviving Minions in the area are ripped out and reassembled into short-lived Bone Construct Minions that fight for you. Larger Corpses create more than one Bone Construct.
+Solar OrbCreate a fiery Orb that periodically releases fiery pulses. Enemies that are very close to the Orb are Ignited. Flameblast can target a Solar Orb to be centred on the Orb instead of your location.
+FireballLaunch a large ball of Fire which explodes on impact. The explosion Consumes a Fire Infusion if possible to launch a ring of smaller firebolts.
+Freezing ShardsLaunch icy Projectiles in a sweeping arc. Multiple Projectiles can hit the same enemy.
+DecomposeConsume a Corpse to create a cloud of flammable Poisonous gas. Any Burning effects or Detonator skills will explode the gas cloud, creating a fiery explosion.
+Bone BlastConjure a circle of ritual inscriptions that last for a short duration. When the duration ends, spikes of bone erupt from enemies in the area, damaging them and potentially causing Bleeding.
+Living BombPlant a seed of Fire inside an enemy. Dealing enough damage to the enemy, or killing it outright, causes the seed to explode, dealing damage in an area and leaving behind a Fire Infusion Remnant.
+UntetherPlant a seed of Abyssal Energy on the enemy's heart. Dealing enough damage to the enemy, or killing it outright, causes their heart to explode, dealing Physical damage in an area.
+Ember FusilladeConjure a blazing Ember that hovers above you. After a short duration, the Ember launches at an enemy, dealing Fire damage in an area on impact and prioritising the last enemy targeted. Recasting this spell resets the duration for all active Embers. Multiple Embers fired in the same Fusillade will attempt to target different enemies. Consumes a Lightning Infusion if possible to cause the entire Fusillade to create beams that Chain to enemies.
+Lightning BoltCall down a Shocking bolt of Lightning to strike enemies in a small area.
+Frost DartsConjures a number of icy Projectiles that launch towards the target. Projectiles that Hit a Chilled or Frozen target create chunks of ice that deal additional damage on impacting the ground. Consumes a Cold Infusion if possible to cause each Projectile to lodge into the enemy then explode.
+Valako's ChargeWhile active, taking Lightning damage builds up charge on you. Reaching full charge expends all charge to Trigger this skill, creating a Chaining lightning bolt that arcs to nearby enemies.
+VolcanoUplift a volcano from the earth, damaging enemies standing on it and releasing a spray of molten Projectiles. While the volcano persists, Slamming it will cause another Projectile spray. Channelling this Skill for longer makes the initial eruption more violent, but does not affect subsequent Projectile sprays.
+ThunderstormConjure a thunderstorm which causes lightning strikes and torrential rain in an area. Enemies in the area are Drenched, causing them to become Shocked or Frozen more easily. Plants in the area become Overgrown.
+Elemental StormCreate a stationary Fire, Cold or Lightning storm at a target location for a duration, based on the highest Elemental Damage type for the Hit that Triggered the storm. Hits which do not deal Elemental Damage will not Trigger the storm.
+DecomposeConsume a Corpse to create a cloud of flammable Poisonous gas. Any Burning effects or Detonator skills will explode the gas cloud, creating a fiery explosion.
+Elemental ExpressionCreate a fiery explosion, an arcing bolt of lightning, or an icy wave of projectiles. The chance for an explosion is proportional to your Strength, for a bolt proportional to your Dexterity, and for a wave proportional to your Intelligence.
+Navira, the Last MirageSummon Navira, an invulnerable Water Djinn Minion to do your bidding. Navira will only act when you Command her to do so, bestowing restorative blessings upon you and your Allies with her Spells.
+Ruzhan, the Blazing SwordSummon Ruzhan, an invulnerable Flame Djinn Minion, to do your bidding. Ruzhan emerges to Strike enemies with his greatsword whenever you use a damaging Skill, and casts devastating Fire Spells when Commanded to do so.
+Kelari, the Tainted SandsSummon Kelari, an invulnerable Sand Djinn Minion, to do your bidding. Kelari will only act when you Command him to do so. Kelari delivers swift Hits with massive Critical Hit potential.
+Kelari's MaledictionHarness Kelari's power to passively Consume Corpses in your Presence, causing Corpse Beetle Minions to burst forth. The Beetles passively follow you until Commanded. On your Command, they rush the target and explode.
+Moment of VulnerabilitySend out a temporal Nova to take advantage of enemies' moment of vulnerability. Hitting enemies that are Primed for Stun, Electrocution, or Freeze causes a visage of them to appear, lasting as long as the original target would have been affected by the form of Immobilisation used to create the visage. A portion of the damage dealt to visages is also dealt to the original.
+Ancestral SpiritsThis skill is Triggered each time you summon a Totem, summoning an Ancestral Spirit Minion to fight for you. If the Totem dies then the Ancestral Spirit triggered by it's summoning will die too.
+EntangleConjures a rootbound fissure that crawls forward, damaging enemies in its path. While the fissure persists, vines lash out from it and attach to nearby enemies, damaging and Slowing them.
+Thrashing VinesSpur the growth of huge vines, which emerge randomly within the target area. The vines crash to the ground then retreat, targeting nearby enemies if possible.
+BriarpatchWhile active, a portion of the Physical Attack damage you deal is stored. Casting a Spell uses the stored damage to create a patch of Thorny Ground that deals Spell damage to moving enemies.
+Frostflame NovaUnleash a wave of volatile ice that feeds on flames. While the wave doesn't deal damage, the ice latches onto Ignited enemies, refreshing the duration of their active Ignite and rapidly Freezing them but preventing them from being Ignited further until the Ignite expires.
+SkyfallBuild Glory by spending Runic Ward. When you have maximum Glory, you may call down a mass of Verisium from the sky, dealing high damage at the targeted location and summoning a Temporary Minion. Targeting close to you will cause you to jump back as you cast. Consumes a Verisium Infusion, if possible, to increase the number of Minions summoned.
+Detonate LivingSpend Runic Ward to cause a destabilising Hit against an enemy under the Culling Strike Threshold, making them violently explode. Highlights enemies under the Culling Strike Threshold.
+Bitter DeadSpend Ward and target an area, transforming Corpses into bitter cores that seek out enemies and Chill enemies near them. The cores explode at the end of their duration, creating runes which deal additional Cold damage over time.
+Grim PillarsSpend Runic Ward to cause damaging Ice-Crystal spears to erupt from the ground around you. These spears can be destroyed for an explosion of Cold damage.
+Wardbound MinionsSpend all your Runic Ward to summon Temporary Wardbound Casters. These Minions target nearby enemies with damaging Cold Spells.
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

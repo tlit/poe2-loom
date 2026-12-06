@@ -1,0 +1,162 @@
+# poe2db: Mana_Remnants
+# source: https://poe2db.tw/us/Mana_Remnants
+# fetched: 2026-12-06T16:07:46.875Z
+# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+
+- Mana Remnants SkillGemManaRemnants
+- Supported By /36
+- mana_remnants_visual buff
+Mana Remnants
+Buff
+Persistent, Remnant
+Tier: 4
+Level: (4—20)
+Reservation: 30 Spirit
+Requires: Level (10—90), (21—157) Int
+Conjure surging arcane energy to restore your Mana. While active, enemies you kill affected by Elemental Ailments have a chance to spawn a Mana Remnant, and Critically Hitting a target with Elemental Ailments spawns a Mana Remnant every few seconds. Picking up a Mana Remnant grants you Mana which can Overflow maximum Mana.
+Remnants last for 8 seconds
+25% chance to spawn a Remnant on killing an enemy affected by an Elemental Ailment
+Spawn a Remnant on Critically Hitting a target affected by an Elemental Ailment, no more than once every 2 seconds
+Each Remnant grants (47—281) Mana
+base deal no damage [1]
+Additional Effects From Quality:
+Each Remnant grants (0—40) Mana
+Buff grants (0—40)% increased Mana Regeneration Rate
+Skills can be managed in the Skills Panel.
+Show hidden stats
+## Recommended Support Gems /4
+Tier | Gems
+1 | Clarity I, Vitality I
+2 | Harmonic Remnants I, Remnant Potency I
+3 | Harmonic Remnants II, Remnant Potency II
+4 | Remnant Potency III, Mysticism II
+## From /2
+Lament Amulet · Uncut Spirit Gem (Level 4)
+## Level Effect /37
+Level | Requires Level | Int | Each Remnant grants 28 Mana
+4 | 10 | 21 | 47
+5 | 14 | 28 | 55
+6 | 18 | 35 | 68
+7 | 22 | 41 | 80
+8 | 26 | 48 | 92
+9 | 31 | 57 | 105
+10 | 36 | 65 | 120
+11 | 41 | 74 | 135
+12 | 46 | 82 | 151
+13 | 52 | 92 | 169
+14 | 58 | 103 | 186
+15 | 64 | 113 | 205
+16 | 66 | 116 | 224
+17 | 72 | 126 | 231
+18 | 78 | 137 | 251
+19 | 84 | 147 | 271
+20 | 90 | 157 | 281
+21 | | | 302
+22 | | | 325
+23 | | | 348
+24 | | | 371
+25 | | | 394
+26 | | | 417
+27 | | | 440
+28 | | | 463
+29 | | | 486
+30 | | | 509
+31 | | | 532
+32 | | | 555
+33 | | | 578
+34 | | | 601
+35 | | | 624
+36 | | | 647
+37 | | | 670
+38 | | | 693
+39 | | | 716
+40 | | | 738
+Acronym
+Hit, Ailment, Mana, Remnant
+Id
+ManaRemnants
+BaseType
+Mana Remnants
+Class
+Skill Gems
+TargetTypes
+Any
+Type
+Buff, HasReservation, TotemCastsAlone, OngoingSkill, Persistent, GeneratesRemnants, AttackInPlace
+ItemType
+Metadata/Items/Gem/SkillGemManaRemnants
+ActiveSkillsCode
+mana_remnants
+## Version history /3
+Version | Changes
+0.3.0 | - Mana Remnants: Now grants 47-281 Mana at gem levels 4-20 (previously 35-208). Quality now provides Each Remnant grants 0-40 Mana (previously 0-30).
+0.2.0e | * Mana Remnants now has a 25% chance to spawn a Remnant on killing an enemy affected by an Elemental Ailment (instead of only Shock). Now Spawns a Remnant on Critically Hitting a target affected by an Elemental Ailment, no more than once every 2 second (instead of only Shock).
+0.1.0c | * Fixed a bug where some Persistent Buff Skills, such as Raging Spirits and Mana Remnants, were not working for the Infernalist when in Demon Form.
+## Supported By /36
+- Active Type: Buff, HasReservation, TotemCastsAlone, OngoingSkill, Persistent, GeneratesRemnants, AttackInPlace
+Vitality ISupports Persistent Buff Skills, causing you to gain Life Regeneration while the Skill is active.
+Vitality IISupports Persistent Buff Skills, causing you to gain Life Regeneration while the Skill is active.
+Herbalism ISupports Persistent Buff Skills, causing you to gain increased Life recovery from Flasks while the Skill is active.
+Herbalism IISupports Persistent Buff Skills, causing you to gain increased Life recovery from Flasks while the Skill is active.
+Cannibalism ISupports Persistent Buff Skills, causing you to recover Life on kill while the Skill is active.
+Cannibalism IISupports Persistent Buff Skills, causing you to recover Life on kill while the Skill is active.
+Selfless RemnantsSupports Skills that generate Remnants, causing those Remnants to affect Allies in your Presence when collected instead of you.
+Remnant Potency ISupports Skills which create Remnants, making those Remnants more powerful.
+Remnant Potency IISupports Skills which create Remnants, making those Remnants more powerful, but delaying their effect.
+Remnant Potency IIISupports Skills which create Remnants, making those Remnants more powerful, but delaying their effect.
+Thornskin ISupports Persistent Buff Skills, causing you to deal increased Thorns Damage while the Supported Skill is active.
+Thornskin IISupports Persistent Buff Skills, causing you to deal increased Thorns Damage while the Supported Skill is active.
+Direstrike ISupports Persistent Buff Skills, causing you to deal increased Attack Damage while on Low Life while the Supported Skill is active.
+Direstrike IISupports Persistent Buff Skills, causing you to deal increased Attack Damage while on Low Life while the Supported Skill is active.
+Cool HeadedSupports Persistent Buff Skills, causing Ignite applied to you to last for a shorter duration while the Supported Skill is active.
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+Precision ISupports Persistent Buff Skills, causing you to gain increased Accuracy while the Skill is active.
+Precision IISupports Persistent Buff Skills, causing you to gain increased Accuracy while the Skill is active.
+Warm BloodedSupports Persistent Buff Skills, causing Freeze applied to you to last for a shorter duration while the Supported Skill is active.
+Clarity ISupports Persistent Buff Skills, causing you to gain increased Mana Regeneration while the Skill is active.
+Clarity IISupports Persistent Buff Skills, causing you to gain increased Mana Regeneration while the Skill is active.
+Harmonic Remnants ISupports Skills which create Remnants, allowing those Remnants to be collected from further away.
+Harmonic Remnants IISupports Skills which create Remnants, allowing those Remnants to be collected from further away, with a chance to create an additional Remnant.
+Mysticism ISupports Persistent Buff Skills, causing you to deal increased Spell Damage while on full Energy Shield while the Supported Skill is active.
+Mysticism IISupports Persistent Buff Skills, causing you to deal increased Spell Damage while on full Energy Shield while the Supported Skill is active.
+Upwelling ISupports Persistent Buff Skills, causing your Minions to deal increased Damage while you are not on full Mana while the Supported Skill is active.
+Upwelling IISupports Persistent Buff Skills, causing your Minions to deal increased Damage while you are not on full Mana while the Supported Skill is active.
+Strong HeartedSupports Persistent Buff Skills, causing Shock applied to you to last for a shorter duration while the Supported Skill is active.
+Atziri's CommunionSupports Persistent Skills, making them Reserve Life instead of Spirit. Cannot Support Skills which create Minions.
+Khatal's RejuvenationSupports Skills that generate Remnants. Picking up Remnants from Supported Skills grants Khatal's Rejuvenation.
+Her DeclarationSupports Persistent Buff Skills, causing enemies that enter your Presence to become Intimidated while the Skill is active.
+Seraph's HeartSupports Persistent Buff Skills, providing a chance for enemies to calculate their Hits as though your Resistances were 90% while the skill is active.
+Arbiter's ReachSupports Persistent Buff Skills, causing you periodically grant Guard to allies in your Presence while the Skill is active.
+Healing RunesSupports Persistent Buff Skills, causing you to lose Runic Ward and heal nearby allies based on the Ward lost. Healing done is split between allies who are not on full Life.
+Mana Remnants
+You create Mana Remnants when you kill or Critically Hit enemies affected by Elemental Ailments. Walking over a Mana Remnant consumes it to restore your Mana.
+mana_regeneration_rate_+%
+IsSkillBuff
+1
+BuffGroupsID
+31
+IsBuffDefinition
+1
+BuffMergeModesID
+2
+##
+Codemana regeneration rate +%IsPublic0IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable1StatSemantics1
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

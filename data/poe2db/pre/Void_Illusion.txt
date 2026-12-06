@@ -1,0 +1,166 @@
+# poe2db: Void_Illusion
+# source: https://poe2db.tw/us/Void_Illusion
+# fetched: 2026-12-06T16:21:11.496Z
+# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+
+- Void Illusion SkillGemAscendancyVoidIllusion
+- Supported By /33
+- void_illusion_reserve buff
+Void Illusion
+Attack
+Buff, Persistent, AoE, Trigger, Duration
+Level: (1—20)
+Requires: Level (1—90)
+Requires: Any Martial Weapon, Unarmed
+While active, creates a short-lived illusory copy of yourself whenever you dodge roll. The copy can be damaged by enemies, and copies that are destroyed by an enemy will cause damaging explosions. Copies created this way have 1 Life.
+Buff
+base deal no damage [1]
+quality display active skill base area of effect radius is gem [1]
+skill desired amount override [1]
+Void Illusion
+Cooldown Time: 4.00 s (3 Times)
+Attack Damage: (350—1268)% of base
+Explosion radius is 3 metres
+Illusion duration is 2 seconds
+hide minion frame [1]
+triggered by void illusion [1]
+Additional Effects From Quality:
++(0—0.4) metre to explosion radius
+Skills can be managed in the Skills Panel.
+Show hidden stats
+## Recommended Support Gems /5
+Tier | Gems
+1 | Magnified Area I, Pin I, Vitality I
+2 | Life Leech I, Blind I, Overreach
+3 | Magnified Area II, Cooldown Recovery I, Warm Blooded
+4 | Vitality II, Culling Strike I, Cooldown Recovery II
+5 | Life Leech III, Blind II, Heft
+## From /1
+Grasp of the Void
+## Level Effect /40
+Level | Requires Level | Void Illusion
+1 | 0 | 350%
+2 | 3 | 385%
+3 | 6 | 424%
+4 | 10 | 463%
+5 | 14 | 501%
+6 | 18 | 541%
+7 | 22 | 581%
+8 | 26 | 619%
+9 | 31 | 654%
+10 | 36 | 692%
+11 | 41 | 732%
+12 | 46 | 775%
+13 | 52 | 822%
+14 | 58 | 872%
+15 | 64 | 926%
+16 | 66 | 985%
+17 | 72 | 1047%
+18 | 78 | 1115%
+19 | 84 | 1189%
+20 | 90 | 1268%
+21 | | 1352%
+22 | | 1442%
+23 | | 1538%
+24 | | 1641%
+25 | | 1750%
+26 | | 1867%
+27 | | 1991%
+28 | | 2124%
+29 | | 2265%
+30 | | 2416%
+31 | | 2577%
+32 | | 2749%
+33 | | 2932%
+34 | | 3127%
+35 | | 3335%
+36 | | 3558%
+37 | | 3795%
+38 | | 4047%
+39 | | 4317%
+40 | | 4605%
+Acronym
+Life
+Id
+VoidIllusion
+BaseType
+Void Illusion
+Class
+Skill Gems
+TargetTypes
+Any
+Type
+HasReservation, OngoingSkill, Persistent, Buff, Duration
+ItemType
+Metadata/Items/Gem/SkillGemAscendancyVoidIllusion
+ActiveSkillsCode
+void_illusion
+## Version history /3
+Version | Changes
+0.4.0 | - The Void Illusion Skill granted by Grasp of the Void now has a Cooldown of 4 seconds at all gem levels (previously 6-4).
+- The Void Illusion Skill granted by Grasp of the Void now deals 350-1268% Attack Damage at Gem levels 1-20 (previously 185-670%).
+- The Void Illusion Skill granted by Grasp of the Void now has 3 Cooldown Charges (previously 1).
+0.3.1 | * The Void Illusion Skill now works with Hollow Palm Technique's Physical Damage modifier.
+0.3.0 | - The Grasp of the Void Notable Passive Skill has been renamed to Illusory Void, and no longer requires Embrace the Darkness. It no longer provides Gain 1% of Extra Chaos Damage per 20 Unreserved Darkness, and instead grants a new Skill, Void Illusion!
+## Supported By /33
+- Active Type: HasReservation, OngoingSkill, Persistent, Buff, Duration
+Compressed Duration ISupports any skill that has a duration making that duration shorter.
+Compressed Duration IISupports any skill that has a duration making that duration shorter.
+Prolonged Duration ISupports any skill that has a duration, making that duration longer.
+Prolonged Duration IISupports any skill that has a duration, making that duration longer.
+Vitality ISupports Persistent Buff Skills, causing you to gain Life Regeneration while the Skill is active.
+Vitality IISupports Persistent Buff Skills, causing you to gain Life Regeneration while the Skill is active.
+Herbalism ISupports Persistent Buff Skills, causing you to gain increased Life recovery from Flasks while the Skill is active.
+Herbalism IISupports Persistent Buff Skills, causing you to gain increased Life recovery from Flasks while the Skill is active.
+Cannibalism ISupports Persistent Buff Skills, causing you to recover Life on kill while the Skill is active.
+Cannibalism IISupports Persistent Buff Skills, causing you to recover Life on kill while the Skill is active.
+Thornskin ISupports Persistent Buff Skills, causing you to deal increased Thorns Damage while the Supported Skill is active.
+Thornskin IISupports Persistent Buff Skills, causing you to deal increased Thorns Damage while the Supported Skill is active.
+Direstrike ISupports Persistent Buff Skills, causing you to deal increased Attack Damage while on Low Life while the Supported Skill is active.
+Direstrike IISupports Persistent Buff Skills, causing you to deal increased Attack Damage while on Low Life while the Supported Skill is active.
+Cool HeadedSupports Persistent Buff Skills, causing Ignite applied to you to last for a shorter duration while the Supported Skill is active.
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+Precision ISupports Persistent Buff Skills, causing you to gain increased Accuracy while the Skill is active.
+Precision IISupports Persistent Buff Skills, causing you to gain increased Accuracy while the Skill is active.
+Warm BloodedSupports Persistent Buff Skills, causing Freeze applied to you to last for a shorter duration while the Supported Skill is active.
+Clarity ISupports Persistent Buff Skills, causing you to gain increased Mana Regeneration while the Skill is active.
+Clarity IISupports Persistent Buff Skills, causing you to gain increased Mana Regeneration while the Skill is active.
+Mysticism ISupports Persistent Buff Skills, causing you to deal increased Spell Damage while on full Energy Shield while the Supported Skill is active.
+Mysticism IISupports Persistent Buff Skills, causing you to deal increased Spell Damage while on full Energy Shield while the Supported Skill is active.
+Upwelling ISupports Persistent Buff Skills, causing your Minions to deal increased Damage while you are not on full Mana while the Supported Skill is active.
+Upwelling IISupports Persistent Buff Skills, causing your Minions to deal increased Damage while you are not on full Mana while the Supported Skill is active.
+Strong HeartedSupports Persistent Buff Skills, causing Shock applied to you to last for a shorter duration while the Supported Skill is active.
+Atziri's CommunionSupports Persistent Skills, making them Reserve Life instead of Spirit. Cannot Support Skills which create Minions.
+Her DeclarationSupports Persistent Buff Skills, causing enemies that enter your Presence to become Intimidated while the Skill is active.
+Seraph's HeartSupports Persistent Buff Skills, providing a chance for enemies to calculate their Hits as though your Resistances were 90% while the skill is active.
+Arbiter's ReachSupports Persistent Buff Skills, causing you periodically grant Guard to allies in your Presence while the Skill is active.
+Healing RunesSupports Persistent Buff Skills, causing you to lose Runic Ward and heal nearby allies based on the Ward lost. Healing done is split between allies who are not on full Life.
+Void Illusion
+Dodge Rolling will create an illusory copy of you.
+IsSkillBuff
+1
+BuffGroupsID
+31
+IsBuffDefinition
+1
+BuffMergeModesID
+3
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

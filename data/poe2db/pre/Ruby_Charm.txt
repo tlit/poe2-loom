@@ -1,0 +1,99 @@
+# poe2db: Ruby_Charm
+# source: https://poe2db.tw/us/Ruby_Charm
+# fetched: 2026-12-06T16:04:16.002Z
+# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+
+- utility_charm_fire_resistance buff
+- Ruby Charm FourCharm8
+- Unique /1
+Ruby Charm
+You have additional Fire Resistance.
+base_fire_damage_resistance_%
+BuffGroupsID
+31
+IsBuffDefinition
+1
+BuffMergeModesID
+3
+## Buff Related /1
+tbl | code | mod
+UtilityFlaskBuffs | | +25% to Fire Resistance
+##
+Codebase fire damage resistance %IsPublic1IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable1StatSemantics1
+Ruby Charm
+Charms
+Lasts 4 Second
+Consumes 20 of 40 Charges on use
+Currently has 40 Charges
++25% to Fire Resistance
+Requires: Level 5
+Used when you take Fire damage from a Hit
+Used automatically when condition is met. Can only hold charges while in belt. Refill at Wells or by killing monsters.
+DropLevel
+5
+BaseType
+Ruby Charm
+Class
+Charms
+Flags
+CanBeCorrupted, CanHaveAspects
+Type
+Metadata/Items/Flasks/FourCharm8
+Tags
+utility_flask, flask
+Icon
+Art/2DItems/Charms/Basetypes/RubyCharm
+## Used when you take Fire damage from a Hit
+FamilyFlaskEnchantmentDomainsFlask (2)GenerationTypeUnique (3)Stats
+- local flask use on fire damage taken 1 — 1 Local
+Base.base_level
+1
+Base.tag
+default, flask, utility_flask
+Base.x_size
+1
+Base.y_size
+2
+Base.description_text
+ItemDescriptionFlask, ItemDescriptionFlaskUtility1
+Quality.max_quality
+20
+Charges.max_charges
+2
+Mods.stat_description_list
+Data/StatDescriptions/stat_descriptions.csd
+Mods.enable_rarity
+normal, magic, unique
+Mods.disable_rarity
+rare
+Mods.inventory_type
+Flask
+Usable.use_type
+Usable
+Usable.action
+flask
+## Unique /1
+Charms
+Ngamahu's Chosen Ruby Charm
+Charms
+Requires: Level 5
+Used when you take Fire damage from a Hit
+(30—40)% increased Charges
+Grants up to your maximum Rage on use
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

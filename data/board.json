@@ -1,0 +1,160 @@
+{
+ "name": "Ignite Remnants Chayula",
+ "cards": [
+  {
+   "id": "r8wvs87x",
+   "type": "image",
+   "zone": "one",
+   "src": "/images/90754375ae06cd1f.png",
+   "x": 0,
+   "y": 114,
+   "w": 689,
+   "label": "",
+   "kind": "auto",
+   "z": 7,
+   "source": "confirmed"
+  },
+  {
+   "id": "36utqcy7",
+   "type": "image",
+   "zone": "pre",
+   "src": "/images/e5b3091e2ede3643.png",
+   "x": 148,
+   "y": 66,
+   "w": 340,
+   "label": "",
+   "kind": "auto",
+   "z": 3
+  },
+  {
+   "id": "3s3gubwc",
+   "type": "image",
+   "zone": "pre",
+   "src": "/images/4ab04428476c2572.png",
+   "x": 146,
+   "y": 362,
+   "w": 340,
+   "label": "",
+   "kind": "auto",
+   "z": 5
+  },
+  {
+   "id": "ag4hmaiq",
+   "type": "image",
+   "zone": "pre",
+   "src": "/images/5f6721e22bc5dc8a.png",
+   "x": 319,
+   "y": 638,
+   "w": 203,
+   "label": "",
+   "kind": "auto",
+   "z": 9
+  },
+  {
+   "id": "nnvpb4w9",
+   "type": "image",
+   "zone": "pre",
+   "src": "/images/65ce09e0ed3f9e21.png",
+   "x": 310,
+   "y": 811,
+   "w": 202,
+   "label": "",
+   "kind": "auto",
+   "z": 11
+  },
+  {
+   "id": "z0mp72u3",
+   "type": "image",
+   "zone": "pre",
+   "src": "/images/2463136fe6752157.png",
+   "x": 78,
+   "y": 654,
+   "w": 200,
+   "label": "",
+   "kind": "auto",
+   "z": 13
+  },
+  {
+   "id": "gotchas10",
+   "type": "note",
+   "zone": "one",
+   "x": 720,
+   "y": 114,
+   "w": 300,
+   "z": 14,
+   "label": "1.0 gotchas (unconfirmed)",
+   "kind": "mechanic",
+   "source": "rumour",
+   "text": "Full list with workarounds: data/gotchas-1.0.md. Fill in when the patch notes land.\n\nWRECK\n1. Kalguuran gems / Runic Ward not core\n2. Flame Breath loses compounding, or shapeshift Druid-only\n3. Xoph's Pyre reworded AND Threads of Chaos absent\n12. Compounding ignite / Flammability rules change\n\nDENT\n4. Into the Breach / Choice of Power reshaped\n5. Fireflower stops triggering charms\n6. Living Lightning no longer a minion\n8. Hollow Mask loses ally sharing or efficiency\n\nROUGH\n7. Wither becomes DoT-only\n9. Lineage supports rebalanced\n10. Empire's Grasp / Knockback changed\n11. One-copy support rule returns"
+  }
+ ],
+ "split": 0.5,
+ "trees": {
+  "0-5-live-pob2": {
+   "cls": "Monk",
+   "asc": "",
+   "allocated": []
+  }
+ },
+ "activeTree": "0-5-live-pob2",
+ "updated": 1796576765131,
+ "range": {
+  "presence": {
+   "base": 4,
+   "inc": 0
+  },
+  "minionPresence": {
+   "on": false,
+   "base": 4,
+   "inc": 0
+  },
+  "minions": [
+   {
+    "id": "uz8zfs42",
+    "x": 3.2,
+    "y": -4.8
+   },
+   {
+    "id": "fh7pxj68",
+    "x": -2,
+    "y": 2.5
+   },
+   {
+    "id": "7m5fezh9",
+    "x": 8.8,
+    "y": -5
+   }
+  ],
+  "enemies": [
+   {
+    "id": "nw85f3kt",
+    "x": 5.2,
+    "y": -4.2
+   },
+   {
+    "id": "jksax6x7",
+    "x": 9,
+    "y": 0.5
+   },
+   {
+    "id": "tzd5nljq",
+    "x": 7.5,
+    "y": 1.5
+   }
+  ],
+  "target": {
+   "x": 5.8,
+   "y": -0.1
+  },
+  "areas": [
+   {
+    "id": "qwuo5uhu",
+    "name": "Explosion",
+    "radius": 1.8,
+    "inc": 0,
+    "anchor": "target",
+    "color": "#e0823f"
+   }
+  ]
+ }
+}

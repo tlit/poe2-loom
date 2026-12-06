@@ -1,0 +1,218 @@
+# poe2db: Despair
+# source: https://poe2db.tw/us/Despair
+# fetched: 2026-12-06T16:40:23.391Z
+# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+
+- Despair SkillGemDespair
+- Supported By /52
+- Microtransactions /3
+- curse_chaos_weakness buff
+- Despair
+- Despair(Data\Mods/hover - 5)
+- Despair Monster /2
+- Despair Ref /0
+Despair
+Spell
+AoE, Chaos, Duration, Curse, Repeatable
+Tier: 9
+Level: (9—20)
+Cost: (89—178) Mana
+Cast Time: 0.70 sec
+Requires: Level (31—90), (57—157) Int
+Curse all targets in an area after a short delay, lowering their Chaos Resistance.
+Curse applies after 1.5 seconds delay
+Curse does not apply to enemies above level (0—47)
+Curse inflicts (-49—-41)% to Chaos Resistance
+Curse radius is (2.2—3.1) metres
+Curse duration is (6.6—7.4) seconds
+base deal no damage [1]
+can perform skill while moving [1]
+movement speed +% final while performing action [-70]
+movement speed acceleration +% per second while performing action [160]
+movement speed while performing action locked duration % [50]
+Additional Effects From Quality:
+(0—10)% increased Curse Magnitudes
+(0—50)% reduced Mana Cost
+Skills can be managed in the Skills Panel.
+Show hidden stats Open Video
+## Recommended Support Gems /4
+Tier | Gems
+1 | Impending Doom, Prolonged Duration I, Heightened Curse
+2 | Lifetap, Focused Curse, Abiding Hex
+3 | Prolonged Duration II, Decaying Hex, Ritualistic Curse
+4 | Efficiency II, Rapid Casting II, Burning Inscription
+## From /1
+Uncut Skill Gem (Level 9)
+## Level Effect /32
+Level | Requires Level | Int | Mana | Curse duration is 6 seconds | Curse radius is 1.5 metres | Curse inflicts -35% to Chaos Resistance | Curse does not apply to enemies above level 20
+9 | 31 | 57 | 89 | 6.6 | 2.2 | -41 | 47
+10 | 36 | 65 | 96 | 6.6 | 2.3 | -41 | 52
+11 | 41 | 74 | 103 | 6.8 | 2.3 | -42 | 56
+12 | 46 | 82 | 110 | 6.8 | 2.4 | -43 | 61
+13 | 52 | 92 | 118 | 6.8 | 2.5 | -44 | 66
+14 | 58 | 103 | 126 | 7 | 2.6 | -44 | 72
+15 | 64 | 113 | 134 | 7 | 2.7 | -45 | 74
+16 | 66 | 116 | 142 | 7 | 2.8 | -46 | 76
+17 | 72 | 126 | 151 | 7.2 | 2.8 | -47 | 78
+18 | 78 | 137 | 160 | 7.2 | 2.9 | -47 | 0
+19 | 84 | 147 | 169 | 7.2 | 3 | -48 | 0
+20 | 90 | 157 | 178 | 7.4 | 3.1 | -49 | 0
+21 | | | 188 | 7.4 | 3.1 | -50 | 0
+22 | | | 198 | 7.4 | 3.1 | -50 | 0
+23 | | | 208 | 7.6 | 3.2 | -51 | 0
+24 | | | 219 | 7.6 | 3.2 | -52 | 0
+25 | | | 230 | 7.6 | 3.2 | -53 | 0
+26 | | | 241 | 7.8 | 3.3 | -53 | 0
+27 | | | 253 | 7.8 | 3.3 | -54 | 0
+28 | | | 265 | 7.8 | 3.3 | -55 | 0
+29 | | | 277 | 8 | 3.4 | -56 | 0
+30 | | | 289 | 8 | 3.4 | -56 | 0
+31 | | | 302 | 8 | 3.4 | -57 | 0
+32 | | | 316 | 8.2 | 3.5 | -57 | 0
+33 | | | 329 | 8.2 | 3.5 | -57 | 0
+34 | | | 344 | 8.2 | 3.5 | -58 | 0
+35 | | | 358 | 8.4 | 3.6 | -58 | 0
+36 | | | 373 | 8.4 | 3.6 | -59 | 0
+37 | | | 388 | 8.4 | 3.6 | -59 | 0
+38 | | | 404 | 8.6 | 3.7 | -59 | 0
+39 | | | 420 | 8.6 | 3.7 | -60 | 0
+40 | | | 437 | 8.6 | 3.7 | -60 | 0
+Acronym
+Resistance, Curse
+Id
+Despair
+BaseType
+Despair
+Class
+Skill Gems
+TargetTypes
+Ground, Enemy, , ,
+Type
+Spell, Area, Duration, Trappable, Totemable, Mineable, Multicastable, Triggerable, Cascadable, Chaos, AppliesCurse, Unleashable, AreaSpell, UsableWhileMoving
+BuffIcon
+ItemType
+Metadata/Items/Gems/SkillGemDespair
+ActiveSkillsCode
+despair
+## Version history /3
+Version | Changes
+0.4.0 | - Temporal Chains, Elemental Weakness, Enfeeble, Vulnerability, Despair and Inevitable Agony now have lowered radius scaling for Gem Level 20+, increasing by 0.1 metres every 3 levels (previously every level).
+0.3.0 | - Despair: Curse now inflicts -41 to -49% to Chaos Resistance at Gem levels 9-20 (previously -20 to -24%).
+- Enabled the following existing Footprints Effect microtransactions for use in Path of Exile 2: Apollyon Footprints, Arcane Footprints, Arctic Footprints, Darkshard Footprints, Despair Footprints, Dragon Hunter Footprints, Ebony Footprints, Fire Footprints, Ghostflame Footprints, Gore Footprints, Huntsman Footprints, Ice Footprints, Infernal Footprints, Lightning Footprints, Madcap Footprints, Midnight Pact Footprints, Misery Footprints, Necrotic Footprints, Overseer Footprints, Pure Light Footprints, Radiant Footprints, Scavenger Footprints, Silver Wrangler Footprints, Wild Footprints, Wild Gold Footprints, and Wrangler Footprints.
+0.2.0 | - Despair now causes Cursed enemies to have -20% to Chaos Resistance at Gem level 9 (previously -32%), scaling up to -24% at Gem level 20 (previously -36%).
+- Fixed a bug where some modifiers that affected Delirium Splinters, such as Distilled Despair or the I'm not afraid of you! Notable Atlas Passive, were not working correctly.
+## Supported By /52
+- Active Type: Spell, Area, Duration, Trappable, Totemable, Mineable, Multicastable, Triggerable, Cascadable, Chaos, AppliesCurse, Unleashable, AreaSpell, UsableWhileMoving
+Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+LifetapSupports any Skill, turning its Mana cost into a Life cost. Does not support Skills which reserve Spirit.
+Atalui's BloodlettingSupports any Skill, turning a portion of its Mana cost into a Life cost. Does not support Skills which reserve Spirit. Supported Skills Gain a portion of their Life cost as extra Physical Damage.
+Compressed Duration ISupports any skill that has a duration making that duration shorter.
+Compressed Duration IISupports any skill that has a duration making that duration shorter.
+Prolonged Duration ISupports any skill that has a duration, making that duration longer.
+Prolonged Duration IISupports any skill that has a duration, making that duration longer.
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+MobilitySupports skills that can be used while moving, allowing you to move faster while using them.
+Slow PotencySupports any skill, causing inflicted Slows to be more powerful.
+DeliberationSupports skills that can be used while moving, causing you to move slower while using them, but granting more damage in exchange.
+InhibitorSupports any Skill you use or Trigger yourself. Supported Skills cannot consume Charges or Infusion by any means. Cannot Support Skills which require Charges or Infusion to be used.
+Magnified Area ISupports any skill with an area of effect, making it larger.
+Magnified Area IISupports any skill with an area of effect, making it larger.
+Oisín's OathSupports Skills which Hit enemies, causing their Mana Leech to recover based on Elemental damage instead of Physical damage.
+Rapid Casting ISupports Spells, causing them to cast faster.
+Rapid Casting IISupports Spells, causing them to cast faster.
+Rapid Casting IIISupports Spells, causing them to cast faster for each different Spell you've cast in the last eight seconds.
+Concentrated AreaSupports any skill with an area of effect, causing that area to be smaller but any area damage it deals to be higher.
+Spell EchoSupports Cascadable Spells you use yourself. Supported Spells Echo.
+Arcane SurgeSupports Spells you cast yourself, tracking the mana you spend to cast them. Spending enough mana grants a burst of Mana Regeneration and Cast Speed.
+ExpandSupports Spells you cast yourself, Sealing them over time. The Seals are broken when cast, increasing area of effect. Cannot support Channelling Skills or Skills with a Cooldown or which already gain Seals.
+UnleashSupports Repeatable Spells you cast yourself, Sealing them over time. The Seals are broken when cast, each causing the Spell to Repeat. Cannot support skills with a Cooldown or which already gain Seals.
+Zarokh's RevoltSupports Repeatable Spells you cast yourself, Sealing them over time and giving them a moderate Cooldown. The Seals are broken when cast, each causing the Spell to Repeat. Cannot support skills which already have a Cooldown or gain seals.
+Impending DoomSupports Curse skills you cast yourself, causing them to trigger Doom Blast on Cursed enemies when the Curse expires.
+Hex BloomSupports Curses, spreading their effects when a Cursed enemy dies.
+Heightened CurseSupports Curse Skills, magnifying their power.
+Decaying HexSupports Curse skills. Supported skill Trigger Profane Decay on each target they curse to inflict a damaging Debuff.
+Focused CurseSupports Curse skills, causing them to Curse enemies more quickly after being cast.
+Ritualistic CurseSupports Curse skills, causing them to cover a larger area but take longer to Curse enemies.
+Chaos MasterySupports Chaos skills, granting them an additional level. Does not support skills which do not have levels.
+Spell CascadeSupports Cascadable Spells, causing them to Cascade to either side of the target area, along a randomly chosen axis.
+Cursed GroundSupports Curse Skills. Supported Curse Skills create areas which Curse Enemies so long as they are within them.
+Doedre's UndoingSupports Curse Skills. Supported Skills create an area which Curses Enemies within it, and spawns Witchtoads in that area. Witchtoads leap at enemies that get close, and seek out Cursed enemies with higher aggression. Dark Consequences will be Triggered when they hit enemies with their leap, violently exploding the Witchtoad.
+Burning InscriptionSupports any Skill which creates Runic Inscriptions when Cast, causing those Runic Inscriptions to trigger Burning Inscription when they expire. Burning Inscription is a Spell which creates Ignited Ground based off of your Maximum Mana.
+Potent ExposureSupports Skills which apply Exposure to Enemies, increasing the effect of applied Exposure.
+Considered CastingSupports Spell Skills that Hit Enemies and you cast yourself, boosting Damage at the cost of Cast Speed.
+ExpanseSupports any Skill that you use yourself, granting it significantly higher Area of Effect but causing it to gain a long cooldown. Cannot support Skills which already have a cooldown.
+Profanity ISupports Skills you use yourself. Supported Skills consume a Corpse on use, dealing more Chaos Damage if they do.
+Profanity IISupports Skills you use yourself. Supported Skills consume many Corpses on use, dealing more Chaos Damage per Corpse consumed.
+Abiding HexSupports Curse Skills you cast yourself. Supported Skills will consume Power Charges on use, gaining significant Curse duration if they do. Cannot Support Skills which consume Power Charges.
+CatharsisSupports any Skill you use yourself, causing supported Skill to detonate Volatility that is present on you. Supported Skill can only be used while you have a certain amount of Volatility and cannot support Skills which already have another Condition.
+Kalisa's CrescendoSupports Curse Skills. Enemies Cursed by Supported Skills are Pacified for the final portion of the Supported Curse's duration.
+Atziri's AllureSupports Curse Spells you cast yourself, causing those Curses to ignore the usual Curse Limit, but be reflected back to you when inflicted.
+Atziri's Call[DNT-UNUSED] Supports Spells you use yourself which Hit enemies. On Critical Hit with supported Spells, Trigger Atziri's Storm at the location of the nearest enemy.
+Zarokh's RefrainSupports Cascadable Spells you cast yourself. Supported Spells Echo thrice, but are given a Cooldown. Cannot support skills which already have a Cooldown.
+Hayoxi's FulminationSupports Curse Skills, giving them a short cooldown but causing them to create areas which Curse enemies so long as they are within them. Cursed areas from Supported Skills gather power before erupting in a column of annihilating light after a moderate delay.
+Trickster's ShardSupports non-instant Spells you cast yourself. Supported Spells will Trigger Fragment Self, creating a Fractured Mimic which will cast that Spell if you get enough of them.
+Tul's AvalancheSupports Cascadable Spells you cast yourself, Sealing them when you Block, The Seals are broken when used, each making the Spell Echo. Cannot support skills with a Cooldown or which already gain Seals.
+## Microtransactions /3
+Sanguine Despair Effect
+Despair Skin, Sanguine
+Cost: 70
+Your Despair becomes a Sanguine Effect.
+Delirium Despair Effect
+Despair Skin, Delirium
+Cost: 100
+Your Despair becomes a Delirium Effect.
+Despair
+Curse inflicts lowered Chaos Resistance.
+base_chaos_damage_resistance_%
+IsSkillBuff
+1
+BuffGroupsID
+31
+IsBuffDefinition
+1
+BuffMergeModesID
+6
+## Buff Related /1
+tbl | code | mod
+CurseTypes | Despair |
+##
+Codebase chaos damage resistance %IsPublic1IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable1StatSemantics1
+##
+NameDespairFamilyMonsterAfflictionRareDomainsMonster (3)GenerationTypeDelirium (20)
+AfflictionUniqueSplitPhysicalPizzaSlam
+Cooldown Time: 10.00 s
+alternate minion [7]
+base skill effect duration [500]
+##
+NameDespairFamilyMonsterAfflictionUniqueDomainsMonster (3)GenerationTypeDelirium (20)
+AfflictionUniqueSplitPhysicalPizzaSlam
+Cooldown Time: 10.00 s
+alternate minion [7]
+base skill effect duration [500]
+## Despair Monster /2
+Name | Damage% | Life% | Spectre
+Ciara, the Curse Weaver | 175 | 250 |
+Ribrattle | 80 | 80 |
+## Despair Ref /0
+## Despair
+Despair is a Curse that lowers the Chaos Resistance of those affected. If not otherwise specified, Despair lowers Chaos Resistance by 25%.
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

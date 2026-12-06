@@ -1,0 +1,141 @@
+# poe2db: Powered_by_Verisium
+# source: https://poe2db.tw/us/Powered_by_Verisium
+# fetched: 2026-12-06T16:40:10.485Z
+# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+
+- Powered by Verisium SkillGemPoweredByVerisium
+- Supported By /30
+- Runeshape Combinations /2
+Powered by Verisium
+Spell
+Repeatable
+Level: (1—20)
+Cost: (20—155) Ward
+Cooldown Time: (7.00—5.10) s
+Cast Time: 0.70 sec
+Requires: Level (1—90)
+Spends Ward to generate Verisium Infusions, which can be used in place of any Elemental Infusions.
+Generates (1—4) Verisium Infusions
+Additional Effects From Quality:
+(0—50)% increased Verisium Infusion duration
+(0—20)% chance to gain an additional Infusion
+Skills can be managed in the Skills Panel.
+Show hidden stats
+## Recommended Support Gems /4
+Tier | Gems
+1 | Efficiency I, Rapid Casting I
+2 | Second Wind I
+3 | Cooldown Recovery I
+4 | Efficiency II, Second Wind II, Cooldown Recovery II
+## Level Effect /40
+Level | Requires Level | Mana | CooldownTime | Generates 1 Verisium Infusions
+1 | 0 | 20 | 7000 | 1
+2 | 3 | 24 | 6900 | 1
+3 | 6 | 28 | 6800 | 1
+4 | 10 | 33 | 6700 | 1
+5 | 14 | 38 | 6600 | 1
+6 | 18 | 44 | 6500 | 1
+7 | 22 | 49 | 6400 | 2
+8 | 26 | 55 | 6300 | 2
+9 | 31 | 61 | 6200 | 2
+10 | 36 | 68 | 6100 | 2
+11 | 41 | 75 | 6000 | 2
+12 | 46 | 82 | 5900 | 2
+13 | 52 | 90 | 5800 | 3
+14 | 58 | 98 | 5700 | 3
+15 | 64 | 106 | 5600 | 3
+16 | 66 | 115 | 5500 | 3
+17 | 72 | 124 | 5400 | 3
+18 | 78 | 134 | 5300 | 3
+19 | 84 | 144 | 5200 | 4
+20 | 90 | 155 | 5100 | 4
+21 | | 166 | 5000 | 4
+22 | | 177 | 4900 | 4
+23 | | 190 | 4800 | 4
+24 | | 202 | 4700 | 4
+25 | | 216 | 4600 | 5
+26 | | 230 | 4500 | 5
+27 | | 244 | 4400 | 5
+28 | | 260 | 4300 | 5
+29 | | 276 | 4200 | 5
+30 | | 293 | 4100 | 5
+31 | | 310 | 4000 | 5
+32 | | 329 | 3900 | 5
+33 | | 348 | 3800 | 5
+34 | | 368 | 3700 | 5
+35 | | 389 | 3600 | 5
+36 | | 410 | 3500 | 5
+37 | | 433 | 3400 | 5
+38 | | 457 | 3300 | 5
+39 | | 482 | 3200 | 5
+40 | | 507 | 3100 | 5
+Id
+PoweredByVerisium
+BaseType
+Powered by Verisium
+Class
+Skill Gems
+TargetTypes
+Any
+Type
+Spell, GeneratesInfusion, Multicastable, Triggerable, Unleashable, Cooldown
+ItemType
+Metadata/Items/Gems/SkillGemPoweredByVerisium
+ActiveSkillsCode
+powered_by_verisium
+## Version history /1
+Version | Changes
+0.5.0 | * Added 21 Kalguuran Skills that can be crafted from Remnants: Animus Exchange, Animus Splinters, Bitter Dead, Conductive Runes, Detonate Living, Eternal March, Explosive Transmutation, Fragments of the Past, Frostflame Nova, Grim Pillars, Hollow Shell, Leylines, Powered by Verisium, Refutation, Remnants of Kalguur, Repulsion, Runic Reprieve, Skyfall, Triskelion Cascade, Verisium Manifestations, and Voltaic Barrier.
+* Added 21 Kalguuran Skills that can be crafted from Remnants: Animus Exchange, Animus Splinters, Bitter Dead, Conductive Runes, Detonate Living, Eternal March, Explosive Transmutation, Fragments of the Past, Frostflame Nova, Grim Pillars, Hollow Shell, Leylines, Powered by Verisium, Rain of Blades, Refutation, Remnants of Kalguur, Repulsion, Runic Reprieve, Skyfall, Triskelion Cascade, Verisium Manifestations, Voltaic Barrier, and Wardbound Minions.
+## Supported By /30
+- Active Type: Spell, GeneratesInfusion, Multicastable, Triggerable, Unleashable, Cooldown
+Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+LifetapSupports any Skill, turning its Mana cost into a Life cost. Does not support Skills which reserve Spirit.
+Atalui's BloodlettingSupports any Skill, turning a portion of its Mana cost into a Life cost. Does not support Skills which reserve Spirit. Supported Skills Gain a portion of their Life cost as extra Physical Damage.
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+Second Wind ISupports Skills which have a cooldown, giving them extra uses of that cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+Second Wind IISupports Skills which have a cooldown, giving them extra uses of that cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+Second Wind IIISupports Skills which have a cooldown, giving them extra uses of that cooldown and causing them to recover your Life when a Skill is used and goes on cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+Slow PotencySupports any skill, causing inflicted Slows to be more powerful.
+Cooldown Recovery ISupports skills with Cooldowns, increasing the rate at which those Cooldowns Recover. Cannot modify the skills of minions.
+Cooldown Recovery IISupports skills with Cooldowns, increasing the rate at which those Cooldowns Recover. Cannot modify the skills of minions.
+InhibitorSupports any Skill you use or Trigger yourself. Supported Skills cannot consume Charges or Infusion by any means. Cannot Support Skills which require Charges or Infusion to be used.
+Atziri's ImpatienceSupports Skills you use yourself that have Cooldowns, dramatically increasing the rate at which those Cooldowns Recover, but causing you to lose Life, Mana, and Energy Shield when they are used. Cannot Support Meta Skills or Persistent Skills, or modify the Skills of Minions.
+Oisín's OathSupports Skills which Hit enemies, causing their Mana Leech to recover based on Elemental damage instead of Physical damage.
+Rapid Casting ISupports Spells, causing them to cast faster.
+Rapid Casting IISupports Spells, causing them to cast faster.
+Rapid Casting IIISupports Spells, causing them to cast faster for each different Spell you've cast in the last eight seconds.
+Arcane SurgeSupports Spells you cast yourself, tracking the mana you spend to cast them. Spending enough mana grants a burst of Mana Regeneration and Cast Speed.
+Zarokh's RevoltSupports Repeatable Spells you cast yourself, Sealing them over time and giving them a moderate Cooldown. The Seals are broken when cast, each causing the Spell to Repeat. Cannot support skills which already have a Cooldown or gain seals.
+Potent ExposureSupports Skills which apply Exposure to Enemies, increasing the effect of applied Exposure.
+Considered CastingSupports Spell Skills that Hit Enemies and you cast yourself, boosting Damage at the cost of Cast Speed.
+Profanity ISupports Skills you use yourself. Supported Skills consume a Corpse on use, dealing more Chaos Damage if they do.
+Profanity IISupports Skills you use yourself. Supported Skills consume many Corpses on use, dealing more Chaos Damage per Corpse consumed.
+CatharsisSupports any Skill you use yourself, causing supported Skill to detonate Volatility that is present on you. Supported Skill can only be used while you have a certain amount of Volatility and cannot support Skills which already have another Condition.
+Atziri's Call[DNT-UNUSED] Supports Spells you use yourself which Hit enemies. On Critical Hit with supported Spells, Trigger Atziri's Storm at the location of the nearest enemy.
+Uhtred's RiteSupports skills with Cooldowns, causing them to grant Overflowing Chalice when used. Supported skills deal more damage during the effect of your Life Flask and have increased Mana Cost Efficiency during the effect of your Mana Flask.
+Trickster's ShardSupports non-instant Spells you cast yourself. Supported Spells will Trigger Fragment Self, creating a Fractured Mimic which will cast that Spell if you get enough of them.
+Uhtred's ConstellationSupports non-instant skills which have a cooldown, granting them two additional cooldown uses and more damage per different skill with a cooldown you have used recently.
+## Runeshape Combinations /2
+Powered by Verisium (Level 20) Lv70+
+Powered by Verisium Lv30-74
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

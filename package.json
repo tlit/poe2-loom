@@ -1,0 +1,13 @@
+{
+  "name": "poe2-loom",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Loom: a Path of Exile 2 build-stitching board with Claude as the analyst",
+  "scripts": {
+    "start": "node server.mjs --open",
+    "serve": "node server.mjs",
+    "tree": "node tools/tree-ingest.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

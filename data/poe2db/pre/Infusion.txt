@@ -1,0 +1,140 @@
+# poe2db: Infusion
+# source: https://poe2db.tw/us/Infusion
+# fetched: 2026-12-06T16:41:22.125Z
+# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+
+- Infusion SupportGemInfusion
+- Supported Gem /9
+- storm_barrier_support_damage buff
+Infusion
+Support
+Buff
+Category:
+Cost Multiplier: 130%
+Support Requirements: +5 Dex
+Supports Persistent Buff Skills, making the Buff they grant more powerful.
+Supported Skills have 30% more Buff effect
+Place into a Skill's Support Gem socket in the Skills Panel to apply its effects to that Skill. You cannot have multiple Support Gems of the same Category socketed within one Skill.
+Show hidden stats
+## Level Effect /1
+Acronym
+Buff, Persistent
+Id
+BuffedHeraldSupport
+BaseType
+Infusion
+Class
+Support Gems
+BuffIcon
+ItemType
+Metadata/Items/Gems/SupportGemInfusion
+## Version history /11
+Version | Changes
+1.0.0 | - After Warrior, Sorceress is the class he wants to work on the most. The Ascendancy changes are done, but he wanted to rework more of the class fundamentals. He isnt happy with Elemental Infusion and wants to take another crack at it. (Korea 28:43, Thailand 1 29:28)
+- Sorceress rework (incl. Infusions) probably isnt 1.0, more like 1.1. New classes come first. (Turkey E 24:19, Turkey F 9:27)
+- Infusions could get completely changed or even removed as part of the Sorceress work, but also 1.1 or later. Warrior gets animation changes and number buffs in 1.0. (Turkey T 8:14)
+0.5.2 | * Fixed a bug where the small Passive Skills leading up to the Everlasting Infusions and Empowering Infusions Notable Passive Skills were swapped.
+0.5.1 | * The Empowering Infusion Notable Passive Skill now grants 35% increased Spell Damage if you have consumed an Elemental Infusion Recently (previously 30%).
+* The Principal Infusion Notable Passive Skill now grants 30% increased Elemental Infusion duration (previously 20%).
+* Small Passives granting 12% increased Spell Damage if you have consumed an Elemental Infusion Recently now have values of 15%.
+* The maximum number of Verisium Infusions that you can have at once is now equal to the maximum number of any single type of Elemental Infusion you can have.
+0.5.0 | * Added 8 Kalguuran Supports that can be crafted from remnants: Concussive Runes, Fist of Kalguur, Healing Runes, Kalguuran Conviction, Runeforged Blades, Runic Extraction, Runic Infusion and Scouring Flame.
+* The Essence Infusion Notable Passive Skill now grants 12% faster start of Energy Shield Recharge, and +12 to Intelligence (previously +10). It no longer grants 40% increased Energy Shield Recharge Rate.
+* Fixed a bug where Rogue Exiles had a higher maximum Infusion count than intended.
+* Fixed a bug where Arc provided additional chains regardless of whether Lightning Infusion was consumed.
+* Added 7 Kalguuran Supports that can be crafted from remnants: Concussive Runes, Fist of Kalguur, Healing Runes, Runeforged Blades, Runic Extraction, Runic Infusion and Scouring Flame.
+* Fixed a bug where Arc would gain it's Lightning Infused stats when not spending a Lightning Infusion.
+0.4.0b | * Fixed a bug where Elemental Equilibrium's stated order of infusion creation was the opposite of its actual effect. The description has been updated to match the effect.
+0.4.0 | - Refracted Infusion now grants: When collecting an Elemental Infusion, gain another different Elemental Infusion (previously 50% chance).
+- Thaumaturgical Infusion now grants: +1% to Maximum Cold Resistance per 3 Blue Support Gems Socketed (previously 4). +1% to Maximum Fire Resistance per 3 Red Support Gems Socketed (previously 4). +1% to Maximum Lightning Resistance per 3 Green Support Gems Socketed (previously 4).
+- The Elemental Equilibrium Keystone now grants Cold Infusion Remnants you create are instead Fire, Fire Infusion Remnants you create are instead Lightning, Lightning Infusion Remnants you create are instead Cold.
+- Principal Infusion now has Remnants can be collected from 30% further away (previously 20%).
+- Firestorm: Now deals 31 to 47 Fire Damage at Gem level 11 (previously 16 to 23), scaling to 111 to 167 Fire Damage at Gem level 20 (previously 56 to 83). Storm radius is now 3 metres (previously 2.8. Now additionally has Fire Infusion grants 100% increased Damage. Fire Infusion now grants +1.5 metres to storm radius (previously 1.8). Fire Infusion now grants 100% increased bolt frequency (previously 200%). Cold infused Ice Bolts now deal 27 to 40 Cold Damage at Gem level 11 (previously 16 to 24), scaling to 95 to 143 Cold Damage at Gem level 20 (previously 58 to 86). Lightning Infused Lightning Bolts now deal 4 to 83 Lightning Damage at Gem level 11 (previously 2 to 44), scaling to 16 to 302 Lightning Damage at Gem level 20 (previously 8 to 156).
+- Fixed a bug where Inhibitor Support was granting more damage per Infusion rather than per Infusion type.
+- Fixed a bug where fire infusion stats were not applying to Ice and Lightning Bolts of Firestorm.
+0.3.1 | * The Principal Infusion Notable Passive Skill now has "Remnants can be collected from 20% further away" (previously 15%).
+0.3.0b | * Fixed an issue where some Infusion Duration small passives were labelled as "Infusion Damage". A Notable in the Sorceress starting area has also been renamed from "Infused Spell Damage" to instead be "Principal Infusion".
+0.3.0 | - The Lightning/Cold/Fire/Chaos Infusion Support Gems have been renamed to Lightning/Cold/Fire/Chaos Attunement.
+- Added a new Intelligence Skill Gem — Frost Darts: Conjures a number of icy Projectiles that launch towards the target. Projectiles that Hit a Chilled or Frozen target create chunks of ice that deal additional damage on impacting the ground. Consumes a Cold Infusion if possible to cause each Projectile to lodge into the enemy then explode.
+- Added a new Intelligence Persistent Buff Gem — Siphon Elements: While active, has a chance to create an Infusion Remnant when you Freeze, Shock or Ignite a target.
+- Added a new mechanic called Elemental Infusion that many Elemental Spells interact with. Some skills create Infusions of a specific element as Remnants on the ground, which can be picked up to grant you the Infusion. Other skills can consume Infusions of a specific type to grant additional bonuses depending on the skill. Some skills consume infusions that match the skill's elemental type, while others have cross-elemental infusions.
+- The following have been renamed to avoid confusion with the new Elemental Infusion mechanic:
+- Spire of Ire's Chaotic Infusion Unique Skill has been renamed to Chaotic Surge.
+- The Charge Infusion Skill has been renamed to Charge Regulation.
+- The Elemental Surge Notable Passive Skill (previously Elemental Infusions) now grants 3 Surges when consuming a Power, Frenzy or Endurance Charge (previously 2).
+- The Heart of the Storm Notable Passive Skill has been renamed to Refracted Infusion, and no longer grants 40% of Elemental Damage taken Recouped as Energy Shield. Instead, it now provides 50% chance when collecting an Elemental Infusion to gain another different Elemental Infusion.
+- The Elemental Equilibrium Keystone Passive Skill has been redesigned. It now causes Infusion Remnants you create to be random elements.
+- Arc: Is now a Projectile. It no longer causes explosions against shocked enemies and is no longer a payoff skill. It now chains 6-9 times at Gem levels 5-20 (previously 5-8). It now has 50% more shock magnitude, and can now consume a lightning infusion to chain additional times and deal more damage. Now deals 2-39 damage at Gem level 5 (previously 5-31), scaling up to 20-386 damage at gem level 20 (previously 49-277). Quality now provides Chains +0-2 additional times (previously 0- 2% more Damage for each remaining Chain).
+- Ball Lightning: Can now consume a Fire Infusion to leave a trail of ignited ground and explode at the end of its travel.
+- Ember Fusillade: Can now be Infused with Lightning to cause each Ember in an entire Fusillade to create a beam that Chains Lightning damage to enemies. The Infusion is consumed when the Fusillade fires all embers in that Fusillade. Now has a minimum Gem level of 5 (previously 3).
+- Fireball: No longer creates secondary Firebolt projectiles by default. Instead, it can Consume a Fire Infusion to do so. Now has a minimum Gem level of 3 (previously 9). Primary projectile and explosion now deal 15-22 damage at Gem level 3 (previously 9-14), scaling up to 242-362 damage at Gem level 20 (previously 135-202). Secondary projectiles now deal 22-33 damage at Gem level 3 (previously 10-15), scaling up to 404-606 damage at Gem level 20 (previously 145-218). Secondary projectiles can now hit the same target as the primary projectile.
+- Firestorm: Now has a base Radius of 2.8 metres (previously 5.6), and creates one bolt every 0.2 seconds (previously every 0.1 seconds). No longer consumes Ignite to create improved bolts, instead, it can now consume every type of Elemental Infusion. Fire Infusion causes the storm to double in size and create three times as many bolts. Cold and Lightning Infusions cause the storm to create additional cold and lightning bolts respectively. One of each Infusion can be consumed by a single use of the Skill. Fire Bolt damage is now 16-56 to 23-83 at Gem levels 11-20 (previously 26-96 to 39-144).
+- Flame Wall: Can now consume a Lightning Infusion to grant additional Lightning Damage to projectiles that pass through it, as well as the Fire Damage. No longer causes projectiles that pass through it to ignite enemies. Now deals 1.8 to 59.6 Fire Damage per second to enemies in the wall at Gem levels 1-20. Now ignites as though dealing 5-8 Fire Damage at gem level 1 (previously 9 to 14), scaling up to 181-271 at gem level 20 (previously 299-448). Now has a base Critical Hit chance of 5% (previously 0%).
+- Ice Nova: Can now consume a Cold Infusion to deal more damage and create an area of chilled ground.
+- Incinerate: Has been reworked, it now requires fuel gained by spending mana to use. It no longer has a mana cost itself, and no longer applies fire exposure. Its cast speed is now fixed and it gains a stage every 0.25 seconds. Its cone length is now 5.8 metres (previously 4.6). It now has 12 maximum stages (previously 8). It no longer creates burning ground by default. Instead, a fire infusion can be consumed to cause it to create ignited ground. Ignited ground radius is now 1.4 metres (previously 0.8 metres). Its minimum gem level is now 9 (previously 5). Beam now has 50% less Ignite Duration (previously 25%), and deals 30% more Damage per Stage (previously 40%). Beam now Ignites as though dealing 100-519 to 151-778 Fire Damage at Gem levels 9 to 20 (previously 66-314 to 99-470). Now inflicts 80% less Flammability Magnitude.
+- Living Bomb: No longer explodes at the end of its duration. Instead, it explodes upon dealing sufficient damage to the enemy, or just killing it. It now drops a Fire Infusion Remnant on exploding. It now has a base duration of 15 seconds (previously 2.5). Now has a base Critical Hit Chance of 7% (previously 9%). Explosion now deals 30 to 46 Fire Damage at Gem level 5 (previously 31 to 46), scaling up to 340 to 510 Fire Damage at Gem level 20 (previously 278 to 418). Now has a minimum level of 3.
+- Orb of Storms: Now triggers from casting any spell in its radius (previously only lightning spells, but incorrectly described as all lightning skills). It now creates a Lightning Infusion Remnant if all of its bolts are used up or its duration expires. It now has a maximum of 6 bolts at all Gem levels (previously 12–29 at Gem levels 3–20). It now has a base radius of 3.6 metres (previously 2.8 metres). It now deals 1–15 damage at gem level 3 (previously 4–12), scaling up to 14–260 damage at gem level 20 (previously 63–190). Now fires a bolt every 4 seconds, and when you use a Lightning Skill near the Orb (previously every 3.4-2.55 seconds at Gem levels 3-20). Orb duration is now 12 seconds (previously 10).
+- Ember Fusillade: Can now be Infused with Lightning to cause each Ember in an entire Fusillade to create a beam that Chains Lightning damage to enemies. The Infusion is consumed when the Fusillade fires all embers in that Fusillade. Now has a minimum Gem level of 5 (previously 3).
+- Incinerate: Has been reworked, it now requires fuel gained by spending mana to use. It no longer has a mana cost itself, and no longer applies fire exposure. Its cast speed is now fixed and it gains a stage every 0.25 seconds. Its cone length is now 5.8 metres (previously 4.6). It now has 12 maximum stages (previously 8). It no longer creates burning ground by default. Instead, a fire infusion can be consumed to cause it to create ignited ground. Ignited ground radius is now 1.4 metres (previously 0.8 metres). Its minimum gem level is now 9 (previously 5). Beam now has 50% less Ignite Duration (previously 25%), and deals 30% more Damage per Stage (previously 40%). Beam now Ignites as though dealing 100-519 to 151-778 Fire Damage at Gem levels 9 to 20 (previously 66-314 to 99-470). Now inflicts 80% less Flammability Magnitude.
+- Living Bomb: No longer explodes at the end of its duration. Instead, it explodes upon dealing sufficient damage to the enemy, or just killing it. It now drops a Fire Infusion Remnant on exploding. It now has a base duration of 15 seconds (previously 2.5). Now has a base Critical Hit Chance of 7% (previously 9%). Explosion now deals 30 to 46 Fire Damage at Gem level 5 (previously 31 to 46), scaling up to 340 to 510 Fire Damage at Gem level 20 (previously 278 to 418). Now has a minimum level of 3.
+- Arc: Is now a Projectile. It no longer causes explosions against shocked enemies and is no longer a payoff skill. It now chains 6-9 times at Gem levels 5-20 (previously 5-8). It now has 50% more shock magnitude, and can now consume a lightning infusion to chain additional times and deal more damage. Now deals 2-39 damage at Gem level 5 (previously 5-31), scaling up to 20-386 damage at gem level 20 (previously 49-277). Quality now provides Chains +0-2 additional times (previously 0- 2% more Damage for each remaining Chain).
+- Living Bomb: No longer explodes at the end of its duration. Instead, it explodes upon dealing sufficient damage to the enemy, or just killing it. It now drops a Fire Infusion Remnant on exploding. It now has a base duration of 5 seconds (previously 2.5). Now has a base Critical Hit Chance of 7% (previously 9%). Explosion now deals 30 to 46 Fire Damage at Gem level 5 (previously 31 to 46), scaling up to 340 to 510 Fire Damage at Gem level 20 (previously 278 to 418).
+0.2.1 | * Fixed an interaction that could cause Charge Infusion to grant the wrong amount of stats when weapon swapping.
+0.1.0d | * Fixed Infusion Support Gems on Herald skills applying the gain damage as extra elemental damage to all attacks instead of just the damage from the Herald skill
+## Supported Gem /9
+- Allow Type: Herald
+Herald of AshWhile active, enemies you sufficiently Overkill with non-Herald Attacks will cause an explosion that Ignites nearby enemies based on the Overkill damage dealt.
+Herald of ThunderWhile active, killing Shocked enemies with a non-Herald Attack Hit will cause subsequent Attack Hits to release lightning bolts which dealAttack damage to all surrounding enemies.
+Herald of PlagueWhile active, killing a Poisoned enemy spreads its Poison to other nearby enemies, and has a chance to also Hinder them.
+Herald of IceWhile active, Shattering an enemy with a non-Herald Attack Hit will cause an icy explosion that deals Attack damage to surrounding enemies.
+Herald of BloodWhile active, killing an enemy with Blood Loss will cause a bloody explosion that deals Physical Attack damage to surrounding enemies. This damage is not based on your Weapon, but is partially based on their accumulated Blood Loss. The explosion destroys their Corpse if the enemy was Normal or Magic, and has a chance to Aggravate Bleeding.
+Herald of AshWhile active, enemies you sufficiently Overkill with non-Herald Attacks will cause an explosion that Ignites nearby enemies based on the Overkill damage dealt.
+Herald of IceWhile active, Shattering an enemy with a non-Herald Attack Hit will cause an icy explosion that deals Attack damage to surrounding enemies.
+Herald of ThunderWhile active, killing Shocked enemies with a non-Herald Attack Hit will cause subsequent Attack Hits to release lightning bolts which dealAttack damage to all surrounding enemies.
+Herald of the Royal QueenKilling an enemy with Blood Loss will cause a bloody explosion that deals Physical Attack damage to surrounding enemies. This damage is not based on your Weapon Damage, but is based on their accumulated Blood Loss. The explosion destroys their Corpse if the enemy was Normal or Magic.
+Infusion
+You deal more Damage of types matching your Channelled Skill's Gem's tags
+life_regeneration_rate_per_minute_%
+support_storm_barrier_fire_damage_+%_final
+support_storm_barrier_cold_damage_+%_final
+support_storm_barrier_lightning_damage_+%_final
+support_storm_barrier_chaos_damage_+%_final
+support_storm_barrier_physical_damage_+%_final
+has_storm_barrier_support
+BuffGroupsID
+31
+IsBuffDefinition
+1
+BuffMergeModesID
+2
+##
+Codesupport storm barrier physical damage +% finalIsPublic0IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable1StatSemantics1
+##
+Codesupport storm barrier lightning damage +% finalIsPublic0IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable1StatSemantics1
+##
+Codesupport storm barrier cold damage +% finalIsPublic0IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable1StatSemantics1
+##
+Codesupport storm barrier fire damage +% finalIsPublic0IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable1StatSemantics1
+##
+Codesupport storm barrier chaos damage +% finalIsPublic0IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable1StatSemantics1
+##
+Codehas storm barrier supportIsPublic0IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable0StatSemantics4
+##
+Codelife regeneration rate per minute %IsPublic1IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable1StatSemantics1
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

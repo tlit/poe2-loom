@@ -1,0 +1,84 @@
+// Boot: load state, wire the top bar, and listen for live events from the server.
+import { state, api, on, emit, $, $$, setView, saveBoard, toast, clientId } from './core.js';
+import { initBoard, renderBoard, focusCard } from './board.js';
+import { initFlow } from './flow.js';
+import { initTree } from './tree.js';
+import { initChat } from './chat.js';
+import { initRange } from './range.js';
+
+async function loadBoard() { state.board = await api('/api/board'); $('#build-name').value = state.board.name || ''; emit('board'); }
+async function loadAnalysis() {
+  const r = await api('/api/analysis');
+  state.analysis = r.analysis; state.readings = r.readings || {};
+  emit('readings'); emit('analysis');
+}
+
+function paintRun() {
+  const busy = state.run?.kind === 'analyse';
+  const btn = $('#btn-analyse');
+  btn.classList.toggle('busy', busy);
+  btn.disabled = !!state.run && !busy;
+  $('#btn-analyse-label').textContent = busy ? 'Reading… (stop)' : 'Analyse';
+}
+
+function onRun(m) {
+  const t = m.ev.type;
+  if (t === 'start') state.run = { kind: m.kind, log: [] };
+  else if (t === 'done' || t === 'error') {
+    state.run = null;
+    if (m.kind === 'analyse') { if (t === 'error') toast(m.ev.text, 'bad'); else { toast('The reading is ready.', 'good'); setView('flow'); } }
+  } else if (state.run) state.run.log.push(m.ev);
+  paintRun();
+  emit('run', m);
+}
+
+async function analyse() {
+  if (state.run?.kind === 'analyse') return api('/api/stop', { method: 'POST' });
+  if (!state.board.cards.length && !Object.values(state.board.trees || {}).some((t) => t.allocated?.length)) return toast('Put something on the board first: drop or paste a screenshot.');
+  try {
+    await api('/api/analyse', { method: 'POST' });
+    setView('flow');
+  } catch (e) { toast(e.message, 'bad'); }
+}
+
+function connect() {
+  let boot = null;
+  const es = new EventSource('/api/events');
+  es.onmessage = (e) => {
+    const m = JSON.parse(e.data);
+    if (m.type === 'hello') { if (boot && boot !== m.boot) location.reload(); boot = m.boot; }
+    else if (m.type === 'reload') location.reload();
+    else if (m.type === 'board') { if (m.origin !== clientId) loadBoard(); }
+    else if (m.type === 'analysis') loadAnalysis();
+    else if (m.type === 'trees') emit('trees-changed');
+    else if (m.type === 'run') onRun(m);
+  };
+}
+
+async function boot() {
+  initBoard(); initFlow(); initRange();
+  on('focus-card', (id) => requestAnimationFrame(() => focusCard(id)));
+  on('save-state', (s) => { const el = $('#save-state'); el.textContent = s === 'error' ? 'not saved' : s; el.dataset.s = s; });
+
+  $$('.tab').forEach((t) => { t.onclick = () => setView(t.dataset.view); });
+  $('#btn-analyse').onclick = analyse;
+  $('#btn-counsel').onclick = () => { const off = document.body.classList.toggle('no-counsel'); localStorage.setItem('loom.counsel', off ? '0' : '1'); window.dispatchEvent(new Event('resize')); };
+  if (localStorage.getItem('loom.counsel') === '0') document.body.classList.add('no-counsel');
+  $('#build-name').addEventListener('input', (e) => { state.board.name = e.target.value; saveBoard(); });
+
+  await loadBoard();
+  await loadAnalysis();
+  const status = await api('/api/status');
+  state.claude = status.claude;
+  state.run = status.run ? { kind: status.run.kind, log: status.run.log.filter((e) => e.type !== 'start') } : null;
+  if (!status.claude) toast('Claude Code CLI not found, so Analyse and Counsel are off. See README.', 'bad');
+
+  const hash = location.hash.slice(1);
+  setView(['board', 'flow', 'tree', 'range'].includes(hash) ? hash : localStorage.getItem('loom.view') || 'board');
+  renderBoard();
+  await Promise.all([initTree(), initChat()]);
+  paintRun(); emit('run');
+  connect();
+}
+
+boot().catch((e) => { console.error(e); toast(`Loom failed to start: ${e.message}`, 'bad'); });

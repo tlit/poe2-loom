@@ -1,0 +1,157 @@
+# poe2db: Mantra_of_Destruction
+# source: https://poe2db.tw/us/Mantra_of_Destruction
+# fetched: 2026-12-06T16:18:14.829Z
+# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+
+- Mantra of Destruction SkillGemMantraOfDestruction
+- Supported By /21
+- Microtransactions /2
+- mantra_of_destruction buff
+Mantra of Destruction
+Buff
+Chaos, Duration, Conditional
+Tier: 9
+Level: (9—20)
+Cost: 0 Mana
+Requires: Level (31—90), (32—86) Dex, (32—86) Int
+Requires: Quarterstaves
+Build Combo by successfully Striking Enemies with other skills. After reaching maximum Combo, use this skill to Empower your next Quarterstaff Attack, causing it to deal additional Chaos damage. Each kill with the Empowered Attack grants Purple Flames of Chayula for a duration.
+Requires 8 Combo to use
+This Skill loses Combo if it generates no Combo for 8 seconds
+Empowered Attack gains (58—69)% of Damage as Chaos
+Buff duration is up to 8 seconds, or until your next Attack
+Purple Flames of Chayula Duration is 20 seconds
+base deal no damage [1]
+can perform skill while moving [1]
+combo only stacks from hits with weapon restriction [1]
+mantra of destruction purple flame all damage % gained as chaos [7]
+movement speed +% final while performing action [-70]
+movement speed acceleration +% per second while performing action [160]
+movement speed while performing action locked duration % [50]
+skill empowers next x melee attacks [1]
+Additional Effects From Quality:
+Requires (0—1) fewer Combo to use
+Purple Flames of Chayula Duration is (0—0.05) seconds
+Skills can be managed in the Skills Panel.
+Show hidden stats Open Video
+## Recommended Support Gems /4
+Tier | Gems
+1 | Prolonged Duration I
+2 | Lifetap, Delayed Gratification
+3 | Prolonged Duration II
+5 | Chaos Mastery
+## From /1
+Uncut Skill Gem (Level 9)
+## Level Effect /32
+Level | Requires Level | Int | Dex | Empowered Attack gains 50% of Damage as Chaos
+9 | 31 | 32 | 32 | 58
+10 | 36 | 37 | 37 | 59
+11 | 41 | 41 | 41 | 60
+12 | 46 | 46 | 46 | 61
+13 | 52 | 51 | 51 | 62
+14 | 58 | 57 | 57 | 63
+15 | 64 | 62 | 62 | 64
+16 | 66 | 64 | 64 | 65
+17 | 72 | 70 | 70 | 66
+18 | 78 | 75 | 75 | 67
+19 | 84 | 80 | 80 | 68
+20 | 90 | 86 | 86 | 69
+21 | | | | 70
+22 | | | | 71
+23 | | | | 72
+24 | | | | 73
+25 | | | | 74
+26 | | | | 75
+27 | | | | 76
+28 | | | | 77
+29 | | | | 78
+30 | | | | 79
+31 | | | | 80
+32 | | | | 81
+33 | | | | 82
+34 | | | | 83
+35 | | | | 84
+36 | | | | 85
+37 | | | | 86
+38 | | | | 87
+39 | | | | 88
+40 | | | | 89
+Acronym
+Chaos damage, Duration, Combo, Buff, Empower
+Id
+MantraOfDestruction
+BaseType
+Mantra of Destruction
+Class
+Skill Gems
+TargetTypes
+Any
+Type
+ComboStacking, Buff, Duration, UsableWhileMoving, EmpowersOtherSkill, Chaos, HasUsageCondition
+BuffIcon
+ItemType
+Metadata/Items/Gem/SkillGemMantraOfDestruction
+ActiveSkillsCode
+mantra_of_destruction
+## Version history /2
+Version | Changes
+0.3.0 | - NEW: Mantra of Destruction: Quality now provides Requires 0-1 fewer Combo to use (previously 0-2).
+- Mantra of Destruction: Quality now provides Requires 0-1 fewer Combo to use (previously 0-2).
+0.2.0 | - Mantra of Destruction's Purple Flames of Chayula now has a duration of 8 seconds (previously 6).
+## Supported By /21
+- Active Type: ComboStacking, Buff, Duration, UsableWhileMoving, EmpowersOtherSkill, Chaos, HasUsageCondition
+Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+LifetapSupports any Skill, turning its Mana cost into a Life cost. Does not support Skills which reserve Spirit.
+Atalui's BloodlettingSupports any Skill, turning a portion of its Mana cost into a Life cost. Does not support Skills which reserve Spirit. Supported Skills Gain a portion of their Life cost as extra Physical Damage.
+Compressed Duration ISupports any skill that has a duration making that duration shorter.
+Compressed Duration IISupports any skill that has a duration making that duration shorter.
+Prolonged Duration ISupports any skill that has a duration, making that duration longer.
+Prolonged Duration IISupports any skill that has a duration, making that duration longer.
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+MobilitySupports skills that can be used while moving, allowing you to move faster while using them.
+Murderous IntentSupports skills that can Empower skills other than themselves, causing skills they Empower to Cull enemies.
+Ailith's ChimesSupports Skills which can expend Combo. On expending Combo with Supported Skills, you have a chance to gain Power Charges based on the amount of Combo expended.
+Delayed GratificationSupports Skills which require some Condition to be met for use. Supported Skills can be used an additional time after their Condition has been met, but meeting that Condition is harder.
+DeliberationSupports skills that can be used while moving, causing you to move slower while using them, but granting more damage in exchange.
+Dreamer's Knell[DNT-UNUSED] Ezomyte Four
+Chaos MasterySupports Chaos skills, granting them an additional level. Does not support skills which do not have levels.
+Profanity ISupports Skills you use yourself. Supported Skills consume a Corpse on use, dealing more Chaos Damage if they do.
+Profanity IISupports Skills you use yourself. Supported Skills consume many Corpses on use, dealing more Chaos Damage per Corpse consumed.
+Olroth's ConvictionSupports skills that can Empower a specific number of other skills, causing them to apply to more skill uses.
+## Microtransactions /2
+Breachlord Mantra of Destruction Effect
+Mantra of Destruction Skin
+Cost: 75
+Your Mantra of Destruction becomes a Breachlord Effect
+Aurora Mantra of Destruction Effect
+Mantra of Destruction Skin, Aurora
+Cost: 100
+Your Mantra of Destruction becomes an Aurora Effect.
+Mantra of Destruction
+Your next Quarterstaff Attack deals extra Chaos damage and grants Purple Flames of Chayula on kill.
+BuffGroupsID
+31
+IsBuffDefinition
+1
+BuffMergeModesID
+2
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

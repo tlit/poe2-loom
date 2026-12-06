@@ -1,0 +1,234 @@
+# poe2db: Repulsion
+# source: https://poe2db.tw/us/Repulsion
+# fetched: 2026-12-06T17:01:27.069Z
+# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+
+- Repulsion SkillGemRepulsion
+- Supported By /51
+- Skilltree
+- curse_repulsion buff
+- Anoint /1
+- Runeshape Combinations /2
+Repulsion
+Spell
+Attack, AoE, Trigger, Physical, Duration, Curse, Repeatable
+Level: (1—20)
+Cost: (15—116) Ward
+Cast Time: 0.50 sec
+Requires: Level (1—90)
+Spend Runic Ward to Curse enemies with a Verisium Rune, inflicting them with Fragility. Hitting these enemies removes the Curse to Trigger an explosion, Knocking Back nearby enemies and causing more Stun buildup based on the Fragility on the target Hit.
+Repulsion
+Curse applies after 1.5 seconds delay
+Curse does not apply to enemies above level (0—20)
+Curse duration is (6—7.4) seconds
+Curse applies 20 Fragility
+active skill base area of effect radius [15,31]
+base deal no damage [1]
+can perform skill while moving [1]
+movement speed +% final while performing action [-70]
+movement speed acceleration +% per second while performing action [160]
+movement speed while performing action locked duration % [50]
+repulsion curse when detonated prevent curse for X ms [1000]
+Repulsion Wave
+Cost: 0 Ward
+Cooldown Time: 0.50 s (5 Times)
+Cast Time: Instant
+Critical Hit Chance: 6.00%
+Attack Damage: (50—204)% of base
+Deals Physical Attack damage in an area around the Cursed target that is not based on your Weapon's damage. Other targets are Knocked back and take more Stun buildup based on the Fragility they have.
+(5—128) to (7—192) base Physical Damage
+200% increased Knockback Distance
+Knocks Back Enemies
+Explosion radius is 1.5 metres
+10% more Stun buildup on Hit
+per Fragility on the target
+base skill show average damage instead of dps [1]
+display statset hide usage stats [1]
+is area damage [1]
+replace main hand unarmed attack stats with nothing type [1]
+repulsion mark cannot knockback special object [1]
+triggerable in any set [1]
+triggered by primary skill [1]
+Additional Effects From Quality:
+(0—40)% more Stun buildup
++(0—20)% more damage against Immobilised enemies
+Skills can be managed in the Skills Panel.
+Show hidden stats
+## Recommended Support Gems /5
+Tier | Gems
+1 | Magnified Area I, Impending Doom, Heightened Curse
+2 | Maim, Stun I, Focused Curse
+3 | Magnified Area II, Cursed Ground, Practical Magic I
+4 | Efficiency II, Stun II, Cooldown Recovery II
+5 | Expand, Stun III, Practical Magic II
+## Level Effect /40
+Level | Requires Level | Mana | Repulsion Wave | Curse duration is 6 seconds | Curse does not apply to enemies above level 20 | 5 to 7 base Physical Damage
+1 | 0 | 15 | 50% | 6 | 20 | 5, 7
+2 | 3 | 18 | 55% | 6.2 | 23 | 8, 12
+3 | 6 | 21 | 61% | 6.2 | 25 | 12, 18
+4 | 10 | 25 | 67% | 6.2 | 29 | 17, 25
+5 | 14 | 29 | 73% | 6.4 | 32 | 21, 32
+6 | 18 | 33 | 79% | 6.4 | 36 | 26, 40
+7 | 22 | 37 | 85% | 6.4 | 39 | 32, 48
+8 | 26 | 41 | 91% | 6.6 | 43 | 37, 56
+9 | 31 | 46 | 97% | 6.6 | 47 | 43, 65
+10 | 36 | 51 | 103% | 6.6 | 52 | 50, 75
+11 | 41 | 56 | 109% | 6.8 | 56 | 56, 84
+12 | 46 | 61 | 117% | 6.8 | 61 | 63, 95
+13 | 52 | 67 | 125% | 6.8 | 66 | 70, 105
+14 | 58 | 73 | 133% | 7 | 72 | 78, 116
+15 | 64 | 79 | 142% | 7 | 74 | 85, 128
+16 | 66 | 86 | 153% | 7 | 76 | 93, 140
+17 | 72 | 93 | 164% | 7.2 | 78 | 101, 152
+18 | 78 | 100 | 176% | 7.2 | 0 | 110, 165
+19 | 84 | 108 | 189% | 7.2 | 0 | 119, 178
+20 | 90 | 116 | 204% | 7.4 | 0 | 128, 192
+21 | | 124 | 220% | 7.4 | 0 | 137, 206
+22 | | 133 | 237% | 7.4 | 0 | 147, 221
+23 | | 142 | 255% | 7.6 | 0 | 157, 236
+24 | | 152 | 275% | 7.6 | 0 | 167, 251
+25 | | 162 | 296% | 7.6 | 0 | 178, 267
+26 | | 172 | 319% | 7.8 | 0 | 189, 283
+27 | | 183 | 344% | 7.8 | 0 | 200, 300
+28 | | 195 | 370% | 7.8 | 0 | 211, 317
+29 | | 207 | 399% | 8 | 0 | 223, 335
+30 | | 219 | 430% | 8 | 0 | 235, 353
+31 | | 233 | 463% | 8 | 0 | 247, 371
+32 | | 246 | 499% | 8.2 | 0 | 260, 390
+33 | | 261 | 537% | 8.2 | 0 | 273, 409
+34 | | 276 | 579% | 8.2 | 0 | 286, 429
+35 | | 291 | 624% | 8.4 | 0 | 299, 449
+36 | | 308 | 672% | 8.4 | 0 | 313, 470
+37 | | 325 | 724% | 8.4 | 0 | 327, 491
+38 | | 343 | 780% | 8.6 | 0 | 342, 512
+39 | | 361 | 840% | 8.6 | 0 | 356, 534
+40 | | 380 | 905% | 8.6 | 0 | 371, 557
+Acronym
+Knockback, Hit, Stun, Weapon, Trigger, Curse, Distance
+Id
+Repulsion
+BaseType
+Repulsion
+Class
+Skill Gems
+TargetTypes
+Ground, , , Enemy
+Type
+Spell, Area, Duration, Trappable, Totemable, Mineable, Multicastable, Triggerable, UsableWhileMoving, AppliesCurse, Unleashable, Cascadable, AreaSpell, UsableWhileMounted
+BuffIcon
+ItemType
+Metadata/Items/Gems/SkillGemRepulsion
+ActiveSkillsCode
+repulsion
+## Version history /3
+Version | Changes
+0.5.1 | * Repulsion's Triggered Wave now has a base Critical Strike Chance of 6%.
+0.5.0 | * Added 21 Kalguuran Skills that can be crafted from Remnants: Animus Exchange, Animus Splinters, Bitter Dead, Conductive Runes, Detonate Living, Eternal March, Explosive Transmutation, Fragments of the Past, Frostflame Nova, Grim Pillars, Hollow Shell, Leylines, Powered by Verisium, Refutation, Remnants of Kalguur, Repulsion, Runic Reprieve, Skyfall, Triskelion Cascade, Verisium Manifestations, and Voltaic Barrier.
+* Added 21 Kalguuran Skills that can be crafted from Remnants: Animus Exchange, Animus Splinters, Bitter Dead, Conductive Runes, Detonate Living, Eternal March, Explosive Transmutation, Fragments of the Past, Frostflame Nova, Grim Pillars, Hollow Shell, Leylines, Powered by Verisium, Rain of Blades, Refutation, Remnants of Kalguur, Repulsion, Runic Reprieve, Skyfall, Triskelion Cascade, Verisium Manifestations, Voltaic Barrier, and Wardbound Minions.
+0.2.0 | - Fixed an issue where the two small Passive Skills leading to the Repulsion Notable were incorrectly granting Spell Skills increased Area of Effect instead of Area Damage.
+## Supported By /51
+- Active Type: Spell, Area, Duration, Trappable, Totemable, Mineable, Multicastable, Triggerable, UsableWhileMoving, AppliesCurse, Unleashable, Cascadable, AreaSpell, UsableWhileMounted
+Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+LifetapSupports any Skill, turning its Mana cost into a Life cost. Does not support Skills which reserve Spirit.
+Atalui's BloodlettingSupports any Skill, turning a portion of its Mana cost into a Life cost. Does not support Skills which reserve Spirit. Supported Skills Gain a portion of their Life cost as extra Physical Damage.
+Compressed Duration ISupports any skill that has a duration making that duration shorter.
+Compressed Duration IISupports any skill that has a duration making that duration shorter.
+Prolonged Duration ISupports any skill that has a duration, making that duration longer.
+Prolonged Duration IISupports any skill that has a duration, making that duration longer.
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+MobilitySupports skills that can be used while moving, allowing you to move faster while using them.
+Slow PotencySupports any skill, causing inflicted Slows to be more powerful.
+DeliberationSupports skills that can be used while moving, causing you to move slower while using them, but granting more damage in exchange.
+InhibitorSupports any Skill you use or Trigger yourself. Supported Skills cannot consume Charges or Infusion by any means. Cannot Support Skills which require Charges or Infusion to be used.
+Magnified Area ISupports any skill with an area of effect, making it larger.
+Magnified Area IISupports any skill with an area of effect, making it larger.
+Oisín's OathSupports Skills which Hit enemies, causing their Mana Leech to recover based on Elemental damage instead of Physical damage.
+Rapid Casting ISupports Spells, causing them to cast faster.
+Rapid Casting IISupports Spells, causing them to cast faster.
+Rapid Casting IIISupports Spells, causing them to cast faster for each different Spell you've cast in the last eight seconds.
+Concentrated AreaSupports any skill with an area of effect, causing that area to be smaller but any area damage it deals to be higher.
+Spell EchoSupports Cascadable Spells you use yourself. Supported Spells Echo.
+Arcane SurgeSupports Spells you cast yourself, tracking the mana you spend to cast them. Spending enough mana grants a burst of Mana Regeneration and Cast Speed.
+ExpandSupports Spells you cast yourself, Sealing them over time. The Seals are broken when cast, increasing area of effect. Cannot support Channelling Skills or Skills with a Cooldown or which already gain Seals.
+UnleashSupports Repeatable Spells you cast yourself, Sealing them over time. The Seals are broken when cast, each causing the Spell to Repeat. Cannot support skills with a Cooldown or which already gain Seals.
+Zarokh's RevoltSupports Repeatable Spells you cast yourself, Sealing them over time and giving them a moderate Cooldown. The Seals are broken when cast, each causing the Spell to Repeat. Cannot support skills which already have a Cooldown or gain seals.
+Impending DoomSupports Curse skills you cast yourself, causing them to trigger Doom Blast on Cursed enemies when the Curse expires.
+Hex BloomSupports Curses, spreading their effects when a Cursed enemy dies.
+Heightened CurseSupports Curse Skills, magnifying their power.
+Decaying HexSupports Curse skills. Supported skill Trigger Profane Decay on each target they curse to inflict a damaging Debuff.
+Focused CurseSupports Curse skills, causing them to Curse enemies more quickly after being cast.
+Ritualistic CurseSupports Curse skills, causing them to cover a larger area but take longer to Curse enemies.
+Spell CascadeSupports Cascadable Spells, causing them to Cascade to either side of the target area, along a randomly chosen axis.
+Cursed GroundSupports Curse Skills. Supported Curse Skills create areas which Curse Enemies so long as they are within them.
+Doedre's UndoingSupports Curse Skills. Supported Skills create an area which Curses Enemies within it, and spawns Witchtoads in that area. Witchtoads leap at enemies that get close, and seek out Cursed enemies with higher aggression. Dark Consequences will be Triggered when they hit enemies with their leap, violently exploding the Witchtoad.
+Burning InscriptionSupports any Skill which creates Runic Inscriptions when Cast, causing those Runic Inscriptions to trigger Burning Inscription when they expire. Burning Inscription is a Spell which creates Ignited Ground based off of your Maximum Mana.
+Potent ExposureSupports Skills which apply Exposure to Enemies, increasing the effect of applied Exposure.
+Considered CastingSupports Spell Skills that Hit Enemies and you cast yourself, boosting Damage at the cost of Cast Speed.
+ExpanseSupports any Skill that you use yourself, granting it significantly higher Area of Effect but causing it to gain a long cooldown. Cannot support Skills which already have a cooldown.
+Profanity ISupports Skills you use yourself. Supported Skills consume a Corpse on use, dealing more Chaos Damage if they do.
+Profanity IISupports Skills you use yourself. Supported Skills consume many Corpses on use, dealing more Chaos Damage per Corpse consumed.
+Abiding HexSupports Curse Skills you cast yourself. Supported Skills will consume Power Charges on use, gaining significant Curse duration if they do. Cannot Support Skills which consume Power Charges.
+CatharsisSupports any Skill you use yourself, causing supported Skill to detonate Volatility that is present on you. Supported Skill can only be used while you have a certain amount of Volatility and cannot support Skills which already have another Condition.
+Kalisa's CrescendoSupports Curse Skills. Enemies Cursed by Supported Skills are Pacified for the final portion of the Supported Curse's duration.
+Atziri's AllureSupports Curse Spells you cast yourself, causing those Curses to ignore the usual Curse Limit, but be reflected back to you when inflicted.
+Atziri's Call[DNT-UNUSED] Supports Spells you use yourself which Hit enemies. On Critical Hit with supported Spells, Trigger Atziri's Storm at the location of the nearest enemy.
+Zarokh's RefrainSupports Cascadable Spells you cast yourself. Supported Spells Echo thrice, but are given a Cooldown. Cannot support skills which already have a Cooldown.
+Hayoxi's FulminationSupports Curse Skills, giving them a short cooldown but causing them to create areas which Curse enemies so long as they are within them. Cursed areas from Supported Skills gather power before erupting in a column of annihilating light after a moderate delay.
+Trickster's ShardSupports non-instant Spells you cast yourself. Supported Spells will Trigger Fragment Self, creating a Fractured Mimic which will cast that Spell if you get enough of them.
+Tul's AvalancheSupports Cascadable Spells you cast yourself, Sealing them when you Block, The Seals are broken when used, each making the Spell Echo. Cannot support skills with a Cooldown or which already gain Seals.
+Repulsion
+Liquid Emotions: Disgust, Paranoia, Despair
+Area Skills have 20% chance to Knock Enemies Back on Hit
+20% increased Spell Area Damage
+ID
+area_spells25
+Icon
+PassiveSkillsHash
+10029
+Tags
+isNotable: true isUsed: true
+Repulsion
+Hitting this enemy will Trigger a Repulsion Wave.
+number_of_fragility
+BuffGroupsID
+31
+IsBuffDefinition
+1
+BuffMergeModesID
+6
+## Buff Related /1
+tbl | code | mod
+CurseTypes | Repulsion |
+##
+Codenumber of fragilityIsPublic0IsLocal0IsWeaponLocal0IsProxiedIsParty1IsVirtual0IsScalable1StatSemantics3
+## Anoint /1
+Type | Items | Result
+Key312 | Liquid Disgust
+Liquid Paranoia
+Liquid Despair | Repulsion
+Liquid Emotions: Disgust, Paranoia, Despair
+Area Skills have 20% chance to Knock Enemies Back on Hit
+20% increased Spell Area Damage
+## Runeshape Combinations /2
+Repulsion (Level 20) Lv70+
+Repulsion Lv30-74
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.
