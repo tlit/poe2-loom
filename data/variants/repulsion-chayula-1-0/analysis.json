@@ -872,5 +872,20 @@
    ],
    "note": "Purple Flames Chaos feeds Ignite Magnitude through Unravelling and drives Withered, which is 50% more DoT taken in 1.0."
   }
+ ],
+ "untapped": [
+  {
+   "title": "Flask charges never spent",
+   "detail": "Remnant pickups and the Ruby Charm loop cover recovery, so Life and Mana Flasks are never drunk and their charges fill up for nothing. Both flask slots are empty in the Gear panel.",
+   "value": "medium",
+   "status": "open",
+   "ideas": [
+    "Unverified: find what in 0.5 and 1.0 spends or converts flask charges or flask use (passives, uniques, charms, ascendancy). Ask Counsel."
+   ],
+   "nodes": [
+    "ruby-charms",
+    "sustain"
+   ]
+  }
  ]
 }

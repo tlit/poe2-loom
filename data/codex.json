@@ -4078,6 +4078,26 @@
     }
    }
   },
+  "Overflowing_Chalice": {
+   "name": "Overflowing Chalice",
+   "slug": "Overflowing_Chalice",
+   "url": "https://poe2db.tw/us/Overflowing_Chalice",
+   "kind": "mechanic",
+   "icon": null,
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-09T13:30:15.305Z",
+     "type": "Mechanic",
+     "lines": [
+      {
+       "c": "desc",
+       "t": "Overflowing Chalice is a buff that causes Life and Mana Flasks to gain 2 charges per second and provide 30% increased recovery."
+      }
+     ]
+    }
+   }
+  },
   "Pain_Attunement": {
    "name": "Pain Attunement",
    "slug": "Pain_Attunement",
@@ -6151,6 +6171,79 @@
       {
        "c": "flavour",
        "t": "Not all of his abominations survive."
+      }
+     ]
+    }
+   }
+  },
+  "Uhtred's_Rite": {
+   "name": "Uhtred's Rite",
+   "slug": "Uhtred's_Rite",
+   "url": "https://poe2db.tw/us/Uhtred's_Rite",
+   "kind": "support",
+   "icon": "/codex-icons/Uhtred-s_Rite.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-09T13:30:14.219Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Lineage, Duration"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Uhtred's Rite"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level 65"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports skills with Cooldowns, causing them to grant Overflowing Chalice when used. Supported skills deal more damage during the effect of your Life Flask and have increased Mana Cost Efficiency during the effect of your Mana Flask."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills grant Overflowing Chalice when used, for {{1}} second per 1 second of their cooldown"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills deal {{20}}% more damage during"
+      },
+      {
+       "c": "mod",
+       "t": "effect of any Life Flask"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills have {{20}}% increased Mana"
+      },
+      {
+       "c": "mod",
+       "t": "Cost Efficiency during effect of any Mana Flask"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "flavour",
+       "t": "\"To control the stars, we swallow the firmament."
+      },
+      {
+       "c": "flavour",
+       "t": "We imbibe the truth. We are filled with the void."
+      },
+      {
+       "c": "flavour",
+       "t": "We embrace the vast emptiness, or we die.\""
       }
      ]
     }

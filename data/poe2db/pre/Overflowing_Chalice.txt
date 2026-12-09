@@ -1,0 +1,48 @@
+# poe2db: Overflowing_Chalice
+# source: https://poe2db.tw/us/Overflowing_Chalice
+# fetched: 2026-12-09T13:30:15.303Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
+
+- overflowing_chalice buff
+- OverflowingChalice Ref /1
+Overflowing Chalice
+You gain Flask Charges over time, and Flasks give increased recovery.
+flask_life_and_mana_to_recover_+%
+generate_x_charges_for_life_and_mana_flasks_per_minute
+BuffGroupsID
+31
+IsBuffDefinition
+1
+BuffMergeModesID
+3
+## Buff Related /1
+tbl | code | mod
+BuffTemplates | OverflowingChalice | 30% increased Life and Mana Recovery from Flasks
+generate x charges for life and mana flasks per minute [120]
+##
+Codegenerate x charges for life and mana flasks per minuteIsPublic0IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable1StatSemantics3
+##
+Codeflask life and mana to recover +%IsPublic0IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable1StatSemantics1
+## OverflowingChalice Ref /1
+## Overflowing Chalice
+Overflowing Chalice is a buff that causes Life and Mana Flasks to gain 2 charges per second and provide 30% increased recovery.
+Uhtred's Rite
+Support, Lineage, Duration
+Supports skills with Cooldowns, causing them to grant Overflowing Chalice when used. Supported skills deal more damage during the effect of your Life Flask and have increased Mana Cost Efficiency during the effect of your Mana Flask.
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.
