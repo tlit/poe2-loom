@@ -24,6 +24,9 @@ async function loadVariants() {
   const sel = $('#variant-pick');
   sel.replaceChildren(...v.variants.map((x) => h('option', { value: x.id }, x.id === 'main' ? `${x.name} · main` : x.name)));
   sel.value = v.active;
+  // the picker shows a short face, not the name again (the name box beside it already shows it)
+  const others = v.variants.length - 1;
+  $('#variant-face-label').textContent = (v.active === 'main' ? 'Main' : 'Variant') + (others > 0 ? ` · ${v.variants.length}` : '');
   document.body.classList.toggle('on-variant', v.active !== 'main');
 }
 function initVariants() {

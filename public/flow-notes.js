@@ -6,7 +6,7 @@
 import { esc } from './core.js';
 
 const NS = 'http://www.w3.org/2000/svg';
-const LINE = 20, CH = 8.2, WRAP = 22; // line height, rough glyph width and wrap length of the hand
+const LINE = 21, CH = 9.2, WRAP = 22; // line height, rough glyph width and wrap length of the hand
 
 // Every note the analysis holds, with what it points at.
 export function collectNotes(an, byId) {
@@ -70,18 +70,249 @@ function wrap(text) {
   return lines;
 }
 
+let mctx;
+const measure = (text, bold) => {
+  mctx ||= document.createElement('canvas').getContext('2d');
+  mctx.font = `${bold ? 700 : 400} 17.5px "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive`;
+  return mctx.measureText(text).width || text.length * CH;
+};
 const overlap = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
 const inside = (p, r, m = 0) => p.x > r.x0 - m && p.x < r.x1 + m && p.y > r.y0 - m && p.y < r.y1 + m;
 
-// The point on box r nearest to p, pushed out by gap.
-function nearestOn(r, p, gap) {
-  const x = Math.max(r.x0, Math.min(p.x, r.x1)), y = Math.max(r.y0, Math.min(p.y, r.y1));
-  const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1;
-  if (x > r.x0 && x < r.x1 && y > r.y0 && y < r.y1) return { x, y: r.y0 - gap }; // p is inside: aim at the top
-  return { x: x + (dx / d) * gap, y: y + (dy / d) * gap };
+// The middle of the side of box r that faces p, pushed out by gap: arrows arrive square on a side, not a corner.
+function attach(r, p, gap = 7) {
+  const cx = (r.x0 + r.x1) / 2, cy = (r.y0 + r.y1) / 2, w = r.x1 - r.x0, h = r.y1 - r.y0;
+  const dx = p.x - cx, dy = p.y - cy;
+  if (Math.abs(dx) / w > Math.abs(dy) / h) return { x: dx > 0 ? r.x1 + gap : r.x0 - gap, y: cy + Math.max(-h / 4, Math.min(h / 4, dy * 0.15)) };
+  return { x: cx + Math.max(-w / 4, Math.min(w / 4, dx * 0.15)), y: dy > 0 ? r.y1 + gap : r.y0 - gap };
+}
+const quad = (a, c, b, t) => ({ x: (1 - t) * (1 - t) * a.x + 2 * (1 - t) * t * c.x + t * t * b.x, y: (1 - t) * (1 - t) * a.y + 2 * (1 - t) * t * c.y + t * t * b.y });
+// A stroke is [from, control, to, head] (a quadratic), or [from, control, to, head, control2] (a cubic, for swooping branches).
+const at = ([a, c, b, , c2], t) => {
+  if (!c2) return quad(a, c, b, t);
+  const s = 1 - t;
+  return { x: s * s * s * a.x + 3 * s * s * t * c.x + 3 * s * t * t * c2.x + t * t * t * b.x, y: s * s * s * a.y + 3 * s * s * t * c.y + 3 * s * t * t * c2.y + t * t * t * b.y };
+};
+const strokeLen = ([a, c, b, , c2]) => c2 ? Math.hypot(c.x - a.x, c.y - a.y) + Math.hypot(c2.x - c.x, c2.y - c.y) + Math.hypot(b.x - c2.x, b.y - c2.y) : Math.hypot(c.x - a.x, c.y - a.y) + Math.hypot(b.x - c.x, b.y - c.y);
+// The outward direction of the side of box r that point p (just off it) faces.
+const side = (r, p) => p.x >= r.x1 ? { x: 1, y: 0 } : p.x <= r.x0 ? { x: -1, y: 0 } : p.y >= r.y1 ? { x: 0, y: 1 } : { x: 0, y: -1 };
+// A bowed stroke from a to end on box t that comes in square to the side it lands on (the head then points straight in).
+const land = (a, cp, end, t, l) => { const n = side(t, end), k = Math.min(l * 0.35, 50); return [a, cp, end, true, { x: end.x + n.x * k, y: end.y + n.y * k }, n]; };
+
+// A way from a to b that keeps clear of every rect in obst: A* on a coarse grid (a little dearer near link lines),
+// pulled taut by line of sight, then drawn as straight runs joined by rounded corners. Returns strokes or null.
+const CELL = 12, CLEAR = 10;
+function route(a, b, obst, linePts) {
+  const pad = 260;
+  const X0 = Math.min(a.x, b.x) - pad, Y0 = Math.min(a.y, b.y) - pad;
+  const W = Math.ceil((Math.max(a.x, b.x) + pad - X0) / CELL) + 1, H = Math.ceil((Math.max(a.y, b.y) + pad - Y0) / CELL) + 1;
+  const blocked = new Uint8Array(W * H), extra = new Float32Array(W * H);
+  const clampX = (v) => Math.max(0, Math.min(W - 1, v)), clampY = (v) => Math.max(0, Math.min(H - 1, v));
+  for (const o of obst) {
+    const i0 = clampX(Math.floor((o.x0 - CLEAR - X0) / CELL)), i1 = clampX(Math.ceil((o.x1 + CLEAR - X0) / CELL));
+    const j0 = clampY(Math.floor((o.y0 - CLEAR - Y0) / CELL)), j1 = clampY(Math.ceil((o.y1 + CLEAR - Y0) / CELL));
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      const x = X0 + i * CELL, y = Y0 + j * CELL;
+      if (x > o.x0 - CLEAR && x < o.x1 + CLEAR && y > o.y0 - CLEAR && y < o.y1 + CLEAR) blocked[j * W + i] = 1;
+    }
+  }
+  for (const p of linePts) {
+    const i = Math.round((p.x - X0) / CELL), j = Math.round((p.y - Y0) / CELL);
+    if (i >= 0 && i < W && j >= 0 && j < H) extra[j * W + i] = 1.2;
+  }
+  const cellOf = (p) => clampY(Math.round((p.y - Y0) / CELL)) * W + clampX(Math.round((p.x - X0) / CELL));
+  const si = cellOf(a), ti = cellOf(b);
+  for (const c of [si, ti]) { // the ends sit just off a box edge: free the cells right round them
+    const ci = c % W, cj = (c / W) | 0;
+    for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
+      const i = ci + di, j = cj + dj;
+      if (i >= 0 && i < W && j >= 0 && j < H) blocked[j * W + i] = 0;
+    }
+  }
+  const g = new Float32Array(W * H).fill(Infinity), from = new Int32Array(W * H).fill(-1);
+  const ti_i = ti % W, ti_j = (ti / W) | 0;
+  const hfun = (c) => { const dx = Math.abs(c % W - ti_i), dy = Math.abs(((c / W) | 0) - ti_j); return Math.max(dx, dy) + 0.414 * Math.min(dx, dy); };
+  const heap = [[hfun(si), si]];
+  const push = (it) => { heap.push(it); let k = heap.length - 1; while (k) { const p = (k - 1) >> 1; if (heap[p][0] <= heap[k][0]) break; [heap[p], heap[k]] = [heap[k], heap[p]]; k = p; } };
+  const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let k = 0; for (;;) { const l = 2 * k + 1, r = l + 1; let m = k; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === k) break; [heap[m], heap[k]] = [heap[k], heap[m]]; k = m; } } return top; };
+  g[si] = 0;
+  let found = false;
+  while (heap.length) {
+    const [f, c] = pop();
+    if (c === ti) { found = true; break; }
+    if (f - hfun(c) > g[c] + 1e-6) continue;
+    const ci = c % W, cj = (c / W) | 0;
+    for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
+      if (!di && !dj) continue;
+      const i = ci + di, j = cj + dj;
+      if (i < 0 || i >= W || j < 0 || j >= H) continue;
+      const n = j * W + i;
+      if (blocked[n]) continue;
+      if (di && dj && (blocked[cj * W + i] || blocked[j * W + ci])) continue; // no squeezing past a corner
+      const ng = g[c] + (di && dj ? 1.414 : 1) * (1 + extra[n]);
+      if (ng < g[n]) { g[n] = ng; from[n] = c; push([ng + hfun(n), n]); }
+    }
+  }
+  if (!found) return null;
+  const cells = [];
+  for (let c = ti; c !== -1; c = from[c]) cells.push({ x: X0 + (c % W) * CELL, y: Y0 + ((c / W) | 0) * CELL });
+  cells.reverse();
+  cells[0] = a; cells[cells.length - 1] = b;
+  // pull the path taut: skip ahead to the furthest point still in clear sight
+  const clearRun = (p, q) => {
+    const n = Math.max(2, Math.ceil(Math.hypot(q.x - p.x, q.y - p.y) / 5));
+    for (let k = 1; k < n; k++) {
+      const s = { x: p.x + (q.x - p.x) * k / n, y: p.y + (q.y - p.y) * k / n };
+      if (obst.some((o) => inside(s, o, CLEAR - 3))) return false;
+    }
+    return true;
+  };
+  const pts = [cells[0]];
+  for (let i = 0; i < cells.length - 1;) {
+    let j = cells.length - 1;
+    while (j > i + 1 && !clearRun(cells[i], cells[j])) j--;
+    pts.push(cells[j]); i = j;
+  }
+  // straight runs, rounded at each corner
+  const strokes = [];
+  const lerp = (p, q, d) => { const l = Math.hypot(q.x - p.x, q.y - p.y) || 1; return { x: p.x + (q.x - p.x) * d / l, y: p.y + (q.y - p.y) * d / l }; };
+  const mid = (p, q) => ({ x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 });
+  let cur = pts[0];
+  for (let k = 1; k < pts.length - 1; k++) {
+    const p = pts[k], rIn = Math.min(36, Math.hypot(p.x - pts[k - 1].x, p.y - pts[k - 1].y) / 2), rOut = Math.min(36, Math.hypot(pts[k + 1].x - p.x, pts[k + 1].y - p.y) / 2);
+    const inPt = lerp(p, pts[k - 1], rIn), outPt = lerp(p, pts[k + 1], rOut);
+    if (Math.hypot(inPt.x - cur.x, inPt.y - cur.y) > 1) strokes.push([cur, mid(cur, inPt), inPt, false]);
+    strokes.push([inPt, p, outPt, false]);
+    cur = outPt;
+  }
+  const last = pts[pts.length - 1];
+  strokes.push([cur, mid(cur, last), last, false]);
+  const len = pts.slice(1).reduce((s, p, i) => s + Math.hypot(p.x - pts[i].x, p.y - pts[i].y), 0);
+  return { strokes, len };
 }
 
-// Place every note in the clearest spot near what it points at, draw it and its arrows into layer.
+// The arrow from a note as one hand-drawn tree: a trunk from the note to a fork in clear space, then a branch to
+// each target. One target is a single bowed stroke. Returns the strokes, how many sample points land on
+// other boxes, and the total length, so placement can pick the cleanest spot for the note.
+function planArrow(r, targets, boxes, linePts = [], avoid = []) {
+  const nc = { x: (r.x0 + r.x1) / 2, y: (r.y0 + r.y1) / 2 };
+  const own = new Set(targets.map((t) => `${t.x0},${t.y0}`));
+  const others = boxes.filter((b) => !own.has(`${b.x0},${b.y0}`));
+  // landing on another box counts in full; running along a link line counts too, a little less
+  const cross = (pts) => pts.reduce((s, p) => s + (others.some((b) => inside(p, b, 3)) ? 1 : linePts.some((q) => Math.abs(q.x - p.x) < 9 && Math.abs(q.y - p.y) < 9) ? 0.35 : 0), 0);
+  const sample = (a, c, b) => Array.from({ length: 12 }, (_, i) => quad(a, c, b, (i + 1) / 13));
+  if (targets.length === 1) {
+    const end = attach(targets[0], nc);
+    const start = attach(r, end, 4);
+    const dx = end.x - start.x, dy = end.y - start.y, len = Math.hypot(dx, dy) || 1;
+    let best = null;
+    for (const side of [1, -1, 0.4, -0.4]) { // bow either way, and gently; keep the one that crosses least
+      const bow = side * Math.min(60, len * 0.3);
+      const cp = { x: (start.x + end.x) / 2 - (dy / len) * bow, y: (start.y + end.y) / 2 + (dx / len) * bow };
+      const s = land(start, cp, end, targets[0], len);
+      const c = cross(Array.from({ length: 12 }, (_, i) => at(s, (i + 1) / 13)));
+      if (!best || c < best.cross) best = { cross: c, strokes: [s], len };
+    }
+    return settle(best, r, targets, boxes, linePts, avoid);
+  }
+  const aim0 = targets.map((t) => attach(t, nc));
+  const aim = { x: aim0.reduce((s, e) => s + e.x, 0) / aim0.length, y: aim0.reduce((s, e) => s + e.y, 0) / aim0.length };
+  const start = attach(r, aim, 4);
+  let best = null;
+  for (const f of [0.25, 0.4, 0.55, 0.7, 0.85]) {
+    for (const off of [0, 45, -45, 90, -90]) {
+      const dx = aim.x - start.x, dy = aim.y - start.y, len = Math.hypot(dx, dy) || 1;
+      const fork = { x: start.x + dx * f - (dy / len) * off, y: start.y + dy * f + (dx / len) * off };
+      if (others.some((b) => inside(fork, b, 10))) continue;
+      const tdx = fork.x - start.x, tdy = fork.y - start.y, tl = Math.hypot(tdx, tdy) || 1;
+      const tcp = { x: (start.x + fork.x) / 2 - (tdy / tl) * tl * 0.12, y: (start.y + fork.y) / 2 + (tdx / tl) * tl * 0.12 };
+      // the trunk's heading as it reaches the fork: every branch sets off that way, so the fork reads as one stroke splitting
+      const ux0 = fork.x - tcp.x, uy0 = fork.y - tcp.y, ul = Math.hypot(ux0, uy0) || 1, u = { x: ux0 / ul, y: uy0 / ul };
+      const strokes = [[start, tcp, fork, false]];
+      let c = cross(sample(start, tcp, fork)), total = tl, back = 0, bend = 0;
+      for (const t of targets) {
+        const end = attach(t, fork);
+        const bl = Math.hypot(end.x - fork.x, end.y - fork.y) || 1;
+        const turn = ((end.x - fork.x) * u.x + (end.y - fork.y) * u.y) / bl;
+        if (turn < 0) back += 1; // doubling back on the trunk reads badly
+        bend += Math.max(0, 0.5 - turn); // a hard turn off the fork reads as a kink; the swoop needs room
+        // sweep out along the trunk's heading, then come in square to the side it lands on
+        const n = side(t, end);
+        // a branch heading off sideways sweeps out less, so it turns without curling into a loop
+        const k1 = Math.min(bl * 0.5, 120) * Math.max(0.3, Math.min(1, 0.35 + turn * 0.65)), k2 = Math.min(bl * 0.35, 60);
+        const c1 = { x: fork.x + u.x * k1, y: fork.y + u.y * k1 }, c2 = { x: end.x + n.x * k2, y: end.y + n.y * k2 };
+        const s = [fork, c1, end, true, c2, n];
+        strokes.push(s);
+        c += cross(Array.from({ length: 12 }, (_, i) => at(s, (i + 1) / 13))); total += bl;
+      }
+      const score = c * 100 + back * 200 + bend * 120 + total * 0.1;
+      if (!best || score < best.score) best = { score, cross: c + back * 2, strokes, len: total, back };
+    }
+  }
+  // when the targets lie on different sides, no fork reads well: fan out instead, one bowed stroke from the note to each
+  const fan = { strokes: [], len: 0, cross: 0 };
+  for (const t of targets) {
+    const end = attach(t, nc), st = attach(r, end, 4);
+    const dx = end.x - st.x, dy = end.y - st.y, l = Math.hypot(dx, dy) || 1;
+    let pick = null;
+    for (const sgn of [1, -1, 0.4, -0.4]) {
+      const bow = sgn * Math.min(60, l * 0.3);
+      const cp = { x: (st.x + end.x) / 2 - (dy / l) * bow, y: (st.y + end.y) / 2 + (dx / l) * bow };
+      const s = land(st, cp, end, t, l);
+      const c = cross(Array.from({ length: 12 }, (_, i) => at(s, (i + 1) / 13)));
+      if (!pick || c < pick.c) pick = { c, s };
+    }
+    fan.strokes.push(pick.s); fan.len += l; fan.cross += pick.c;
+  }
+  const fanScore = fan.cross * 100 + fan.len * 0.1 + 60; // a fork is tidier when it fits, so a fan starts a little behind
+  if (!best || fanScore < best.score) best = fan;
+  return best ? settle(best, r, targets, boxes, linePts, avoid) : { cross: 99, strokes: [], len: 1e4 };
+}
+
+// Keep every stroke of a plan off the boxes: a stroke that would touch any box but the one it points at, or
+// another note, is routed round instead. cross then counts only what could not be avoided, plus link-line hugging.
+function settle(plan, r, targets, boxes, linePts, avoid) {
+  const key = (b) => `${b.x0},${b.y0}`;
+  const strokes = [];
+  let len = 0, hits = 0;
+  for (const s of plan.strokes) {
+    const [a, c, b, head] = s;
+    const dest = head ? targets.find((t) => inside(b, t, 12)) : null;
+    const obst = [...(dest ? boxes.filter((x) => key(x) !== key(dest)) : boxes), ...avoid, r];
+    const sl = strokeLen(s);
+    const n = Math.max(8, Math.ceil(sl / 5)); // close enough not to step over a corner
+    const pts = Array.from({ length: n }, (_, i) => at(s, (i + 1) / (n + 1)));
+    const bad = pts.filter((p) => obst.some((o) => inside(p, o, 4))).length;
+    if (!bad) { strokes.push(s); len += sl; continue; }
+    // a routed branch still sets off along the trunk's heading for a moment, so the fork keeps its swoop
+    let from = a;
+    const lead = [];
+    if (s[4]) {
+      const ul = Math.hypot(c.x - a.x, c.y - a.y) || 1, d = Math.min(28, ul);
+      const p = { x: a.x + (c.x - a.x) / ul * d, y: a.y + (c.y - a.y) / ul * d };
+      if (!obst.some((o) => inside(p, o, CLEAR))) { lead.push([a, { x: (a.x + p.x) / 2, y: (a.y + p.y) / 2 }, p, false]); from = p; }
+    }
+    // and comes in square: route to a point straight out from the side, then run straight in
+    const nrm = s[5];
+    const pre = nrm && { x: b.x + nrm.x * 26, y: b.y + nrm.y * 26 };
+    const usePre = pre && !obst.some((o) => inside(pre, o, CLEAR));
+    const rt = route(from, usePre ? pre : b, obst, linePts);
+    if (!rt) { strokes.push(s); hits += bad; len += sl; continue; }
+    if (usePre) rt.strokes.push([pre, { x: (pre.x + b.x) / 2, y: (pre.y + b.y) / 2 }, b, false]);
+    if (head) { const last = rt.strokes[rt.strokes.length - 1]; last[3] = true; last[5] = nrm; }
+    strokes.push(...lead, ...rt.strokes); len += rt.len + (lead.length ? 28 : 0) + (usePre ? 26 : 0);
+  }
+  let near = 0;
+  for (const s of strokes) for (let i = 1; i < 8; i++) {
+    const p = at(s, i / 8);
+    if (linePts.some((q) => Math.abs(q.x - p.x) < 9 && Math.abs(q.y - p.y) < 9)) near++;
+  }
+  // routed strokes have corners: a few turns cost a little, so a clean bow wins when there is one
+  const turns = strokes.length - plan.strokes.length;
+  return { cross: hits * 3 + near * 0.35 + (plan.back || 0) * 2, strokes, len: len + turns * 25 };
+}
+
+// Place every note where its arrow is shortest and clearest, draw it and its arrows into layer.
 // obstacles: { boxes, labels, points } in chart coordinates. Returns the area the notes take up.
 export function drawNotes(layer, notes, graph, obstacles, handlers) {
   if (!notes.length) return null;
@@ -94,42 +325,52 @@ export function drawNotes(layer, notes, graph, obstacles, handlers) {
       <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.05" result="wax"/>
       <feComposite in="drawn" in2="wax" operator="in"/>
     </filter></defs>`;
-  layer.appendChild(svg);
+  layer.insertBefore(svg, layer.firstChild); // first in the layer, so the arrows pass behind the boxes (still above the link lines)
   const boxRect = (n) => ({ x0: n.x, y0: n.y, x1: n.x + n.w, y1: n.y + n.h });
-  const boxes = obstacles.boxes, labels = obstacles.labels, points = obstacles.points;
+  const { boxes, labels, points, frames = [], wires = [] } = obstacles;
   const placed = [];
   const B = graph.bounds;
   let area = { x0: 0, y0: 0, x1: B.w, y1: B.h };
-  // notes with nothing to point at go along the top margin
-  let loose = 0;
+  let loose = 0; // notes with nothing to point at go along the top margin
   for (const note of notes) {
     const lines = wrap(note.title);
-    const w = Math.max(...lines.map((l) => l.length)) * CH + 10, h = lines.length * LINE + 6;
+    // measured in the note's own hand, so the box the placement keeps clear is the box the words fill
+    const bold = note.severity === 'wreck' || note.severity === 'high';
+    const w = Math.max(...lines.map((l) => measure(l, bold))) + 14, h = lines.length * LINE + 8;
     const targets = note.targets.map((id) => graph.byId.get(id)).filter(Boolean).map((n) => (n.host ? graph.byId.get(n.host) : n));
+    const tRects = targets.map(boxRect);
     let best = null;
-    const tryAt = (cx, cy, d) => {
+    const tryAt = (cx, cy, base) => {
       const r = { x0: cx - w / 2, y0: cy - h / 2, x1: cx + w / 2, y1: cy + h / 2 };
-      let c = d * 0.5;
+      let c = base;
       for (const b of boxes) c += overlap({ x0: r.x0 - 10, y0: r.y0 - 10, x1: r.x1 + 10, y1: r.y1 + 10 }, b) * 10;
+      // the words never cross a box edge or a group's border; wholly inside a group is fine (a little margin for the tilt)
+      const g = { x0: r.x0 - 6, y0: r.y0 - 6, x1: r.x1 + 6, y1: r.y1 + 6 };
+      for (const b of boxes) if (overlap(g, b) > 0) c += 1e6;
+      for (const f of frames) if (overlap(g, f) > 0 && !(g.x0 >= f.x0 && g.x1 <= f.x1 && g.y0 >= f.y0 && g.y1 <= f.y1)) c += 1e6;
       for (const l of labels) c += overlap(r, l) * 6;
       for (const p of placed) c += overlap({ x0: r.x0 - 14, y0: r.y0 - 14, x1: r.x1 + 14, y1: r.y1 + 14 }, p) * 10;
       for (const p of points) if (inside(p, r, 4)) c += 40;
-      // the arrow should not have to cross other boxes to reach its target
-      for (const t of targets) {
-        const tr = boxRect(t);
-        for (let k = 1; k < 10; k++) {
-          const q = { x: cx + ((tr.x0 + tr.x1) / 2 - cx) * k / 10, y: cy + ((tr.y0 + tr.y1) / 2 - cy) * k / 10 };
-          if (boxes.some((b) => !(b.x0 === tr.x0 && b.y0 === tr.y0) && inside(q, b))) c += 120;
-        }
-      }
-      if (!best || c < best.c) best = { c, r };
+      for (const p of wires) if (inside(p, r, 6)) c += 1e5; // the words never sit on a link line
+      if (best && c >= best.c) return; // cannot win: skip planning the arrow
+      let plan = null;
+      if (tRects.length) { plan = planArrow(r, tRects, boxes, points, placed); c += plan.cross * 90 + plan.len * 0.35; }
+      if (!best || c < best.c) best = { c, r, plan };
     };
-    if (targets.length) {
-      const t = boxRect(targets[0]);
-      const tc = { x: (t.x0 + t.x1) / 2, y: (t.y0 + t.y1) / 2 };
-      for (const d of [50, 90, 140, 200, 270]) for (let a = 0; a < 360; a += 20) {
+    if (tRects.length) {
+      // try round each target, and round the middle of them all when there are several
+      const centres = tRects.map((t) => ({ x: (t.x0 + t.x1) / 2, y: (t.y0 + t.y1) / 2, hw: (t.x1 - t.x0) / 2, hh: (t.y1 - t.y0) / 2 }));
+      if (centres.length > 1) centres.push({ x: centres.reduce((s, c) => s + c.x, 0) / centres.length, y: centres.reduce((s, c) => s + c.y, 0) / centres.length, hw: 0, hh: 0 });
+      for (const t of centres) for (const d of [50, 90, 140, 200, 270]) for (let a = 0; a < 360; a += 20) {
         const rad = a * Math.PI / 180;
-        tryAt(tc.x + Math.cos(rad) * ((t.x1 - t.x0) / 2 + d + w / 2), tc.y + Math.sin(rad) * ((t.y1 - t.y0) / 2 + d * 0.6 + h / 2), d);
+        tryAt(t.x + Math.cos(rad) * (t.hw + d + w / 2), t.y + Math.sin(rad) * (t.hh + d * 0.6 + h / 2), 0);
+      }
+      // nowhere near was clear of boxes, borders and lines: search a wider field, nearest first
+      if (best.c >= 1e5) {
+        const m = centres[centres.length - 1], spots = [];
+        for (let y = -700; y <= 700; y += 22) for (let x = -800; x <= 800; x += 26) spots.push([x, y]);
+        spots.sort((p, q) => Math.hypot(p[0], p[1]) - Math.hypot(q[0], q[1]));
+        for (const [x, y] of spots) tryAt(m.x + x, m.y + y, 0);
       }
     } else {
       for (let k = 0; k < 12; k++) tryAt(w / 2 + loose + k * 40, -h / 2 - 34, k * 10);
@@ -144,6 +385,7 @@ export function drawNotes(layer, notes, graph, obstacles, handlers) {
     const el = document.createElement('div');
     el.className = `fnote no-codex kind-${note.kind}${note.severity ? ` sev-${note.severity}` : ''}`;
     el.dataset.targets = targets.map((n) => n.id).join(' ');
+    el.dataset.note = note.id;
     Object.assign(el.style, { left: `${r.x0}px`, top: `${r.y0}px`, width: `${w}px`, height: `${h}px`, transform: `rotate(${tilt * 0.8}deg)` });
     el.innerHTML = lines.map((l) => `<span>${esc(l)}</span>`).join('');
     el.onmouseenter = () => handlers.enter(note, el);
@@ -151,53 +393,26 @@ export function drawNotes(layer, notes, graph, obstacles, handlers) {
     el.onclick = (ev) => { ev.stopPropagation(); handlers.click(note); };
     layer.appendChild(el);
 
-    // One curved stroke from the note. With several targets it runs as one trunk and forks, a branch to each,
-    // every branch ending in an open two-stroke head.
-    if (targets.length) {
-      const nc = { x: (r.x0 + r.x1) / 2, y: (r.y0 + r.y1) / 2 };
-      const ends = targets.map((t) => nearestOn(boxRect(t), nc, 6));
-      const aim = { x: ends.reduce((s, e) => s + e.x, 0) / ends.length, y: ends.reduce((s, e) => s + e.y, 0) / ends.length };
-      const start = nearestOn(r, aim, 4);
-      const headAt = (end, from) => {
-        const ang = Math.atan2(end.y - from.y, end.x - from.x);
-        return [-0.5, 0.5].map((s) => `M${end.x} ${end.y} L${end.x - Math.cos(ang + s) * 12} ${end.y - Math.sin(ang + s) * 12}`).join(' ');
-      };
+    // the arrow: trunk and branches as drawn by planArrow, an open two-stroke head on every branch
+    if (best.plan?.strokes.length) {
       let d = '';
-      const pts = [start];
-      if (ends.length === 1) {
-        const end = ends[0];
-        const dx = end.x - start.x, dy = end.y - start.y, len = Math.hypot(dx, dy) || 1;
-        const bow = Math.min(60, len * 0.3);
-        const cp = { x: (start.x + end.x) / 2 - (dy / len) * bow, y: (start.y + end.y) / 2 + (dx / len) * bow };
-        d = `M${start.x} ${start.y} Q${cp.x} ${cp.y} ${end.x} ${end.y} ${headAt(end, cp)}`;
-        pts.push(cp);
-      } else {
-        // the fork sits part way to the targets' middle; the trunk bows a little, the branches carry on
-        // from it in the trunk's direction before turning to their targets
-        const dx = aim.x - start.x, dy = aim.y - start.y, len = Math.hypot(dx, dy) || 1;
-        // how far each target lies along the trunk: targets behind it pull the fork back towards the note
-        const along = ends.map((e) => { const ex = e.x - start.x, ey = e.y - start.y, el = Math.hypot(ex, ey) || 1; return (ex * dx + ey * dy) / (el * len); });
-        const reach = Math.min(len * 0.45, 110) * Math.max(0.2, Math.min(1, Math.min(...along) + 0.3));
-        const fork = { x: start.x + (dx / len) * reach, y: start.y + (dy / len) * reach };
-        const tcp = { x: (start.x + fork.x) / 2 - (dy / len) * reach * 0.18, y: (start.y + fork.y) / 2 + (dx / len) * reach * 0.18 };
-        d = `M${start.x} ${start.y} Q${tcp.x} ${tcp.y} ${fork.x} ${fork.y}`;
-        for (const [i, end] of ends.entries()) {
-          const bl = Math.hypot(end.x - fork.x, end.y - fork.y);
-          const k = bl * 0.4 * Math.max(0, along[i]); // carry on along the trunk only as far as the target lies that way
-          const cp = { x: fork.x + (dx / len) * k + (end.x - fork.x) * 0.15, y: fork.y + (dy / len) * k + (end.y - fork.y) * 0.15 };
-          d += ` M${fork.x} ${fork.y} Q${cp.x} ${cp.y} ${end.x} ${end.y} ${headAt(end, cp)}`;
-          pts.push(cp);
+      for (const [a, c, b, head, c2, nrm] of best.plan.strokes) {
+        d += c2 ? `M${a.x} ${a.y} C${c.x} ${c.y} ${c2.x} ${c2.y} ${b.x} ${b.y} ` : `M${a.x} ${a.y} Q${c.x} ${c.y} ${b.x} ${b.y} `;
+        if (head) {
+          // the head points straight into the side it lands on
+          const k = c2 || c, ang = nrm ? Math.atan2(-nrm.y, -nrm.x) : Math.atan2(b.y - k.y, b.x - k.x);
+          d += [-0.5, 0.5].map((s) => `M${b.x} ${b.y} L${b.x - Math.cos(ang + s) * 15} ${b.y - Math.sin(ang + s) * 15} `).join('');
         }
-        pts.push(tcp, fork);
+        for (const p of [a, c, b, ...(c2 ? [c2] : [])]) area = { x0: Math.min(area.x0, p.x), y0: Math.min(area.y0, p.y), x1: Math.max(area.x1, p.x), y1: Math.max(area.y1, p.y) };
       }
+      // later notes keep their words and arrows off this arrow
+      for (const s of best.plan.strokes) for (let i = 1; i < 16; i++) points.push(at(s, i / 16));
       const g = document.createElementNS(NS, 'g');
       g.setAttribute('class', `fnote-arrow kind-${note.kind}`);
       g.dataset.note = note.id;
       g.innerHTML = `<path d="${d}"/>`;
       svg.appendChild(g);
-      for (const p of pts) area = { x0: Math.min(area.x0, p.x), y0: Math.min(area.y0, p.y), x1: Math.max(area.x1, p.x), y1: Math.max(area.y1, p.y) };
     }
-    el.dataset.note = note.id;
   }
   return area;
 }
@@ -207,6 +422,7 @@ let tip;
 export function showNoteTip(note, el) {
   tip ||= Object.assign(document.createElement('div'), { className: 'fnote-tip no-codex' });
   if (!tip.isConnected) document.body.appendChild(tip);
+  tip.className = `fnote-tip no-codex kind-${note.kind}`;
   const chips = [note.kind === 'gotcha' ? '1.0 gotcha' : 'Gap', note.severity, note.status].filter(Boolean);
   tip.innerHTML = `<div class="fnote-tip-head"><b>${esc(note.title)}</b><div>${chips.map((c) => `<span>${esc(c)}</span>`).join('')}</div></div>` +
     note.rows.map(([k, t]) => `<div class="fnote-tip-row">${k ? `<em>${esc(k)}</em>` : ''}${esc(t)}</div>`).join('');

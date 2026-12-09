@@ -678,7 +678,11 @@ function drawFlowNotes(an, labelRects) {
   const labels = [...labelRects, ...(showRings ? graph.rings.map((r) => ({ x0: r.x + 10, y0: r.y - 13, x1: r.x + 30 + r.label.length * 8.5, y1: r.y + 11 })) : [])];
   const points = [];
   $$('.edge-line', edgesEl).forEach((p) => { const L = p.getTotalLength(); for (let i = 1; i < 30; i++) points.push(p.getPointAtLength(L * i / 30)); });
-  const area = drawNotes(nodesEl, notes, graph, { boxes, labels, points }, {
+  const frames = showRings ? graph.rings.map((r) => ({ x0: r.x, y0: r.y, x1: r.x + r.w, y1: r.y + r.h })) : [];
+  // the link lines sampled closely, so a note's words can be kept clear of every one
+  const wires = [];
+  $$('.edge-line', edgesEl).forEach((p) => { const L = p.getTotalLength(), n = Math.ceil(L / 6); for (let i = 0; i <= n; i++) wires.push(p.getPointAtLength(L * i / n)); });
+  const area = drawNotes(nodesEl, notes, graph, { boxes, labels, points, frames, wires }, {
     enter: (note, el) => { showNoteTip(note, el); paint({ ids: note.targets }); },
     leave: () => { hideNoteTip(); paint(); },
     click: (note) => { if (note.targets[0]) { selected = note.targets[0]; paint(); renderSide(); } },
@@ -959,6 +963,17 @@ export function initFlow() {
   const paintNotes = () => { noteBtn.classList.toggle('on', showNotes); noteBtn.title = showNotes ? 'Gaps and gotchas written on the chart. Click to hide.' : 'Click to write gaps and gotchas on the chart.'; };
   noteBtn.onclick = () => { showNotes = !showNotes; localStorage.setItem('loom.flow.notes', showNotes ? 'on' : 'off'); paintNotes(); render(); };
   paintNotes();
+  // the details panel (groups, keywords, the selected node) can be put away to give the chart the room
+  const sideBtn = $('#flow-details');
+  const showSide = (on) => {
+    side.hidden = !on;
+    sideBtn.classList.toggle('on', on);
+    sideBtn.title = on ? 'Hide the details panel' : 'Show groups, keywords and the selected node';
+    localStorage.setItem('loom.flow.side', on ? 'on' : 'off');
+    window.dispatchEvent(new Event('resize'));
+  };
+  sideBtn.onclick = () => showSide(side.hidden);
+  showSide(localStorage.getItem('loom.flow.side') !== 'off');
   $$('#flow-era button').forEach((b) => { b.onclick = () => { era = b.dataset.era; $$('#flow-era button').forEach((x) => x.classList.toggle('on', x === b)); paint(); }; });
   $('#flow-stop').onclick = () => api('/api/stop', { method: 'POST' }).catch((e) => toast(e.message, 'bad'));
 
@@ -976,5 +991,13 @@ export function initFlow() {
   on('run', showRun);
   on('view', (v) => { if (v === 'flow') requestAnimationFrame(fit); });
   window.addEventListener('resize', () => { if (state.view === 'flow') fit(); });
+  // panels opening or closing beside the chart change its room without a window resize: refit then too
+  let lastW = 0, lastH = 0;
+  new ResizeObserver(([en]) => {
+    const { width, height } = en.contentRect;
+    if (!width || (Math.abs(width - lastW) < 2 && Math.abs(height - lastH) < 2)) return;
+    lastW = width; lastH = height;
+    fit();
+  }).observe(canvas);
   applyView();
 }

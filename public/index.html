@@ -29,7 +29,8 @@
   <input id="build-name" class="build-name" spellcheck="false" placeholder="Name this build" aria-label="Build name">
 
   <div class="variant-wrap" title="Variants: branches of the build that leave the original alone">
-    <select id="variant-pick" class="variant-pick" aria-label="Which variant of the build"></select>
+    <label class="variant-face" title="Switch to another variant of this build"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="3.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="4" cy="12.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="6" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M4 5.1v5.8M12 7.6c0 2.4-3 2.4-7 3.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span id="variant-face-label">Main</span><i aria-hidden="true">▾</i>
+      <select id="variant-pick" class="variant-pick" aria-label="Which variant of the build"></select></label>
     <button id="variant-branch" class="btn-mini" title="Branch off a copy of this build to try an idea without touching it">Branch</button>
   </div>
 
@@ -112,20 +113,22 @@
       <aside id="gear-panel" class="gear-panel"></aside>
       <div class="flow-main">
         <div class="flow-head">
-          <div class="flow-title-wrap">
-            <h2 id="flow-title">No reading yet</h2>
-          </div>
-          <div class="flow-tools">
+          <h2 id="flow-title" class="sr-only">No reading yet</h2>
+          <div class="flow-tools flow-tools-view">
             <div class="seg" id="flow-era">
               <button data-era="all" class="on">All</button>
               <button data-era="pre">Today</button>
               <button data-era="one">1.0</button>
             </div>
             <button class="btn-mini flow-orient" id="flow-orient"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h4v3H3zM9 10h4v3H9zM5 6v3h6v1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span id="flow-orient-label">Left to right</span></button>
+          </div>
+          <div class="flow-tools flow-tools-panels">
+            <span class="flow-tools-key">Show</span>
             <button class="btn-mini flow-gear" id="flow-gear"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2.5 3 4 1.5 7l2 1 .8-1.4V13.5h7.4V6.6l.8 1.4 2-1L13 4l-2-1.5H9.5a1.5 1.5 0 0 1-3 0Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Gear</span></button>
             <button class="btn-mini flow-notes" id="flow-notes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 11.5c2-.6 3.2-2.6 4.6-4.4 1.2-1.6 2.7-3.3 5.6-3.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M10.2 1.9l2.6 1.4-1.6 2.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Notes</span></button>
             <button class="btn-mini flow-rings" id="flow-rings"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 1.6"/><circle cx="5.5" cy="8" r="1.6" fill="currentColor"/><circle cx="10.5" cy="8" r="1.6" fill="currentColor"/></svg><span>Groups</span></button>
-            <button class="btn-mini" id="flow-fit">Fit</button>
+            <button class="btn-mini flow-details" id="flow-details"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10 2.5v11M11.8 5.5h1M11.8 8h1M11.8 10.5h1" stroke="currentColor" stroke-width="1.2"/></svg><span>Details</span></button>
+            <button class="btn-mini flow-fit" id="flow-fit" title="Fit the chart to the window"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>Fit</span></button>
           </div>
         </div>
         <div id="flow-canvas" class="flow-canvas">
