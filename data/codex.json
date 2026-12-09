@@ -240,6 +240,242 @@
     }
    }
   },
+  "Archmage": {
+   "name": "Archmage",
+   "slug": "Archmage",
+   "url": "https://poe2db.tw/us/Archmage",
+   "kind": "skill",
+   "icon": "/codex-icons/Archmage.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T22:12:30.867Z",
+     "type": "Buff",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Persistent, Lightning"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 14"
+      },
+      {
+       "c": "prop",
+       "t": "Level: (14—20)"
+      },
+      {
+       "c": "prop",
+       "t": "Reservation: 100 Spirit"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level (58—90), (103—157) Int"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "While active, causes your Non-Channelling Spells to cost additional mana and deal extra Lightning damage, both based on your maximum Mana."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Non-Channelling Spells Gain {{4}}% of Damage as extra Lightning damage for each 100 maximum Mana you have"
+      },
+      {
+       "c": "mod",
+       "t": "Non-Channelling Spells cost an additional {{(6.1—6.7)}}% of your maximum Mana"
+      },
+      {
+       "c": "qhead",
+       "t": "Additional Effects From Quality:"
+      },
+      {
+       "c": "quality",
+       "t": "{{(0—10)}}% increased Reservation Efficiency"
+      },
+      {
+       "c": "quality",
+       "t": "Non-Channelling Spells Gain {{(0—1)}}% of Damage as extra Lightning damage for each 100 maximum Mana you have"
+      },
+      {
+       "c": "quality",
+       "t": "Non-Channelling Spells cost an additional {{(0—2)}}% of your maximum Mana"
+      }
+     ]
+    }
+   }
+  },
+  "Armour_Break": {
+   "name": "Armour Break",
+   "slug": "Armour_Break",
+   "url": "https://poe2db.tw/us/Armour_Break",
+   "kind": "mechanic",
+   "icon": null,
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-09T00:19:53.359Z",
+     "type": "Mechanic",
+     "lines": [
+      {
+       "c": "desc",
+       "t": "Some Skills, Items, Support Gems and other effects can Break Armour, which lowers a target's Armour by a specified amount. If this brings the target's Armour value to 0, their Armour is Fully Broken for 12 seconds, or 4 seconds for players. On top of not benefitting from Armour, non-player targets with Fully Broken Armour take 20% increased Physical damage from Hits."
+      },
+      {
+       "c": "desc",
+       "t": "Players Break 3 times Armour against Normal Monsters and 2 times Armour against Magic Monsters."
+      }
+     ]
+    }
+   }
+  },
+  "Armour_Explosion": {
+   "name": "Armour Explosion",
+   "slug": "Armour_Explosion",
+   "url": "https://poe2db.tw/us/Armour_Explosion",
+   "kind": "support",
+   "icon": "/codex-icons/Armour_Explosion.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-09T00:19:48.944Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Attack, Warcry, AoE, Trigger, Fire, Payoff"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Armour Explosion"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 1"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Str"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports Attacks and Warcries, causing them to trigger a Fiery explosion when they Fully Break an enemy's Armour."
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills trigger an Explosion when they Fully Break an enemy's Armour"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Converts {{100}}% of Physical damage to Fire damage"
+      },
+      {
+       "c": "mod",
+       "t": "Attack Damage of this skill is {{30}}% of Default Attack Damage"
+      },
+      {
+       "c": "mod",
+       "t": "Cannot Break Armour"
+      },
+      {
+       "c": "mod",
+       "t": "Explosion radius is {{1.4}} metres"
+      }
+     ]
+    }
+   }
+  },
+  "Atziri's_Acuity": {
+   "name": "Atziri's Acuity",
+   "slug": "Atziri's_Acuity",
+   "url": "https://poe2db.tw/us/Atziri's_Acuity",
+   "kind": "unique",
+   "icon": "/codex-icons/Atziri-s_Acuity.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-07T18:35:24.262Z",
+     "type": "Moulded Mitts",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Vaal Gloves"
+      },
+      {
+       "c": "prop",
+       "t": "Quality: +20%"
+      },
+      {
+       "c": "prop",
+       "t": "Armour: (267-320)"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level 33, 42 Str"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "implicit",
+       "t": "Grants Skill: Level 9 Herald of the Royal Queen"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "{{(150—200)}}% increased Armour"
+      },
+      {
+       "c": "mod",
+       "t": "{{+(100—150)}} to maximum Life"
+      },
+      {
+       "c": "mod",
+       "t": "Leech {{10}}% of Physical Attack Damage as Life"
+      },
+      {
+       "c": "mod",
+       "t": "{{10}}% of Physical damage dealt by your Hits causes Blood Loss"
+      },
+      {
+       "c": "mod",
+       "t": "Vaal Pact"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "flavour",
+       "t": "\"The heart is the herald."
+      },
+      {
+       "c": "flavour",
+       "t": "It will tell me when it is best to strike.\""
+      },
+      {
+       "c": "flavour",
+       "t": "- Atziri, Queen of the Vaal"
+      }
+     ]
+    }
+   }
+  },
   "Bijouborne": {
    "name": "Bijouborne",
    "slug": "Bijouborne",
@@ -484,6 +720,240 @@
     }
    }
   },
+  "Cast_on_Dodge": {
+   "name": "Cast on Dodge",
+   "slug": "Cast_on_Dodge",
+   "url": "https://poe2db.tw/us/Cast_on_Dodge",
+   "kind": "skill",
+   "icon": "/codex-icons/Cast_on_Dodge.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T22:12:29.759Z",
+     "type": "Buff",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Persistent, Trigger, Meta"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 14"
+      },
+      {
+       "c": "prop",
+       "t": "Level: (14—20)"
+      },
+      {
+       "c": "prop",
+       "t": "Reservation: 100 Spirit"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level (58—90), (57—86) Dex, (57—86) Int"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "While active, gains Energy when you dodge roll and triggers socketed spells on reaching maximum Energy."
+      },
+      {
+       "c": "mod",
+       "t": "Gain {{2}} Energy per metre travelled while dodge rolling"
+      },
+      {
+       "c": "mod",
+       "t": "{{(39—57)}}% increased Energy gained"
+      },
+      {
+       "c": "mod",
+       "t": "Triggers all Socketed Spells and loses all Energy on reaching maximum Energy"
+      },
+      {
+       "c": "qhead",
+       "t": "Additional Effects From Quality:"
+      },
+      {
+       "c": "quality",
+       "t": "{{(0—10)}}% increased Reservation Efficiency"
+      },
+      {
+       "c": "quality",
+       "t": "Buff grants {{+(0—1)}} metre to Dodge Roll distance"
+      },
+      {
+       "c": "mod",
+       "t": "Has 10 maximum Energy per {{0.1}} seconds of base cast time of Socketed Spells"
+      }
+     ]
+    }
+   }
+  },
+  "Cast_on_Ignite": {
+   "name": "Cast on Ignite",
+   "slug": "Cast_on_Ignite",
+   "url": "https://poe2db.tw/us/Cast_on_Ignite",
+   "kind": "skill",
+   "icon": "/codex-icons/Cast_on_Ignite.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T22:12:43.948Z",
+     "type": "Buff",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Persistent, Trigger, Fire, Meta"
+      },
+      {
+       "c": "prop",
+       "t": "Level: (1—20)"
+      },
+      {
+       "c": "prop",
+       "t": "Reservation: 60 Spirit"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level (1—90), (4—157) Int"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "While active, gains Energy when you Ignite enemies and triggers socketed spells on reaching maximum Energy."
+      },
+      {
+       "c": "mod",
+       "t": "Gains {{2}} Energy per Power of enemies you Ignite with Hits from Skills, modified by the percentage of the enemy's Ailment Threshold the Ignite will deal"
+      },
+      {
+       "c": "mod",
+       "t": "{{(0—57)}}% increased Energy gained"
+      },
+      {
+       "c": "mod",
+       "t": "Triggers all Socketed Spells and loses all Energy on reaching maximum Energy"
+      },
+      {
+       "c": "qhead",
+       "t": "Additional Effects From Quality:"
+      },
+      {
+       "c": "quality",
+       "t": "{{(0—15)}}% increased Energy gained"
+      },
+      {
+       "c": "mod",
+       "t": "Has 10 maximum Energy per {{0.1}} seconds of base cast time of Socketed Spells"
+      }
+     ]
+    }
+   }
+  },
+  "Chain_I": {
+   "name": "Chain I",
+   "slug": "Chain_I",
+   "url": "https://poe2db.tw/us/Chain_I",
+   "kind": "support",
+   "icon": "/codex-icons/Chain_I.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T22:12:32.191Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Projectile, Chaining"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Chain"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 1"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Dex"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports Projectile skills and any other skills that Chain, causing them to Chain additional times."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills Chain {{+1}} times"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills deal {{30}}% less Damage with Hits"
+      }
+     ]
+    }
+   }
+  },
+  "Chain_II": {
+   "name": "Chain II",
+   "slug": "Chain_II",
+   "url": "https://poe2db.tw/us/Chain_II",
+   "kind": "support",
+   "icon": "/codex-icons/Chain_II.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T22:12:33.550Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Projectile, Chaining"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Chain"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 2 (Item Level 16)"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Dex"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports Projectile skills and any other skills that Chain, causing them to Chain additional times."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills Chain {{+2}} times"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills deal {{50}}% less Damage with Hits"
+      }
+     ]
+    }
+   }
+  },
   "Combo": {
    "name": "Combo",
    "slug": "Combo",
@@ -503,6 +973,74 @@
       {
        "c": "desc",
        "t": "Combo can only be built while using the same weapon as the Combo Skill is bound to, and will be lost if you Swap Weapons."
+      }
+     ]
+    }
+   }
+  },
+  "Coward's_Legacy": {
+   "name": "Coward's Legacy",
+   "slug": "Coward's_Legacy",
+   "url": "https://poe2db.tw/us/Coward's_Legacy",
+   "kind": "unique",
+   "icon": "/codex-icons/Coward-s_Legacy.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-07T18:35:10.612Z",
+     "type": "Mail Belt",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Vaal Belts"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level 40"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "implicit",
+       "t": "Has {{(1—3)}} Charm Slots"
+      },
+      {
+       "c": "implicit",
+       "t": "{{(10—15)}}% reduced Flask Charges used"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "{{(-20—-10)}} to Strength"
+      },
+      {
+       "c": "mod",
+       "t": "{{+(20—30)}} to Dexterity"
+      },
+      {
+       "c": "mod",
+       "t": "{{(30—40)}}% increased Life and Mana Recovery from Flasks"
+      },
+      {
+       "c": "mod",
+       "t": "You are considered on Low Life while at {{75}}% of maximum Life or below instead"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "flavour",
+       "t": "Death is your most important duty."
+      },
+      {
+       "c": "flavour",
+       "t": "Face it, or curse your bloodline for all eternity."
       }
      ]
     }
@@ -712,7 +1250,7 @@
    "eras": {
     "pre": {
      "version": "0.5.5e",
-     "fetched": "2026-12-06T17:25:27.871Z",
+     "fetched": "2026-12-07T18:35:12.087Z",
      "type": "Spell",
      "lines": [
       {
@@ -780,6 +1318,56 @@
       {
        "c": "quality",
        "t": "{{(0—50)}}% reduced Mana Cost"
+      }
+     ]
+    }
+   }
+  },
+  "Direstrike_II": {
+   "name": "Direstrike II",
+   "slug": "Direstrike_II",
+   "url": "https://poe2db.tw/us/Direstrike_II",
+   "kind": "support",
+   "icon": "/codex-icons/Direstrike_II.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-07T18:35:17.318Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Buff, Persistent"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Direstrike"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 4 (Item Level 45)"
+      },
+      {
+       "c": "prop",
+       "t": "Additional Reservation: 40 Spirit"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Str"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports Persistent Buff Skills, causing you to deal increased Attack Damage while on Low Life while the Supported Skill is active."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Deal {{70}}% increased Attack Damage while on Low Life while a Supported Skill is active"
       }
      ]
     }
@@ -949,6 +1537,52 @@
       {
        "c": "mod",
        "t": "Discharge radius is {{2}} metres"
+      }
+     ]
+    }
+   }
+  },
+  "Elemental_Penetration": {
+   "name": "Elemental Penetration",
+   "slug": "Elemental_Penetration",
+   "url": "https://poe2db.tw/us/Elemental_Penetration",
+   "kind": "support",
+   "icon": null,
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T22:12:45.805Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Lightning, Cold, Fire"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Elemental Penetration"
+      },
+      {
+       "c": "prop",
+       "t": "Cost Multiplier: 120%"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Int (5)"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports any Skill that Hits, making those Hits Penetrate target Elemental resistances."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills Penetrate 30% of Enemy Elemental Resistances"
       }
      ]
     }
@@ -1144,6 +1778,113 @@
     }
    }
   },
+  "Ember_Fusillade": {
+   "name": "Ember Fusillade",
+   "slug": "Ember_Fusillade",
+   "url": "https://poe2db.tw/us/Ember_Fusillade",
+   "kind": "skill",
+   "icon": "/codex-icons/Ember_Fusillade.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T22:12:28.684Z",
+     "type": "Spell",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "AoE, Projectile, Fire, Duration, Repeatable"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 5"
+      },
+      {
+       "c": "prop",
+       "t": "Level: (5—20)"
+      },
+      {
+       "c": "prop",
+       "t": "Cost: (6—37) Mana"
+      },
+      {
+       "c": "prop",
+       "t": "Cast Time: 0.40 sec"
+      },
+      {
+       "c": "prop",
+       "t": "Critical Hit Chance: 7.00%"
+      },
+      {
+       "c": "prop",
+       "t": "Projectile Speed: 30 metres per Second"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level (14—90), (28—157) Int"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Conjure a blazing Ember that hovers above you. After a short duration, the Ember launches at an enemy, dealing Fire damage in an area on impact and prioritising the last enemy targeted. Recasting this spell resets the duration for all active Embers. Multiple Embers fired in the same Fusillade will attempt to target different enemies. Consumes a Lightning Infusion if possible to cause the entire Fusillade to create beams that Chain to enemies."
+      },
+      {
+       "c": "mod",
+       "t": "Hover duration is {{1.3}} seconds"
+      },
+      {
+       "c": "mod",
+       "t": "Can accumulate up to {{(7—10)}} Embers"
+      },
+      {
+       "c": "mod",
+       "t": "Modifiers to number of Projectiles instead"
+      },
+      {
+       "c": "mod",
+       "t": "apply to number of Embers accumulated"
+      },
+      {
+       "c": "mod",
+       "t": "Deals {{(20—195)}} to {{(29—293)}} Fire Damage"
+      },
+      {
+       "c": "mod",
+       "t": "{{5}}% more Damage for each previous Ember fired in sequence"
+      },
+      {
+       "c": "mod",
+       "t": "Explosion radius is {{0.9}} metres"
+      },
+      {
+       "c": "qhead",
+       "t": "Additional Effects From Quality:"
+      },
+      {
+       "c": "quality",
+       "t": "{{+(0—2)}}% more Damage for each previous Ember fired in sequence"
+      },
+      {
+       "c": "quality",
+       "t": "{{(0—40)}}% reduced Skill Effect Duration"
+      },
+      {
+       "c": "quality",
+       "t": "{{(0—20)}}% less Cast Speed"
+      },
+      {
+       "c": "mod",
+       "t": "Deals {{(2—16)}} to {{(31—309)}} Lightning Damage"
+      },
+      {
+       "c": "mod",
+       "t": "Chains {{4}} times"
+      }
+     ]
+    }
+   }
+  },
   "Empire's_Grasp": {
    "name": "Empire's Grasp",
    "slug": "Empire's_Grasp",
@@ -1212,6 +1953,110 @@
       {
        "c": "flavour",
        "t": "- Emperor Chitus"
+      }
+     ]
+    }
+   }
+  },
+  "Execute_III": {
+   "name": "Execute III",
+   "slug": "Execute_III",
+   "url": "https://poe2db.tw/us/Execute_III",
+   "kind": "support",
+   "icon": "/codex-icons/Execute_III.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-07T18:35:15.954Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Category: Execute"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 5 (Item Level 55)"
+      },
+      {
+       "c": "prop",
+       "t": "Cost Multiplier: 110%"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Str"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports any skill that Hits enemies, causing it to deal more damage against enemies on Low Life, as well as dealing more damage while you are on Low Life."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills deal {{30}}% more Damage with Hits while you are on Low Life"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills deal {{30}}% more Damage with Hits against Enemies that are on Low Life"
+      }
+     ]
+    }
+   }
+  },
+  "Exploit_Weakness": {
+   "name": "Exploit Weakness",
+   "slug": "Exploit_Weakness",
+   "url": "https://poe2db.tw/us/Exploit_Weakness",
+   "kind": "support",
+   "icon": "/codex-icons/Exploit_Weakness.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-09T00:19:47.529Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Payoff"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Exploit Weakness"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 2 (Item Level 16)"
+      },
+      {
+       "c": "prop",
+       "t": "Cost Multiplier: 130%"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Str"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports any skill that Hits enemies, causing them to deal more Damage against enemies with Broken Armour but preventing them from Breaking Armour themselves. Cannot support skills that Consume Broken Armour."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills cannot Break Armour"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills Consume Enemy Fully Broken Armour to deal {{40}}% more Damage"
       }
      ]
     }
@@ -1376,6 +2221,160 @@
       {
        "c": "desc",
        "t": "Your next Projectile Attack will cause a Fire explosion"
+      }
+     ]
+    }
+   }
+  },
+  "Fireball": {
+   "name": "Fireball",
+   "slug": "Fireball",
+   "url": "https://poe2db.tw/us/Fireball",
+   "kind": "skill",
+   "icon": "/codex-icons/Fireball.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T22:12:42.636Z",
+     "type": "Spell",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "AoE, Projectile, Fire, Repeatable"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 3"
+      },
+      {
+       "c": "prop",
+       "t": "Level: (3—20)"
+      },
+      {
+       "c": "prop",
+       "t": "Cost: (14—104) Mana"
+      },
+      {
+       "c": "prop",
+       "t": "Cast Time: 1.20 sec"
+      },
+      {
+       "c": "prop",
+       "t": "Critical Hit Chance: 7.00%"
+      },
+      {
+       "c": "prop",
+       "t": "Projectile Speed: 10.4 metres per Second"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level (6—90), (14—157) Int"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Launch a large ball of Fire which explodes on impact. The explosion Consumes a Fire Infusion if possible to launch a ring of smaller firebolts."
+      },
+      {
+       "c": "mod",
+       "t": "Deals {{(15—224)}} to {{(22—336)}} Fire Damage"
+      },
+      {
+       "c": "qhead",
+       "t": "Additional Effects From Quality:"
+      },
+      {
+       "c": "quality",
+       "t": "{{+(0—10)}}% chance to fire 2 additional Projectiles"
+      },
+      {
+       "c": "quality",
+       "t": "+{{(0—10)}}% chance to fire 8 additional Projectiles in a circle"
+      },
+      {
+       "c": "mod",
+       "t": "Explosion radius is {{1.7}} metres"
+      },
+      {
+       "c": "mod",
+       "t": "Number of Projectiles cannot be modified"
+      },
+      {
+       "c": "mod",
+       "t": "Inflicts {{100}}% more Flammability Magnitude"
+      },
+      {
+       "c": "mod",
+       "t": "Fires {{12}} Projectiles"
+      }
+     ]
+    }
+   }
+  },
+  "Firebolt": {
+   "name": "Firebolt",
+   "slug": "Firebolt",
+   "url": "https://poe2db.tw/us/Firebolt",
+   "kind": "skill",
+   "icon": "/codex-icons/Firebolt.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T22:12:41.312Z",
+     "type": "Spell",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "AoE, Projectile, Fire, Repeatable"
+      },
+      {
+       "c": "prop",
+       "t": "Level: (1—20)"
+      },
+      {
+       "c": "prop",
+       "t": "Cost: 0 Mana"
+      },
+      {
+       "c": "prop",
+       "t": "Cast Time: 0.90 sec"
+      },
+      {
+       "c": "prop",
+       "t": "Critical Hit Chance: 8.00%"
+      },
+      {
+       "c": "prop",
+       "t": "Projectile Speed: 10.4 metres per Second"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level (1—90), (4—157) Int"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Launch a fiery Projectile towards a target. The Projectile explodes on impact, damaging foes in a small area."
+      },
+      {
+       "c": "mod",
+       "t": "Deals {{(7—290)}} to {{(10—435)}} Fire Damage"
+      },
+      {
+       "c": "qhead",
+       "t": "Additional Effects From Quality:"
+      },
+      {
+       "c": "quality",
+       "t": "Inflicts {{(0—20)}}% more Flammability Magnitude"
+      },
+      {
+       "c": "mod",
+       "t": "Explosion radius is {{0.7}} metres"
       }
      ]
     }
@@ -1796,6 +2795,64 @@
     }
    }
   },
+  "Fork": {
+   "name": "Fork",
+   "slug": "Fork",
+   "url": "https://poe2db.tw/us/Fork",
+   "kind": "support",
+   "icon": "/codex-icons/Fork.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T22:12:34.904Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Projectile"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Fork"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 3 (Item Level 33)"
+      },
+      {
+       "c": "prop",
+       "t": "Cost Multiplier: 110%"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Dex"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports Projectile skills, making their Projectiles Fork."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Projectiles from Supported Skills Fork"
+      },
+      {
+       "c": "mod",
+       "t": "Projectiles from Supported Skills deal"
+      },
+      {
+       "c": "mod",
+       "t": "{{30}}% less Damage after Forking"
+      }
+     ]
+    }
+   }
+  },
   "Frostflame_Nova": {
    "name": "Frostflame Nova",
    "slug": "Frostflame_Nova",
@@ -1961,6 +3018,60 @@
       {
        "c": "mod",
        "t": "Remnants created by Supported Skills can be collected from {{35}}% further away"
+      }
+     ]
+    }
+   }
+  },
+  "Heightened_Curse": {
+   "name": "Heightened Curse",
+   "slug": "Heightened_Curse",
+   "url": "https://poe2db.tw/us/Heightened_Curse",
+   "kind": "support",
+   "icon": "/codex-icons/Heightened_Curse.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-07T09:27:42.841Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Curse"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Heightened Curse"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 1"
+      },
+      {
+       "c": "prop",
+       "t": "Reservation Multiplier: 140%"
+      },
+      {
+       "c": "prop",
+       "t": "Cost Multiplier: 140%"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Int"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports Curse Skills, magnifying their power."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Curses have {{25}}% increased Magnitudes"
       }
      ]
     }
@@ -2458,8 +3569,8 @@
    "icon": "/codex-icons/Living_Lightning.webp",
    "eras": {
     "pre": {
-     "version": "0.5.5e",
-     "fetched": "2026-12-06T17:33:13.577Z",
+     "version": "unknown",
+     "fetched": "2026-12-09T00:20:02.824Z",
      "type": "Support",
      "lines": [
       {
@@ -2582,6 +3693,88 @@
       {
        "c": "mod",
        "t": "Minions disperse after {{3}} Attacks"
+      }
+     ]
+    }
+   }
+  },
+  "Lunar_Assault": {
+   "name": "Lunar Assault",
+   "slug": "Lunar_Assault",
+   "url": "https://poe2db.tw/us/Lunar_Assault",
+   "kind": "skill",
+   "icon": "/codex-icons/Lunar_Assault.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T21:06:22.360Z",
+     "type": "Attack",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Shapeshift, Werewolf, AoE, Melee, Strike, Cold"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 1"
+      },
+      {
+       "c": "prop",
+       "t": "Level: (1—20)"
+      },
+      {
+       "c": "prop",
+       "t": "Cost: (6—46) Mana"
+      },
+      {
+       "c": "prop",
+       "t": "Attack Speed: 110% of base"
+      },
+      {
+       "c": "prop",
+       "t": "Attack Damage: (40—125)% of base"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level (1—90), (4—86) Str, (4—86) Int"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Talismans"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Shapeshift into a Werewolf and swipe with your claws, projecting an arc of moonlight and ice forward in a crescent."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Converts {{80}}% of Physical damage to Cold damage"
+      },
+      {
+       "c": "mod",
+       "t": "{{(240—506)}}% more Magnitude of Chill inflicted"
+      },
+      {
+       "c": "mod",
+       "t": "{{(240—506)}}% more Freeze Buildup"
+      },
+      {
+       "c": "qhead",
+       "t": "Additional Effects From Quality:"
+      },
+      {
+       "c": "quality",
+       "t": "Gains {{(0—10)}}% of Physical damage as Cold damage"
+      },
+      {
+       "c": "quality",
+       "t": "Penetrates {{(0—20)}}% Cold Resistance"
       }
      ]
     }
@@ -2839,6 +4032,126 @@
     }
    }
   },
+  "Overabundance_III": {
+   "name": "Overabundance III",
+   "slug": "Overabundance_III",
+   "url": "https://poe2db.tw/us/Overabundance_III",
+   "kind": "support",
+   "icon": "/codex-icons/Overabundance_III.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-07T18:35:18.693Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Curse"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Overabundance"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Dex"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports Skills which have a Limit, doubling that Limit, but Cursing yourself on Supported Skill use. Only applies to restrictions that use the word \"Limit\". Cannot support Persistent Skills."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Inflicts a random Curse on you when you use Supported Skills, ignoring Curse limit"
+      },
+      {
+       "c": "mod",
+       "t": "Limits of Supported Skills are doubled"
+      }
+     ]
+    }
+   }
+  },
+  "Pain_Attunement": {
+   "name": "Pain Attunement",
+   "slug": "Pain_Attunement",
+   "url": "https://poe2db.tw/us/Pain_Attunement",
+   "kind": "mechanic",
+   "icon": null,
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-07T18:35:26.123Z",
+     "type": "Mechanic",
+     "lines": [
+      {
+       "c": "desc",
+       "t": "30% less Critical Damage Bonus when on Full Life"
+      },
+      {
+       "c": "desc",
+       "t": "30% more Critical Damage Bonus when on Low Life"
+      }
+     ]
+    }
+   }
+  },
+  "Pierce_I": {
+   "name": "Pierce I",
+   "slug": "Pierce_I",
+   "url": "https://poe2db.tw/us/Pierce_I",
+   "kind": "support",
+   "icon": "/codex-icons/Pierce_I.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T22:12:38.662Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Projectile"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Pierce"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 1"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Dex"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports Projectile skills, making their Projectiles Pierce an enemy but deal less damage after doing so."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Projectiles from Supported Skills Pierce an Enemy"
+      },
+      {
+       "c": "mod",
+       "t": "Projectiles from Supported Skills deal {{20}}% less Damage if they've Pierced an enemy"
+      }
+     ]
+    }
+   }
+  },
   "Powered_by_Verisium": {
    "name": "Powered by Verisium",
    "slug": "Powered_by_Verisium",
@@ -3003,6 +4316,102 @@
     }
    }
   },
+  "Rapid_Attacks_I": {
+   "name": "Rapid Attacks I",
+   "slug": "Rapid_Attacks_I",
+   "url": "https://poe2db.tw/us/Rapid_Attacks_I",
+   "kind": "support",
+   "icon": "/codex-icons/Rapid_Attacks_I.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-09T00:19:50.321Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Attack"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Rapid Attacks"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 1"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Dex"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports Attacks, causing them to Attack faster."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills have {{15}}% increased Attack Speed"
+      }
+     ]
+    }
+   }
+  },
+  "Remnant_Potency_I": {
+   "name": "Remnant Potency I",
+   "slug": "Remnant_Potency_I",
+   "url": "https://poe2db.tw/us/Remnant_Potency_I",
+   "kind": "support",
+   "icon": "/codex-icons/Remnant_Potency_I.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-07T09:27:43.904Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Remnant"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Remnant Potency"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 2 (Item Level 16)"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Str"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports Skills which create Remnants, making those Remnants more powerful."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Remnants from Supported Skills have"
+      },
+      {
+       "c": "mod",
+       "t": "{{20}}% increased effect"
+      }
+     ]
+    }
+   }
+  },
   "Remnants": {
    "name": "Remnants",
    "slug": "Remnants",
@@ -3031,8 +4440,8 @@
    "icon": "/codex-icons/Remnants_of_Kalguur.webp",
    "eras": {
     "pre": {
-     "version": "0.5.5e",
-     "fetched": "2026-12-06T17:26:14.192Z",
+     "version": "unknown",
+     "fetched": "2026-12-09T00:19:59.411Z",
      "type": "Buff",
      "lines": [
       {
@@ -3105,8 +4514,8 @@
    "icon": "/codex-icons/Repulsion.webp",
    "eras": {
     "pre": {
-     "version": "0.5.5e",
-     "fetched": "2026-12-06T17:26:17.211Z",
+     "version": "unknown",
+     "fetched": "2026-12-09T00:20:01.417Z",
      "type": "Spell",
      "lines": [
       {
@@ -3202,6 +4611,140 @@
     }
    }
   },
+  "Ricochet_I": {
+   "name": "Ricochet I",
+   "slug": "Ricochet_I",
+   "url": "https://poe2db.tw/us/Ricochet_I",
+   "kind": "support",
+   "icon": "/codex-icons/Ricochet_I.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T22:12:37.321Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Projectile"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Ricochet"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 2 (Item Level 16)"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Dex"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports any Skill which creates Projectiles, giving those Projectiles a chance to Chain when impacting terrain."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Projectiles from Supported Skills have {{40}}% chance to Chain an additional time from terrain"
+      }
+     ]
+    }
+   }
+  },
+  "Rise_of_the_Phoenix": {
+   "name": "Rise of the Phoenix",
+   "slug": "Rise_of_the_Phoenix",
+   "url": "https://poe2db.tw/us/Rise_of_the_Phoenix",
+   "kind": "unique",
+   "icon": "/codex-icons/Rise_of_the_Phoenix.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-07T18:35:22.092Z",
+     "type": "Omen Crest Shield",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Vaal Shields"
+      },
+      {
+       "c": "prop",
+       "t": "Quality: +20%"
+      },
+      {
+       "c": "prop",
+       "t": "Block chance: 25%"
+      },
+      {
+       "c": "prop",
+       "t": "Armour: 66"
+      },
+      {
+       "c": "prop",
+       "t": "Energy Shield: 20"
+      },
+      {
+       "c": "prop",
+       "t": "Base Movement Speed: -0.015"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level 36, 30 Str, 30 Int"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "implicit",
+       "t": "Grants Skill: Raise Shield"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "{{+5}}% to Maximum Fire Resistance"
+      },
+      {
+       "c": "mod",
+       "t": "{{+(20—25)}}% to Fire Resistance"
+      },
+      {
+       "c": "mod",
+       "t": "{{+25}}% to Fire Resistance while on Low Life"
+      },
+      {
+       "c": "mod",
+       "t": "Regenerate {{3}}% of maximum Life per second"
+      },
+      {
+       "c": "mod",
+       "t": "Regenerate {{3}}% of maximum Life per second while on Low Life"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "flavour",
+       "t": "My bearer shall be guarded by flame,"
+      },
+      {
+       "c": "flavour",
+       "t": "for I am the phoenix, forever radiant in glory."
+      }
+     ]
+    }
+   }
+  },
   "Ruby_Charm": {
    "name": "Ruby Charm",
    "slug": "Ruby_Charm",
@@ -3210,8 +4753,8 @@
    "icon": "/codex-icons/Ruby_Charm.webp",
    "eras": {
     "pre": {
-     "version": "0.5.5e",
-     "fetched": "2026-12-06T17:26:18.255Z",
+     "version": "unknown",
+     "fetched": "2026-12-09T00:20:03.917Z",
      "type": "",
      "lines": [
       {
@@ -3379,6 +4922,187 @@
       {
        "c": "mod",
        "t": "{{50}}% more Magnitude of Ignite inflicted with Supported Skills"
+      }
+     ]
+    }
+   }
+  },
+  "Shackles_of_the_Wretched": {
+   "name": "Shackles of the Wretched",
+   "slug": "Shackles_of_the_Wretched",
+   "url": "https://poe2db.tw/us/Shackles_of_the_Wretched",
+   "kind": "unique",
+   "icon": "/codex-icons/Shackles_of_the_Wretched.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-07T18:35:14.336Z",
+     "type": "Aged Cuffs",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Gloves"
+      },
+      {
+       "c": "prop",
+       "t": "Quality: +20%"
+      },
+      {
+       "c": "prop",
+       "t": "Armour: (42-48)"
+      },
+      {
+       "c": "prop",
+       "t": "Energy Shield: (15-18)"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level 16, 13 Str, 13 Int"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "{{(30—50)}}% increased Armour and Energy Shield"
+      },
+      {
+       "c": "mod",
+       "t": "You cannot be Chilled for {{6}} seconds after being Chilled"
+      },
+      {
+       "c": "mod",
+       "t": "You cannot be Frozen for {{6}} seconds after being Frozen"
+      },
+      {
+       "c": "mod",
+       "t": "You cannot be Ignited for {{6}} seconds after being Ignited"
+      },
+      {
+       "c": "mod",
+       "t": "You cannot be Shocked for {{6}} seconds after being Shocked"
+      },
+      {
+       "c": "mod",
+       "t": "Curses you inflict are reflected back to you"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "flavour",
+       "t": "Captivity breeds creativity."
+      }
+     ]
+    }
+   }
+  },
+  "Shred": {
+   "name": "Shred",
+   "slug": "Shred",
+   "url": "https://poe2db.tw/us/Shred",
+   "kind": "skill",
+   "icon": "/codex-icons/Shred.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T21:06:20.971Z",
+     "type": "Attack",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Shapeshift, Werewolf, AoE, Melee, Strike, Projectile, Trigger, Cold, Payoff"
+      },
+      {
+       "c": "prop",
+       "t": "Level: (1—20)"
+      },
+      {
+       "c": "prop",
+       "t": "Cost: 0 Mana"
+      },
+      {
+       "c": "prop",
+       "t": "Attack Speed: 200% of base"
+      },
+      {
+       "c": "prop",
+       "t": "Attack Damage: (40—125)% of base"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level (1—90)"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Talismans"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Shapeshift into a Werewolf and lash out with a flurry of claw swipes. The first Attack can dash to faraway enemies and the final Attack Strikes twice. Attacking a Frozen enemy will create Ice Fragments, which are Projectiles that land and explode after a short delay."
+      },
+      {
+       "c": "mod",
+       "t": "Triggers Ice Fragments on Hit against"
+      },
+      {
+       "c": "mod",
+       "t": "Frozen enemies, no more than once per use"
+      },
+      {
+       "c": "qhead",
+       "t": "Additional Effects From Quality:"
+      },
+      {
+       "c": "quality",
+       "t": "{{(0—20)}}% increased Attack Speed"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "{{35}}% more Attack Speed"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "{{55}}% less Attack Speed"
+      },
+      {
+       "c": "mod",
+       "t": "{{+0.6}} metres to Melee Strike Range"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Detonation Time is {{2.5}} seconds"
+      },
+      {
+       "c": "mod",
+       "t": "{{60}}% more Projectile Speed"
+      },
+      {
+       "c": "mod",
+       "t": "Converts {{100}}% of Physical damage to Cold damage"
+      },
+      {
+       "c": "mod",
+       "t": "Fires {{3}} Projectiles"
+      },
+      {
+       "c": "mod",
+       "t": "Explosion radius is {{1.8}} metres"
       }
      ]
     }
@@ -3674,6 +5398,87 @@
     }
    }
   },
+  "Soul_Mantle": {
+   "name": "Soul Mantle",
+   "slug": "Soul_Mantle",
+   "url": "https://poe2db.tw/us/Soul_Mantle",
+   "kind": "unique",
+   "icon": "/codex-icons/Soul_Mantle.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-07T18:35:13.258Z",
+     "type": "Sacrificial Mantle",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Vaal Body Armours"
+      },
+      {
+       "c": "prop",
+       "t": "Quality: +20%"
+      },
+      {
+       "c": "prop",
+       "t": "Armour: (345-422)"
+      },
+      {
+       "c": "prop",
+       "t": "Energy Shield: (103-126)"
+      },
+      {
+       "c": "prop",
+       "t": "Base Movement Speed: -0.04"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level 36, 33 Str, 33 Int"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "{{(80—120)}}% increased Armour and Energy Shield"
+      },
+      {
+       "c": "mod",
+       "t": "{{+75}} to Spirit"
+      },
+      {
+       "c": "mod",
+       "t": "{{+10}} to Strength"
+      },
+      {
+       "c": "mod",
+       "t": "{{+15}} to Intelligence"
+      },
+      {
+       "c": "mod",
+       "t": "{{+1}} to maximum number of Summoned Totems"
+      },
+      {
+       "c": "mod",
+       "t": "Inflicts a random Curse on you when your Totems die, ignoring Curse limit"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "flavour",
+       "t": "The greatest mistakes cause suffering"
+      },
+      {
+       "c": "flavour",
+       "t": "long after they have been made"
+      }
+     ]
+    }
+   }
+  },
   "Spark": {
    "name": "Spark",
    "slug": "Spark",
@@ -3864,6 +5669,121 @@
     }
    }
   },
+  "Starkonja's_Head": {
+   "name": "Starkonja's Head",
+   "slug": "Starkonja's_Head",
+   "url": "https://poe2db.tw/us/Starkonja's_Head",
+   "kind": "unique",
+   "icon": "/codex-icons/Starkonja-s_Head.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-07T18:35:19.864Z",
+     "type": "Leatherbound Hood",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Ezomyte Helmets"
+      },
+      {
+       "c": "prop",
+       "t": "Quality: +20%"
+      },
+      {
+       "c": "prop",
+       "t": "Evasion Rating: (554-831)"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level 50, 71 Dex"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "{{(100—200)}}% increased Evasion Rating"
+      },
+      {
+       "c": "mod",
+       "t": "{{(15—25)}}% increased Critical Hit Chance"
+      },
+      {
+       "c": "mod",
+       "t": "{{+(30—40)}} to Dexterity"
+      },
+      {
+       "c": "mod",
+       "t": "{{150}}% increased Global Evasion Rating when on Low Life"
+      },
+      {
+       "c": "mod",
+       "t": "{{15}}% of Damage from Hits is taken from your Damageable Companion's Life before you"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "flavour",
+       "t": "There was no hero made out of Starkonja's death,"
+      },
+      {
+       "c": "flavour",
+       "t": "but merely a long sleep made eternal."
+      }
+     ]
+    }
+   }
+  },
+  "Stun_I": {
+   "name": "Stun I",
+   "slug": "Stun_I",
+   "url": "https://poe2db.tw/us/Stun_I",
+   "kind": "support",
+   "icon": "/codex-icons/Stun_I.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-07T09:27:45.543Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Category: Stun"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 2 (Item Level 16)"
+      },
+      {
+       "c": "prop",
+       "t": "Cost Multiplier: 120%"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Str"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports any skill that Hits Enemies, causing it to build up Stun more quickly."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Hits with Supported Skills cause {{50}}% more Stun buildup"
+      }
+     ]
+    }
+   }
+  },
   "Stun_II": {
    "name": "Stun II",
    "slug": "Stun_II",
@@ -3905,6 +5825,111 @@
       {
        "c": "mod",
        "t": "Hits with Supported Skills cause {{70}}% more Stun buildup"
+      }
+     ]
+    }
+   }
+  },
+  "Sundered_Armour": {
+   "name": "Sundered Armour",
+   "slug": "Sundered_Armour",
+   "url": "https://poe2db.tw/us/Sundered_Armour",
+   "kind": "mechanic",
+   "icon": null,
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-09T00:19:51.373Z",
+     "type": "Mechanic",
+     "lines": [
+      {
+       "c": "desc",
+       "t": "Sundered Armour is a Debuff that can be applied to enemies with Fully Broken Armour that increases the Physical damage they take from Hits by an additional 20%. This effect stacks with the target's normal Fully Broken Armour."
+      },
+      {
+       "c": "desc",
+       "t": "Unless otherwise specified, modifiers to Fully Broken Armour also apply to Sundered Armour. Enemies with Sundered Armour cannot get their Armour Broken further."
+      }
+     ]
+    }
+   }
+  },
+  "The_Barrow_Dweller": {
+   "name": "The Barrow Dweller",
+   "slug": "The_Barrow_Dweller",
+   "url": "https://poe2db.tw/us/The_Barrow_Dweller",
+   "kind": "unique",
+   "icon": "/codex-icons/The_Barrow_Dweller.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-07T18:35:23.167Z",
+     "type": "Rogue Armour",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Body Armours"
+      },
+      {
+       "c": "prop",
+       "t": "Quality: +20%"
+      },
+      {
+       "c": "prop",
+       "t": "Armour: (120-151)"
+      },
+      {
+       "c": "prop",
+       "t": "Evasion Rating: (101-127)"
+      },
+      {
+       "c": "prop",
+       "t": "Base Movement Speed: -0.04"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level 11, 13 Str, 13 Dex"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "{{(60—100)}}% increased Armour and Evasion"
+      },
+      {
+       "c": "mod",
+       "t": "{{(-20—-10)}}% to Fire Resistance"
+      },
+      {
+       "c": "mod",
+       "t": "{{+50}}% to Cold Resistance"
+      },
+      {
+       "c": "mod",
+       "t": "Damage of Enemies Hitting you is Unlucky while you are on Low Life"
+      },
+      {
+       "c": "mod",
+       "t": "{{50}}% chance to Avoid Death from Hits"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "flavour",
+       "t": "In the mists they dwell,"
+      },
+      {
+       "c": "flavour",
+       "t": "forever hungry,"
+      },
+      {
+       "c": "flavour",
+       "t": "forever cold."
       }
      ]
     }
@@ -3983,8 +6008,8 @@
    "icon": "/codex-icons/The_Hollow_Mask.webp",
    "eras": {
     "pre": {
-     "version": "0.5.5e",
-     "fetched": "2026-12-06T17:26:31.719Z",
+     "version": "unknown",
+     "fetched": "2026-12-09T00:19:58.015Z",
      "type": "Hewn Mask",
      "lines": [
       {
@@ -4131,6 +6156,68 @@
     }
    }
   },
+  "Unleash": {
+   "name": "Unleash",
+   "slug": "Unleash",
+   "url": "https://poe2db.tw/us/Unleash",
+   "kind": "support",
+   "icon": "/codex-icons/Unleash.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T22:12:39.987Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Spell"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Seal"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 1"
+      },
+      {
+       "c": "prop",
+       "t": "Cost Multiplier: 150%"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Int"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports Repeatable Spells you cast yourself, Sealing them over time. The Seals are broken when cast, each causing the Spell to Repeat. Cannot support skills with a Cooldown or which already gain Seals."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills have a maximum of {{2}} Seals"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills Repeat {{1}} time per Seal broken"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Spells gain a Seal every {{200}}% of cast time"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills deal {{50}}% less Damage when Repeating"
+      }
+     ]
+    }
+   }
+  },
   "Verisium": {
    "name": "Verisium",
    "slug": "Verisium",
@@ -4163,8 +6250,8 @@
    "icon": "/codex-icons/Verisium_Manifestations.webp",
    "eras": {
     "pre": {
-     "version": "0.5.5e",
-     "fetched": "2026-12-06T17:26:33.071Z",
+     "version": "unknown",
+     "fetched": "2026-12-09T00:19:55.844Z",
      "type": "Buff",
      "lines": [
       {
@@ -4425,6 +6512,56 @@
     }
    }
   },
+  "Wildshards_I": {
+   "name": "Wildshards I",
+   "slug": "Wildshards_I",
+   "url": "https://poe2db.tw/us/Wildshards_I",
+   "kind": "support",
+   "icon": "/codex-icons/Wildshards_I.webp",
+   "eras": {
+    "pre": {
+     "version": "0.5.5e",
+     "fetched": "2026-12-06T22:12:35.967Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Spell, Projectile"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Additional Projectiles"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 3 (Item Level 33)"
+      },
+      {
+       "c": "prop",
+       "t": "Cost Multiplier: 120%"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Int"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports Projectile Spells. Supported Spells have a chance to fire many additional Projectiles in a circle."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills have a {{20}}% chance to fire 8 additional Projectiles in a circle"
+      }
+     ]
+    }
+   }
+  },
   "Wildwood's_Gifts": {
    "name": "Wildwood's Gifts",
    "slug": "Wildwood's_Gifts",
@@ -4433,8 +6570,8 @@
    "icon": "/codex-icons/Wildwood-s_Gifts.webp",
    "eras": {
     "pre": {
-     "version": "0.5.5e",
-     "fetched": "2026-12-06T17:33:03.286Z",
+     "version": "unknown",
+     "fetched": "2026-12-09T00:19:56.934Z",
      "type": "Buff",
      "lines": [
       {
@@ -4553,8 +6690,8 @@
    "icon": "/codex-icons/Withered.webp",
    "eras": {
     "pre": {
-     "version": "0.5.5e",
-     "fetched": "2026-12-06T17:33:01.888Z",
+     "version": "unknown",
+     "fetched": "2026-12-09T00:19:54.422Z",
      "type": "Mechanic",
      "lines": [
       {

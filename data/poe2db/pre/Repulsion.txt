@@ -1,11 +1,11 @@
 # poe2db: Repulsion
 # source: https://poe2db.tw/us/Repulsion
-# fetched: 2026-12-06T17:26:17.179Z
-# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+# fetched: 2026-12-09T00:20:01.380Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
 
 - Repulsion SkillGemRepulsion
 - Supported By /51
-- Skilltree
+- Version history /4
 - curse_repulsion buff
 - Anoint /1
 - Runeshape Combinations /2
@@ -53,6 +53,7 @@ Additional Effects From Quality:
 (0—40)% more Stun buildup
 +(0—20)% more damage against Immobilised enemies
 Skills can be managed in the Skills Panel.
+- Repulsion: Runic Ward Cost has been reduced by approximately 66%, and now has a Runic Ward cost per Explosion. Now has a Duration of 8-9 seconds at Gem levels 3-20 (previously 6.2-7.4).
 Show hidden stats
 ## Recommended Support Gems /5
 Tier | Gems
@@ -120,8 +121,9 @@ ItemType
 Metadata/Items/Gems/SkillGemRepulsion
 ActiveSkillsCode
 repulsion
-## Version history /3
+## Version history /4
 Version | Changes
+1.0.0 | - Repulsion: Runic Ward Cost has been reduced by approximately 66%, and now has a Runic Ward cost per Explosion. Now has a Duration of 8-9 seconds at Gem levels 3-20 (previously 6.2-7.4).
 0.5.1 | * Repulsion's Triggered Wave now has a base Critical Strike Chance of 6%.
 0.5.0 | * Added 21 Kalguuran Skills that can be crafted from Remnants: Animus Exchange, Animus Splinters, Bitter Dead, Conductive Runes, Detonate Living, Eternal March, Explosive Transmutation, Fragments of the Past, Frostflame Nova, Grim Pillars, Hollow Shell, Leylines, Powered by Verisium, Refutation, Remnants of Kalguur, Repulsion, Runic Reprieve, Skyfall, Triskelion Cascade, Verisium Manifestations, and Voltaic Barrier.
 * Added 21 Kalguuran Skills that can be crafted from Remnants: Animus Exchange, Animus Splinters, Bitter Dead, Conductive Runes, Detonate Living, Eternal March, Explosive Transmutation, Fragments of the Past, Frostflame Nova, Grim Pillars, Hollow Shell, Leylines, Powered by Verisium, Rain of Blades, Refutation, Remnants of Kalguur, Repulsion, Runic Reprieve, Skyfall, Triskelion Cascade, Verisium Manifestations, Voltaic Barrier, and Wardbound Minions.
@@ -183,6 +185,7 @@ Repulsion
 Liquid Emotions: Disgust, Paranoia, Despair
 Area Skills have 20% chance to Knock Enemies Back on Hit
 20% increased Spell Area Damage
+- Repulsion: Runic Ward Cost has been reduced by approximately 66%, and now has a Runic Ward cost per Explosion. Now has a Duration of 8-9 seconds at Gem levels 3-20 (previously 6.2-7.4).
 ID
 area_spells25
 Icon
@@ -190,6 +193,13 @@ PassiveSkillsHash
 10029
 Tags
 isNotable: true isUsed: true
+## Version history /4
+Version | Changes
+1.0.0 | - Repulsion: Runic Ward Cost has been reduced by approximately 66%, and now has a Runic Ward cost per Explosion. Now has a Duration of 8-9 seconds at Gem levels 3-20 (previously 6.2-7.4).
+0.5.1 | * Repulsion's Triggered Wave now has a base Critical Strike Chance of 6%.
+0.5.0 | * Added 21 Kalguuran Skills that can be crafted from Remnants: Animus Exchange, Animus Splinters, Bitter Dead, Conductive Runes, Detonate Living, Eternal March, Explosive Transmutation, Fragments of the Past, Frostflame Nova, Grim Pillars, Hollow Shell, Leylines, Powered by Verisium, Refutation, Remnants of Kalguur, Repulsion, Runic Reprieve, Skyfall, Triskelion Cascade, Verisium Manifestations, and Voltaic Barrier.
+* Added 21 Kalguuran Skills that can be crafted from Remnants: Animus Exchange, Animus Splinters, Bitter Dead, Conductive Runes, Detonate Living, Eternal March, Explosive Transmutation, Fragments of the Past, Frostflame Nova, Grim Pillars, Hollow Shell, Leylines, Powered by Verisium, Rain of Blades, Refutation, Remnants of Kalguur, Repulsion, Runic Reprieve, Skyfall, Triskelion Cascade, Verisium Manifestations, Voltaic Barrier, and Wardbound Minions.
+0.2.0 | - Fixed an issue where the two small Passive Skills leading to the Repulsion Notable were incorrectly granting Spell Skills increased Area of Effect instead of Area Damage.
 Repulsion
 Hitting this enemy will Trigger a Repulsion Wave.
 number_of_fragility

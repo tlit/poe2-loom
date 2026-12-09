@@ -1,0 +1,174 @@
+# poe2db: Atziri's_Acuity
+# source: https://poe2db.tw/us/Atziri's_Acuity
+# fetched: 2026-12-07T18:35:24.207Z
+# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+
+- Atziri's Acuity Unique
+- Fists of Stone
+## Atziri's Acuity
+Atziri's Acuity
+Moulded Mitts
+Vaal Gloves
+Quality: +20%
+Armour: (267-320)
+Requires: Level 33, 42 Str
+Grants Skill: Level 9 Herald of the Royal Queen
+(150—200)% increased Armour
++(100—150) to maximum Life
+Leech 10% of Physical Attack Damage as Life
+10% of Physical damage dealt by your Hits causes Blood Loss
+Vaal Pact
+"The heart is the herald.
+It will tell me when it is best to strike."
+- Atziri, Queen of the Vaal
+## Unique Runeforging /1
+Runemastered Moulded MittsArmour: 70
+Runic Ward: 61
+Requires: Level 55, 68 Str
+Cost: Verisium 400, Medved's Crest of the Circle 1
+## Cultivated Uniques Vaal Cultivation Orb /1
+Original | Cultivated
+(150—200)% increased Armour
++(100—150) to maximum Life
+10% of Physical damage dealt by your Hits causes Blood Loss
+| +(100—150) to maximum Energy Shield
+(5—10)% increased maximum Life
+(30—50)% increased chance to inflict Bleeding
+## Vaal Orb Corrupted Enchantment /9
+111Armour(15—25)% increased Armour
+Item LevelLocalWeight1(15—25)% increased Armour Armour 1
+Close
+111(10—20)% reduced Attribute Requirements
+Item LevelLocalWeight1(10—20)% reduced Attribute Requirements 1
+Close
+111Damage Elemental FireDamage Penetrates (10—15)% Fire Resistance
+Item LevelGlobalWeight1Damage Penetrates (10—15)% Fire Resistance Damage Elemental Fire 1
+Close
+111Damage Elemental ColdDamage Penetrates (10—15)% Cold Resistance
+Item LevelGlobalWeight1Damage Penetrates (10—15)% Cold Resistance Damage Elemental Cold 1
+Close
+111Damage Elemental LightningDamage Penetrates (10—15)% Lightning Resistance
+Item LevelGlobalWeight1Damage Penetrates (10—15)% Lightning Resistance Damage Elemental Lightning 1
+Close
+111Break (10—15)% increased Armour
+Item LevelGlobalWeight1Break (10—15)% increased Armour 1
+Close
+111(5—10)% increased Quantity of Gold Dropped by Slain Enemies
+Item LevelGlobalWeight1(5—10)% increased Quantity of Gold Dropped by Slain Enemies 1
+Close
+111+1 to Maximum Frenzy Charges
+Item LevelGlobalWeight1+1 to Maximum Frenzy Charges 1
+Close
+111Attack+1 to Level of all Melee Skills
+Item LevelGlobalWeight1+1 to Level of all Melee Skills Attack 1
+Close
+91Total
+## Version history /2
+Version | Changes
+0.5.0 | * The Atziri's Acuity Unique Gloves have been reworked. They now grant 150-200% increased Armour, +100-150 to maximum Life, Leech 10% of Physical Attack Damage as Life, and 10% of Physical damage dealt by your Hits causes Blood Loss and Vaal Pact. They also grant the Herald of the Royal Queen Skill. Vaal Cultivation Orb outcomes on Atziri's Acuity have also changed. Existing items are not affected by this change.
+0.1.1 | * The Atziri's Acuity Unique Gloves now provides 30-50% increased Critical Hit chance (previously 20-30%). Existing versions of this item can be updated using a Divine Orb.
+The Market
+Acronym
+Hit, Vaal, Physical damage, Armour, Leech, Hits, Life
+Icon
+Art/2DItems/Armours/Gloves/Uniques/AtzirisAcuity
+Release Version
+Version 0.1.0
+BaseType
+Moulded Mitts
+##
+FamilyGrantedSkillDomainsItem (1)GenerationTypeUnique (3)
+## (150—200)% increased Armour
+FamilyDefencesPercentDomainsItem (1)GenerationTypeUnique (3)Stats
+- local physical damage reduction rating +% 150 — 200 Local
+Craft Tagsdefences Armour
+## +(100—150) to maximum Life
+FamilyIncreasedLifeDomainsItem (1)GenerationTypeUnique (3)Stats
+- base maximum life 100 — 150 Global
+Craft Tagsresource Life
+## Leech 10% of Physical Attack Damage as Life
+FamilyLifeLeechDomainsItem (1)GenerationTypeUnique (3)Stats
+- base life leech from physical attack damage permyriad 1000 — 1000 Global
+Craft Tagsresource Life Physical Attack
+## 10% of Physical damage dealt by your Hits causes Blood Loss
+FamilyPercentOfPhysicalHitDamageAsAdditionalBloodLossDomainsItem (1)GenerationTypeUnique (3)Stats
+- % of physical hit damage you deal causes additional blood loss 10 — 10 Global — Unscalable Value
+## Vaal Pact
+FamilyKeystoneDomainsItem (1)GenerationTypeUnique (3)Stats
+- keystone vaal pact 1 — 1 Global — Unscalable Value
+Craft Tagsresource Life
+Atziri's Acuity
+Fists of Stone
+Vaal Gloves
+Quality: +20%
+Requires: Level 1
+Grants Skill: Level 1 Herald of the Royal Queen
+Has +3 to Evasion Rating per player level
+Has +1 to maximum Energy Shield per player level
+local level requirement override [1]
+(20—25)% more Global Evasion Rating and Energy Shield
+(12—15)% less damage taken while on Low Life
+Leech (13—17)% of Physical Attack Damage as Life
+Leech Life (20—25)% slower
+10% of Physical damage dealt by your Hits causes Blood Loss
+Eternal Youth
+Unmodifiable
+"The heart is the herald.
+It will tell me when it is best to strike."
+- Atziri, Queen of the Vaal
+## Cultivated Modifiers /3
+Cultivated | Stonefist Conversion
++(100—150) to maximum Energy Shield
+| (7—16)% increased maximum Energy Shield
+(30—50)% increased chance to inflict Bleeding
+| Attacks have (35—80)% chance to cause Bleeding
+(5—10)% increased maximum Life
+| +(205—221) to maximum Life
+## Has +3 to Evasion Rating per player level
+Has +1 to maximum Energy Shield per player level
+local level requirement override [1]
+FamilyHandWrapsImplicitLocalBaseEvasionAndEnergyShieldDomainsItem (1)GenerationTypeUnique (3)Stats
+- local level requirement override 1 — 1 Local
+- local hand wraps energy shield per level 1 — 1 Local
+- local hand wraps evasion rating per level 3 — 3 Local
+##
+FamilyHandWrapsImplicitLocalBaseEvasionAndEnergyShieldDomainsItem (1)GenerationTypeUnique (3)
+##
+FamilyGrantedSkillDomainsItem (1)GenerationTypeUnique (3)
+## (20—25)% more Global Evasion Rating and Energy Shield
+FamilyEvasionEnergyShieldDomainsItem (1)GenerationTypeUnique (3)Stats
+- hand wraps evasion rating and energy shield +% final 20 — 25 Global
+Craft Tagsdefences Evasion Energy Shield
+## (12—15)% less damage taken while on Low Life
+FamilyDamageTakenDomainsItem (1)GenerationTypeUnique (3)Stats
+- hand wraps damage taken +% final on low life -15 — -12 Global
+## Leech (13—17)% of Physical Attack Damage as Life
+Leech Life (20—25)% slower
+FamilyIncreasedLifeLeechRateDomainsItem (1)GenerationTypeUnique (3)Stats
+- base life leech rate +% -25 — -20 Global
+- base life leech from physical attack damage permyriad 1300 — 1700 Global
+Craft Tagsresource Life
+## 10% of Physical damage dealt by your Hits causes Blood Loss
+FamilyPercentOfPhysicalHitDamageAsAdditionalBloodLossDomainsItem (1)GenerationTypeUnique (3)Stats
+- % of physical hit damage you deal causes additional blood loss 10 — 10 Global — Unscalable Value
+## Eternal Youth
+FamilyKeystoneDomainsItem (1)GenerationTypeUnique (3)Stats
+- keystone eternal youth 1 — 1 Global — Unscalable Value
+Craft Tagsdefences resource Life Energy Shield
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

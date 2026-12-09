@@ -1,0 +1,139 @@
+# poe2db: Cast_on_Dodge
+# source: https://poe2db.tw/us/Cast_on_Dodge
+# fetched: 2026-12-06T22:12:29.724Z
+# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+
+- Cast on Dodge SkillGemCastOnDodge
+- Supported By /34
+- Cast on Dodge Monster /1
+Cast on Dodge
+Buff
+Persistent, Trigger, Meta
+Tier: 14
+Level: (14—20)
+Reservation: 100 Spirit
+Requires: Level (58—90), (57—86) Dex, (57—86) Int
+While active, gains Energy when you dodge roll and triggers socketed spells on reaching maximum Energy.
+Cast on Dodge
+Gain 2 Energy per metre travelled while dodge rolling
+(39—57)% increased Energy gained
+Triggers all Socketed Spells and loses all Energy on reaching maximum Energy
+base deal no damage [1]
+generic ongoing trigger maximum energy is total of socketed skills [1]
+Additional Effects From Quality:
+(0—10)% increased Reservation Efficiency
+Buff grants +(0—1) metre to Dodge Roll distance
+Support
+Has 10 maximum Energy per 0.1 seconds of base cast time of Socketed Spells
+triggered by generic ongoing trigger [1]
+Place one or more Skill Gems into this Meta Gem's sockets in the Skills Panel. The socketed Skills will be incorporated into the Meta Gem's effect.
+Show hidden stats
+## Recommended Support Gems /4
+Tier | Gems
+1 | Clarity I, Vitality I
+2 | Boundless Energy I, Mysticism I
+3 | Energy Retention, Fluke
+4 | Clarity II, Boundless Energy II
+## From /2
+Absent Amulet · Uncut Spirit Gem (Level 14)
+## Level Effect /27
+Level | Requires Level | Int | Dex | {0}% increased Energy gained
+14 | 58 | 57 | 57 | 39
+15 | 64 | 62 | 62 | 42
+16 | 66 | 64 | 64 | 45
+17 | 72 | 70 | 70 | 48
+18 | 78 | 75 | 75 | 51
+19 | 84 | 80 | 80 | 54
+20 | 90 | 86 | 86 | 57
+21 | | | | 60
+22 | | | | 63
+23 | | | | 66
+24 | | | | 69
+25 | | | | 72
+26 | | | | 75
+27 | | | | 78
+28 | | | | 81
+29 | | | | 84
+30 | | | | 87
+31 | | | | 90
+32 | | | | 93
+33 | | | | 96
+34 | | | | 99
+35 | | | | 102
+36 | | | | 105
+37 | | | | 108
+38 | | | | 111
+39 | | | | 114
+40 | | | | 117
+Acronym
+Trigger, Gain, Energy
+Id
+CastOnDodge
+BaseType
+Cast on Dodge
+Class
+Meta Skill Gem
+TargetTypes
+Any
+Type
+HasReservation, OngoingSkill, Meta, Persistent, Buff, CanHaveMultipleOngoingSkillInstances, GeneratesEnergy, Triggers
+ItemType
+Metadata/Items/Gems/SkillGemCastOnDodge
+ActiveSkillsCode
+cast_on_dodge
+## Supported By /34
+- Active Type: HasReservation, OngoingSkill, Meta, Persistent, Buff, CanHaveMultipleOngoingSkillInstances, GeneratesEnergy, Triggers
+Vitality ISupports Persistent Buff Skills, causing you to gain Life Regeneration while the Skill is active.
+Vitality IISupports Persistent Buff Skills, causing you to gain Life Regeneration while the Skill is active.
+Herbalism ISupports Persistent Buff Skills, causing you to gain increased Life recovery from Flasks while the Skill is active.
+Herbalism IISupports Persistent Buff Skills, causing you to gain increased Life recovery from Flasks while the Skill is active.
+Cannibalism ISupports Persistent Buff Skills, causing you to recover Life on kill while the Skill is active.
+Cannibalism IISupports Persistent Buff Skills, causing you to recover Life on kill while the Skill is active.
+Thornskin ISupports Persistent Buff Skills, causing you to deal increased Thorns Damage while the Supported Skill is active.
+Thornskin IISupports Persistent Buff Skills, causing you to deal increased Thorns Damage while the Supported Skill is active.
+Direstrike ISupports Persistent Buff Skills, causing you to deal increased Attack Damage while on Low Life while the Supported Skill is active.
+Direstrike IISupports Persistent Buff Skills, causing you to deal increased Attack Damage while on Low Life while the Supported Skill is active.
+Cool HeadedSupports Persistent Buff Skills, causing Ignite applied to you to last for a shorter duration while the Supported Skill is active.
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+Precision ISupports Persistent Buff Skills, causing you to gain increased Accuracy while the Skill is active.
+Precision IISupports Persistent Buff Skills, causing you to gain increased Accuracy while the Skill is active.
+Warm BloodedSupports Persistent Buff Skills, causing Freeze applied to you to last for a shorter duration while the Supported Skill is active.
+Clarity ISupports Persistent Buff Skills, causing you to gain increased Mana Regeneration while the Skill is active.
+Clarity IISupports Persistent Buff Skills, causing you to gain increased Mana Regeneration while the Skill is active.
+Energy RetentionSupports Meta Skills. Supported Skills gain a chance to partially Refund a portion of Energy cost when Triggering or Invoking other Skills.
+Boundless Energy ISupports Meta Skills. Supported Skills generate Energy significantly faster.
+Boundless Energy IISupports Meta Skills. Supported Skills generate Energy significantly faster.
+FlukeSupports Skills which Trigger other Skills. Skills Triggered by Supported Skills have their Damage randomly raised or lowered when Triggered, as well as recovering a random amount of their cost when Triggered.
+Ixchel's TormentSupports Skills which Trigger other Skills. Skills Triggered by Supported Skills have their Damage, Area of Effect, and Projectile Speed randomly raised or lowered when Triggered, as well as recovering a random amount of their cost when Triggered.
+Mysticism ISupports Persistent Buff Skills, causing you to deal increased Spell Damage while on full Energy Shield while the Supported Skill is active.
+Mysticism IISupports Persistent Buff Skills, causing you to deal increased Spell Damage while on full Energy Shield while the Supported Skill is active.
+Upwelling ISupports Persistent Buff Skills, causing your Minions to deal increased Damage while you are not on full Mana while the Supported Skill is active.
+Upwelling IISupports Persistent Buff Skills, causing your Minions to deal increased Damage while you are not on full Mana while the Supported Skill is active.
+Strong HeartedSupports Persistent Buff Skills, causing Shock applied to you to last for a shorter duration while the Supported Skill is active.
+Atziri's CommunionSupports Persistent Skills, making them Reserve Life instead of Spirit. Cannot Support Skills which create Minions.
+Her DeclarationSupports Persistent Buff Skills, causing enemies that enter your Presence to become Intimidated while the Skill is active.
+Seraph's HeartSupports Persistent Buff Skills, providing a chance for enemies to calculate their Hits as though your Resistances were 90% while the skill is active.
+Arbiter's ReachSupports Persistent Buff Skills, causing you periodically grant Guard to allies in your Presence while the Skill is active.
+Healing RunesSupports Persistent Buff Skills, causing you to lose Runic Ward and heal nearby allies based on the Ward lost. Healing done is split between allies who are not on full Life.
+## Cast on Dodge Monster /1
+Name | Damage% | Life% | Spectre
+Doran, the Deft | 175 | 200 |
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

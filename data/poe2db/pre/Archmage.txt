@@ -1,0 +1,134 @@
+# poe2db: Archmage
+# source: https://poe2db.tw/us/Archmage
+# fetched: 2026-12-06T22:12:30.797Z
+# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+
+- Archmage SkillGemArchmage
+- Supported By /31
+Archmage
+Buff
+Persistent, Lightning
+Tier: 14
+Level: (14—20)
+Reservation: 100 Spirit
+Requires: Level (58—90), (103—157) Int
+While active, causes your Non-Channelling Spells to cost additional mana and deal extra Lightning damage, both based on your maximum Mana.
+Non-Channelling Spells Gain 4% of Damage as extra Lightning damage for each 100 maximum Mana you have
+Non-Channelling Spells cost an additional (6.1—6.7)% of your maximum Mana
+base deal no damage [1]
+Additional Effects From Quality:
+(0—10)% increased Reservation Efficiency
+Non-Channelling Spells Gain (0—1)% of Damage as extra Lightning damage for each 100 maximum Mana you have
+Non-Channelling Spells cost an additional (0—2)% of your maximum Mana
+Skills can be managed in the Skills Panel.
+Show hidden stats
+## Recommended Support Gems /5
+Tier | Gems
+1 | Clarity I, Vitality I
+2 | Herbalism I, Mysticism I
+3 | Warm Blooded, Strong Hearted
+4 | Clarity II, Mysticism II
+5 | Lightning Mastery
+## From /2
+Absent Amulet · Uncut Spirit Gem (Level 14)
+## Level Effect /27
+Level | Requires Level | Int | Non-Channelling Spells cost an additional 8% of your maximum Mana
+14 | 58 | 103 | 6.7
+15 | 64 | 113 | 6.6
+16 | 66 | 116 | 6.5
+17 | 72 | 126 | 6.4
+18 | 78 | 137 | 6.3
+19 | 84 | 147 | 6.2
+20 | 90 | 157 | 6.1
+21 | | | 6
+22 | | | 5.9
+23 | | | 5.8
+24 | | | 5.7
+25 | | | 5.6
+26 | | | 5.5
+27 | | | 5.4
+28 | | | 5.3
+29 | | | 5.2
+30 | | | 5.1
+31 | | | 5
+32 | | | 4.9
+33 | | | 4.8
+34 | | | 4.7
+35 | | | 4.6
+36 | | | 4.5
+37 | | | 4.4
+38 | | | 4.3
+39 | | | 4.2
+40 | | | 4.1
+Acronym
+Channelling, Lightning damage, Gain, Mana
+Id
+Archmage
+BaseType
+Archmage
+Class
+Skill Gems
+TargetTypes
+Any
+Type
+OngoingSkill, HasReservation, Buff, Persistent, Lightning, AttackInPlace
+ItemType
+Metadata/Items/Gem/SkillGemArchmage
+ActiveSkillsCode
+archmage
+## Version history /3
+Version | Changes
+0.3.0 | - Archmage: Now has Non-Channelling Spells Gain 4% of Damage as extra Lightning damage for each 100 maximum Mana you have (previously 3%).
+0.2.0 | - Archmage now causes Non-Channelling Spells to Gain 3% of Damage as extra Lightning damage for each 100 maximum Mana you have at all Gem levels (previously 5-6% at Gem levels 14-20). Non-Channelling Spells now cost an additional 6.7-6.1% of your maximum Mana at gem levels 14-20 (previously 5.35-5.05%). Quality now provides 0-10% reduced Reservation, instead of granting Non-Channelling Spells Gain 0-2% of Damage as extra Lightning Damage for each 100 maximum Mana you have.
+0.1.0 | * Fixed a bug where Archmage Support's added Mana Cost to Skills was being added after multipliers instead of before.
+* Fixed a bug where it was possible to snapshot your Mana value using Archmage Support.
+## Supported By /31
+- Active Type: OngoingSkill, HasReservation, Buff, Persistent, Lightning, AttackInPlace
+Vitality ISupports Persistent Buff Skills, causing you to gain Life Regeneration while the Skill is active.
+Vitality IISupports Persistent Buff Skills, causing you to gain Life Regeneration while the Skill is active.
+Herbalism ISupports Persistent Buff Skills, causing you to gain increased Life recovery from Flasks while the Skill is active.
+Herbalism IISupports Persistent Buff Skills, causing you to gain increased Life recovery from Flasks while the Skill is active.
+Cannibalism ISupports Persistent Buff Skills, causing you to recover Life on kill while the Skill is active.
+Cannibalism IISupports Persistent Buff Skills, causing you to recover Life on kill while the Skill is active.
+Thornskin ISupports Persistent Buff Skills, causing you to deal increased Thorns Damage while the Supported Skill is active.
+Thornskin IISupports Persistent Buff Skills, causing you to deal increased Thorns Damage while the Supported Skill is active.
+Direstrike ISupports Persistent Buff Skills, causing you to deal increased Attack Damage while on Low Life while the Supported Skill is active.
+Direstrike IISupports Persistent Buff Skills, causing you to deal increased Attack Damage while on Low Life while the Supported Skill is active.
+Cool HeadedSupports Persistent Buff Skills, causing Ignite applied to you to last for a shorter duration while the Supported Skill is active.
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+Precision ISupports Persistent Buff Skills, causing you to gain increased Accuracy while the Skill is active.
+Precision IISupports Persistent Buff Skills, causing you to gain increased Accuracy while the Skill is active.
+Warm BloodedSupports Persistent Buff Skills, causing Freeze applied to you to last for a shorter duration while the Supported Skill is active.
+Lightning MasterySupports Lightning skills, granting them an additional level. Does not support skills which do not have levels.
+Clarity ISupports Persistent Buff Skills, causing you to gain increased Mana Regeneration while the Skill is active.
+Clarity IISupports Persistent Buff Skills, causing you to gain increased Mana Regeneration while the Skill is active.
+Mysticism ISupports Persistent Buff Skills, causing you to deal increased Spell Damage while on full Energy Shield while the Supported Skill is active.
+Mysticism IISupports Persistent Buff Skills, causing you to deal increased Spell Damage while on full Energy Shield while the Supported Skill is active.
+Upwelling ISupports Persistent Buff Skills, causing your Minions to deal increased Damage while you are not on full Mana while the Supported Skill is active.
+Upwelling IISupports Persistent Buff Skills, causing your Minions to deal increased Damage while you are not on full Mana while the Supported Skill is active.
+Strong HeartedSupports Persistent Buff Skills, causing Shock applied to you to last for a shorter duration while the Supported Skill is active.
+Atziri's CommunionSupports Persistent Skills, making them Reserve Life instead of Spirit. Cannot Support Skills which create Minions.
+Her DeclarationSupports Persistent Buff Skills, causing enemies that enter your Presence to become Intimidated while the Skill is active.
+Seraph's HeartSupports Persistent Buff Skills, providing a chance for enemies to calculate their Hits as though your Resistances were 90% while the skill is active.
+Arbiter's ReachSupports Persistent Buff Skills, causing you periodically grant Guard to allies in your Presence while the Skill is active.
+Esh's ProwessSupports Lightning Skills that Hit, granting them an additional level and causing them to only roll the minimum or maximum value for Lightning damage. Does not Support Skills which do not have levels.
+Healing RunesSupports Persistent Buff Skills, causing you to lose Runic Ward and heal nearby allies based on the Ward lost. Healing done is split between allies who are not on full Life.
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

@@ -1,0 +1,394 @@
+# poe2db: Unleash
+# source: https://poe2db.tw/us/Unleash
+# fetched: 2026-12-06T22:12:39.946Z
+# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+
+- Unleash SupportGemUnleash
+- Supported Gem /48
+- Unleash SkillGemStaffUnleash
+- Supported By /37
+- Unleash SkillGemAscendancyUnleash
+- Supported By /37 (Data\GemEffects/SupportedBy - 5)
+- Unleash Ref /0
+Unleash
+Support
+Spell
+Category: Seal
+Tier: 1
+Cost Multiplier: 150%
+Support Requirements: +5 Int
+Supports Repeatable Spells you cast yourself, Sealing them over time. The Seals are broken when cast, each causing the Spell to Repeat. Cannot support skills with a Cooldown or which already gain Seals.
+Supported Skills have a maximum of 2 Seals
+Supported Skills Repeat 1 time per Seal broken
+Supported Spells gain a Seal every 200% of cast time
+Supported Skills deal 50% less Damage when Repeating
+base skill is sealed skill [1]
+Place into a Skill's Support Gem socket in the Skills Panel to apply its effects to that Skill. You cannot have multiple Support Gems of the same Category socketed within one Skill.
+Show hidden stats
+## Skill Gems /3
+Tier | Gems
+3 | Fireball
+5 | Frostbolt, Arc
+11 | Comet, Ball Lightning
+## Family
+Expand · Zarokh's Revolt · Salvo · Tul's Avalanche
+## From /1
+Uncut Support Gem (Level 1)
+## Level Effect /1
+Acronym
+Cooldown
+Id
+UnleashSupport
+BaseType
+Unleash
+Class
+Support Gems
+ItemType
+Metadata/Items/Gems/SupportGemUnleash
+## Version history /5
+Version | Changes
+0.5.0 | * New Storyline: An ancient Trickster God has been unleashed, spreading madness across Wraeclast. Do you dare to uncover his origins and confront your darkest fears? See https://pathofexile2.com/ancients#delirium for more details.
+* New Unique item: The Unleashed
+* Unleash, Expand, Salvo, and Freezing Salvo Supports all now use the same concept of Seals, instead of each having their own version. This means standardised rules for Seals that will be consistent for all cases, resulting in some behaviour changes. Supports granting Seals now consistently all have the Seal category.
+0.4.0 | - The Supporting Fire Skill granted by Unleash Hell! Notable Passive Skill has been updated: Command: Death From Above Cooldown is now 20 seconds (previously 40). Now fires a Volley every 0.75 seconds (previously every 2 seconds). Now fires 6 total Volleys (previously 4). Now has 14 metre width (previously 7.5 metre width). Attack Damage is now 763% (previously 1140%).
+- Fixed a bug where Unleash could not support Unearth.
+0.3.0c | * Fixed an issue preventing Orb of Storms and Solar Orb from being supported by Unleash. These skills are still unintentionally unable to be supported by Spell Echo and Spell Cascade — this will be fixed at a later date.
+0.3.0 | - The Supporting Fire Skill granted by the Unleash Hell! Notable Passive Skill no longer grants Minions from this Skill have 1% increased Accuracy Rating per 3 of your Dexterity. Instead, Minions from this Skill now have 1% increased Area of Effect per 3 of your Dexterity. The Death from Above command for Supporting Fire now deals approximately 3 times more Damage at all Gem levels.
+- The Flood of Echoes Notable Passive Skill has been renamed to Inevitability. It no longer grants the Unleash Skill. It instead now grants the new skill Inevitable Agony, which Curses all targets in an area after a short delay, causing a portion of Damage they take from Hits to be stored in the Curse debuff. When the debuff's duration expires, they take that stored damage again, all at once.
+0.2.0 | - Added a new Flood of Echoes Ascendancy Passive Skill that grants the Unleash Skill.
+## Supported Gem /48
+- Allow Type: Unleashable, Spell, AND
+- Excluded Type: UsedByProxy, Triggered, Persistent, Instant, Channel, Cooldown, ComboStacking, HasSeals, SupportedByUnleash, NOT, AND
+FireboltLaunch a fiery Projectile towards a target. The Projectile explodes on impact, damaging foes in a small area.
+Ice NovaConjure a wave of ice in all directions, Knocking Back enemies based on how close they are to you. Casting Ice Nova targeting near a Frostbolt Projectile will cause it to originate from the Frostbolt instead of you. Consumes a Cold Infusion if possible to leave a patch of Chilled Ground.
+Detonate DeadCause a Corpse to violently explode, damaging surrounding enemies.
+Volatile DeadConsume a Corpse to create a volatile core that seeks out enemies and Ignites enemies near it. The core explodes at the end of its duration.
+SparkLaunch a spray of sparking Projectiles that travel erratically along the ground until they hit an enemy or expire. Consumes a Cold Infusion if possible to fire many sparks in a circle.
+Enervating NovaUnleash a Nova of Lightning damage to Electrocute enemies. Enemies close to you take no damage while enemies at the edge of the ring take significantly more damage. Enemies Hit can be Electrocuted by all Lightning damage for a short duration.
+Temporal ChainsCurse all enemies in an area, Slowing them and making other effects on them expire more slowly.
+EnfeebleCurse all targets in an area after a short delay, making them deal less damage.
+DespairCurse all targets in an area after a short delay, lowering their Chaos Resistance.
+Lightning WarpTarget an enemy to either teleport inside the target's body if they are under the Cull threshold, causing it to violently explode, or to apply a Debuff to them, which will cause the same effect if that enemy falls under the Cull threshold during its duration. Can also be used on Ball Lightning Projectiles. On teleport, the target is destroyed, and the explosion deals Lightning damage to surrounding enemies. If targeting an enemy, the explosion also creates Shocked Ground. Creates a Lightning Infusion on successful use. Highlights enemies that can be Culled.
+FirestormRain a storm of flaming bolts over the targeted area. Can Consume all three types of Elemental Infusion, creating a much larger storm when Fire-Infused, causing lightning bolts when Lightning-Infused, and raining ice bolts when Cold-Infused.
+ArcAn arc of Lightning stretches from the caster to a targeted enemy and Chains on to other nearby enemies. Consumes a Lightning Infusion if possible to deal more damage and Chain further.
+Elemental WeaknessCurse all targets in an area after a short delay, lowering their Elemental Resistances.
+Ball LightningFire a slow-moving Projectile that moves through enemies. The Projectile itself does not Hit enemies, but repeatedly discharges bolts of Lightning at nearby enemies. Consumes a Fire Infusion if possible to slow down over time, create Ignited Ground as it travels, and explode dealing Fire damage in an Area after it dissipates.
+Orb of StormsCreate an Orb of electricity that fires Chaining Lightning bolts at nearby enemies. The Orb leaves behind a Lightning Infusion Remnant when it expires.
+ContagionAfflict a single enemy with a Debuff that deals Chaos damage over time. If the enemy dies while affected by Contagion, it spreads itself, Curses, and other Chaos damage over time Debuffs on the target to nearby enemies. This refreshes their durations. Reanimating or detonating a corpse affected by Contagion will cause the Minion or explosion to spread Contagion on hit.
+Essence DrainFire a Projectile that applies a powerful Chaos damage over time debuff to enemies it hits.
+FrostboltFire a slow-moving Piercing Projectile that is effective at Chilling enemies and explodes on colliding with terrain.
+Dark PactSacrifice the life of a Minion to deal Chaos damage in an area around it. If you have no Minions, your own life is sacrificed instead.
+Abyssal PactSacrifice some of a damageable Minion's life to deal Physical damage in an area around it.
+VulnerabilityCurse all targets in an area after a short delay, making Hits against them ignore a portion of their Armour.
+SoulrendFire a Piercing Projectile that seeks out enemies. Enemies hit are inflicted with a Debuff that Hinders them and deals Chaos damage over time for a short duration.
+Flame WallCreate a wall of Fire in front of you, which Ignites everything within its area. Any Projectiles fired through the wall by you and Allies deal added Fire damage. Consumes a Lightning Infusion if possible to also add Lightning damage to the Projectiles.
+HexblastDetonate a Curse on every enemy in an area, causing explosions of Chaos damage but removing the Curse. Can only detonate Curses for which at least half of the duration has expired.
+ExsanguinateExpel your own blood as Chaining blood tendrils in a cone in front of you. Enemies Hit by the tendrils take Physical damage and are inflicted with Bleeding.
+CometCall down a mass of ice from the sky, dealing high damage at the targeted location. Targeting close to you will cause you to jump back as you cast. Consumes a Fire Infusion if possible to cause a devastating blast of ice and fire.
+[DNT] Crushing Earth[DNT] Convene the surrounding earth into an immense boulder to crash down, dealing high damage at the targeted location after a short delay.
+Lightning BoltCall down a Shocking bolt of Lightning to strike enemies in a small area.
+Chaos BoltFire a burst of Chaos energy at the target.
+Coiling BoltsSimultaneously fires a Physical Projectile and a Chaos Projectile at the target. These projectiles Chain through any number of Cursed targets.
+Bone CageRaise a ring of bone spikes around you. The spikes are destroyed when enemies touch them, damaging and Pinning those enemies. Raising a new ring of spikes destroys the previous one.
+UnearthRaise spikes of bone from the earth in front of you, damaging enemies. The bones of Corpses and dead Reviving Minions in the area are ripped out and reassembled into short-lived Bone Construct Minions that fight for you. Larger Corpses create more than one Bone Construct.
+Solar OrbCreate a fiery Orb that periodically releases fiery pulses. Enemies that are very close to the Orb are Ignited. Flameblast can target a Solar Orb to be centred on the Orb instead of your location.
+FireballLaunch a large ball of Fire which explodes on impact. The explosion Consumes a Fire Infusion if possible to launch a ring of smaller firebolts.
+Freezing ShardsLaunch icy Projectiles in a sweeping arc. Multiple Projectiles can hit the same enemy.
+Profane RitualMark a Corpse with a profane rune, dealing Chaos damage over time to nearby enemies. When the ritual is complete the Corpse is consumed and you gain a Power Charge.
+Bone BlastConjure a circle of ritual inscriptions that last for a short duration. When the duration ends, spikes of bone erupt from enemies in the area, damaging them and potentially causing Bleeding.
+Ember FusilladeConjure a blazing Ember that hovers above you. After a short duration, the Ember launches at an enemy, dealing Fire damage in an area on impact and prioritising the last enemy targeted. Recasting this spell resets the duration for all active Embers. Multiple Embers fired in the same Fusillade will attempt to target different enemies. Consumes a Lightning Infusion if possible to cause the entire Fusillade to create beams that Chain to enemies.
+IcestormConjure a hail of icy bolts over the targeted area. Chill and Freeze on enemies in front of you are Consumed to fuel the Icestorm by creating improved bolts.
+Feast of FleshConsume Corpses near you to recover Life and Mana over a short time per Corpse Consumed.
+Frost DartsConjures a number of icy Projectiles that launch towards the target. Projectiles that Hit a Chilled or Frozen target create chunks of ice that deal additional damage on impacting the ground. Consumes a Cold Infusion if possible to cause each Projectile to lodge into the enemy then explode.
+EntangleConjures a rootbound fissure that crawls forward, damaging enemies in its path. While the fissure persists, vines lash out from it and attach to nearby enemies, damaging and Slowing them.
+Frostflame NovaUnleash a wave of volatile ice that feeds on flames. While the wave doesn't deal damage, the ice latches onto Ignited enemies, refreshing the duration of their active Ignite and rapidly Freezing them but preventing them from being Ignited further until the Ignite expires.
+RepulsionSpend Runic Ward to Curse enemies with a Verisium Rune, inflicting them with Fragility. Hitting these enemies removes the Curse to Trigger an explosion, Knocking Back nearby enemies and causing more Stun buildup based on the Fragility on the target Hit.
+SkyfallBuild Glory by spending Runic Ward. When you have maximum Glory, you may call down a mass of Verisium from the sky, dealing high damage at the targeted location and summoning a Temporary Minion. Targeting close to you will cause you to jump back as you cast. Consumes a Verisium Infusion, if possible, to increase the number of Minions summoned.
+Detonate LivingSpend Runic Ward to cause a destabilising Hit against an enemy under the Culling Strike Threshold, making them violently explode. Highlights enemies under the Culling Strike Threshold.
+Bitter DeadSpend Ward and target an area, transforming Corpses into bitter cores that seek out enemies and Chill enemies near them. The cores explode at the end of their duration, creating runes which deal additional Cold damage over time.
+Wardbound MinionsSpend all your Runic Ward to summon Temporary Wardbound Casters. These Minions target nearby enemies with damaging Cold Spells.
+Unleash
+Spell
+Buff, Duration
+Level: (1—20)
+Cost: 0 Mana
+Cooldown Time: 1.00 s
+Cast Time: 0.75 sec
+Requires: Level (1—90), (4—157) Int
+Augment yourself with temporal magic for a short duration, Empowering the next Repeatable Spell you cast to Repeat multiple times. Cannot Empower Skills with a Cooldown.
+Maximum Buff duration is 4 seconds
+(1010—1200)% of Empowered Skill's cast time is added to this Skill's cooldown
+Empowered Spell Repeats 2 times
+can perform skill while moving [1]
+movement speed +% final while performing action [-70]
+movement speed acceleration +% per second while performing action [160]
+movement speed while performing action locked duration % [50]
+Additional Effects From Quality:
+(0—10)% increased Cooldown Recovery Rate
+Skills can be managed in the Skills Panel.
+Show hidden stats
+## Recommended Support Gems /1
+Tier | Gems
+3 | Cooldown Recovery I
+## From /1
+Roaring Staff
+## Level Effect /40
+Level | Requires Level | Int | 1200% of Empowered Skill's cast time is added to this Skill's cooldown
+1 | 0 | 4 | 1200
+2 | 3 | 9 | 1190
+3 | 6 | 14 | 1180
+4 | 10 | 21 | 1170
+5 | 14 | 28 | 1160
+6 | 18 | 35 | 1150
+7 | 22 | 41 | 1140
+8 | 26 | 48 | 1130
+9 | 31 | 57 | 1120
+10 | 36 | 65 | 1110
+11 | 41 | 74 | 1100
+12 | 46 | 82 | 1090
+13 | 52 | 92 | 1080
+14 | 58 | 103 | 1070
+15 | 64 | 113 | 1060
+16 | 66 | 116 | 1050
+17 | 72 | 126 | 1040
+18 | 78 | 137 | 1030
+19 | 84 | 147 | 1020
+20 | 90 | 157 | 1010
+21 | | | 1000
+22 | | | 990
+23 | | | 980
+24 | | | 970
+25 | | | 960
+26 | | | 950
+27 | | | 940
+28 | | | 930
+29 | | | 920
+30 | | | 910
+31 | | | 905
+32 | | | 900
+33 | | | 895
+34 | | | 890
+35 | | | 885
+36 | | | 880
+37 | | | 875
+38 | | | 870
+39 | | | 865
+40 | | | 860
+Acronym
+Cooldown, Buff, Empower
+Id
+Unleash
+BaseType
+Unleash
+Class
+Skill Gems
+TargetTypes
+Any
+Type
+Spell, Cooldown, Buff, ModifiesNextSkill, Duration, EmpowersOtherSkill, UsableWhileMoving
+ItemType
+Metadata/items/Gems/SkillGemStaffUnleash
+ActiveSkillsCode
+unleash
+## Version history /5
+Version | Changes
+0.5.0 | * New Storyline: An ancient Trickster God has been unleashed, spreading madness across Wraeclast. Do you dare to uncover his origins and confront your darkest fears? See https://pathofexile2.com/ancients#delirium for more details.
+* New Unique item: The Unleashed
+* Unleash, Expand, Salvo, and Freezing Salvo Supports all now use the same concept of Seals, instead of each having their own version. This means standardised rules for Seals that will be consistent for all cases, resulting in some behaviour changes. Supports granting Seals now consistently all have the Seal category.
+0.4.0 | - The Supporting Fire Skill granted by Unleash Hell! Notable Passive Skill has been updated: Command: Death From Above Cooldown is now 20 seconds (previously 40). Now fires a Volley every 0.75 seconds (previously every 2 seconds). Now fires 6 total Volleys (previously 4). Now has 14 metre width (previously 7.5 metre width). Attack Damage is now 763% (previously 1140%).
+- Fixed a bug where Unleash could not support Unearth.
+0.3.0c | * Fixed an issue preventing Orb of Storms and Solar Orb from being supported by Unleash. These skills are still unintentionally unable to be supported by Spell Echo and Spell Cascade — this will be fixed at a later date.
+0.3.0 | - The Supporting Fire Skill granted by the Unleash Hell! Notable Passive Skill no longer grants Minions from this Skill have 1% increased Accuracy Rating per 3 of your Dexterity. Instead, Minions from this Skill now have 1% increased Area of Effect per 3 of your Dexterity. The Death from Above command for Supporting Fire now deals approximately 3 times more Damage at all Gem levels.
+- The Flood of Echoes Notable Passive Skill has been renamed to Inevitability. It no longer grants the Unleash Skill. It instead now grants the new skill Inevitable Agony, which Curses all targets in an area after a short delay, causing a portion of Damage they take from Hits to be stored in the Curse debuff. When the debuff's duration expires, they take that stored damage again, all at once.
+0.2.0 | - Added a new Flood of Echoes Ascendancy Passive Skill that grants the Unleash Skill.
+## Supported By /37
+- Active Type: Spell, Cooldown, Buff, ModifiesNextSkill, Duration, EmpowersOtherSkill, UsableWhileMoving
+Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+LifetapSupports any Skill, turning its Mana cost into a Life cost. Does not support Skills which reserve Spirit.
+Atalui's BloodlettingSupports any Skill, turning a portion of its Mana cost into a Life cost. Does not support Skills which reserve Spirit. Supported Skills Gain a portion of their Life cost as extra Physical Damage.
+Compressed Duration ISupports any skill that has a duration making that duration shorter.
+Compressed Duration IISupports any skill that has a duration making that duration shorter.
+Prolonged Duration ISupports any skill that has a duration, making that duration longer.
+Prolonged Duration IISupports any skill that has a duration, making that duration longer.
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+Second Wind ISupports Skills which have a cooldown, giving them extra uses of that cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+Second Wind IISupports Skills which have a cooldown, giving them extra uses of that cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+Second Wind IIISupports Skills which have a cooldown, giving them extra uses of that cooldown and causing them to recover your Life when a Skill is used and goes on cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+MobilitySupports skills that can be used while moving, allowing you to move faster while using them.
+Murderous IntentSupports skills that can Empower skills other than themselves, causing skills they Empower to Cull enemies.
+Slow PotencySupports any skill, causing inflicted Slows to be more powerful.
+Cooldown Recovery ISupports skills with Cooldowns, increasing the rate at which those Cooldowns Recover. Cannot modify the skills of minions.
+Cooldown Recovery IISupports skills with Cooldowns, increasing the rate at which those Cooldowns Recover. Cannot modify the skills of minions.
+DeliberationSupports skills that can be used while moving, causing you to move slower while using them, but granting more damage in exchange.
+InhibitorSupports any Skill you use or Trigger yourself. Supported Skills cannot consume Charges or Infusion by any means. Cannot Support Skills which require Charges or Infusion to be used.
+Atziri's ImpatienceSupports Skills you use yourself that have Cooldowns, dramatically increasing the rate at which those Cooldowns Recover, but causing you to lose Life, Mana, and Energy Shield when they are used. Cannot Support Meta Skills or Persistent Skills, or modify the Skills of Minions.
+Oisín's OathSupports Skills which Hit enemies, causing their Mana Leech to recover based on Elemental damage instead of Physical damage.
+Rapid Casting ISupports Spells, causing them to cast faster.
+Rapid Casting IISupports Spells, causing them to cast faster.
+Rapid Casting IIISupports Spells, causing them to cast faster for each different Spell you've cast in the last eight seconds.
+Arcane SurgeSupports Spells you cast yourself, tracking the mana you spend to cast them. Spending enough mana grants a burst of Mana Regeneration and Cast Speed.
+Potent ExposureSupports Skills which apply Exposure to Enemies, increasing the effect of applied Exposure.
+Considered CastingSupports Spell Skills that Hit Enemies and you cast yourself, boosting Damage at the cost of Cast Speed.
+Profanity ISupports Skills you use yourself. Supported Skills consume a Corpse on use, dealing more Chaos Damage if they do.
+Profanity IISupports Skills you use yourself. Supported Skills consume many Corpses on use, dealing more Chaos Damage per Corpse consumed.
+CatharsisSupports any Skill you use yourself, causing supported Skill to detonate Volatility that is present on you. Supported Skill can only be used while you have a certain amount of Volatility and cannot support Skills which already have another Condition.
+Atziri's Call[DNT-UNUSED] Supports Spells you use yourself which Hit enemies. On Critical Hit with supported Spells, Trigger Atziri's Storm at the location of the nearest enemy.
+Uhtred's RiteSupports skills with Cooldowns, causing them to grant Overflowing Chalice when used. Supported skills deal more damage during the effect of your Life Flask and have increased Mana Cost Efficiency during the effect of your Mana Flask.
+Trickster's ShardSupports non-instant Spells you cast yourself. Supported Spells will Trigger Fragment Self, creating a Fractured Mimic which will cast that Spell if you get enough of them.
+Uhtred's ConstellationSupports non-instant skills which have a cooldown, granting them two additional cooldown uses and more damage per different skill with a cooldown you have used recently.
+Olroth's ConvictionSupports skills that can Empower a specific number of other skills, causing them to apply to more skill uses.
+Unleash
+Spell
+Buff, Duration
+Level: (1—20)
+Cost: 0 Mana
+Cooldown Time: 1.00 s
+Cast Time: 0.75 sec
+Requires: Level (1—90)
+Augment yourself with temporal magic for a short duration, Empowering the next Repeatable Spell you cast to Repeat multiple times. Cannot Empower Skills with a Cooldown.
+Maximum Buff duration is 4 seconds
+(1010—1200)% of Empowered Skill's cast time is added to this Skill's cooldown
+Empowered Spell Repeats 2 times
+can perform skill while moving [1]
+movement speed +% final while performing action [-70]
+movement speed acceleration +% per second while performing action [160]
+movement speed while performing action locked duration % [50]
+Additional Effects From Quality:
+(0—10)% increased Cooldown Recovery Rate
+Skills can be managed in the Skills Panel.
+Show hidden stats
+## Recommended Support Gems /2
+Tier | Gems
+1 | Prolonged Duration I
+3 | Cooldown Recovery I
+## Level Effect /40
+Level | Requires Level | 1200% of Empowered Skill's cast time is added to this Skill's cooldown
+1 | 0 | 1200
+2 | 3 | 1190
+3 | 6 | 1180
+4 | 10 | 1170
+5 | 14 | 1160
+6 | 18 | 1150
+7 | 22 | 1140
+8 | 26 | 1130
+9 | 31 | 1120
+10 | 36 | 1110
+11 | 41 | 1100
+12 | 46 | 1090
+13 | 52 | 1080
+14 | 58 | 1070
+15 | 64 | 1060
+16 | 66 | 1050
+17 | 72 | 1040
+18 | 78 | 1030
+19 | 84 | 1020
+20 | 90 | 1010
+21 | | 1000
+22 | | 990
+23 | | 980
+24 | | 970
+25 | | 960
+26 | | 950
+27 | | 940
+28 | | 930
+29 | | 920
+30 | | 910
+31 | | 905
+32 | | 900
+33 | | 895
+34 | | 890
+35 | | 885
+36 | | 880
+37 | | 875
+38 | | 870
+39 | | 865
+40 | | 860
+Acronym
+Cooldown, Buff, Empower
+Id
+AscendancyUnleash
+BaseType
+Unleash
+Class
+Skill Gems
+TargetTypes
+Any
+Type
+Spell, Cooldown, Buff, ModifiesNextSkill, Duration, EmpowersOtherSkill, UsableWhileMoving
+ItemType
+Metadata/Items/Gem/SkillGemAscendancyUnleash
+ActiveSkillsCode
+unleash
+## Version history /5
+Version | Changes
+0.5.0 | * New Storyline: An ancient Trickster God has been unleashed, spreading madness across Wraeclast. Do you dare to uncover his origins and confront your darkest fears? See https://pathofexile2.com/ancients#delirium for more details.
+* New Unique item: The Unleashed
+* Unleash, Expand, Salvo, and Freezing Salvo Supports all now use the same concept of Seals, instead of each having their own version. This means standardised rules for Seals that will be consistent for all cases, resulting in some behaviour changes. Supports granting Seals now consistently all have the Seal category.
+0.4.0 | - The Supporting Fire Skill granted by Unleash Hell! Notable Passive Skill has been updated: Command: Death From Above Cooldown is now 20 seconds (previously 40). Now fires a Volley every 0.75 seconds (previously every 2 seconds). Now fires 6 total Volleys (previously 4). Now has 14 metre width (previously 7.5 metre width). Attack Damage is now 763% (previously 1140%).
+- Fixed a bug where Unleash could not support Unearth.
+0.3.0c | * Fixed an issue preventing Orb of Storms and Solar Orb from being supported by Unleash. These skills are still unintentionally unable to be supported by Spell Echo and Spell Cascade — this will be fixed at a later date.
+0.3.0 | - The Supporting Fire Skill granted by the Unleash Hell! Notable Passive Skill no longer grants Minions from this Skill have 1% increased Accuracy Rating per 3 of your Dexterity. Instead, Minions from this Skill now have 1% increased Area of Effect per 3 of your Dexterity. The Death from Above command for Supporting Fire now deals approximately 3 times more Damage at all Gem levels.
+- The Flood of Echoes Notable Passive Skill has been renamed to Inevitability. It no longer grants the Unleash Skill. It instead now grants the new skill Inevitable Agony, which Curses all targets in an area after a short delay, causing a portion of Damage they take from Hits to be stored in the Curse debuff. When the debuff's duration expires, they take that stored damage again, all at once.
+0.2.0 | - Added a new Flood of Echoes Ascendancy Passive Skill that grants the Unleash Skill.
+## Supported By /37
+- Active Type: Spell, Cooldown, Buff, ModifiesNextSkill, Duration, EmpowersOtherSkill, UsableWhileMoving
+Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+LifetapSupports any Skill, turning its Mana cost into a Life cost. Does not support Skills which reserve Spirit.
+Atalui's BloodlettingSupports any Skill, turning a portion of its Mana cost into a Life cost. Does not support Skills which reserve Spirit. Supported Skills Gain a portion of their Life cost as extra Physical Damage.
+Compressed Duration ISupports any skill that has a duration making that duration shorter.
+Compressed Duration IISupports any skill that has a duration making that duration shorter.
+Prolonged Duration ISupports any skill that has a duration, making that duration longer.
+Prolonged Duration IISupports any skill that has a duration, making that duration longer.
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+Second Wind ISupports Skills which have a cooldown, giving them extra uses of that cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+Second Wind IISupports Skills which have a cooldown, giving them extra uses of that cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+Second Wind IIISupports Skills which have a cooldown, giving them extra uses of that cooldown and causing them to recover your Life when a Skill is used and goes on cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+MobilitySupports skills that can be used while moving, allowing you to move faster while using them.
+Murderous IntentSupports skills that can Empower skills other than themselves, causing skills they Empower to Cull enemies.
+Slow PotencySupports any skill, causing inflicted Slows to be more powerful.
+Cooldown Recovery ISupports skills with Cooldowns, increasing the rate at which those Cooldowns Recover. Cannot modify the skills of minions.
+Cooldown Recovery IISupports skills with Cooldowns, increasing the rate at which those Cooldowns Recover. Cannot modify the skills of minions.
+DeliberationSupports skills that can be used while moving, causing you to move slower while using them, but granting more damage in exchange.
+InhibitorSupports any Skill you use or Trigger yourself. Supported Skills cannot consume Charges or Infusion by any means. Cannot Support Skills which require Charges or Infusion to be used.
+Atziri's ImpatienceSupports Skills you use yourself that have Cooldowns, dramatically increasing the rate at which those Cooldowns Recover, but causing you to lose Life, Mana, and Energy Shield when they are used. Cannot Support Meta Skills or Persistent Skills, or modify the Skills of Minions.
+Oisín's OathSupports Skills which Hit enemies, causing their Mana Leech to recover based on Elemental damage instead of Physical damage.
+Rapid Casting ISupports Spells, causing them to cast faster.
+Rapid Casting IISupports Spells, causing them to cast faster.
+Rapid Casting IIISupports Spells, causing them to cast faster for each different Spell you've cast in the last eight seconds.
+Arcane SurgeSupports Spells you cast yourself, tracking the mana you spend to cast them. Spending enough mana grants a burst of Mana Regeneration and Cast Speed.
+Potent ExposureSupports Skills which apply Exposure to Enemies, increasing the effect of applied Exposure.
+Considered CastingSupports Spell Skills that Hit Enemies and you cast yourself, boosting Damage at the cost of Cast Speed.
+Profanity ISupports Skills you use yourself. Supported Skills consume a Corpse on use, dealing more Chaos Damage if they do.
+Profanity IISupports Skills you use yourself. Supported Skills consume many Corpses on use, dealing more Chaos Damage per Corpse consumed.
+CatharsisSupports any Skill you use yourself, causing supported Skill to detonate Volatility that is present on you. Supported Skill can only be used while you have a certain amount of Volatility and cannot support Skills which already have another Condition.
+Atziri's Call[DNT-UNUSED] Supports Spells you use yourself which Hit enemies. On Critical Hit with supported Spells, Trigger Atziri's Storm at the location of the nearest enemy.
+Uhtred's RiteSupports skills with Cooldowns, causing them to grant Overflowing Chalice when used. Supported skills deal more damage during the effect of your Life Flask and have increased Mana Cost Efficiency during the effect of your Mana Flask.
+Trickster's ShardSupports non-instant Spells you cast yourself. Supported Spells will Trigger Fragment Self, creating a Fractured Mimic which will cast that Spell if you get enough of them.
+Uhtred's ConstellationSupports non-instant skills which have a cooldown, granting them two additional cooldown uses and more damage per different skill with a cooldown you have used recently.
+Olroth's ConvictionSupports skills that can Empower a specific number of other skills, causing them to apply to more skill uses.
+## Unleash Ref /0
+## Unleash
+Unleash is an effect that allows Spells to accumulate Seals that allows the Spell to reoccur when being cast. There is a limit of 2 Seals per Spell.
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

@@ -1,0 +1,174 @@
+{
+ "name": "Self-Ignite Remnants & Repulsion Chayula (1.0)",
+ "cards": [
+  {
+   "id": "plan10",
+   "type": "note",
+   "zone": "one",
+   "x": 20,
+   "y": 20,
+   "w": 330,
+   "z": 1,
+   "label": "Build plan (player)",
+   "kind": "other",
+   "source": "rumour",
+   "text": "Acolyte of Chayula Monk, Purple Flames (up to 70% of damage as extra Chaos).\n\nGear: Fireflower amulet, Bijouborne belt (Cast on Charm Use), Ruby Charms with flat Life recovery, The Hollow Mask (Wildwood's Gifts), Empire's Grasp (1.0 version).\n\nSkills: Flame Breath (channel) ignites the pack. Fireflower deals you 100 Fire per Ignite. The Ruby Charms heal and feed Cast on Charm Use. Blasphemy + Repulsion pops on every hit and pulls the pack in. Remnants of Kalguur and Ancient Blooms feed Explosive Transmutation + Elemental Discharge, which strips the Ignites so Flame Breath ignites them again. Verisium Manifestations (Withering Touch, Rapid Attacks I) keeps Withered on bosses.\n\nOpen: Exploit Weakness vs Armour Explosion, extra sockets on Repulsion, the Cast on Charm Use spell, charm charge balance, and how many Remnants you get on bosses."
+  },
+  {
+   "id": "patch10",
+   "type": "note",
+   "zone": "one",
+   "x": 370,
+   "y": 20,
+   "w": 360,
+   "z": 2,
+   "label": "1.0 patch notes that touch this build",
+   "kind": "mechanic",
+   "source": "released",
+   "text": "Released 1.0 patch notes (poe2db Version_1.0.0, read 2026-12-09). Numbers on poe2db item pages are still 0.5.5.\n\n- Ignite base duration 5 s (was 4).\n- Withered: 5% increased Damage over Time taken per stack, 10 stacks (was chaos taken).\n- Withering Touch: no longer 25% less damage.\n- Flame Breath: 6 s cooldown (was 10), -30% move speed (was -40%). Fixed: no longer scales with melee damage.\n- Unravelling is now a pick-one; one option: Chaos also contributes to Flammability and Ignite Magnitudes.\n- Chayula's Gift: also 20% of Physical taken as Chaos. Inner Turmoil removed.\n- Remnants of Kalguur: 50% to spawn on Immobilising (was Stunning).\n- Repulsion: Ward cost cut ~66%, now also costs Ward per Explosion. Duration 8-9 s.\n- Elemental Discharge: no longer based on Intelligence; scales with the supported gem's level. Now has no Cost.\n- Empire's Grasp: loses 10-20% Physical; gains Sundered Armour on knocking back Fully Broken targets. Existing items do not get it.\n- Sundered and Fully Broken Armour: 25% each (was 20%). Sundered refreshes Fully Broken. Break lasts 15 s.\n- Armour Break removed from the passive tree. Armour Break I-III supports removed.\n- Uul-Netol's Embrace: 5% of Chaos breaks Armour (was 20%).\n- Armour Explosion: 75-365% attack damage, 1.6 m, no Cost.\n- Charm Slots: max 6 (was 3). Belt implicit +1-2. Rune of Liberation +1 in a weapon.\n- Living Lightning can now go into Attacks.\n- New keystones: Withering Disintegration (no DoT), Embrace the Night (no Spirit)."
+  },
+  {
+   "id": "fixes10",
+   "type": "note",
+   "zone": "one",
+   "x": 750,
+   "y": 20,
+   "w": 340,
+   "z": 3,
+   "label": "Corrections to the plan",
+   "kind": "mechanic",
+   "source": "released",
+   "text": "Where the plan and the data disagree\n\n1. Sundered/Fully Broken Armour only increase Physical damage taken. Flame Breath converts 100% to Fire, the Ignite is Fire, and Purple Flames add Chaos. Only Repulsion Wave, the physical Transmutation blasts and the Manifestations gain from it.\n2. 1.0 removed Armour Break from the tree and the Armour Break supports. The only chaos breaker in the data is Uul-Netol's Embrace, cut to 5%.\n3. Armour Explosion fires only when the supported skill itself Fully Breaks. Repulsion Wave breaks nothing, so Option B needs a breaker on the wave.\n4. Repulsion is not a machine gun per enemy: 1.5 s curse delay, then 1 s of no re-curse after each detonation. That is about 2.5 s per enemy before delay reduction. The wave is capped at 0.5 s, 5 uses.\n5. Ruby Charm fires on 'Fire damage from a Hit'. Fireflower must count as a Hit. Test it.\n6. Elemental Discharge: 'no cooldown on the strip' is not on the card. The Discharge has a 1 s cooldown; whether it still consumes on cooldown is untested.\n7. The Bijouborne card on poe2db has no 'charm charges as Life Flask charges' line.\n8. The Hollow Mask's -10% all res makes the 75% Fire res premise harder."
+  }
+ ],
+ "split": 0.5,
+ "trees": {
+  "0-5-live-pob2": {
+   "cls": "Monk",
+   "asc": "",
+   "allocated": []
+  }
+ },
+ "activeTree": "0-5-live-pob2",
+ "range": {
+  "presence": {
+   "base": 4,
+   "inc": 0
+  },
+  "minionPresence": {
+   "on": false,
+   "base": 4,
+   "inc": 0
+  },
+  "minions": [
+   {
+    "id": "man1",
+    "x": -2.5,
+    "y": 2
+   },
+   {
+    "id": "man2",
+    "x": 2.5,
+    "y": 2.5
+   }
+  ],
+  "enemies": [
+   {
+    "id": "e1",
+    "x": 4.6,
+    "y": -0.8
+   },
+   {
+    "id": "e2",
+    "x": 5.4,
+    "y": 0.9
+   },
+   {
+    "id": "e3",
+    "x": 6.3,
+    "y": -0.2
+   },
+   {
+    "id": "e4",
+    "x": 5,
+    "y": 0.1
+   }
+  ],
+  "target": {
+   "x": 5.3,
+   "y": 0
+  },
+  "areas": [
+   {
+    "id": "rw",
+    "name": "Repulsion Wave",
+    "radius": 1.5,
+    "inc": 0,
+    "anchor": "enemies",
+    "color": "#9a7bd1"
+   },
+   {
+    "id": "et",
+    "name": "Transmutation blast",
+    "radius": 1.8,
+    "inc": 0,
+    "anchor": "target",
+    "color": "#e0823f"
+   },
+   {
+    "id": "ed",
+    "name": "Elemental Discharge",
+    "radius": 2,
+    "inc": 0,
+    "anchor": "target",
+    "color": "#e8c35a"
+   },
+   {
+    "id": "bloom",
+    "name": "Ancient Bloom spawn",
+    "radius": 8.5,
+    "inc": 0,
+    "anchor": "player",
+    "color": "#6fae6a"
+   }
+  ]
+ },
+ "gear": [
+  {
+   "id": "ch82j5yz",
+   "slot": "amulet",
+   "name": "Fireflower",
+   "note": "",
+   "planned": false
+  },
+  {
+   "id": "vkh27ni9",
+   "slot": "charm",
+   "name": "Ruby Charm",
+   "note": "",
+   "planned": false
+  },
+  {
+   "id": "3gmk680h",
+   "slot": "belt",
+   "name": "Bijouborne",
+   "note": "",
+   "planned": false
+  },
+  {
+   "id": "bl5zeutu",
+   "slot": "helmet",
+   "name": "The Hollow Mask",
+   "note": "",
+   "planned": false
+  },
+  {
+   "id": "7vrnrmg3",
+   "slot": "gloves",
+   "name": "Empire's Grasp",
+   "note": "",
+   "planned": false
+  }
+ ],
+ "updated": 1796780149794
+}
