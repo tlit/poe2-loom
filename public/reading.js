@@ -27,13 +27,13 @@ function gotchaEl(g, i) {
   const row = (label, val, code) => (val ? h('div', { class: 'gotcha-row' }, h('span', { class: 'gotcha-k' }, label), code ? h('code', {}, val) : h('span', {}, val)) : null);
   // hovering a gotcha lights its nodes on the Flow chart, as hovering its crayon note does
   const ids = Array.isArray(g.nodes) ? g.nodes : [];
-  return h('details', { class: `gotcha sev-${sev}${SETTLED.test(String(g.status || '')) ? ' settled' : ''}`, onmouseenter: () => ids.length && emit('gear-hover', ids), onmouseleave: () => ids.length && emit('gear-hover', null) },
+  return h('details', { class: `gotcha sev-${sev}${SETTLED.test(String(g.status || '')) ? ' settled' : ''}`, onmouseenter: () => ids.length && emit('gear-hover', ids), onmouseleave: () => ids.length && emit('gear-hover', null), onfocusin: () => ids.length && emit('gear-hover', ids), onfocusout: () => ids.length && emit('gear-hover', null) },
     h('summary', {},
       h('span', { class: 'gotcha-n' }, String(i + 1)),
       h('span', { class: 'gotcha-sev', title: SEV_HELP[sev] || '' }, SEV[sev] || sev),
       h('span', { class: 'gotcha-title' }, g.title || ''),
       h('span', { class: 'gotcha-status' }, g.status || 'unfilled')),
-    row('Why unconfirmed', g.why),
+    row(/^\s*(changed|confirmed|hit)\b/i.test(String(g.status || '')) ? 'What changed' : 'Why unconfirmed', g.why),
     row('Confirm with', g.confirm, true),
     row('Workaround', g.workaround),
     row('Knock-on', g.knockOn));

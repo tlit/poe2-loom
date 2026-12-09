@@ -450,8 +450,9 @@ async function route(req, res) {
   }
   if (p === '/api/chat' && m === 'GET') return send(res, 200, { messages: readJson(F.chat, { messages: [] }).messages });
   if (p === '/api/chat' && m === 'POST') {
-    const { message } = await jsonBody(req);
-    if (!message?.trim()) return send(res, 400, { error: 'Empty message' });
+    const body = await jsonBody(req);
+    const message = typeof body.message === 'string' ? body.message : '';
+    if (!message.trim()) return send(res, 400, { error: 'Empty message' });
     if (run) return send(res, 409, { error: `Busy (${run.kind}).` });
     const agent = currentAgent();
     if (agent === 'paste') return send(res, 409, { error: 'Copy-and-paste mode: use the chat dialog.', paste: true });

@@ -52,6 +52,13 @@ export function saveBoard() {
   }, 300);
 }
 
+// Words meant for the player: an agent's tool commands ("node tools/poe2db.mjs page …") become a plain offer.
+export const forPlayer = (t) => String(t ?? '')
+  .replace(/\b(run|use|try)\s+(?=`?node\s+tools\/)/gi, '')
+  .replace(/`?\bnode\s+tools\/[^`;\n]*`?/g, '(Counsel can check this for you)')
+  .replace(/(\(Counsel can check this for you\)[\s,;]*(and|or)?\s*)+/g, '(Counsel can check this for you) ')
+  .replace(/\s{2,}/g, ' ').trim();
+
 export function toast(text, kind = '', action = null) {
   const el = h('div', { class: `toast ${kind}`, role: 'status' }, text);
   if (action) el.append(h('button', { class: 'toast-act', type: 'button', onclick: () => { action.run(); el.remove(); } }, action.label));

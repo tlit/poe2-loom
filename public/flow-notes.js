@@ -3,7 +3,7 @@
 // Sources: nodes of type "gap" (taken out of the chart and turned into notes), analysis.gaps[] and the
 // unsettled analysis.gotchas[]. A gap or gotcha names its nodes in "nodes": [ids]; without that, the nodes
 // whose names appear in its text are used.
-import { esc } from './core.js';
+import { esc, forPlayer } from './core.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const LINE = 21, CH = 9.2, WRAP = 22; // line height, rough glyph width and wrap length of the hand
@@ -57,7 +57,7 @@ export function collectNotes(an, byId) {
     if (settled(g.status)) continue;
     notes.push({
       id: `gotcha:${i}`, kind: 'gotcha', title: g.title, severity: g.severity, status: g.status,
-      rows: [['Why', g.why], ['Confirm', g.confirm], ['If it goes wrong', g.workaround], ['Knock-on', g.knockOn]].filter(([, t]) => t),
+      rows: [['Why', g.why], ['Confirm', forPlayer(g.confirm)], ['If it goes wrong', forPlayer(g.workaround)], ['Knock-on', g.knockOn]].filter(([, t]) => t),
       targets: ids(g.nodes, `${g.title} ${g.why || ''} ${g.workaround || ''}`),
     });
   }
@@ -416,7 +416,7 @@ export function drawNotes(layer, notes, graph, obstacles, handlers) {
     el.innerHTML = lines.map((l) => `<span>${esc(l)}</span>`).join('');
     el.onmouseenter = () => handlers.enter(note, el);
     el.onmouseleave = () => handlers.leave(note, el);
-    el.onclick = (ev) => { ev.stopPropagation(); handlers.click(note); };
+    el.onclick = (ev) => { ev.stopPropagation(); handlers.click(note, el); };
     layer.appendChild(el);
 
     // the arrow: trunk and branches as drawn by planArrow, an open two-stroke head on every branch

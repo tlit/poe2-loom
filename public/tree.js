@@ -247,8 +247,9 @@ export function initTree() {
     }
     showTip(n, cx, cy);
   });
-  cv.addEventListener('pointerup', () => {
+  cv.addEventListener('pointerup', (e) => {
     const wasClick = drag && !drag.moved; drag = null;
+    if (wasClick && tree && e.pointerType !== 'mouse') { const r = cv.getBoundingClientRect(); hover = nodeAt(e.clientX - r.left, e.clientY - r.top); if (hover) showTip(hover, e.clientX - r.left, e.clientY - r.top); }
     if (!wasClick || !tree || !hover) return;
     const n = hover;
     if (n.kind === 'start' || n.kind === 'ascStart') return;
@@ -265,6 +266,14 @@ export function initTree() {
   cv.addEventListener('pointerleave', () => { hover = null; preview = []; tip.hidden = true; schedule(); });
   cv.addEventListener('wheel', (e) => {
     e.preventDefault();
+    // a trackpad's scroll (or shift+wheel) pans; a pinch or a mouse wheel's notches zoom
+    {
+      const line = e.deltaMode === 1, notch = line || (Math.abs(e.deltaY) >= 50 && Number.isInteger(e.deltaY) && !e.deltaX);
+      if (!e.ctrlKey && (e.shiftKey || e.deltaX || !notch)) {
+        const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX, dy = e.shiftKey && !e.deltaX ? 0 : e.deltaY;
+        view.x -= dx * (line ? 16 : 1); view.y -= dy * (line ? 16 : 1); schedule(); return;
+      }
+    }
     const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
     const k = clamp(view.k * Math.exp(-e.deltaY * 0.0016), 0.006, 1.2);
     view.x = px - ((px - view.x) / view.k) * k; view.y = py - ((py - view.y) / view.k) * k; view.k = k;

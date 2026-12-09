@@ -216,6 +216,12 @@ export async function initCodex() {
     const [, link] = entryFor(ev.target);
     if (link && link === shownFor) hide();
   });
+  document.addEventListener('click', (ev) => {
+    if (!matchMedia('(hover: none)').matches) return;
+    const [e, link] = entryFor(ev.target);
+    if (!e || link === shownFor) return;
+    ev.preventDefault(); show(e, link);
+  }, true);
   document.addEventListener('scroll', hide, true);
   document.addEventListener('mousedown', hide, true);
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') hide(); });

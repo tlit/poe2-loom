@@ -141,10 +141,12 @@ function startDrag(e, card, el) {
   };
   const up = (ev) => {
     window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointercancel', up);
     for (const k of ['pre', 'one']) canvases[k].classList.remove('drop-target');
     if (!moved) return;
     busyDrag = false;
-    const zone = zoneAt(ev.clientX, ev.clientY) || card.zone;
+    const zone = ev.type === 'pointercancel' ? null : zoneAt(ev.clientX, ev.clientY);
+    if (!zone) { el.classList.remove('dragging'); el.remove(); replace(card); return; } // dropped nowhere: it goes back
     const pr = planes[zone].getBoundingClientRect();
     if (zone !== card.zone && zone === 'one' && !card.source) card.source = 'confirmed';
     card.zone = zone;
@@ -157,6 +159,7 @@ function startDrag(e, card, el) {
   };
   window.addEventListener('pointermove', move);
   window.addEventListener('pointerup', up, { once: true });
+  window.addEventListener('pointercancel', up, { once: true });
 }
 
 function startResize(e, card, el) {
@@ -166,6 +169,7 @@ function startResize(e, card, el) {
   const up = () => { window.removeEventListener('pointermove', move); fitPlanes(); saveBoard(); };
   window.addEventListener('pointermove', move);
   window.addEventListener('pointerup', up, { once: true });
+  window.addEventListener('pointercancel', up, { once: true });
 }
 
 // ---------- adding things ----------

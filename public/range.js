@@ -235,6 +235,14 @@ export function initRange() {
   cv.addEventListener('pointerup', () => { if (drag?.item) saveBoard(); drag = null; });
   cv.addEventListener('wheel', (e) => {
     e.preventDefault();
+    // a trackpad's scroll (or shift+wheel) pans; a pinch or a mouse wheel's notches zoom
+    {
+      const line = e.deltaMode === 1, notch = line || (Math.abs(e.deltaY) >= 50 && Number.isInteger(e.deltaY) && !e.deltaX);
+      if (!e.ctrlKey && (e.shiftKey || e.deltaX || !notch)) {
+        const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX, dy = e.shiftKey && !e.deltaX ? 0 : e.deltaY;
+        view.x -= dx * (line ? 16 : 1); view.y -= dy * (line ? 16 : 1); draw(); return;
+      }
+    }
     const b = cv.getBoundingClientRect(), px = e.clientX - b.left, py = e.clientY - b.top;
     const k = clamp(view.k * Math.exp(-e.deltaY * 0.0015), 5, 160);
     view.x = px - ((px - view.x) / view.k) * k; view.y = py - ((py - view.y) / view.k) * k; view.k = k; schedule();
