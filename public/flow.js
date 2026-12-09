@@ -1,8 +1,8 @@
 // The Flow view: draws the analysis as a left-to-right chart of gems, gear and
 // passives feeding mechanics and payoffs, with item-tooltip style details.
 import { state, api, on, emit, h, $, $$, esc, clamp, setView, toast, forPlayer } from './core.js';
-import { codexIn, grantLinks, codexByName } from './codex.js';
-import { itemsForNode, SLOTS } from './gear.js';
+import { codexIn, grantLinks, codexByName, grantsOf } from './codex.js';
+import { itemsForNode, nodesForItem, SLOTS } from './gear.js';
 import { exportChart } from './export.js';
 import { collectNotes, drawNotes, showNoteTip, hideNoteTip, pinNoteTip, pinCardTip, unpinNoteTip, pinnedNote, settled } from './flow-notes.js';
 import { showLooseEnds } from './reading.js';
@@ -605,11 +605,21 @@ function settleRoutes(routes) {
     const k = `${q.id}|${q.side}`; (sides.get(k) || sides.set(k, []).get(k)).push({ r, end });
   }
   const at = (o) => (o.end === 'S' ? o.r.S.c : o.r.E.c);
+  const put = (r, end, to) => { if (end === 'S') { r.S.c = to; r.legs[0].c = to; } else { r.E.c = to; r.legs[r.legs.length - 1].c = to; } };
   const nudge = (r, end, to) => {
     const q = end === 'S' ? r.sp : r.ep, list = portsOn(q);
     if (to < q.lo + PORT_EDGE || to > q.hi - PORT_EDGE) return false;
-    if (list.some((o) => !(o.r === r && o.end === end) && Math.abs(at(o) - to) < PORT_STEP)) return false;
-    if (end === 'S') { r.S.c = to; r.legs[0].c = to; } else { r.E.c = to; r.legs[r.legs.length - 1].c = to; }
+    const rest = list.filter((o) => !(o.r === r && o.end === end));
+    if (rest.some((o) => Math.abs(at(o) - to) < PORT_STEP)) {
+      // another point is in the way: the whole side moves over with it, if every other link there still has a
+      // full bend to make after the move (none of them is straight, or would be left with a small jog)
+      const d = to - (end === 'S' ? r.S.c : r.E.c);
+      const lane = (o) => (o.end === 'S' ? o.r.legs[1].c : o.r.legs[o.r.legs.length - 2].c);
+      const fits = (o) => { const v = at(o) + d; return v >= q.lo + PORT_EDGE && v <= q.hi - PORT_EDGE && Math.abs(lane(o) - at(o)) > 0.5 && Math.abs(lane(o) - v) >= 2 * BEND; };
+      if (!rest.every(fits)) return false;
+      rest.forEach((o) => put(o.r, o.end, at(o) + d));
+    }
+    put(r, end, to);
     return true;
   };
   for (const r of plans) {
@@ -725,7 +735,7 @@ function showRingTip(r, label) {
   const members = r.members.map((m) => m.label);
   ringTip.innerHTML = `<div class="fring-tip-head"><b>${esc(r.label)}</b><span>${r.auto ? 'Group · found automatically' : 'Group'}</span></div>` +
     (r.note ? `<div class="fring-tip-note">${esc(r.note)}</div>` : '') +
-    `<div class="fring-tip-members">${members.map(esc).join(' · ')}</div><div class="fring-tip-hint">Click for its links</div>`;
+    `<div class="fring-tip-members">${members.map(esc).join(' · ')}</div><div class="fring-tip-hint">Click to pin and ask Counsel</div>`;
   ringTip.style.display = 'block';
   const ring = edgesEl.querySelector(`g.ring[data-group="${CSS.escape(r.id)}"] .ring-line`)?.getBoundingClientRect() || label.getBoundingClientRect();
   const lb = label.getBoundingClientRect(), tw = ringTip.offsetWidth, th = ringTip.offsetHeight, g = 12;
@@ -966,7 +976,7 @@ function focusOn(id) {
   applyView();
   setTimeout(() => world.classList.remove('glide'), 320);
 }
-const selectAndShow = (id) => { selected = id; paint(); renderSide(); focusOn(id); };
+const selectAndShow = (id, pop = false) => { selected = id; paint(); renderSide(); focusOn(id); if (pop && !presenting()) setTimeout(() => openNodeTip(id), 340); };
 
 let holdUntil = 0;
 function fit(e) {
@@ -1050,20 +1060,38 @@ function routeAll() {
   const drawn = graph.edges.filter((e) => !e.internal);
   portRec = []; portMap = null; usedLanes = [];
   drawn.forEach((e) => edgeGeometry(graph.byId.get(e.from), graph.byId.get(e.to), e));
-  portMap = assignPorts(portRec); portRec = null;
-  // lanes are reserved at the ports first: every link's straight run out of its port and into its arrowhead is
-  // taken before any lane is chosen, so no other link is routed along it
-  usedLanes = [];
-  const seed = [];
-  for (const e of drawn) {
-    const r = edgeGeometry(graph.byId.get(e.from), graph.byId.get(e.to), e);
+  const rec = portRec;
+  portMap = assignPorts(rec); portRec = null;
+  const plan = () => {
+    // lanes are reserved at the ports first: every link's straight run out of its port and into its arrowhead is
+    // taken before any lane is chosen, so no other link is routed along it
+    usedLanes = [];
+    const seed = [];
+    for (const e of drawn) {
+      const r = edgeGeometry(graph.byId.get(e.from), graph.byId.get(e.to), e);
+      if (!r.legs) continue;
+      const L = r.legs, n = L.length - 1, k = `${e.from}>${e.to}`;
+      const lane = (pa, pb, c) => seed.push({ a0: Math.min(pa * r.dir, pb * r.dir), a1: Math.max(pa * r.dir, pb * r.dir), c, k });
+      lane(r.S.p, L[1].p0, r.S.c); lane(L[n - 1].p1, r.E.p, r.E.c);
+    }
+    usedLanes = seed.slice();
+    return new Map(drawn.map((e) => [e, edgeGeometry(graph.byId.get(e.from), graph.byId.get(e.to), e)]));
+  };
+  let plans = plan();
+  // A link that has to go round a card heads for its lane, not for its other end. Where that puts a side's
+  // points in the wrong order (two links to the same column would swap places straight out of the card), the
+  // points are handed out again by the lane each link first turns to, and the lanes planned once more. (A lane
+  // it holds straight out of its point says nothing about where it is going; a dead straight link keeps its place.)
+  const toward = new Map();
+  for (const [e, r] of plans) {
     if (!r.legs) continue;
-    const L = r.legs, n = L.length - 1, k = `${e.from}>${e.to}`;
-    const lane = (pa, pb, c) => seed.push({ a0: Math.min(pa * r.dir, pb * r.dir), a1: Math.max(pa * r.dir, pb * r.dir), c, k });
-    lane(r.S.p, L[1].p0, r.S.c); lane(L[n - 1].p1, r.E.p, r.E.c);
+    const k = `${e.from}>${e.to}`, L = r.legs, n = L.length - 1;
+    const out = L.find((l) => Math.abs(l.c - L[0].c) > 0.5), into = L.findLast((l) => Math.abs(l.c - L[n].c) > 0.5);
+    if (out) toward.set(`${k}|s`, out.c);
+    if (into) toward.set(`${k}|e`, into.c);
   }
-  usedLanes = seed.slice();
-  const plans = new Map(drawn.map((e) => [e, edgeGeometry(graph.byId.get(e.from), graph.byId.get(e.to), e)]));
+  const again = assignPorts(rec.map((q) => ({ ...q, other: toward.get(q.k) ?? q.other })));
+  if ([...again].some(([k, v]) => Math.abs(v - portMap.get(k)) > 0.5)) { portMap = again; plans = plan(); }
   plans.over = settleRoutes([...plans.values()]);
   window.__loomRoutes = plans; // for tools/linelab: the plans behind the lines on screen
   return plans;
@@ -1144,8 +1172,8 @@ function render() {
     // never wider than the ring, so a long name cannot spill over the next group
     style: { left: `${r.x + 16}px`, top: `${r.y - 14}px`, maxWidth: `${Math.max(80, r.w - 32)}px`, '--g': r.color },
     'aria-label': (r.note ? `${r.label}: ${r.note}` : r.label) + (r.auto ? ' (grouped automatically)' : ''),
-    onclick: (ev) => { ev.stopPropagation(); hideRingTip(); selected = selected === `group:${r.id}` ? null : `group:${r.id}`; paint(); renderSide(); },
-    onmouseenter: (ev) => { paint(`group:${r.id}`); showRingTip(r, ev.currentTarget); }, onmouseleave: () => { hideRingTip(); paint(); },
+    onclick: (ev) => { ev.stopPropagation(); hideRingTip(); selected = selected === `group:${r.id}` ? null : `group:${r.id}`; paint(); renderSide(); if (selected) openGroupTip(r.id, ev.currentTarget); else unpinNoteTip(); },
+    onmouseenter: (ev) => { paint(`group:${r.id}`); if (!pinnedNote()) showRingTip(r, ev.currentTarget); }, onmouseleave: () => { hideRingTip(); paint(); },
   }, r.label)) : [];
 
   nodesEl.replaceChildren(...ringLabels, ...graph.nodes.map((n) => {
@@ -1157,10 +1185,7 @@ function render() {
       onclick: (ev) => {
         ev.stopPropagation(); selected = selected === n.id ? null : n.id; paint(); renderSide(); if (selected && (ev.detail === 0 || ev.pointerType === 'touch')) focusOn(selected);
         // a card opens the same pinned tip a gotcha does: what it is, and a box under it to ask Counsel about it
-        if (selected && !presenting()) pinCardTip(cardNote(n), ev.currentTarget, linkedRects(n.id), (text) => askAbout(n.id, text),
-          // shut with its close button or Escape, the card lets go too (a click elsewhere leaves that to what was clicked)
-          (how) => { if (how === 'close' && selected === n.id) { selected = null; paint(); renderSide(); } });
-        else unpinNoteTip();
+        if (selected && !presenting()) openNodeTip(n.id, ev.currentTarget); else unpinNoteTip();
       },
       onmouseenter: () => paint(n.id), onmouseleave: () => paint(n.host || undefined),
     },
@@ -1276,27 +1301,130 @@ function paint(hover) {
 // Where the cards linked to a card are on screen: they light up with it, so its tip keeps off them where it can.
 const linkedRects = (id) => [...new Set(graph.edges.flatMap((e) => (e.from === id ? [e.to] : e.to === id ? [e.from] : [])))]
   .map((o) => nodesEl.querySelector(`.fnode[data-id="${CSS.escape(o)}"]`)?.getBoundingClientRect()).filter((b) => b && b.width);
-// A card as the pinned tip shows it: its type, era and confidence as chips, then what the details panel says of it.
-function cardNote(n) {
-  const t = TYPES[n.type], names = (ids) => [...new Set(ids)].map((id) => graph.byId.get(id)?.label || id).join(' · ');
-  const live = graph.edges.filter((e) => !e.internal);
+// A card as the pinned tip shows it: the item-tooltip card the details panel used to show, with the Codex art,
+// what grants and supports it, what it says, its links (each opens that card) and the Scrapbook cards behind it.
+function nodeCardHtml(n, extra = '') {
+  const t = TYPES[n.type];
+  const links = graph.edges.filter((e) => e.from === n.id || e.to === n.id).map((e) => {
+    const other = graph.byId.get(e.from === n.id ? e.to : e.from);
+    const out = e.from === n.id;
+    const verb = `<span style="color:${EDGES[e.kind].color}">${esc(EDGES[e.kind].label)}</span>`;
+    return `<div class="tip-link" data-go="${esc(other.id)}">${out ? `→ ${verb} ${esc(other.label)}` : `← ${esc(other.label)} ${verb}${e.kind === 'conflicts' ? ' with' : ''} this`}${e.label ? `<em> · ${esc(e.label)}</em>` : ''}</div>`;
+  }).join('');
+  const cards = (n.cards || []).map((id) => state.board.cards.find((c) => c.id === id)).filter(Boolean);
+  const art = n.type === 'gap' ? [] : withArt(n);
+  const worn = itemsForNode(n);
+  const grantLines = [
+    ...(graph.grants || []).filter((g) => g.item.id === n.id).map((g) => `Grants ${esc(g.grant.skill)}${g.grant.level ? ` (level ${g.grant.level})` : ''}${g.targets.length ? ` → ${g.targets.map((x) => esc(x.label)).join(', ')}` : ' · not in the chart'}`),
+    ...(graph.grantedFrom?.get(n.id) || []).map((g) => `Granted by ${esc(g.entry.name)}: ${esc(g.grant.skill)}${g.grant.level ? ` (level ${g.grant.level})` : ''}`),
+  ];
+  const thumbs = cards.map((c) => c.type === 'note'
+    ? `<button class="tip-card note" data-card="${c.id}" title="${esc(c.label || '')}"><span>${esc((c.label || c.text || 'Note').slice(0, 60))}</span></button>`
+    : `<button class="tip-card" data-card="${c.id}"><img src="${esc(c.src)}" alt=""></button>`).join('');
   const detail = [].concat(n.detail || []).map((l) => String(l).trim()).filter(Boolean);
-  const rows = [
-    ['', n.summary],
-    ...(graph.grants || []).filter((g) => g.item.id === n.id).map((g) => ['Grants skill', `${g.grant.skill}${g.grant.level ? ` (level ${g.grant.level})` : ''}`]),
-    ...(graph.grantedFrom?.get(n.id) || []).map((g) => ['Granted by', g.entry.name]),
-    ['Supported by', gemsOf(n).join(', ')],
-    ...itemsForNode(n).map((g) => [g.planned ? 'Planned for' : 'Worn in', `${SLOT_LABEL.get(g.slot) || g.slot}${g.note ? ` · ${g.note}` : ''}`]),
-    ...detail.map((l, i) => [i ? '' : 'Detail', l]),
-    ['Fed by', names(live.filter((e) => e.to === n.id && e.kind !== 'conflicts').map((e) => e.from))],
-    ['Feeds', names(live.filter((e) => e.from === n.id && e.kind !== 'conflicts').map((e) => e.to))],
-    ['Conflicts with', names(live.filter((e) => e.kind === 'conflicts' && (e.from === n.id || e.to === n.id)).map((e) => (e.from === n.id ? e.to : e.from)))],
-  ].filter(([, v]) => v);
-  return { id: `node:${n.id}`, kind: 'card', title: n.label || n.id, color: t.color, rows,
-    chips: [t.label, n.era === 'pre' ? ERA.pre : '', n.confidence && n.confidence !== 'solid' ? (n.confidence === 'speculative' ? 'unproven' : n.confidence) : ''].filter(Boolean) };
+  return `
+    <div class="tip" style="--c:${t.color}">
+      <div class="tip-head">${art.length ? `<div class="side-art">${art.map((e) => `<a href="${esc(e.url)}" target="_blank" rel="noopener" data-codex="${esc(e.slug)}" class="kind-${e.kind}"><img src="${esc(e.icon)}" alt="${esc(e.name)}"></a>`).join('')}</div>` : ''}<div class="tip-name">${esc(n.label)}</div><div class="tip-kind">${t.label}</div></div>
+      <div class="tip-meta">${n.era ? `<span class="era-${n.era}">${ERA[n.era] || esc(n.era)}</span>` : ''}<span>${esc(n.confidence || 'solid')}</span></div>
+      ${extra}
+      ${grantLines.length ? `<div class="tip-sep"></div>${grantLines.map((l) => `<div class="tip-line tip-grant">${l}</div>`).join('')}` : ''}
+      ${gemsOf(n).length ? `<div class="tip-sep"></div><div class="tip-line tip-gems">Supported by ${gemsOf(n).map(esc).join(', ')}</div>` : ''}
+      ${worn.length ? `<div class="tip-sep"></div>${worn.map((g) => `<div class="tip-line tip-worn">${g.planned ? 'Planned for' : 'Worn in'} ${esc(SLOT_LABEL.get(g.slot) || g.slot)}: ${esc(g.name)}${g.note ? ` · ${esc(g.note)}` : ''}</div>`).join('')}` : ''}
+      ${n.summary ? `<div class="tip-sep"></div><div class="tip-sum">${esc(n.summary)}</div>` : ''}
+      ${detail.length ? `<div class="tip-sep"></div>${detail.map((l) => `<div class="tip-line">${esc(l)}</div>`).join('')}` : ''}
+      ${links ? `<div class="tip-sep"></div>${links}` : ''}
+      ${ledger(n)}
+      ${thumbs ? `<div class="tip-sep"></div><div class="tip-cards">${thumbs}</div>` : ''}
+    </div>`;
 }
 
-const tipLines = (lines) => (lines || []).map((l) => `<div class="tip-line">${esc(l)}</div>`).join('');
+// The same card for a group, as the details panel showed it.
+function groupCardHtml(g) {
+  const ids = new Set(g.members.map((m) => m.id));
+  const live = graph.edges.filter((e) => !e.internal);
+  const inner = live.filter((e) => ids.has(e.from) && ids.has(e.to)).length;
+  const outs = live.filter((e) => ids.has(e.from) !== ids.has(e.to));
+  const feeds = [...new Set(outs.filter((e) => ids.has(e.from)).map((e) => graph.byId.get(e.to).label))];
+  const fedBy = [...new Set(outs.filter((e) => ids.has(e.to)).map((e) => graph.byId.get(e.from).label))];
+  return `
+    <div class="tip" style="--c:${esc(g.color)}">
+      <div class="tip-head"><div class="tip-name">${esc(g.label)}</div><div class="tip-kind">${g.auto ? 'Group · found automatically' : 'Group'}</div></div>
+      ${g.note ? `<div class="tip-sep"></div><div class="tip-sum">${esc(g.note)}</div>` : ''}
+      <div class="tip-sep"></div>
+      ${g.members.map((m) => `<div class="tip-link" data-go="${esc(m.id)}"><span style="color:${TYPES[m.type].color}">${esc(TYPES[m.type].label)}</span> ${esc(m.label)}</div>`).join('')}
+      <div class="tip-sep"></div>
+      <div class="tip-line">${inner} links inside, ${outs.length} out of the group</div>
+      ${fedBy.length ? `<div class="tip-line">Fed by: ${fedBy.map(esc).join(', ')}</div>` : ''}
+      ${feeds.length ? `<div class="tip-line">Feeds: ${feeds.map(esc).join(', ')}</div>` : ''}
+    </div>`;
+}
+
+// A Gear panel item: its card on the chart (with the item's slot and notes in it), or, with no card yet, a card
+// of its own from the Codex.
+function gearCardHtml(item, n) {
+  const where = `<div class="tip-sep"></div><div class="tip-line tip-worn">${item.planned ? 'Planned for' : 'Worn in'} ${esc(SLOT_LABEL.get(item.slot) || item.slot)}${item.note ? ` · ${esc(item.note)}` : ''}</div>`;
+  if (n) return nodeCardHtml(n, n.label && n.label !== item.name ? `<div class="tip-line dim">On the chart as ${esc(n.label)}</div>` : '');
+  const e = codexByName(item.name);
+  const grants = e ? grantsOf(e) : [];
+  return `
+    <div class="tip" style="--c:${TYPES.gear.color}">
+      <div class="tip-head">${e?.icon ? `<div class="side-art"><a href="${esc(e.url)}" target="_blank" rel="noopener" data-codex="${esc(e.slug)}" class="kind-${e.kind}"><img src="${esc(e.icon)}" alt="${esc(e.name)}"></a></div>` : ''}<div class="tip-name">${esc(item.name)}</div><div class="tip-kind">Gear</div></div>
+      ${where}
+      ${grants.length ? `<div class="tip-sep"></div>${grants.map((g) => `<div class="tip-line tip-grant">Grants ${esc(g.skill)}${g.level ? ` (level ${g.level})` : ''}</div>`).join('')}` : ''}
+      <div class="tip-sep"></div><div class="tip-line dim">Not on the Flow chart yet</div>
+    </div>`;
+}
+
+// What the links inside a pinned card do: a link opens that card's pop-up, a thumbnail its Scrapbook card.
+function wireCardTip() {
+  const tip = document.querySelector('.fnote-tip.pinned');
+  if (!tip) return;
+  tip.querySelectorAll('[data-go]').forEach((el) => { keyRow(el); el.onclick = (e) => { e.preventDefault(); selectAndShow(el.dataset.go, true); }; });
+  tip.querySelectorAll('[data-card]').forEach((el) => { el.onclick = () => { unpinNoteTip(); setView('board'); emit('focus-card', el.dataset.card); }; });
+}
+
+// Open a card's pinned tip beside it (el: its box on the chart, found if not given). Shut with its close button or
+// Escape, the card lets go too (a click elsewhere leaves that to what was clicked).
+function openNodeTip(id, el) {
+  const n = graph?.byId.get(id);
+  el ||= nodesEl.querySelector(`.fnode[data-id="${CSS.escape(id)}"]`);
+  if (!n || !el) return;
+  if (selected !== id) { selected = id; paint(); renderSide(); }
+  pinCardTip({ id: `node:${id}`, kind: 'card', title: n.label || n.id, html: nodeCardHtml(n) }, el, linkedRects(id), (text) => askAbout(id, text),
+    (how) => { if (how === 'close' && selected === id) { selected = null; paint(); renderSide(); } });
+  wireCardTip();
+}
+
+// A group's pinned tip, opened from its label (el; found if not given) and kept off the group itself.
+function openGroupTip(rid, el) {
+  const r = graph?.rings.find((g) => g.id === rid);
+  el ||= nodesEl.querySelector(`.fring-label[data-group="${CSS.escape(rid)}"]`);
+  if (!r || !el) return;
+  if (selected !== `group:${rid}`) { selected = `group:${rid}`; paint(); renderSide(); }
+  const ring = edgesEl.querySelector(`g.ring[data-group="${CSS.escape(rid)}"] .ring-line`)?.getBoundingClientRect();
+  pinCardTip({ id: `group:${rid}`, kind: 'card', title: r.label, html: groupCardHtml(r) }, el, ring ? [ring] : [],
+    (text) => askAbout({ id: `group:${rid}`, label: r.label, note: r.note || '', members: r.members.map((m) => m.id) }, text),
+    (how) => { if (how === 'close' && selected === `group:${rid}`) { selected = null; paint(); renderSide(); } });
+  wireCardTip();
+}
+
+function openGearTip({ id, el }) {
+  const item = (state.board?.gear || []).find((g) => g.id === id);
+  if (!item?.name || !el?.isConnected) return;
+  // already open: a second click puts the cursor back in its box
+  if (pinnedNote()?.id === `gear:${id}`) { document.querySelector('.fnote-tip.pinned textarea')?.focus({ preventScroll: true }); return; }
+  const n = graph && nodesForItem(item).map((x) => graph.byId.get(x.id)).find(Boolean);
+  const note = { id: `gear:${id}`, kind: 'card', title: item.name, node: n?.id, html: gearCardHtml(item, n) };
+  // its card on the chart is selected and lit, and the tip keeps off it and its links where it can
+  // (an item with no card leaves nothing selected, so the chart does not point at something else)
+  if (selected !== (note.node || null)) { selected = note.node || null; paint(); renderSide(); }
+  // and off the Gear panel itself, so the other items stay in reach
+  const avoid = [el.closest('#gear-panel')?.getBoundingClientRect(),
+    ...(note.node ? [nodesEl.querySelector(`.fnode[data-id="${CSS.escape(note.node)}"]`)?.getBoundingClientRect(), ...linkedRects(note.node)] : [])].filter((b) => b && b.width);
+  pinCardTip(note, el, avoid, (text) => askAbout(`gear:${id}`, text),
+    (how) => { if (how === 'close' && note.node && selected === note.node) { selected = null; paint(); renderSide(); } });
+  wireCardTip();
+}
 
 // Present's caption plate: the selected card's name, what it says in full, and what it links to, in type a
 // stream can carry. Hidden with nothing selected.
@@ -1334,67 +1462,6 @@ function renderSide() {
     if (location.hash !== want) history.replaceState(null, '', want);
   }
   if (!an) { side.innerHTML = '<div class="side-empty"><h3>What you get</h3><p>Claude reads every card in the Scrapbook, works out what feeds what, and draws it here: gear and passives on the left, skills in the middle, payoffs on the right.</p><p>Gaps, 1.0 changes and next steps appear in this panel.</p></div>'; return; }
-  const g = selected?.startsWith('group:') && graph?.rings.find((r) => `group:${r.id}` === selected);
-  if (g) {
-    const ids = new Set(g.members.map((m) => m.id));
-    const inner = graph.edges.filter((e) => ids.has(e.from) && ids.has(e.to)).length;
-    const outs = graph.edges.filter((e) => ids.has(e.from) !== ids.has(e.to));
-    const feeds = [...new Set(outs.filter((e) => ids.has(e.from)).map((e) => graph.byId.get(e.to).label))];
-    const fedBy = [...new Set(outs.filter((e) => ids.has(e.to)).map((e) => graph.byId.get(e.from).label))];
-    side.innerHTML = `
-      <div class="tip" style="--c:${esc(g.color)}">
-        <div class="tip-head"><div class="tip-name">${esc(g.label)}</div><div class="tip-kind">${g.auto ? 'Group · found automatically' : 'Group'}</div></div>
-        ${g.note ? `<div class="tip-sep"></div><div class="tip-sum">${esc(g.note)}</div>` : ''}
-        <div class="tip-sep"></div>
-        ${g.members.map((m) => `<div class="tip-link" data-go="${esc(m.id)}"><span style="color:${TYPES[m.type].color}">${esc(TYPES[m.type].label)}</span> ${esc(m.label)}</div>`).join('')}
-        <div class="tip-sep"></div>
-        <div class="tip-line">${inner} links inside, ${outs.length} out of the ring</div>
-        ${fedBy.length ? `<div class="tip-line">Fed by: ${fedBy.map(esc).join(', ')}</div>` : ''}
-        ${feeds.length ? `<div class="tip-line">Feeds: ${feeds.map(esc).join(', ')}</div>` : ''}
-      </div>
-      <button class="btn-mini side-back">Back to overview</button>`;
-    $('.side-back', side).onclick = () => { selected = null; paint(); renderSide(); };
-    $$('[data-go]', side).forEach((el) => { el.onclick = (e) => { e.preventDefault(); selectAndShow(el.dataset.go); }; keyRow(el); });
-    return;
-  }
-  const n = selected && graph?.byId.get(selected);
-  if (n) {
-    const t = TYPES[n.type];
-    const links = graph.edges.filter((e) => e.from === n.id || e.to === n.id).map((e) => {
-      const other = graph.byId.get(e.from === n.id ? e.to : e.from);
-      const out = e.from === n.id;
-      const verb = `<span style="color:${EDGES[e.kind].color}">${esc(EDGES[e.kind].label)}</span>`;
-      return `<div class="tip-link" data-go="${esc(other.id)}">${out ? `→ ${verb} ${esc(other.label)}` : `← ${esc(other.label)} ${verb}${e.kind === 'conflicts' ? ' with' : ''} this`}${e.label ? `<em> · ${esc(e.label)}</em>` : ''}</div>`;
-    }).join('');
-    const cards = (n.cards || []).map((id) => state.board.cards.find((c) => c.id === id)).filter(Boolean);
-    const art = n.type === 'gap' ? [] : withArt(n);
-    const worn = itemsForNode(n);
-    const grantLines = [
-      ...(graph.grants || []).filter((g) => g.item.id === n.id).map((g) => `Grants ${esc(g.grant.skill)}${g.grant.level ? ` (level ${g.grant.level})` : ''}${g.targets.length ? ` → ${g.targets.map((t) => esc(t.label)).join(', ')}` : ' · not in the chart'}`),
-      ...(graph.grantedFrom?.get(n.id) || []).map((g) => `Granted by ${esc(g.entry.name)}: ${esc(g.grant.skill)}${g.grant.level ? ` (level ${g.grant.level})` : ''}`),
-    ];
-    const thumbs = cards.map((c) => c.type === 'note'
-      ? `<button class="tip-card note" data-card="${c.id}" title="${esc(c.label || '')}"><span>${esc((c.label || c.text || 'Note').slice(0, 60))}</span></button>`
-      : `<button class="tip-card" data-card="${c.id}"><img src="${esc(c.src)}" alt=""></button>`).join('');
-    side.innerHTML = `
-      <div class="tip" style="--c:${t.color}">
-        <div class="tip-head">${art.length ? `<div class="side-art">${art.map((e) => `<a href="${esc(e.url)}" target="_blank" rel="noopener" data-codex="${esc(e.slug)}" class="kind-${e.kind}"><img src="${esc(e.icon)}" alt="${esc(e.name)}"></a>`).join('')}</div>` : ''}<div class="tip-name">${esc(n.label)}</div><div class="tip-kind">${t.label}</div></div>
-        <div class="tip-meta">${n.era ? `<span class="era-${n.era}">${ERA[n.era] || esc(n.era)}</span>` : ''}<span>${esc(n.confidence || 'solid')}</span></div>
-        ${grantLines.length ? `<div class="tip-sep"></div>${grantLines.map((l) => `<div class="tip-line tip-grant">${l}</div>`).join('')}` : ''}
-        ${gemsOf(n).length ? `<div class="tip-sep"></div><div class="tip-line tip-gems">Supported by ${gemsOf(n).map(esc).join(', ')}</div>` : ''}
-        ${worn.length ? `<div class="tip-sep"></div>${worn.map((g) => `<div class="tip-line tip-worn">${g.planned ? 'Planned for' : 'Worn in'} ${esc(SLOT_LABEL.get(g.slot) || g.slot)}: ${esc(g.name)}${g.note ? ` · ${esc(g.note)}` : ''}</div>`).join('')}` : ''}
-        ${n.summary ? `<div class="tip-sep"></div><div class="tip-sum">${esc(n.summary)}</div>` : ''}
-        ${n.detail?.length ? `<div class="tip-sep"></div>${tipLines(n.detail)}` : ''}
-        ${links ? `<div class="tip-sep"></div>${links}` : ''}
-        ${ledger(n)}
-        ${thumbs ? `<div class="tip-sep"></div><div class="tip-cards">${thumbs}</div>` : ''}
-      </div>
-      <button class="btn-mini side-back">Back to overview</button>`;
-    $('.side-back', side).onclick = () => { selected = null; paint(); renderSide(); };
-    $$('[data-go]', side).forEach((el) => { el.onclick = (e) => { e.preventDefault(); selectAndShow(el.dataset.go); }; keyRow(el); });
-    $$('[data-card]', side).forEach((el) => { el.onclick = () => { setView('board'); emit('focus-card', el.dataset.card); }; });
-    return;
-  }
   const sec = (title, items, fn) => (items?.length ? `<section class="side-sec"><h3>${title}</h3>${items.map(fn).join('')}</section>` : '');
   const groupItem = (r) => `<div class="side-item group-item" data-group-go="${esc(r.id)}" style="--g:${esc(r.color)}"><b>${esc(r.label)}</b>${r.auto ? ' <span class="impact">auto</span>' : ''}<p>${esc(r.members.map((m) => m.label).join(' · '))}</p></div>`;
   const SEV_RANK = { wreck: 0, dent: 1, rough: 2 };
@@ -1415,9 +1482,9 @@ const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', '
     sec('What 1.0 changes', an.changes, (c) => `<div class="side-item"><b>${esc(c.title)}</b> <span class="impact impact-${esc(c.impact || 'unknown')}">${esc(c.impact || 'unknown')}</span>${c.confidence && c.confidence !== 'solid' ? ` <span class="impact">${esc(c.confidence)}</span>` : ''}<p>${esc(c.detail || '')}</p></div>`) +
     sec('Next steps', an.next, (s, i) => `<div class="side-item step"><span>${i + 1}</span><p>${esc(s)}</p></div>`) +
     sec(state.agent?.agent === 'paste' ? 'Questions for you' : `${state.agent?.labels?.[state.agent?.agent]?.label || 'Claude'} needs from you`, an.questions, (q) => `<div class="side-item ask"><p>${esc(q)}</p></div>`) +
-    `<div class="side-foot">${an.at ? `Read ${new Date(an.at).toLocaleString()} · ` : ''}Click a node for its details</div>`;
-  $$('[data-group-go]', side).forEach((el) => { el.onclick = () => { selected = `group:${el.dataset.groupGo}`; paint(); renderSide(); }; keyRow(el); });
-  $$('.launch [data-go]', side).forEach((el) => { el.onclick = () => selectAndShow(el.dataset.go); keyRow(el); });
+    `<div class="side-foot">${an.at ? `Read ${new Date(an.at).toLocaleString()} · ` : ''}Click a card or a group's label for its details and to ask Counsel</div>`;
+  $$('[data-group-go]', side).forEach((el) => { el.onclick = () => openGroupTip(el.dataset.groupGo); keyRow(el); });
+  $$('.launch [data-go]', side).forEach((el) => { el.onclick = () => selectAndShow(el.dataset.go, true); keyRow(el); });
   $$('[data-loose]', side).forEach((el) => { el.onclick = () => showLooseEnds(el.dataset.loose); keyRow(el); });
   $$('[data-kw]', side).forEach((el) => { el.onclick = () => { setView('tree'); emit('tree-search', el.dataset.kw); }; });
 }
@@ -1583,6 +1650,7 @@ export function initFlow() {
 
   on('analysis', () => { selected = null; render(); });
   // the Gear panel: hovering an item lights its nodes; clicking its icon selects the first one
+  on('gear-open', openGearTip);
   on('gear-hover', (ids) => paint(ids?.length ? { ids } : undefined));
   on('flow-select', (id) => {
     if (!graph?.byId.has(id)) {

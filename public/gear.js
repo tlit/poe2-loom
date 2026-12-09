@@ -2,7 +2,8 @@
 // An item is { id, slot, name, note, planned }. "planned" marks a target piece not yet owned.
 // Items and Flow nodes are linked by name: hovering an item lights the nodes that name it, and hovering a
 // node (or a group ring) lights the items it names. The Flow view tells us what it is focusing on with
-// 'flow-focus'; we ask it to focus with 'gear-hover' and to select with 'flow-select'.
+// 'flow-focus'; we ask it to focus with 'gear-hover', to select with 'flow-select', and to open an item's pinned
+// pop-up (with its box to ask Counsel) with 'gear-open'.
 import { state, on, emit, h, $, $$, uid, saveBoard } from './core.js';
 import { codexIn, codexEntries, grantsOf, grantTargets } from './codex.js';
 
@@ -64,6 +65,8 @@ function row(item, slot) {
     dataset: { id: item?.id || '', slot: slot.id },
     onmouseenter: () => { if (linked.length) emit('gear-hover', linked.map((n) => n.id)); },
     onmouseleave: () => emit('gear-hover', null),
+    // a click on a named item, anywhere but its fields and buttons, opens its pop-up as a card on the chart does
+    onclick: (ev) => { if (item?.name && !ev.target.closest('input, .gear-plan, .gear-del')) emit('gear-open', { id: item.id, el }); },
   });
   const ensure = () => {
     if (item) item = gear().find((g) => g.id === item.id) || (gear().push(item), item);
@@ -71,9 +74,8 @@ function row(item, slot) {
     return item;
   };
   const icon = h('button', {
-    class: 'gear-icon', type: 'button', 'aria-label': linked.length ? `Show ${item?.name || slot.label} in the Flow chart` : `${slot.label}${item?.name ? ': ' + item.name : ', empty'}`,
-    title: linked.length ? 'Show in the Flow chart' : item?.name ? 'Not in the Flow chart yet' : '',
-    onclick: () => { if (linked.length) emit('flow-select', linked[0].id); },
+    class: 'gear-icon', type: 'button', 'aria-label': item?.name ? `Open ${item.name}` : `${slot.label}, empty`,
+    title: item?.name ? (linked.length ? 'Open its details and ask Counsel' : 'Not in the Flow chart yet. Open its details and ask Counsel') : '',
   }, e?.icon ? h('img', { src: e.icon, alt: '', draggable: false }) : h('span', { class: 'gear-glyph' }, slot.label[0]));
   const name = h('input', {
     class: 'gear-name', value: item?.name || '', placeholder: 'empty', 'aria-label': `${slot.label} item`, spellcheck: false, autocomplete: 'off',

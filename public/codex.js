@@ -1,6 +1,6 @@
 // The Codex: every skill, support, unique and mechanic snapshotted from poe2db (data/codex.json).
 // Any mention of one, anywhere on the page, becomes a link to its poe2db page with a tooltip card on hover.
-import { api, esc, clamp, emit } from './core.js';
+import { api, esc, clamp, emit, toast } from './core.js';
 
 let entries = [];          // [{ name, slug, url, kind, icon, eras }]
 let bySlug = new Map();
@@ -135,8 +135,19 @@ function show(e, link) {
 }
 function hide() { clearTimeout(showTimer); shownFor = null; if (pop) pop.hidden = true; }
 
-export async function loadCodex() {
-  try { index(await api('/api/codex')); } catch { index(null); }
+// A fetch that fails (Loom restarting as the page loads) is tried again, rather than leaving the chart without
+// its art and links until the next reload.
+let retry = null;
+export async function loadCodex(tries = 0) {
+  clearTimeout(retry);
+  try { index(await api('/api/codex')); } catch (err) {
+    if (!byName.size) index(null);
+    console.error('Codex did not load', err);
+    // say so once, so a chart without its art is never a mystery
+    if (tries === 2) toast(`The Codex did not load (${err.message}). Retrying; icons and poe2db links are missing until it does.`, 'bad');
+    if (tries < 20) retry = setTimeout(() => loadCodex(tries + 1), Math.min(500 * 2 ** tries, 10000));
+    return;
+  }
   relink();
   emit('codex-loaded');
 }

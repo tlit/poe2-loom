@@ -9,7 +9,7 @@ import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { normaliseTree, parseTreeText, fetchText, pobTreeUrl, listPobVersions, summariseAllocation, slug } from './lib/tree.mjs';
-import { analysisPrompt, chatPrompt, pasteChatPrompt, aboutNode } from './lib/prompts.mjs';
+import { analysisPrompt, chatPrompt, pasteChatPrompt, aboutCard } from './lib/prompts.mjs';
 import { KINDS, itemOf, resolveDisplay, resolvePrompt, parseProposal, applyProposal } from './lib/loose-ends.mjs';
 import { AGENTS, available, resolveAgent, runAgent, stopChild, signInStatus, openSignIn } from './lib/agents.mjs';
 
@@ -345,7 +345,7 @@ const aboutTag = (a) => ({ id: a.id, label: a.label, type: a.type });
 
 const RESOLUTION_PREV = () => F.analysis.replace(/analysis\.json$/, 'resolution.prev.json');
 
-// opts.about: the Flow card the message was written under (aboutNode): the agent is told which, the thread tags it.
+// opts.about: the Flow card or Gear item the message was written under (aboutCard): the agent is told which, the thread tags it.
 // opts.resolve: { kind, index, title, prompt } for a resolve request: the thread shows the short message, the agent
 // gets the full prompt and no Edit or Write, and the reply's proposed change waits for the player.
 async function doChat(message, opts = {}) {
@@ -515,7 +515,7 @@ async function route(req, res) {
     const b = await jsonBody(req);
     if (b.resolve) { let rq; try { rq = resolveRequest(b.resolve, true); } catch (e) { return send(res, 400, { error: e.message }); } return send(res, 200, { ...pastePrompt('chat', rq.prompt), display: rq.display }); }
     if (b.kind !== 'analyse' && !String(b.message || '').trim()) return send(res, 400, { error: 'Empty message' });
-    const about = b.kind !== 'analyse' ? aboutNode(readAnalysis(), b.about) : null;
+    const about = b.kind !== 'analyse' ? aboutCard(readAnalysis(), readJson(F.board, DEFAULT_BOARD), b.about) : null;
     return send(res, 200, pastePrompt(b.kind === 'analyse' ? 'analyse' : 'chat', (about ? `${about.text}\n\n` : '') + String(b.message || '').trim()));
   }
   if (p === '/api/paste/reply' && m === 'POST') {
@@ -533,7 +533,7 @@ async function route(req, res) {
     const message = rq ? rq.display : String(b.message || '').trim();
     if (!message) return send(res, 400, { error: 'Empty message' });
     const chat = readJson(F.chat, { sessionId: null, messages: [] });
-    const about = rq ? null : aboutNode(readAnalysis(), b.about);
+    const about = rq ? null : aboutCard(readAnalysis(), readJson(F.board, DEFAULT_BOARD), b.about);
     chat.messages.push({ role: 'user', text: message, ts: Date.now(), ...(rq ? { resolve: { kind: rq.kind, title: rq.title } } : {}), ...(about ? { about: aboutTag(about) } : {}) }, withProposal({ role: 'assistant', text: reply, ts: Date.now(), tools: [], agent: 'paste' }));
     writeJson(F.chat, chat);
     return send(res, 200, { ok: true });
@@ -554,7 +554,7 @@ async function route(req, res) {
     if (run) return send(res, 409, { error: `Busy (${run.kind}).` });
     const agent = currentAgent();
     if (agent === 'paste') return send(res, 409, { error: 'Copy-and-paste mode: use the chat dialog.', paste: true });
-    const about = aboutNode(readAnalysis(), body.about);
+    const about = aboutCard(readAnalysis(), readJson(F.board, DEFAULT_BOARD), body.about);
     run = { kind: 'chat', agent, log: [], startedAt: Date.now() };
     doChat(message.trim(), { about });
     return send(res, 202, { ok: true, ...(about ? { about: aboutTag(about) } : {}) });

@@ -58,7 +58,8 @@ export async function askCounsel(kind, index, note = '') {
   } catch (e) { toast(e.message, 'bad'); return false; }
 }
 
-// A question written under a card's pinned tip on the Flow chart: Counsel is told which card it is about.
+// A question written under a pinned tip (a Flow card, a Gear item or a group): Counsel is told what it is about.
+// id: a node id, "gear:<item id>", or for a group { id: "group:<id>", label, note, members }.
 // Resolves true when sent.
 export async function askAbout(id, text) {
   if (state.run) { toast('Counsel is busy. Try again when it has finished.', 'bad'); return false; }

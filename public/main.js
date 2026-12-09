@@ -159,11 +159,13 @@ async function boot() {
   setView(first.v || (VIEWS.includes(saved) ? saved : 'board'));
   if (first.node) setTimeout(() => emit('flow-select', first.node), 600);
   window.addEventListener('hashchange', () => { const { v, node } = fromHash(); if (v) setView(v); if (node) requestAnimationFrame(() => emit('flow-select', node)); });
+  // the Codex first, on its own: the chart's art, the support gems and every poe2db link need it, and nothing
+  // that fails later in start-up should keep it from loading
+  initCodex().catch((e) => { console.error(e); toast(`The Codex did not start: ${e.message}`, 'bad'); });
   renderBoard();
   await Promise.all([initTree(), initChat()]);
   paintRun(); emit('run');
   connect();
-  initCodex();
   // nothing works without an AI to think: until one is signed in (or copy-and-paste chosen), the gate covers the page
   requireConnection().then(loadAgent).catch((e) => toast(`Could not check the AI sign-in: ${e.message}`, 'bad'));
 }

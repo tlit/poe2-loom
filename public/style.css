@@ -438,8 +438,21 @@ a.codex-link:hover { text-decoration-style: solid; filter: brightness(1.25); }
 /* Flow: game art from the Codex */
 .fnode-icon { position: relative; }
 .fnode.has-art .fnode-icon { width: 46px; height: 46px; margin: -4px 0; filter: none; }
+/* round gem art fills more of the card's height */
+.fnode.has-art .fnode-icon:has(> .kind-skill, > .kind-support, > .kind-mechanic) { width: 56px; height: 56px; margin: -8px -2px -8px -3px; }
+/* the ring and its shadow sit on the slot, over the clipped art */
+.fnode.has-art .fnode-icon:has(> .kind-skill, > .kind-support, > .kind-mechanic)::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 60%, #000), 0 0 0 1px color-mix(in srgb, var(--c) 60%, #000), 0 0 10px color-mix(in srgb, var(--c) 35%, transparent), 0 2px 4px #000;
+}
 .fnode-art { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--c) 45%, transparent)) drop-shadow(0 2px 3px #000); }
-.fnode-art.kind-skill, .fnode-art.kind-support, .fnode-art.kind-mechanic { border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 60%, #000), 0 0 10px color-mix(in srgb, var(--c) 35%, transparent); filter: drop-shadow(0 2px 3px #000); }
+/* gem art has a dark vignette at its rim, and poe2db's 88px gems put the art in the top-left 86px with a clear
+   2px strip right and bottom. Show source pixels 6..80 (74px, centred on the art) across the slot: the image is
+   drawn 88/74 of the slot wide, shifted up-left by 6/74, and clipped to a circle round the art's centre (43px) */
+.fnode-art.kind-skill, .fnode-art.kind-support, .fnode-art.kind-mechanic {
+  position: absolute; left: -8.108%; top: -8.108%; width: 118.919%; height: 118.919%; max-width: none;
+  object-fit: fill; clip-path: circle(42.045% at 48.864% 48.864%); filter: none;
+}
 .fnode-pips { position: absolute; right: -8px; bottom: -6px; display: flex; }
 .fnode-pips img { width: 19px; height: 19px; object-fit: contain; margin-left: -6px; border-radius: 50%; background: #0b0a09; box-shadow: 0 0 0 1px var(--line-2); }
 .side-art { display: flex; justify-content: center; gap: 8px; margin-bottom: 6px; }
@@ -458,17 +471,18 @@ a.codex-link:hover { text-decoration-style: solid; filter: brightness(1.25); }
 .flow-rings svg { width: 14px; height: 14px; }
 .flow-rings.on { border-color: var(--gold-dim); color: var(--gold-hi); }
 .ring { transition: opacity .15s; }
-.ring-line { fill: color-mix(in srgb, var(--g) 4.8%, transparent); stroke: color-mix(in srgb, var(--g) 72%, #000); stroke-width: 1.6; }
-.ring-glow { fill: none; stroke: var(--g); stroke-width: 10; opacity: .07; }
+/* rims stay dim so they never read as links; they brighten when lit */
+.ring-line { fill: color-mix(in srgb, var(--g) 4.8%, transparent); stroke: color-mix(in srgb, var(--g) 38%, #000); stroke-width: 1.4; }
+.ring-glow { fill: none; stroke: var(--g); stroke-width: 10; opacity: .04; }
 .ring-sheen { fill: url(#ring-sheen); stroke: none; pointer-events: none; }
-.ring-shine { fill: none; stroke: url(#ring-edge); stroke-width: 1; pointer-events: none; }
+.ring-shine { fill: none; stroke: url(#ring-edge); stroke-width: 1; opacity: .45; pointer-events: none; }
 /* a group Loom made by itself is frosted: fainter rim, no sheen */
-.ring.auto .ring-line { stroke: color-mix(in srgb, var(--g) 45%, #000); stroke-width: 1.2; fill: color-mix(in srgb, var(--g) 2.4%, transparent); }
+.ring.auto .ring-line { stroke: color-mix(in srgb, var(--g) 26%, #000); stroke-width: 1.1; fill: color-mix(in srgb, var(--g) 2.4%, transparent); }
 .ring.auto .ring-sheen { display: none; }
-.ring.auto .ring-shine { opacity: .5; }
+.ring.auto .ring-shine { opacity: .25; }
 .ring.lit .ring-line { stroke: var(--g); stroke-width: 2; fill: color-mix(in srgb, var(--g) 8%, transparent); }
 .ring.lit .ring-glow { opacity: .2; }
-.ring.lit .ring-shine { stroke-width: 1.3; }
+.ring.lit .ring-shine { stroke-width: 1.3; opacity: 1; }
 .ring.dim { opacity: .25; }
 /* the group's name on a glass plate in its own colour, sitting on the rim */
 .fring-label {
@@ -502,6 +516,8 @@ a.codex-link:hover { text-decoration-style: solid; filter: brightness(1.25); }
 .gear-add:hover { color: var(--gold-hi); border-color: var(--gold-dim); }
 .gear-row { position: relative; display: flex; gap: 9px; align-items: flex-start; padding: 6px 7px; margin-bottom: 4px; background: var(--panel-2); border: 1px solid var(--line); border-left: 2px solid #d98a45; border-radius: 2px; transition: box-shadow .12s, background .12s; }
 .gear-row.empty { border-left-color: var(--line-2); background: transparent; }
+.gear-row:not(.empty):not(.ghost) { cursor: pointer; }
+.gear-row:not(.empty):not(.ghost) input { cursor: text; }
 .gear-row.planned { border-left-style: dashed; }
 .gear-row.unlinked:not(.empty) { border-left-color: var(--gold-dim); }
 .gear-row.lit { background: #241b10; box-shadow: 0 0 0 1px #d98a45, 0 0 16px rgba(217,138,69,.35); }
@@ -1043,11 +1059,18 @@ body.presenting .flow-canvas.distant .fnode-era { font-size: 14px; }
 .fgem.unknown { border-style: dashed; }
 .fgem-glyph { font: 700 9px/1 var(--serif); color: #c8a86a; letter-spacing: .02em; }
 .tip-gems { color: #8fb0e0; }
-/* a chart card's pinned tip takes the card's own colour */
-.fnote-tip.kind-card { border-color: color-mix(in srgb, var(--c, #9a7a48) 55%, #1a1511); }
-.fnote-tip.kind-card .fnote-tip-head { border-bottom-color: color-mix(in srgb, var(--c, #9a7a48) 30%, #1a1511); }
-.fnote-tip.kind-card .fnote-tip-head b { color: var(--c, #e9b866); }
-.fnote-tip.kind-card .fnote-tip-head span { color: #c9b993; border-color: #4a3c26; }
+/* a chart card's pinned tip is the item-tooltip card itself, with the close button and the ask box in its frame */
+.fnote-tip.card-tip { width: 330px; max-width: calc(100vw - 16px); padding: 0; background: none; border: 0; box-shadow: none; }
+.fnote-tip.card-tip.pinned { border: 0; box-shadow: none; }
+.fnote-tip.card-tip > .tip { position: relative; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #000, 0 12px 32px rgba(0,0,0,.8); }
+.fnote-tip.card-tip.pinned { overflow: visible; }
+.fnote-tip.card-tip .tip-head { flex: none; }
+.fnote-tip.card-tip .tip-scroll { flex: 1 1 auto; min-height: 60px; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 4px; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--c) 50%, #000) transparent; }
+.fnote-tip.card-tip .tip-scroll > :first-child { margin-top: 0; }
+.fnote-tip.card-tip .fnote-ask { flex: none; }
+.fnote-tip.card-tip .tip-head { padding-right: 30px; padding-left: 30px; }
+.fnote-tip.card-tip .fnote-ask { margin: 8px 12px 0; text-align: left; }
+.fnote-tip.card-tip .fnote-tip-close { z-index: 1; }
 .fnote-tip-hint { margin-top: 6px; padding-top: 5px; border-top: 1px solid rgba(200,168,106,.2); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-dim, #9a7a48); }
 /* A clicked gotcha, gap or untapped note: its tip pinned open, with a box to write to Counsel */
 .fnote-tip.pinnable .fnote-tip-head { padding-right: 24px; }

@@ -660,6 +660,7 @@ export function drawNotes(layer, notes, graph, obstacles, handlers) {
 
 // The full analysis behind a note, in item-tooltip style, beside it on screen.
 let tip, pinned = null;
+const CARD_MAX = 620; // a card's pop-up is never taller than this; its body scrolls
 const LOOSE = /^(gotcha|gap|untapped):(\d+)$/;
 // The note whose tip is pinned open (clicked), or null. While one is pinned, hovering other notes leaves it be.
 export const pinnedNote = () => pinned?.note || null;
@@ -668,13 +669,28 @@ export function showNoteTip(note, el, avoid = []) {
   tip ||= Object.assign(document.createElement('div'), { className: 'fnote-tip no-codex' });
   if (!tip.isConnected) document.body.appendChild(tip);
   // (a note that can be pinned keeps room by its title for the close button, so pinning does not rewrap it)
-  tip.className = `fnote-tip no-codex kind-${note.kind}${note.chips || LOOSE.test(note.id) ? ' pinnable' : ''}`;
-  tip.style.setProperty('--c', note.color || '');
-  // (a chart card brings its own chips: its type, era and confidence)
-  const chips = note.chips || [{ gotcha: '1.0 gotcha', untapped: 'Untapped' }[note.kind] || 'Gap', note.kind === 'untapped' && note.severity ? `${note.severity} value` : note.severity, note.status].filter(Boolean);
+  // a card from the chart brings its own markup (the item-tooltip card), which Codex names are linked in
+  if (note.html) {
+    tip.className = 'fnote-tip card-tip pinnable';
+    tip.innerHTML = note.html;
+    // everything under the card's header scrolls, so the header and (once pinned) the ask box stay in view
+    const card = tip.querySelector(':scope > .tip');
+    if (card) {
+      const body = Object.assign(document.createElement('div'), { className: 'tip-scroll' });
+      body.append(...[...card.children].filter((c) => !c.classList.contains('tip-head')));
+      card.append(body);
+      card.style.maxHeight = `${Math.min(CARD_MAX, innerHeight - 16)}px`;
+    }
+    return placeTip(note, el, avoid);
+  }
+  tip.className = `fnote-tip no-codex kind-${note.kind}${LOOSE.test(note.id) ? ' pinnable' : ''}`;
+  const chips = [{ gotcha: '1.0 gotcha', untapped: 'Untapped' }[note.kind] || 'Gap', note.kind === 'untapped' && note.severity ? `${note.severity} value` : note.severity, note.status].filter(Boolean);
   tip.innerHTML = `<div class="fnote-tip-head"><b>${esc(note.title)}</b><div>${chips.map((c) => `<span>${esc(c)}</span>`).join('')}</div></div>` +
     note.rows.map(([k, t]) => `<div class="fnote-tip-row">${k ? `<em>${esc(k)}</em>` : ''}${esc(t)}</div>`).join('') +
     (LOOSE.test(note.id) ? '<div class="fnote-tip-hint">Click to pin and ask Counsel</div>' : '');
+  placeTip(note, el, avoid);
+}
+function placeTip(note, el, avoid) {
   const r = el.getBoundingClientRect();
   tip.style.display = 'block';
   const tw = tip.offsetWidth, th = tip.offsetHeight;
@@ -692,7 +708,7 @@ export function showNoteTip(note, el, avoid = []) {
   let best = spots[0], least = cover(best);
   for (const s of spots.slice(1)) { const c = cover(s); if (c < least - 1) { best = s; least = c; } }
   // nowhere is clear: try the four corners of the screen before settling (a card's tip stays beside its card)
-  if (least > 0 && note.kind !== 'card') for (const s of [fit(8, 8), fit(innerWidth, 8), fit(8, innerHeight), fit(innerWidth, innerHeight)]) { const c = cover(s); if (c < least - 1) { best = s; least = c; } }
+  if (least > 0 && !note.html) for (const s of [fit(8, 8), fit(innerWidth, 8), fit(8, innerHeight), fit(innerWidth, innerHeight)]) { const c = cover(s); if (c < least - 1) { best = s; least = c; } }
   tip.style.left = `${best[0]}px`; tip.style.top = `${best[1]}px`;
 }
 export function hideNoteTip() { if (tip && !pinned) tip.style.display = 'none'; }
@@ -714,12 +730,13 @@ function pinTip(note, el, avoid, ask, onClose, { must = false, hint = 'Tell Coun
   tip.classList.add('pinned');
   tip.querySelector('.fnote-tip-hint')?.remove();
   const close = Object.assign(document.createElement('button'), { type: 'button', className: 'fnote-tip-close', title: 'Close (Esc)', textContent: '×' });
-  tip.append(close);
+  const host = tip.querySelector(':scope > .tip') || tip;
+  host.append(close);
   const box = document.createElement('div');
-  box.className = 'fnote-ask';
+  box.className = 'fnote-ask no-codex';
   box.innerHTML = `<textarea rows="3" placeholder="${esc(hint)}"></textarea>
     <div class="fnote-ask-row"><span>Ctrl+Enter to send</span><button type="button" class="btn-gold small">Ask Counsel</button></div>`;
-  tip.append(box);
+  host.append(box);
   const text = box.querySelector('textarea'), go = box.querySelector('button');
   const send = async () => {
     if (go.disabled) return;
@@ -740,8 +757,13 @@ function pinTip(note, el, avoid, ask, onClose, { must = false, hint = 'Tell Coun
   // (and a tip taller than the screen scrolls)
   const b = tip.getBoundingClientRect();
   if (b.bottom > innerHeight - 8) tip.style.top = `${Math.max(8, innerHeight - 8 - b.height)}px`;
-  tip.style.maxHeight = `${innerHeight - tip.getBoundingClientRect().top - 8}px`;
-  if (tip.scrollHeight > tip.clientHeight) tip.scrollTop = tip.scrollHeight; // too tall for the screen: show the box
+  const room = innerHeight - tip.getBoundingClientRect().top - 8;
+  // a card keeps its box in its frame and scrolls its body instead
+  if (host !== tip) host.style.maxHeight = `${Math.min(CARD_MAX, room)}px`;
+  else {
+    tip.style.maxHeight = `${room}px`;
+    if (tip.scrollHeight > tip.clientHeight) tip.scrollTop = tip.scrollHeight; // too tall for the screen: show the box
+  }
   text.focus({ preventScroll: true });
   return true;
 }

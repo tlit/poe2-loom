@@ -21,7 +21,7 @@ async function copyImage(src) {
 
 // kind: 'analyse' | 'chat'. Resolves true when a reply was saved.
 // ask: { kind, index, note } to ask about one loose end; the server writes the message.
-// about: the id of the Flow card the message is about, if it was written under that card's tip.
+// about: what the message is about, if it was written under a pinned tip (see askAbout in chat.js).
 export async function openPaste(kind, message = '', ask = null, about = null) {
   let data;
   try { data = await api('/api/paste/prompt', { method: 'POST', body: { kind, message, resolve: ask, about } }); } catch (e) { toast(e.message, 'bad'); return false; }
