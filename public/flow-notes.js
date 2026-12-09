@@ -629,14 +629,20 @@ export function drawNotes(layer, notes, graph, obstacles, handlers) {
 }
 
 // The full analysis behind a note, in item-tooltip style, beside it on screen.
-let tip;
+let tip, pinned = null;
+const LOOSE = /^(gotcha|gap|untapped):(\d+)$/;
+// The note whose tip is pinned open (clicked), or null. While one is pinned, hovering other notes leaves it be.
+export const pinnedNote = () => pinned?.note || null;
 export function showNoteTip(note, el, avoid = []) {
+  if (pinned) return;
   tip ||= Object.assign(document.createElement('div'), { className: 'fnote-tip no-codex' });
   if (!tip.isConnected) document.body.appendChild(tip);
-  tip.className = `fnote-tip no-codex kind-${note.kind}`;
+  // (a note that can be pinned keeps room by its title for the close button, so pinning does not rewrap it)
+  tip.className = `fnote-tip no-codex kind-${note.kind}${LOOSE.test(note.id) ? ' pinnable' : ''}`;
   const chips = [{ gotcha: '1.0 gotcha', untapped: 'Untapped' }[note.kind] || 'Gap', note.kind === 'untapped' && note.severity ? `${note.severity} value` : note.severity, note.status].filter(Boolean);
   tip.innerHTML = `<div class="fnote-tip-head"><b>${esc(note.title)}</b><div>${chips.map((c) => `<span>${esc(c)}</span>`).join('')}</div></div>` +
-    note.rows.map(([k, t]) => `<div class="fnote-tip-row">${k ? `<em>${esc(k)}</em>` : ''}${esc(t)}</div>`).join('');
+    note.rows.map(([k, t]) => `<div class="fnote-tip-row">${k ? `<em>${esc(k)}</em>` : ''}${esc(t)}</div>`).join('') +
+    (LOOSE.test(note.id) ? '<div class="fnote-tip-hint">Click to pin and ask Counsel</div>' : '');
   const r = el.getBoundingClientRect();
   tip.style.display = 'block';
   const tw = tip.offsetWidth, th = tip.offsetHeight;
@@ -657,4 +663,54 @@ export function showNoteTip(note, el, avoid = []) {
   if (least > 0) for (const s of [fit(8, 8), fit(innerWidth, 8), fit(8, innerHeight), fit(innerWidth, innerHeight)]) { const c = cover(s); if (c < least - 1) { best = s; least = c; } }
   tip.style.left = `${best[0]}px`; tip.style.top = `${best[1]}px`;
 }
-export function hideNoteTip() { if (tip) tip.style.display = 'none'; }
+export function hideNoteTip() { if (tip && !pinned) tip.style.display = 'none'; }
+
+// Pin a gotcha, gap or untapped note's tip where it is and add a box under its text for the player to write to
+// Counsel. ask(kind, index, text) starts the run and resolves true once it has; onClose runs when the pin lets go.
+// The pin lets go on the close button, Escape, a click elsewhere, or once Counsel has the question.
+export function pinNoteTip(note, el, avoid, ask, onClose) {
+  const m = LOOSE.exec(note.id);
+  if (!m) return false;
+  unpinNoteTip();
+  showNoteTip(note, el, avoid);
+  tip.classList.add('pinned');
+  tip.querySelector('.fnote-tip-hint')?.remove();
+  const close = Object.assign(document.createElement('button'), { type: 'button', className: 'fnote-tip-close', title: 'Close (Esc)', textContent: '×' });
+  tip.append(close);
+  const box = document.createElement('div');
+  box.className = 'fnote-ask';
+  box.innerHTML = `<textarea rows="3" placeholder="Tell Counsel what you know, or what to look at. Optional."></textarea>
+    <div class="fnote-ask-row"><span>Ctrl+Enter to send</span><button type="button" class="btn-gold small">Ask Counsel</button></div>`;
+  tip.append(box);
+  const text = box.querySelector('textarea'), go = box.querySelector('button');
+  const send = async () => {
+    if (go.disabled) return;
+    go.disabled = true; go.textContent = 'Asking…';
+    if (await ask(m[1], +m[2], text.value.trim())) unpinNoteTip();
+    else { go.disabled = false; go.textContent = 'Ask Counsel'; }
+  };
+  go.onclick = send;
+  close.onclick = () => unpinNoteTip();
+  text.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); } });
+  const away = (e) => { if (!tip.contains(e.target) && !el.contains(e.target)) unpinNoteTip(); };
+  const esc = (e) => { if (e.key === 'Escape') unpinNoteTip(); };
+  document.addEventListener('pointerdown', away, true);
+  document.addEventListener('keydown', esc);
+  pinned = { note, onClose, off: () => { document.removeEventListener('pointerdown', away, true); document.removeEventListener('keydown', esc); } };
+  // the box grows the tip downwards; only where the screen runs out does it move up, by no more than it must
+  // (and a tip taller than the screen scrolls)
+  const b = tip.getBoundingClientRect();
+  if (b.bottom > innerHeight - 8) tip.style.top = `${Math.max(8, innerHeight - 8 - b.height)}px`;
+  tip.style.maxHeight = `${innerHeight - tip.getBoundingClientRect().top - 8}px`;
+  if (tip.scrollHeight > tip.clientHeight) tip.scrollTop = tip.scrollHeight; // too tall for the screen: show the box
+  text.focus({ preventScroll: true });
+  return true;
+}
+export function unpinNoteTip() {
+  if (!pinned) return;
+  const { off, onClose } = pinned;
+  pinned = null; off();
+  tip.classList.remove('pinned');
+  tip.style.display = 'none'; tip.style.maxHeight = '';
+  onClose?.();
+}

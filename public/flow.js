@@ -4,8 +4,9 @@ import { state, api, on, emit, h, $, $$, esc, clamp, setView, toast, forPlayer }
 import { codexIn, grantLinks, codexByName } from './codex.js';
 import { itemsForNode, SLOTS } from './gear.js';
 import { exportChart } from './export.js';
-import { collectNotes, drawNotes, showNoteTip, hideNoteTip, settled } from './flow-notes.js';
+import { collectNotes, drawNotes, showNoteTip, hideNoteTip, pinNoteTip, pinnedNote, settled } from './flow-notes.js';
 import { showLooseEnds } from './reading.js';
+import { askCounsel } from './chat.js';
 
 const SLOT_LABEL = new Map(SLOTS.map((s) => [s.id, s.label.replace(/s$/, '')]));
 let grantSig = '';
@@ -839,9 +840,14 @@ function drawFlowNotes(an, labelRects) {
   // where a note's cards are on screen, so its tip can keep off them
   const cardRects = (ids) => ids.map((id) => nodesEl.querySelector(`.fnode[data-id="${CSS.escape(id)}"]`)?.getBoundingClientRect()).filter((b) => b && b.width);
   const area = drawNotes(nodesEl, notes, graph, { boxes, labels, points, frames, wires }, {
-    enter: (note, el) => { paint({ ids: note.targets, note: note.id }); showNoteTip(note, el, cardRects(note.targets)); },
-    leave: () => { hideNoteTip(); paint(); },
-    click: (note, el) => { if (!note.targets[0]) return; hideNoteTip(); selectAndShow(note.targets[0]); if (el && matchMedia('(hover: none)').matches) setTimeout(() => showNoteTip(note, el, cardRects(note.targets)), 340); },
+    enter: (note, el) => { if (pinnedNote()) return; paint({ ids: note.targets, note: note.id }); showNoteTip(note, el, cardRects(note.targets)); },
+    leave: () => { if (pinnedNote()) return; hideNoteTip(); paint(); },
+    click: (note, el) => {
+      // a gotcha, gap or untapped note pins its tip open, with a box under it to write to Counsel
+      if (pinnedNote()?.id === note.id) return;
+      paint({ ids: note.targets, note: note.id });
+      if (pinNoteTip(note, el, cardRects(note.targets), askCounsel, () => paint())) return;
+      if (!note.targets[0]) return; hideNoteTip(); selectAndShow(note.targets[0]); if (el && matchMedia('(hover: none)').matches) setTimeout(() => showNoteTip(note, el, cardRects(note.targets)), 340); },
   });
   if (area) graph.bounds = { x0: area.x0 - 12, y0: area.y0 - 12, w: area.x1 - area.x0 + 24, h: area.y1 - area.y0 + 24 };
 }
