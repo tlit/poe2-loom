@@ -107,13 +107,24 @@ Zero-dependency Node server plus a no-build page.
   `lib/prompts.mjs` holds the prompts; `lib/loose-ends.mjs` the resolve prompt and proposals. `lib/tree.mjs` normalises tree data.
 - `lib/agents.mjs` runs the chosen agent: Claude Code (`claude -p`), OpenAI Codex (`codex exec`, briefed by
   `AGENTS.md`), or none (copy-and-paste: a chat site gets a self-contained prompt and the player pastes the
-  reply back). The choice is `data/settings.json` `{ agent: auto|claude|codex|paste }`. Prompts must work
+  reply back). The choice is `data/settings.json` `{ agent: auto|claude|codex|paste, connected }`. The page is
+  gated (`public/connect.js`, `/api/connect`): until Claude Code or Codex reports a sign-in (`claude auth status`,
+  `codex login status`, or an API key in the environment) or the player has chosen copy-and-paste (`connected`),
+  a "Connect an AI" screen covers everything. Prompts must work
   for all three: do not assume Claude-only tool names in them.
 - `public/`: `index.html`, `style.css`, `core.js` (state, bus, helpers), `board.js`, `flow.js`, `gear.js` (the Gear panel), `tree.js`,
   `chat.js`, `codex.js` (auto-links and hover cards), `reading.js` (the description and the
   loose-ends tabs), `paste.js` (copy-and-paste mode), `main.js`.
 - Saving any file in `public/` reloads the open page automatically. Changes to `server.mjs` or `lib/` need a
   restart: tell the player to close Loom and start it again (you cannot restart it from the Counsel chat).
+- **Flow's lines.** Every link is drawn one way (`flow.js`, "drawing links"): straight runs in lanes, joined by
+  rounded bends; ports nudge onto their lanes, bends that share a gap are given their depths together, and a
+  column gap widens when its bends do not fit. Before and after any change to lines, ports, groups, arrowheads
+  or labels, run the line lab: `node tools/linelab/run.mjs` (`--only name,...`, `--no-shots`). It runs its own
+  sandbox on port 4790 over a copy of `data/`, tries stress scenarios and every real build in both layouts, and
+  writes a report with a close-up of each issue. Its hard rules: no sharp corners, no lines on top of each
+  other or behind cards, no link leaving its own group, arrowheads straight on their lines, no label clashes.
+  Add a scenario to `tools/linelab/scenarios.mjs` for any new kind of line problem.
 - Keep it dependency-free and keep the look: dark stone, bronze and gold trim, serif small caps for headings,
   item-tooltip styling for details. British spelling in UI text.
 - Do not commit unless asked.

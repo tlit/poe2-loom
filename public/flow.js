@@ -4,9 +4,9 @@ import { state, api, on, emit, h, $, $$, esc, clamp, setView, toast, forPlayer }
 import { codexIn, grantLinks, codexByName } from './codex.js';
 import { itemsForNode, SLOTS } from './gear.js';
 import { exportChart } from './export.js';
-import { collectNotes, drawNotes, showNoteTip, hideNoteTip, pinNoteTip, pinnedNote, settled } from './flow-notes.js';
+import { collectNotes, drawNotes, showNoteTip, hideNoteTip, pinNoteTip, pinCardTip, unpinNoteTip, pinnedNote, settled } from './flow-notes.js';
 import { showLooseEnds } from './reading.js';
-import { askCounsel } from './chat.js';
+import { askCounsel, askAbout } from './chat.js';
 
 const SLOT_LABEL = new Map(SLOTS.map((s) => [s.id, s.label.replace(/s$/, '')]));
 let grantSig = '';
@@ -73,7 +73,7 @@ let showNotes = localStorage.getItem('loom.flow.notes') !== 'off';
 const SUB_GAP = 22, SUB_H = H - 6, SUB_INSET = 8, SUB_PAD = 8;
 // A skill's socketed supports (analysis node "supports": [names]) sit in a strip of gem icons along the bottom of
 // its card. The card grows by GEM_H, so lines and notes route round the strip as part of the card.
-const GEM_H = 30;
+const GEM_H = 36;
 const gemsOf = (n) => (Array.isArray(n?.supports) ? n.supports.map((g) => String(typeof g === 'object' && g ? g.name ?? '' : g ?? '').trim()).filter(Boolean) : []);
 const gemH = (n) => (gemsOf(n).length ? GEM_H : 0);
 
@@ -224,9 +224,13 @@ function layout(an, vertical = false, grants = [], cgap = null) {
     if (!e.label || e.internal) continue;
     const la = layer.get(rep(e.from)), lb = layer.get(rep(e.to));
     if (la === undefined || lb === undefined || la === lb) continue;
-    const need = Math.min(150, Math.min(e.label.length, 22) * 6.6 + 40); // a long label wraps to two lines
+    // a long label is split (see placeLabels): the gap needs room for its longest line
+    const lines = e.label.length > TAG_LONG ? splitLabel(e.label, e.label.length > TAG_LONG * 2 ? 3 : 2) ?? splitLabel(e.label, 2) ?? [e.label] : [e.label];
+    const need = Math.min(150, Math.max(...lines.map((l) => l.length)) * 6.6 + 40);
     if (Math.abs(lb - la) === 1) { const l = Math.min(la, lb); gapAfter[l] = Math.max(gapAfter[l], need); }
   }
+  // and as wide as the bends of the links through it need (gapExtra: filled in by render after a first try)
+  gapAfter.forEach((g, l) => { gapAfter[l] = g + (gapExtra[l] || 0); });
   const PAD = RING_PAD, LBL = RING_LABEL;
   const sz = (n) => (vertical ? n.w : n.h); // across the flow
   const ln = (n) => (vertical ? n.h : n.w); // along it
@@ -265,7 +269,12 @@ function layout(an, vertical = false, grants = [], cgap = null) {
       });
     }
     const ls = [...byLayer.keys()];
-    blocks.push({ group: g, members: g.members, l0: Math.min(...ls), l1: Math.max(...ls), h: ext + padC0 + padC1, off: padC0, ring: true });
+    // a link between two of the group's own cards with a column of it between them is routed round that column:
+    // the group is wider across the flow by a lane for each, so the line stays inside it and clear of its border
+    const skips = edges.filter((e) => !e.internal && groupOf.get(rep(e.from)) === g && groupOf.get(rep(e.to)) === g &&
+      ls.some((l) => l > Math.min(layer.get(rep(e.from)), layer.get(rep(e.to))) && l < Math.max(layer.get(rep(e.from)), layer.get(rep(e.to))))).length;
+    g.room = skips ? LANE_ROOM + ROUTE_GAP * (Math.min(skips, 3) - 1) : 0;
+    blocks.push({ group: g, members: g.members, l0: Math.min(...ls), l1: Math.max(...ls), h: ext + padC0 + padC1 + 2 * g.room, off: padC0 + g.room, ring: true });
   }
   nodes.filter((n) => !groupOf.has(n.id)).forEach((n) => { n.lc = 0; blocks.push({ members: [n], l0: layerOf(n), l1: layerOf(n), h: sz(n), off: 0, ring: false }); });
 
@@ -305,7 +314,8 @@ function layout(an, vertical = false, grants = [], cgap = null) {
   const rings = groups.map((g) => {
     const x0 = Math.min(...g.members.map((n) => n.x)), y0 = Math.min(...g.members.map((n) => n.y));
     const x1 = Math.max(...g.members.map((n) => n.x + n.w)), y1 = Math.max(...g.members.map((n) => n.y + n.h));
-    return { ...g, x: x0 - PAD, y: y0 - PAD - LBL, w: x1 - x0 + PAD * 2, h: y1 - y0 + PAD * 2 + LBL };
+    const rx = vertical ? g.room : 0, ry = vertical ? 0 : g.room; // the lane room lies across the flow
+    return { ...g, x: x0 - PAD - rx, y: y0 - PAD - LBL - ry, w: x1 - x0 + PAD * 2 + 2 * rx, h: y1 - y0 + PAD * 2 + LBL + 2 * ry };
   });
   const minX = Math.min(...nodes.map((n) => n.x), ...rings.map((r) => r.x)), minY = Math.min(...nodes.map((n) => n.y), ...rings.map((r) => r.y));
   nodes.forEach((n) => { n.x -= minX; n.y -= minY; });
@@ -328,8 +338,13 @@ function layout(an, vertical = false, grants = [], cgap = null) {
   const drawn = [...nodes, ...all.filter((n) => hostOf.has(n.id))];
   // the group a card inside a compound belongs to is its host's
   hostOf.forEach((h, id) => { if (groupOf.has(h)) groupOf.set(id, groupOf.get(h)); });
-  return { nodes: drawn, edges, byId, bounds, vertical, rings, groupOf, hostOf, grantOf };
+  // where each column (row, top down) lies along the flow, in chart coordinates: the gaps are between them
+  const shift = vertical ? minY : minX;
+  const layerSpan = layers.map((L, l) => [P[l] - shift, P[l] + layerLen[l] - shift]);
+  return { nodes: drawn, edges, byId, bounds, vertical, rings, groupOf, hostOf, grantOf, layerSpan };
 }
+// extra width for each column gap (by the index of the column before it), for the bends that need it
+let gapExtra = [];
 
 // ---------- groups ----------
 // A group is a concept or mechanic several nodes serve together: the ignite loop, the Ward economy, the
@@ -337,6 +352,7 @@ function layout(an, vertical = false, grants = [], cgap = null) {
 // by community detection: nodes that link to each other more than to the rest of the chart belong together.
 // Payoffs are left out of automatic groups, since everything feeds them and they would swallow the chart.
 const RING_PAD = 16, RING_LABEL = 22;
+const LANE_ROOM = 26; // extra padding for a lane inside a group: past a card's clearance, and RING_CLEAR off the border
 const RING_COLORS = ['#c8a86a', '#3fb8ae', '#a884d8', '#d98a45', '#7fbf8a', '#7f9bd1', '#c7566a', '#e9d7a5'];
 const EDGE_WEIGHT = { grants: 1.6, triggers: 1.2, enables: 1, sustains: 1, converts: 1, scales: 0.7, requires: 0.6, conflicts: 0 };
 
@@ -398,7 +414,8 @@ function autoGroups(nodes, edges, byId) {
 // ordered by where their other end lies, so they fan out without masking or crossing each other. Render runs
 // the geometry twice: once to see which links share a side, then again with the points handed out.
 let portRec = null, portMap = null, portKey = null;
-const PORT_STEP = 14, PORT_EDGE = 12;
+// the more links share a side, the wider apart they sit (PORT_GROW more per extra link), as far as the side allows
+const PORT_STEP = 14, PORT_GROW = 6, PORT_EDGE = 8;
 function port(end, id, side, cross, lo, hi, other) {
   if (!portKey) return cross;
   const k = `${portKey}|${end}`;
@@ -412,18 +429,39 @@ function assignPorts(rec) {
     if (rs.length < 2) return;
     rs.sort((a, b) => a.other - b.other || a.k.localeCompare(b.k));
     const room = rs[0].hi - rs[0].lo - PORT_EDGE * 2;
-    const step = Math.min(PORT_STEP, room / (rs.length - 1));
+    const step = Math.min(PORT_STEP + PORT_GROW * (rs.length - 2), room / (rs.length - 1));
     const centre = (rs[0].lo + rs[0].hi) / 2;
     rs.forEach((r, i) => map.set(r.k, centre + (i - (rs.length - 1) / 2) * step));
   });
   return map;
 }
 
+// ---------- drawing links ----------
+// Every link is drawn one way: straight runs in lanes along the flow, joined by rounded bends of one radius. It
+// leaves its port straight, changes lane only in the open gaps between columns, runs straight past any column in
+// its way, and comes into its arrowhead straight and square. So a line is either dead straight or clearly bent:
+// never nearly straight, never a hard corner. Render plans every link's lanes first (planRoute), then settles them
+// together (settleRoutes): a port moves onto its lane when that is only a nudge away, and the bends that share a
+// gap get depths of their own, ordered so they nest instead of crossing. Then each is drawn (drawRoute).
+// Worked in flow coordinates: p along the flow, c across it (left to right: p = x, c = y).
+const BEND = 14; // corner radius
+const STUB = 10; // straight out of a port before the first bend
+const HEAD_RUN = 22; // straight into the arrowhead (a lit head is ~15 long, and a little more so no corner touches it)
+const SNAP = 16; // a port this near its lane moves onto it, if its side has room: no tiny jogs
+const ROUTE_M = 12; // clearance from a box
+const ROUTE_GAP = 14; // two lines never share a lane or a bend: side by side they keep this far apart
+const RING_CLEAR = 22; // and a lane keeps this far off a group's border, so it never reads as hugging the ring
+let usedLanes = []; // { a0, a1, c, k }: each stretch of lane taken (a0..a1 along the flow, c across it) and whose it is, reset on each render
+
 function edgeGeometry(a, b, e) {
   portKey = e ? `${e.from}>${e.to}` : null;
   if (e?.hook && b.host) return edgeHook(a, b);
   return graph?.vertical ? edgeDown(a, b) : edgeAcross(a, b);
 }
+// a port: which end, the box id and side, where it would sit, the side's extent, where the other end lies, and
+// the side's own position (y for a top or bottom side, x for a left or right one)
+const portSpec = (end, id, side, want, lo, hi, other, at) => ({ end, id, side, want, lo, hi, other, at });
+const portAt = (q) => { const c = port(q.end, q.id, q.side, q.want, q.lo, q.hi, q.other); return graph.vertical ? [c, q.at] : [q.at, c]; };
 
 // A link that turns back into a skill card inside a compound: left to right it leaves the source's near side
 // and comes into the card's free side; top down it rises into the card's foot, beside the compound's own exit.
@@ -431,28 +469,13 @@ function edgeHook(a, b) {
   if (graph.vertical) {
     const host = graph.byId.get(b.host);
     const ax = a.x + a.w * 0.72, bx = b.x + b.w * 0.75;
-    const x1 = port('s', a.id, 'T', ax, a.x, a.x + a.w, bx), y1 = a.y;
-    const x2 = port('e', host.id, 'B', bx, host.x, host.x + host.w, ax), y2 = host.y + host.h;
-    const dy = Math.max(36, (y1 - y2) * 0.45);
-    return mid(x1, y1, [x1, y1 - dy], [x2, y2 + dy], x2, y2);
+    return planRoute(a, b, portSpec('s', a.id, 'T', ax, a.x, a.x + a.w, bx, a.y), portSpec('e', host.id, 'B', bx, host.x, host.x + host.w, ax, host.y + host.h));
   }
   const back = a.x >= b.x + b.w; // the source sits to the right of the card: come in from the right
   const ay = a.y + Math.min(a.h, H) / 2, by = b.y + b.h / 2;
-  const x1 = back ? a.x : a.x + a.w, x2 = back ? b.x + b.w : b.x;
-  const y1 = port('s', a.id, back ? 'L' : 'R', ay, a.y, a.y + Math.min(a.h, H), by);
-  const y2 = port('e', b.id, back ? 'R' : 'L', by, b.y, b.y + b.h, ay);
-  const dx = Math.max(40, Math.abs(x1 - x2) * 0.5) * (back ? -1 : 1);
-  return mid(x1, y1, [x1 + dx, y1], [x2 - dx, y2], x2, y2);
+  return planRoute(a, b, portSpec('s', a.id, back ? 'L' : 'R', ay, a.y, a.y + Math.min(a.h, H), by, back ? a.x : a.x + a.w),
+    portSpec('e', b.id, back ? 'R' : 'L', by, b.y, b.y + b.h, ay, back ? b.x + b.w : b.x));
 }
-
-const mid = (x1, y1, c1, c2, x2, y2) => {
-  const t = 0.5, u = 1 - t;
-  return {
-    d: `M${x1} ${y1} C${c1[0]} ${c1[1]}, ${c2[0]} ${c2[1]}, ${x2} ${y2}`,
-    mx: u * u * u * x1 + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * x2,
-    my: u * u * u * y1 + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * y2,
-  };
-};
 
 // The box an edge leaves from or arrives at. Left to right, a compound's own links use its item card (the top
 // H of it) and a card inside it uses its own box. Top down, a card inside a compound uses the whole compound,
@@ -460,6 +483,236 @@ const mid = (x1, y1, c1, c2, x2, y2) => {
 function endBox(n) {
   if (graph?.vertical) return n.host ? graph.byId.get(n.host) : n;
   return n.subs ? { x: n.x, y: n.y, w: n.w, h: H + gemH(n) } : n;
+}
+
+// top down: leave from the bottom edge, arrive on the top edge (or the other way round for a link running back up)
+function edgeDown(na, nb) {
+  const a = endBox(na), b = endBox(nb);
+  const ia = na.host || na.id, ib = nb.host || nb.id; // top down a card inside a compound uses the compound's sides
+  const ax = a.x + a.w / 2, bx = b.x + b.w / 2;
+  if (b.y >= a.y + a.h - 1) return planRoute(na, nb, portSpec('s', ia, 'B', ax, a.x, a.x + a.w, bx, a.y + a.h), portSpec('e', ib, 'T', bx, b.x, b.x + b.w, ax, b.y));
+  if (Math.abs(b.y - a.y) < H) return loopRoute(portSpec('s', ia, 'B', ax, a.x, a.x + a.w, bx, a.y + a.h), portSpec('e', ib, 'B', bx, b.x, b.x + b.w, ax, b.y + b.h));
+  return planRoute(na, nb, portSpec('s', ia, 'T', ax, a.x, a.x + a.w, bx, a.y), portSpec('e', ib, 'B', bx, b.x, b.x + b.w, ax, b.y + b.h));
+}
+// left to right: leave from the right edge, arrive on the left (or the other way round for a link running back)
+function edgeAcross(na, nb) {
+  const a = endBox(na), b = endBox(nb);
+  const ay = a.y + a.h / 2, by = b.y + b.h / 2;
+  if (b.x >= a.x + a.w - 1) return planRoute(na, nb, portSpec('s', na.id, 'R', ay, a.y, a.y + a.h, by, a.x + a.w), portSpec('e', nb.id, 'L', by, b.y, b.y + b.h, ay, b.x));
+  if (Math.abs(b.x - a.x) < W / 2) return loopRoute(portSpec('s', na.id, 'R', ay, a.y, a.y + a.h, by, a.x + a.w), portSpec('e', nb.id, 'R', by, b.y, b.y + b.h, ay, b.x + b.w));
+  return planRoute(na, nb, portSpec('s', na.id, 'L', ay, a.y, a.y + a.h, by, a.x), portSpec('e', nb.id, 'R', by, b.y, b.y + b.h, ay, b.x + b.w));
+}
+
+// Two cards in the same column (row, top down): out past them both and back in, a square loop with round corners.
+function loopRoute(sp, ep) {
+  const s = portAt(sp), e = portAt(ep), V = graph.vertical, out = 34;
+  if (V) { const y = Math.max(s[1], e[1]) + out; return { loop: [s, [s[0], y], [e[0], y], e] }; }
+  const x = Math.max(s[0], e[0]) + out;
+  return { loop: [s, [x, s[1]], [x, e[1]], e] };
+}
+
+// A link's lanes. A route kept out of other groups' padding can be pushed behind a card: then the route without that rule.
+function planRoute(na, nb, sp, ep) {
+  const s = portAt(sp), e = portAt(ep);
+  const taken = usedLanes.slice(); // lanes the first try takes are given back if it is not kept
+  const r = laneRoute(na, nb, s, e, true);
+  if (!r.behind) return { ...r, sp, ep };
+  usedLanes = taken;
+  return { ...laneRoute(na, nb, s, e, false), sp, ep };
+}
+function laneRoute(na, nb, s, e, padded) {
+  const V = graph.vertical;
+  // a link running against the flow is routed the same way, in a mirrored frame (p counted backwards)
+  const dir = (V ? e[1] - s[1] : e[0] - s[0]) < 0 ? -1 : 1;
+  const P = (pt) => (V ? { p: pt[1] * dir, c: pt[0] } : { p: pt[0] * dir, c: pt[1] });
+  const XY = (p, c) => (V ? [c, p * dir] : [p * dir, c]);
+  const span = (a, b) => (dir > 0 ? [a, b] : [-b, -a]);
+  const skip = new Set([na.id, nb.id, na.host, nb.host].filter(Boolean));
+  const frame = (x, y, w, h) => { const [p0, p1] = V ? span(y, y + h) : span(x, x + w); return V ? { p0, p1, c0: x, c1: x + w } : { p0, p1, c0: y, c1: y + h }; };
+  const boxes = graph.nodes.filter((n) => !n.host && !skip.has(n.id)).map((n) => frame(n.x, n.y, n.w, n.h));
+  const rings = showRings ? graph.rings.map((g) => frame(g.x, g.y, g.w, g.h)) : [];
+  // a group neither end belongs to is in the way like a box: the link goes round it, not through it
+  const foreign = showRings ? graph.rings.filter((g) => !g.members.some((m) => skip.has(m.id))).map((g) => frame(g.x, g.y, g.w, g.h)) : [];
+  const S = P(s), E = P(e);
+  // the columns strictly between the two ends, each with the boxes in it
+  let cols = [];
+  for (const b of boxes) {
+    if (b.p0 < S.p + 1 || b.p1 > E.p - 1) continue;
+    const col = cols.find((k) => Math.abs(k.p0 - b.p0) < 4);
+    if (col) { col.p1 = Math.max(col.p1, b.p1); col.boxes.push(b); } else cols.push({ p0: b.p0, p1: b.p1, boxes: [b] });
+  }
+  cols.sort((a, b) => a.p0 - b.p0);
+  // where a group it does not belong to lies across its way with no column of cards there (its padding, or the
+  // part beyond the ends' own columns), that stretch is a column too, empty but for the group to keep out of
+  // (only round the columns of cards: the open gaps next to the two end cards stay open, for the bends out of
+  // and into them, and so that widening a gap gives those bends the room)
+  const real0 = cols.length ? cols[0].p0 - 40 : 0, real1 = cols.length ? cols[cols.length - 1].p1 + 40 : 0;
+  for (const r of padded && cols.length ? foreign : []) {
+    let parts = [[Math.max(r.p0, real0, S.p + STUB + 2 * BEND + 12), Math.min(r.p1, real1, E.p - HEAD_RUN - 2 * BEND - 12)]];
+    for (const col of cols) parts = parts.flatMap(([a, b]) => [[a, Math.min(b, col.p0 - 12)], [Math.max(a, col.p1 + 12), b]]);
+    for (const [a, b] of parts) if (b - a > 16) cols.push({ p0: a, p1: b, boxes: [] });
+  }
+  cols.sort((a, b) => a.p0 - b.p0);
+  // columns with no room between them to bend are one column: the lane holds straight through both
+  const merged = [];
+  for (const col of cols) {
+    const last = merged[merged.length - 1];
+    if (last && col.p0 - last.p1 < 2 * BEND + 16) { last.p1 = Math.max(last.p1, col.p1); last.boxes.push(...col.boxes); } else merged.push({ ...col, boxes: [...col.boxes] });
+  }
+  cols = merged;
+  const legs = [{ c: S.c, p0: S.p, p1: S.p }];
+  let c = S.c, behind = false;
+  for (const [ci, col] of cols.entries()) {
+    // a lane never runs along a group ring's border either, where it would read as part of the ring
+    const edges = rings.filter((r) => r.p0 < col.p1 && r.p1 > col.p0).flatMap((r) => [r.c0, r.c1]);
+    // the lanes other links hold anywhere along this stretch: the column and the gaps either side of it, where
+    // this lane begins and ends (so it never runs along another link's way out of or into its port)
+    const from = legs[legs.length - 1].p1, to = ci + 1 < cols.length ? cols[ci + 1].p0 - 6 : E.p;
+    const a0 = Math.min(from * dir, to * dir), a1 = Math.max(from * dir, to * dir);
+    const taken = usedLanes.filter((u) => u.k !== portKey && u.a0 < a1 && u.a1 > a0).map((u) => u.c);
+    // and keeps out of the groups it does not belong to, where there is a lane outside them
+    const away = foreign.filter((r) => r.p0 < col.p1 && r.p1 > col.p0);
+    const clear = (v) => col.boxes.every((b) => v < b.c0 - ROUTE_M || v > b.c1 + ROUTE_M) && edges.every((x) => Math.abs(v - x) > RING_CLEAR) && taken.every((x) => Math.abs(v - x) >= ROUTE_GAP);
+    // (on the side where it must come out: an end lying alongside the group, within its span, fixes the side, or
+    // the lane would drop through the group to reach it)
+    const side = (r) => {
+      const at = (q) => (q.c < r.c0 ? -1 : q.c > r.c1 ? 1 : 0);
+      const e2 = E.p < r.p1 ? at(E) : 0, s2 = S.p > r.p0 ? at(S) : 0;
+      return e2 && s2 && e2 !== s2 ? 0 : e2 || s2;
+    };
+    const out = (v) => away.every((r) => { const k = side(r); return (v < r.c0 - RING_CLEAR && k <= 0) || (v > r.c1 + RING_CLEAR && k >= 0); });
+    const all = [c, E.c, ...col.boxes.flatMap((b) => [b.c0 - ROUTE_M - 4, b.c1 + ROUTE_M + 4]), ...edges.flatMap((x) => [x - RING_CLEAR - 4, x + RING_CLEAR + 4]), ...taken.flatMap((x) => [x - ROUTE_GAP, x + ROUTE_GAP, x - 2 * ROUTE_GAP, x + 2 * ROUTE_GAP])];
+    // nearest to where it is and where it is going, and every change of lane costs a bend
+    const cost = (v) => Math.abs(v - c) + Math.abs(v - E.c) * 0.5 + (Math.abs(v - c) > 0.5 ? 40 : 0);
+    const byCost = (a, b) => cost(a) - cost(b);
+    let next = all.filter((v) => clear(v) && out(v)).sort(byCost)[0] ?? all.filter(clear).sort(byCost)[0];
+    if (next === undefined) { next = c; behind = true; }
+    legs.push({ c: next, p0: col.p0 - 6, p1: col.p1 + 6 });
+    usedLanes.push({ a0, a1, c: next, k: portKey });
+    c = next;
+  }
+  legs.push({ c: E.c, p0: E.p, p1: E.p });
+  return { V, dir, XY, S, E, legs, boxes, behind: padded && behind };
+}
+
+// Settle every route together: ports nudged onto their lanes, then the depth of every bend.
+function settleRoutes(routes) {
+  const plans = routes.filter((r) => r && r.legs);
+  // ports on each side, so a nudged port keeps its spacing
+  const sides = new Map();
+  const portsOn = (q) => sides.get(`${q.id}|${q.side}`) || [];
+  for (const r of plans) for (const [q, end] of [[r.sp, 'S'], [r.ep, 'E']]) {
+    const k = `${q.id}|${q.side}`; (sides.get(k) || sides.set(k, []).get(k)).push({ r, end });
+  }
+  const at = (o) => (o.end === 'S' ? o.r.S.c : o.r.E.c);
+  const nudge = (r, end, to) => {
+    const q = end === 'S' ? r.sp : r.ep, list = portsOn(q);
+    if (to < q.lo + PORT_EDGE || to > q.hi - PORT_EDGE) return false;
+    if (list.some((o) => !(o.r === r && o.end === end) && Math.abs(at(o) - to) < PORT_STEP)) return false;
+    if (end === 'S') { r.S.c = to; r.legs[0].c = to; } else { r.E.c = to; r.legs[r.legs.length - 1].c = to; }
+    return true;
+  };
+  for (const r of plans) {
+    const L = r.legs, first = L.findIndex((l, i) => i > 0 && Math.abs(l.c - L[0].c) > 0.5);
+    if (first > 0) { const d = Math.abs(L[first].c - L[0].c); if (d < SNAP && !nudge(r, 'S', L[first].c) && first === L.length - 1) nudge(r, 'E', L[0].c); }
+    const n = L.length - 1;
+    let last = -1;
+    for (let i = n - 1; i >= 0; i--) if (Math.abs(L[i].c - L[n].c) > 0.5) { last = i; break; }
+    if (last >= 0 && Math.abs(L[last].c - L[n].c) < SNAP) nudge(r, 'E', L[last].c);
+  }
+  // the bends: one wherever the lane changes, in the gap between the two legs, clear of boxes
+  const turns = [];
+  for (const r of plans) {
+    const L = r.legs;
+    r.turns = [];
+    for (let i = 0; i + 1 < L.length; i++) {
+      const A = L[i], B = L[i + 1];
+      if (Math.abs(A.c - B.c) < 0.5) continue;
+      const lo = A.p1 + (i === 0 ? STUB : 0), hi = B.p0 - (i + 1 === L.length - 1 ? HEAD_RUN : 0);
+      // a lane change of at least two radii is two round corners; a smaller one is one smooth S (two tight corners
+      // would read as a hard step). ext: how far along the flow it reaches either side of its middle
+      const dc = Math.abs(B.c - A.c), small = dc < 2 * BEND - 0.5;
+      const ext = small ? Math.min(BEND * 1.5, Math.max(8, dc * 1.2)) : BEND;
+      const c0 = Math.min(A.c, B.c) - ROUTE_M, c1 = Math.max(A.c, B.c) + ROUTE_M;
+      let ivs = [[lo + ext, hi - ext]];
+      for (const b of r.boxes) if (b.c1 > c0 && b.c0 < c1) ivs = ivs.flatMap(([u, v]) => [[u, Math.min(v, b.p0 - ROUTE_M - ext)], [Math.max(u, b.p1 + ROUTE_M + ext), v]]).filter(([u, v]) => v >= u);
+      const mid = (lo + hi) / 2;
+      const iv = ivs.sort((x, y) => (y[1] - y[0] > 0) - (x[1] - x[0] > 0) || Math.abs((x[0] + x[1]) / 2 - mid) - Math.abs((y[0] + y[1]) / 2 - mid))[0];
+      // too little room for it at all: it goes in the middle, and the gap is asked to widen
+      const t = iv ? { r, i, ext, small, A: A.c, B: B.c, lo: iv[0], hi: iv[1] } : { r, i, ext, small, A: A.c, B: B.c, lo: mid, hi: mid, short: 2 * ext - (hi - lo) };
+      // in absolute along-flow terms, so links running either way share one picture of the gap
+      t.alo = Math.min(t.lo * r.dir, t.hi * r.dir); t.ahi = Math.max(t.lo * r.dir, t.hi * r.dir);
+      t.low = r.dir > 0 ? A.c : B.c; t.high = r.dir > 0 ? B.c : A.c; // the lane on the near and the far side of the bend
+      t.c0 = Math.min(A.c, B.c); t.c1 = Math.max(A.c, B.c);
+      t.pos = (t.alo + t.ahi) / 2;
+      turns.push(t); r.turns.push(t);
+    }
+  }
+  // bends whose gaps overlap are placed together
+  turns.sort((a, b) => a.alo - b.alo);
+  const clusters = [];
+  for (const t of turns) { const k = clusters[clusters.length - 1]; if (k && t.alo < k.end) { k.list.push(t); k.end = Math.max(k.end, t.ahi); } else clusters.push({ list: [t], end: t.ahi }); }
+  const within = (v, t) => v > t.c0 + 0.5 && v < t.c1 - 0.5;
+  const meets = (a, b) => a.c0 < b.c1 + ROUTE_GAP && b.c0 < a.c1 + ROUTE_GAP; // their cross runs would touch
+  const over = []; // stretches of gap too narrow for the bends that share them: { at, need }
+  for (const t of turns) if (t.short > 0) over.push({ at: (t.alo + t.ahi) / 2, need: t.short });
+  for (const { list } of clusters) {
+    if (list.length < 2) continue;
+    // a bend whose cross run spans another link's near lane must come after that link's bend (or it cuts across
+    // that lane), and one spanning the other's far lane must come before it
+    const after = new Map(list.map((t) => [t, new Set()])); // t -> bends that must come before t
+    for (const a of list) for (const b of list) {
+      if (a === b || a.r === b.r) continue;
+      if (within(b.low, a)) after.get(a).add(b);
+      if (within(b.high, a)) after.get(b).add(a);
+    }
+    // an order that keeps as many of those as it can (a cycle means a crossing whatever is done)
+    const order = [], left = new Set(list);
+    while (left.size) {
+      const ready = [...left].sort((x, y) => [...after.get(x)].filter((z) => left.has(z)).length - [...after.get(y)].filter((z) => left.has(z)).length || x.pos - y.pos);
+      order.push(ready[0]); left.delete(ready[0]);
+    }
+    // each in its own depth, ROUTE_GAP from any earlier bend whose cross run it would touch, inside its gap
+    // stacked from the near end of the gap, then the stack moved to the middle of the room it leaves
+    order.forEach((t, i) => { t.pos = t.alo; for (const u of order.slice(0, i)) if (meets(t, u)) t.pos = Math.max(t.pos, u.pos + ROUTE_GAP); });
+    const spill = Math.max(0, ...order.map((t) => t.pos - t.ahi));
+    for (const t of order) if (t.pos - t.ahi > 0.5) over.push({ at: (t.alo + t.ahi) / 2, need: t.pos - t.ahi }); // each where it is: its own gap widens
+    const slack = Math.min(...order.map((t) => t.ahi - t.pos));
+    if (slack > 0) order.forEach((t) => { t.pos += slack / 2; });
+    else order.forEach((t) => { t.pos = Math.min(t.pos, t.ahi); }); // no room: the gap is widened next round
+  }
+  for (const t of turns) t.q = t.pos * t.r.dir;
+  return over;
+}
+
+// The route as points, corners rounded: straight, a bend of radius BEND (less where there is no room), straight.
+function drawRoute(r) {
+  if (r.loop) return roundPath(r.loop, r.loop.map(() => BEND));
+  const f = (p, c) => { const [x, y] = r.XY(p, c); return `${Math.round(x * 10) / 10} ${Math.round(y * 10) / 10}`; };
+  let d = `M${f(r.S.p, r.S.c)}`;
+  for (const t of r.turns) {
+    const sg = Math.sign(t.B - t.A);
+    if (t.small) { // one S: straight up to it, then a smooth swing across
+      d += ` L${f(t.q - t.ext, t.A)} C${f(t.q, t.A)}, ${f(t.q, t.B)}, ${f(t.q + t.ext, t.B)}`;
+    } else { // round the corner, straight across, round the corner
+      const k = Math.min(BEND, Math.abs(t.B - t.A) / 2);
+      d += ` L${f(t.q - k, t.A)} Q${f(t.q, t.A)} ${f(t.q, t.A + sg * k)} L${f(t.q, t.B - sg * k)} Q${f(t.q, t.B)} ${f(t.q + k, t.B)}`;
+    }
+  }
+  return d + ` L${f(r.E.p, r.E.c)}`;
+}
+function roundPath(pts, radii) {
+  const f = (p) => `${Math.round(p[0] * 10) / 10} ${Math.round(p[1] * 10) / 10}`;
+  let d = `M${f(pts[0])}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const p = pts[i - 1], q = pts[i], n = pts[i + 1];
+    const l1 = Math.hypot(q[0] - p[0], q[1] - p[1]), l2 = Math.hypot(n[0] - q[0], n[1] - q[1]);
+    if (l1 < 0.01 || l2 < 0.01) continue;
+    const r = Math.min(radii[i], i === 1 ? l1 : l1 / 2, i === pts.length - 2 ? l2 : l2 / 2);
+    const a = [q[0] - ((q[0] - p[0]) / l1) * r, q[1] - ((q[1] - p[1]) / l1) * r], b = [q[0] + ((n[0] - q[0]) / l2) * r, q[1] + ((n[1] - q[1]) / l2) * r];
+    d += ` L${f(a)} Q${f(q)} ${f(b)}`;
+  }
+  return d + ` L${f(pts[pts.length - 1])}`;
 }
 
 // A group label's popup, in the chart's own tooltip dress, set beside the group (above, below or to a side,
@@ -502,139 +755,31 @@ function gemStrip(n, top) {
     }));
 }
 
-// ---------- routing round boxes ----------
-// A forward link whose plain curve would pass behind other boxes is routed instead: it runs straight through
-// each column it crosses, in the free lane nearest to where it is heading, and changes lane in the open gaps
-// between columns. Worked in flow coordinates: p along the flow, c across it (left to right: p = x, c = y).
-const ROUTE_M = 12; // clearance from a box
-const ROUTE_GAP = 9; // two routed lines never share a lane: they keep this far apart in each column
-let usedLanes = new Map(); // column key -> lanes taken, reset on each render
-function routeAround(na, nb, s, c1, c2, e) {
-  const V = graph.vertical;
-  // a link running against the flow is routed the same way, in a mirrored frame (p counted backwards)
-  const dir = (V ? e[1] - s[1] : e[0] - s[0]) < 0 ? -1 : 1;
-  const P = (pt) => (V ? { p: pt[1] * dir, c: pt[0] } : { p: pt[0] * dir, c: pt[1] });
-  const XY = (p, c) => (V ? [c, p * dir] : [p * dir, c]);
-  const span = (a, b) => (dir > 0 ? [a, b] : [-b, -a]);
-  const skip = new Set([na.id, nb.id, na.host, nb.host].filter(Boolean));
-  const frame = (x, y, w, h) => { const [p0, p1] = V ? span(y, y + h) : span(x, x + w); return V ? { p0, p1, c0: x, c1: x + w } : { p0, p1, c0: y, c1: y + h }; };
-  const boxes = graph.nodes.filter((n) => !n.host && !skip.has(n.id)).map((n) => frame(n.x, n.y, n.w, n.h));
-  const rings = showRings ? graph.rings.map((g) => frame(g.x, g.y, g.w, g.h)) : [];
-  const S = P(s), E = P(e);
-  // does the plain curve touch a box?
-  const hits = (pt) => boxes.some((b) => pt.p > b.p0 - 2 && pt.p < b.p1 + 2 && pt.c > b.c0 - 2 && pt.c < b.c1 + 2);
-  let blocked = false;
-  for (let i = 1; i < 40 && !blocked; i++) {
-    const t = i / 40, u = 1 - t;
-    const x = u * u * u * s[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * e[0];
-    const y = u * u * u * s[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * e[1];
-    blocked = hits(P([x, y]));
-  }
-  if (!blocked) return null;
-  // the columns strictly between the two ends, each with the boxes in it
-  const cols = [];
-  for (const b of boxes) {
-    if (b.p0 < S.p + 1 || b.p1 > E.p - 1) continue;
-    const col = cols.find((k) => Math.abs(k.p0 - b.p0) < 4);
-    if (col) { col.p1 = Math.max(col.p1, b.p1); col.boxes.push(b); } else cols.push({ p0: b.p0, p1: b.p1, boxes: [b] });
-  }
-  cols.sort((a, b) => a.p0 - b.p0);
-  const pts = [S];
-  let c = S.c;
-  for (const col of cols) {
-    // a lane never runs along a group ring's border either, where it would read as part of the ring
-    const edges = rings.filter((r) => r.p0 < col.p1 && r.p1 > col.p0).flatMap((r) => [r.c0, r.c1]);
-    const key = Math.round(Math.min(col.p0 * dir, col.p1 * dir));
-    const taken = usedLanes.get(key) || [];
-    const free = (v) => col.boxes.every((b) => v < b.c0 - ROUTE_M || v > b.c1 + ROUTE_M) && edges.every((x) => Math.abs(v - x) > 9) && taken.every((x) => Math.abs(v - x) >= ROUTE_GAP);
-    const cand = [c, E.c, ...col.boxes.flatMap((b) => [b.c0 - ROUTE_M - 4, b.c1 + ROUTE_M + 4]), ...edges.flatMap((x) => [x - 14, x + 14]), ...taken.flatMap((x) => [x - ROUTE_GAP, x + ROUTE_GAP, x - 2 * ROUTE_GAP, x + 2 * ROUTE_GAP])].filter(free);
-    const next = cand.sort((a, b) => (Math.abs(a - c) + Math.abs(a - E.c) * 0.5) - (Math.abs(b - c) + Math.abs(b - E.c) * 0.5))[0] ?? c;
-    pts.push({ p: col.p0 - 6, c: next }, { p: col.p1 + 6, c: next });
-    usedLanes.set(key, [...taken, next]);
-    c = next;
-  }
-  pts.push(E);
-  // straight where the lane holds, an S-bend in the gap where it changes; tight bends are fine
-  let d = `M${XY(S.p, S.c).join(' ')}`;
-  for (let i = 1; i < pts.length; i++) {
-    const a = pts[i - 1], b = pts[i];
-    if (Math.abs(a.c - b.c) < 0.5) { d += ` L${XY(b.p, b.c).join(' ')}`; continue; }
-    const k = Math.max(14, (b.p - a.p) * 0.5);
-    d += ` C${XY(a.p + k, a.c).join(' ')}, ${XY(b.p - k, b.c).join(' ')}, ${XY(b.p, b.c).join(' ')}`;
-  }
-  // the label sits on the longest straight run, or midway along the route
-  let best = null;
-  for (let i = 1; i < pts.length; i++) {
-    const a = pts[i - 1], b = pts[i];
-    if (Math.abs(a.c - b.c) < 0.5 && (!best || b.p - a.p > best.len)) best = { len: b.p - a.p, p: (a.p + b.p) / 2, c: a.c };
-  }
-  const m = best && best.len > 60 ? best : { p: (pts[Math.floor(pts.length / 2) - 1].p + pts[Math.floor(pts.length / 2)].p) / 2, c: (pts[Math.floor(pts.length / 2) - 1].c + pts[Math.floor(pts.length / 2)].c) / 2 };
-  const [mx, my] = XY(m.p, m.c);
-  return { d, mx, my, routed: true };
-}
-
-// top down: leave from the bottom edge, arrive on the top edge
-function edgeDown(na, nb) {
-  const a = endBox(na), b = endBox(nb);
-  const ia = na.host || na.id, ib = nb.host || nb.id; // top down a card inside a compound uses the compound's sides
-  const ax = a.x + a.w / 2, bx = b.x + b.w / 2;
-  let x1, y1, x2, y2, c1, c2;
-  if (b.y >= a.y + a.h - 1) {
-    x1 = port('s', ia, 'B', ax, a.x, a.x + a.w, bx); y1 = a.y + a.h;
-    x2 = port('e', ib, 'T', bx, b.x, b.x + b.w, ax); y2 = b.y;
-    const dy = Math.max(40, (y2 - y1) * 0.5);
-    c1 = [x1, y1 + dy]; c2 = [x2, y2 - dy];
-    const rt = routeAround(na, nb, [x1, y1], c1, c2, [x2, y2]);
-    if (rt) return rt;
-  } else if (Math.abs(b.y - a.y) < H) { // same row: loop out below
-    x1 = port('s', ia, 'B', ax, a.x, a.x + a.w, bx); y1 = a.y + a.h;
-    x2 = port('e', ib, 'B', bx, b.x, b.x + b.w, ax); y2 = b.y + b.h;
-    const bulge = 44 + Math.abs(x2 - x1) * 0.12;
-    c1 = [x1, y1 + bulge]; c2 = [x2, y2 + bulge];
-  } else { // backwards: leave the top, come up into the bottom, routed round any boxes in the way
-    x1 = port('s', ia, 'T', ax, a.x, a.x + a.w, bx); y1 = a.y;
-    x2 = port('e', ib, 'B', bx, b.x, b.x + b.w, ax); y2 = b.y + b.h;
-    const dy = Math.max(40, (y1 - y2) * 0.5);
-    c1 = [x1, y1 - dy]; c2 = [x2, y2 + dy];
-    const rt = routeAround(na, nb, [x1, y1], c1, c2, [x2, y2]);
-    if (rt) return rt;
-  }
-  return mid(x1, y1, c1, c2, x2, y2);
-}
-
-function edgeAcross(na, nb) {
-  const a = endBox(na), b = endBox(nb);
-  const ay = a.y + a.h / 2, by = b.y + b.h / 2;
-  let x1, y1, x2, y2, c1, c2;
-  if (b.x >= a.x + a.w - 1) {
-    x1 = a.x + a.w; y1 = port('s', na.id, 'R', ay, a.y, a.y + a.h, by);
-    x2 = b.x; y2 = port('e', nb.id, 'L', by, b.y, b.y + b.h, ay);
-    const dx = Math.max(50, (x2 - x1) * 0.5);
-    c1 = [x1 + dx, y1]; c2 = [x2 - dx, y2];
-    const rt = routeAround(na, nb, [x1, y1], c1, c2, [x2, y2]);
-    if (rt) return rt;
-  } else if (Math.abs(b.x - a.x) < W / 2) { // same column: loop out to the right
-    x1 = a.x + a.w; y1 = port('s', na.id, 'R', ay, a.y, a.y + a.h, by);
-    x2 = b.x + b.w; y2 = port('e', nb.id, 'R', by, b.y, b.y + b.h, ay);
-    const bulge = 54 + Math.abs(y2 - y1) * 0.12;
-    c1 = [x1 + bulge, y1]; c2 = [x2 + bulge, y2];
-  } else { // backwards: leave the left side, come into the right side, routed round any boxes in the way
-    x1 = a.x; y1 = port('s', na.id, 'L', ay, a.y, a.y + a.h, by);
-    x2 = b.x + b.w; y2 = port('e', nb.id, 'R', by, b.y, b.y + b.h, ay);
-    const dx = Math.max(50, (x1 - x2) * 0.5);
-    c1 = [x1 - dx, y1]; c2 = [x2 + dx, y2];
-    const rt = routeAround(na, nb, [x1, y1], c1, c2, [x2, y2]);
-    if (rt) return rt;
-  }
-  return mid(x1, y1, c1, c2, x2, y2);
-}
-
 // ---------- link labels ----------
 // Labels sit in their own layer above every line, so no line runs over one. Each tries points along its own
 // line, middle first, and takes the first spot clear of boxes (drawn above the lines, so they would hide it),
-// of labels already placed, and of group ring borders. A label too wide for the gaps wraps onto two lines.
+// of labels already placed, and of group ring borders. A long label is split over two lines (three if very long),
+// balanced at the spaces; a short one splits only when it will not fit on one line.
 // If nothing is clear it takes the spot that covers least.
-const TAG_H = 20, TAG_H2 = 32, TAG_PAD = 9;
+const TAG_H = 20, TAG_LINE = 12, TAG_PAD = 9, TAG_LONG = 18; // TAG_LONG: longer labels (in letters) prefer to split
+// the words split over n lines at the spaces, as evenly as can be (the longest line as short as it can be)
+function splitLabel(words, n) {
+  const sp = [...words.matchAll(/ /g)].map((m) => m.index);
+  if (n < 2 || sp.length < n - 1) return null;
+  let best = null;
+  const pick = (from, cuts) => {
+    if (cuts.length === n - 1) {
+      const at = [-1, ...cuts, words.length];
+      const lines = at.slice(1).map((e, k) => words.slice(at[k] + 1, e));
+      const worst = Math.max(...lines.map((l) => l.length));
+      if (!best || worst < best.worst) best = { worst, lines };
+      return;
+    }
+    for (let k = from; k < sp.length; k++) pick(k + 1, [...cuts, sp[k]]);
+  };
+  pick(0, []);
+  return best.lines;
+}
 // where a group's name plate sits, in chart space (an estimate: the plate is drawn later)
 const ringPlate = (r) => ({ x0: r.x + 12, y0: r.y - 15, x1: r.x + 20 + Math.min(r.w - 32, 34 + r.label.length * 9), y1: r.y + 14 });
 
@@ -674,18 +819,20 @@ function placeLabels(tagged) {
     layer.appendChild(el);
     const text = el.querySelector('text'), rect = el.querySelector('rect'), lab = el.querySelector('.edge-label');
     const setLines = (lines) => {
-      text.innerHTML = lines.map((l, k) => `<tspan x="0" dy="${k ? 12 : lines.length > 1 ? -2 : 4}">${esc(l)}</tspan>`).join('');
+      text.innerHTML = lines.map((l, k) => `<tspan x="0" dy="${k ? TAG_LINE : 4 - (TAG_LINE / 2) * (lines.length - 1)}">${esc(l)}</tspan>`).join('');
       // measured when the chart is on screen; estimated when it is drawn while another view is showing
       const w = Math.max(...[...text.querySelectorAll('tspan')].map((s, k) => s.getComputedTextLength() || lines[k].length * 6.1)) + TAG_PAD * 2;
-      const h = lines.length > 1 ? TAG_H2 : TAG_H;
+      const h = TAG_H + TAG_LINE * (lines.length - 1);
       rect.setAttribute('x', -w / 2); rect.setAttribute('y', -h / 2); rect.setAttribute('width', w); rect.setAttribute('height', h);
       rect.setAttribute('rx', lines.length > 1 ? 8 : 10);
       return { w, h };
     };
-    // one line, or two split at the space nearest the middle
-    const sp = [...words.matchAll(/ /g)].map((m) => m.index).sort((a, b) => Math.abs(a - words.length / 2) - Math.abs(b - words.length / 2))[0];
-    const shapes = [[words]];
-    if (sp !== undefined) shapes.push([words.slice(0, sp), words.slice(sp + 1)]);
+    // a long label: split first (into three if two lines would still be long), one line only as a last resort;
+    // a short one: one line first, two if it will not fit
+    const long = words.length > TAG_LONG;
+    const two = splitLabel(words, 2), three = words.length > TAG_LONG * 2 ? splitLabel(words, 3) : null;
+    const shapes = (long ? [three, two, [words]] : [[words], two]).filter(Boolean);
+    const split = (lines) => (long ? lines.length === 1 : lines.length > 1); // the shape that costs a little extra
     const L = path.getTotalLength();
     let best = null;
     for (const lines of shapes) {
@@ -693,7 +840,7 @@ function placeLabels(tagged) {
       for (const f of T) {
         const p = path.getPointAtLength(L * f);
         const r = { x0: p.x - w / 2, y0: p.y - h / 2, x1: p.x + w / 2, y1: p.y + h / 2 };
-        const c = cost(r) + Math.abs(f - 0.5) * 20 + (lines.length > 1 ? 15 : 0);
+        const c = cost(r) + Math.abs(f - 0.5) * 20 + (split(lines) ? 15 : 0);
         if (!best || c < best.c) best = { c, lines, r, p };
         if (c < 25) break;
       }
@@ -864,7 +1011,10 @@ function drawFlowNotes(an, labelRects) {
   $$('.edge-line', edgesEl).forEach((p) => { const L = p.getTotalLength(), n = Math.ceil(L / 6); for (let i = 0; i <= n; i++) wires.push(p.getPointAtLength(L * i / n)); });
   // where a note's cards are on screen, so its tip can keep off them
   const cardRects = (ids) => ids.map((id) => nodesEl.querySelector(`.fnode[data-id="${CSS.escape(id)}"]`)?.getBoundingClientRect()).filter((b) => b && b.width);
-  const area = drawNotes(nodesEl, notes, graph, { boxes, labels, points, frames, wires }, {
+  // where every link meets its boxes, so a crayon head lands clear of them by the same spacing the links keep
+  const ports = [];
+  $$('.edge-line', edgesEl).forEach((p) => { ports.push(p.getPointAtLength(0), p.getPointAtLength(p.getTotalLength())); });
+  const area = drawNotes(nodesEl, notes, graph, { boxes, labels, points, frames, wires, ports, step: { base: PORT_STEP, grow: PORT_GROW, edge: PORT_EDGE } }, {
     enter: (note, el) => { if (pinnedNote()) return; paint({ ids: note.targets, note: note.id }); showNoteTip(note, el, cardRects(note.targets)); },
     leave: () => { if (pinnedNote()) return; hideNoteTip(); paint(); },
     click: (note, el) => {
@@ -893,6 +1043,42 @@ function shapedLayout(src, vertical, grants) {
   return g;
 }
 
+// Every link routed: first a pass to see which links share a side of a box, then each its own point there, then
+// every link's lanes, settled together (ports nudged, bends given their depths). Returns the plans by edge, and
+// over: how much more room the bends in each crowded stretch of gap would need.
+function routeAll() {
+  const drawn = graph.edges.filter((e) => !e.internal);
+  portRec = []; portMap = null; usedLanes = [];
+  drawn.forEach((e) => edgeGeometry(graph.byId.get(e.from), graph.byId.get(e.to), e));
+  portMap = assignPorts(portRec); portRec = null;
+  // lanes are reserved at the ports first: every link's straight run out of its port and into its arrowhead is
+  // taken before any lane is chosen, so no other link is routed along it
+  usedLanes = [];
+  const seed = [];
+  for (const e of drawn) {
+    const r = edgeGeometry(graph.byId.get(e.from), graph.byId.get(e.to), e);
+    if (!r.legs) continue;
+    const L = r.legs, n = L.length - 1, k = `${e.from}>${e.to}`;
+    const lane = (pa, pb, c) => seed.push({ a0: Math.min(pa * r.dir, pb * r.dir), a1: Math.max(pa * r.dir, pb * r.dir), c, k });
+    lane(r.S.p, L[1].p0, r.S.c); lane(L[n - 1].p1, r.E.p, r.E.c);
+  }
+  usedLanes = seed.slice();
+  const plans = new Map(drawn.map((e) => [e, edgeGeometry(graph.byId.get(e.from), graph.byId.get(e.to), e)]));
+  plans.over = settleRoutes([...plans.values()]);
+  window.__loomRoutes = plans; // for tools/linelab: the plans behind the lines on screen
+  return plans;
+}
+// The extra width each column gap wants, from the crowded stretches settleRoutes found (each at an along-flow position).
+function gapWants(over) {
+  const want = [];
+  const spans = graph.layerSpan || [];
+  for (const o of over) {
+    const l = spans.findIndex((s, i) => i + 1 < spans.length && o.at >= s[1] - 1 && o.at <= spans[i + 1][0] + 1);
+    if (l >= 0) want[l] = Math.max(want[l] || 0, (gapExtra[l] || 0) + Math.ceil(o.need));
+  }
+  return want;
+}
+
 // The description itself lives in the Reading strip above every view (reading.js).
 // While another view is showing, a redraw waits until the Flow view opens (it is the costliest thing on the page).
 let stale = false;
@@ -909,7 +1095,18 @@ function render() {
   const grants = grantLinks(an.nodes);
   grantSig = grantKey(grants);
   hideNoteTip(); hideRingTip();
-  graph = shapedLayout(showNotes ? { ...an, nodes: (an.nodes || []).filter((n) => n?.type !== 'gap') } : an, dir === 'tb', grants);
+  const src = showNotes ? { ...an, nodes: (an.nodes || []).filter((n) => n?.type !== 'gap') } : an;
+  // lay out, route every link, and where a gap between columns is too narrow for the bends that share it, widen
+  // that gap and do it again (a few rounds at most)
+  gapExtra = [];
+  let plans;
+  for (let round = 0; ; round++) {
+    graph = shapedLayout(src, dir === 'tb', grants);
+    plans = routeAll();
+    const want = gapWants(plans.over);
+    if (round >= 4 || !want.some((v, l) => v > (gapExtra[l] || 0) - 1)) break;
+    want.forEach((v, l) => { gapExtra[l] = Math.max(gapExtra[l] || 0, v); });
+  }
   graph.grants = grants;
   // which item each skill card comes from (for the details panel)
   graph.grantedFrom = new Map([...graph.grantOf].map(([id, g]) => [id, [g]]));
@@ -919,25 +1116,19 @@ function render() {
   const defs = Object.entries(EDGES).map(([k, v]) => `<marker id="arr-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.500 9 5 1 8.500Z" fill="${v.color}"/></marker>`).join('');
   // a ring is a pane of glass: a tinted rim, a bright edge just inside it that fades down the pane, and a sheen across the top
   const glass = '<linearGradient id="ring-edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".35" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".14"/></linearGradient>' +
-    '<linearGradient id="ring-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset=".22" stop-color="#fff" stop-opacity="0"/></linearGradient>';
+    '<linearGradient id="ring-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".056"/><stop offset=".22" stop-color="#fff" stop-opacity="0"/></linearGradient>';
   let svg = `<defs>${defs}${glass}</defs>`;
   if (showRings) for (const r of graph.rings) {
     const box = (c, i = 0) => `<rect class="${c}" x="${r.x + i}" y="${r.y + i}" width="${r.w - 2 * i}" height="${r.h - 2 * i}" rx="${18 - i}"/>`;
     svg += `<g class="ring${r.auto ? ' auto' : ''}" data-group="${esc(r.id)}" style="--g:${esc(r.color)}">${box('ring-glow')}${box('ring-line')}${box('ring-sheen')}${box('ring-shine', 2.5)}</g>`;
   }
-  // first pass: which links share a side of a box; then hand each its own point and draw for real
-  const drawn = graph.edges.filter((e) => !e.internal);
-  portRec = []; portMap = null; usedLanes = new Map();
-  drawn.forEach((e) => edgeGeometry(graph.byId.get(e.from), graph.byId.get(e.to), e));
-  portMap = assignPorts(portRec); portRec = null;
-  usedLanes = new Map();
   const tagged = []; // edges with a label, placed once every line is drawn
   // every arrowhead goes on after every line, so no line (or its moving bands) ever runs over a head; each cap
   // is its own .edge group with the same ends, so it lights and dims with its link
   let caps = '';
   for (const e of graph.edges) {
     if (e.internal) continue;
-    const a = graph.byId.get(e.from), b = graph.byId.get(e.to), g = edgeGeometry(a, b, e), st = EDGES[e.kind];
+    const g = { d: drawRoute(plans.get(e)) }, st = EDGES[e.kind];
     if (e.label) tagged.push({ e, color: st.color, i: tagged.length });
     // a grant is a bronze chain laid over the edge, whether Loom drew the edge or the analysis did
     const chain = e.grant ? `<path class="edge-chain" d="${g.d}"><title>${esc(`${graph.byId.get(e.from).label} grants ${e.grant}`)}</title></path>` : '';
@@ -963,7 +1154,14 @@ function render() {
     const el = h('button', {
       class: `fnode type-${n.type} conf-${n.confidence || 'solid'}${n.subs ? ' has-subs' : ''}${sub ? ' is-sub' : ''}${gemsOf(n).length ? ' has-gems' : ''}`, dataset: { id: n.id },
       style: { left: `${n.x}px`, top: `${n.y}px`, width: `${n.w}px`, height: `${n.h}px`, '--c': t.color },
-      onclick: (ev) => { ev.stopPropagation(); selected = selected === n.id ? null : n.id; paint(); renderSide(); if (selected && (ev.detail === 0 || ev.pointerType === 'touch')) focusOn(selected); },
+      onclick: (ev) => {
+        ev.stopPropagation(); selected = selected === n.id ? null : n.id; paint(); renderSide(); if (selected && (ev.detail === 0 || ev.pointerType === 'touch')) focusOn(selected);
+        // a card opens the same pinned tip a gotcha does: what it is, and a box under it to ask Counsel about it
+        if (selected && !presenting()) pinCardTip(cardNote(n), ev.currentTarget, linkedRects(n.id), (text) => askAbout(n.id, text),
+          // shut with its close button or Escape, the card lets go too (a click elsewhere leaves that to what was clicked)
+          (how) => { if (how === 'close' && selected === n.id) { selected = null; paint(); renderSide(); } });
+        else unpinNoteTip();
+      },
       onmouseenter: () => paint(n.id), onmouseleave: () => paint(n.host || undefined),
     },
       h('span', { class: 'fnode-head' },
@@ -972,7 +1170,8 @@ function render() {
           h('span', { class: 'fnode-type' }, t.label, n.confidence === 'speculative' ? ' · unproven' : ''),
           h('span', { class: 'fnode-label' }, n.label || n.id),
           h('span', { class: 'fnode-sum' }, n.summary || ''))),
-      n.era && !sub ? h('span', { class: `fnode-era era-${n.era}` }, ERA[n.era] || n.era) : null,
+      // only the exception is tagged: a node that exists today and not in 1.0. "1.0" and "Both" said nothing.
+      n.era === 'pre' && !sub ? h('span', { class: 'fnode-era era-pre' }, ERA.pre) : null,
       gemStrip(n, sub ? SUB_H : H),
       // what the item grants, stacked inside it: a strip, then the skill's own card (drawn separately, over
       // this space, so it can be hovered and selected on its own)
@@ -1038,6 +1237,8 @@ function paint(hover) {
   if (fSet) graph.hostOf.forEach((host, id) => { if (fSet.has(host)) fSet.add(id); });
   const fGroup = typeof focus === 'string' && focus.startsWith('group:') ? graph.rings.find((r) => `group:${r.id}` === focus) : null;
   const inFocus = fGroup ? new Set(fGroup.members.map((n) => n.id)) : fSet;
+  // a skill card inside an item (a granted skill) belongs to its group too: it never greys out while its item is lit
+  if (fGroup) graph.hostOf.forEach((host, id) => { if (inFocus.has(host)) inFocus.add(id); });
   const near = new Set(inFocus || (focus ? [focus] : []));
   if (focus && !inFocus) graph.edges.forEach((e) => { if (e.from === focus) near.add(e.to); if (e.to === focus) near.add(e.from); });
   emit('flow-focus', inFocus ? [...inFocus] : focus ? [focus] : []);
@@ -1070,6 +1271,29 @@ function paint(hover) {
     el.classList.toggle('selected', selected === `group:${r.id}`);
     el.classList.toggle('dim', !r.members.some(eraMatch) || (!!focus && !(focusRing && focusRing.id === r.id) && !r.members.some((n) => near.has(n.id))));
   });
+}
+
+// Where the cards linked to a card are on screen: they light up with it, so its tip keeps off them where it can.
+const linkedRects = (id) => [...new Set(graph.edges.flatMap((e) => (e.from === id ? [e.to] : e.to === id ? [e.from] : [])))]
+  .map((o) => nodesEl.querySelector(`.fnode[data-id="${CSS.escape(o)}"]`)?.getBoundingClientRect()).filter((b) => b && b.width);
+// A card as the pinned tip shows it: its type, era and confidence as chips, then what the details panel says of it.
+function cardNote(n) {
+  const t = TYPES[n.type], names = (ids) => [...new Set(ids)].map((id) => graph.byId.get(id)?.label || id).join(' · ');
+  const live = graph.edges.filter((e) => !e.internal);
+  const detail = [].concat(n.detail || []).map((l) => String(l).trim()).filter(Boolean);
+  const rows = [
+    ['', n.summary],
+    ...(graph.grants || []).filter((g) => g.item.id === n.id).map((g) => ['Grants skill', `${g.grant.skill}${g.grant.level ? ` (level ${g.grant.level})` : ''}`]),
+    ...(graph.grantedFrom?.get(n.id) || []).map((g) => ['Granted by', g.entry.name]),
+    ['Supported by', gemsOf(n).join(', ')],
+    ...itemsForNode(n).map((g) => [g.planned ? 'Planned for' : 'Worn in', `${SLOT_LABEL.get(g.slot) || g.slot}${g.note ? ` · ${g.note}` : ''}`]),
+    ...detail.map((l, i) => [i ? '' : 'Detail', l]),
+    ['Fed by', names(live.filter((e) => e.to === n.id && e.kind !== 'conflicts').map((e) => e.from))],
+    ['Feeds', names(live.filter((e) => e.from === n.id && e.kind !== 'conflicts').map((e) => e.to))],
+    ['Conflicts with', names(live.filter((e) => e.kind === 'conflicts' && (e.from === n.id || e.to === n.id)).map((e) => (e.from === n.id ? e.to : e.from)))],
+  ].filter(([, v]) => v);
+  return { id: `node:${n.id}`, kind: 'card', title: n.label || n.id, color: t.color, rows,
+    chips: [t.label, n.era === 'pre' ? ERA.pre : '', n.confidence && n.confidence !== 'solid' ? (n.confidence === 'speculative' ? 'unproven' : n.confidence) : ''].filter(Boolean) };
 }
 
 const tipLines = (lines) => (lines || []).map((l) => `<div class="tip-line">${esc(l)}</div>`).join('');

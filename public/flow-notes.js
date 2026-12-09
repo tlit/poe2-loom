@@ -12,6 +12,18 @@ const MIN_ARROW = 80; // a note sits at least this far from each card it points 
 // A loose end whose status says it is settled ("safe", "cleared", "resolved", "used") needs no crayon.
 export { settled };
 
+// What Counsel found when asked about it, last in the card.
+const found = (x) => (x?.resolution?.summary ? [['Counsel found', x.resolution.summary]] : []);
+
+// One loose end (kind gotcha, gap or untapped; i its place in the reading's list) as the card its note shows:
+// the same card wherever it opens, on the chart or from the Reading panel's Ask Counsel.
+export function looseNote(kind, i, x) {
+  const base = { id: `${kind}:${i}`, kind, title: x.title, status: x.status };
+  if (kind === 'gotcha') return { ...base, severity: x.severity, rows: [['Why', x.why], ['Confirm', forPlayer(x.confirm)], ['If it goes wrong', forPlayer(x.workaround)], ['Knock-on', x.knockOn], ...found(x)].filter(([, t]) => t) };
+  if (kind === 'untapped') return { ...base, severity: x.value, rows: [['', x.detail], ...(Array.isArray(x.ideas) ? x.ideas : []).slice(0, 4).map((t, k) => [k ? '' : 'Ways to spend it', t]), ...found(x)].filter(([, t]) => t) };
+  return { ...base, severity: x.severity, status: undefined, rows: [['', x.detail], ...found(x)].filter(([, t]) => t) };
+}
+
 // Every note the analysis holds, with what it points at.
 export function collectNotes(an, byId) {
   const nodes = [...byId.values()];
@@ -27,8 +39,6 @@ export function collectNotes(an, byId) {
   };
   const ids = (given, text) => [...new Set((given?.length ? given : find(text)).filter((id) => byId.has(id)))].slice(0, 3);
   const notes = [];
-  // what Counsel found when asked about it, last in the tip
-  const found = (x) => (x?.resolution?.summary ? [['Counsel found', x.resolution.summary]] : []);
   for (const n of an.nodes || []) {
     if (n?.type !== 'gap') continue;
     const near = (an.edges || []).flatMap((e) => (e.from === n.id ? [e.to] : e.to === n.id ? [e.from] : []));
@@ -51,28 +61,16 @@ export function collectNotes(an, byId) {
       same.targets = ids([...(g.nodes || []), ...same.targets], '');
       continue;
     }
-    notes.push({
-      id: `gap:${i}`, kind: 'gap', title: g.title, severity: g.severity,
-      rows: [['', g.detail], ...found(g)].filter(([, t]) => t),
-      targets: ids(g.nodes, `${g.title} ${g.detail || ''}`),
-    });
+    notes.push({ ...looseNote('gap', i, g), targets: ids(g.nodes, `${g.title} ${g.detail || ''}`) });
   }
   for (const [i, g] of (an.gotchas || []).entries()) {
     if (settled(g.status)) continue;
-    notes.push({
-      id: `gotcha:${i}`, kind: 'gotcha', title: g.title, severity: g.severity, status: g.status,
-      rows: [['Why', g.why], ['Confirm', forPlayer(g.confirm)], ['If it goes wrong', forPlayer(g.workaround)], ['Knock-on', g.knockOn], ...found(g)].filter(([, t]) => t),
-      targets: ids(g.nodes, `${g.title} ${g.why || ''} ${g.workaround || ''}`),
-    });
+    notes.push({ ...looseNote('gotcha', i, g), targets: ids(g.nodes, `${g.title} ${g.why || ''} ${g.workaround || ''}`) });
   }
   // what the build has but never spends, in gold: an opportunity, not a fault
   for (const [i, u] of (an.untapped || []).entries()) {
     if (settled(u.status)) continue;
-    notes.push({
-      id: `untapped:${i}`, kind: 'untapped', title: u.title, severity: u.value, status: u.status,
-      rows: [['', u.detail], ...(Array.isArray(u.ideas) ? u.ideas : []).slice(0, 4).map((t, k) => [k ? '' : 'Ways to spend it', t]), ...found(u)].filter(([, t]) => t),
-      targets: ids(u.nodes, `${u.title} ${u.detail || ''}`),
-    });
+    notes.push({ ...looseNote('untapped', i, u), targets: ids(u.nodes, `${u.title} ${u.detail || ''}`) });
   }
   return notes;
 }
@@ -99,11 +97,40 @@ const overlap = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0
 const inside = (p, r, m = 0) => p.x > r.x0 - m && p.x < r.x1 + m && p.y > r.y0 - m && p.y < r.y1 + m;
 
 // The middle of the side of box r that faces p, pushed out by gap: arrows arrive square on a side, not a corner.
+// Where heads already meet a box: the link lines' ends, then each crayon head as it is drawn. A new head keeps
+// clear of those on its side by the links' own spacing, which widens the more heads that side carries.
+let landed = [], spacing = { base: 14, grow: 6, edge: 12 };
+const HEAD_ROOM = 34;
+function spaced(along, lo, hi, taken) {
+  if (!taken.length) return along;
+  // a crayon head is ~30 wide with its wings, so it never sits nearer than HEAD_ROOM to another while the side has room
+  const n = taken.length + 1, step = Math.min(Math.max(HEAD_ROOM, spacing.base + spacing.grow * (n - 2)), (hi - lo - 2 * spacing.edge) / (n - 1));
+  const ok = (v) => v >= lo + spacing.edge && v <= hi - spacing.edge && taken.every((t) => Math.abs(v - t) >= step - 0.5);
+  if (ok(along)) return along;
+  // the nearest free spot either side of the heads already there; null if the side is full
+  const tries = taken.flatMap((t) => [t - step, t + step]).filter(ok).sort((a, b) => Math.abs(a - along) - Math.abs(b - along));
+  return tries[0] ?? null;
+}
+// The point on the side of r facing p. A side already full of heads hands over to the next side round, towards p,
+// so a head goes where there is room rather than squeezing in; if both are full it lands where it wanted.
 function attach(r, p, gap = 7) {
   const cx = (r.x0 + r.x1) / 2, cy = (r.y0 + r.y1) / 2, w = r.x1 - r.x0, h = r.y1 - r.y0;
   const dx = p.x - cx, dy = p.y - cy;
-  if (Math.abs(dx) / w > Math.abs(dy) / h) return { x: dx > 0 ? r.x1 + gap : r.x0 - gap, y: cy + Math.max(-h / 4, Math.min(h / 4, dy * 0.15)) };
-  return { x: cx + Math.max(-w / 4, Math.min(w / 4, dx * 0.15)), y: dy > 0 ? r.y1 + gap : r.y0 - gap };
+  const across = () => { // left or right side
+    const x = dx > 0 ? r.x1 : r.x0, on = landed.filter((q) => Math.abs(q.x - x) <= gap + 2 && q.y > r.y0 && q.y < r.y1).map((q) => q.y);
+    const want = cy + Math.max(-h / 4, Math.min(h / 4, dy * 0.15)), y = spaced(want, r.y0, r.y1, on);
+    return { x: dx > 0 ? x + gap : x - gap, y: y ?? want, full: y === null };
+  };
+  const down = () => { // top or bottom side
+    const y = dy > 0 ? r.y1 : r.y0, on = landed.filter((q) => Math.abs(q.y - y) <= gap + 2 && q.x > r.x0 && q.x < r.x1).map((q) => q.x);
+    const want = cx + Math.max(-w / 4, Math.min(w / 4, dx * 0.15)), x = spaced(want, r.x0, r.x1, on);
+    return { x: x ?? want, y: dy > 0 ? y + gap : y - gap, full: x === null };
+  };
+  const [first, next] = Math.abs(dx) / w > Math.abs(dy) / h ? [across, down] : [down, across];
+  const a = first();
+  if (!a.full) return a;
+  const b = next();
+  return b.full ? a : b;
 }
 const quad = (a, c, b, t) => ({ x: (1 - t) * (1 - t) * a.x + 2 * (1 - t) * t * c.x + t * t * b.x, y: (1 - t) * (1 - t) * a.y + 2 * (1 - t) * t * c.y + t * t * b.y });
 // A stroke is [from, control, to, head] (a quadratic), or [from, control, to, head, control2] (a cubic, for swooping branches).
@@ -528,6 +555,8 @@ export function drawNotes(layer, notes, graph, obstacles, handlers) {
   layer.insertBefore(svg, layer.firstChild); // first in the layer, so the arrows pass behind the boxes (still above the link lines)
   const boxRect = (n) => ({ x0: n.x, y0: n.y, x1: n.x + n.w, y1: n.y + n.h });
   const { boxes, labels, frames = [] } = obstacles;
+  landed = [...(obstacles.ports || [])];
+  if (obstacles.step) spacing = obstacles.step;
   const points = asGrid(obstacles.points || []), wires = asGrid(obstacles.wires || []);
   const placed = [];
   const B = graph.bounds;
@@ -611,6 +640,7 @@ export function drawNotes(layer, notes, graph, obstacles, handlers) {
           const k = c2 || c, ang = nrm ? Math.atan2(-nrm.y, -nrm.x) : Math.atan2(b.y - k.y, b.x - k.x);
           const wing = (s) => `${b.x - Math.cos(ang + s) * 15} ${b.y - Math.sin(ang + s) * 15}`;
           heads.push(`M${wing(-0.5)} L${b.x} ${b.y} L${wing(0.5)} `);
+          landed.push({ x: b.x, y: b.y }); // the next note's heads keep clear of this one
           last = null;
         }
         for (const p of [a, c, b, ...(c2 ? [c2] : [])]) area = { x0: Math.min(area.x0, p.x), y0: Math.min(area.y0, p.y), x1: Math.max(area.x1, p.x), y1: Math.max(area.y1, p.y) };
@@ -638,8 +668,10 @@ export function showNoteTip(note, el, avoid = []) {
   tip ||= Object.assign(document.createElement('div'), { className: 'fnote-tip no-codex' });
   if (!tip.isConnected) document.body.appendChild(tip);
   // (a note that can be pinned keeps room by its title for the close button, so pinning does not rewrap it)
-  tip.className = `fnote-tip no-codex kind-${note.kind}${LOOSE.test(note.id) ? ' pinnable' : ''}`;
-  const chips = [{ gotcha: '1.0 gotcha', untapped: 'Untapped' }[note.kind] || 'Gap', note.kind === 'untapped' && note.severity ? `${note.severity} value` : note.severity, note.status].filter(Boolean);
+  tip.className = `fnote-tip no-codex kind-${note.kind}${note.chips || LOOSE.test(note.id) ? ' pinnable' : ''}`;
+  tip.style.setProperty('--c', note.color || '');
+  // (a chart card brings its own chips: its type, era and confidence)
+  const chips = note.chips || [{ gotcha: '1.0 gotcha', untapped: 'Untapped' }[note.kind] || 'Gap', note.kind === 'untapped' && note.severity ? `${note.severity} value` : note.severity, note.status].filter(Boolean);
   tip.innerHTML = `<div class="fnote-tip-head"><b>${esc(note.title)}</b><div>${chips.map((c) => `<span>${esc(c)}</span>`).join('')}</div></div>` +
     note.rows.map(([k, t]) => `<div class="fnote-tip-row">${k ? `<em>${esc(k)}</em>` : ''}${esc(t)}</div>`).join('') +
     (LOOSE.test(note.id) ? '<div class="fnote-tip-hint">Click to pin and ask Counsel</div>' : '');
@@ -659,8 +691,8 @@ export function showNoteTip(note, el, avoid = []) {
   // ties go to the earliest spot, so a tip with nothing to dodge still sits to the right of its note
   let best = spots[0], least = cover(best);
   for (const s of spots.slice(1)) { const c = cover(s); if (c < least - 1) { best = s; least = c; } }
-  // nowhere is clear: try the four corners of the screen before settling
-  if (least > 0) for (const s of [fit(8, 8), fit(innerWidth, 8), fit(8, innerHeight), fit(innerWidth, innerHeight)]) { const c = cover(s); if (c < least - 1) { best = s; least = c; } }
+  // nowhere is clear: try the four corners of the screen before settling (a card's tip stays beside its card)
+  if (least > 0 && note.kind !== 'card') for (const s of [fit(8, 8), fit(innerWidth, 8), fit(8, innerHeight), fit(innerWidth, innerHeight)]) { const c = cover(s); if (c < least - 1) { best = s; least = c; } }
   tip.style.left = `${best[0]}px`; tip.style.top = `${best[1]}px`;
 }
 export function hideNoteTip() { if (tip && !pinned) tip.style.display = 'none'; }
@@ -671,6 +703,12 @@ export function hideNoteTip() { if (tip && !pinned) tip.style.display = 'none'; 
 export function pinNoteTip(note, el, avoid, ask, onClose) {
   const m = LOOSE.exec(note.id);
   if (!m) return false;
+  return pinTip(note, el, avoid, (text) => ask(m[1], +m[2], text), onClose);
+}
+// The same pinned tip for a card on the chart (a skill, an item, a mechanic): note is { id, kind: 'card', title,
+// chips, rows, color }. Its box needs words: ask(text) sends them to Counsel with the card as their subject.
+export const pinCardTip = (note, el, avoid, ask, onClose) => pinTip(note, el, avoid, ask, onClose, { must: true, hint: `Ask Counsel about ${note.title}…` });
+function pinTip(note, el, avoid, ask, onClose, { must = false, hint = 'Tell Counsel what you know, or what to look at. Optional.' } = {}) {
   unpinNoteTip();
   showNoteTip(note, el, avoid);
   tip.classList.add('pinned');
@@ -679,24 +717,25 @@ export function pinNoteTip(note, el, avoid, ask, onClose) {
   tip.append(close);
   const box = document.createElement('div');
   box.className = 'fnote-ask';
-  box.innerHTML = `<textarea rows="3" placeholder="Tell Counsel what you know, or what to look at. Optional."></textarea>
+  box.innerHTML = `<textarea rows="3" placeholder="${esc(hint)}"></textarea>
     <div class="fnote-ask-row"><span>Ctrl+Enter to send</span><button type="button" class="btn-gold small">Ask Counsel</button></div>`;
   tip.append(box);
   const text = box.querySelector('textarea'), go = box.querySelector('button');
   const send = async () => {
     if (go.disabled) return;
+    if (must && !text.value.trim()) { text.focus(); return; }
     go.disabled = true; go.textContent = 'Asking…';
-    if (await ask(m[1], +m[2], text.value.trim())) unpinNoteTip();
+    if (await ask(text.value.trim())) unpinNoteTip();
     else { go.disabled = false; go.textContent = 'Ask Counsel'; }
   };
   go.onclick = send;
-  close.onclick = () => unpinNoteTip();
+  close.onclick = () => unpinNoteTip('close');
   text.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); } });
   const away = (e) => { if (!tip.contains(e.target) && !el.contains(e.target)) unpinNoteTip(); };
-  const esc = (e) => { if (e.key === 'Escape') unpinNoteTip(); };
+  const onEsc = (e) => { if (e.key === 'Escape') unpinNoteTip('close'); };
   document.addEventListener('pointerdown', away, true);
-  document.addEventListener('keydown', esc);
-  pinned = { note, onClose, off: () => { document.removeEventListener('pointerdown', away, true); document.removeEventListener('keydown', esc); } };
+  document.addEventListener('keydown', onEsc);
+  pinned = { note, onClose, off: () => { document.removeEventListener('pointerdown', away, true); document.removeEventListener('keydown', onEsc); } };
   // the box grows the tip downwards; only where the screen runs out does it move up, by no more than it must
   // (and a tip taller than the screen scrolls)
   const b = tip.getBoundingClientRect();
@@ -706,11 +745,12 @@ export function pinNoteTip(note, el, avoid, ask, onClose) {
   text.focus({ preventScroll: true });
   return true;
 }
-export function unpinNoteTip() {
+// how: 'close' when the player shut it (the close button or Escape); onClose is told.
+export function unpinNoteTip(how) {
   if (!pinned) return;
   const { off, onClose } = pinned;
   pinned = null; off();
   tip.classList.remove('pinned');
   tip.style.display = 'none'; tip.style.maxHeight = '';
-  onClose?.();
+  onClose?.(how);
 }

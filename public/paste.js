@@ -21,9 +21,10 @@ async function copyImage(src) {
 
 // kind: 'analyse' | 'chat'. Resolves true when a reply was saved.
 // ask: { kind, index, note } to ask about one loose end; the server writes the message.
-export async function openPaste(kind, message = '', ask = null) {
+// about: the id of the Flow card the message is about, if it was written under that card's tip.
+export async function openPaste(kind, message = '', ask = null, about = null) {
   let data;
-  try { data = await api('/api/paste/prompt', { method: 'POST', body: { kind, message, resolve: ask } }); } catch (e) { toast(e.message, 'bad'); return false; }
+  try { data = await api('/api/paste/prompt', { method: 'POST', body: { kind, message, resolve: ask, about } }); } catch (e) { toast(e.message, 'bad'); return false; }
 
   dlg?.remove();
   const promptBox = h('textarea', { class: 'paste-prompt', readOnly: true, spellcheck: false, value: data.prompt });
@@ -39,7 +40,7 @@ export async function openPaste(kind, message = '', ask = null) {
     const submit = async () => {
       msg.className = 'dlg-msg'; msg.textContent = 'Reading the reply…';
       try {
-        const r = await api('/api/paste/reply', { method: 'POST', body: { kind, message, reply: replyBox.value, force, resolve: ask } });
+        const r = await api('/api/paste/reply', { method: 'POST', body: { kind, message, reply: replyBox.value, force, resolve: ask, about } });
         saved = true;
         if (kind === 'analyse' && r?.undo) toast('The reading is ready.', 'good', { label: 'Undo', run: async () => { try { await api('/api/analysis/undo', { method: 'POST' }); toast('The earlier reading is back.', 'good'); } catch (e) { toast(e.message, 'bad'); } } });
         else toast(kind === 'analyse' ? 'The reading is ready.' : 'Reply added to Counsel.', 'good');

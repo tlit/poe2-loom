@@ -11,6 +11,7 @@ function bubble(m, i) {
   const el = h('div', { class: `msg ${m.role}${m.error ? ' error' : ''}${m.resolve ? ' resolve' : ''}` });
   if (m.role === 'assistant' && m.tools?.length) el.append(h('div', { class: 'msg-tools' }, m.tools.slice(-6).map((t) => h('span', {}, t))));
   if (m.resolve) el.append(h('div', { class: 'msg-kind' }, `Resolve · ${KIND[m.resolve.kind] || m.resolve.kind}`));
+  if (m.about) el.append(h('div', { class: 'msg-kind' }, `About · ${m.about.label}`));
   el.append(h('div', { class: 'msg-body', html: md(m.text) }));
   if (m.proposal) el.append(proposalEl(m, i));
   return el;
@@ -52,6 +53,24 @@ export async function askCounsel(kind, index, note = '') {
   try {
     const r = await api('/api/resolve', { method: 'POST', body: { kind, index, note } });
     history.push({ role: 'user', text: r.display, resolve: { kind } });
+    render(); log.scrollTop = log.scrollHeight;
+    return true;
+  } catch (e) { toast(e.message, 'bad'); return false; }
+}
+
+// A question written under a card's pinned tip on the Flow chart: Counsel is told which card it is about.
+// Resolves true when sent.
+export async function askAbout(id, text) {
+  if (state.run) { toast('Counsel is busy. Try again when it has finished.', 'bad'); return false; }
+  if (document.body.classList.contains('no-counsel')) $('#btn-counsel')?.click();
+  if (state.agent?.agent === 'paste') {
+    const ok = await openPaste('chat', text, null, id);
+    if (ok) { await loadHistory(); log.scrollTop = log.scrollHeight; }
+    return ok;
+  }
+  try {
+    const r = await api('/api/chat', { method: 'POST', body: { message: text, about: id } });
+    history.push({ role: 'user', text, ...(r?.about ? { about: r.about } : {}) });
     render(); log.scrollTop = log.scrollHeight;
     return true;
   } catch (e) { toast(e.message, 'bad'); return false; }

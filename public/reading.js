@@ -7,6 +7,7 @@
 // Each loose end can be handed to Counsel to research and resolve; the player may add what they know first.
 import { state, on, emit, h, $, $$, settled } from './core.js';
 import { askCounsel } from './chat.js';
+import { looseNote, pinNoteTip, pinnedNote } from './flow-notes.js';
 
 const SEV = { wreck: 'Wreck', dent: 'Dent', rough: 'Rough', high: 'High', medium: 'Medium', low: 'Low' };
 const SEV_HELP = {
@@ -53,7 +54,13 @@ function itemEl(kind, x, i, sevKey) {
   const ids = Array.isArray(x.nodes) ? x.nodes : [];
   const lit = (on) => ids.length && emit('gear-hover', on ? ids : null);
   const res = x.resolution?.summary ? h('div', { class: 'gotcha-row resolution' }, h('span', { class: 'gotcha-k' }, 'Counsel found'), h('span', {}, x.resolution.summary)) : null;
-  const ask = h('button', { type: 'button', class: 'btn-mini ask-counsel', title: 'Ask Counsel to research this and propose a change. You choose whether it is applied.', onclick: (e) => { e.preventDefault(); e.stopPropagation(); askDialog(kind, i, x); } }, done ? 'Ask again' : 'Ask Counsel');
+  const ask = h('button', { type: 'button', class: 'btn-mini ask-counsel', title: 'Ask Counsel to research this and propose a change. You choose whether it is applied.', onclick: (e) => {
+    e.preventDefault(); e.stopPropagation();
+    // the same card as the note on the Flow chart, pinned beside this row, with the box to write to Counsel
+    if (pinnedNote()?.id === `${kind}:${i}`) return;
+    const btn = e.currentTarget;
+    pinNoteTip(looseNote(kind, i, x), btn, [btn.closest('summary')?.getBoundingClientRect()].filter(Boolean), askCounsel);
+  } }, done ? 'Ask again' : 'Ask Counsel');
   return h('details', { class: `gotcha loose-${kind} sev-${sev}${done ? ' settled' : ''}`, onmouseenter: () => lit(true), onmouseleave: () => lit(false), onfocusin: () => lit(true), onfocusout: () => lit(false) },
     h('summary', {},
       h('span', { class: 'gotcha-n' }, String(i + 1)),
@@ -63,27 +70,6 @@ function itemEl(kind, x, i, sevKey) {
       ask),
     ...rowsOf(kind, x).map(row),
     res);
-}
-
-// Before Counsel starts: what the player knows or wants it to look at.
-function askDialog(kind, index, x) {
-  const note = h('textarea', { class: 'ask-note', rows: 4, placeholder: 'Optional. Anything you know or want Counsel to look at, e.g. "I tested it in 0.5: the charm does fire" or "Look at Mageblood-style uniques first".' });
-  const busy = !!state.run;
-  const go = h('button', { type: 'button', class: 'btn-gold small', disabled: busy }, busy ? 'Counsel is busy' : 'Ask Counsel');
-  const dlg = h('dialog', { class: 'dlg ask-dlg' },
-    h('h3', {}, `Resolve: ${x.title}`),
-    h('p', { class: 'ask-lede' }, `Counsel researches this ${kind === 'untapped' ? 'untapped resource' : kind === 'gotcha' ? '1.0 gotcha' : 'gap'}, answers in the Counsel panel, and proposes a change to the reading. Nothing changes until you press Apply.`),
-    note,
-    h('div', { class: 'dlg-actions' },
-      h('button', { type: 'button', class: 'btn-mini', onclick: () => dlg.close() }, 'Cancel'),
-      go));
-  const send = async () => { if (go.disabled) return; go.disabled = true; if (await askCounsel(kind, index, note.value.trim())) dlg.close(); else go.disabled = false; };
-  go.onclick = send;
-  note.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); } });
-  dlg.addEventListener('close', () => dlg.remove());
-  document.body.append(dlg);
-  dlg.showModal();
-  note.focus();
 }
 
 function render() {
@@ -146,8 +132,8 @@ export function initReading() {
   $('#reading-title').onclick = () => pick('build');
   $('#reading-toggle').onclick = () => toggle();
   // folds away on a click anywhere else (a dialog opened from it, such as Ask Counsel, leaves it be) or Escape
-  document.addEventListener('pointerdown', (e) => { if (open && !e.target.closest('#reading, dialog')) toggle(false); }, true);
-  document.addEventListener('keydown', (e) => { if (open && e.key === 'Escape' && !document.querySelector('dialog[open]')) toggle(false); });
+  document.addEventListener('pointerdown', (e) => { if (open && !e.target.closest('#reading, dialog, .fnote-tip')) toggle(false); }, true);
+  document.addEventListener('keydown', (e) => { if (open && e.key === 'Escape' && !document.querySelector('dialog[open]') && !pinnedNote()) toggle(false); });
   on('analysis', render);
   on('run', (m) => { if (!m?.ev || m.ev.type === 'start' || m.ev.type === 'done' || m.ev.type === 'error') render(); });
   render();

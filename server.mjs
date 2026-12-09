@@ -9,9 +9,9 @@ import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { normaliseTree, parseTreeText, fetchText, pobTreeUrl, listPobVersions, summariseAllocation, slug } from './lib/tree.mjs';
-import { analysisPrompt, chatPrompt, pasteChatPrompt } from './lib/prompts.mjs';
+import { analysisPrompt, chatPrompt, pasteChatPrompt, aboutNode } from './lib/prompts.mjs';
 import { KINDS, itemOf, resolveDisplay, resolvePrompt, parseProposal, applyProposal } from './lib/loose-ends.mjs';
-import { AGENTS, available, resolveAgent, runAgent, stopChild } from './lib/agents.mjs';
+import { AGENTS, available, resolveAgent, runAgent, stopChild, signInStatus, openSignIn } from './lib/agents.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
@@ -152,6 +152,17 @@ function agentStatus() {
   return { choice: settings().agent, agent: currentAgent(), claude: !!have.claude, codex: !!have.codex, labels: AGENTS };
 }
 
+// Loom is no use without someone to do the thinking: the page holds everything back until the player has signed
+// in to Claude Code or Codex, or chosen copy-and-paste. "connected" says which of those the player confirmed.
+let signIn = null, signInAt = 0;
+async function connectStatus(fresh = false) {
+  if (fresh || !signIn || Date.now() - signInAt > 30000) { signIn = await signInStatus(); signInAt = Date.now(); }
+  const s = settings();
+  const ok = { claude: signIn.claude.signedIn, codex: signIn.codex.signedIn, paste: s.connected === 'paste' };
+  const agent = s.agent === 'auto' ? (ok.claude ? 'claude' : ok.codex ? 'codex' : null) : s.agent;
+  return { ...signIn, choice: s.agent, connected: s.connected || null, ready: !!agent && !!ok[agent], agent };
+}
+
 let run = null; // { kind, child, log, startedAt, stopped }
 function runEvent(kind, ev) {
   if (run && run.kind === kind) { run.log.push(ev); if (run.log.length > 300) run.log.shift(); }
@@ -190,7 +201,7 @@ const listTrees = () => fs.readdirSync(TREES).filter((f) => f.endsWith('.json'))
 }).filter(Boolean).sort((a, b) => String(a.importedAt).localeCompare(String(b.importedAt)));
 
 function chatTail(chat, n = 10) {
-  return chat.messages.slice(-n).map((m) => `${m.role === 'user' ? 'Player' : 'Claude'}: ${m.text.slice(0, 700)}`).join('\n');
+  return chat.messages.slice(-n).map((m) => `${m.role === 'user' ? 'Player' : 'Claude'}: ${m.about ? `[about the card "${m.about.label}"] ` : ''}${m.text.slice(0, 700)}`).join('\n');
 }
 
 // Image cards to attach for agents that cannot open files themselves: unread ones first, at most 12.
@@ -330,20 +341,23 @@ function resolveRequest(b, paste) {
   return { kind, title: String(item.title || ''), display: resolveDisplay(kind, item, note), prompt: resolvePrompt({ kind, item, note, analysis, paste }) };
 }
 
+const aboutTag = (a) => ({ id: a.id, label: a.label, type: a.type });
+
 const RESOLUTION_PREV = () => F.analysis.replace(/analysis\.json$/, 'resolution.prev.json');
 
+// opts.about: the Flow card the message was written under (aboutNode): the agent is told which, the thread tags it.
 // opts.resolve: { kind, index, title, prompt } for a resolve request: the thread shows the short message, the agent
 // gets the full prompt and no Edit or Write, and the reply's proposed change waits for the player.
 async function doChat(message, opts = {}) {
   const kind = 'chat';
   const chat = readJson(F.chat, { sessionId: null, messages: [] });
-  const rs = opts.resolve;
-  chat.messages.push({ role: 'user', text: message, ts: Date.now(), ...(rs ? { resolve: { kind: rs.kind, title: rs.title } } : {}) });
+  const rs = opts.resolve, about = opts.about;
+  chat.messages.push({ role: 'user', text: message, ts: Date.now(), ...(rs ? { resolve: { kind: rs.kind, title: rs.title } } : {}), ...(about ? { about: aboutTag(about) } : {}) });
   writeJson(F.chat, chat);
   runEvent(kind, { type: 'start', text: message });
   try {
     const variant = activeVariant();
-    const prompt = chatPrompt({ message: rs ? rs.prompt : message, board: readJson(F.board, DEFAULT_BOARD), analysis: readAnalysis(), trees: listTrees(), dataDir: path.relative(ROOT, variantDir(variant)) || 'data', variant, sharedDir: path.relative(ROOT, DATA) || 'data' });
+    const prompt = chatPrompt({ message: rs ? rs.prompt : about ? `${about.text}\n\n${message}` : message, board: readJson(F.board, DEFAULT_BOARD), analysis: readAnalysis(), trees: listTrees(), dataDir: path.relative(ROOT, variantDir(variant)) || 'data', variant, sharedDir: path.relative(ROOT, DATA) || 'data' });
     const agent = run.agent;
     const tools = rs ? RESOLVE_TOOLS : CHAT_TOOLS;
     // Codex has no tool allowlist: note the build's files, so a resolve run that edits them anyway is caught
@@ -472,10 +486,28 @@ async function route(req, res) {
     return send(res, 200, { ok: true });
   }
   if (p === '/api/analysis' && m === 'GET') return send(res, 200, { analysis: readAnalysis(), readings: readJson(F.readings, {}) });
+  if (p === '/api/connect' && m === 'GET') return send(res, 200, await connectStatus(url.searchParams.has('fresh')));
+  if (p === '/api/connect/sign-in' && m === 'POST') {
+    const b = await jsonBody(req);
+    if (b.agent !== 'claude' && b.agent !== 'codex') return send(res, 400, { error: 'Unknown agent' });
+    signInAt = 0; // check again on the next look
+    return send(res, 200, openSignIn(b.agent));
+  }
+  if (p === '/api/connect' && m === 'POST') {
+    // the player picks how Loom thinks: a signed-in CLI, or copy-and-paste
+    const b = await jsonBody(req);
+    if (!['claude', 'codex', 'paste'].includes(b.agent)) return send(res, 400, { error: 'Unknown agent' });
+    const st = await connectStatus(true);
+    if (b.agent !== 'paste' && !st[b.agent].signedIn) return send(res, 409, { error: `${AGENTS[b.agent].label} is not signed in yet.` });
+    writeJson(F.settings, { ...settings(), agent: b.agent, connected: b.agent });
+    broadcast({ type: 'settings' });
+    return send(res, 200, { ...(await connectStatus()), status: agentStatus() });
+  }
   if (p === '/api/settings' && m === 'PUT') {
     const b = await jsonBody(req);
     if (!['auto', 'claude', 'codex', 'paste'].includes(b.agent)) return send(res, 400, { error: 'Unknown agent' });
-    writeJson(F.settings, { ...settings(), agent: b.agent });
+    // choosing copy-and-paste from Counsel's picker is choosing it as the way in, too
+    writeJson(F.settings, { ...settings(), agent: b.agent, ...(b.agent === 'paste' ? { connected: 'paste' } : {}) });
     broadcast({ type: 'settings' });
     return send(res, 200, agentStatus());
   }
@@ -483,7 +515,8 @@ async function route(req, res) {
     const b = await jsonBody(req);
     if (b.resolve) { let rq; try { rq = resolveRequest(b.resolve, true); } catch (e) { return send(res, 400, { error: e.message }); } return send(res, 200, { ...pastePrompt('chat', rq.prompt), display: rq.display }); }
     if (b.kind !== 'analyse' && !String(b.message || '').trim()) return send(res, 400, { error: 'Empty message' });
-    return send(res, 200, pastePrompt(b.kind === 'analyse' ? 'analyse' : 'chat', String(b.message || '').trim()));
+    const about = b.kind !== 'analyse' ? aboutNode(readAnalysis(), b.about) : null;
+    return send(res, 200, pastePrompt(b.kind === 'analyse' ? 'analyse' : 'chat', (about ? `${about.text}\n\n` : '') + String(b.message || '').trim()));
   }
   if (p === '/api/paste/reply' && m === 'POST') {
     const b = await jsonBody(req);
@@ -500,7 +533,8 @@ async function route(req, res) {
     const message = rq ? rq.display : String(b.message || '').trim();
     if (!message) return send(res, 400, { error: 'Empty message' });
     const chat = readJson(F.chat, { sessionId: null, messages: [] });
-    chat.messages.push({ role: 'user', text: message, ts: Date.now(), ...(rq ? { resolve: { kind: rq.kind, title: rq.title } } : {}) }, withProposal({ role: 'assistant', text: reply, ts: Date.now(), tools: [], agent: 'paste' }));
+    const about = rq ? null : aboutNode(readAnalysis(), b.about);
+    chat.messages.push({ role: 'user', text: message, ts: Date.now(), ...(rq ? { resolve: { kind: rq.kind, title: rq.title } } : {}), ...(about ? { about: aboutTag(about) } : {}) }, withProposal({ role: 'assistant', text: reply, ts: Date.now(), tools: [], agent: 'paste' }));
     writeJson(F.chat, chat);
     return send(res, 200, { ok: true });
   }
@@ -520,9 +554,10 @@ async function route(req, res) {
     if (run) return send(res, 409, { error: `Busy (${run.kind}).` });
     const agent = currentAgent();
     if (agent === 'paste') return send(res, 409, { error: 'Copy-and-paste mode: use the chat dialog.', paste: true });
+    const about = aboutNode(readAnalysis(), body.about);
     run = { kind: 'chat', agent, log: [], startedAt: Date.now() };
-    doChat(message.trim());
-    return send(res, 202, { ok: true });
+    doChat(message.trim(), { about });
+    return send(res, 202, { ok: true, ...(about ? { about: aboutTag(about) } : {}) });
   }
   if (p === '/api/resolve' && m === 'POST') {
     const b = await jsonBody(req);

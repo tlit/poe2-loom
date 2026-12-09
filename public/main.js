@@ -1,6 +1,7 @@
 // Boot: load state, wire the top bar, and listen for live events from the server.
 import { state, api, on, emit, h, $, $$, setView, saveBoard, toast, clientId, flushBoard } from './core.js';
 import { initBoard, renderBoard, focusCard } from './board.js';
+import { requireConnection } from './connect.js';
 import { initFlow } from './flow.js';
 import { initGear } from './gear.js';
 import { initTree } from './tree.js';
@@ -163,6 +164,8 @@ async function boot() {
   paintRun(); emit('run');
   connect();
   initCodex();
+  // nothing works without an AI to think: until one is signed in (or copy-and-paste chosen), the gate covers the page
+  requireConnection().then(loadAgent).catch((e) => toast(`Could not check the AI sign-in: ${e.message}`, 'bad'));
 }
 
 // Toggle buttons say whether they are on, tabs say which is showing, and the panels say whether they are open,
