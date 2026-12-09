@@ -1,10 +1,10 @@
-// The Scrapbook: one surface of screenshots and notes about the build. Each card carries its era as a tag
-// (zone 'pre' is today's game, 'one' is 1.0, with how sure the 1.0 card is), not as a place on the page.
+// The Scrapbook: one surface of screenshots and notes about the build. A card's zone still records its era for
+// Analyse ('pre' for cards from before 1.0, 'one' for 1.0), but no longer shows: what is added now is 1.0.
 import { state, api, saveBoard, on, emit, uid, h, $, $$, clamp, toast } from './core.js';
 
 const KINDS = ['auto', 'skill', 'support', 'gear', 'passive', 'mechanic', 'other'];
 const SOURCES = ['released', 'confirmed', 'leaked', 'rumour'];
-const NEW_ZONE = 'one'; // 1.0 is upon us: what is added now is 1.0 unless tagged Today
+const NEW_ZONE = 'one'; // 1.0 is here: what is added now is about 1.0
 const plane = $('#scrap-plane'), canvas = $('#scrap-canvas');
 const dragLayer = $('#drag-layer');
 const pointer = { x: 0, y: 0 };
@@ -26,9 +26,9 @@ function fitPlanes() {
   for (const el of plane.children) { w = Math.max(w, el.offsetLeft + el.offsetWidth); ht = Math.max(ht, el.offsetTop + el.offsetHeight); }
   plane.style.minWidth = `${w + 160}px`;
   plane.style.minHeight = `${ht + 200}px`;
-  const all = cards(), pre = all.filter((c) => c.zone === 'pre').length;
-  canvas.classList.toggle('empty', all.length === 0);
-  $('#scrap-count').textContent = all.length ? `${all.length} card${all.length === 1 ? '' : 's'}: ${pre} Today, ${all.length - pre} 1.0` : '';
+  const n = cards().length;
+  canvas.classList.toggle('empty', n === 0);
+  $('#scrap-count').textContent = n ? `${n} card${n === 1 ? '' : 's'}` : '';
 }
 
 // A board from the two-pane days kept today's cards on the left pane and 1.0's on the right, each placed in its own
@@ -82,12 +82,7 @@ function cardEl(card) {
     class: 'chip chip-kind', title: 'What this is. Click to change (auto lets Claude decide)',
     onclick: () => { card.kind = KINDS[(KINDS.indexOf(card.kind || 'auto') + 1) % KINDS.length]; replace(card); saveBoard(); },
   }, card.kind && card.kind !== 'auto' ? card.kind : reading?.type ? `${reading.type}` : 'auto');
-  // the era tag: which game the card is about. Click to switch
-  const era = h('button', {
-    class: `chip chip-era era-${card.zone === 'pre' ? 'pre' : 'one'}`, title: card.zone === 'pre' ? 'About the game today (pre-1.0). Click to mark it 1.0' : 'About 1.0. Click to mark it as today\'s game (pre-1.0)',
-    onclick: () => { card.zone = card.zone === 'pre' ? 'one' : 'pre'; if (card.zone === 'one' && !card.source) card.source = 'confirmed'; replace(card); saveBoard(); },
-  }, card.zone === 'pre' ? 'Today' : '1.0');
-  const bar = h('div', { class: 'card-bar' }, era, card.type === 'note' ? h('span', { class: 'chip chip-note' }, 'note') : kindChip);
+  const bar = h('div', { class: 'card-bar' }, card.type === 'note' ? h('span', { class: 'chip chip-note' }, 'note') : kindChip);
   if (card.zone === 'one') {
     bar.append(h('button', {
       class: `chip chip-src src-${card.source || 'confirmed'}`, title: 'How sure this is. Click to change',
@@ -218,8 +213,8 @@ function addNote(text = '') {
 }
 
 function tidy() {
-  // today's cards first, then 1.0's; within each, by kind with notes last
-  const order = (c) => (c.zone === 'pre' ? 0 : 1000) + (c.type === 'note' ? 99 : KINDS.indexOf(c.kind && c.kind !== 'auto' ? c.kind : readingOf(c)?.type || 'auto'));
+  // by kind, notes last
+  const order = (c) => (c.type === 'note' ? 99 : KINDS.indexOf(c.kind && c.kind !== 'auto' ? c.kind : readingOf(c)?.type || 'auto'));
   const list = cards().slice().sort((a, b) => order(a) - order(b) || a.y - b.y || a.x - b.x);
   if (!list.length) return;
   const colW = 264, gap = 18, pad = 24;

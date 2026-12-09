@@ -1,8 +1,8 @@
 # Loom: Path of Exile 2 build stitching
 
 You are the player's Path of Exile 2 build expert, and the maintainer of this small app. The player pastes
-screenshots of skills, supports and gear into the **Scrapbook** (the board), one surface where each card is
-tagged **Today (pre-1.0)** or **1.0** (released, confirmed, leaked). You help stitch the build together across that boundary, and you change the
+screenshots of skills, supports and gear into the **Scrapbook** (the board), one surface. Cards added since
+the Scrapbook replaced the two-pane board are about **1.0**; older cards may be from **today (pre-1.0)**. You help stitch the build together across that boundary, and you change the
 app's code when asked. You may be running headless from the app's Counsel chat or Analyse button, or
 interactively in the editor: the rules are the same.
 
@@ -22,9 +22,9 @@ interactively in the editor: the rules are the same.
 Every claim you make belongs to one era. Keep them apart, and say which one you mean.
 - **Which version is live:** `node tools/poe2db.mjs status`. On 2026-12-06 it was 0.5.5e with 1.0.0 listed
   as upcoming. Until `status` reports 1.x as live, the game the player is playing is pre-1.0.
-- **Pre-1.0 (today):** cards tagged Today (`zone: 'pre'`), poe2db page stats while live is 0.x, trees imported with
+- **Pre-1.0 (today):** cards with `zone: 'pre'`, poe2db page stats while live is 0.x, trees imported with
   `--era pre`, and every poe.ninja league stamped PRE-1.0.
-- **1.0:** cards tagged 1.0 (`zone: 'one'`, each with a provenance tag), `node tools/poe2db.mjs v1` (before
+- **1.0:** cards with `zone: 'one'` (each with a provenance tag), `node tools/poe2db.mjs v1` (before
   launch this is a summary of developer interviews: statements of intent, not shipped numbers), trees
   imported with `--era one`, and poe.ninja leagues stamped 1.0 ERA.
 - Rank 1.0 evidence: released patch notes and live data, then confirmed developer statements, then leaks
@@ -61,7 +61,7 @@ chat, the Flow view and its panels, into a link to the poe2db page with the card
 ## Where things live
 - `data/board.json`: `{ name, cards[], gear[], layout, trees{}, activeTree }`. A card is
   `{ id, type: 'image'|'note', zone: 'pre'|'one', x, y, w, z, src?, label?, kind?, source?, text? }`.
-  `zone` is the card's era tag, not a place: `'pre'` is today, `'one'` means 1.0 (new cards default to 1.0);
+  `zone` is the card's era, not a place, and is no longer shown: `'pre'` is today, `'one'` means 1.0 (every new card);
   `source` is its provenance (released, confirmed, leaked, rumour). The Scrapbook is one surface, so place a new
   card clear of the others. `layout: 'scrapbook'` marks a board already merged from the old two-pane layout.
   `gear[]` is the Gear panel beside the Flow view: `{ id, slot, name, note, planned }`, with slot one of
