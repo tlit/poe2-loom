@@ -57,6 +57,11 @@ p { margin: 0; }
   font: 600 19px var(--prose); color: var(--text); padding: 4px 2px;
 }
 .build-name:hover, .build-name:focus { border-bottom-color: var(--line-2); outline: none; }
+.variant-wrap { display: flex; align-items: center; gap: 6px; flex: none; }
+.variant-pick { background: #0f0d0a; border: 1px solid var(--line-2); border-radius: 3px; padding: 4px 8px; color: var(--muted); font-size: 12px; max-width: 230px; }
+.variant-pick:focus { outline: none; border-color: var(--gold-dim); }
+body.on-variant .variant-pick { color: var(--gold-hi); border-color: var(--gold-dim); }
+.dlg-actions .spacer { flex: 1; }
 .tabs { display: flex; gap: 2px; margin-left: 6px; }
 .tab {
   background: none; border: 0; padding: 19px 16px 17px; color: var(--muted);
@@ -473,3 +478,232 @@ a.codex-link:hover { text-decoration-style: solid; filter: brightness(1.25); }
 .flow-orient svg { width: 14px; height: 14px; transition: transform .2s; }
 .flow-orient:not(.on) svg { transform: rotate(-90deg) scaleX(-1); }
 .flow-orient.on { border-color: var(--gold-dim); color: var(--gold-hi); }
+
+/* Flow groups: a ring round nodes that serve one concept or mechanic */
+.flow-rings { display: inline-flex; align-items: center; gap: 6px; }
+.flow-rings svg { width: 14px; height: 14px; }
+.flow-rings.on { border-color: var(--gold-dim); color: var(--gold-hi); }
+.ring { transition: opacity .15s; }
+.ring-line { fill: color-mix(in srgb, var(--g) 5%, transparent); stroke: color-mix(in srgb, var(--g) 70%, #000); stroke-width: 1.4; stroke-dasharray: 10 5; }
+.ring-glow { fill: none; stroke: var(--g); stroke-width: 9; opacity: .06; }
+.ring.auto .ring-line { stroke-dasharray: 3 6; }
+.ring.lit .ring-line { stroke: var(--g); stroke-width: 2; fill: color-mix(in srgb, var(--g) 9%, transparent); }
+.ring.lit .ring-glow { opacity: .18; }
+.ring.dim { opacity: .25; }
+.fring-label {
+  position: absolute; z-index: 1; height: 22px; padding: 0 11px; border-radius: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font: 700 13.5px/20px var(--serif); letter-spacing: .1em; color: color-mix(in srgb, var(--g) 80%, #fff);
+  background: #0e0c0a; border: 1px solid color-mix(in srgb, var(--g) 60%, #000); cursor: pointer; transition: opacity .15s, box-shadow .15s;
+}
+.fring-label:hover, .fring-label.lit { box-shadow: 0 0 0 1px var(--g), 0 0 14px color-mix(in srgb, var(--g) 40%, transparent); }
+.fring-label.selected { box-shadow: 0 0 0 2px var(--g), 0 0 18px color-mix(in srgb, var(--g) 50%, transparent); }
+.fring-label.dim { opacity: .3; }
+.fring-auto { margin-left: 7px; font: 500 9px var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.side-item.group-item { border-left-color: var(--g); cursor: pointer; }
+.side-item.group-item:hover { background: color-mix(in srgb, var(--g) 8%, var(--panel-2)); }
+
+/* Gear panel: what the character wears, beside the Flow chart */
+.flow-gear { display: inline-flex; align-items: center; gap: 6px; }
+.flow-gear svg { width: 14px; height: 14px; }
+.flow-gear.on { border-color: var(--gold-dim); color: var(--gold-hi); }
+.gear-panel { width: 262px; flex: none; overflow: auto; border-right: 1px solid var(--line); background: var(--panel); padding: 14px 12px 20px; }
+.gear-panel[hidden] { display: none; }
+.gear-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+.gear-head h3 { font-size: 18px; letter-spacing: .12em; }
+.gear-count { font-size: 11px; color: var(--muted); }
+.gear-group { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 5px; font: 600 14px var(--serif); letter-spacing: .1em; color: var(--gold); }
+.gear-add { background: none; border: 1px solid var(--line-2); border-radius: 3px; padding: 1px 8px; font: 11px var(--ui); color: var(--muted); }
+.gear-add:hover { color: var(--gold-hi); border-color: var(--gold-dim); }
+.gear-row { position: relative; display: flex; gap: 9px; align-items: flex-start; padding: 6px 7px; margin-bottom: 4px; background: var(--panel-2); border: 1px solid var(--line); border-left: 2px solid #d98a45; border-radius: 2px; transition: box-shadow .12s, background .12s; }
+.gear-row.empty { border-left-color: var(--line-2); background: transparent; }
+.gear-row.planned { border-left-style: dashed; }
+.gear-row.unlinked:not(.empty) { border-left-color: var(--gold-dim); }
+.gear-row.lit { background: #241b10; box-shadow: 0 0 0 1px #d98a45, 0 0 16px rgba(217,138,69,.35); }
+.gear-icon { flex: none; width: 36px; height: 36px; padding: 0; display: grid; place-items: center; background: #0c0b09; border: 1px solid var(--line-2); border-radius: 3px; cursor: pointer; }
+.gear-row.empty .gear-icon, .gear-row.unlinked .gear-icon { cursor: default; }
+.gear-icon img { width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0 1px 2px #000); }
+.gear-glyph { font: 700 15px var(--serif); color: var(--line-2); }
+.gear-body { flex: 1; min-width: 0; }
+.gear-slot { display: flex; gap: 6px; align-items: center; font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.gear-plan { margin-left: auto; background: none; border: 1px solid var(--line-2); border-radius: 2px; padding: 0 5px; font: 9px var(--ui); letter-spacing: .1em; text-transform: uppercase; color: var(--good); }
+.gear-plan.on { color: #6fb6e8; border-style: dashed; }
+.gear-del { background: none; border: 0; padding: 0 2px; color: var(--muted); font-size: 14px; line-height: 1; }
+.gear-del:hover { color: var(--bad); }
+.gear-name, .gear-note { display: block; width: 100%; background: transparent; border: 0; border-bottom: 1px solid transparent; padding: 1px 0; outline: none; }
+.gear-name { font: 600 15.5px/1.25 var(--prose); color: #e8b77c; }
+.gear-row.empty .gear-name { color: var(--text); }
+.gear-name::placeholder { color: #4a4135; font-style: italic; }
+.gear-note { font-size: 11.5px; color: var(--muted); }
+.gear-note::placeholder { color: #4a4135; }
+.gear-name:focus, .gear-note:focus { border-bottom-color: var(--gold-dim); }
+.gear-sug { margin-bottom: 10px; padding: 8px; border: 1px dashed var(--line-2); border-radius: 3px; }
+.gear-sug-title { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+.gear-sug-item { display: flex; width: 100%; justify-content: space-between; gap: 8px; background: none; border: 0; padding: 3px 2px; text-align: left; font: 600 14px var(--prose); color: #e8b77c; }
+.gear-sug-item span { font: 10px var(--ui); color: var(--muted); letter-spacing: .08em; }
+.gear-sug-item:hover { color: var(--gold-hi); }
+.tip-worn { color: #e8b77c; }
+.gear-sug-item b { font: inherit; text-align: left; }
+.gear-sug-item span { flex: none; }
+/* empty slots stay one slim line, so the filled ones stand out */
+.gear-row.empty { padding: 3px 7px; margin-bottom: 3px; align-items: center; }
+.gear-row.empty .gear-icon { width: 24px; height: 24px; }
+.gear-row.empty .gear-glyph { font-size: 12px; }
+.gear-row.empty .gear-body { display: flex; align-items: baseline; gap: 8px; }
+.gear-row.empty .gear-slot { flex: none; width: 92px; white-space: nowrap; }
+.gear-row.empty .gear-name { font-size: 13.5px; }
+
+/* Gear: items the chart names, shown faintly in their slots until added */
+.gear-row.ghost { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; background: transparent; border-style: dashed; border-left: 2px dashed #d98a45; opacity: .62; }
+.gear-row.ghost:hover, .gear-row.ghost.lit { opacity: 1; background: #1d160e; }
+.gear-row.ghost .gear-body { display: block; }
+.gear-ghost-name { display: block; font: italic 600 15px/1.25 var(--prose); color: #e8b77c; }
+.gear-ghost-tag { margin-left: auto; font: 9px var(--ui); letter-spacing: .1em; color: var(--gold); }
+.gear-add-all { width: 100%; margin-bottom: 10px; padding: 5px 8px; background: #1d160e; border: 1px solid var(--gold-dim); border-radius: 3px; font: 600 13px var(--serif); letter-spacing: .08em; color: var(--gold-hi); }
+.gear-add-all:hover { background: #2a1f12; }
+
+/* Lit edges: a breathing halo, with beads of light travelling the way the edge flows */
+.edge.lit .edge-line { animation: edge-halo 1.8s ease-in-out infinite; }
+.edge.lit .edge-glow {
+  opacity: .55; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 1 26;
+  filter: blur(1.4px); animation: edge-beads 1.1s linear infinite;
+}
+@keyframes edge-halo {
+  0%, 100% { filter: drop-shadow(0 0 2px var(--ec)) drop-shadow(0 0 5px color-mix(in srgb, var(--ec) 45%, transparent)); }
+  50% { filter: drop-shadow(0 0 4px var(--ec)) drop-shadow(0 0 12px color-mix(in srgb, var(--ec) 65%, transparent)); }
+}
+@keyframes edge-beads { to { stroke-dashoffset: -27; } }
+@media (prefers-reduced-motion: reduce) {
+  .edge.lit .edge-line { animation: none; filter: drop-shadow(0 0 4px var(--ec)); }
+  .edge.lit .edge-glow { animation: none; stroke-dasharray: none; opacity: .3; }
+}
+
+/* Item-granted skills: a bronze chain over a grant edge, chips in the Gear panel */
+.edge-chain { fill: none; stroke: #e9b866; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 0.1 7; opacity: .85; filter: drop-shadow(0 0 2px rgba(233,184,102,.6)); pointer-events: stroke; }
+.edge.is-grant .edge-line { stroke-width: 1.4; }
+.edge.lit .edge-chain { stroke-width: 4; opacity: 1; animation: chain-run 1.4s linear infinite; }
+@keyframes chain-run { to { stroke-dashoffset: -7.1; } }
+.gear-grants { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
+.gear-grant { display: flex; align-items: center; gap: 5px; padding: 1px 6px 1px 2px; border: 1px solid #5a4526; border-radius: 10px; font-size: 11px; color: #e9b866; cursor: default; width: fit-content; max-width: 100%; }
+.gear-grant img { width: 16px; height: 16px; object-fit: contain; }
+.gear-grant em { color: var(--muted); font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gear-grant.unlinked { border-style: dashed; opacity: .7; }
+.gear-grant:hover { background: #241b10; border-color: #e9b866; }
+.gear-ghost-grant { display: block; font-size: 10.5px; color: #b08a4f; }
+.tip-grant { color: #e9b866; }
+@media (prefers-reduced-motion: reduce) { .edge.lit .edge-chain { animation: none; } }
+.gear-grant { border-radius: 7px; padding: 2px 7px 2px 3px; }
+.gear-grant img { flex: none; }
+.gear-grant-text { min-width: 0; line-height: 1.3; }
+.gear-grant em { white-space: normal; }
+
+
+/* Item art: the same dark glow as the Codex card's icon, in place of the coloured halo */
+.fnode-art:not(.kind-skill):not(.kind-support):not(.kind-mechanic), .fnode-pips img { filter: drop-shadow(0 2.4px 4.8px #000); }
+
+/* An item and the skills it grants, as one box: the item on top, each granted skill as its own card beneath */
+.fnode-head { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; align-self: stretch; }
+.fnode.has-subs { align-items: flex-start; }
+.fnode.has-subs .fnode-head { flex: none; width: 100%; height: 78px; align-self: auto; }
+.fnode.has-subs:hover { transform: none; }
+.fnode.has-subs::after { /* a recess the granted cards sit in */
+  content: ''; position: absolute; left: 4px; right: 4px; top: 78px; bottom: 4px; border-radius: 2px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.25)); box-shadow: inset 0 1px 0 #000, inset 0 0 10px rgba(0,0,0,.7);
+  border-top: 1px solid color-mix(in srgb, #e9b866 45%, transparent);
+}
+.fsub-strip {
+  position: absolute; left: 12px; right: 12px; height: 22px; z-index: 1; display: flex; align-items: center; gap: 0;
+  font: 600 10px/1 var(--serif); letter-spacing: .1em; color: #e9b866; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.fsub-key { font-family: system-ui, sans-serif; font-size: 9.5px; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; color: #9a7a48; margin-right: 6px; }
+.fsub-lvl { color: var(--muted); letter-spacing: .06em; font-weight: 400; }
+.fnode.is-sub { z-index: 1; border-left-width: 3px; box-shadow: 0 2px 6px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.04); }
+.fnode.is-sub:hover { transform: none; }
+.fnode.is-sub .fnode-label { font-size: 15.5px; }
+
+/* ---------- Refinement pass: quieter lines, gilt hairlines, finer type ---------- */
+:root {
+  --hair: linear-gradient(90deg, transparent, rgba(200,168,106,.38) 18%, rgba(236,217,166,.5) 50%, rgba(200,168,106,.38) 82%, transparent);
+  --hair-left: linear-gradient(90deg, rgba(200,168,106,.55), rgba(200,168,106,.18) 60%, transparent);
+}
+body { background: radial-gradient(1400px 800px at 30% -15%, #1c1711 0%, var(--bg) 62%) fixed; font-feature-settings: "kern", "liga"; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.reading-body, .flow-head p, .tip-sum { font-feature-settings: "onum", "kern", "liga"; }
+
+/* the top bar ends in a gilt hairline that fades at the edges, not a hard rule */
+#top { position: relative; border-bottom-color: #000; }
+#top::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--hair); pointer-events: none; }
+.tab { letter-spacing: .16em; transition: color .2s, text-shadow .2s; }
+.tab.on { border-bottom-color: transparent; position: relative; }
+.tab.on::after { /* a tapering underline with a small lozenge at its centre */
+  content: ''; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold-hi) 50%, var(--gold) 70%, transparent);
+}
+.tab.on::before { content: ''; position: absolute; left: 50%; bottom: -4px; width: 6px; height: 6px; margin-left: -3px; transform: rotate(45deg); background: var(--gold-hi); box-shadow: 0 0 8px rgba(236,217,166,.6); }
+
+/* section dividers: gilt hairlines instead of brown rules */
+.flow-head, .counsel-head { border-bottom: 0; position: relative; }
+.flow-head::after, .counsel-head::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 0; height: 1px; background: var(--hair); opacity: .7; }
+
+/* panel headings: wider small caps, a hairline that fades away to the right, a lozenge to lead it */
+.side-sec h3, .side-empty h3, .gear-head h3 { letter-spacing: .2em; font-weight: 600; }
+.side-sec h3 { border-bottom: 0; position: relative; padding-left: 14px; }
+.side-sec h3::before { content: ''; position: absolute; left: 1px; top: .5em; width: 5px; height: 5px; transform: rotate(45deg); border: 1px solid var(--gold); }
+.side-sec h3::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--hair-left); }
+.counsel-head h2, .flow-head h2 { letter-spacing: .16em; text-shadow: 0 1px 0 #000, 0 0 18px rgba(236,217,166,.12); }
+
+/* cards and rows: lighter frames, a faint lit top edge, a gentle lift on hover */
+.side-item, .gear-row {
+  border-color: rgba(67,55,31,.65);
+  background: linear-gradient(180deg, #1b1813, #16130f);
+  box-shadow: inset 0 1px 0 rgba(236,217,166,.04), 0 1px 2px rgba(0,0,0,.35);
+}
+.side-item { transition: border-color .15s, background .15s; }
+.side-item:hover { border-color: rgba(138,116,72,.7); }
+
+/* buttons: brushed bronze rather than flat brown */
+.btn-ghost, .btn-mini, .seg button {
+  background: linear-gradient(180deg, #221d16, #18150f); box-shadow: inset 0 1px 0 rgba(236,217,166,.06);
+  transition: border-color .15s, color .15s, background .15s;
+}
+.btn-ghost, .btn-mini { border-color: rgba(67,55,31,.9); }
+.seg { border-color: rgba(67,55,31,.9); box-shadow: 0 1px 2px rgba(0,0,0,.4); }
+.seg button.on { background: linear-gradient(180deg, #3a301e, #2a2216); color: var(--gold-hi); box-shadow: inset 0 1px 0 rgba(236,217,166,.12), inset 0 -1px 0 var(--gold-dim); }
+.btn-gold { box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 0 0 1px #000, 0 4px 14px rgba(200,168,106,.18); text-shadow: 0 1px 0 rgba(255,240,200,.35); }
+
+/* the Flow nodes: a fine lit top edge and a softer cast shadow */
+.fnode { box-shadow: 0 8px 20px rgba(0,0,0,.45), 0 1px 0 rgba(0,0,0,.6), inset 0 1px 0 rgba(236,217,166,.06); }
+.fnode-type { letter-spacing: .18em; }
+.fnode-label { letter-spacing: .05em; text-shadow: 0 1px 0 #000; }
+
+/* ring labels and the legend read as engraved plates */
+.fring-label { letter-spacing: .16em; }
+.flow-legend { background: linear-gradient(180deg, rgba(24,21,16,.92), rgba(13,12,10,.92)); border-color: rgba(67,55,31,.8); box-shadow: inset 0 1px 0 rgba(236,217,166,.05), 0 4px 14px rgba(0,0,0,.5); letter-spacing: .04em; }
+
+/* quieter scrollbars */
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: #2f281d; }
+*::-webkit-scrollbar-thumb:hover { background: #4d3f27; }
+
+/* Flow notes: gaps and gotchas in red crayon on the background, no box, with a hand-drawn arrow */
+.fnotes-svg { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+.fnote-arrow path { fill: none; stroke: #d9493a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: .9; filter: url(#crayon); transition: opacity .15s; }
+.fnote-arrow.kind-gotcha path { stroke: #e0603f; }
+.fnote {
+  position: absolute; z-index: 3; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: help;
+  font: 400 15.5px/20px "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive; color: #e04a3a; text-align: center;
+  white-space: nowrap; filter: url(#crayon); text-shadow: 0 0 1px rgba(224,74,58,.5); transition: opacity .15s, color .15s;
+}
+.fnote.kind-gotcha { color: #ee6a44; }
+.fnote.sev-wreck, .fnote.sev-high { font-weight: 700; }
+.fnote:hover { color: #ff7a5c; }
+.fnote.dim, .fnote-arrow.dim { opacity: .14; }
+.fnote-tip {
+  position: fixed; z-index: 60; display: none; max-width: 340px; padding: 10px 12px 11px; pointer-events: none;
+  background: linear-gradient(180deg, #1a1511, #0d0b09); border: 1px solid #6b3a2c; border-radius: 3px;
+  box-shadow: 0 0 0 1px #000, 0 10px 28px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,180,150,.06);
+  font-size: 12.5px; line-height: 1.45; color: var(--text);
+}
+.fnote-tip-head { margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid #3a2419; }
+.fnote-tip-head b { display: block; font: 700 15px/1.25 var(--serif); letter-spacing: .05em; color: #f08a6a; }
+.fnote-tip-head span { display: inline-block; margin: 4px 5px 0 0; padding: 0 6px; font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: #d9907a; border: 1px solid #5a3226; border-radius: 2px; }
+.fnote-tip-row { margin-top: 5px; }
+.fnote-tip-row em { display: block; font-style: normal; font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }

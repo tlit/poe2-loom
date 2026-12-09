@@ -1,7 +1,8 @@
 // Boot: load state, wire the top bar, and listen for live events from the server.
-import { state, api, on, emit, $, $$, setView, saveBoard, toast, clientId } from './core.js';
+import { state, api, on, emit, h, $, $$, setView, saveBoard, toast, clientId } from './core.js';
 import { initBoard, renderBoard, focusCard } from './board.js';
 import { initFlow } from './flow.js';
+import { initGear } from './gear.js';
 import { initTree } from './tree.js';
 import { initChat } from './chat.js';
 import { initRange } from './range.js';
@@ -14,6 +15,43 @@ async function loadAnalysis() {
   const r = await api('/api/analysis');
   state.analysis = r.analysis; state.readings = r.readings || {};
   emit('readings'); emit('analysis');
+}
+
+// Variants: branches of the build. The server broadcasts "variant" after any change and the page reloads.
+async function loadVariants() {
+  const v = await api('/api/variants');
+  state.variants = v;
+  const sel = $('#variant-pick');
+  sel.replaceChildren(...v.variants.map((x) => h('option', { value: x.id }, x.id === 'main' ? `${x.name} · main` : x.name)));
+  sel.value = v.active;
+  document.body.classList.toggle('on-variant', v.active !== 'main');
+}
+function initVariants() {
+  $('#variant-pick').onchange = async (e) => {
+    try { await api('/api/variants/switch', { method: 'POST', body: { id: e.target.value } }); }
+    catch (err) { toast(err.message, 'bad'); loadVariants(); }
+  };
+  $('#variant-branch').onclick = () => {
+    $('#branch-name').value = '';
+    $('#branch-delete').hidden = !state.variants || state.variants.active === 'main';
+    $('#dlg-branch').showModal();
+    $('#branch-name').focus();
+  };
+  $('#branch-cancel').onclick = () => $('#dlg-branch').close();
+  $('#branch-form').onsubmit = async (e) => {
+    e.preventDefault();
+    const name = $('#branch-name').value.trim();
+    if (!name) return toast('Name the variant first.');
+    try { await api('/api/variants', { method: 'POST', body: { name } }); $('#dlg-branch').close(); toast(`Branched into "${name}".`, 'good'); }
+    catch (err) { toast(err.message, 'bad'); }
+  };
+  $('#branch-delete').onclick = async () => {
+    const cur = state.variants?.variants.find((x) => x.id === state.variants.active);
+    if (!cur || cur.id === 'main') return;
+    if (!confirm(`Delete the variant "${cur.name}"? The main build is not touched.`)) return;
+    try { await api(`/api/variants/${cur.id}`, { method: 'DELETE' }); $('#dlg-branch').close(); }
+    catch (err) { toast(err.message, 'bad'); }
+  };
 }
 
 function paintRun() {
@@ -56,6 +94,7 @@ function connect() {
     else if (m.type === 'analysis') loadAnalysis();
     else if (m.type === 'trees') emit('trees-changed');
     else if (m.type === 'codex') loadCodex();
+    else if (m.type === 'variant') location.reload();
     else if (m.type === 'settings') loadAgent();
     else if (m.type === 'run') onRun(m);
   };
@@ -64,7 +103,7 @@ function connect() {
 async function loadAgent() { state.agent = (await api('/api/status')).agent; emit('agent'); }
 
 async function boot() {
-  initBoard(); initFlow(); initRange(); initReading();
+  initBoard(); initFlow(); initGear(); initRange(); initReading(); initVariants();
   on('focus-card', (id) => requestAnimationFrame(() => focusCard(id)));
   on('save-state', (s) => { const el = $('#save-state'); el.textContent = s === 'error' ? 'not saved' : s; el.dataset.s = s; });
 
@@ -74,6 +113,7 @@ async function boot() {
   if (localStorage.getItem('loom.counsel') === '0') document.body.classList.add('no-counsel');
   $('#build-name').addEventListener('input', (e) => { state.board.name = e.target.value; saveBoard(); });
 
+  try { await loadVariants(); } catch { /* older server without variants: the picker stays empty */ }
   await loadBoard();
   await loadAnalysis();
   const status = await api('/api/status');

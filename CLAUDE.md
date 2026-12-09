@@ -38,6 +38,12 @@ Every claim you make belongs to one era. Keep them apart, and say which one you 
 `node tools/poe2db.mjs snap "Name" ...` (list with `codex`). Loom turns every mention of a Codex name, in
 chat, the Flow view and its panels, into a link to the poe2db page with the card on hover.
 - Write Codex names exactly as in game ("Flame Breath", "Burgeon II"); in Loom do not add your own links.
+- An item card's "Grants Skill" line (The Hollow Mask: Wildwood's Gifts) makes the Flow view draw the skill
+  as its own card inside the item's box. A node named after the skill is used for that card; if there is
+  none, Loom builds one from the Codex. Keep three things apart: the item, the skill it grants, and what the
+  skill makes or does ("Ancient Blooms"). Never fold the skill into the item's node or into what it makes.
+  Make what it makes a separate node and give it an edge from the skill's node, not from the item. So
+  snapshot granted skills too.
 - Outside Loom (editor, terminal) write the first mention as a markdown link to the entry's `url`.
 - Before you mention a skill, support or unique that is not in the Codex, snapshot it. Use the
   `codex-snapshot` skill to sweep the whole build, and run `snap --all` once 1.0 is live.
@@ -59,17 +65,32 @@ asked to set the sandbox up from the build, read radii off the cards or poe2db (
 `board.range` in `data/board.json`; the page updates live.
 
 ## Where things live
-- `data/board.json`: `{ name, cards[], split, trees{}, activeTree }`. A card is
+- `data/board.json`: `{ name, cards[], gear[], split, trees{}, activeTree, range }`. A card is
   `{ id, type: 'image'|'note', zone: 'pre'|'one', x, y, w, z, src?, label?, kind?, source?, text? }`.
   `zone: 'one'` means 1.0; `source` is its provenance (released, confirmed, leaked, rumour).
+  `gear[]` is the Gear panel beside the Flow view: `{ id, slot, name, note, planned }`, with slot one of
+  weapon, offhand, weapon2, offhand2, helmet, body, gloves, boots, amulet, ring1, ring2, belt, flask1, flask2,
+  charm, jewel (charm and jewel can repeat). Items link to Flow nodes by name, so name gear nodes exactly as
+  the item.
 - `data/images/`: uploaded screenshots, named by content hash.
 - `data/readings.json`: cached transcription per image file `{ name, type, text }`.
-- `data/analysis.json`: what the Flow view draws. Schema is in `lib/prompts.mjs` (nodes, edges, keywords,
+- `data/analysis.json`: what the Flow view draws. Schema is in `lib/prompts.mjs` (nodes, edges, groups, keywords,
   avoid, gaps, changes, gotchas, next, questions). Editing this file updates the open page at once, so you can
   revise the chart directly when the player asks for a tweak. `verdict` is the build description shown in the
   Reading strip above every view (blank lines split paragraphs); `gotchas[]` are the unconfirmed 1.0 changes
   that would break the build, each with a workaround, shown on the strip's Gotchas tab. The long-form copy
-  is `data/gotchas-1.0.md`; keep the two in step.
+  is `data/gotchas-1.0.md`; keep the two in step. The Flow view writes every gap, unsettled gotcha and `gap`
+  node on the chart as a short red note with an arrow to its nodes, so give each gap and gotcha a short title
+  and `nodes: [ids]`.
+- **Conditions get links.** A node that only works on some damage, hits or sources (Sundered Armour: Physical
+  Hits; Ruby Charm: Fire damage from a Hit) gets an edge from or to every node that meets the condition, and
+  a `conflicts` edge to the big ones that do not. Take each source's damage type from its card. If no card
+  says, leave the link out and note that in the node's `detail`.
+- `data/variants/<id>/`: build variants, branched from the header's picker (`/api/variants`). Each holds its
+  own `board.json`, `analysis.json`, `chat.json` and `variant.json`; images, `readings.json`, the Codex, trees
+  and `settings.json` are shared. `settings.json` `variant` names the active one ("main" is `data/` itself).
+  The Counsel context line says which folder is active: while a variant is active, edit the files there and
+  leave the main build's alone.
 - `data/codex.json` and `data/codex-icons/`: the Codex (see above). Written by `tools/poe2db.mjs`; the page reloads it live.
 - `data/trees/*.json`: imported passive trees in the `loom-tree/1` shape (see `lib/tree.mjs`).
 - `data/chat.json`: the Counsel thread.
@@ -82,7 +103,7 @@ Zero-dependency Node server plus a no-build page.
   `AGENTS.md`), or none (copy-and-paste: a chat site gets a self-contained prompt and the player pastes the
   reply back). The choice is `data/settings.json` `{ agent: auto|claude|codex|paste }`. Prompts must work
   for all three: do not assume Claude-only tool names in them.
-- `public/`: `index.html`, `style.css`, `core.js` (state, bus, helpers), `board.js`, `flow.js`, `tree.js`,
+- `public/`: `index.html`, `style.css`, `core.js` (state, bus, helpers), `board.js`, `flow.js`, `gear.js` (the Gear panel), `tree.js`,
   `chat.js`, `range.js`, `codex.js` (auto-links and hover cards), `reading.js` (the description and gotchas
   strip), `paste.js` (copy-and-paste mode), `main.js`.
 - Saving any file in `public/` reloads the open page automatically. Changes to `server.mjs` or `lib/` need a

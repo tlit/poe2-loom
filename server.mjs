@@ -20,15 +20,25 @@ const TREES = path.join(DATA, 'trees');
 let PORT = Number(process.env.PORT || 4712);
 const APP = process.argv.includes('--app'); // standalone: own window, quits when it closes
 const BOOT = crypto.randomUUID();
-for (const d of [DATA, IMAGES, TREES]) fs.mkdirSync(d, { recursive: true });
+// Build variants: a branch of the build keeps its own board, analysis and Counsel thread under
+// data/variants/<id>/. Images, readings, the Codex, trees and settings are shared. "main" is data/ itself.
+const VARIANTS = path.join(DATA, 'variants');
+for (const d of [DATA, IMAGES, TREES, VARIANTS]) fs.mkdirSync(d, { recursive: true });
 
+const SETTINGS = path.join(DATA, 'settings.json');
+const readSettings = () => { try { return { agent: 'auto', variant: 'main', ...JSON.parse(fs.readFileSync(SETTINGS, 'utf8')) }; } catch { return { agent: 'auto', variant: 'main' }; } };
+const variantDir = (id) => (!id || id === 'main' ? DATA : path.join(VARIANTS, id));
+function activeVariant() {
+  const v = readSettings().variant;
+  return v && v !== 'main' && fs.existsSync(path.join(VARIANTS, v, 'board.json')) ? v : 'main';
+}
 const F = {
-  board: path.join(DATA, 'board.json'),
-  analysis: path.join(DATA, 'analysis.json'),
+  get board() { return path.join(variantDir(activeVariant()), 'board.json'); },
+  get analysis() { return path.join(variantDir(activeVariant()), 'analysis.json'); },
+  get chat() { return path.join(variantDir(activeVariant()), 'chat.json'); },
   readings: path.join(DATA, 'readings.json'),
-  chat: path.join(DATA, 'chat.json'),
   codex: path.join(DATA, 'codex.json'),
-  settings: path.join(DATA, 'settings.json'),
+  settings: SETTINGS,
 };
 const CODEX_ICONS = path.join(DATA, 'codex-icons');
 const DEFAULT_BOARD = { name: 'Untitled build', cards: [], split: 0.5, trees: {}, activeTree: null };
@@ -73,21 +83,57 @@ const debounced = new Map();
 const soon = (key, fn, ms = 150) => { clearTimeout(debounced.get(key)); debounced.set(key, setTimeout(fn, ms)); };
 
 fs.watch(PUBLIC, { recursive: true }, () => soon('reload', () => broadcast({ type: 'reload' })));
-fs.watch(DATA, (_, name) => {
+// Recursive, so edits inside the active variant's folder are seen too; only the active files matter.
+fs.watch(DATA, { recursive: true }, (_, name) => {
   if (!name || name.endsWith('.tmp')) return;
-  if (name === 'board.json') soon('board', () => {
+  const full = path.join(DATA, name);
+  if (full === F.board) soon('board', () => {
     try {
       const h = sha(fs.readFileSync(F.board, 'utf8'));
       if (h !== lastBoardHash) { lastBoardHash = h; broadcast({ type: 'board' }); } // edited outside the page
     } catch { /* mid-write */ }
   });
-  if (name === 'analysis.json' || name === 'readings.json') soon('analysis', () => broadcast({ type: 'analysis' }));
-  if (name === 'codex.json') soon('codex', () => broadcast({ type: 'codex' }), 400);
+  if (full === F.analysis || full === F.readings) soon('analysis', () => broadcast({ type: 'analysis' }));
+  if (full === F.codex) soon('codex', () => broadcast({ type: 'codex' }), 400);
 });
+
+// ---------- variants ----------
+function listVariants() {
+  const main = readJson(path.join(DATA, 'board.json'), DEFAULT_BOARD);
+  const out = [{ id: 'main', name: main.name || 'Untitled build', from: null, createdAt: null }];
+  for (const id of fs.readdirSync(VARIANTS).sort()) {
+    const dir = path.join(VARIANTS, id);
+    if (!fs.existsSync(path.join(dir, 'board.json'))) continue;
+    const meta = readJson(path.join(dir, 'variant.json'), {});
+    out.push({ id, name: readJson(path.join(dir, 'board.json'), {}).name || id, from: meta.from || 'main', createdAt: meta.createdAt || null });
+  }
+  return { active: activeVariant(), variants: out };
+}
+function setVariant(id) {
+  writeJson(F.settings, { ...readSettings(), variant: id });
+  lastBoardHash = fs.existsSync(F.board) ? sha(fs.readFileSync(F.board, 'utf8')) : '';
+  broadcast({ type: 'variant', active: activeVariant() });
+}
+// Copy the board, the reading and the Counsel thread (as text, not the agent session) into a new folder.
+function branchVariant(name, from) {
+  const src = variantDir(from);
+  const base = slug(name) === 'main' ? 'main-2' : slug(name) || 'variant';
+  let id = base, n = 2;
+  while (fs.existsSync(path.join(VARIANTS, id))) id = `${base}-${n++}`;
+  const dir = path.join(VARIANTS, id);
+  fs.mkdirSync(dir, { recursive: true });
+  writeJson(path.join(dir, 'board.json'), { ...DEFAULT_BOARD, ...readJson(path.join(src, 'board.json'), {}), name });
+  const analysis = readJson(path.join(src, 'analysis.json'), null);
+  if (analysis) writeJson(path.join(dir, 'analysis.json'), { ...analysis, branchedFrom: from || 'main', branchedAt: Date.now() });
+  const chat = readJson(path.join(src, 'chat.json'), { messages: [] });
+  writeJson(path.join(dir, 'chat.json'), { sessionId: null, sessionAgent: null, messages: chat.messages || [] });
+  writeJson(path.join(dir, 'variant.json'), { id, name, from: from || 'main', createdAt: Date.now() });
+  return id;
+}
 fs.watch(TREES, () => soon('trees', () => broadcast({ type: 'trees' }), 400));
 
 // ---------- the agent (Claude Code, Codex, or copy-and-paste) ----------
-const settings = () => ({ agent: 'auto', ...readJson(F.settings, {}) });
+const settings = readSettings;
 const currentAgent = () => resolveAgent(settings().agent);
 function agentStatus() {
   const have = available();
@@ -225,7 +271,8 @@ async function doChat(message) {
   writeJson(F.chat, chat);
   runEvent(kind, { type: 'start', text: message });
   try {
-    const prompt = chatPrompt({ message, board: readJson(F.board, DEFAULT_BOARD), analysis: readJson(F.analysis, null), trees: listTrees(), dataDir: path.relative(ROOT, DATA) || 'data' });
+    const variant = activeVariant();
+    const prompt = chatPrompt({ message, board: readJson(F.board, DEFAULT_BOARD), analysis: readJson(F.analysis, null), trees: listTrees(), dataDir: path.relative(ROOT, variantDir(variant)) || 'data', variant, sharedDir: path.relative(ROOT, DATA) || 'data' });
     const agent = run.agent;
     const earlier = chat.messages.length > 1 ? `Earlier in this conversation:\n${chatTail({ messages: chat.messages.slice(0, -1) })}\n\n` : '';
     // a saved session belongs to the agent that made it; switching agents starts fresh with the recent thread
@@ -285,7 +332,34 @@ async function route(req, res) {
     req.on('close', () => { clients.delete(res); idleCheck(); });
     return;
   }
-  if (p === '/api/status') return send(res, 200, { boot: BOOT, agent: agentStatus(), run: run ? { kind: run.kind, log: run.log, startedAt: run.startedAt } : null });
+  if (p === '/api/status') return send(res, 200, { boot: BOOT, agent: agentStatus(), variants: listVariants(), run: run ? { kind: run.kind, log: run.log, startedAt: run.startedAt } : null });
+
+  if (p === '/api/variants' && m === 'GET') return send(res, 200, listVariants());
+  if (p === '/api/variants' && m === 'POST') {
+    if (run) return send(res, 409, { error: `Busy (${run.kind}).` });
+    const b = await jsonBody(req);
+    const name = String(b.name || '').trim();
+    if (!name) return send(res, 400, { error: 'Name the variant first.' });
+    const from = b.from && b.from !== 'main' && fs.existsSync(path.join(VARIANTS, String(b.from), 'board.json')) ? String(b.from) : (b.from ? 'main' : activeVariant());
+    setVariant(branchVariant(name, from));
+    return send(res, 200, listVariants());
+  }
+  if (p === '/api/variants/switch' && m === 'POST') {
+    if (run) return send(res, 409, { error: `Busy (${run.kind}).` });
+    const { id } = await jsonBody(req);
+    if (id !== 'main' && !fs.existsSync(path.join(VARIANTS, String(id), 'board.json'))) return send(res, 404, { error: 'No such variant' });
+    setVariant(String(id));
+    return send(res, 200, listVariants());
+  }
+  const vm = p.match(/^\/api\/variants\/([a-z0-9-]+)$/);
+  if (vm && m === 'DELETE') {
+    if (vm[1] === 'main') return send(res, 400, { error: 'The main build cannot be deleted.' });
+    if (run) return send(res, 409, { error: `Busy (${run.kind}).` });
+    if (activeVariant() === vm[1]) setVariant('main');
+    fs.rmSync(path.join(VARIANTS, vm[1]), { recursive: true, force: true });
+    broadcast({ type: 'variant', active: activeVariant() });
+    return send(res, 200, listVariants());
+  }
 
   if (p === '/api/board' && m === 'GET') return send(res, 200, { ...DEFAULT_BOARD, ...readJson(F.board, {}) });
   if (p === '/api/board' && m === 'PUT') {

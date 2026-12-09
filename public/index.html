@@ -28,6 +28,11 @@
 
   <input id="build-name" class="build-name" spellcheck="false" placeholder="Name this build" aria-label="Build name">
 
+  <div class="variant-wrap" title="Variants: branches of the build that leave the original alone">
+    <select id="variant-pick" class="variant-pick" aria-label="Which variant of the build"></select>
+    <button id="variant-branch" class="btn-mini" title="Branch off a copy of this build to try an idea without touching it">Branch</button>
+  </div>
+
   <nav class="tabs" role="tablist">
     <button data-view="board" class="tab">Board</button>
     <button data-view="flow" class="tab">Flow</button>
@@ -104,6 +109,7 @@
 
     <!-- FLOW -->
     <section id="view-flow" class="view">
+      <aside id="gear-panel" class="gear-panel"></aside>
       <div class="flow-main">
         <div class="flow-head">
           <div class="flow-title-wrap">
@@ -116,6 +122,9 @@
               <button data-era="one">1.0</button>
             </div>
             <button class="btn-mini flow-orient" id="flow-orient"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h4v3H3zM9 10h4v3H9zM5 6v3h6v1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span id="flow-orient-label">Left to right</span></button>
+            <button class="btn-mini flow-gear" id="flow-gear"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2.5 3 4 1.5 7l2 1 .8-1.4V13.5h7.4V6.6l.8 1.4 2-1L13 4l-2-1.5H9.5a1.5 1.5 0 0 1-3 0Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Gear</span></button>
+            <button class="btn-mini flow-notes" id="flow-notes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 11.5c2-.6 3.2-2.6 4.6-4.4 1.2-1.6 2.7-3.3 5.6-3.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M10.2 1.9l2.6 1.4-1.6 2.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Notes</span></button>
+            <button class="btn-mini flow-rings" id="flow-rings"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 1.6"/><circle cx="5.5" cy="8" r="1.6" fill="currentColor"/><circle cx="10.5" cy="8" r="1.6" fill="currentColor"/></svg><span>Groups</span></button>
             <button class="btn-mini" id="flow-fit">Fit</button>
           </div>
         </div>
@@ -227,6 +236,20 @@
     <div class="dlg-actions">
       <button type="button" class="btn-mini" id="imp-cancel">Cancel</button>
       <button type="submit" class="btn-gold small" id="imp-go">Import</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-branch" class="dlg">
+  <form method="dialog" id="branch-form">
+    <h3>Branch this build</h3>
+    <p class="dlg-msg">A variant copies the board, the reading and the Counsel thread, then goes its own way. The original is left alone. Screenshots, the Codex and trees are shared.</p>
+    <label class="field"><span>Name the variant</span><input id="branch-name" placeholder="e.g. Int-stack Ember caster" autocomplete="off"></label>
+    <div class="dlg-actions">
+      <button type="button" class="btn-mini danger" id="branch-delete" hidden>Delete this variant</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn-mini" id="branch-cancel">Cancel</button>
+      <button type="submit" class="btn-gold small" id="branch-go">Branch</button>
     </div>
   </form>
 </dialog>

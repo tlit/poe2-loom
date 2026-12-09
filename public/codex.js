@@ -139,6 +139,44 @@ export async function loadCodex() {
   emit('codex-loaded');
 }
 
+// Every Codex entry, for pickers
+export const codexEntries = () => [...byName.values()];
+export const codexByName = (name) => byName.get(String(name || '').trim().toLowerCase()) || null;
+const cardLines = (e) => (e?.eras?.one || e?.eras?.pre)?.lines || [];
+
+// Skills an item grants, read off its card ("Grants Skill: Level 2 Wildwood's Gifts").
+export function grantsOf(e) {
+  return cardLines(e).map((l) => /^Grants Skill:\s*(?:Level\s+(\d+)\s+)?(.+?)\s*$/i.exec(l.t || '')).filter(Boolean)
+    .map((m) => ({ skill: m[2], level: m[1] ? Number(m[1]) : null, entry: codexByName(m[2]) }));
+}
+
+// Chart nodes a granted skill shows up as: nodes named after the skill, or nodes whose name its card
+// describes (Wildwood's Gifts' card is all about "Ancient Blooms"). Short or generic names are skipped.
+export function grantTargets(grant, nodes, itemNode) {
+  const skill = grant.skill.toLowerCase();
+  const text = cardLines(grant.entry).map((l) => l.t || '').join(' ').toLowerCase().replace(/\{\{|\}\}/g, '');
+  const stem = (s) => s.toLowerCase().replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim().replace(/s$/, '');
+  return nodes.filter((n) => {
+    if (!n?.label || n === itemNode || n.type === 'payoff' || n.type === 'gap') return false;
+    const l = n.label.toLowerCase();
+    if (l.includes(skill)) return true;
+    const st = stem(n.label);
+    return st.length >= 6 && st.includes(' ') && text.includes(st);
+  });
+}
+
+// Every item-to-skill grant in a chart: [{ item, entry, grant, targets }]
+export function grantLinks(nodes) {
+  const out = [];
+  for (const n of nodes || []) {
+    if (!n?.label) continue;
+    for (const e of codexIn(n.label).filter((x) => x.kind === 'unique' || x.kind === 'item')) {
+      for (const g of grantsOf(e)) out.push({ item: n, entry: e, grant: g, targets: grantTargets(g, nodes, n) });
+    }
+  }
+  return out;
+}
+
 // Codex entries named in a piece of text, in the order they appear (longest name wins where names overlap).
 export function codexIn(text) {
   if (!pattern || !text) return [];

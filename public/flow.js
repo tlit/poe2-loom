@@ -1,7 +1,13 @@
 // The Flow view: draws the analysis as a left-to-right chart of gems, gear and
 // passives feeding mechanics and payoffs, with item-tooltip style details.
 import { state, api, on, emit, h, $, $$, esc, clamp, setView, toast } from './core.js';
-import { codexIn } from './codex.js';
+import { codexIn, grantLinks } from './codex.js';
+import { itemsForNode, SLOTS } from './gear.js';
+import { collectNotes, drawNotes, showNoteTip, hideNoteTip } from './flow-notes.js';
+
+const SLOT_LABEL = new Map(SLOTS.map((s) => [s.id, s.label.replace(/s$/, '')]));
+let grantSig = '';
+const grantKey = (gs) => gs.map((g) => `${g.item.id}>${g.grant.skill}>${g.targets.map((t) => t.id).join(',')}`).join('|');
 
 const W = 236, H = 78, GX = 132, GY = 26;
 const TYPES = {
@@ -24,6 +30,8 @@ const EDGES = {
   sustains: { color: '#7fbf8a', label: 'sustains' },
   requires: { color: '#8b8172', label: 'requires', dash: '2 5' },
   conflicts: { color: '#d9503f', label: 'conflicts', dash: '7 5' },
+  // drawn by Loom, not the analysis: an item and the skill its card grants
+  grants: { color: '#e9b866', label: 'grants' },
 };
 const ERA = { pre: 'Today', one: '1.0', both: 'Both' };
 const TYPE_ORDER = ['gear', 'passive', 'ascendancy', 'support', 'skill', 'resource', 'mechanic', 'defence', 'gap', 'payoff'];
@@ -49,23 +57,98 @@ const view = { x: 40, y: 40, k: 1 };
 let graph = null, selected = null, era = 'all';
 // 'lr' = left to right, 'tb' = top to bottom (sources at the top, payoffs at the bottom)
 let dir = localStorage.getItem('loom.flow.dir') === 'tb' ? 'tb' : 'lr';
+// rings round grouped concepts; the layout keeps groups together either way
+let showRings = localStorage.getItem('loom.flow.rings') !== 'off';
+// gaps and gotchas as red crayon notes on the background (a gap node becomes one, instead of a box)
+let showNotes = localStorage.getItem('loom.flow.notes') !== 'off';
 
 // ---------- layout ----------
-function layout(an, vertical = false) {
-  const nodes = (an.nodes || []).filter((n) => n && n.id).map((n) => ({ ...n, type: TYPES[n.type] ? n.type : 'mechanic' }));
-  const byId = new Map(nodes.map((n) => [n.id, n]));
+// grants: [{ item, entry, grant, targets }] from codex.js grantLinks(). A granted skill is part of its item:
+// the first node it shows up as is drawn inside the item's box, underneath it, as its own card, and laid out
+// as one compound node with the item. A grant with no node in the chart gets a faint card there instead.
+// Other targets of the same grant keep a "grants" edge.
+const SUB_GAP = 22, SUB_H = H - 6, SUB_INSET = 8, SUB_PAD = 8;
+
+function layout(an, vertical = false, grants = []) {
+  const all = (an.nodes || []).filter((n) => n && n.id).map((n) => ({ ...n, type: TYPES[n.type] ? n.type : 'mechanic' }));
+  const byId = new Map(all.map((n) => [n.id, n]));
   const seen = new Set();
   const edges = (an.edges || []).filter((e) => {
     const key = `${e.from}>${e.to}`;
     if (!byId.has(e.from) || !byId.has(e.to) || e.from === e.to || seen.has(key)) return false;
     seen.add(key); return true;
-  }).map((e) => ({ ...e, kind: EDGES[e.kind] ? e.kind : 'enables' }));
+  }).map((e) => ({ ...e, kind: EDGES[e.kind] && e.kind !== 'grants' ? e.kind : 'enables' }));
+  // ---- compounds: an item hosts the skills it grants ----
+  // The skill itself goes inside the item, as its own card: the node named after it if the chart has one,
+  // otherwise a card Loom makes from the skill's Codex entry. What the skill makes or does (The Hollow Mask
+  // grants Wildwood's Gifts, which makes Ancient Blooms) stays a node of its own, fed by the skill's card.
+  const hostOf = new Map(); // node id inside a compound -> host (item) id
+  const subsOf = new Map(); // host id -> [{ node, grant, entry }]
+  const grantOf = new Map(); // skill card id -> the grant it stands for
+  const link = (from, to, skill) => {
+    const ex = edges.find((e) => (e.from === from && e.to === to) || (e.from === to && e.to === from));
+    if (ex) ex.grant = skill;
+    else edges.push({ from, to, kind: 'grants', label: '', grant: skill, derived: true });
+  };
+  for (const g of grants) {
+    const i = g.item.id, skill = g.grant.skill;
+    if (!byId.has(i) || hostOf.has(i)) continue;
+    const named = (t) => byId.has(t.id) && t.id !== i && !hostOf.has(t.id) && !subsOf.has(t.id) && byId.get(t.id).label.toLowerCase().includes(skill.toLowerCase());
+    let sk = byId.get(g.targets.find(named)?.id);
+    if (!sk) {
+      const lines = g.grant.entry?.eras?.one?.lines || g.grant.entry?.eras?.pre?.lines || [];
+      const text = (c) => lines.filter((l) => l.c === c && l.t).map((l) => l.t.replace(/\{\{|\}\}/g, ''));
+      const item = byId.get(i);
+      sk = {
+        id: `granted:${i}:${skill}`, type: 'skill', label: skill, derived: true, era: item.era, confidence: 'solid',
+        summary: text('desc')[0] || text('mod').slice(0, 2).join('; ') || `Granted by ${g.entry.name}`,
+        detail: text('mod'),
+      };
+      all.push(sk); byId.set(sk.id, sk);
+    }
+    hostOf.set(sk.id, i);
+    grantOf.set(sk.id, g);
+    (subsOf.get(i) || subsOf.set(i, []).get(i)).push({ node: sk, grant: g.grant, entry: g.entry });
+    link(i, sk.id, skill);
+    // what the skill makes hangs off the skill's card: an analysis edge from the item to it now starts at the skill
+    for (const t of g.targets) {
+      if (t.id === sk.id || !byId.has(t.id)) continue;
+      const ex = edges.find((e) => e.from === i && e.to === t.id);
+      if (ex && !edges.some((e) => e.from === sk.id && e.to === t.id)) { ex.from = sk.id; ex.grant = skill; }
+      else link(sk.id, t.id, skill);
+    }
+  }
+  const rep = (id) => hostOf.get(id) || id;
+  const nodes = all.filter((n) => !hostOf.has(n.id)); // what the layout places
+  for (const n of nodes) {
+    const k = subsOf.get(n.id)?.length || 0;
+    n.w = W; n.h = H + (k ? k * (SUB_GAP + SUB_H) + SUB_PAD : 0);
+    if (k) n.subs = subsOf.get(n.id);
+  }
+  // an edge inside a compound is not drawn: the box itself says they belong together
+  edges.forEach((e) => { if (rep(e.from) === rep(e.to)) e.internal = true; });
 
-  // layering ignores "conflicts" (they are tensions, not flow) and breaks cycles
-  const flow = edges.filter((e) => e.kind !== 'conflicts');
+  // layering ignores "conflicts" (they are tensions, not flow) and breaks cycles. Absorbed nodes count as their host.
+  // A compound is entered through its item and left through its skill cards. So when the item feeds something
+  // that feeds back into its own skill (Bijouborne → Ruby Charm → Cast on Charm Use), the item's link decides
+  // the order and the link into the skill card is the one that turns back: a short hook to the card's side.
+  const fseen = new Set(), fout = new Map();
+  const reaches = (from, to) => {
+    const stack = [from], seenR = new Set();
+    while (stack.length) { const x = stack.pop(); if (x === to) return true; if (seenR.has(x)) continue; seenR.add(x); stack.push(...(fout.get(x) || [])); }
+    return false;
+  };
+  const flow = [];
+  const live = edges.filter((e) => e.kind !== 'conflicts' && !e.internal);
+  for (const e of [...live.filter((x) => !hostOf.has(x.to)), ...live.filter((x) => hostOf.has(x.to))]) {
+    const a = rep(e.from), b = rep(e.to), k = `${a}>${b}`;
+    if (fseen.has(k)) continue;
+    if (hostOf.has(e.to) && reaches(b, a)) { e.hook = true; continue; } // into a skill card against the flow
+    fseen.add(k); flow.push([a, b]); (fout.get(a) || fout.set(a, []).get(a)).push(b);
+  }
   const outs = new Map(nodes.map((n) => [n.id, []]));
   const indeg = new Map(nodes.map((n) => [n.id, 0]));
-  flow.forEach((e) => { outs.get(e.from).push(e.to); indeg.set(e.to, indeg.get(e.to) + 1); });
+  flow.forEach(([a, b]) => { outs.get(a).push(b); indeg.set(b, indeg.get(b) + 1); });
   const dag = [], mark = new Map();
   const visit = (id) => {
     mark.set(id, 1);
@@ -99,8 +182,7 @@ function layout(an, vertical = false) {
 
   const neigh = new Map(nodes.map((n) => [n.id, [...pred.get(n.id), ...succ.get(n.id)]]));
   const pos = new Map();
-  const index = () => layers.forEach((L) => L.forEach((n, i) => pos.set(n.id, (i + 0.5) / L.length)));
-  index();
+  layers.forEach((L) => L.forEach((n, i) => pos.set(n.id, (i + 0.5) / L.length)));
   for (let it = 0; it < 8; it++) {
     const order = it % 2 ? [...layers].reverse() : layers;
     for (const L of order) {
@@ -110,47 +192,236 @@ function layout(an, vertical = false) {
     }
   }
 
-  // coordinates: stack each layer, then pull nodes towards their neighbours.
-  // Each pass re-sorts the layer by where its nodes want to be, so order and position never fight.
-  // p runs along the flow (one step per layer), c across it. Left to right: p = x, c = y. Top down: swapped.
-  const CROSS = vertical ? W : H, CGAP = vertical ? 30 : GY, PSTEP = vertical ? H + 92 : W + GX;
-  const STEP = CROSS + CGAP;
-  layers.forEach((L, li) => L.forEach((n, i) => { n.p = li * PSTEP; n.c = (i - (L.length - 1) / 2) * STEP; }));
-  for (let it = 0; it < 12; it++) {
-    for (const L of it % 2 ? [...layers].reverse() : layers) {
-      const want = new Map(L.map((n) => { const ns = neigh.get(n.id); return [n.id, ns.length ? ns.reduce((s, m) => s + byId.get(m).c, 0) / ns.length : n.c]; }));
-      L.sort((a, b) => want.get(a.id) - want.get(b.id));
-      // place in order with minimum spacing, then slide the whole run back so the average error is zero
-      const placed = [];
-      L.forEach((n, i) => { placed[i] = i ? Math.max(want.get(n.id), placed[i - 1] + STEP) : want.get(n.id); });
-      for (let i = L.length - 2; i >= 0; i--) { // let earlier nodes ride up towards crowded later ones
-        const slack = placed[i + 1] - STEP - placed[i];
-        const err = placed[i + 1] - want.get(L[i + 1].id);
-        if (err > 0 && slack >= 0) placed[i] -= Math.min(err / 2, Math.max(0, placed[i] - (i ? placed[i - 1] + STEP : -Infinity)));
-      }
-      const shift = placed.reduce((s, v, i) => s + (v - want.get(L[i].id)), 0) / (L.length || 1);
-      L.forEach((n, i) => { n.c = placed[i] - shift; });
-    }
+  // ---- groups: the analysis names them, or we find them. A member inside a compound counts as its host. ----
+  const groups = [];
+  const groupOf = new Map();
+  for (const g of resolveGroups(an, all, edges, byId)) {
+    const members = [];
+    for (const m of g.members) { const r = byId.get(rep(m.id)); if (!groupOf.has(r.id)) { groupOf.set(r.id, g); members.push(r); } }
+    if (members.length >= 2) groups.push({ ...g, members });
+    else members.forEach((m) => groupOf.delete(m.id));
   }
-  // pack separate sub-graphs together so unrelated chains do not drift apart
-  const comp = new Map();
-  nodes.forEach((n) => { if (comp.has(n.id)) return; const stack = [n.id]; comp.set(n.id, n.id); while (stack.length) { const c = stack.pop(); for (const m of neigh.get(c)) if (!comp.has(m)) { comp.set(m, n.id); stack.push(m); } } });
-  const groups = [...new Set(comp.values())].map((id) => nodes.filter((n) => comp.get(n.id) === id)).sort((a, b) => b.length - a.length);
-  let cursor = 0;
+  groups.forEach((g) => g.members.forEach((n) => groupOf.set(n.id, g)));
+
+  // coordinates. p runs along the flow (one column per layer), c across it. Left to right: p = x, c = y.
+  // Top down: swapped. Nodes differ in size (a compound is taller), so spacing is by each node's own size.
+  // Each group is laid out on its own as a block (its members keep their layers), then every block, and every
+  // ungrouped node as a block of one, is packed into the free space nearest the things it connects to. Blocks
+  // never overlap, so a ring drawn round a group holds only that group.
+  const CGAP = vertical ? 30 : GY, PGAP = vertical ? 92 : GX;
+  const PAD = RING_PAD, LBL = RING_LABEL;
+  const sz = (n) => (vertical ? n.w : n.h); // across the flow
+  const ln = (n) => (vertical ? n.h : n.w); // along it
+  // ring padding across the flow, and along it (the label sits on the top edge, which is "across" left to right
+  // and "along" top down)
+  const padC0 = vertical ? PAD : PAD + LBL, padC1 = PAD, padP0 = vertical ? PAD + LBL : PAD, padP1 = PAD;
+  const layerOf = (n) => layer.get(n.id);
+  const layerLen = layers.map((L) => Math.max(vertical ? H : W, ...L.map(ln)));
+  const P = [0];
+  layerLen.forEach((len, l) => { P[l + 1] = P[l] + len + PGAP; });
+
+  const blocks = [];
   for (const g of groups) {
-    const top = Math.min(...g.map((n) => n.c)), bottom = Math.max(...g.map((n) => n.c)) + CROSS;
-    g.forEach((n) => { n.c += cursor - top; });
-    cursor += bottom - top + CGAP * 2.2;
+    const byLayer = new Map();
+    g.members.forEach((n) => { const l = layerOf(n); (byLayer.get(l) || byLayer.set(l, []).get(l)).push(n); });
+    const span = (L) => L.reduce((s, n) => s + sz(n), 0) + CGAP * (L.length - 1);
+    const ext = Math.max(...[...byLayer.values()].map(span)); // cross extent of the block's contents
+    // start centred per column in barycentre order, then align with in-group neighbours, staying inside the block
+    byLayer.forEach((L) => {
+      L.sort((a, b) => pos.get(a.id) - pos.get(b.id));
+      let at = (ext - span(L)) / 2;
+      L.forEach((n) => { n.lc = at; at += sz(n) + CGAP; });
+    });
+    const inGroup = (n) => neigh.get(n.id).map((m) => byId.get(m)).filter((m) => groupOf.get(m.id) === g);
+    for (let it = 0; it < 10; it++) {
+      byLayer.forEach((L) => {
+        const want = new Map(L.map((n) => { const ns = inGroup(n); return [n.id, ns.length ? ns.reduce((s, m) => s + m.lc + sz(m) / 2, 0) / ns.length - sz(n) / 2 : n.lc]; }));
+        L.sort((a, b) => want.get(a.id) - want.get(b.id));
+        const placed = [];
+        L.forEach((n, i) => { placed[i] = i ? Math.max(want.get(n.id), placed[i - 1] + sz(L[i - 1]) + CGAP) : want.get(n.id); });
+        const shift = placed.reduce((s, v, i) => s + (v - want.get(L[i].id)), 0) / L.length;
+        // slide the run back by the average error, but keep it inside [0, ext]
+        const last = L.length - 1;
+        const s = clamp(shift, placed[last] + sz(L[last]) - ext, placed[0]);
+        L.forEach((n, i) => { n.lc = placed[i] - s; });
+      });
+    }
+    const ls = [...byLayer.keys()];
+    blocks.push({ group: g, members: g.members, l0: Math.min(...ls), l1: Math.max(...ls), h: ext + padC0 + padC1, off: padC0, ring: true });
   }
+  nodes.filter((n) => !groupOf.has(n.id)).forEach((n) => { n.lc = 0; blocks.push({ members: [n], l0: layerOf(n), l1: layerOf(n), h: sz(n), off: 0, ring: false }); });
+
+  // packing order: big groups first, then the busiest loose nodes, payoffs last so they settle beside what feeds them
+  const degree = (b) => b.members.reduce((s, n) => s + neigh.get(n.id).length, 0);
+  blocks.sort((a, b) => (b.ring - a.ring) || (a.members[0].type === 'payoff') - (b.members[0].type === 'payoff') || b.members.length - a.members.length || degree(b) - degree(a));
+  const placed = [];
+  const spanP = (b) => [P[b.l0] - (b.ring ? padP0 : 0), P[b.l1] + Math.max(...b.members.filter((n) => layerOf(n) === b.l1).map(ln)) + (b.ring ? padP1 : 0)];
+  const GAP = CGAP * 1.4;
+  const clash = (b, top) => {
+    const [p0, p1] = spanP(b);
+    return placed.some((o) => { const [q0, q1] = spanP(o); return p0 < q1 + 8 && q0 < p1 + 8 && top < o.top + o.h + GAP && o.top < top + b.h + GAP; });
+  };
+  const centre = (n) => n.top + n.lc + sz(n) / 2; // absolute cross centre of a placed node
+  for (const b of blocks) {
+    const ids = new Set(b.members.map((n) => n.id));
+    const outside = b.members.flatMap((n) => neigh.get(n.id)).filter((m) => !ids.has(m)).map((m) => byId.get(m)).filter((m) => m.top !== undefined);
+    // the block's own centre of mass, weighted towards the members with outside links
+    const anchor = outside.length ? outside.reduce((s, m) => s + centre(m), 0) / outside.length : null;
+    const selfMid = b.members.reduce((s, n) => s + b.off + n.lc + sz(n) / 2, 0) / b.members.length;
+    let top;
+    if (!placed.length) top = 0;
+    else {
+      const wantTop = anchor === null ? Math.max(...placed.map((o) => o.top + o.h)) + GAP : anchor - selfMid;
+      const cands = [wantTop];
+      placed.forEach((o) => { cands.push(o.top - GAP - b.h, o.top + o.h + GAP); });
+      top = cands.filter((t) => !clash(b, t)).sort((x, y) => Math.abs(x - wantTop) - Math.abs(y - wantTop))[0];
+      if (top === undefined) top = Math.max(...placed.map((o) => o.top + o.h)) + GAP;
+    }
+    b.top = top;
+    b.members.forEach((n) => { n.top = top + b.off; });
+    placed.push(b);
+  }
+  nodes.forEach((n) => { n.p = P[layerOf(n)]; n.c = n.top + n.lc; delete n.top; delete n.lc; });
   nodes.forEach((n) => { if (vertical) { n.x = n.c; n.y = n.p; } else { n.x = n.p; n.y = n.c; } });
-  const minX = Math.min(...nodes.map((n) => n.x)), minY = Math.min(...nodes.map((n) => n.y));
+
+  const rings = groups.map((g) => {
+    const x0 = Math.min(...g.members.map((n) => n.x)), y0 = Math.min(...g.members.map((n) => n.y));
+    const x1 = Math.max(...g.members.map((n) => n.x + n.w)), y1 = Math.max(...g.members.map((n) => n.y + n.h));
+    return { ...g, x: x0 - PAD, y: y0 - PAD - LBL, w: x1 - x0 + PAD * 2, h: y1 - y0 + PAD * 2 + LBL };
+  });
+  const minX = Math.min(...nodes.map((n) => n.x), ...rings.map((r) => r.x)), minY = Math.min(...nodes.map((n) => n.y), ...rings.map((r) => r.y));
   nodes.forEach((n) => { n.x -= minX; n.y -= minY; });
-  const bounds = { w: Math.max(...nodes.map((n) => n.x)) + W, h: Math.max(...nodes.map((n) => n.y)) + H };
-  return { nodes, edges, byId, bounds, vertical };
+  rings.forEach((r) => { r.x -= minX; r.y -= minY; });
+
+  // cards inside a compound, stacked under the item
+  for (const n of nodes) (n.subs || []).forEach((s, i) => {
+    s.x = n.x + SUB_INSET; s.y = n.y + H + SUB_GAP + i * (SUB_GAP + SUB_H); s.w = W - SUB_INSET * 2; s.h = SUB_H;
+    s.stripY = n.y + H + i * (SUB_GAP + SUB_H);
+    if (s.node) Object.assign(s.node, { x: s.x, y: s.y, w: s.w, h: s.h, host: n.id });
+  });
+  const bounds = {
+    w: Math.max(...nodes.map((n) => n.x + n.w), ...rings.map((r) => r.x + r.w)),
+    h: Math.max(...nodes.map((n) => n.y + n.h), ...rings.map((r) => r.y + r.h)),
+  };
+  // every node, hosts before the cards drawn inside them
+  const drawn = [...nodes, ...all.filter((n) => hostOf.has(n.id))];
+  // the group a card inside a compound belongs to is its host's
+  hostOf.forEach((h, id) => { if (groupOf.has(h)) groupOf.set(id, groupOf.get(h)); });
+  return { nodes: drawn, edges, byId, bounds, vertical, rings, groupOf, hostOf, grantOf };
 }
 
-function edgeGeometry(a, b) {
+// ---------- groups ----------
+// A group is a concept or mechanic several nodes serve together: the ignite loop, the Ward economy, the
+// sustain engine. The analysis can name them ("groups" in lib/prompts.mjs). If it does not, they are found
+// by community detection: nodes that link to each other more than to the rest of the chart belong together.
+// Payoffs are left out of automatic groups, since everything feeds them and they would swallow the chart.
+const RING_PAD = 16, RING_LABEL = 22;
+const RING_COLORS = ['#c8a86a', '#3fb8ae', '#a884d8', '#d98a45', '#7fbf8a', '#7f9bd1', '#c7566a', '#e9d7a5'];
+const EDGE_WEIGHT = { grants: 1.6, triggers: 1.2, enables: 1, sustains: 1, converts: 1, scales: 0.7, requires: 0.6, conflicts: 0 };
+
+function resolveGroups(an, nodes, edges, byId) {
+  const taken = new Set();
+  const named = (Array.isArray(an.groups) ? an.groups : []).map((g, i) => {
+    const members = (g.nodes || []).filter((id) => byId.has(id) && !taken.has(id)).map((id) => (taken.add(id), byId.get(id)));
+    return { id: g.id || `g${i}`, label: g.label || 'Group', note: g.note || '', color: g.color || RING_COLORS[i % RING_COLORS.length], members, auto: false };
+  }).filter((g) => g.members.length >= 2);
+  if (Array.isArray(an.groups)) return named; // the analysis decided: an empty list means no rings
+  return autoGroups(nodes, edges, byId);
+}
+
+function autoGroups(nodes, edges, byId) {
+  const pool = nodes.filter((n) => n.type !== 'payoff');
+  if (pool.length < 4) return [];
+  const ids = new Set(pool.map((n) => n.id));
+  const adj = new Map(pool.map((n) => [n.id, new Map()]));
+  for (const e of edges) {
+    const w = EDGE_WEIGHT[e.kind] ?? 1;
+    if (!w || !ids.has(e.from) || !ids.has(e.to)) continue;
+    adj.get(e.from).set(e.to, (adj.get(e.from).get(e.to) || 0) + w);
+    adj.get(e.to).set(e.from, (adj.get(e.to).get(e.from) || 0) + w);
+  }
+  const k = new Map(pool.map((n) => [n.id, [...adj.get(n.id).values()].reduce((s, w) => s + w, 0)]));
+  const m2 = [...k.values()].reduce((s, v) => s + v, 0);
+  if (!m2) return [];
+  // one level of Louvain: move each node to the neighbouring community with the best modularity gain
+  const com = new Map(pool.map((n) => [n.id, n.id]));
+  const tot = new Map(pool.map((n) => [n.id, k.get(n.id)]));
+  for (let pass = 0, moved = true; moved && pass < 20; pass++) {
+    moved = false;
+    for (const n of pool) {
+      const id = n.id, ki = k.get(id), own = com.get(id);
+      if (!ki) continue;
+      const links = new Map();
+      adj.get(id).forEach((w, m) => links.set(com.get(m), (links.get(com.get(m)) || 0) + w));
+      tot.set(own, tot.get(own) - ki);
+      let best = own, bestGain = (links.get(own) || 0) - (tot.get(own) * ki) / m2;
+      links.forEach((w, c) => { const gain = w - (tot.get(c) * ki) / m2; if (gain > bestGain + 1e-9) { best = c; bestGain = gain; } });
+      tot.set(best, tot.get(best) + ki);
+      if (best !== own) { com.set(id, best); moved = true; }
+    }
+  }
+  const sets = new Map();
+  pool.forEach((n) => { const c = com.get(n.id); (sets.get(c) || sets.set(c, []).get(c)).push(n); });
+  return [...sets.values()].filter((s) => s.length >= 2 && s.length < pool.length).sort((a, b) => b.length - a.length).map((members, i) => {
+    // name it after its hub: the member most tied to the others
+    const inner = (n) => [...adj.get(n.id)].filter(([m]) => com.get(m) === com.get(n.id)).reduce((s, [, w]) => s + w, 0);
+    const hub = [...members].sort((a, b) => inner(b) - inner(a) || (a.type === 'gap') - (b.type === 'gap'))[0];
+    const res = members.find((n) => n.type === 'resource');
+    const label = res && res !== hub ? `${hub.label} · ${res.label}` : hub.label;
+    return { id: `auto-${i}`, label, note: 'Found automatically: these nodes link to each other more than to the rest of the chart.', color: RING_COLORS[i % RING_COLORS.length], members, auto: true };
+  });
+}
+
+// ---------- attachment points ----------
+// Links that meet the same side of a box each get their own point on it, spread round the side's middle and
+// ordered by where their other end lies, so they fan out without masking or crossing each other. Render runs
+// the geometry twice: once to see which links share a side, then again with the points handed out.
+let portRec = null, portMap = null, portKey = null;
+const PORT_STEP = 14, PORT_EDGE = 12;
+function port(end, id, side, cross, lo, hi, other) {
+  if (!portKey) return cross;
+  const k = `${portKey}|${end}`;
+  if (portRec) { portRec.push({ k, g: `${id}|${side}`, cross, lo, hi, other }); return cross; }
+  return portMap?.get(k) ?? cross;
+}
+function assignPorts(rec) {
+  const map = new Map(), groups = new Map();
+  rec.forEach((r) => (groups.get(r.g) || groups.set(r.g, []).get(r.g)).push(r));
+  groups.forEach((rs) => {
+    if (rs.length < 2) return;
+    rs.sort((a, b) => a.other - b.other || a.k.localeCompare(b.k));
+    const room = rs[0].hi - rs[0].lo - PORT_EDGE * 2;
+    const step = Math.min(PORT_STEP, room / (rs.length - 1));
+    const centre = (rs[0].lo + rs[0].hi) / 2;
+    rs.forEach((r, i) => map.set(r.k, centre + (i - (rs.length - 1) / 2) * step));
+  });
+  return map;
+}
+
+function edgeGeometry(a, b, e) {
+  portKey = e ? `${e.from}>${e.to}` : null;
+  if (e?.hook && b.host) return edgeHook(a, b);
   return graph?.vertical ? edgeDown(a, b) : edgeAcross(a, b);
+}
+
+// A link that turns back into a skill card inside a compound: left to right it leaves the source's near side
+// and comes into the card's free side; top down it rises into the card's foot, beside the compound's own exit.
+function edgeHook(a, b) {
+  if (graph.vertical) {
+    const host = graph.byId.get(b.host);
+    const ax = a.x + a.w * 0.72, bx = b.x + b.w * 0.75;
+    const x1 = port('s', a.id, 'T', ax, a.x, a.x + a.w, bx), y1 = a.y;
+    const x2 = port('e', host.id, 'B', bx, host.x, host.x + host.w, ax), y2 = host.y + host.h;
+    const dy = Math.max(36, (y1 - y2) * 0.45);
+    return mid(x1, y1, [x1, y1 - dy], [x2, y2 + dy], x2, y2);
+  }
+  const back = a.x >= b.x + b.w; // the source sits to the right of the card: come in from the right
+  const ay = a.y + Math.min(a.h, H) / 2, by = b.y + b.h / 2;
+  const x1 = back ? a.x : a.x + a.w, x2 = back ? b.x + b.w : b.x;
+  const y1 = port('s', a.id, back ? 'L' : 'R', ay, a.y, a.y + Math.min(a.h, H), by);
+  const y2 = port('e', b.id, back ? 'R' : 'L', by, b.y, b.y + b.h, ay);
+  const dx = Math.max(40, Math.abs(x1 - x2) * 0.5) * (back ? -1 : 1);
+  return mid(x1, y1, [x1 + dx, y1], [x2 - dx, y2], x2, y2);
 }
 
 const mid = (x1, y1, c1, c2, x2, y2) => {
@@ -162,37 +433,211 @@ const mid = (x1, y1, c1, c2, x2, y2) => {
   };
 };
 
+// The box an edge leaves from or arrives at. Left to right, a compound's own links use its item card (the top
+// H of it) and a card inside it uses its own box. Top down, a card inside a compound uses the whole compound,
+// so its links do not cross the item above it.
+function endBox(n) {
+  if (graph?.vertical) return n.host ? graph.byId.get(n.host) : n;
+  return n.subs ? { x: n.x, y: n.y, w: n.w, h: H } : n;
+}
+
+// ---------- routing round boxes ----------
+// A forward link whose plain curve would pass behind other boxes is routed instead: it runs straight through
+// each column it crosses, in the free lane nearest to where it is heading, and changes lane in the open gaps
+// between columns. Worked in flow coordinates: p along the flow, c across it (left to right: p = x, c = y).
+const ROUTE_M = 12; // clearance from a box
+const ROUTE_GAP = 9; // two routed lines never share a lane: they keep this far apart in each column
+let usedLanes = new Map(); // column key -> lanes taken, reset on each render
+function routeAround(na, nb, s, c1, c2, e) {
+  const V = graph.vertical;
+  // a link running against the flow is routed the same way, in a mirrored frame (p counted backwards)
+  const dir = (V ? e[1] - s[1] : e[0] - s[0]) < 0 ? -1 : 1;
+  const P = (pt) => (V ? { p: pt[1] * dir, c: pt[0] } : { p: pt[0] * dir, c: pt[1] });
+  const XY = (p, c) => (V ? [c, p * dir] : [p * dir, c]);
+  const span = (a, b) => (dir > 0 ? [a, b] : [-b, -a]);
+  const skip = new Set([na.id, nb.id, na.host, nb.host].filter(Boolean));
+  const frame = (x, y, w, h) => { const [p0, p1] = V ? span(y, y + h) : span(x, x + w); return V ? { p0, p1, c0: x, c1: x + w } : { p0, p1, c0: y, c1: y + h }; };
+  const boxes = graph.nodes.filter((n) => !n.host && !skip.has(n.id)).map((n) => frame(n.x, n.y, n.w, n.h));
+  const rings = showRings ? graph.rings.map((g) => frame(g.x, g.y, g.w, g.h)) : [];
+  const S = P(s), E = P(e);
+  // does the plain curve touch a box?
+  const hits = (pt) => boxes.some((b) => pt.p > b.p0 - 2 && pt.p < b.p1 + 2 && pt.c > b.c0 - 2 && pt.c < b.c1 + 2);
+  let blocked = false;
+  for (let i = 1; i < 40 && !blocked; i++) {
+    const t = i / 40, u = 1 - t;
+    const x = u * u * u * s[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * e[0];
+    const y = u * u * u * s[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * e[1];
+    blocked = hits(P([x, y]));
+  }
+  if (!blocked) return null;
+  // the columns strictly between the two ends, each with the boxes in it
+  const cols = [];
+  for (const b of boxes) {
+    if (b.p0 < S.p + 1 || b.p1 > E.p - 1) continue;
+    const col = cols.find((k) => Math.abs(k.p0 - b.p0) < 4);
+    if (col) { col.p1 = Math.max(col.p1, b.p1); col.boxes.push(b); } else cols.push({ p0: b.p0, p1: b.p1, boxes: [b] });
+  }
+  cols.sort((a, b) => a.p0 - b.p0);
+  const pts = [S];
+  let c = S.c;
+  for (const col of cols) {
+    // a lane never runs along a group ring's border either, where it would read as part of the ring
+    const edges = rings.filter((r) => r.p0 < col.p1 && r.p1 > col.p0).flatMap((r) => [r.c0, r.c1]);
+    const key = Math.round(Math.min(col.p0 * dir, col.p1 * dir));
+    const taken = usedLanes.get(key) || [];
+    const free = (v) => col.boxes.every((b) => v < b.c0 - ROUTE_M || v > b.c1 + ROUTE_M) && edges.every((x) => Math.abs(v - x) > 9) && taken.every((x) => Math.abs(v - x) >= ROUTE_GAP);
+    const cand = [c, E.c, ...col.boxes.flatMap((b) => [b.c0 - ROUTE_M - 4, b.c1 + ROUTE_M + 4]), ...edges.flatMap((x) => [x - 14, x + 14]), ...taken.flatMap((x) => [x - ROUTE_GAP, x + ROUTE_GAP, x - 2 * ROUTE_GAP, x + 2 * ROUTE_GAP])].filter(free);
+    const next = cand.sort((a, b) => (Math.abs(a - c) + Math.abs(a - E.c) * 0.5) - (Math.abs(b - c) + Math.abs(b - E.c) * 0.5))[0] ?? c;
+    pts.push({ p: col.p0 - 6, c: next }, { p: col.p1 + 6, c: next });
+    usedLanes.set(key, [...taken, next]);
+    c = next;
+  }
+  pts.push(E);
+  // straight where the lane holds, an S-bend in the gap where it changes; tight bends are fine
+  let d = `M${XY(S.p, S.c).join(' ')}`;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i];
+    if (Math.abs(a.c - b.c) < 0.5) { d += ` L${XY(b.p, b.c).join(' ')}`; continue; }
+    const k = Math.max(14, (b.p - a.p) * 0.5);
+    d += ` C${XY(a.p + k, a.c).join(' ')}, ${XY(b.p - k, b.c).join(' ')}, ${XY(b.p, b.c).join(' ')}`;
+  }
+  // the label sits on the longest straight run, or midway along the route
+  let best = null;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i];
+    if (Math.abs(a.c - b.c) < 0.5 && (!best || b.p - a.p > best.len)) best = { len: b.p - a.p, p: (a.p + b.p) / 2, c: a.c };
+  }
+  const m = best && best.len > 60 ? best : { p: (pts[Math.floor(pts.length / 2) - 1].p + pts[Math.floor(pts.length / 2)].p) / 2, c: (pts[Math.floor(pts.length / 2) - 1].c + pts[Math.floor(pts.length / 2)].c) / 2 };
+  const [mx, my] = XY(m.p, m.c);
+  return { d, mx, my, routed: true };
+}
+
 // top down: leave from the bottom edge, arrive on the top edge
-function edgeDown(a, b) {
-  let x1 = a.x + W / 2, y1 = a.y + H, x2 = b.x + W / 2, y2 = b.y, c1, c2;
-  if (b.y > a.y) {
+function edgeDown(na, nb) {
+  const a = endBox(na), b = endBox(nb);
+  const ia = na.host || na.id, ib = nb.host || nb.id; // top down a card inside a compound uses the compound's sides
+  const ax = a.x + a.w / 2, bx = b.x + b.w / 2;
+  let x1, y1, x2, y2, c1, c2;
+  if (b.y >= a.y + a.h - 1) {
+    x1 = port('s', ia, 'B', ax, a.x, a.x + a.w, bx); y1 = a.y + a.h;
+    x2 = port('e', ib, 'T', bx, b.x, b.x + b.w, ax); y2 = b.y;
     const dy = Math.max(40, (y2 - y1) * 0.5);
     c1 = [x1, y1 + dy]; c2 = [x2, y2 - dy];
-  } else if (b.y === a.y) { // same row: loop out below
-    y2 = b.y + H;
+    const rt = routeAround(na, nb, [x1, y1], c1, c2, [x2, y2]);
+    if (rt) return rt;
+  } else if (Math.abs(b.y - a.y) < H) { // same row: loop out below
+    x1 = port('s', ia, 'B', ax, a.x, a.x + a.w, bx); y1 = a.y + a.h;
+    x2 = port('e', ib, 'B', bx, b.x, b.x + b.w, ax); y2 = b.y + b.h;
     const bulge = 44 + Math.abs(x2 - x1) * 0.12;
     c1 = [x1, y1 + bulge]; c2 = [x2, y2 + bulge];
-  } else { // backwards
-    const dy = 80;
-    c1 = [x1 + (x2 > x1 ? 90 : -90), y1 + dy]; c2 = [x2 + (x2 > x1 ? -90 : 90), y2 - dy];
+  } else { // backwards: leave the top, come up into the bottom, routed round any boxes in the way
+    x1 = port('s', ia, 'T', ax, a.x, a.x + a.w, bx); y1 = a.y;
+    x2 = port('e', ib, 'B', bx, b.x, b.x + b.w, ax); y2 = b.y + b.h;
+    const dy = Math.max(40, (y1 - y2) * 0.5);
+    c1 = [x1, y1 - dy]; c2 = [x2, y2 + dy];
+    const rt = routeAround(na, nb, [x1, y1], c1, c2, [x2, y2]);
+    if (rt) return rt;
   }
   return mid(x1, y1, c1, c2, x2, y2);
 }
 
-function edgeAcross(a, b) {
-  let x1 = a.x + W, y1 = a.y + H / 2, x2 = b.x, y2 = b.y + H / 2, c1, c2;
-  if (b.x > a.x) {
+function edgeAcross(na, nb) {
+  const a = endBox(na), b = endBox(nb);
+  const ay = a.y + a.h / 2, by = b.y + b.h / 2;
+  let x1, y1, x2, y2, c1, c2;
+  if (b.x >= a.x + a.w - 1) {
+    x1 = a.x + a.w; y1 = port('s', na.id, 'R', ay, a.y, a.y + a.h, by);
+    x2 = b.x; y2 = port('e', nb.id, 'L', by, b.y, b.y + b.h, ay);
     const dx = Math.max(50, (x2 - x1) * 0.5);
     c1 = [x1 + dx, y1]; c2 = [x2 - dx, y2];
-  } else if (b.x === a.x) { // same column: loop out to the right
-    x2 = b.x + W;
+    const rt = routeAround(na, nb, [x1, y1], c1, c2, [x2, y2]);
+    if (rt) return rt;
+  } else if (Math.abs(b.x - a.x) < W / 2) { // same column: loop out to the right
+    x1 = a.x + a.w; y1 = port('s', na.id, 'R', ay, a.y, a.y + a.h, by);
+    x2 = b.x + b.w; y2 = port('e', nb.id, 'R', by, b.y, b.y + b.h, ay);
     const bulge = 54 + Math.abs(y2 - y1) * 0.12;
     c1 = [x1 + bulge, y1]; c2 = [x2 + bulge, y2];
-  } else { // backwards
-    const dx = 90;
-    c1 = [x1 + dx, y1 + (y2 > y1 ? 70 : -70)]; c2 = [x2 - dx, y2 + (y2 > y1 ? -70 : 70)];
+  } else { // backwards: leave the left side, come into the right side, routed round any boxes in the way
+    x1 = a.x; y1 = port('s', na.id, 'L', ay, a.y, a.y + a.h, by);
+    x2 = b.x + b.w; y2 = port('e', nb.id, 'R', by, b.y, b.y + b.h, ay);
+    const dx = Math.max(50, (x1 - x2) * 0.5);
+    c1 = [x1 - dx, y1]; c2 = [x2 + dx, y2];
+    const rt = routeAround(na, nb, [x1, y1], c1, c2, [x2, y2]);
+    if (rt) return rt;
   }
   return mid(x1, y1, c1, c2, x2, y2);
+}
+
+// ---------- link labels ----------
+// Labels sit in their own layer above every line, so no line runs over one. Each tries points along its own
+// line, middle first, and takes the first spot clear of boxes (drawn above the lines, so they would hide it),
+// of labels already placed, and of group ring borders. A label too wide for the gaps wraps onto two lines.
+// If nothing is clear it takes the spot that covers least.
+const TAG_H = 20, TAG_H2 = 32, TAG_PAD = 9;
+function placeLabels(tagged) {
+  if (!tagged.length) return [];
+  const NS = 'http://www.w3.org/2000/svg';
+  const layer = document.createElementNS(NS, 'g');
+  layer.setAttribute('class', 'edge-labels');
+  edgesEl.appendChild(layer);
+  const boxes = graph.nodes.filter((n) => !n.host).map((n) => ({ x0: n.x, y0: n.y, x1: n.x + n.w, y1: n.y + n.h }));
+  const ringLines = showRings ? graph.rings.flatMap((r) => [
+    { x0: r.x, y0: r.y, x1: r.x + r.w, y1: r.y }, { x0: r.x, y0: r.y + r.h, x1: r.x + r.w, y1: r.y + r.h },
+    { x0: r.x, y0: r.y, x1: r.x, y1: r.y + r.h }, { x0: r.x + r.w, y0: r.y, x1: r.x + r.w, y1: r.y + r.h },
+  ]) : [];
+  const placed = [];
+  const overlap = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+  const cost = (r) => {
+    const grow = { x0: r.x0 - 3, y0: r.y0 - 3, x1: r.x1 + 3, y1: r.y1 + 3 };
+    let c = 0;
+    for (const b of boxes) c += overlap(grow, b) * 4;
+    for (const p of placed) c += overlap(grow, p) * 3;
+    for (const l of ringLines) if (l.x0 <= r.x1 && l.x1 >= r.x0 && l.y0 <= r.y1 && l.y1 >= r.y0) c += 60;
+    return c;
+  };
+  const T = [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.18, 0.82, 0.12, 0.88];
+  for (const t of tagged) {
+    const g = edgesEl.querySelector(`.edge[data-tag="${t.i}"]`);
+    const path = g?.querySelector('.edge-line');
+    if (!path) continue;
+    const words = t.e.label;
+    const el = document.createElementNS(NS, 'g');
+    el.setAttribute('class', 'edge edge-tag');
+    el.dataset.from = t.e.from; el.dataset.to = t.e.to;
+    el.innerHTML = `<g class="edge-label"><title>${esc(words)}</title><rect rx="10"/><text text-anchor="middle" fill="${t.color}"></text></g>`;
+    layer.appendChild(el);
+    const text = el.querySelector('text'), rect = el.querySelector('rect'), lab = el.querySelector('.edge-label');
+    const setLines = (lines) => {
+      text.innerHTML = lines.map((l, k) => `<tspan x="0" dy="${k ? 12 : lines.length > 1 ? -2 : 4}">${esc(l)}</tspan>`).join('');
+      // measured when the chart is on screen; estimated when it is drawn while another view is showing
+      const w = Math.max(...[...text.querySelectorAll('tspan')].map((s, k) => s.getComputedTextLength() || lines[k].length * 6.1)) + TAG_PAD * 2;
+      const h = lines.length > 1 ? TAG_H2 : TAG_H;
+      rect.setAttribute('x', -w / 2); rect.setAttribute('y', -h / 2); rect.setAttribute('width', w); rect.setAttribute('height', h);
+      rect.setAttribute('rx', lines.length > 1 ? 8 : 10);
+      return { w, h };
+    };
+    // one line, or two split at the space nearest the middle
+    const sp = [...words.matchAll(/ /g)].map((m) => m.index).sort((a, b) => Math.abs(a - words.length / 2) - Math.abs(b - words.length / 2))[0];
+    const shapes = [[words]];
+    if (sp !== undefined) shapes.push([words.slice(0, sp), words.slice(sp + 1)]);
+    const L = path.getTotalLength();
+    let best = null;
+    for (const lines of shapes) {
+      const { w, h } = setLines(lines);
+      for (const f of T) {
+        const p = path.getPointAtLength(L * f);
+        const r = { x0: p.x - w / 2, y0: p.y - h / 2, x1: p.x + w / 2, y1: p.y + h / 2 };
+        const c = cost(r) + Math.abs(f - 0.5) * 20 + (lines.length > 1 ? 15 : 0);
+        if (!best || c < best.c) best = { c, lines, r, p };
+        if (c < 25) break;
+      }
+      if (best.c < 25) break;
+    }
+    setLines(best.lines);
+    lab.setAttribute('transform', `translate(${best.p.x} ${best.p.y})`);
+    placed.push(best.r);
+  }
+  return placed;
 }
 
 // ---------- rendering ----------
@@ -209,9 +654,10 @@ function fit() {
   view.k = graph.vertical
     ? clamp(Math.min((r.width - pad * 2) / graph.bounds.w, Math.max((r.height - pad * 2) / graph.bounds.h, 0.55)), 0.25, 1.15)
     : clamp(Math.min((r.width - pad * 2) / graph.bounds.w, (r.height - pad * 2) / graph.bounds.h), 0.25, 1.15);
-  view.x = (r.width - graph.bounds.w * view.k) / 2;
-  view.y = (r.height - graph.bounds.h * view.k) / 2;
-  if (graph.vertical && graph.bounds.h * view.k > r.height - pad * 2) view.y = pad;
+  const x0 = graph.bounds.x0 || 0, y0 = graph.bounds.y0 || 0;
+  view.x = (r.width - graph.bounds.w * view.k) / 2 - x0 * view.k;
+  view.y = (r.height - graph.bounds.h * view.k) / 2 - y0 * view.k;
+  if (graph.vertical && graph.bounds.h * view.k > r.height - pad * 2) view.y = pad - y0 * view.k;
   applyView();
 }
 
@@ -223,6 +669,23 @@ function paintDir() {
   $('#flow-orient-label').textContent = dir === 'tb' ? 'Top down' : 'Left to right';
 }
 
+// Gaps and gotchas written on the background, each placed where it is clear of boxes, labels and lines, with
+// an arrow to what it is about. The chart's bounds grow to take them in.
+function drawFlowNotes(an, labelRects) {
+  const notes = collectNotes(an, graph.byId);
+  if (!notes.length) return;
+  const boxes = graph.nodes.filter((n) => !n.host).map((n) => ({ x0: n.x, y0: n.y, x1: n.x + n.w, y1: n.y + n.h }));
+  const labels = [...labelRects, ...(showRings ? graph.rings.map((r) => ({ x0: r.x + 10, y0: r.y - 13, x1: r.x + 30 + r.label.length * 8.5, y1: r.y + 11 })) : [])];
+  const points = [];
+  $$('.edge-line', edgesEl).forEach((p) => { const L = p.getTotalLength(); for (let i = 1; i < 30; i++) points.push(p.getPointAtLength(L * i / 30)); });
+  const area = drawNotes(nodesEl, notes, graph, { boxes, labels, points }, {
+    enter: (note, el) => { showNoteTip(note, el); paint({ ids: note.targets }); },
+    leave: () => { hideNoteTip(); paint(); },
+    click: (note) => { if (note.targets[0]) { selected = note.targets[0]; paint(); renderSide(); } },
+  });
+  if (area) graph.bounds = { x0: area.x0 - 12, y0: area.y0 - 12, w: area.x1 - area.x0 + 24, h: area.y1 - area.y0 + 24 };
+}
+
 // The description itself lives in the Reading strip above every view (reading.js).
 function render() {
   const an = state.analysis;
@@ -232,39 +695,78 @@ function render() {
     $('#flow-title').textContent = an ? 'The analysis has no nodes yet' : 'No reading yet';
     renderSide(); return;
   }
-  graph = layout(an, dir === 'tb');
+  const grants = grantLinks(an.nodes);
+  grantSig = grantKey(grants);
+  hideNoteTip();
+  graph = layout(showNotes ? { ...an, nodes: (an.nodes || []).filter((n) => n?.type !== 'gap') } : an, dir === 'tb', grants);
+  graph.grants = grants;
+  // which item each skill card comes from (for the details panel)
+  graph.grantedFrom = new Map([...graph.grantOf].map(([id, g]) => [id, [g]]));
   paintDir();
   $('#flow-title').textContent = an.title || 'Build reading';
 
   const defs = Object.entries(EDGES).map(([k, v]) => `<marker id="arr-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.500 9 5 1 8.500Z" fill="${v.color}"/></marker>`).join('');
   let svg = `<defs>${defs}</defs>`;
+  if (showRings) for (const r of graph.rings) {
+    svg += `<g class="ring${r.auto ? ' auto' : ''}" data-group="${esc(r.id)}" style="--g:${esc(r.color)}"><rect class="ring-glow" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="18"/><rect class="ring-line" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="18"/></g>`;
+  }
+  // first pass: which links share a side of a box; then hand each its own point and draw for real
+  const drawn = graph.edges.filter((e) => !e.internal);
+  portRec = []; portMap = null; usedLanes = new Map();
+  drawn.forEach((e) => edgeGeometry(graph.byId.get(e.from), graph.byId.get(e.to), e));
+  portMap = assignPorts(portRec); portRec = null;
+  usedLanes = new Map();
+  const tagged = []; // edges with a label, placed once every line is drawn
   for (const e of graph.edges) {
-    const a = graph.byId.get(e.from), b = graph.byId.get(e.to), g = edgeGeometry(a, b), st = EDGES[e.kind];
-    const label = e.label ? `<g class="edge-label" transform="translate(${g.mx} ${g.my})"><rect x="${-(e.label.length * 3.3 + 9)}" y="-10" width="${e.label.length * 6.6 + 18}" height="20" rx="10"/><text text-anchor="middle" dy="4" fill="${st.color}">${esc(e.label)}</text></g>` : '';
-    svg += `<g class="edge" data-from="${esc(e.from)}" data-to="${esc(e.to)}"><path class="edge-glow" d="${g.d}" stroke="${st.color}"/><path class="edge-line" d="${g.d}" stroke="${st.color}" ${st.dash ? `stroke-dasharray="${st.dash}"` : ''} marker-end="url(#arr-${e.kind})"/>${label}</g>`;
+    if (e.internal) continue;
+    const a = graph.byId.get(e.from), b = graph.byId.get(e.to), g = edgeGeometry(a, b, e), st = EDGES[e.kind];
+    if (e.label) tagged.push({ e, color: st.color, i: tagged.length });
+    // a grant is a bronze chain laid over the edge, whether Loom drew the edge or the analysis did
+    const chain = e.grant ? `<path class="edge-chain" d="${g.d}"><title>${esc(`${graph.byId.get(e.from).label} grants ${e.grant}`)}</title></path>` : '';
+    svg += `<g class="edge${e.grant ? ' is-grant' : ''}" data-from="${esc(e.from)}" data-to="${esc(e.to)}"${e.label ? ` data-tag="${tagged.length - 1}"` : ''} style="--ec:${st.color}"><path class="edge-glow" d="${g.d}" stroke="${st.color}"/><path class="edge-line" d="${g.d}" stroke="${st.color}" ${st.dash ? `stroke-dasharray="${st.dash}"` : ''} marker-end="url(#arr-${e.kind})"/>${chain}</g>`;
   }
   edgesEl.innerHTML = svg;
+  const labelRects = placeLabels(tagged);
 
-  nodesEl.replaceChildren(...graph.nodes.map((n) => {
+  const ringLabels = showRings ? graph.rings.map((r) => h('button', {
+    class: `fring-label${r.auto ? ' auto' : ''}`, dataset: { group: r.id },
+    // never wider than the ring, so a long name cannot spill over the next group
+    style: { left: `${r.x + 16}px`, top: `${r.y - 11}px`, maxWidth: `${Math.max(80, r.w - 32)}px`, '--g': r.color },
+    title: r.note ? `${r.label}: ${r.note}` : r.label,
+    onclick: (ev) => { ev.stopPropagation(); selected = selected === `group:${r.id}` ? null : `group:${r.id}`; paint(); renderSide(); },
+    onmouseenter: () => paint(`group:${r.id}`), onmouseleave: () => paint(),
+  }, r.label, r.auto ? h('span', { class: 'fring-auto' }, 'auto') : null)) : [];
+
+  nodesEl.replaceChildren(...ringLabels, ...graph.nodes.map((n) => {
     const t = TYPES[n.type];
+    const sub = !!n.host;
     const el = h('button', {
-      class: `fnode type-${n.type} conf-${n.confidence || 'solid'}`, dataset: { id: n.id },
-      style: { left: `${n.x}px`, top: `${n.y}px`, width: `${W}px`, height: `${H}px`, '--c': t.color },
+      class: `fnode type-${n.type} conf-${n.confidence || 'solid'}${n.subs ? ' has-subs' : ''}${sub ? ' is-sub' : ''}`, dataset: { id: n.id },
+      style: { left: `${n.x}px`, top: `${n.y}px`, width: `${n.w}px`, height: `${n.h}px`, '--c': t.color },
       onclick: (ev) => { ev.stopPropagation(); selected = selected === n.id ? null : n.id; paint(); renderSide(); },
-      onmouseenter: () => paint(n.id), onmouseleave: () => paint(),
+      onmouseenter: () => paint(n.id), onmouseleave: () => paint(n.host || undefined),
     },
-      h('span', { class: 'fnode-icon', html: icon(n.type) }),
-      h('span', { class: 'fnode-body' },
-        h('span', { class: 'fnode-type' }, t.label, n.confidence === 'speculative' ? ' · unproven' : ''),
-        h('span', { class: 'fnode-label' }, n.label || n.id),
-        h('span', { class: 'fnode-sum' }, n.summary || '')),
-      n.era ? h('span', { class: `fnode-era era-${n.era}` }, ERA[n.era] || n.era) : null);
+      h('span', { class: 'fnode-head' },
+        h('span', { class: 'fnode-icon', html: icon(n.type) }),
+        h('span', { class: 'fnode-body' },
+          h('span', { class: 'fnode-type' }, t.label, n.confidence === 'speculative' ? ' · unproven' : ''),
+          h('span', { class: 'fnode-label' }, n.label || n.id),
+          h('span', { class: 'fnode-sum' }, n.summary || ''))),
+      n.era && !sub ? h('span', { class: `fnode-era era-${n.era}` }, ERA[n.era] || n.era) : null,
+      // what the item grants, stacked inside it: a strip, then the skill's own card (drawn separately, over
+      // this space, so it can be hovered and selected on its own)
+      ...(n.subs || []).flatMap((s) => [
+        h('span', { class: 'fsub-strip', style: { top: `${s.stripY - n.y}px` } },
+          h('span', { class: 'fsub-key' }, 'Grants skill'), s.grant.level ? h('span', { class: 'fsub-lvl' }, `level ${s.grant.level}`) : null),
+      ]));
     el.style.setProperty('--c', t.color);
     return el;
   }));
 
+  if (showNotes) drawFlowNotes(an, labelRects);
+
   $('#flow-legend').innerHTML =
-    Object.entries(EDGES).filter(([k]) => graph.edges.some((e) => e.kind === k)).map(([, v]) => `<span><i style="background:${v.color}"></i>${v.label}</span>`).join('') || '';
+    Object.entries(EDGES).filter(([k]) => graph.edges.some((e) => e.kind === k || (k === 'grants' && e.grant))).map(([, v]) => `<span><i style="background:${v.color}"></i>${v.label}</span>`).join('') || '';
   paint(); paintArt(); renderSide();
   requestAnimationFrame(fit);
 }
@@ -292,8 +794,16 @@ function paintArt() {
 function paint(hover) {
   if (!graph) return;
   const focus = hover || selected;
-  const near = new Set(focus ? [focus] : []);
-  if (focus) graph.edges.forEach((e) => { if (e.from === focus) near.add(e.to); if (e.to === focus) near.add(e.from); });
+  // focusing a group lights its members and the links among them; focusing a node lights its neighbours;
+  // a set of nodes (from the Gear panel, { ids }) lights those nodes and the links that touch them
+  const fSet = focus && typeof focus === 'object' ? new Set(focus.ids.filter((id) => graph.byId.has(id))) : null;
+  // an item from the Gear panel brings the skill cards inside it
+  if (fSet) graph.hostOf.forEach((host, id) => { if (fSet.has(host)) fSet.add(id); });
+  const fGroup = typeof focus === 'string' && focus.startsWith('group:') ? graph.rings.find((r) => `group:${r.id}` === focus) : null;
+  const inFocus = fGroup ? new Set(fGroup.members.map((n) => n.id)) : fSet;
+  const near = new Set(inFocus || (focus ? [focus] : []));
+  if (focus && !inFocus) graph.edges.forEach((e) => { if (e.from === focus) near.add(e.to); if (e.to === focus) near.add(e.from); });
+  emit('flow-focus', inFocus ? [...inFocus] : focus ? [focus] : []);
   $$('.fnode', nodesEl).forEach((el) => {
     const n = graph.byId.get(el.dataset.id);
     el.classList.toggle('dim', !eraMatch(n) || (!!focus && !near.has(n.id)));
@@ -301,9 +811,25 @@ function paint(hover) {
   });
   $$('.edge', edgesEl).forEach((el) => {
     const a = graph.byId.get(el.dataset.from), b = graph.byId.get(el.dataset.to);
-    const lit = focus && (el.dataset.from === focus || el.dataset.to === focus);
+    const lit = fGroup ? inFocus.has(a.id) && inFocus.has(b.id)
+      : fSet ? fSet.has(a.id) || fSet.has(b.id)
+      : focus && (el.dataset.from === focus || el.dataset.to === focus);
     el.classList.toggle('lit', !!lit);
     el.classList.toggle('dim', !eraMatch(a) || !eraMatch(b) || (!!focus && !lit));
+  });
+  $$('.fnote', nodesEl).forEach((el) => {
+    const ts = el.dataset.targets ? el.dataset.targets.split(' ') : [];
+    const dim = !!focus && !ts.some((id) => near.has(id));
+    el.classList.toggle('dim', dim);
+    $$(`.fnote-arrow[data-note="${CSS.escape(el.dataset.note)}"]`, nodesEl).forEach((a) => a.classList.toggle('dim', dim));
+  });
+  const focusRing = fGroup || (typeof focus === 'string' && graph.groupOf.get(focus)) || null;
+  $$('[data-group]', world).forEach((el) => {
+    const r = graph.rings.find((g) => g.id === el.dataset.group);
+    if (!r) return;
+    el.classList.toggle('lit', !!focusRing && focusRing.id === r.id);
+    el.classList.toggle('selected', selected === `group:${r.id}`);
+    el.classList.toggle('dim', !r.members.some(eraMatch) || (!!focus && !(focusRing && focusRing.id === r.id) && !r.members.some((n) => near.has(n.id))));
   });
 }
 
@@ -312,6 +838,29 @@ const tipLines = (lines) => (lines || []).map((l) => `<div class="tip-line">${es
 function renderSide() {
   const an = state.analysis;
   if (!an) { side.innerHTML = '<div class="side-empty"><h3>What you get</h3><p>Claude reads every card on the board, works out what feeds what, and draws it here: gear and passives on the left, skills in the middle, payoffs on the right.</p><p>Gaps, 1.0 changes and next steps appear in this panel.</p></div>'; return; }
+  const g = selected?.startsWith('group:') && graph?.rings.find((r) => `group:${r.id}` === selected);
+  if (g) {
+    const ids = new Set(g.members.map((m) => m.id));
+    const inner = graph.edges.filter((e) => ids.has(e.from) && ids.has(e.to)).length;
+    const outs = graph.edges.filter((e) => ids.has(e.from) !== ids.has(e.to));
+    const feeds = [...new Set(outs.filter((e) => ids.has(e.from)).map((e) => graph.byId.get(e.to).label))];
+    const fedBy = [...new Set(outs.filter((e) => ids.has(e.to)).map((e) => graph.byId.get(e.from).label))];
+    side.innerHTML = `
+      <div class="tip" style="--c:${esc(g.color)}">
+        <div class="tip-head"><div class="tip-name">${esc(g.label)}</div><div class="tip-kind">${g.auto ? 'Group · found automatically' : 'Group'}</div></div>
+        ${g.note ? `<div class="tip-sep"></div><div class="tip-sum">${esc(g.note)}</div>` : ''}
+        <div class="tip-sep"></div>
+        ${g.members.map((m) => `<div class="tip-link" data-go="${esc(m.id)}"><span style="color:${TYPES[m.type].color}">${esc(TYPES[m.type].label)}</span> ${esc(m.label)}</div>`).join('')}
+        <div class="tip-sep"></div>
+        <div class="tip-line">${inner} links inside, ${outs.length} out of the ring</div>
+        ${fedBy.length ? `<div class="tip-line">Fed by: ${fedBy.map(esc).join(', ')}</div>` : ''}
+        ${feeds.length ? `<div class="tip-line">Feeds: ${feeds.map(esc).join(', ')}</div>` : ''}
+      </div>
+      <button class="btn-mini side-back">Back to overview</button>`;
+    $('.side-back', side).onclick = () => { selected = null; paint(); renderSide(); };
+    $$('[data-go]', side).forEach((el) => { el.onclick = () => { selected = el.dataset.go; paint(); renderSide(); }; });
+    return;
+  }
   const n = selected && graph?.byId.get(selected);
   if (n) {
     const t = TYPES[n.type];
@@ -322,6 +871,11 @@ function renderSide() {
     }).join('');
     const cards = (n.cards || []).map((id) => state.board.cards.find((c) => c.id === id)).filter(Boolean);
     const art = n.type === 'gap' ? [] : withArt(n);
+    const worn = itemsForNode(n);
+    const grantLines = [
+      ...(graph.grants || []).filter((g) => g.item.id === n.id).map((g) => `Grants ${esc(g.grant.skill)}${g.grant.level ? ` (level ${g.grant.level})` : ''}${g.targets.length ? ` → ${g.targets.map((t) => esc(t.label)).join(', ')}` : ' · not in the chart'}`),
+      ...(graph.grantedFrom?.get(n.id) || []).map((g) => `Granted by ${esc(g.entry.name)}: ${esc(g.grant.skill)}${g.grant.level ? ` (level ${g.grant.level})` : ''}`),
+    ];
     const thumbs = cards.map((c) => c.type === 'note'
       ? `<button class="tip-card note" data-card="${c.id}">note</button>`
       : `<button class="tip-card" data-card="${c.id}"><img src="${esc(c.src)}" alt=""></button>`).join('');
@@ -329,6 +883,8 @@ function renderSide() {
       <div class="tip" style="--c:${t.color}">
         <div class="tip-head">${art.length ? `<div class="side-art">${art.map((e) => `<a href="${esc(e.url)}" target="_blank" rel="noopener" data-codex="${esc(e.slug)}" class="kind-${e.kind}"><img src="${esc(e.icon)}" alt="${esc(e.name)}"></a>`).join('')}</div>` : ''}<div class="tip-name">${esc(n.label)}</div><div class="tip-kind">${t.label}</div></div>
         <div class="tip-meta">${n.era ? `<span class="era-${n.era}">${ERA[n.era] || esc(n.era)}</span>` : ''}<span>${esc(n.confidence || 'solid')}</span></div>
+        ${grantLines.length ? `<div class="tip-sep"></div>${grantLines.map((l) => `<div class="tip-line tip-grant">${l}</div>`).join('')}` : ''}
+        ${worn.length ? `<div class="tip-sep"></div>${worn.map((g) => `<div class="tip-line tip-worn">${g.planned ? 'Planned for' : 'Worn in'} ${esc(SLOT_LABEL.get(g.slot) || g.slot)}: ${esc(g.name)}${g.note ? ` · ${esc(g.note)}` : ''}</div>`).join('')}` : ''}
         ${n.summary ? `<div class="tip-sep"></div><div class="tip-sum">${esc(n.summary)}</div>` : ''}
         ${n.detail?.length ? `<div class="tip-sep"></div>${tipLines(n.detail)}` : ''}
         ${links ? `<div class="tip-sep"></div>${links}` : ''}
@@ -341,7 +897,9 @@ function renderSide() {
     return;
   }
   const sec = (title, items, fn) => (items?.length ? `<section class="side-sec"><h3>${title}</h3>${items.map(fn).join('')}</section>` : '');
+  const groupItem = (r) => `<div class="side-item group-item" data-group-go="${esc(r.id)}" style="--g:${esc(r.color)}"><b>${esc(r.label)}</b>${r.auto ? ' <span class="impact">auto</span>' : ''}<p>${esc(r.members.map((m) => m.label).join(' · '))}</p></div>`;
   side.innerHTML =
+    (showRings ? sec('Groups', graph?.rings, groupItem) : '') +
     sec('Tree keywords to aim for', an.keywords, (k) => `<div class="side-item kw prio-${esc(k.priority || 'strong')}"><button class="kw-word" data-kw="${esc(k.keyword)}" title="Find this on the passive tree">${esc(k.keyword)}</button> <span class="impact">${esc(k.priority || 'strong')}</span>${k.era && k.era !== 'both' ? ` <span class="impact era-${esc(k.era)}">${ERA[k.era] || esc(k.era)}</span>` : ''}${k.verified === false ? ' <span class="impact">unverified</span>' : ''}<p>${esc(k.why || '')}</p>${k.nodes?.length ? `<p class="kw-nodes">${k.nodes.map(esc).join(' · ')}</p>` : ''}</div>`) +
     sec('Skip these', an.avoid, (k) => `<div class="side-item avoid"><b>${esc(k.keyword)}</b><p>${esc(k.why || '')}</p></div>`) +
     sec('Gaps', an.gaps, (g) => `<div class="side-item sev-${esc(g.severity || 'medium')}"><b>${esc(g.title)}</b><p>${esc(g.detail || '')}</p></div>`) +
@@ -349,6 +907,7 @@ function renderSide() {
     sec('Next steps', an.next, (s, i) => `<div class="side-item step"><span>${i + 1}</span><p>${esc(s)}</p></div>`) +
     sec('Claude needs from you', an.questions, (q) => `<div class="side-item ask"><p>${esc(q)}</p></div>`) +
     `<div class="side-foot">${an.at ? `Read ${new Date(an.at).toLocaleString()}` : ''} · click a node for its details</div>`;
+  $$('[data-group-go]', side).forEach((el) => { el.onclick = () => { selected = `group:${el.dataset.groupGo}`; paint(); renderSide(); }; });
   $$('[data-kw]', side).forEach((el) => { el.onclick = () => { setView('tree'); emit('tree-search', el.dataset.kw); }; });
 }
 
@@ -366,7 +925,7 @@ function showRun() {
 export function initFlow() {
   let drag = null;
   canvas.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('.fnode, .flow-progress, .flow-legend')) return;
+    if (e.target.closest('.fnode, .fring-label, .flow-progress, .flow-legend')) return;
     drag = { x: e.clientX - view.x, y: e.clientY - view.y, moved: false };
     canvas.setPointerCapture(e.pointerId);
   });
@@ -387,11 +946,33 @@ export function initFlow() {
     render();
   };
   paintDir();
+  const ringBtn = $('#flow-rings');
+  const paintRings = () => { ringBtn.classList.toggle('on', showRings); ringBtn.title = showRings ? 'Rings drawn round grouped concepts. Click to hide.' : 'Click to ring grouped concepts.'; };
+  ringBtn.onclick = () => {
+    showRings = !showRings;
+    localStorage.setItem('loom.flow.rings', showRings ? 'on' : 'off');
+    if (selected?.startsWith('group:')) selected = null;
+    paintRings(); render();
+  };
+  paintRings();
+  const noteBtn = $('#flow-notes');
+  const paintNotes = () => { noteBtn.classList.toggle('on', showNotes); noteBtn.title = showNotes ? 'Gaps and gotchas written on the chart. Click to hide.' : 'Click to write gaps and gotchas on the chart.'; };
+  noteBtn.onclick = () => { showNotes = !showNotes; localStorage.setItem('loom.flow.notes', showNotes ? 'on' : 'off'); paintNotes(); render(); };
+  paintNotes();
   $$('#flow-era button').forEach((b) => { b.onclick = () => { era = b.dataset.era; $$('#flow-era button').forEach((x) => x.classList.toggle('on', x === b)); paint(); }; });
   $('#flow-stop').onclick = () => api('/api/stop', { method: 'POST' }).catch((e) => toast(e.message, 'bad'));
 
   on('analysis', () => { selected = null; render(); });
-  on('codex-loaded', () => { paintArt(); if (selected) renderSide(); });
+  // the Gear panel: hovering an item lights its nodes; clicking its icon selects the first one
+  on('gear-hover', (ids) => paint(ids?.length ? { ids } : undefined));
+  on('flow-select', (id) => { if (!graph?.byId.has(id)) return; selected = id; paint(); renderSide(); });
+  on('board', () => { if (selected && graph?.byId.has(selected)) renderSide(); });
+  // the Codex decides which items grant which skills: redraw if that changed, otherwise just refresh the art
+  on('codex-loaded', () => {
+    if (state.analysis?.nodes?.length && grantKey(grantLinks(state.analysis.nodes)) !== grantSig) { const keep = selected; render(); selected = keep; paint(); }
+    else paintArt();
+    if (selected) renderSide();
+  });
   on('run', showRun);
   on('view', (v) => { if (v === 'flow') requestAnimationFrame(fit); });
   window.addEventListener('resize', () => { if (state.view === 'flow') fit(); });
