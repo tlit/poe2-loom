@@ -1,4 +1,6 @@
-// The Reading strip, above every view: the build description, then the build's loose ends, a tab each.
+// The Reading bar, above every view: one slim line with the build's title and its loose ends as warning badges.
+// Clicking the title or a badge drops the full reading down over the view: the build description, then the
+// loose ends, a tab each. It folds away on a click elsewhere or Escape.
 //   Gotchas   analysis.gotchas[]   unconfirmed 1.0 changes that would hurt the build, with workarounds
 //   Gaps      analysis.gaps[]      missing pieces in the build as planned
 //   Untapped  analysis.untapped[]  resources or mechanics the build has but never spends
@@ -13,12 +15,12 @@ const SEV_HELP = {
 };
 const RANK = { wreck: 0, high: 0, dent: 1, medium: 1, rough: 2, low: 2 };
 const TABS = {
-  gotchas: { kind: 'gotcha', label: 'Gotchas', sev: 'severity', empty: 'No gotchas recorded yet. Ask Counsel for the 1.0 unknowns that would break this build.' },
-  gaps: { kind: 'gap', label: 'Gaps', sev: 'severity', empty: 'No gaps: the reading found nothing missing.' },
-  untapped: { kind: 'untapped', label: 'Untapped', sev: 'value', empty: 'Nothing untapped yet. Analyse again, or ask Counsel what the build makes and never spends (flask charges, Power Charges, spare Spirit).' },
+  gotchas: { kind: 'gotcha', label: 'Gotchas', one: 'Gotcha', sev: 'severity', empty: 'No gotchas recorded yet. Ask Counsel for the 1.0 unknowns that would break this build.' },
+  gaps: { kind: 'gap', label: 'Gaps', one: 'Gap', sev: 'severity', empty: 'No gaps: the reading found nothing missing.' },
+  untapped: { kind: 'untapped', label: 'Untapped', one: 'Untapped', sev: 'value', empty: 'Nothing untapped yet. Analyse again, or ask Counsel what the build makes and never spends (flask charges, Power Charges, spare Spirit).' },
 };
 let tab = localStorage.getItem('loom.reading.tab') || 'build';
-let open = localStorage.getItem('loom.reading.open') !== '0';
+let open = false; // the drop-down starts folded: the bar's badges carry the warnings
 
 // Blank lines split paragraphs. A paragraph whose first line begins "Unknowns" becomes a
 // small-caps heading with one bullet per remaining line.
@@ -95,12 +97,18 @@ function render() {
     const t = TABS[b.dataset.tab];
     if (!t) return;
     const list = an?.[b.dataset.tab] || [];
-    const left = list.filter((x) => !settled(x?.status)).length;
-    b.textContent = list.length ? `${t.label} (${left})` : t.label;
-    b.title = list.length ? `${left} open of ${list.length}` : '';
+    const live = list.filter((x) => x && !settled(x.status));
+    const left = live.length;
+    // the worst open item sets how loud the badge is
+    const worst = Math.min(9, ...live.map((x) => RANK[String(x[t.sev] || '').toLowerCase()] ?? 3));
+    b.className = `warn-badge kind-${t.kind}${left ? '' : ' none'}${left && worst === 0 ? ' hot' : ''}${b.dataset.tab === tab && open ? ' on' : ''}`;
+    b.replaceChildren(h('span', { class: 'wb-glyph', 'aria-hidden': 'true' }, t.kind === 'untapped' ? '◆' : '⚠'), h('b', {}, String(left)), ` ${left === 1 ? t.one : t.label}`);
+    b.title = list.length ? `${left} open of ${list.length}${left && worst === 0 ? `, including ${t.kind === 'gotcha' ? 'a wreck' : 'a high one'}` : ''}. Click to read them` : `No ${t.label.toLowerCase()}`;
   });
-  $('#reading-toggle').textContent = open ? 'Hide' : 'Show';
+  $('#reading-toggle').textContent = open ? '▴' : '▾';
+  $('#reading-toggle').title = open ? 'Fold the reading away (Esc)' : 'Open the full reading';
   $('#reading-title').textContent = an?.title || (an?.nodes?.length ? state.board?.name || 'The build' : 'No reading yet');
+  $('#reading-title').classList.toggle('on', open && tab === 'build');
   const body = $('#reading-body');
   if (!an) { body.replaceChildren(h('p', { class: 'muted' }, 'Add screenshots and notes to the Scrapbook, then press Analyse.')); return; }
   const t = TABS[tab];
@@ -118,9 +126,13 @@ function render() {
 
 function toggle(force) {
   open = force ?? !open;
-  localStorage.setItem('loom.reading.open', open ? '1' : '0');
   render();
-  window.dispatchEvent(new Event('resize')); // canvases below size themselves to the stage
+}
+// a badge or the title opens the drop-down on its tab; the one already showing folds it away
+function pick(which) {
+  if (open && tab === which) return toggle(false);
+  tab = which; localStorage.setItem('loom.reading.tab', tab);
+  toggle(true);
 }
 
 // Open the strip on one tab (the Flow side panel uses this to show a loose end in full).
@@ -130,10 +142,12 @@ export function showLooseEnds(which) {
 }
 
 export function initReading() {
-  $$('#reading-tabs button').forEach((b) => {
-    b.onclick = () => { tab = b.dataset.tab; localStorage.setItem('loom.reading.tab', tab); if (!open) toggle(true); else render(); };
-  });
+  $$('#reading-tabs button').forEach((b) => { b.onclick = () => pick(b.dataset.tab); });
+  $('#reading-title').onclick = () => pick('build');
   $('#reading-toggle').onclick = () => toggle();
+  // folds away on a click anywhere else (a dialog opened from it, such as Ask Counsel, leaves it be) or Escape
+  document.addEventListener('pointerdown', (e) => { if (open && !e.target.closest('#reading, dialog')) toggle(false); }, true);
+  document.addEventListener('keydown', (e) => { if (open && e.key === 'Escape' && !document.querySelector('dialog[open]')) toggle(false); });
   on('analysis', render);
   on('run', (m) => { if (!m?.ev || m.ev.type === 'start' || m.ev.type === 'done' || m.ev.type === 'error') render(); });
   render();

@@ -58,15 +58,14 @@
   <!-- READING: the build description and its loose ends (1.0 gotchas, gaps, untapped resources), above every view -->
   <section id="reading" class="reading">
     <div class="reading-head">
-      <h2 id="reading-title" class="reading-title">No reading yet</h2>
-      <div class="seg" id="reading-tabs">
-        <button data-tab="build" class="on">Build</button>
-        <button data-tab="gotchas">Gotchas</button>
-        <button data-tab="gaps">Gaps</button>
-        <button data-tab="untapped">Untapped</button>
+      <button id="reading-title" class="reading-title" type="button" title="Read the build description">No reading yet</button>
+      <div class="warn-badges" id="reading-tabs" aria-label="Loose ends">
+        <button data-tab="gotchas" type="button">Gotchas</button>
+        <button data-tab="gaps" type="button">Gaps</button>
+        <button data-tab="untapped" type="button">Untapped</button>
       </div>
       <span class="spacer"></span>
-      <button class="btn-mini" id="reading-toggle">Hide</button>
+      <button class="btn-mini reading-toggle" id="reading-toggle" type="button">▾</button>
     </div>
     <div id="reading-body" class="reading-body"></div>
   </section>
