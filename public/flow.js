@@ -878,14 +878,19 @@ function render() {
   portMap = assignPorts(portRec); portRec = null;
   usedLanes = new Map();
   const tagged = []; // edges with a label, placed once every line is drawn
+  // every arrowhead goes on after every line, so no line (or its moving bands) ever runs over a head; each cap
+  // is its own .edge group with the same ends, so it lights and dims with its link
+  let caps = '';
   for (const e of graph.edges) {
     if (e.internal) continue;
     const a = graph.byId.get(e.from), b = graph.byId.get(e.to), g = edgeGeometry(a, b, e), st = EDGES[e.kind];
     if (e.label) tagged.push({ e, color: st.color, i: tagged.length });
     // a grant is a bronze chain laid over the edge, whether Loom drew the edge or the analysis did
     const chain = e.grant ? `<path class="edge-chain" d="${g.d}"><title>${esc(`${graph.byId.get(e.from).label} grants ${e.grant}`)}</title></path>` : '';
-    svg += `<g class="edge${e.grant ? ' is-grant' : ''}" data-from="${esc(e.from)}" data-to="${esc(e.to)}"${e.label ? ` data-tag="${tagged.length - 1}"` : ''} style="--ec:${st.color}"><path class="edge-glow" d="${g.d}" stroke="${st.color}"/><path class="edge-line" d="${g.d}" stroke="${st.color}" ${st.dash ? `stroke-dasharray="${st.dash}"` : ''} marker-end="url(#arr-${e.kind})"/>${chain}</g>`;
+    svg += `<g class="edge${e.grant ? ' is-grant' : ''}" data-from="${esc(e.from)}" data-to="${esc(e.to)}"${e.label ? ` data-tag="${tagged.length - 1}"` : ''} style="--ec:${st.color}"><path class="edge-glow" d="${g.d}" stroke="${st.color}"/><path class="edge-line" d="${g.d}" stroke="${st.color}" ${st.dash ? `stroke-dasharray="${st.dash}"` : ''}/>${chain}</g>`;
+    caps += `<g class="edge edge-capg${e.grant ? ' is-grant' : ''}" data-from="${esc(e.from)}" data-to="${esc(e.to)}"><path class="edge-cap" d="${g.d}" marker-end="url(#arr-${e.kind})"/></g>`;
   }
+  svg += `<g class="edge-caps">${caps}</g>`;
   edgesEl.innerHTML = svg;
   const labelRects = placeLabels(tagged);
 
