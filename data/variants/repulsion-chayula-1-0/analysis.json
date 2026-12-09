@@ -45,15 +45,20 @@
   {
    "title": "Ancient Blooms fire Explosive Transmutation",
    "severity": "rough",
-   "status": "unfilled",
-   "why": "Wildwood's Gifts is Remnant-tagged, but nothing states Blooms count for Transmutation.",
-   "confirm": "In game: stand on a Bloom with Transmutation up.",
+   "status": "cleared: player saw Bloom pickups fire Transmutation (pre-1.0); nothing in the 1.0 summary touches either skill",
+   "why": "Wildwood's Gifts is Remnant-tagged and Transmutation triggers on any Remnant pickup; confirmed first-hand in 0.5.5e. Blast element is unstated (poe2db: depends on Remnant type); assumed Physical.",
+   "confirm": "Day one of 1.0: pick up a Bloom with Transmutation up, then test on a dummy with and without Sundered Armour (about 25% more means Physical).",
    "workaround": "Blooms still refill Charm charges; boss strips come from Kalguur only.",
    "knockOn": "",
    "nodes": [
     "blooms",
     "transmutation"
-   ]
+   ],
+   "resolution": {
+    "outcome": "resolved",
+    "summary": "Player confirms in pre-1.0 play that Bloom pickups fire Transmutation; blast damage type still assumed Physical (speculative)",
+    "at": 1796826326914
+   }
   },
   {
    "title": "Empire's Grasp Sunder line",
@@ -175,11 +180,12 @@
    "label": "Ancient Blooms",
    "type": "resource",
    "era": "both",
-   "confidence": "speculative",
-   "summary": "Steady pickups on bosses; may or may not fire Transmutation",
+   "confidence": "likely",
+   "summary": "Steady pickups on bosses; each fires Transmutation (player-confirmed, pre-1.0)",
    "detail": [
-    "Wildwood's Gifts is Remnant-tagged",
-    "Whether a Bloom counts as a Remnant for Explosive Transmutation is untested"
+    "Wildwood's Gifts is Remnant-tagged; the player has seen Bloom pickups fire Transmutation (0.5.5e)",
+    "Blast element unknown: Transmutation's damage depends on Remnant type; assumed Physical (speculative) as the skill and helm carry no element tags",
+    "Recheck the trigger and element on day one of 1.0"
    ],
    "cards": [
     "plan10"
@@ -467,12 +473,6 @@
    "label": "5 charm charges"
   },
   {
-   "from": "blooms",
-   "to": "transmutation",
-   "kind": "triggers",
-   "label": "untested"
-  },
-  {
    "from": "repulsion",
    "to": "empires-grasp",
    "kind": "triggers",
@@ -603,6 +603,12 @@
    "to": "transmutation",
    "kind": "scales",
    "label": "Physical blast"
+  },
+  {
+   "kind": "triggers",
+   "from": "blooms",
+   "to": "transmutation",
+   "label": "Remnant pickup (Physical?)"
   }
  ],
  "keywords": [
@@ -813,6 +819,7 @@
   }
  ],
  "next": [
+  "Day one of 1.0: check that Bloom pickups still fire Transmutation, and whether Sundered Armour raises the blast (Physical or not)",
   "Withering Touch: Flame Breath is the surest host (Purple Flames Chaos on every tick). Manifestations also work if they stay in your Presence when you collect Flames (The Hollow Mask); test both and keep the one that holds 10 Withered on a boss.",
   "Take the Unravelling option where Chaos contributes to Flammability and Ignite Magnitude.",
   "Before 11 December, test in 0.5 whether Fireflower fires a Ruby Charm. Everything else depends on it.",
