@@ -102,7 +102,7 @@ function render() {
   $('#reading-toggle').textContent = open ? 'Hide' : 'Show';
   $('#reading-title').textContent = an?.title || (an?.nodes?.length ? state.board?.name || 'The build' : 'No reading yet');
   const body = $('#reading-body');
-  if (!an) { body.replaceChildren(h('p', { class: 'muted' }, 'Add cards to the board, then press Analyse.')); return; }
+  if (!an) { body.replaceChildren(h('p', { class: 'muted' }, 'Add screenshots and notes to the Scrapbook, then press Analyse.')); return; }
   const t = TABS[tab];
   if (t) {
     const list = (an[tab] || []).filter((x) => x && typeof x === 'object');

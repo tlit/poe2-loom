@@ -36,10 +36,11 @@
   </div>
 
   <nav class="tabs" role="tablist">
-    <button data-view="board" class="tab">Board</button>
-    <button data-view="flow" class="tab">Flow</button>
-    <button data-view="tree" class="tab">Passive Tree</button>
-    <button data-view="range" class="tab">Range</button>
+    <button data-view="board" class="tab"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="7" height="6" rx=".6" transform="rotate(-8 5 6.5)"/><rect x="7.5" y="6" width="7" height="6" rx=".6" transform="rotate(6 11 9)"/><path d="M4.2 13.5h4"/></svg><span>Scrapbook</span></button>
+    <span class="tab-sep" aria-hidden="true"></span>
+    <button data-view="flow" class="tab"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2.5" width="4.5" height="3.5" rx=".6"/><rect x="1" y="10" width="4.5" height="3.5" rx=".6"/><rect x="10.5" y="6.25" width="4.5" height="3.5" rx=".6"/><path d="M5.5 4.25c2.5 0 2.5 3.75 5 3.75M5.5 11.75c2.5 0 2.5-3.75 5-3.75"/></svg><span>Flow</span></button>
+    <span class="tab-sep" aria-hidden="true"></span>
+    <button data-view="tree" class="tab"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="1.8"/><circle cx="8" cy="2.2" r="1.2"/><circle cx="13.2" cy="11" r="1.2"/><circle cx="2.8" cy="11" r="1.2"/><circle cx="13" cy="4.2" r=".9"/><path d="M8 6.2V3.4M9.6 8.9l2.6 1.5M6.4 8.9 3.8 10.4M12.1 5l-.9 .8"/></svg><span>Passive Tree</span></button>
   </nav>
 
   <div class="top-right">
@@ -72,43 +73,39 @@
 
   <div id="stage">
 
-    <!-- BOARD -->
+    <!-- SCRAPBOOK: every screenshot and note about the build, today's and 1.0's, on one surface -->
     <section id="view-board" class="view">
-      <div class="zone" data-zone="pre">
+      <div class="zone scrap">
         <div class="zone-head">
           <div>
-            <h2>As It Stands</h2>
-            <p>pre-1.0 · the game and your character today</p>
+            <h2>Scrapbook</h2>
+            <p>screenshots and notes, each tagged <b class="era-word pre">Today</b> or <b class="era-word one">1.0</b></p>
           </div>
           <div class="zone-tools">
-            <span class="zone-count" data-count="pre"></span>
-            <button class="btn-mini" data-pick="pre" title="Choose screenshots from your computer (you can also paste or drag them in)">+ Image</button>
-            <button class="btn-mini" data-note="pre">+ Note</button>
-            <button class="btn-mini" data-tidy="pre" title="Arrange cards in a neat grid">Tidy</button>
+            <span class="zone-count" id="scrap-count"></span>
+            <button class="btn-mini" id="scrap-pick" title="Choose screenshots from your computer (you can also paste or drag them in)">+ Image</button>
+            <button class="btn-mini" id="scrap-note">+ Note</button>
+            <button class="btn-mini" id="scrap-tidy" title="Arrange cards in a neat grid: Today first, then 1.0">Tidy</button>
+            <button class="btn-mini" id="scrap-help-toggle" title="How to use the Scrapbook">? How to use</button>
           </div>
         </div>
-        <div class="zone-canvas" data-canvas="pre">
-          <div class="zone-plane" data-plane="pre"></div>
-          <div class="zone-empty">Drop screenshots here<br><span>or hover and press Ctrl+V to paste</span></div>
+        <div class="scrap-body">
+        <div class="zone-canvas" id="scrap-canvas">
+          <div class="zone-plane" id="scrap-plane"></div>
+          <div class="zone-empty">Paste or drop screenshots here<br><span>hover here and press Ctrl+V · double-click for a note</span></div>
         </div>
-      </div>
-      <div id="zone-split" class="zone-split" title="Drag to resize"></div>
-      <div class="zone" data-zone="one">
-        <div class="zone-head">
-          <div>
-            <h2>1.0</h2>
-            <p>released · confirmed · leaked</p>
-          </div>
-          <div class="zone-tools">
-            <span class="zone-count" data-count="one"></span>
-            <button class="btn-mini" data-pick="one" title="Choose screenshots from your computer (you can also paste or drag them in)">+ Image</button>
-            <button class="btn-mini" data-note="one">+ Note</button>
-            <button class="btn-mini" data-tidy="one" title="Arrange cards in a neat grid">Tidy</button>
-          </div>
-        </div>
-        <div class="zone-canvas" data-canvas="one">
-          <div class="zone-plane" data-plane="one"></div>
-          <div class="zone-empty">Drop 1.0 reveals here<br><span>patch notes, leaks, new gems, the new tree</span></div>
+        <aside class="scrap-help" id="scrap-help" hidden>
+          <button class="scrap-help-x" id="scrap-help-x" title="Hide (the ? How to use button brings it back)" aria-label="Hide the guide">×</button>
+          <h3>How to use the Scrapbook</h3>
+          <ol>
+            <li><b>Collect.</b> Screenshot anything about the build: skill and support gems, gear, passives, ascendancy, patch notes, leaks, a Path of Building panel. Hover here and press <kbd>Ctrl</kbd>+<kbd>V</kbd>, drag files in, or use <b>+ Image</b>.</li>
+            <li><b>Write it down.</b> Double-click empty space (or <b>+ Note</b>) for a note: a plan, a question, a patch-note line. Pasted text becomes a note too.</li>
+            <li><b>Tag the era.</b> Click a card's <b class="era-word pre">Today</b> / <b class="era-word one">1.0</b> tag to switch it. On a 1.0 card, the next tag says how sure it is: released, confirmed, leaked or rumour.</li>
+            <li><b>Name it.</b> The kind tag (skill, gear…) and the name under an image are optional; Claude reads the picture either way.</li>
+            <li><b>Analyse.</b> Press <b>Analyse</b> and Claude reads every card and draws how the build fits together on the <b>Flow</b> view. Counsel sees the Scrapbook too, so you can ask about any card.</li>
+          </ol>
+          <p class="scrap-help-keys">Drag to move · drag the corner to resize · double-click an image to enlarge · <kbd>Delete</kbd> removes, <kbd>Ctrl</kbd>+<kbd>Z</kbd> brings it back</p>
+        </aside>
         </div>
       </div>
     </section>
@@ -193,14 +190,6 @@
       </div>
     </section>
 
-    <!-- RANGE -->
-    <section id="view-range" class="view">
-      <div class="range-wrap">
-        <canvas id="range-canvas"></canvas>
-        <div class="range-hint">Drag minions, enemies and the target · drag empty space to pan · scroll or pinch to zoom</div>
-      </div>
-      <aside id="range-panel" class="range-panel"></aside>
-    </section>
   </div>
   </div>
 

@@ -5,7 +5,6 @@ import { initFlow } from './flow.js';
 import { initGear } from './gear.js';
 import { initTree } from './tree.js';
 import { initChat } from './chat.js';
-import { initRange } from './range.js';
 import { initCodex, loadCodex } from './codex.js';
 import { initReading } from './reading.js';
 import { openPaste } from './paste.js';
@@ -117,7 +116,7 @@ function connect() {
 async function loadAgent() { state.agent = (await api('/api/status')).agent; emit('agent'); }
 
 async function boot() {
-  initBoard(); initFlow(); initGear(); initRange(); initReading(); initVariants();
+  initBoard(); initFlow(); initGear(); initReading(); initVariants();
   on('focus-card', (id) => requestAnimationFrame(() => focusCard(id)));
   on('save-state', (s) => { const el = $('#save-state'); el.textContent = s === 'error' ? 'not saved' : s; el.dataset.s = s; });
 
@@ -148,14 +147,15 @@ async function boot() {
   state.run = status.run ? { kind: status.run.kind, log: status.run.log.filter((e) => e.type !== 'start') } : null;
 
   // the address names a view, and can name a node on the Flow chart: #flow?node=flame-breath
-  const VIEWS = ['board', 'flow', 'tree', 'range'];
+  const VIEWS = ['board', 'flow', 'tree'];
   const fromHash = () => {
     const [v, q] = location.hash.slice(1).split('?');
     const node = new URLSearchParams(q || '').get('node');
     return { v: VIEWS.includes(v) ? v : null, node };
   };
   const first = fromHash();
-  setView(first.v || localStorage.getItem('loom.view') || 'board');
+  const saved = localStorage.getItem('loom.view'); // (a view since retired, such as Range, falls back to the Scrapbook)
+  setView(first.v || (VIEWS.includes(saved) ? saved : 'board'));
   if (first.node) setTimeout(() => emit('flow-select', first.node), 600);
   window.addEventListener('hashchange', () => { const { v, node } = fromHash(); if (v) setView(v); if (node) requestAnimationFrame(() => emit('flow-select', node)); });
   renderBoard();

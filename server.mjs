@@ -43,7 +43,7 @@ const F = {
   settings: SETTINGS,
 };
 const CODEX_ICONS = path.join(DATA, 'codex-icons');
-const DEFAULT_BOARD = { name: 'Untitled build', cards: [], split: 0.5, trees: {}, activeTree: null };
+const DEFAULT_BOARD = { name: 'Untitled build', cards: [], trees: {}, activeTree: null };
 
 const ANALYSE_TOOLS = ['Read', 'Glob', 'Grep', 'WebSearch', 'WebFetch', 'Bash(node tools/tree-search.mjs:*)', 'Bash(node tools/poe2db.mjs:*)', 'Bash(node tools/poeninja.mjs:*)'];
 // a resolve run researches and proposes; the player applies, so it gets no Edit or Write

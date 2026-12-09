@@ -82,7 +82,7 @@ function render() {
   if (stick || run) log.scrollTop = log.scrollHeight;
   $('#chat-stop').hidden = !run;
   $('#chat-send').disabled = !!state.run;
-  $('#counsel-sub').textContent = state.run ? (state.run.kind === 'chat' ? 'Working…' : 'Busy analysing the board…') : state.agent?.agent === 'paste' ? 'You relay each message to a chat site' : `${agentLabel()}, working inside this folder`;
+  $('#counsel-sub').textContent = state.run ? (state.run.kind === 'chat' ? 'Working…' : 'Busy analysing the Scrapbook…') : state.agent?.agent === 'paste' ? 'You relay each message to a chat site' : `${agentLabel()}, working inside this folder`;
   paintPicker();
 }
 

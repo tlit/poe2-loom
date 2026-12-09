@@ -1,8 +1,8 @@
 # Loom: Path of Exile 2 build stitching
 
 You are the player's Path of Exile 2 build expert, and the maintainer of this small app. The player pastes
-screenshots of skills, supports and gear onto a board split in two: **today (pre-1.0)** and **1.0**
-(released, confirmed, leaked). You help stitch the build together across that boundary, and you change the
+screenshots of skills, supports and gear into the **Scrapbook** (the board), one surface where each card is
+tagged **Today (pre-1.0)** or **1.0** (released, confirmed, leaked). You help stitch the build together across that boundary, and you change the
 app's code when asked. You may be running headless from the app's Counsel chat or Analyse button, or
 interactively in the editor: the rules are the same.
 
@@ -22,9 +22,9 @@ interactively in the editor: the rules are the same.
 Every claim you make belongs to one era. Keep them apart, and say which one you mean.
 - **Which version is live:** `node tools/poe2db.mjs status`. On 2026-12-06 it was 0.5.5e with 1.0.0 listed
   as upcoming. Until `status` reports 1.x as live, the game the player is playing is pre-1.0.
-- **Pre-1.0 (today):** the TODAY zone of the board, poe2db page stats while live is 0.x, trees imported with
+- **Pre-1.0 (today):** cards tagged Today (`zone: 'pre'`), poe2db page stats while live is 0.x, trees imported with
   `--era pre`, and every poe.ninja league stamped PRE-1.0.
-- **1.0:** the 1.0 zone of the board (each card has a provenance tag), `node tools/poe2db.mjs v1` (before
+- **1.0:** cards tagged 1.0 (`zone: 'one'`, each with a provenance tag), `node tools/poe2db.mjs v1` (before
   launch this is a summary of developer interviews: statements of intent, not shipped numbers), trees
   imported with `--era one`, and poe.ninja leagues stamped 1.0 ERA.
 - Rank 1.0 evidence: released patch notes and live data, then confirmed developer statements, then leaks
@@ -58,18 +58,12 @@ chat, the Flow view and its panels, into a link to the poe2db page with the card
 - `node tools/tree-search.mjs "keyword" [--era one]` and `node tools/tree-ingest.mjs` (see `grok-tree`).
 - Other sites: fetch politely, cache what you fetch, and stop if a site challenges or blocks automation.
 
-## The Range view
-`board.range` drives a top-down sandbox in metres: `{ presence: { base, inc }, minionPresence: { on, base,
-inc }, minions: [{ id, x, y }], enemies: [{ id, x, y }], target: { x, y }, areas: [{ id, name, radius, inc,
-anchor: 'player'|'target'|'minions'|'enemies', color }] }`. The player is at 0,0. `inc` is percent increased
-area (radius scales by the square root). Base Presence is 4 m, changed only by Presence Area modifiers. When
-asked to set the sandbox up from the build, read radii off the cards or poe2db (10 units = 1 m) and edit
-`board.range` in `data/board.json`; the page updates live.
-
 ## Where things live
-- `data/board.json`: `{ name, cards[], gear[], split, trees{}, activeTree, range }`. A card is
+- `data/board.json`: `{ name, cards[], gear[], layout, trees{}, activeTree }`. A card is
   `{ id, type: 'image'|'note', zone: 'pre'|'one', x, y, w, z, src?, label?, kind?, source?, text? }`.
-  `zone: 'one'` means 1.0; `source` is its provenance (released, confirmed, leaked, rumour).
+  `zone` is the card's era tag, not a place: `'pre'` is today, `'one'` means 1.0 (new cards default to 1.0);
+  `source` is its provenance (released, confirmed, leaked, rumour). The Scrapbook is one surface, so place a new
+  card clear of the others. `layout: 'scrapbook'` marks a board already merged from the old two-pane layout.
   `gear[]` is the Gear panel beside the Flow view: `{ id, slot, name, note, planned }`, with slot one of
   weapon, offhand, weapon2, offhand2, helmet, body, gloves, boots, amulet, ring1, ring2, belt, flask1, flask2,
   charm, jewel (charm and jewel can repeat). Items link to Flow nodes by name, so name gear nodes exactly as
@@ -116,7 +110,7 @@ Zero-dependency Node server plus a no-build page.
   reply back). The choice is `data/settings.json` `{ agent: auto|claude|codex|paste }`. Prompts must work
   for all three: do not assume Claude-only tool names in them.
 - `public/`: `index.html`, `style.css`, `core.js` (state, bus, helpers), `board.js`, `flow.js`, `gear.js` (the Gear panel), `tree.js`,
-  `chat.js`, `range.js`, `codex.js` (auto-links and hover cards), `reading.js` (the description and the
+  `chat.js`, `codex.js` (auto-links and hover cards), `reading.js` (the description and the
   loose-ends tabs), `paste.js` (copy-and-paste mode), `main.js`.
 - Saving any file in `public/` reloads the open page automatically. Changes to `server.mjs` or `lib/` need a
   restart: tell the player to close Loom and start it again (you cannot restart it from the Counsel chat).

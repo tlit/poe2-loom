@@ -1109,7 +1109,7 @@ function renderSide() {
     const want = selected && !selected.startsWith('group:') ? `#flow?node=${encodeURIComponent(selected)}` : '#flow';
     if (location.hash !== want) history.replaceState(null, '', want);
   }
-  if (!an) { side.innerHTML = '<div class="side-empty"><h3>What you get</h3><p>Claude reads every card on the board, works out what feeds what, and draws it here: gear and passives on the left, skills in the middle, payoffs on the right.</p><p>Gaps, 1.0 changes and next steps appear in this panel.</p></div>'; return; }
+  if (!an) { side.innerHTML = '<div class="side-empty"><h3>What you get</h3><p>Claude reads every card in the Scrapbook, works out what feeds what, and draws it here: gear and passives on the left, skills in the middle, payoffs on the right.</p><p>Gaps, 1.0 changes and next steps appear in this panel.</p></div>'; return; }
   const g = selected?.startsWith('group:') && graph?.rings.find((r) => `group:${r.id}` === selected);
   if (g) {
     const ids = new Set(g.members.map((m) => m.id));
