@@ -33,15 +33,23 @@ export async function openPaste(kind, message = '') {
   return new Promise((resolve) => {
     let saved = false;
     const close = () => { dlg.close(); dlg.remove(); dlg = null; resolve(saved); };
+    let force = false;
+    const drawBtn = h('button', { type: 'button', class: 'btn-gold small', onclick: () => submit() }, kind === 'analyse' ? 'Draw the reading' : 'Add to Counsel');
     const submit = async () => {
       msg.className = 'dlg-msg'; msg.textContent = 'Reading the reply…';
       try {
-        await api('/api/paste/reply', { method: 'POST', body: { kind, message, reply: replyBox.value } });
+        const r = await api('/api/paste/reply', { method: 'POST', body: { kind, message, reply: replyBox.value, force } });
         saved = true;
-        toast(kind === 'analyse' ? 'The reading is ready.' : 'Reply added to Counsel.', 'good');
+        if (kind === 'analyse' && r?.undo) toast('The reading is ready.', 'good', { label: 'Undo', run: async () => { try { await api('/api/analysis/undo', { method: 'POST' }); toast('The earlier reading is back.', 'good'); } catch (e) { toast(e.message, 'bad'); } } });
+        else toast(kind === 'analyse' ? 'The reading is ready.' : 'Reply added to Counsel.', 'good');
         close();
-      } catch (e) { msg.className = 'dlg-msg bad'; msg.textContent = e.message; }
+      } catch (e) {
+        msg.className = 'dlg-msg bad'; msg.textContent = e.message;
+        if (e.data?.confirm || /would drop|already have/.test(e.message)) { force = true; msg.textContent = e.message + ' Press "Draw it anyway" to replace the reading (you can undo it).'; drawBtn.textContent = 'Draw it anyway'; }
+      }
     };
+    replyBox.addEventListener('input', () => { if (force) { force = false; drawBtn.textContent = kind === 'analyse' ? 'Draw the reading' : 'Add to Counsel'; } });
+    replyBox.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); submit(); } });
 
     dlg = h('dialog', { class: 'dlg paste-dlg' },
       h('h3', {}, kind === 'analyse' ? 'Analyse by copy and paste' : 'Ask by copy and paste'),
@@ -66,8 +74,12 @@ export async function openPaste(kind, message = '') {
       msg,
       h('div', { class: 'dlg-actions' },
         h('button', { type: 'button', class: 'btn-mini', onclick: close }, 'Cancel'),
-        h('button', { type: 'button', class: 'btn-gold small', onclick: submit }, kind === 'analyse' ? 'Draw the reading' : 'Add to Counsel')));
-    dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+        drawBtn));
+    dlg.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      if (replyBox.value.trim()) { msg.className = 'dlg-msg'; msg.textContent = 'Your pasted reply is still here. Press Cancel to throw it away.'; return; }
+      close();
+    });
     document.body.append(dlg);
     dlg.showModal();
     promptBox.scrollTop = 0;

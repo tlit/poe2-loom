@@ -137,6 +137,7 @@
         </div>
         <div id="flow-canvas" class="flow-canvas">
           <button class="btn-mini present-exit" id="present-exit" type="button">Leave presentation</button>
+          <div class="present-title" id="present-title" aria-hidden="true"></div>
           <div class="flow-zoom" role="group" aria-label="Zoom"><button class="btn-mini" id="flow-zoom-in" type="button" aria-label="Zoom in">+</button><button class="btn-mini" id="flow-zoom-out" type="button" aria-label="Zoom out">−</button></div>
           <div id="flow-world" class="flow-world">
             <svg id="flow-edges" class="flow-edges" width="10" height="10"></svg>
@@ -185,7 +186,7 @@
     <section id="view-range" class="view">
       <div class="range-wrap">
         <canvas id="range-canvas"></canvas>
-        <div class="range-hint">Drag minions, enemies and the target · drag empty space to pan · scroll to zoom</div>
+        <div class="range-hint">Drag minions, enemies and the target · drag empty space to pan · scroll or pinch to zoom</div>
       </div>
       <aside id="range-panel" class="range-panel"></aside>
     </section>

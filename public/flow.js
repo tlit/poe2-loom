@@ -658,14 +658,16 @@ function applyView() { world.style.transform = `translate(${view.x}px, ${view.y}
 // A card's name is never cut short: a long one is set a little smaller, and if it still does not fit it takes
 // two lines (and the summary gives up a line for it).
 function fitLabels() {
+  const range = document.createRange();
+  const over = (el) => { range.selectNodeContents(el); const k = view.k || 1; return range.getBoundingClientRect().width / k > el.clientWidth - 0.5 || el.scrollWidth > el.clientWidth; };
   for (const el of nodesEl.querySelectorAll('.fnode-label')) {
     el.style.fontSize = ''; el.classList.remove('two');
     el.closest('.fnode')?.classList.remove('long-name');
-    if (el.scrollWidth <= el.clientWidth) continue;
+    if (!el.clientWidth || !over(el)) continue;
     const base = parseFloat(getComputedStyle(el).fontSize);
     let size = base;
-    while (size > base * 0.8 && el.scrollWidth > el.clientWidth) { size -= 0.5; el.style.fontSize = size + 'px'; }
-    if (el.scrollWidth > el.clientWidth) { el.style.fontSize = ''; el.classList.add('two'); el.closest('.fnode')?.classList.add('long-name'); }
+    while (size > base * 0.8 && over(el)) { size -= 0.5; el.style.fontSize = size + 'px'; }
+    if (over(el)) { el.style.fontSize = ''; el.classList.add('two'); el.closest('.fnode')?.classList.add('long-name'); }
   }
 }
 
@@ -720,10 +722,12 @@ function focusOn(id) {
 }
 const selectAndShow = (id) => { selected = id; paint(); renderSide(); focusOn(id); };
 
-function fit() {
+let holdUntil = 0;
+function fit(e) {
   if (!graph) return;
   const r = canvas.getBoundingClientRect();
   if (!r.width) return;
+  if (selected && Date.now() < holdUntil && !(e && e.type === 'click')) { focusOn(selected); return; }
   const pad = 60;
   // top down, fit the width and let the chart scroll downwards rather than shrinking it to nothing
   view.k = graph.vertical
@@ -1012,7 +1016,9 @@ function renderSide() {
   const sec = (title, items, fn) => (items?.length ? `<section class="side-sec"><h3>${title}</h3>${items.map(fn).join('')}</section>` : '');
   const groupItem = (r) => `<div class="side-item group-item" data-group-go="${esc(r.id)}" style="--g:${esc(r.color)}"><b>${esc(r.label)}</b>${r.auto ? ' <span class="impact">auto</span>' : ''}<p>${esc(r.members.map((m) => m.label).join(' · '))}</p></div>`;
   const SEV_RANK = { wreck: 0, dent: 1, rough: 2 };
-  const NOW_FIRST = (s) => (/\b(before (launch|1\.0)|today|now|this week|in 0\.5|pre-1\.0|while (you )?can)\b/i.test(String(s)) ? 1 : 0);
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+  const pastDue = (s) => { const m = String(s).match(/\bbefore (\d{1,2}) (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*/i); if (!m) return false; const now = new Date(); const d = new Date(now.getFullYear(), MONTHS.indexOf(m[2].toLowerCase()), +m[1]); return now >= d && now - d < 180 * 864e5; };
+  const NOW_FIRST = (s) => (pastDue(s) ? -1 : /\b(before (launch|1\.0)|today|now|this week|in 0\.5|pre-1\.0|while (you )?can)\b/i.test(String(s)) ? 1 : 0);
   const open = (an.gotchas || []).map((g, i) => ({ g, i })).filter(({ g }) => !settled(g.status))
     .sort((a, b) => (SEV_RANK[String(a.g.severity).toLowerCase()] ?? 3) - (SEV_RANK[String(b.g.severity).toLowerCase()] ?? 3));
   const plan = open.length || an.next?.length ? `<section class="side-sec launch"><h3>First things to do</h3>${open.slice(0, 4).map(({ g }) =>
@@ -1120,12 +1126,15 @@ export function initFlow() {
     document.body.classList.toggle('presenting', on);
     if (on && !document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
     if (!on && document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
-    requestAnimationFrame(() => requestAnimationFrame(fit));
+    if (on && $('#flow-legend')) $('#flow-legend').open = false;
+    const title = $('#present-title');
+    if (title) title.textContent = on ? (state.board?.name || 'Build') : '';
+    requestAnimationFrame(() => requestAnimationFrame(() => { fitLabels(); if (on && selected) focusOn(selected); else fit(); }));
   };
   $('#flow-present').onclick = () => present(true);
   $('#present-exit').onclick = () => present(false);
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('presenting')) present(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('presenting') && !selected) present(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('presenting')) { e.preventDefault(); if (selected) { selected = null; paint(); renderSide(); } present(false); } }, true);
   $('#flow-orient').onclick = () => {
     dir = dir === 'tb' ? 'lr' : 'tb';
     localStorage.setItem('loom.flow.dir', dir);
@@ -1155,14 +1164,21 @@ export function initFlow() {
     window.dispatchEvent(new Event('resize'));
   };
   sideBtn.onclick = () => showSide(side.hidden);
-  showSide(localStorage.getItem('loom.flow.side') !== 'off');
+  showSide(localStorage.getItem('loom.flow.side') ? localStorage.getItem('loom.flow.side') !== 'off' : innerWidth > 640); // a phone starts with the chart alone
   $$('#flow-era button').forEach((b) => { b.onclick = () => { era = b.dataset.era; $$('#flow-era button').forEach((x) => x.classList.toggle('on', x === b)); paint(); }; });
   $('#flow-stop').onclick = () => api('/api/stop', { method: 'POST' }).catch((e) => toast(e.message, 'bad'));
 
   on('analysis', () => { selected = null; render(); });
   // the Gear panel: hovering an item lights its nodes; clicking its icon selects the first one
   on('gear-hover', (ids) => paint(ids?.length ? { ids } : undefined));
-  on('flow-select', (id) => { if (!graph?.byId.has(id)) return; selectAndShow(id); });
+  on('flow-select', (id) => {
+    if (!graph?.byId.has(id)) {
+      // a gap or a renamed node: say so, and keep the address in step with what is on screen
+      if (graph) { toast(`“${id}” is not a card on this chart`); history.replaceState(null, '', selected ? `#flow?node=${encodeURIComponent(selected)}` : '#flow'); }
+      return;
+    }
+    holdUntil = Date.now() + 2500; selectAndShow(id);
+  });
   on('board', () => { if (selected && graph?.byId.has(selected)) renderSide(); });
   // the Codex decides which items grant which skills: redraw if that changed, otherwise just refresh the art
   on('codex-loaded', () => {

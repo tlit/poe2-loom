@@ -1,7 +1,7 @@
 // The Range view: a top-down sandbox, in metres, for Presence, minions in and out
 // of it, minions' own presence, and skill areas such as explosion size.
 // State lives on the board as board.range, so Claude can set it up from your cards.
-import { state, saveBoard, on, h, $, uid, clamp } from './core.js';
+import { state, saveBoard, on, h, $, uid, clamp, pinch } from './core.js';
 
 const cv = $('#range-canvas'), ctx = cv.getContext('2d'), panel = $('#range-panel');
 const view = { x: 0, y: 0, k: 34, fitted: false }; // k = pixels per metre
@@ -220,9 +220,11 @@ function pick(cx, cy) {
 
 export function initRange() {
   let drag = null;
+  const pinching = pinch(cv, { get: () => ({ ...view }), set: (v) => { if (drag?.item) { drag.item.x = drag.from.x; drag.item.y = drag.from.y; } drag = null; Object.assign(view, v); schedule(); }, min: 5, max: 160 });
   cv.addEventListener('pointerdown', (e) => {
+    if (pinching()) return;
     const b = cv.getBoundingClientRect(), cx = e.clientX - b.left, cy = e.clientY - b.top, hit = pick(cx, cy);
-    drag = hit ? { item: hit } : { pan: { x: e.clientX - view.x, y: e.clientY - view.y } };
+    drag = hit ? { item: hit, from: { x: hit.x, y: hit.y } } : { pan: { x: e.clientX - view.x, y: e.clientY - view.y } };
     cv.setPointerCapture(e.pointerId);
   });
   cv.addEventListener('pointermove', (e) => {
@@ -233,6 +235,7 @@ export function initRange() {
     if (hit !== hover) { hover = hit; cv.style.cursor = hit ? 'move' : 'grab'; schedule(); }
   });
   cv.addEventListener('pointerup', () => { if (drag?.item) saveBoard(); drag = null; });
+  cv.addEventListener('pointercancel', () => { if (drag?.item) { drag.item.x = drag.from.x; drag.item.y = drag.from.y; schedule(); } drag = null; });
   cv.addEventListener('wheel', (e) => {
     e.preventDefault();
     // a trackpad's scroll (or shift+wheel) pans; a pinch or a mouse wheel's notches zoom

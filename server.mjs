@@ -201,7 +201,9 @@ function boardImages(board, readings) {
 // A node with no label takes its id as one.
 function cleanAnalysis(a) {
   a.nodes = a.nodes.filter((n) => n && typeof n === 'object' && (typeof n.id === 'string' || typeof n.id === 'number'))
-    .map((n) => ({ ...n, id: String(n.id), label: typeof n.label === 'string' && n.label.trim() ? n.label : String(n.id) }));
+    .map((n) => ({ ...n, id: String(n.id), label: typeof n.label === 'string' && n.label.trim() ? n.label : typeof n.name === 'string' && n.name.trim() ? n.name : String(n.id) }));
+  if (Array.isArray(a.edges)) a.edges = a.edges.map((e) => (e && typeof e === 'object' && e.from == null && e.source != null ? { ...e, from: e.source, to: e.target } : e));
+  if (!Array.isArray(a.edges) && Array.isArray(a.links)) a.edges = a.links.map((e) => (e && typeof e === 'object' ? { ...e, from: e.from ?? e.source, to: e.to ?? e.target } : e));
   const ids = new Set(a.nodes.map((n) => n.id));
   a.edges = (Array.isArray(a.edges) ? a.edges : []).filter((e) => e && typeof e === 'object' && ids.has(String(e.from)) && ids.has(String(e.to)))
     .map((e) => ({ ...e, from: String(e.from), to: String(e.to) }));
@@ -214,9 +216,19 @@ function cleanAnalysis(a) {
 function readAnalysis() { const a = readJson(F.analysis, null); return a && Array.isArray(a.nodes) ? cleanAnalysis(a) : a; }
 
 // Parse a reply into data/analysis.json. Returns an error message, or null when saved.
-function saveAnalysis(text, allText, board, readings, cost) {
+const MAX_NODES = 250;
+function saveAnalysis(text, allText, board, readings, cost, opts = {}) {
   const parsed = extractJson(text) || (allText || []).map(extractJson).filter(Boolean).pop();
   if (parsed && Array.isArray(parsed.nodes)) cleanAnalysis(parsed);
+  if (parsed && Array.isArray(parsed.nodes) && parsed.nodes.length > MAX_NODES) return `That reply has ${parsed.nodes.length} cards; Loom draws up to ${MAX_NODES}. Ask for a tighter reading (merge minor supports into their skill's card).`;
+  if (opts.check && parsed && Array.isArray(parsed.nodes) && parsed.nodes.length) {
+    const old = readAnalysis();
+    const lost = [];
+    if (old?.nodes?.length && parsed.nodes.length < old.nodes.length * 0.5) lost.push(`${old.nodes.length - parsed.nodes.length} of ${old.nodes.length} cards`);
+    for (const k of ['gotchas', 'keywords', 'gaps', 'next']) if (old?.[k]?.length && !parsed[k]?.length) lost.push(`all ${old[k].length} ${k === 'next' ? 'next steps' : k}`);
+    if (old?.nodes && JSON.stringify(parsed.nodes) === JSON.stringify(old.nodes) && JSON.stringify(parsed.gotchas || []) === JSON.stringify(old.gotchas || [])) return { confirm: 'This reply is the same reading you already have.' };
+    if (lost.length) return { confirm: `This reply would drop ${lost.join(', ')}.` };
+  }
   if (!parsed || !Array.isArray(parsed.nodes) || !parsed.nodes.length) {
     const raw = path.join(variantDir(activeVariant()), 'analysis.raw.txt'); // beside the analysis it was meant to replace
     fs.writeFileSync(raw, text || '', 'utf8');
@@ -231,6 +243,7 @@ function saveAnalysis(text, allText, board, readings, cost) {
   writeJson(F.readings, readings);
   parsed.at = Date.now();
   if (cost) parsed.cost = cost;
+  if (fs.existsSync(F.analysis)) fs.copyFileSync(F.analysis, F.analysis.replace(/analysis\.json$/, 'analysis.prev.json'));
   writeJson(F.analysis, parsed);
   return null;
 }
@@ -392,8 +405,9 @@ async function route(req, res) {
 
   if (p === '/api/board' && m === 'GET') return send(res, 200, { ...DEFAULT_BOARD, ...readJson(F.board, {}) });
   if (p === '/api/board' && m === 'PUT') {
-    const { board, clientId } = await jsonBody(req);
+    const { board, clientId, variant } = await jsonBody(req);
     if (!board || !Array.isArray(board.cards)) return send(res, 400, { error: 'Bad board' });
+    if (variant && variant !== activeVariant()) return send(res, 409, { error: `That edit was for the variant "${variant}", which is no longer the one open. Reload to carry on.` });
     lastBoardHash = sha(writeJson(F.board, board));
     broadcast({ type: 'board', origin: clientId });
     return send(res, 200, { ok: true });
@@ -412,6 +426,14 @@ async function route(req, res) {
   if (p === '/api/codex' && m === 'GET') return send(res, 200, readJson(F.codex, { version: 1, entries: {} }));
   if (p.startsWith('/codex-icons/') && m === 'GET') return serveFile(res, CODEX_ICONS, p.slice('/codex-icons/'.length));
 
+  if (p === '/api/analysis/undo' && m === 'POST') {
+    const prev = F.analysis.replace(/analysis\.json$/, 'analysis.prev.json');
+    if (!fs.existsSync(prev)) return send(res, 404, { error: 'There is no earlier reading to go back to.' });
+    const now = fs.existsSync(F.analysis) ? fs.readFileSync(F.analysis) : null;
+    fs.copyFileSync(prev, F.analysis);
+    if (now) fs.writeFileSync(prev, now);
+    return send(res, 200, { ok: true });
+  }
   if (p === '/api/analysis' && m === 'GET') return send(res, 200, { analysis: readAnalysis(), readings: readJson(F.readings, {}) });
   if (p === '/api/settings' && m === 'PUT') {
     const b = await jsonBody(req);
@@ -430,8 +452,10 @@ async function route(req, res) {
     const reply = String(b.reply || '').trim();
     if (!reply) return send(res, 400, { error: 'Paste the reply first.' });
     if (b.kind === 'analyse') {
-      const err = saveAnalysis(reply, [reply], readJson(F.board, DEFAULT_BOARD), readJson(F.readings, {}));
-      return err ? send(res, 422, { error: err }) : send(res, 200, { ok: true });
+      if (reply.length > 1_500_000) return send(res, 413, { error: 'That reply is too big to be a reading (over 1.5 MB).' });
+      const err = saveAnalysis(reply, [reply], readJson(F.board, DEFAULT_BOARD), readJson(F.readings, {}), null, { check: !b.force });
+      if (err?.confirm) return send(res, 409, { error: err.confirm, confirm: true });
+      return err ? send(res, 422, { error: err }) : send(res, 200, { ok: true, undo: true });
     }
     const message = String(b.message || '').trim();
     if (!message) return send(res, 400, { error: 'Empty message' });

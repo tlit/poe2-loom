@@ -40,17 +40,31 @@ export function h(tag, attrs = {}, ...kids) {
 }
 
 let saveTimer;
+let savePending = null;
+async function putBoard() {
+  savePending = null;
+  try {
+    state.board.updated = Date.now();
+    await api('/api/board', { method: 'PUT', body: { clientId, board: state.board, variant: state.variants?.active } });
+    emit('save-state', 'saved');
+  } catch (e) { emit('save-state', 'error'); toast(`Could not save: ${e.message}`, 'bad'); }
+}
 export function saveBoard() {
   emit('save-state', 'saving');
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(async () => {
-    try {
-      state.board.updated = Date.now();
-      await api('/api/board', { method: 'PUT', body: { clientId, board: state.board } });
-      emit('save-state', 'saved');
-    } catch (e) { emit('save-state', 'error'); toast(`Could not save: ${e.message}`, 'bad'); }
-  }, 300);
+  savePending = putBoard;
+  saveTimer = setTimeout(putBoard, 300);
 }
+// Write any edit still waiting for its save delay now (before a variant switch, or the page closing).
+export async function flushBoard() {
+  clearTimeout(saveTimer);
+  if (savePending) await savePending();
+}
+window.addEventListener('pagehide', () => {
+  if (!savePending || !state.board) return;
+  clearTimeout(saveTimer); savePending = null;
+  fetch('/api/board', { method: 'PUT', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ clientId, board: state.board, variant: state.variants?.active }) }).catch(() => {});
+});
 
 // Words meant for the player: an agent's tool commands ("node tools/poe2db.mjs page …") become a plain offer.
 export const forPlayer = (t) => String(t ?? '')
@@ -58,6 +72,32 @@ export const forPlayer = (t) => String(t ?? '')
   .replace(/`?\bnode\s+tools\/[^`;\n]*`?/g, '(Counsel can check this for you)')
   .replace(/(\(Counsel can check this for you\)[\s,;]*(and|or)?\s*)+/g, '(Counsel can check this for you) ')
   .replace(/\s{2,}/g, ' ').trim();
+
+export function pinch(el, { get, set, min, max }) {
+  const pts = new Map(); let start = null;
+  const state2 = () => { const [a, b] = [...pts.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 }; };
+  el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'touch') return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 2) { const v = get(); start = { ...state2(), ...v }; }
+    if (pts.size >= 2) e.stopImmediatePropagation();
+  }, true);
+  el.addEventListener('pointermove', (e) => {
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (!start || pts.size < 2) return;
+    e.stopImmediatePropagation();
+    const r = el.getBoundingClientRect(), now = state2();
+    const k = Math.min(max, Math.max(min, start.k * now.d / (start.d || 1)));
+    const ox = start.cx - r.left, oy = start.cy - r.top;
+    set({ k, x: (now.cx - r.left) - ((ox - start.x) / start.k) * k, y: (now.cy - r.top) - ((oy - start.y) / start.k) * k });
+  }, true);
+  const lift = (e) => { if (!pts.has(e.pointerId)) return; const was = !!start; pts.delete(e.pointerId); if (pts.size < 2) start = null; if (was) e.stopImmediatePropagation(); };
+  el.addEventListener('pointerup', lift, true);
+  el.addEventListener('pointercancel', lift, true);
+  return () => pts.size >= 2;
+}
 
 export function toast(text, kind = '', action = null) {
   const el = h('div', { class: `toast ${kind}`, role: 'status' }, text);

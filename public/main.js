@@ -1,5 +1,5 @@
 // Boot: load state, wire the top bar, and listen for live events from the server.
-import { state, api, on, emit, h, $, $$, setView, saveBoard, toast, clientId } from './core.js';
+import { state, api, on, emit, h, $, $$, setView, saveBoard, toast, clientId, flushBoard } from './core.js';
 import { initBoard, renderBoard, focusCard } from './board.js';
 import { initFlow } from './flow.js';
 import { initGear } from './gear.js';
@@ -30,10 +30,21 @@ async function loadVariants() {
   document.body.classList.toggle('on-variant', v.active !== 'main');
 }
 function initVariants() {
-  $('#variant-pick').onchange = async (e) => {
-    try { await api('/api/variants/switch', { method: 'POST', body: { id: e.target.value } }); }
+  const pick = $('#variant-pick');
+  let browsing = false;
+  const commit = async () => {
+    browsing = false;
+    if (!state.variants || pick.value === state.variants.active) return;
+    try { await flushBoard(); await api('/api/variants/switch', { method: 'POST', body: { id: pick.value } }); }
     catch (err) { toast(err.message, 'bad'); loadVariants(); }
   };
+  pick.addEventListener('keydown', (e) => {
+    if (/^Arrow|^Page|^Home$|^End$/.test(e.key)) browsing = true;
+    if (e.key === 'Enter') { e.preventDefault(); commit(); }
+    if (e.key === 'Escape' && state.variants) { pick.value = state.variants.active; browsing = false; }
+  });
+  pick.onchange = () => { if (!browsing) commit(); };
+  pick.addEventListener('blur', () => { if (browsing) commit(); });
   $('#variant-branch').onclick = () => {
     $('#branch-name').value = '';
     $('#branch-delete').hidden = !state.variants || state.variants.active === 'main';

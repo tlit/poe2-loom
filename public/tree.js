@@ -1,6 +1,6 @@
 // The Passive Tree view: draws an imported tree on a canvas, with search,
 // click-to-allocate (shortest path) and per-tree allocations saved on the board.
-import { state, api, saveBoard, on, h, $, esc, clamp, toast } from './core.js';
+import { state, api, saveBoard, on, h, $, esc, clamp, toast, pinch } from './core.js';
 
 const cv = $('#tree-canvas'), ctx = cv.getContext('2d'), tip = $('#tree-tip');
 const sel = $('#tree-select'), selClass = $('#tree-class'), selAsc = $('#tree-asc'), search = $('#tree-search');
@@ -229,7 +229,8 @@ function initImport() {
 }
 
 export function initTree() {
-  let drag = null;
+  let drag = null, armed = null;
+  pinch(cv, { get: () => ({ ...view }), set: (v) => { drag = null; Object.assign(view, v); tip.hidden = true; schedule(); }, min: 0.006, max: 1.2 });
   cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX - view.x, y: e.clientY - view.y, sx: e.clientX, sy: e.clientY, moved: false }; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', (e) => {
     const r = cv.getBoundingClientRect(), cx = e.clientX - r.left, cy = e.clientY - r.top;
@@ -249,7 +250,16 @@ export function initTree() {
   });
   cv.addEventListener('pointerup', (e) => {
     const wasClick = drag && !drag.moved; drag = null;
-    if (wasClick && tree && e.pointerType !== 'mouse') { const r = cv.getBoundingClientRect(); hover = nodeAt(e.clientX - r.left, e.clientY - r.top); if (hover) showTip(hover, e.clientX - r.left, e.clientY - r.top); }
+    const touch = e.pointerType !== 'mouse';
+    if (wasClick && tree && touch) {
+      const r = cv.getBoundingClientRect(); hover = nodeAt(e.clientX - r.left, e.clientY - r.top);
+      if (hover) showTip(hover, e.clientX - r.left, e.clientY - r.top);
+      preview = hover && !alloc.has(hover.id) && conf().cls ? pathTo(hover) || [] : [];
+      schedule();
+      // a first tap on a node that costs more than one point only shows the path
+      if (hover && preview.length > 2 && armed !== hover.id) { armed = hover.id; toast(`Tap again to take this path (${preview.filter((p) => p.kind !== 'start' && p.kind !== 'ascStart').length} points).`); return; }
+    }
+    armed = null;
     if (!wasClick || !tree || !hover) return;
     const n = hover;
     if (n.kind === 'start' || n.kind === 'ascStart') return;
@@ -263,7 +273,7 @@ export function initTree() {
     }
     preview = []; hover = null; tip.hidden = true; commit();
   });
-  cv.addEventListener('pointerleave', () => { hover = null; preview = []; tip.hidden = true; schedule(); });
+  cv.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse') return; hover = null; preview = []; tip.hidden = true; schedule(); });
   cv.addEventListener('wheel', (e) => {
     e.preventDefault();
     // a trackpad's scroll (or shift+wheel) pans; a pinch or a mouse wheel's notches zoom

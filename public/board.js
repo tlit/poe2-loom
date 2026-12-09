@@ -296,12 +296,19 @@ export function initBoard() {
 
   // divider between the two zones
   const split = $('#zone-split');
+  split.style.touchAction = 'none';
   split.addEventListener('pointerdown', (e) => {
     e.preventDefault();
-    const box = $('#view-board').getBoundingClientRect();
+    const box = $('#view-board').getBoundingClientRect(), was = state.board.split;
     const move = (ev) => { state.board.split = clamp((ev.clientX - box.left) / box.width, 0.18, 0.82); $('#view-board').style.setProperty('--split', state.board.split); };
+    const end = (ev) => {
+      window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', end); window.removeEventListener('pointercancel', end);
+      if (ev.type === 'pointercancel') { state.board.split = was; $('#view-board').style.setProperty('--split', was); return; }
+      saveBoard();
+    };
     window.addEventListener('pointermove', move);
-    window.addEventListener('pointerup', () => { window.removeEventListener('pointermove', move); saveBoard(); }, { once: true });
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
   });
 
   const lb = $('#lightbox');

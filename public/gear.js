@@ -66,6 +66,7 @@ function row(item, slot) {
     onmouseleave: () => emit('gear-hover', null),
   });
   const ensure = () => {
+    if (item) item = gear().find((g) => g.id === item.id) || (gear().push(item), item);
     if (!item) { item = { id: uid(), slot: slot.id, name: '', note: '', planned: false }; gear().push(item); el.dataset.id = item.id; }
     return item;
   };
@@ -166,7 +167,10 @@ export function renderGear() {
   const p = panel();
   if (!p || !state.board) return;
   // do not rebuild under the player's cursor while they are typing
-  if (p.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;
+  if (p.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') {
+    if (!p.dataset.stale) { p.dataset.stale = '1'; p.addEventListener('focusout', () => setTimeout(() => { if (!p.contains(document.activeElement)) { delete p.dataset.stale; renderGear(); } }, 0), { once: true }); }
+    return;
+  }
   const items = gear();
   const sug = suggestions();
   const extra = []; // suggestions whose slot is already taken
@@ -220,7 +224,7 @@ export function initGear() {
     window.dispatchEvent(new Event('resize'));
   };
   btn.onclick = () => show(panel().hidden);
-  show(localStorage.getItem('loom.flow.gear') !== 'off');
+  show(localStorage.getItem('loom.flow.gear') ? localStorage.getItem('loom.flow.gear') !== 'off' : innerWidth > 640);
   on('board', renderGear);
   on('analysis', renderGear);
   on('codex-loaded', renderGear);

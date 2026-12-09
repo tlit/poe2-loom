@@ -894,3 +894,34 @@ body.presenting .flow-canvas:focus-visible { outline: none; }
   input[type="checkbox"] { width: 22px; height: 22px; }
   .key-help { display: none; }
 }
+
+/* round 4 (presenter): a title plate in Present, the key folded away, and gaps that outrank gotchas on camera */
+.present-title { display: none; }
+body.presenting .present-title { display: block; position: absolute; left: 22px; top: 16px; z-index: 5; pointer-events: none;
+  font: 600 26px/1.1 var(--serif); font-variant: small-caps; letter-spacing: .06em; color: var(--gold, #d8b25a);
+  text-shadow: 0 1px 0 #000, 0 0 10px #000; }
+body.presenting .flow-legend:not([open]) .key-help, body.presenting .key-help { display: none; }
+.fnote-arrow:not(.kind-gotcha) path { stroke: #ff4a3a; }
+.fnote:not(.kind-gotcha) { color: #ff6a55; }
+.fnote-arrow.kind-gotcha path { stroke: #a8ee30; opacity: .9; }
+.fnote.kind-gotcha { color: #b4ef45; }
+
+/* round 4 (touch): mouse words hidden on touch screens; a phone gets one column and a header that wraps */
+@media (pointer: coarse) { .flow-legend .key-help, .flow-legend span.key-help { display: none; } }
+.reading [data-tab] { min-height: 32px; }
+@media (pointer: coarse) { .reading [data-tab], .chip, .zone-split { min-height: 40px; } .zone-split { min-width: 18px; } .range-panel input, .range-panel select { min-height: 40px; } }
+@media (max-width: 640px) {
+  body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  #top { flex-wrap: wrap; height: auto; row-gap: 6px; padding-block: 6px; }
+  #top > * { min-width: 0; }
+  .flow-tools { flex-wrap: wrap; row-gap: 6px; height: auto; }
+  .flow-head { flex-wrap: wrap; height: auto; }
+  #view-range, .range-wrap { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (max-width: 1600px) { .counsel-head { padding-right: 46px; } .counsel-close { top: 10px; right: 10px; } }
+/* a phone: the Reading strip stays short so the chart keeps the screen */
+@media (max-width: 640px) {
+  .reading:not(.closed) .reading-body, .reading:not(.closed) .reading-text { max-height: 22vh; overflow: auto; }
+  .reading-head { flex-wrap: wrap; row-gap: 6px; }
+  .reading-head h2, .reading-title { min-width: 0; flex: 1 1 100%; }
+}
