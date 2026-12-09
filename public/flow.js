@@ -807,10 +807,12 @@ function drawFlowNotes(an, labelRects) {
   // the link lines sampled closely, so a note's words can be kept clear of every one
   const wires = [];
   $$('.edge-line', edgesEl).forEach((p) => { const L = p.getTotalLength(), n = Math.ceil(L / 6); for (let i = 0; i <= n; i++) wires.push(p.getPointAtLength(L * i / n)); });
+  // where a note's cards are on screen, so its tip can keep off them
+  const cardRects = (ids) => ids.map((id) => nodesEl.querySelector(`.fnode[data-id="${CSS.escape(id)}"]`)?.getBoundingClientRect()).filter((b) => b && b.width);
   const area = drawNotes(nodesEl, notes, graph, { boxes, labels, points, frames, wires }, {
-    enter: (note, el) => { showNoteTip(note, el); paint({ ids: note.targets }); },
+    enter: (note, el) => { paint({ ids: note.targets, note: note.id }); showNoteTip(note, el, cardRects(note.targets)); },
     leave: () => { hideNoteTip(); paint(); },
-    click: (note, el) => { if (!note.targets[0]) return; hideNoteTip(); selectAndShow(note.targets[0]); if (el && matchMedia('(hover: none)').matches) setTimeout(() => showNoteTip(note, el), 340); },
+    click: (note, el) => { if (!note.targets[0]) return; hideNoteTip(); selectAndShow(note.targets[0]); if (el && matchMedia('(hover: none)').matches) setTimeout(() => showNoteTip(note, el, cardRects(note.targets)), 340); },
   });
   if (area) graph.bounds = { x0: area.x0 - 12, y0: area.y0 - 12, w: area.x1 - area.x0 + 24, h: area.y1 - area.y0 + 24 };
 }
@@ -957,7 +959,8 @@ function paint(hover) {
   if (!graph) return;
   const focus = hover || selected;
   // focusing a group lights its members and the links among them; focusing a node lights its neighbours;
-  // a set of nodes (from the Gear panel, { ids }) lights those nodes and the links that touch them
+  // a set of nodes (a note's targets, or an item from the Gear panel: { ids }) lights those nodes and the links
+  // between them, as a group does
   const fSet = focus && typeof focus === 'object' ? new Set(focus.ids.filter((id) => graph.byId.has(id))) : null;
   // an item from the Gear panel brings the skill cards inside it
   if (fSet) graph.hostOf.forEach((host, id) => { if (fSet.has(host)) fSet.add(id); });
@@ -974,14 +977,16 @@ function paint(hover) {
   $$('.edge', edgesEl).forEach((el) => {
     const a = graph.byId.get(el.dataset.from), b = graph.byId.get(el.dataset.to);
     const lit = fGroup ? inFocus.has(a.id) && inFocus.has(b.id)
-      : fSet ? fSet.has(a.id) || fSet.has(b.id)
+      : fSet ? fSet.has(a.id) && fSet.has(b.id) // a note or a Gear item: only links among its own cards, never half-lit to a dimmed box
       : focus && (el.dataset.from === focus || el.dataset.to === focus);
     el.classList.toggle('lit', !!lit);
     el.classList.toggle('dim', !eraMatch(a) || !eraMatch(b) || (!!focus && !lit));
   });
   $$('.fnote', nodesEl).forEach((el) => {
     const ts = el.dataset.targets ? el.dataset.targets.split(' ') : [];
-    const dim = (!!focus && !ts.some((id) => near.has(id))) || (ts.length > 0 && !ts.some((id) => { const n = graph.byId.get(id); return n && eraMatch(n); }));
+    // hovering a note lights that note alone: others on the same cards would muddle whose arrows are whose
+    const other = !!focus && typeof focus === 'object' && focus.note && focus.note !== el.dataset.note;
+    const dim = other || (!!focus && !ts.some((id) => near.has(id))) || (ts.length > 0 && !ts.some((id) => { const n = graph.byId.get(id); return n && eraMatch(n); }));
     el.classList.toggle('dim', dim);
     $$(`.fnote-arrow[data-note="${CSS.escape(el.dataset.note)}"]`, nodesEl).forEach((a) => a.classList.toggle('dim', dim));
   });

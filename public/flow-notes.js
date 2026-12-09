@@ -527,7 +527,7 @@ export function drawNotes(layer, notes, graph, obstacles, handlers) {
 
 // The full analysis behind a note, in item-tooltip style, beside it on screen.
 let tip;
-export function showNoteTip(note, el) {
+export function showNoteTip(note, el, avoid = []) {
   tip ||= Object.assign(document.createElement('div'), { className: 'fnote-tip no-codex' });
   if (!tip.isConnected) document.body.appendChild(tip);
   tip.className = `fnote-tip no-codex kind-${note.kind}`;
@@ -537,9 +537,21 @@ export function showNoteTip(note, el) {
   const r = el.getBoundingClientRect();
   tip.style.display = 'block';
   const tw = tip.offsetWidth, th = tip.offsetHeight;
-  let x = r.right + 14, y = r.top - 6;
-  if (x + tw > innerWidth - 8) x = r.left - tw - 14;
-  if (y + th > innerHeight - 8) y = innerHeight - th - 8;
-  tip.style.left = `${Math.max(8, x)}px`; tip.style.top = `${Math.max(8, y)}px`;
+  // the note's cards light up as it is hovered: put the tip where it hides the least of them (and of the note)
+  const keep = [...avoid, r];
+  const fit = (x, y) => [Math.min(Math.max(8, x), innerWidth - tw - 8), Math.min(Math.max(8, y), innerHeight - th - 8)];
+  const cover = ([x, y]) => keep.reduce((s, b) => s + Math.max(0, Math.min(x + tw, b.right) - Math.max(x, b.left)) * Math.max(0, Math.min(y + th, b.bottom) - Math.max(y, b.top)), 0);
+  const g = 14, spots = [
+    [r.right + g, r.top - 6], [r.left - tw - g, r.top - 6],
+    [r.left, r.bottom + g], [r.left, r.top - th - g],
+    [r.right - tw, r.bottom + g], [r.right - tw, r.top - th - g],
+    [r.right + g, r.bottom - th], [r.left - tw - g, r.bottom - th],
+  ].map(([x, y]) => fit(x, y));
+  // ties go to the earliest spot, so a tip with nothing to dodge still sits to the right of its note
+  let best = spots[0], least = cover(best);
+  for (const s of spots.slice(1)) { const c = cover(s); if (c < least - 1) { best = s; least = c; } }
+  // nowhere is clear: try the four corners of the screen before settling
+  if (least > 0) for (const s of [fit(8, 8), fit(innerWidth, 8), fit(8, innerHeight), fit(innerWidth, innerHeight)]) { const c = cover(s); if (c < least - 1) { best = s; least = c; } }
+  tip.style.left = `${best[0]}px`; tip.style.top = `${best[1]}px`;
 }
 export function hideNoteTip() { if (tip) tip.style.display = 'none'; }
