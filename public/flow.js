@@ -462,6 +462,31 @@ function endBox(n) {
   return n.subs ? { x: n.x, y: n.y, w: n.w, h: H + gemH(n) } : n;
 }
 
+// A group label's popup, in the chart's own tooltip dress, set beside the group (above, below or to a side,
+// whichever hides the least of it) so the group it describes stays in view.
+let ringTip;
+function showRingTip(r, label) {
+  ringTip ||= h('div', { class: 'fring-tip no-codex' });
+  if (!ringTip.isConnected) document.body.append(ringTip);
+  ringTip.style.setProperty('--g', r.color);
+  const members = r.members.map((m) => m.label);
+  ringTip.innerHTML = `<div class="fring-tip-head"><b>${esc(r.label)}</b><span>${r.auto ? 'Group · found automatically' : 'Group'}</span></div>` +
+    (r.note ? `<div class="fring-tip-note">${esc(r.note)}</div>` : '') +
+    `<div class="fring-tip-members">${members.map(esc).join(' · ')}</div><div class="fring-tip-hint">Click for its links</div>`;
+  ringTip.style.display = 'block';
+  const ring = edgesEl.querySelector(`g.ring[data-group="${CSS.escape(r.id)}"] .ring-line`)?.getBoundingClientRect() || label.getBoundingClientRect();
+  const lb = label.getBoundingClientRect(), tw = ringTip.offsetWidth, th = ringTip.offsetHeight, g = 12;
+  const fit = ([x, y]) => [Math.min(Math.max(8, x), innerWidth - tw - 8), Math.min(Math.max(8, y), innerHeight - th - 8)];
+  const keep = [ring, lb];
+  const cover = ([x, y]) => keep.reduce((s, b) => s + Math.max(0, Math.min(x + tw, b.right) - Math.max(x, b.left)) * Math.max(0, Math.min(y + th, b.bottom) - Math.max(y, b.top)), 0);
+  // above the label first (where the eye already is), then below the group, then either side of it
+  const spots = [[lb.left, ring.top - th - g], [lb.left, ring.bottom + g], [ring.right + g, ring.top], [ring.left - tw - g, ring.top]].map(fit);
+  let best = spots[0], least = cover(best);
+  for (const s of spots.slice(1)) { const c = cover(s); if (c < least - 1) { best = s; least = c; } }
+  ringTip.style.left = `${best[0]}px`; ringTip.style.top = `${best[1]}px`;
+}
+function hideRingTip() { if (ringTip) ringTip.style.display = 'none'; }
+
 // The socketed supports as a row of gem icons under the card's head. Each gem with a Codex entry carries its
 // slug, so hovering it shows the Codex card; a gem not in the Codex yet shows its initials and its name on hover.
 function gemStrip(n, top) {
@@ -883,7 +908,7 @@ function render() {
   }
   const grants = grantLinks(an.nodes);
   grantSig = grantKey(grants);
-  hideNoteTip();
+  hideNoteTip(); hideRingTip();
   graph = shapedLayout(showNotes ? { ...an, nodes: (an.nodes || []).filter((n) => n?.type !== 'gap') } : an, dir === 'tb', grants);
   graph.grants = grants;
   // which item each skill card comes from (for the details panel)
@@ -927,9 +952,9 @@ function render() {
     class: `fring-label no-codex${r.auto ? ' auto' : ''}`, dataset: { group: r.id },
     // never wider than the ring, so a long name cannot spill over the next group
     style: { left: `${r.x + 16}px`, top: `${r.y - 14}px`, maxWidth: `${Math.max(80, r.w - 32)}px`, '--g': r.color },
-    title: (r.note ? `${r.label}: ${r.note}` : r.label) + (r.auto ? ' (grouped automatically)' : ''),
-    onclick: (ev) => { ev.stopPropagation(); selected = selected === `group:${r.id}` ? null : `group:${r.id}`; paint(); renderSide(); },
-    onmouseenter: () => paint(`group:${r.id}`), onmouseleave: () => paint(),
+    'aria-label': (r.note ? `${r.label}: ${r.note}` : r.label) + (r.auto ? ' (grouped automatically)' : ''),
+    onclick: (ev) => { ev.stopPropagation(); hideRingTip(); selected = selected === `group:${r.id}` ? null : `group:${r.id}`; paint(); renderSide(); },
+    onmouseenter: (ev) => { paint(`group:${r.id}`); showRingTip(r, ev.currentTarget); }, onmouseleave: () => { hideRingTip(); paint(); },
   }, r.label)) : [];
 
   nodesEl.replaceChildren(...ringLabels, ...graph.nodes.map((n) => {

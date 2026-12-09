@@ -1081,3 +1081,18 @@ body.presenting .flow-canvas.distant .fnode-era { font-size: 14px; }
 .fnote-ask textarea:focus { outline: none; border-color: var(--gold-dim, #9a7a48); box-shadow: 0 0 0 1px rgba(233,184,102,.25); }
 .fnote-ask-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
 .fnote-ask-row span { font-size: 10.5px; color: var(--muted); }
+
+/* A group label's popup: the chart's tooltip dress, edged in the group's colour */
+.fring-tip {
+  position: fixed; z-index: 60; display: none; max-width: 320px; padding: 10px 12px 10px; pointer-events: none; --g: var(--gold);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--g) 10%, #1a1511), #0d0b09 70%);
+  border: 1px solid color-mix(in srgb, var(--g) 55%, #1a1610); border-radius: 3px;
+  box-shadow: 0 0 0 1px #000, 0 10px 28px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.05);
+  font-size: 12.5px; line-height: 1.45; color: var(--text);
+}
+.fring-tip-head { margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid color-mix(in srgb, var(--g) 30%, #2a2116); }
+.fring-tip-head b { display: block; font: 700 15px/1.25 var(--serif); font-variant: small-caps; letter-spacing: .05em; color: color-mix(in srgb, var(--g) 70%, #f1e7d0); }
+.fring-tip-head span { display: inline-block; margin-top: 4px; padding: 0 6px; font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, var(--g) 60%, #aaa); border: 1px solid color-mix(in srgb, var(--g) 40%, #222); border-radius: 2px; }
+.fring-tip-note { margin-bottom: 5px; }
+.fring-tip-members { font-size: 11.5px; color: var(--muted); }
+.fring-tip-hint { margin-top: 6px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--g) 45%, #777); }
