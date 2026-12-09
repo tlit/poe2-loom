@@ -585,6 +585,9 @@ function edgeAcross(na, nb) {
 // of labels already placed, and of group ring borders. A label too wide for the gaps wraps onto two lines.
 // If nothing is clear it takes the spot that covers least.
 const TAG_H = 20, TAG_H2 = 32, TAG_PAD = 9;
+// where a group's name plate sits, in chart space (an estimate: the plate is drawn later)
+const ringPlate = (r) => ({ x0: r.x + 12, y0: r.y - 15, x1: r.x + 20 + Math.min(r.w - 32, 34 + r.label.length * 9), y1: r.y + 14 });
+
 function placeLabels(tagged) {
   if (!tagged.length) return [];
   const NS = 'http://www.w3.org/2000/svg';
@@ -592,6 +595,8 @@ function placeLabels(tagged) {
   layer.setAttribute('class', 'edge-labels');
   edgesEl.appendChild(layer);
   const boxes = graph.nodes.filter((n) => !n.host).map((n) => ({ x0: n.x, y0: n.y, x1: n.x + n.w, y1: n.y + n.h }));
+  // the group names sit on the rims as plates: a tag must not cover one
+  if (showRings) boxes.push(...graph.rings.map(ringPlate));
   const ringLines = showRings ? graph.rings.flatMap((r) => [
     { x0: r.x, y0: r.y, x1: r.x + r.w, y1: r.y }, { x0: r.x, y0: r.y + r.h, x1: r.x + r.w, y1: r.y + r.h },
     { x0: r.x, y0: r.y, x1: r.x, y1: r.y + r.h }, { x0: r.x + r.w, y0: r.y, x1: r.x + r.w, y1: r.y + r.h },
@@ -800,7 +805,7 @@ function drawFlowNotes(an, labelRects) {
   const notes = collectNotes(an, graph.byId);
   if (!notes.length) return;
   const boxes = graph.nodes.filter((n) => !n.host).map((n) => ({ x0: n.x, y0: n.y, x1: n.x + n.w, y1: n.y + n.h }));
-  const labels = [...labelRects, ...(showRings ? graph.rings.map((r) => ({ x0: r.x + 10, y0: r.y - 13, x1: r.x + 30 + r.label.length * 8.5, y1: r.y + 11 })) : [])];
+  const labels = [...labelRects, ...(showRings ? graph.rings.map(ringPlate) : [])];
   const points = [];
   $$('.edge-line', edgesEl).forEach((p) => { const L = p.getTotalLength(); for (let i = 1; i < 30; i++) points.push(p.getPointAtLength(L * i / 30)); });
   const frames = showRings ? graph.rings.map((r) => ({ x0: r.x, y0: r.y, x1: r.x + r.w, y1: r.y + r.h })) : [];
@@ -857,9 +862,13 @@ function render() {
   $('#flow-title').textContent = an.title || 'Build reading';
 
   const defs = Object.entries(EDGES).map(([k, v]) => `<marker id="arr-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.500 9 5 1 8.500Z" fill="${v.color}"/></marker>`).join('');
-  let svg = `<defs>${defs}</defs>`;
+  // a ring is a pane of glass: a tinted rim, a bright edge just inside it that fades down the pane, and a sheen across the top
+  const glass = '<linearGradient id="ring-edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".35" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".14"/></linearGradient>' +
+    '<linearGradient id="ring-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset=".22" stop-color="#fff" stop-opacity="0"/></linearGradient>';
+  let svg = `<defs>${defs}${glass}</defs>`;
   if (showRings) for (const r of graph.rings) {
-    svg += `<g class="ring${r.auto ? ' auto' : ''}" data-group="${esc(r.id)}" style="--g:${esc(r.color)}"><rect class="ring-glow" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="18"/><rect class="ring-line" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="18"/></g>`;
+    const box = (c, i = 0) => `<rect class="${c}" x="${r.x + i}" y="${r.y + i}" width="${r.w - 2 * i}" height="${r.h - 2 * i}" rx="${18 - i}"/>`;
+    svg += `<g class="ring${r.auto ? ' auto' : ''}" data-group="${esc(r.id)}" style="--g:${esc(r.color)}">${box('ring-glow')}${box('ring-line')}${box('ring-sheen')}${box('ring-shine', 2.5)}</g>`;
   }
   // first pass: which links share a side of a box; then hand each its own point and draw for real
   const drawn = graph.edges.filter((e) => !e.internal);
@@ -882,7 +891,7 @@ function render() {
   const ringLabels = showRings ? graph.rings.map((r) => h('button', {
     class: `fring-label no-codex${r.auto ? ' auto' : ''}`, dataset: { group: r.id },
     // never wider than the ring, so a long name cannot spill over the next group
-    style: { left: `${r.x + 16}px`, top: `${r.y - 11}px`, maxWidth: `${Math.max(80, r.w - 32)}px`, '--g': r.color },
+    style: { left: `${r.x + 16}px`, top: `${r.y - 14}px`, maxWidth: `${Math.max(80, r.w - 32)}px`, '--g': r.color },
     title: (r.note ? `${r.label}: ${r.note}` : r.label) + (r.auto ? ' (grouped automatically)' : ''),
     onclick: (ev) => { ev.stopPropagation(); selected = selected === `group:${r.id}` ? null : `group:${r.id}`; paint(); renderSide(); },
     onmouseenter: () => paint(`group:${r.id}`), onmouseleave: () => paint(),

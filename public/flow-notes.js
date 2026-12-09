@@ -101,6 +101,16 @@ const at = ([a, c, b, , c2], t) => {
   return { x: s * s * s * a.x + 3 * s * s * t * c.x + 3 * s * t * t * c2.x + t * t * t * b.x, y: s * s * s * a.y + 3 * s * s * t * c.y + 3 * s * t * t * c2.y + t * t * t * b.y };
 };
 const strokeLen = ([a, c, b, , c2]) => c2 ? Math.hypot(c.x - a.x, c.y - a.y) + Math.hypot(c2.x - c.x, c2.y - c.y) + Math.hypot(b.x - c2.x, b.y - c2.y) : Math.hypot(c.x - a.x, c.y - a.y) + Math.hypot(b.x - c.x, b.y - c.y);
+// Only the rects that come within m of the line p-q, or of a stroke's hull (a curve stays inside its control points):
+// a check then looks at the few boxes nearby, not every one on the chart.
+const nearBox = (rects, p, q, m) => {
+  const x0 = Math.min(p.x, q.x) - m, x1 = Math.max(p.x, q.x) + m, y0 = Math.min(p.y, q.y) - m, y1 = Math.max(p.y, q.y) + m;
+  return rects.filter((o) => o.x0 < x1 && o.x1 > x0 && o.y0 < y1 && o.y1 > y0);
+};
+const nearCurve = (rects, [a, c, b, , c2], m) => {
+  const xs = [a.x, c.x, b.x, ...(c2 ? [c2.x] : [])], ys = [a.y, c.y, b.y, ...(c2 ? [c2.y] : [])];
+  return nearBox(rects, { x: Math.min(...xs), y: Math.min(...ys) }, { x: Math.max(...xs), y: Math.max(...ys) }, m);
+};
 // The outward direction of the side of box r that point p (just off it) faces.
 const side = (r, p) => p.x >= r.x1 ? { x: 1, y: 0 } : p.x <= r.x0 ? { x: -1, y: 0 } : p.y >= r.y1 ? { x: 0, y: 1 } : { x: 0, y: -1 };
 // Points bucketed on a coarse grid, so "is anything near here" looks at a few cells, not every point on the chart.
@@ -158,13 +168,28 @@ function route(a, b, obst, linePts) {
   const g = new Float32Array(W * H).fill(Infinity), from = new Int32Array(W * H).fill(-1);
   const ti_i = ti % W, ti_j = (ti / W) | 0;
   const hfun = (c) => { const dx = Math.abs(c % W - ti_i), dy = Math.abs(((c / W) | 0) - ti_j); return Math.max(dx, dy) + 0.414 * Math.min(dx, dy); };
-  const heap = [[hfun(si), si]];
-  const push = (it) => { heap.push(it); let k = heap.length - 1; while (k) { const p = (k - 1) >> 1; if (heap[p][0] <= heap[k][0]) break; [heap[p], heap[k]] = [heap[k], heap[p]]; k = p; } };
-  const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let k = 0; for (;;) { const l = 2 * k + 1, r = l + 1; let m = k; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === k) break; [heap[m], heap[k]] = [heap[k], heap[m]]; k = m; } } return top; };
+  // a binary heap in two flat arrays (priority, cell): no little arrays made and thrown away per step
+  let hf = new Float64Array(256), hc = new Int32Array(256), hn = 0;
+  const push = (f, c) => {
+    if (hn === hf.length) { const f2 = new Float64Array(hn * 2), c2 = new Int32Array(hn * 2); f2.set(hf); c2.set(hc); hf = f2; hc = c2; }
+    let k = hn++;
+    while (k) { const p = (k - 1) >> 1; if (hf[p] <= f) break; hf[k] = hf[p]; hc[k] = hc[p]; k = p; }
+    hf[k] = f; hc[k] = c;
+  };
+  let popF = 0;
+  const pop = () => {
+    const top = hc[0]; popF = hf[0];
+    const f = hf[--hn], c = hc[hn];
+    let k = 0;
+    for (;;) { const l = 2 * k + 1, r = l + 1; let m = l; if (l >= hn) break; if (r < hn && hf[r] < hf[l]) m = r; if (hf[m] >= f) break; hf[k] = hf[m]; hc[k] = hc[m]; k = m; }
+    hf[k] = f; hc[k] = c;
+    return top;
+  };
+  push(hfun(si), si);
   g[si] = 0;
   let found = false;
-  while (heap.length) {
-    const [f, c] = pop();
+  while (hn) {
+    const c = pop(), f = popF;
     if (c === ti) { found = true; break; }
     if (f - hfun(c) > g[c] + 1e-6) continue;
     const ci = c % W, cj = (c / W) | 0;
@@ -176,7 +201,7 @@ function route(a, b, obst, linePts) {
       if (blocked[n]) continue;
       if (di && dj && (blocked[cj * W + i] || blocked[j * W + ci])) continue; // no squeezing past a corner
       const ng = g[c] + (di && dj ? 1.414 : 1) * (1 + extra[n]);
-      if (ng < g[n]) { g[n] = ng; from[n] = c; push([ng + hfun(n), n]); }
+      if (ng < g[n]) { g[n] = ng; from[n] = c; push(ng + hfun(n), n); }
     }
   }
   if (!found) return null;
@@ -186,10 +211,12 @@ function route(a, b, obst, linePts) {
   cells[0] = a; cells[cells.length - 1] = b;
   // pull the path taut: skip ahead to the furthest point still in clear sight
   const clearRun = (p, q) => {
+    const near = nearBox(obst, p, q, CLEAR);
+    if (!near.length) return true;
     const n = Math.max(2, Math.ceil(Math.hypot(q.x - p.x, q.y - p.y) / 5));
     for (let k = 1; k < n; k++) {
       const s = { x: p.x + (q.x - p.x) * k / n, y: p.y + (q.y - p.y) * k / n };
-      if (obst.some((o) => inside(s, o, CLEAR - 3))) return false;
+      if (near.some((o) => inside(s, o, CLEAR - 3))) return false;
     }
     return true;
   };
@@ -346,7 +373,7 @@ function settle(plan, r, targets, boxes, linePts, avoid) {
     const n = Math.max(8, Math.ceil(sl / 5)); // close enough not to step over a corner
     const fromNote = !plan.strokes.some((q) => !q[3]); // no trunk: every stroke leaves the note itself
     // the preferred curve first; if it runs into something, the other shapes, and only then a route round
-    const hitsOf = (parts) => parts.flatMap((q) => Array.from({ length: n }, (_, i) => at(q, (i + 1) / (n + 1)))).filter((p) => obst.some((o) => inside(p, o, 4))).length;
+    const hitsOf = (parts) => parts.reduce((h, q) => { const near = nearCurve(obst, q, 4); if (!near.length) return h; for (let i = 0; i < n; i++) { const p = at(q, (i + 1) / (n + 1)); if (near.some((o) => inside(p, o, 4))) h++; } return h; }, 0);
     let bad = 0, ok = null;
     for (const shape of fromNote ? [null, 'aim', 'side', 'bow'] : [null]) {
       const parts = square(s, fromNote, shape), h = hitsOf(parts);
@@ -365,23 +392,35 @@ function settle(plan, r, targets, boxes, linePts, avoid) {
     const nrm = s[5];
     // (40 out gives the turn into the last stretch room to be round; nearer in only when something is in the way)
     // and, when the middle of the side is crowded, somewhere else along the same side
-    let pre = null, preD = 0, end = b;
+    const spots = [];
     if (nrm) {
       const tx = -nrm.y, ty = nrm.x; // along the side
       const half = dest ? (tx ? (dest.x1 - dest.x0) : (dest.y1 - dest.y0)) / 2 - 16 : 0;
       // a full-length approach anywhere along the side beats a stub in the middle of it
-      search: for (const dd of [40, 30, 20, 12]) for (const off of [0, 30, -30, 60, -60, 90, -90]) {
+      for (const dd of [40, 30, 20, 12]) for (const off of [0, 30, -30, 60, -60, 90, -90]) {
         if (Math.abs(off) > half && off) continue;
         const e = { x: b.x + tx * off, y: b.y + ty * off };
         if (dest && (tx ? (e.x < dest.x0 + 12 || e.x > dest.x1 - 12) : (e.y < dest.y0 + 12 || e.y > dest.y1 - 12))) continue;
         const p = { x: e.x + nrm.x * dd, y: e.y + nrm.y * dd };
-        if (!obst.some((o) => inside(p, o, CLEAR))) { pre = p; preD = dd; end = e; break search; }
+        if (!obst.some((o) => inside(p, o, CLEAR))) spots.push({ pre: p, end: e });
       }
     }
+    // a route that reaches the point off the side from nearer the card than the point itself has to climb out and
+    // drop back in, a hook just before the head: try the next point off the side, and keep the first if all hook
+    const hooks = (rt, sp) => { const q = rt.pts[rt.pts.length - 2]; return !!q && (q.x - sp.end.x) * nrm.x + (q.y - sp.end.y) * nrm.y < ((sp.pre.x - sp.end.x) * nrm.x + (sp.pre.y - sp.end.y) * nrm.y) - 8; };
+    // (a route that fails searches its whole field, so the first failure ends the hunt: the way out is shut)
+    let pre = null, end = b, rt = null, first = null;
+    for (const sp of spots.slice(0, 5)) {
+      const r1 = route(lead || a, sp.pre, dest ? [...obst, dest] : obst, linePts);
+      if (!r1) break;
+      first ||= { sp, r1 };
+      if (!hooks(r1, sp)) { pre = sp.pre; end = sp.end; rt = r1; break; }
+    }
+    if (!rt && first) { pre = first.sp.pre; end = first.sp.end; rt = first.r1; }
     const usePre = !!pre;
     // heading for a point off the side, the route keeps off the target too, so it cannot hug its edge or cut across it
     const goal = usePre ? pre : b, rObst = usePre && dest ? [...obst, dest] : obst;
-    let rt = route(lead || a, goal, rObst, linePts);
+    if (!rt) rt = route(lead || a, goal, rObst, linePts);
     // a lead that the route then turns back on would put a hairpin by the fork: go without it
     if (rt && lead && rt.pts.length > 1) {
       const u = { x: lead.x - a.x, y: lead.y - a.y }, v = { x: rt.pts[1].x - lead.x, y: rt.pts[1].y - lead.y };
@@ -392,9 +431,14 @@ function settle(plan, r, targets, boxes, linePts, avoid) {
     // pull the whole line taut once more, so corners close together (where the lead meets the route, or the route
     // meets the point off the side) merge into one turn instead of a little step
     const ends = [a, goal];
-    const sees = (p, q) => { const m = Math.max(2, Math.ceil(Math.hypot(q.x - p.x, q.y - p.y) / 5)); for (let i = 1; i < m; i++) { const t = { x: p.x + (q.x - p.x) * i / m, y: p.y + (q.y - p.y) * i / m }; if (ends.some((e) => Math.hypot(t.x - e.x, t.y - e.y) < 14)) continue; if (rObst.some((o) => inside(t, o, CLEAR - 3))) return false; } return true; };
+    const sees = (p, q) => { const near = nearBox(rObst, p, q, CLEAR); if (!near.length) return true; const m = Math.max(2, Math.ceil(Math.hypot(q.x - p.x, q.y - p.y) / 5)); for (let i = 1; i < m; i++) { const t = { x: p.x + (q.x - p.x) * i / m, y: p.y + (q.y - p.y) * i / m }; if (ends.some((e) => Math.hypot(t.x - e.x, t.y - e.y) < 14)) continue; if (near.some((o) => inside(t, o, CLEAR - 3))) return false; } return true; };
     const raw = [...(lead ? [a] : []), ...rt.pts], taut = [raw[0]];
     for (let i = 0; i < raw.length - 1;) { let j = raw.length - 1; while (j > i + 1 && !sees(raw[i], raw[j])) j--; taut.push(raw[j]); i = j; }
+    // pulled past, the lead can leave the branch setting off at an angle to the trunk: then it goes back in
+    if (lead && taut[1] !== lead) {
+      const u = { x: lead.x - a.x, y: lead.y - a.y }, v = { x: taut[1].x - a.x, y: taut[1].y - a.y };
+      if ((u.x * v.x + u.y * v.y) / ((Math.hypot(u.x, u.y) * Math.hypot(v.x, v.y)) || 1) < Math.cos(25 * Math.PI / 180)) taut.splice(1, 0, lead);
+    }
     const line = roundPoly([...taut, ...(usePre ? [end] : [])]);
     if (head) { const last = line.strokes[line.strokes.length - 1]; last[3] = true; last[5] = nrm; }
     strokes.push(...line.strokes); len += line.len;
@@ -406,7 +450,30 @@ function settle(plan, r, targets, boxes, linePts, avoid) {
   }
   // routed strokes have corners: a few turns cost a little, so a clean bow wins when there is one
   const turns = strokes.length - plan.strokes.length;
-  return { cross: hits * 3 + near * 0.35 + (plan.back || 0) * 2, strokes, len: len + turns * 25 };
+  return { cross: hits * 3 + near * 0.35 + (plan.back || 0) * 2 + bends(strokes) * 2, strokes, len: len + turns * 25 };
+}
+
+// How many sharp bends the drawn line has: turning more than 26 degrees within about 5 units either side, along
+// each stroke and across the joins where one stroke carries on from another (a fork's branches from its trunk).
+// A placement whose arrow kinks or hooks then loses to one whose arrow runs smooth.
+function bends(strokes) {
+  const runs = strokes.map((s) => {
+    const n = Math.max(4, Math.ceil(strokeLen(s) / 1.5)), pts = [];
+    for (let i = 0; i <= n; i++) pts.push(at(s, i / n));
+    return pts;
+  });
+  const out = [];
+  runs.forEach((pts, i) => {
+    const from = runs.find((q, j) => j !== i && Math.hypot(q[q.length - 1].x - pts[0].x, q[q.length - 1].y - pts[0].y) < 0.6);
+    const seq = from ? [...from.slice(-5, -1), ...pts] : pts;
+    for (let k = 3; k < seq.length - 3; k++) {
+      const u = { x: seq[k].x - seq[k - 3].x, y: seq[k].y - seq[k - 3].y }, v = { x: seq[k + 3].x - seq[k].x, y: seq[k + 3].y - seq[k].y };
+      const lu = Math.hypot(u.x, u.y), lv = Math.hypot(v.x, v.y);
+      if (lu < 0.5 || lv < 0.5) continue;
+      if ((u.x * v.x + u.y * v.y) / (lu * lv) < Math.cos(26 * Math.PI / 180) && !out.some((p) => Math.hypot(p.x - seq[k].x, p.y - seq[k].y) < 8)) out.push(seq[k]);
+    }
+  });
+  return out.length;
 }
 
 // Place every note where its arrow is shortest and clearest, draw it and its arrows into layer.
