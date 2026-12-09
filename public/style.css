@@ -824,3 +824,43 @@ body { overflow-x: hidden; }
 
 .toast-act { margin-left: 12px; padding: 2px 10px; background: transparent; border: 1px solid var(--gold); border-radius: 2px; color: var(--gold-hi); font: 600 11px/1.6 var(--serif); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
 .toast-act:hover { background: rgba(200,168,106,.12); }
+
+/* the damage ledger in Details */
+.tip-ledger-h { padding: 0 14px 4px; font: 600 11px/1.2 var(--serif); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.tip-ledger .tip-link b { font-weight: 600; color: #efe3c6; }
+.tip-ledger .via { color: var(--muted); font-size: 11px; }
+
+/* round 2: lists in Details read left to right (the header keeps the tooltip's centred look) */
+.tip .tip-link, .tip .tip-ledger-h, .tip .tip-line, .tip .tip-sum { text-align: left; }
+
+/* round 2: the launch plan at the top of the overview, and a legible gotcha status */
+.side-sec.launch h3 { color: var(--gold-hi); }
+.launch-item { border-left: 2px solid var(--line-2); cursor: pointer; }
+.launch-item.sev-wreck { border-left-color: #e0503c; }
+.launch-item.sev-dent { border-left-color: #d9973f; }
+.launch-item p em { font-style: normal; color: var(--muted); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; margin-right: 4px; }
+.launch-sev { display: inline-block; padding: 0 5px; margin-right: 4px; border: 1px solid currentColor; border-radius: 2px; font: 600 9.5px/1.5 var(--serif); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.launch-item.sev-wreck .launch-sev { color: #ff6a55; }
+.launch-item.sev-dent .launch-sev { color: #e8a54a; }
+.gotcha-status { font-size: 11.5px; color: #b5a789; }
+.gotcha.settled { opacity: .55; }
+
+/* Present mode: only the chart (and its key), on the whole screen */
+.present-exit { display: none; position: absolute; top: 12px; right: 14px; z-index: 8; opacity: .55; }
+.present-exit:hover, .present-exit:focus-visible { opacity: 1; }
+body.presenting .present-exit { display: inline-flex; }
+body.presenting #top, body.presenting #reading, body.presenting #counsel, body.presenting .gear-panel,
+body.presenting .flow-side, body.presenting .flow-head, body.presenting .flow-tools { display: none !important; }
+body.presenting { grid-template-rows: 1fr; }
+body.presenting .flow-canvas:focus-visible { outline: none; }
+
+/* round 2 (laptop): skip link, a closable Counsel drawer up to 1400 px, and a chart frame that never scrolls */
+.skip-link { position: absolute; left: 12px; top: -40px; z-index: 100; padding: 6px 12px; background: var(--panel-2, #1b1711); border: 1px solid var(--gold); color: var(--gold-hi); text-decoration: none; }
+.skip-link:focus { top: 10px; }
+.counsel-close { display: none; font-size: 16px; line-height: 1; padding: 2px 9px; }
+.flow-canvas { overflow: clip; }
+@media (max-width: 1400px) {
+  #counsel { position: fixed; top: 58px; right: 0; bottom: 0; width: min(380px, 92vw); z-index: 40; }
+  .counsel-close { display: inline-flex; }
+}
+.tip-link:focus-visible, .side-item[role="button"]:focus-visible { outline: 1px solid var(--gold); outline-offset: -1px; }

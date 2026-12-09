@@ -20,12 +20,14 @@ function paragraphs(text) {
   });
 }
 
+const SETTLED = /^\s*(safe|clear(ed)?|fixed|resolved|fine|ok|not an issue|non-issue)\b/i;
+const rankOf = (g) => (SETTLED.test(String(g.status || '')) ? 10 : 0) + ({ wreck: 0, dent: 1, rough: 2 }[String(g.severity || '').toLowerCase()] ?? 3);
 function gotchaEl(g, i) {
   const sev = String(g.severity || 'rough').toLowerCase();
   const row = (label, val, code) => (val ? h('div', { class: 'gotcha-row' }, h('span', { class: 'gotcha-k' }, label), code ? h('code', {}, val) : h('span', {}, val)) : null);
   // hovering a gotcha lights its nodes on the Flow chart, as hovering its crayon note does
   const ids = Array.isArray(g.nodes) ? g.nodes : [];
-  return h('details', { class: `gotcha sev-${sev}`, onmouseenter: () => ids.length && emit('gear-hover', ids), onmouseleave: () => ids.length && emit('gear-hover', null) },
+  return h('details', { class: `gotcha sev-${sev}${SETTLED.test(String(g.status || '')) ? ' settled' : ''}`, onmouseenter: () => ids.length && emit('gear-hover', ids), onmouseleave: () => ids.length && emit('gear-hover', null) },
     h('summary', {},
       h('span', { class: 'gotcha-n' }, String(i + 1)),
       h('span', { class: 'gotcha-sev', title: SEV_HELP[sev] || '' }, SEV[sev] || sev),
@@ -53,7 +55,7 @@ function render() {
   if (!an) { body.replaceChildren(h('p', { class: 'muted' }, 'Add cards to the board, then press Analyse.')); return; }
   if (tab === 'gotchas') {
     body.replaceChildren(gs.length
-      ? h('div', { class: 'gotcha-list' }, ...gs.map(gotchaEl))
+      ? h('div', { class: 'gotcha-list' }, ...gs.map((g, i) => ({ g, i })).sort((a, b) => rankOf(a.g) - rankOf(b.g)).map(({ g, i }) => gotchaEl(g, i)))
       : h('p', { class: 'muted' }, 'No gotchas recorded yet. Ask Counsel for the 1.0 unknowns that would break this build.'));
     if (an.gotchasNote) body.append(h('p', { class: 'reading-foot' }, an.gotchasNote));
   } else {

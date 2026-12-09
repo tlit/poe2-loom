@@ -8,6 +8,9 @@ import { esc } from './core.js';
 const NS = 'http://www.w3.org/2000/svg';
 const LINE = 21, CH = 9.2, WRAP = 22; // line height, rough glyph width and wrap length of the hand
 
+// A gotcha whose status says it is settled ("safe", "cleared: …", "fixed", "resolved", "fine") needs no crayon.
+export const settled = (status) => /^\s*(safe|clear(ed)?|fixed|resolved|fine|ok|not an issue|non-issue)\b/i.test(String(status || ''));
+
 // Every note the analysis holds, with what it points at.
 export function collectNotes(an, byId) {
   const nodes = [...byId.values()];
@@ -51,7 +54,7 @@ export function collectNotes(an, byId) {
     });
   }
   for (const [i, g] of (an.gotchas || []).entries()) {
-    if (g.status === 'safe') continue;
+    if (settled(g.status)) continue;
     notes.push({
       id: `gotcha:${i}`, kind: 'gotcha', title: g.title, severity: g.severity, status: g.status,
       rows: [['Why', g.why], ['Confirm', g.confirm], ['If it goes wrong', g.workaround], ['Knock-on', g.knockOn]].filter(([, t]) => t),
@@ -216,12 +219,12 @@ function route(a, b, obst, linePts) {
 // The arrow from a note as one hand-drawn tree: a trunk from the note to a fork in clear space, then a branch to
 // each target. One target is a single bowed stroke. Returns the strokes, how many sample points land on
 // other boxes, and the total length, so placement can pick the cleanest spot for the note.
-function planArrow(r, targets, boxes, linePts, avoid = []) {
+function planArrow(r, targets, boxes, linePts, avoid = [], labels = []) {
   const nc = { x: (r.x0 + r.x1) / 2, y: (r.y0 + r.y1) / 2 };
   const own = new Set(targets.map((t) => `${t.x0},${t.y0}`));
   const others = boxes.filter((b) => !own.has(`${b.x0},${b.y0}`));
   // landing on another box counts in full; running along a link line counts too, a little less
-  const cross = (pts) => pts.reduce((s, p) => s + (others.some((b) => inside(p, b, 3)) ? 1 : linePts.near(p, 9) ? 0.35 : 0), 0);
+  const cross = (pts) => pts.reduce((s, p) => s + (others.some((b) => inside(p, b, 3)) ? 1 : labels.some((l) => inside(p, l, 2)) ? 0.8 : linePts.near(p, 9) ? 0.35 : 0), 0);
   const sample = (a, c, b) => Array.from({ length: 12 }, (_, i) => quad(a, c, b, (i + 1) / 13));
   if (targets.length === 1) {
     const end = attach(targets[0], nc);
@@ -235,7 +238,7 @@ function planArrow(r, targets, boxes, linePts, avoid = []) {
       const c = cross(Array.from({ length: 12 }, (_, i) => at(s, (i + 1) / 13)));
       if (!best || c < best.cross) best = { cross: c, strokes: [s], len };
     }
-    return settle(best, r, targets, boxes, linePts, avoid);
+    return settle(best, r, targets, boxes, linePts, [...avoid, ...labels]);
   }
   const aim0 = targets.map((t) => attach(t, nc));
   const aim = { x: aim0.reduce((s, e) => s + e.x, 0) / aim0.length, y: aim0.reduce((s, e) => s + e.y, 0) / aim0.length };
@@ -288,7 +291,7 @@ function planArrow(r, targets, boxes, linePts, avoid = []) {
   }
   const fanScore = fan.cross * 100 + fan.len * 0.1 + 60; // a fork is tidier when it fits, so a fan starts a little behind
   if (!best || fanScore < best.score) best = fan;
-  return best ? settle(best, r, targets, boxes, linePts, avoid) : { cross: 99, strokes: [], len: 1e4 };
+  return best ? settle(best, r, targets, boxes, linePts, [...avoid, ...labels]) : { cross: 99, strokes: [], len: 1e4 };
 }
 
 // Keep every stroke of a plan off the boxes: a stroke that would touch any box but the one it points at, or
@@ -377,7 +380,7 @@ export function drawNotes(layer, notes, graph, obstacles, handlers) {
       c += wires.count(r, 6) * 1e5; // the words never sit on a link line
       if (best && c >= best.c) return; // cannot win: skip planning the arrow
       let plan = null;
-      if (tRects.length) { plan = planArrow(r, tRects, boxes, points, placed); c += plan.cross * 90 + plan.len * 0.35; }
+      if (tRects.length) { plan = planArrow(r, tRects, boxes, points, placed, labels); c += plan.cross * 90 + plan.len * 0.35; }
       if (!best || c < best.c) best = { c, r, plan };
     };
     if (tRects.length) {

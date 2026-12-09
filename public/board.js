@@ -48,8 +48,11 @@ function removeCard(card) {
   removed.push(card);
   fitPlanes(); saveBoard();
   toast(card.type === 'note' ? 'Note removed.' : 'Card removed.', '', { label: 'Undo', run: undoRemove });
+  lastUndoToast = document.querySelector('#toasts .toast:last-child');
 }
+let lastUndoToast = null;
 function undoRemove() {
+  lastUndoToast?.remove(); lastUndoToast = null;
   const card = removed.pop();
   if (!card || cards().some((c) => c.id === card.id)) return;
   cards().push(card);

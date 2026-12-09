@@ -64,6 +64,7 @@ export function toast(text, kind = '', action = null) {
 export function setView(view) {
   state.view = view;
   localStorage.setItem('loom.view', view);
+  if (!location.hash.startsWith(`#${view}`)) history.replaceState(null, '', `#${view}`);
   $$('.view').forEach((v) => v.classList.toggle('on', v.id === `view-${view}`));
   $$('.tab').forEach((t) => t.classList.toggle('on', t.dataset.view === view));
   emit('view', view);

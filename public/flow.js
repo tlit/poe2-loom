@@ -3,7 +3,7 @@
 import { state, api, on, emit, h, $, $$, esc, clamp, setView, toast } from './core.js';
 import { codexIn, grantLinks } from './codex.js';
 import { itemsForNode, SLOTS } from './gear.js';
-import { collectNotes, drawNotes, showNoteTip, hideNoteTip } from './flow-notes.js';
+import { collectNotes, drawNotes, showNoteTip, hideNoteTip, settled } from './flow-notes.js';
 
 const SLOT_LABEL = new Map(SLOTS.map((s) => [s.id, s.label.replace(/s$/, '')]));
 let grantSig = '';
@@ -669,6 +669,35 @@ function fitLabels() {
   }
 }
 
+// The damage ledger: for a payoff (or anything fed by "scales" links), every multiplier upstream of it, nearest
+// first, with what each link says. This is the "what makes the number big" view a theorycrafter wants.
+function ledger(n) {
+  if (!graph) return '';
+  const into = new Map();
+  for (const e of graph.edges) if (!e.internal && e.kind !== 'conflicts') (into.get(e.to) || into.set(e.to, []).get(e.to)).push(e);
+  const rows = [], seen = new Set([n.id]);
+  let frontier = [n.id];
+  for (let depth = 0; depth < 4 && frontier.length; depth++) {
+    const next = [];
+    for (const id of frontier) for (const e of into.get(id) || []) {
+      if (e.kind === 'scales') rows.push({ e, depth });
+      if (!seen.has(e.from)) { seen.add(e.from); next.push(e.from); }
+    }
+    frontier = next;
+  }
+  if (n.type !== 'payoff' && rows.length < 2) return '';
+  if (!rows.length) return '';
+  const name = (id) => esc(graph.byId.get(id)?.label || id);
+  return `<div class="tip-sep"></div><div class="tip-ledger"><div class="tip-ledger-h">What scales this</div>${rows.map(({ e, depth }) =>
+    `<div class="tip-link" data-go="${esc(e.from)}"><b>${name(e.from)}</b>${depth ? ` <span class="via">via ${name(e.to)}</span>` : ''}${e.label ? `<em> · ${esc(e.label)}</em>` : ''}</div>`).join('')}</div>`;
+}
+
+// A clickable row in the side panel works from the keyboard as a button does.
+function keyRow(el) {
+  el.tabIndex = 0; el.setAttribute('role', 'button'); el.classList.add('no-codex');
+  el.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } };
+}
+
 // Bring a node into the middle of the chart at a zoom you can read (never zooming out to do it).
 function focusOn(id) {
   const n = graph?.byId.get(id);
@@ -748,7 +777,11 @@ function shapedLayout(src, vertical, grants) {
 }
 
 // The description itself lives in the Reading strip above every view (reading.js).
+// While another view is showing, a redraw waits until the Flow view opens (it is the costliest thing on the page).
+let stale = false;
 function render() {
+  if (state.view !== 'flow') { stale = true; return; }
+  stale = false;
   const an = state.analysis;
   $('#view-flow').classList.toggle('empty', !an);
   if (!an || !an.nodes?.length) {
@@ -790,13 +823,13 @@ function render() {
   const labelRects = placeLabels(tagged);
 
   const ringLabels = showRings ? graph.rings.map((r) => h('button', {
-    class: `fring-label${r.auto ? ' auto' : ''}`, dataset: { group: r.id },
+    class: `fring-label no-codex${r.auto ? ' auto' : ''}`, dataset: { group: r.id },
     // never wider than the ring, so a long name cannot spill over the next group
     style: { left: `${r.x + 16}px`, top: `${r.y - 11}px`, maxWidth: `${Math.max(80, r.w - 32)}px`, '--g': r.color },
-    title: r.note ? `${r.label}: ${r.note}` : r.label,
+    title: (r.note ? `${r.label}: ${r.note}` : r.label) + (r.auto ? ' (grouped automatically)' : ''),
     onclick: (ev) => { ev.stopPropagation(); selected = selected === `group:${r.id}` ? null : `group:${r.id}`; paint(); renderSide(); },
     onmouseenter: () => paint(`group:${r.id}`), onmouseleave: () => paint(),
-  }, r.label, r.auto ? h('span', { class: 'fring-auto' }, 'auto') : null)) : [];
+  }, r.label)) : [];
 
   nodesEl.replaceChildren(...ringLabels, ...graph.nodes.map((n) => {
     const t = TYPES[n.type];
@@ -804,7 +837,7 @@ function render() {
     const el = h('button', {
       class: `fnode type-${n.type} conf-${n.confidence || 'solid'}${n.subs ? ' has-subs' : ''}${sub ? ' is-sub' : ''}`, dataset: { id: n.id },
       style: { left: `${n.x}px`, top: `${n.y}px`, width: `${n.w}px`, height: `${n.h}px`, '--c': t.color },
-      onclick: (ev) => { ev.stopPropagation(); selected = selected === n.id ? null : n.id; paint(); renderSide(); },
+      onclick: (ev) => { ev.stopPropagation(); selected = selected === n.id ? null : n.id; paint(); renderSide(); if (selected && ev.detail === 0) focusOn(selected); },
       onmouseenter: () => paint(n.id), onmouseleave: () => paint(n.host || undefined),
     },
       h('span', { class: 'fnode-head' },
@@ -834,6 +867,8 @@ function render() {
   legend.open = open;
   legend.ontoggle = () => { legend.dataset.touched = '1'; };
   fitLabels();
+  document.fonts?.ready.then(() => fitLabels());
+  setTimeout(fitLabels, 700);
   paint(); paintArt(); renderSide();
   requestAnimationFrame(fit);
 }
@@ -886,7 +921,7 @@ function paint(hover) {
   });
   $$('.fnote', nodesEl).forEach((el) => {
     const ts = el.dataset.targets ? el.dataset.targets.split(' ') : [];
-    const dim = !!focus && !ts.some((id) => near.has(id));
+    const dim = (!!focus && !ts.some((id) => near.has(id))) || (ts.length > 0 && !ts.some((id) => { const n = graph.byId.get(id); return n && eraMatch(n); }));
     el.classList.toggle('dim', dim);
     $$(`.fnote-arrow[data-note="${CSS.escape(el.dataset.note)}"]`, nodesEl).forEach((a) => a.classList.toggle('dim', dim));
   });
@@ -904,6 +939,10 @@ const tipLines = (lines) => (lines || []).map((l) => `<div class="tip-line">${es
 
 function renderSide() {
   const an = state.analysis;
+  if (state.view === 'flow') {
+    const want = selected && !selected.startsWith('group:') ? `#flow?node=${encodeURIComponent(selected)}` : '#flow';
+    if (location.hash !== want) history.replaceState(null, '', want);
+  }
   if (!an) { side.innerHTML = '<div class="side-empty"><h3>What you get</h3><p>Claude reads every card on the board, works out what feeds what, and draws it here: gear and passives on the left, skills in the middle, payoffs on the right.</p><p>Gaps, 1.0 changes and next steps appear in this panel.</p></div>'; return; }
   const g = selected?.startsWith('group:') && graph?.rings.find((r) => `group:${r.id}` === selected);
   if (g) {
@@ -925,7 +964,7 @@ function renderSide() {
       </div>
       <button class="btn-mini side-back">Back to overview</button>`;
     $('.side-back', side).onclick = () => { selected = null; paint(); renderSide(); };
-    $$('[data-go]', side).forEach((el) => { el.onclick = () => selectAndShow(el.dataset.go); });
+    $$('[data-go]', side).forEach((el) => { el.onclick = (e) => { e.preventDefault(); selectAndShow(el.dataset.go); }; keyRow(el); });
     return;
   }
   const n = selected && graph?.byId.get(selected);
@@ -935,7 +974,7 @@ function renderSide() {
       const other = graph.byId.get(e.from === n.id ? e.to : e.from);
       const out = e.from === n.id;
       const verb = `<span style="color:${EDGES[e.kind].color}">${esc(EDGES[e.kind].label)}</span>`;
-      return `<div class="tip-link" data-go="${esc(other.id)}">${out ? `→ ${verb} ${esc(other.label)}` : `← ${esc(other.label)} ${verb} this`}${e.label ? `<em> · ${esc(e.label)}</em>` : ''}</div>`;
+      return `<div class="tip-link" data-go="${esc(other.id)}">${out ? `→ ${verb} ${esc(other.label)}` : `← ${esc(other.label)} ${verb}${e.kind === 'conflicts' ? ' with' : ''} this`}${e.label ? `<em> · ${esc(e.label)}</em>` : ''}</div>`;
     }).join('');
     const cards = (n.cards || []).map((id) => state.board.cards.find((c) => c.id === id)).filter(Boolean);
     const art = n.type === 'gap' ? [] : withArt(n);
@@ -956,17 +995,23 @@ function renderSide() {
         ${n.summary ? `<div class="tip-sep"></div><div class="tip-sum">${esc(n.summary)}</div>` : ''}
         ${n.detail?.length ? `<div class="tip-sep"></div>${tipLines(n.detail)}` : ''}
         ${links ? `<div class="tip-sep"></div>${links}` : ''}
+        ${ledger(n)}
         ${thumbs ? `<div class="tip-sep"></div><div class="tip-cards">${thumbs}</div>` : ''}
       </div>
       <button class="btn-mini side-back">Back to overview</button>`;
     $('.side-back', side).onclick = () => { selected = null; paint(); renderSide(); };
-    $$('[data-go]', side).forEach((el) => { el.onclick = () => selectAndShow(el.dataset.go); });
+    $$('[data-go]', side).forEach((el) => { el.onclick = (e) => { e.preventDefault(); selectAndShow(el.dataset.go); }; keyRow(el); });
     $$('[data-card]', side).forEach((el) => { el.onclick = () => { setView('board'); emit('focus-card', el.dataset.card); }; });
     return;
   }
   const sec = (title, items, fn) => (items?.length ? `<section class="side-sec"><h3>${title}</h3>${items.map(fn).join('')}</section>` : '');
   const groupItem = (r) => `<div class="side-item group-item" data-group-go="${esc(r.id)}" style="--g:${esc(r.color)}"><b>${esc(r.label)}</b>${r.auto ? ' <span class="impact">auto</span>' : ''}<p>${esc(r.members.map((m) => m.label).join(' · '))}</p></div>`;
-  side.innerHTML =
+  const SEV_RANK = { wreck: 0, dent: 1, rough: 2 };
+  const open = (an.gotchas || []).map((g, i) => ({ g, i })).filter(({ g }) => !settled(g.status))
+    .sort((a, b) => (SEV_RANK[String(a.g.severity).toLowerCase()] ?? 3) - (SEV_RANK[String(b.g.severity).toLowerCase()] ?? 3));
+  const plan = open.length || an.next?.length ? `<section class="side-sec launch"><h3>First things to do</h3>${open.slice(0, 4).map(({ g }) =>
+    `<div class="side-item launch-item sev-${esc(String(g.severity || 'rough').toLowerCase())}"${g.nodes?.length ? ` data-go="${esc(g.nodes[0])}"` : ''}><b><span class="launch-sev">${esc(g.severity || 'rough')}</span> ${esc(g.title)}</b>${g.confirm ? `<p><em>Check:</em> ${esc(g.confirm)}</p>` : ''}${g.workaround ? `<p><em>If it goes wrong:</em> ${esc(g.workaround)}</p>` : ''}</div>`).join('')}${(an.next || []).slice(0, open.length ? 2 : 4).map((s) => `<div class="side-item step"><span>→</span><p>${esc(s)}</p></div>`).join('')}</section>` : '';
+  side.innerHTML = plan +
     (showRings ? sec('Groups', graph?.rings, groupItem) : '') +
     sec('Tree keywords to aim for', an.keywords, (k) => `<div class="side-item kw prio-${esc(k.priority || 'strong')}"><button class="kw-word" data-kw="${esc(k.keyword)}" title="Find this on the passive tree">${esc(k.keyword)}</button> <span class="impact">${esc(k.priority || 'strong')}</span>${k.era && k.era !== 'both' ? ` <span class="impact era-${esc(k.era)}">${ERA[k.era] || esc(k.era)}</span>` : ''}${k.verified === false ? ' <span class="impact">unverified</span>' : ''}<p>${esc(k.why || '')}</p>${k.nodes?.length ? `<p class="kw-nodes">${k.nodes.map(esc).join(' · ')}</p>` : ''}</div>`) +
     sec('Skip these', an.avoid, (k) => `<div class="side-item avoid"><b>${esc(k.keyword)}</b><p>${esc(k.why || '')}</p></div>`) +
@@ -975,7 +1020,8 @@ function renderSide() {
     sec('Next steps', an.next, (s, i) => `<div class="side-item step"><span>${i + 1}</span><p>${esc(s)}</p></div>`) +
     sec(state.agent?.agent === 'paste' ? 'Questions for you' : `${state.agent?.labels?.[state.agent?.agent]?.label || 'Claude'} needs from you`, an.questions, (q) => `<div class="side-item ask"><p>${esc(q)}</p></div>`) +
     `<div class="side-foot">${an.at ? `Read ${new Date(an.at).toLocaleString()} · ` : ''}Click a node for its details</div>`;
-  $$('[data-group-go]', side).forEach((el) => { el.onclick = () => { selected = `group:${el.dataset.groupGo}`; paint(); renderSide(); }; });
+  $$('[data-group-go]', side).forEach((el) => { el.onclick = () => { selected = `group:${el.dataset.groupGo}`; paint(); renderSide(); }; keyRow(el); });
+  $$('.launch [data-go]', side).forEach((el) => { el.onclick = () => selectAndShow(el.dataset.go); keyRow(el); });
   $$('[data-kw]', side).forEach((el) => { el.onclick = () => { setView('tree'); emit('tree-search', el.dataset.kw); }; });
 }
 
@@ -993,7 +1039,7 @@ function showRun() {
 export function initFlow() {
   let drag = null;
   canvas.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('.fnode, .fring-label, .flow-progress, .flow-legend')) return;
+    if (e.target.closest('.fnode, .fnote, .fring-label, .flow-progress, .flow-legend')) return;
     drag = { x: e.clientX - view.x, y: e.clientY - view.y, moved: false };
     canvas.setPointerCapture(e.pointerId);
   });
@@ -1002,12 +1048,29 @@ export function initFlow() {
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
     const r = canvas.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
-    const k = clamp(view.k * Math.exp(-e.deltaY * 0.0015), 0.1, 2.2);
+    const line = e.deltaMode === 1, notch = line || (Math.abs(e.deltaY) >= 50 && Number.isInteger(e.deltaY) && !e.deltaX);
+    if (!e.ctrlKey && (e.shiftKey || e.deltaX || !notch)) {
+      // a trackpad's scroll (or shift+wheel) moves the chart
+      const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX, dy = e.shiftKey && !e.deltaX ? 0 : e.deltaY;
+      view.x -= dx * (line ? 16 : 1); view.y -= dy * (line ? 16 : 1); applyView(); return;
+    }
+    const k = clamp(view.k * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), 0.1, 2.2);
     view.x = px - ((px - view.x) / view.k) * k; view.y = py - ((py - view.y) / view.k) * k; view.k = k;
     applyView();
   }, { passive: false });
 
   canvas.tabIndex = 0;
+  canvas.addEventListener('scroll', () => { canvas.scrollLeft = 0; canvas.scrollTop = 0; });
+  canvas.addEventListener('focusin', (e) => {
+    const el = e.target.closest?.('.fnode');
+    if (!el || !graph) return;
+    canvas.scrollLeft = 0; canvas.scrollTop = 0;
+    const r = canvas.getBoundingClientRect(), b = el.getBoundingClientRect();
+    if (b.left < r.left + 20 || b.right > r.right - 20 || b.top < r.top + 20 || b.bottom > r.bottom - 20) {
+      const k = view.k, n = graph.byId.get(el.dataset.id);
+      if (n) { view.x = r.width / 2 - (n.x + n.w / 2) * k; view.y = r.height / 2 - (n.y + n.h / 2) * k; applyView(); }
+    }
+  });
   canvas.setAttribute('aria-label', 'Build chart. Plus and minus zoom, arrow keys pan, 0 fits, Escape clears the selection.');
   canvas.addEventListener('keydown', (e) => {
     if (e.target.closest('input, textarea, select') || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -1024,6 +1087,17 @@ export function initFlow() {
     if (fn && fn() !== false) e.preventDefault();
   });
   $('#flow-fit').onclick = fit;
+  // Present: everything but the chart goes away and the page goes full screen; Escape or the button brings it back
+  const present = (on) => {
+    document.body.classList.toggle('presenting', on);
+    if (on && !document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    if (!on && document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+    requestAnimationFrame(() => requestAnimationFrame(fit));
+  };
+  $('#flow-present').onclick = () => present(true);
+  $('#present-exit').onclick = () => present(false);
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('presenting')) present(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('presenting') && !selected) present(false); });
   $('#flow-orient').onclick = () => {
     dir = dir === 'tb' ? 'lr' : 'tb';
     localStorage.setItem('loom.flow.dir', dir);
@@ -1069,7 +1143,7 @@ export function initFlow() {
     if (selected) renderSide();
   });
   on('run', showRun);
-  on('view', (v) => { if (v === 'flow') requestAnimationFrame(() => { fitLabels(); fit(); }); });
+  on('view', (v) => { if (v === 'flow') requestAnimationFrame(() => { if (stale) { render(); return; } fitLabels(); fit(); }); });
   window.addEventListener('resize', () => { if (state.view === 'flow') fit(); });
   // panels opening or closing beside the chart change its room without a window resize: refit then too
   let lastW = 0, lastH = 0;

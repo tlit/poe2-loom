@@ -12,6 +12,7 @@
 </head>
 <body>
 
+<a class="skip-link" href="#flow-canvas">Skip to the chart</a>
 <header id="top">
   <div class="brand">
     <svg viewBox="0 0 40 40" class="sigil" aria-hidden="true">
@@ -131,9 +132,11 @@
             <button class="btn-mini flow-rings" id="flow-rings"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 1.6"/><circle cx="5.5" cy="8" r="1.6" fill="currentColor"/><circle cx="10.5" cy="8" r="1.6" fill="currentColor"/></svg><span>Groups</span></button>
             <button class="btn-mini flow-details" id="flow-details"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10 2.5v11M11.8 5.5h1M11.8 8h1M11.8 10.5h1" stroke="currentColor" stroke-width="1.2"/></svg><span>Details</span></button>
             <button class="btn-mini flow-fit" id="flow-fit" title="Fit the chart to the window"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>Fit</span></button>
+            <button class="btn-mini flow-present" id="flow-present" title="Present: only the chart, full screen (Escape to leave)"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 11.5v2.5M5 14h6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>Present</span></button>
           </div>
         </div>
         <div id="flow-canvas" class="flow-canvas">
+          <button class="btn-mini present-exit" id="present-exit" type="button">Leave presentation</button>
           <div id="flow-world" class="flow-world">
             <svg id="flow-edges" class="flow-edges" width="10" height="10"></svg>
             <div id="flow-nodes"></div>
@@ -197,6 +200,7 @@
       </div>
       <div class="counsel-tools">
         <select id="agent-pick" class="agent-pick" aria-label="Who runs Analyse and Counsel"></select>
+        <button class="btn-mini counsel-close" id="counsel-close" type="button" aria-label="Close Counsel" title="Close (Escape)">×</button>
         <button class="btn-mini" id="chat-reset" title="Forget this conversation and start a new one">New thread</button>
       </div>
     </div>

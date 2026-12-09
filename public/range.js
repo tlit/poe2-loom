@@ -80,17 +80,22 @@ function draw() {
 
   // skill areas under everything else
   for (const { a, rad } of s.areas) for (const c of centres(a)) disc(c.x, c.y, rad, a.color || COLORS[0], { fill: 0.16, width: 2 });
-  // area names sit under their rings; when two would land on each other, the later one steps down a line
+  // area names sit under the lowest of their rings (an area on every enemy is named once, under the pack), on a dark
+  // halo so they read over lines; a name steps down past other names and past the minion, enemy and target markers
   const taken = [];
+  const r0 = R(), marks = [...(r0.minions || []), ...(r0.enemies || []), ...(r0.target ? [r0.target] : [])].map((m) => ({ x: sx(m.x), y: sy(m.y) }));
   for (const { a, rad } of s.areas) {
-    const c = centres(a)[0];
-    if (!c || rad <= 0) continue;
-    ctx.font = '600 12px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = a.color || COLORS[0];
-    const text = `${a.name || 'Area'} · ${fmt(rad)} m`, w = ctx.measureText(text).width, x = sx(c.x);
-    let y = sy(c.y) + rad * view.k + 15;
-    while (taken.some((t) => Math.abs(t.x - x) < (t.w + w) / 2 + 6 && Math.abs(t.y - y) < 15)) y += 15;
+    const cs = centres(a);
+    if (!cs.length || rad <= 0) continue;
+    ctx.font = '600 12px Inter, sans-serif'; ctx.textAlign = 'center';
+    const text = `${a.name || 'Area'} · ${fmt(rad)} m`, w = ctx.measureText(text).width;
+    const x = cs.reduce((t, c) => t + sx(c.x), 0) / cs.length;
+    let y = Math.max(...cs.map((c) => sy(c.y))) + rad * view.k + 15;
+    const clash = () => taken.some((t) => Math.abs(t.x - x) < (t.w + w) / 2 + 6 && Math.abs(t.y - y) < 15) || marks.some((m) => Math.abs(m.x - x) < w / 2 + 8 && y - 12 < m.y + 9 && y + 3 > m.y - 9);
+    for (let i = 0; i < 20 && clash(); i++) y += 15;
     taken.push({ x, y, w });
-    ctx.fillText(text, x, y);
+    ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(12,11,9,.88)'; ctx.strokeText(text, x, y);
+    ctx.fillStyle = a.color || COLORS[0]; ctx.fillText(text, x, y);
   }
 
   // presence

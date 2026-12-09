@@ -91,7 +91,7 @@ let lastBoardHash = fs.existsSync(F.board) ? sha(fs.readFileSync(F.board, 'utf8'
 const debounced = new Map();
 const soon = (key, fn, ms = 150) => { clearTimeout(debounced.get(key)); debounced.set(key, setTimeout(fn, ms)); };
 
-fs.watch(PUBLIC, { recursive: true }, () => soon('reload', () => broadcast({ type: 'reload' })));
+fs.watch(PUBLIC, { recursive: true }, () => soon('reload', () => broadcast({ type: 'reload' }), 450));
 // Recursive, so edits inside the active variant's folder are seen too; only the active files matter.
 fs.watch(DATA, { recursive: true }, (_, name) => {
   if (!name || name.endsWith('.tmp')) return;
@@ -342,7 +342,8 @@ const isOurs = (host) => host === `localhost:${PORT}` || host === `127.0.0.1:${P
 
 async function route(req, res) {
   const url = new URL(req.url, `http://${req.headers.host}`);
-  const p = decodeURIComponent(url.pathname);
+  let p;
+  try { p = decodeURIComponent(url.pathname); } catch { return send(res, 400, { error: 'Malformed address.' }); }
   const m = req.method;
 
   // Only this machine's own page may talk to the server (it can run Claude Code).
@@ -367,6 +368,7 @@ async function route(req, res) {
     const b = await jsonBody(req);
     const name = String(b.name || '').trim();
     if (!name) return send(res, 400, { error: 'Name the variant first.' });
+    if (b.from && b.from !== 'main' && !(VARIANT_ID.test(String(b.from)) && fs.existsSync(path.join(VARIANTS, String(b.from), 'board.json')))) return send(res, 404, { error: 'No such variant to branch from.' });
     const from = b.from && b.from !== 'main' && VARIANT_ID.test(String(b.from)) && fs.existsSync(path.join(VARIANTS, String(b.from), 'board.json')) ? String(b.from) : (b.from ? 'main' : activeVariant());
     setVariant(branchVariant(name, from));
     return send(res, 200, listVariants());

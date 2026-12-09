@@ -112,6 +112,11 @@ async function boot() {
 
   $$('.tab').forEach((t) => { t.onclick = () => setView(t.dataset.view); });
   $('#btn-analyse').onclick = analyse;
+  // narrow windows: Counsel is a drawer over the work, closed until asked for; × or Escape closes it
+  const drawer = () => matchMedia('(max-width: 1400px)').matches;
+  if (drawer() && localStorage.getItem('loom.counsel') !== '1') document.body.classList.add('no-counsel');
+  $('#counsel-close').onclick = () => { document.body.classList.add('no-counsel'); localStorage.setItem('loom.counsel', '0'); window.dispatchEvent(new Event('resize')); $('#btn-counsel').focus(); };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer() && !document.body.classList.contains('no-counsel') && e.target.closest?.('#counsel')) $('#counsel-close').click(); });
   $('#btn-counsel').onclick = () => { const off = document.body.classList.toggle('no-counsel'); localStorage.setItem('loom.counsel', off ? '0' : '1'); window.dispatchEvent(new Event('resize')); };
   if (localStorage.getItem('loom.counsel') === '0') document.body.classList.add('no-counsel');
   $('#build-name').addEventListener('input', (e) => { state.board.name = e.target.value; saveBoard(); });
@@ -123,8 +128,17 @@ async function boot() {
   state.agent = status.agent;
   state.run = status.run ? { kind: status.run.kind, log: status.run.log.filter((e) => e.type !== 'start') } : null;
 
-  const hash = location.hash.slice(1);
-  setView(['board', 'flow', 'tree', 'range'].includes(hash) ? hash : localStorage.getItem('loom.view') || 'board');
+  // the address names a view, and can name a node on the Flow chart: #flow?node=flame-breath
+  const VIEWS = ['board', 'flow', 'tree', 'range'];
+  const fromHash = () => {
+    const [v, q] = location.hash.slice(1).split('?');
+    const node = new URLSearchParams(q || '').get('node');
+    return { v: VIEWS.includes(v) ? v : null, node };
+  };
+  const first = fromHash();
+  setView(first.v || localStorage.getItem('loom.view') || 'board');
+  if (first.node) setTimeout(() => emit('flow-select', first.node), 600);
+  window.addEventListener('hashchange', () => { const { v, node } = fromHash(); if (v) setView(v); if (node) requestAnimationFrame(() => emit('flow-select', node)); });
   renderBoard();
   await Promise.all([initTree(), initChat()]);
   paintRun(); emit('run');

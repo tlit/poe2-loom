@@ -74,13 +74,15 @@ function relink() {
 }
 
 // ---------- tooltip card ----------
-const val = (t) => esc(t).replace(/\{\{(.*?)\}\}/g, '<b>$1</b>');
+// poe2db sometimes hands over raw floats (0.57142857142857%): round them to two places for reading
+const tidy = (t) => String(t ?? '').replace(/\d+\.\d{3,}/g, (m) => String(+(+m).toFixed(2)));
+const val = (t) => esc(tidy(t)).replace(/\{\{(.*?)\}\}/g, '<b>$1</b>');
 function lineHtml(l, fresh) {
   if (l.c === 'sep') return '<div class="tip-sep"></div>';
   const mark = fresh ? ' is-new' : '';
   if (l.c === 'prop') {
     const i = l.t.indexOf(': ');
-    return `<div class="cx-prop${mark}">${i > 0 ? `${esc(l.t.slice(0, i))}: <b>${esc(l.t.slice(i + 2))}</b>` : esc(l.t)}</div>`;
+    return `<div class="cx-prop${mark}">${i > 0 ? `${esc(tidy(l.t.slice(0, i)))}: <b>${esc(tidy(l.t.slice(i + 2)))}</b>` : esc(tidy(l.t))}</div>`;
   }
   if (l.c === 'req') return `<div class="cx-prop">${esc(l.t)}</div>`;
   if (l.c === 'desc') return `<div class="cx-desc">${val(l.t)}</div>`;
