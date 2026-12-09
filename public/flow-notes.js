@@ -3,14 +3,14 @@
 // Sources: nodes of type "gap" (taken out of the chart and turned into notes), analysis.gaps[] and the
 // unsettled analysis.gotchas[]. A gap or gotcha names its nodes in "nodes": [ids]; without that, the nodes
 // whose names appear in its text are used.
-import { esc, forPlayer } from './core.js';
+import { esc, forPlayer, settled } from './core.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const LINE = 21, CH = 9.2, WRAP = 22; // line height, rough glyph width and wrap length of the hand
 const MIN_ARROW = 80; // a note sits at least this far from each card it points at (and a fork branch is at least this long), so no arrow is a stub
 
-// A gotcha whose status says it is settled ("safe", "cleared: …", "fixed", "resolved", "fine") needs no crayon.
-export const settled = (status) => /^\s*(safe|clear(ed)?|fixed|resolved|fine|ok|not an issue|non-issue)\b/i.test(String(status || ''));
+// A loose end whose status says it is settled ("safe", "cleared", "resolved", "used") needs no crayon.
+export { settled };
 
 // Every note the analysis holds, with what it points at.
 export function collectNotes(an, byId) {
@@ -27,6 +27,8 @@ export function collectNotes(an, byId) {
   };
   const ids = (given, text) => [...new Set((given?.length ? given : find(text)).filter((id) => byId.has(id)))].slice(0, 3);
   const notes = [];
+  // what Counsel found when asked about it, last in the tip
+  const found = (x) => (x?.resolution?.summary ? [['Counsel found', x.resolution.summary]] : []);
   for (const n of an.nodes || []) {
     if (n?.type !== 'gap') continue;
     const near = (an.edges || []).flatMap((e) => (e.from === n.id ? [e.to] : e.to === n.id ? [e.from] : []));
@@ -37,6 +39,7 @@ export function collectNotes(an, byId) {
     });
   }
   for (const [i, g] of (an.gaps || []).entries()) {
+    if (settled(g.status)) continue;
     // a gap that restates a gap node ("Spirit" and the "Spirit budget" node) adds to that note, not a second one
     const key = String(g.title).toLowerCase();
     const same = notes.find((n) => n.id.startsWith('node:') && (n.title.toLowerCase().includes(key) || key.includes(n.title.toLowerCase())));
@@ -50,7 +53,7 @@ export function collectNotes(an, byId) {
     }
     notes.push({
       id: `gap:${i}`, kind: 'gap', title: g.title, severity: g.severity,
-      rows: [['', g.detail]].filter(([, t]) => t),
+      rows: [['', g.detail], ...found(g)].filter(([, t]) => t),
       targets: ids(g.nodes, `${g.title} ${g.detail || ''}`),
     });
   }
@@ -58,8 +61,17 @@ export function collectNotes(an, byId) {
     if (settled(g.status)) continue;
     notes.push({
       id: `gotcha:${i}`, kind: 'gotcha', title: g.title, severity: g.severity, status: g.status,
-      rows: [['Why', g.why], ['Confirm', forPlayer(g.confirm)], ['If it goes wrong', forPlayer(g.workaround)], ['Knock-on', g.knockOn]].filter(([, t]) => t),
+      rows: [['Why', g.why], ['Confirm', forPlayer(g.confirm)], ['If it goes wrong', forPlayer(g.workaround)], ['Knock-on', g.knockOn], ...found(g)].filter(([, t]) => t),
       targets: ids(g.nodes, `${g.title} ${g.why || ''} ${g.workaround || ''}`),
+    });
+  }
+  // what the build has but never spends, in gold: an opportunity, not a fault
+  for (const [i, u] of (an.untapped || []).entries()) {
+    if (settled(u.status)) continue;
+    notes.push({
+      id: `untapped:${i}`, kind: 'untapped', title: u.title, severity: u.value, status: u.status,
+      rows: [['', u.detail], ...(Array.isArray(u.ideas) ? u.ideas : []).slice(0, 4).map((t, k) => [k ? '' : 'Ways to spend it', t]), ...found(u)].filter(([, t]) => t),
+      targets: ids(u.nodes, `${u.title} ${u.detail || ''}`),
     });
   }
   return notes;
@@ -598,7 +610,7 @@ export function showNoteTip(note, el, avoid = []) {
   tip ||= Object.assign(document.createElement('div'), { className: 'fnote-tip no-codex' });
   if (!tip.isConnected) document.body.appendChild(tip);
   tip.className = `fnote-tip no-codex kind-${note.kind}`;
-  const chips = [note.kind === 'gotcha' ? '1.0 gotcha' : 'Gap', note.severity, note.status].filter(Boolean);
+  const chips = [{ gotcha: '1.0 gotcha', untapped: 'Untapped' }[note.kind] || 'Gap', note.kind === 'untapped' && note.severity ? `${note.severity} value` : note.severity, note.status].filter(Boolean);
   tip.innerHTML = `<div class="fnote-tip-head"><b>${esc(note.title)}</b><div>${chips.map((c) => `<span>${esc(c)}</span>`).join('')}</div></div>` +
     note.rows.map(([k, t]) => `<div class="fnote-tip-row">${k ? `<em>${esc(k)}</em>` : ''}${esc(t)}</div>`).join('');
   const r = el.getBoundingClientRect();

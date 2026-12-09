@@ -913,8 +913,8 @@ body.presenting .present-title { display: block; position: absolute; left: 22px;
   font: 600 26px/1.1 var(--serif); font-variant: small-caps; letter-spacing: .06em; color: var(--gold, #d8b25a);
   text-shadow: 0 1px 0 #000, 0 0 10px #000; }
 body.presenting .flow-legend:not([open]) .key-help, body.presenting .key-help { display: none; }
-.fnote-arrow:not(.kind-gotcha) path { stroke: #ff4a3a; }
-.fnote:not(.kind-gotcha) { color: #ff6a55; }
+.fnote-arrow:not(.kind-gotcha):not(.kind-untapped) path { stroke: #ff4a3a; }
+.fnote:not(.kind-gotcha):not(.kind-untapped) { color: #ff6a55; }
 .fnote-arrow.kind-gotcha path { stroke: #a8ee30; opacity: .9; }
 .fnote.kind-gotcha { color: #b4ef45; }
 
@@ -982,3 +982,56 @@ body.presenting .flow-canvas.distant .fnode-label, body.presenting .flow-canvas.
 body.presenting .flow-canvas.distant .fnode.is-sub .fnode-label { font-size: 21px !important; }
 body.presenting .flow-canvas.distant .fring-label { font-size: 24px; height: 36px; line-height: 34px; border-radius: 18px; transform: translateY(-4px); }
 body.presenting .flow-canvas.distant .fnode-era { font-size: 14px; }
+
+/* ---------- loose ends: gotchas, gaps and untapped resources ---------- */
+/* untapped is written in gold crayon: something the build has and could cash in, not a fault */
+.fnote-arrow.kind-untapped path { stroke: #f2bf3a; opacity: .92; filter: url(#crayon) drop-shadow(0 0 1.5px rgba(255,200,60,.3)) drop-shadow(0 0 1px #000); }
+.fnote.kind-untapped { color: #f6c84a; text-shadow: 0 0 1px #000, 0 0 3px #000, 0 0 6px rgba(255,200,60,.2); }
+.fnote.kind-untapped:hover { color: #ffe08a; }
+.fnote-tip.kind-untapped .fnote-tip-head b { color: #f6c84a; }
+.fnote-tip.kind-untapped .fnote-tip-head span { color: #e0c47a; border-color: #5a4a22; }
+.key-note.untapped { color: #f6c84a; }
+
+.gotcha summary { align-items: center; }
+.gotcha.loose-gap { border-left-color: #8a3a2c; }
+.gotcha.loose-gap.sev-high { border-left-color: var(--bad); }
+.gotcha.loose-untapped { border-left-color: #b8902e; }
+.gotcha.loose-untapped.sev-high { border-left-color: #f2bf3a; }
+.loose-untapped.sev-high .gotcha-sev { color: #f2bf3a; }
+.loose-gap.sev-high .gotcha-sev { color: var(--bad); }
+.ask-counsel { flex: none; padding: 1px 9px; font-size: 11px; color: var(--gold); border-color: var(--gold-dim); opacity: .75; }
+.gotcha summary:hover .ask-counsel, .ask-counsel:focus-visible { opacity: 1; }
+.ask-counsel:hover { color: var(--gold-hi); border-color: var(--gold); }
+.gotcha-row.resolution span:last-child { color: var(--gold-hi); }
+.gotcha-row.resolution .gotcha-k { color: var(--gold); }
+
+.ask-dlg { width: min(560px, 94vw); }
+.ask-dlg h3 { margin-bottom: 8px; }
+.ask-lede { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.45; }
+.ask-note { width: 100%; box-sizing: border-box; resize: vertical; min-height: 92px; padding: 8px 10px; background: #100e0b; color: var(--text); border: 1px solid var(--line-2); border-radius: 3px; font: 14px/1.45 var(--prose, inherit); }
+.ask-note:focus { outline: none; border-color: var(--gold-dim); }
+.ask-dlg .dlg-actions { margin-top: 14px; display: flex; justify-content: flex-end; gap: 8px; }
+
+.side-item.settled { opacity: .5; }
+.side-item[data-loose] { cursor: pointer; }
+.side-item.untapped-item { border-left: 2px solid #b8902e; }
+
+/* Counsel: a resolve request, and the change Counsel proposes under its reply */
+.msg-kind { font: 600 10px/1.4 var(--serif); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
+.proposal { margin-top: 10px; padding: 9px 11px; background: linear-gradient(180deg, #1d1810, #14110c); border: 1px solid var(--gold-dim); border-radius: 3px; box-shadow: inset 0 1px 0 rgba(236,217,166,.06); }
+.proposal.st-dismissed { opacity: .6; border-color: var(--line-2); }
+.proposal.st-applied { border-color: #4f6b33; }
+.proposal-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.proposal-head b { font: 700 12px var(--serif); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-hi); }
+.proposal-outcome { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; padding: 0 6px; border: 1px solid var(--line-2); border-radius: 2px; color: #c9b993; }
+.proposal-outcome.out-resolved { color: #a9d46a; border-color: #4f6b33; }
+.proposal-outcome.out-confirmed { color: var(--bad); border-color: #5a2a22; }
+.proposal-sum { margin: 2px 0 6px; font-size: 13.5px; color: var(--text); }
+.proposal-lines { margin: 0 0 8px; padding-left: 1.1em; font-size: 12.5px; color: var(--muted); }
+.proposal-lines li + li { margin-top: 2px; }
+.proposal-actions { display: flex; align-items: center; gap: 8px; }
+.proposal-state { font: 600 11px var(--serif); letter-spacing: .12em; text-transform: uppercase; color: #a9d46a; }
+.proposal.st-dismissed .proposal-state { color: var(--muted); }
+/* the status and the Ask button follow the title, so the Counsel drawer cannot cover them */
+.gotcha-title { flex: 0 1 auto; min-width: 0; }
+.gotcha summary .gotcha-status { flex: none; }

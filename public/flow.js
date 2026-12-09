@@ -5,6 +5,7 @@ import { codexIn, grantLinks } from './codex.js';
 import { itemsForNode, SLOTS } from './gear.js';
 import { exportChart } from './export.js';
 import { collectNotes, drawNotes, showNoteTip, hideNoteTip, settled } from './flow-notes.js';
+import { showLooseEnds } from './reading.js';
 
 const SLOT_LABEL = new Map(SLOTS.map((s) => [s.id, s.label.replace(/s$/, '')]));
 let grantSig = '';
@@ -926,7 +927,7 @@ function render() {
   if (showNotes) drawFlowNotes(an, labelRects);
 
   const lines = Object.entries(EDGES).filter(([k]) => graph.edges.some((e) => e.kind === k || (k === 'grants' && e.grant))).map(([, v]) => `<span><i style="background:${v.color}"></i>${v.label}</span>`).join('');
-  const noteKey = showNotes ? '<span class="key-note gap">gap</span><span class="key-note gotcha">1.0 gotcha</span>' : '';
+  const noteKey = showNotes ? '<span class="key-note gap">gap</span><span class="key-note gotcha">1.0 gotcha</span><span class="key-note untapped">untapped</span>' : '';
   const legend = $('#flow-legend');
   legend.innerHTML = lines ? `<summary>Key</summary><div class="flow-legend-body">${lines}${noteKey}<span class="key-help">Wheel zooms · drag pans · keys: + − arrows 0</span></div>` : '';
   setLegend();
@@ -1121,13 +1122,16 @@ const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', '
     (showRings ? sec('Groups', graph?.rings, groupItem) : '') +
     sec('Tree keywords to aim for', an.keywords, (k) => `<div class="side-item kw prio-${esc(k.priority || 'strong')}"><button class="kw-word" data-kw="${esc(k.keyword)}" title="Find this on the passive tree">${esc(k.keyword)}</button> <span class="impact">${esc(k.priority || 'strong')}</span>${k.era && k.era !== 'both' ? ` <span class="impact era-${esc(k.era)}">${ERA[k.era] || esc(k.era)}</span>` : ''}${k.verified === false ? ' <span class="impact">unverified</span>' : ''}<p>${esc(k.why || '')}</p>${k.nodes?.length ? `<p class="kw-nodes">${k.nodes.map(esc).join(' · ')}</p>` : ''}</div>`) +
     sec('Skip these', an.avoid, (k) => `<div class="side-item avoid"><b>${esc(k.keyword)}</b><p>${esc(k.why || '')}</p></div>`) +
-    sec('Gaps', an.gaps, (g) => `<div class="side-item sev-${esc(g.severity || 'medium')}"><b>${esc(g.title)}</b><p>${esc(g.detail || '')}</p></div>`) +
+    // a loose end opens in the Reading strip, where Counsel can be asked about it
+    sec('Gaps', an.gaps, (g) => `<div class="side-item sev-${esc(g.severity || 'medium')}${settled(g.status) ? ' settled' : ''}" data-loose="gaps" title="Open in the Reading strip"><b>${esc(g.title)}</b>${g.status && g.status !== 'open' ? ` <span class="impact">${esc(g.status)}</span>` : ''}<p>${esc(g.detail || '')}</p></div>`) +
+    sec('Untapped', an.untapped, (u) => `<div class="side-item untapped-item${settled(u.status) ? ' settled' : ''}" data-loose="untapped" title="Open in the Reading strip"><b>${esc(u.title)}</b>${u.value ? ` <span class="impact">${esc(u.value)} value</span>` : ''}${u.status && u.status !== 'open' ? ` <span class="impact">${esc(u.status)}</span>` : ''}<p>${esc(u.detail || '')}</p></div>`) +
     sec('What 1.0 changes', an.changes, (c) => `<div class="side-item"><b>${esc(c.title)}</b> <span class="impact impact-${esc(c.impact || 'unknown')}">${esc(c.impact || 'unknown')}</span>${c.confidence && c.confidence !== 'solid' ? ` <span class="impact">${esc(c.confidence)}</span>` : ''}<p>${esc(c.detail || '')}</p></div>`) +
     sec('Next steps', an.next, (s, i) => `<div class="side-item step"><span>${i + 1}</span><p>${esc(s)}</p></div>`) +
     sec(state.agent?.agent === 'paste' ? 'Questions for you' : `${state.agent?.labels?.[state.agent?.agent]?.label || 'Claude'} needs from you`, an.questions, (q) => `<div class="side-item ask"><p>${esc(q)}</p></div>`) +
     `<div class="side-foot">${an.at ? `Read ${new Date(an.at).toLocaleString()} · ` : ''}Click a node for its details</div>`;
   $$('[data-group-go]', side).forEach((el) => { el.onclick = () => { selected = `group:${el.dataset.groupGo}`; paint(); renderSide(); }; keyRow(el); });
   $$('.launch [data-go]', side).forEach((el) => { el.onclick = () => selectAndShow(el.dataset.go); keyRow(el); });
+  $$('[data-loose]', side).forEach((el) => { el.onclick = () => showLooseEnds(el.dataset.loose); keyRow(el); });
   $$('[data-kw]', side).forEach((el) => { el.onclick = () => { setView('tree'); emit('tree-search', el.dataset.kw); }; });
 }
 
@@ -1273,7 +1277,7 @@ export function initFlow() {
   };
   paintRings();
   const noteBtn = $('#flow-notes');
-  const paintNotes = () => { noteBtn.classList.toggle('on', showNotes); noteBtn.title = showNotes ? 'Gaps and gotchas written on the chart. Click to hide.' : 'Click to write gaps and gotchas on the chart.'; };
+  const paintNotes = () => { noteBtn.classList.toggle('on', showNotes); noteBtn.title = showNotes ? 'Gaps, gotchas and untapped resources written on the chart. Click to hide.' : 'Click to write gaps, gotchas and untapped resources on the chart.'; };
   noteBtn.onclick = () => { showNotes = !showNotes; localStorage.setItem('loom.flow.notes', showNotes ? 'on' : 'off'); paintNotes(); render(); };
   paintNotes();
   // the details panel (groups, keywords, the selected node) can be put away to give the chart the room

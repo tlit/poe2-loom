@@ -75,13 +75,23 @@ asked to set the sandbox up from the build, read radii off the cards or poe2db (
 - `data/images/`: uploaded screenshots, named by content hash.
 - `data/readings.json`: cached transcription per image file `{ name, type, text }`.
 - `data/analysis.json`: what the Flow view draws. Schema is in `lib/prompts.mjs` (nodes, edges, groups, keywords,
-  avoid, gaps, changes, gotchas, next, questions). Editing this file updates the open page at once, so you can
+  avoid, gaps, untapped, changes, gotchas, next, questions). Editing this file updates the open page at once, so you can
   revise the chart directly when the player asks for a tweak. `verdict` is the build description shown in the
   Reading strip above every view (blank lines split paragraphs); `gotchas[]` are the unconfirmed 1.0 changes
   that would break the build, each with a workaround, shown on the strip's Gotchas tab. The long-form copy
   is `data/gotchas-1.0.md`; keep the two in step. The Flow view writes every gap, unsettled gotcha and `gap`
   node on the chart as a short red note with an arrow to its nodes, so give each gap and gotcha a short title
   and `nodes: [ids]`.
+- **Loose ends.** Gotchas, `gaps[]` and `untapped[]` each have a tab on the Reading strip. `untapped[]` is what
+  the build has but never spends: `{ title, detail, value: high|medium|low, status, ideas[], nodes }` (flask
+  charges when Remnants and charms already cover recovery, overflowing Spirit or Ward, a debuff nobody
+  exploits). It is drawn in gold crayon. A settled `status` ("resolved", "used", "accepted", "safe",
+  "cleared: …") keeps an item listed but takes it off the chart; keep items and their `resolution` across
+  analyses.
+- **Resolve requests.** Each loose end has an Ask Counsel button; the player may add a note. That run gets no
+  Edit or Write, and must end its reply with one ```` ```loom-change ```` JSON block (format in
+  `lib/loose-ends.mjs`). Loom shows the proposal with Apply, Not now and Undo; Apply edits `analysis.json`
+  (and gear in `board.json`) and records `resolution` on the item. Never edit files on a resolve request.
 - **Conditions get links.** A node that only works on some damage, hits or sources (Sundered Armour: Physical
   Hits; Ruby Charm: Fire damage from a Hit) gets an edge from or to every node that meets the condition, and
   a `conflicts` edge to the big ones that do not. Take each source's damage type from its card. If no card
@@ -98,14 +108,14 @@ asked to set the sandbox up from the build, read radii off the cards or poe2db (
 ## The app
 Zero-dependency Node server plus a no-build page.
 - `server.mjs`: static files, board/upload/tree APIs, SSE live events, and the Analyse and Counsel runs.
-  `lib/prompts.mjs` holds the prompts. `lib/tree.mjs` normalises tree data.
+  `lib/prompts.mjs` holds the prompts; `lib/loose-ends.mjs` the resolve prompt and proposals. `lib/tree.mjs` normalises tree data.
 - `lib/agents.mjs` runs the chosen agent: Claude Code (`claude -p`), OpenAI Codex (`codex exec`, briefed by
   `AGENTS.md`), or none (copy-and-paste: a chat site gets a self-contained prompt and the player pastes the
   reply back). The choice is `data/settings.json` `{ agent: auto|claude|codex|paste }`. Prompts must work
   for all three: do not assume Claude-only tool names in them.
 - `public/`: `index.html`, `style.css`, `core.js` (state, bus, helpers), `board.js`, `flow.js`, `gear.js` (the Gear panel), `tree.js`,
-  `chat.js`, `range.js`, `codex.js` (auto-links and hover cards), `reading.js` (the description and gotchas
-  strip), `paste.js` (copy-and-paste mode), `main.js`.
+  `chat.js`, `range.js`, `codex.js` (auto-links and hover cards), `reading.js` (the description and the
+  loose-ends tabs), `paste.js` (copy-and-paste mode), `main.js`.
 - Saving any file in `public/` reloads the open page automatically. Changes to `server.mjs` or `lib/` need a
   restart: tell the player to close Loom and start it again (you cannot restart it from the Counsel chat).
 - Keep it dependency-free and keep the look: dark stone, bronze and gold trim, serif small caps for headings,

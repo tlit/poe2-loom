@@ -20,9 +20,10 @@ async function copyImage(src) {
 }
 
 // kind: 'analyse' | 'chat'. Resolves true when a reply was saved.
-export async function openPaste(kind, message = '') {
+// ask: { kind, index, note } to ask about one loose end; the server writes the message.
+export async function openPaste(kind, message = '', ask = null) {
   let data;
-  try { data = await api('/api/paste/prompt', { method: 'POST', body: { kind, message } }); } catch (e) { toast(e.message, 'bad'); return false; }
+  try { data = await api('/api/paste/prompt', { method: 'POST', body: { kind, message, resolve: ask } }); } catch (e) { toast(e.message, 'bad'); return false; }
 
   dlg?.remove();
   const promptBox = h('textarea', { class: 'paste-prompt', readOnly: true, spellcheck: false, value: data.prompt });
@@ -38,7 +39,7 @@ export async function openPaste(kind, message = '') {
     const submit = async () => {
       msg.className = 'dlg-msg'; msg.textContent = 'Reading the reply…';
       try {
-        const r = await api('/api/paste/reply', { method: 'POST', body: { kind, message, reply: replyBox.value, force } });
+        const r = await api('/api/paste/reply', { method: 'POST', body: { kind, message, reply: replyBox.value, force, resolve: ask } });
         saved = true;
         if (kind === 'analyse' && r?.undo) toast('The reading is ready.', 'good', { label: 'Undo', run: async () => { try { await api('/api/analysis/undo', { method: 'POST' }); toast('The earlier reading is back.', 'good'); } catch (e) { toast(e.message, 'bad'); } } });
         else toast(kind === 'analyse' ? 'The reading is ready.' : 'Reply added to Counsel.', 'good');
