@@ -123,17 +123,20 @@ async function boot() {
 
   $$('.tab').forEach((t) => { t.onclick = () => setView(t.dataset.view); });
   $('#btn-analyse').onclick = analyse;
-  // narrow windows: Counsel is a drawer over the work, closed until asked for; × or Escape closes it
-  const drawer = () => matchMedia('(max-width: 1600px)').matches;
+  // Counsel is a drawer over the work up to 2100 px, closed until asked for, so the chart keeps the width;
+  // × or Escape closes it. While it is open the chart fits in the room beside it.
+  const drawer = () => matchMedia('(max-width: 2100px)').matches;
+  const narrow = () => matchMedia('(max-width: 1600px)').matches;
   if (drawer() && localStorage.getItem('loom.counsel') !== '1') document.body.classList.add('no-counsel');
   $('#counsel-close').onclick = () => { document.body.classList.add('no-counsel'); localStorage.setItem('loom.counsel', '0'); window.dispatchEvent(new Event('resize')); $('#btn-counsel').focus(); };
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer() && !document.body.classList.contains('no-counsel') && e.target.closest?.('#counsel')) $('#counsel-close').click(); });
   $('.skip-link').onclick = (e) => { e.preventDefault(); setView('flow'); requestAnimationFrame(() => $('#flow-canvas').focus()); };
   document.addEventListener('pointerdown', (e) => {
-    if (!drawer() || document.body.classList.contains('no-counsel') || e.target.closest('#counsel, #btn-counsel, .toast, dialog')) return;
+    // only a narrow window closes it on a click elsewhere; a wide one has room to keep it open beside the chart
+    if (!narrow() || document.body.classList.contains('no-counsel') || e.target.closest('#counsel, #btn-counsel, .toast, dialog')) return;
     $('#counsel-close').click();
   });
-  $('#btn-counsel').onclick = () => { const off = document.body.classList.toggle('no-counsel'); localStorage.setItem('loom.counsel', off ? '0' : '1'); window.dispatchEvent(new Event('resize')); };
+  $('#btn-counsel').onclick = () => { const off = document.body.classList.toggle('no-counsel'); if (!off) $('#btn-counsel').classList.remove('unread'); localStorage.setItem('loom.counsel', off ? '0' : '1'); window.dispatchEvent(new Event('resize')); };
   if (localStorage.getItem('loom.counsel') === '0') document.body.classList.add('no-counsel');
   $('#build-name').addEventListener('input', (e) => { state.board.name = e.target.value; saveBoard(); });
 

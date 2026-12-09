@@ -3,6 +3,7 @@
 import { state, api, on, emit, h, $, $$, esc, clamp, setView, toast, forPlayer } from './core.js';
 import { codexIn, grantLinks } from './codex.js';
 import { itemsForNode, SLOTS } from './gear.js';
+import { exportChart } from './export.js';
 import { collectNotes, drawNotes, showNoteTip, hideNoteTip, settled } from './flow-notes.js';
 
 const SLOT_LABEL = new Map(SLOTS.map((s) => [s.id, s.label.replace(/s$/, '')]));
@@ -653,7 +654,29 @@ function placeLabels(tagged) {
 // ---------- rendering ----------
 const eraMatch = (n) => era === 'all' || n.era === 'both' || n.era === era || !n.era;
 
-function applyView() { world.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.k})`; world.style.setProperty('--k', view.k); }
+const presenting = () => document.body.classList.contains('presenting');
+function setLegend() {
+  const legend = $('#flow-legend');
+  if (!legend) return;
+  const d = legend.dataset;
+  const want = presenting() ? d.presentOpen === '1' : d.userOpen ? d.userOpen === '1' : canvas.clientWidth > 1000;
+  d.want = want ? '1' : '0';
+  legend.open = want;
+}
+
+// The room the chart can use: the canvas, less any Counsel drawer lying over its right-hand side.
+function room() {
+  const r = canvas.getBoundingClientRect();
+  let w = r.width;
+  const c = $('#counsel');
+  if (c && !presenting() && !document.body.classList.contains('no-counsel') && getComputedStyle(c).position === 'fixed') {
+    const cr = c.getBoundingClientRect();
+    if (cr.width && cr.left < r.right && cr.left > r.left + 200) w = cr.left - r.left;
+  }
+  return { r, w, h: r.height };
+}
+
+function applyView() { world.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.k})`; world.style.setProperty('--k', view.k); canvas.classList.toggle('distant', view.k < 0.62); }
 
 // A card's name is never cut short: a long one is set a little smaller, and if it still does not fit it takes
 // two lines (and the summary gives up a line for it).
@@ -706,16 +729,37 @@ function keyRow(el) {
 }
 
 // Bring a node into the middle of the chart at a zoom you can read (never zooming out to do it).
+// In Present the card is framed with its direct links, above a caption plate, at a size a stream can read.
 function focusOn(id) {
   const n = graph?.byId.get(id);
   if (!n) return;
   const host = n.host ? graph.byId.get(n.host) || n : n;
-  const r = canvas.getBoundingClientRect();
+  const { r, w: rw, h: rh } = room();
   if (!r.width) return;
+  if (presenting()) {
+    const cap = $('#present-caption');
+    const capH = cap && !cap.hidden ? cap.offsetHeight + 24 : 0;
+    const box = (m) => { const b = m.host ? graph.byId.get(m.host) || m : m; return [b.x, b.y, b.x + b.w, b.y + b.h]; };
+    const ids = new Set([host.id]);
+    for (const e of graph.edges) if (!e.internal && (e.from === n.id || e.to === n.id)) ids.add(e.from === n.id ? e.to : e.from);
+    const bs = [...ids].map((i) => graph.byId.get(i)).filter(Boolean).map(box);
+    let x0 = Math.min(...bs.map((b) => b[0])), y0 = Math.min(...bs.map((b) => b[1])), x1 = Math.max(...bs.map((b) => b[2])), y1 = Math.max(...bs.map((b) => b[3]));
+    const pad = 70, top = 104, availH = Math.max(200, rh - capH - top - pad / 2);
+    let k = clamp(Math.min((rw - pad * 2) / (x1 - x0), availH / (y1 - y0), 1.4), 0.1, 2.2);
+    // a card with links far away: keep it readable and centred on the card rather than shrinking to a speck
+    if (k < 0.8) { k = 0.8; x0 = x1 = host.x + host.w / 2; y0 = y1 = host.y + host.h / 2; }
+    view.k = k;
+    view.x = rw / 2 - ((x0 + x1) / 2) * k;
+    view.y = top + availH / 2 - ((y0 + y1) / 2) * k;
+    world.classList.add('glide');
+    applyView();
+    setTimeout(() => world.classList.remove('glide'), 320);
+    return;
+  }
   const k = clamp(Math.max(view.k, 0.8), 0.1, 2.2);
   view.k = k;
-  view.x = r.width / 2 - (host.x + host.w / 2) * k;
-  view.y = r.height / 2 - (host.y + host.h / 2) * k;
+  view.x = rw / 2 - (host.x + host.w / 2) * k;
+  view.y = rh / 2 - (host.y + host.h / 2) * k;
   world.classList.add('glide');
   applyView();
   setTimeout(() => world.classList.remove('glide'), 320);
@@ -728,15 +772,17 @@ function fit(e) {
   const r = canvas.getBoundingClientRect();
   if (!r.width) return;
   if (selected && Date.now() < holdUntil && !(e && e.type === 'click')) { focusOn(selected); return; }
+  if (presenting() && selected && graph.byId.has(selected) && !(e && e.type === 'click')) { focusOn(selected); return; }
+  const { w: rw, h: rh } = room();
   const pad = 60;
   // top down, fit the width and let the chart scroll downwards rather than shrinking it to nothing
   view.k = graph.vertical
-    ? clamp(Math.min((r.width - pad * 2) / graph.bounds.w, Math.max((r.height - pad * 2) / graph.bounds.h, 0.55)), 0.25, 1.15)
-    : clamp(Math.min((r.width - pad * 2) / graph.bounds.w, (r.height - pad * 2) / graph.bounds.h), 0.1, 1.15);
+    ? clamp(Math.min((rw - pad * 2) / graph.bounds.w, Math.max((rh - pad * 2) / graph.bounds.h, 0.55)), 0.25, 1.15)
+    : clamp(Math.min((rw - pad * 2) / graph.bounds.w, (rh - pad * 2) / graph.bounds.h), 0.1, 1.15);
   const x0 = graph.bounds.x0 || 0, y0 = graph.bounds.y0 || 0;
-  view.x = (r.width - graph.bounds.w * view.k) / 2 - x0 * view.k;
-  view.y = (r.height - graph.bounds.h * view.k) / 2 - y0 * view.k;
-  if (graph.vertical && graph.bounds.h * view.k > r.height - pad * 2) view.y = pad - y0 * view.k;
+  view.x = (rw - graph.bounds.w * view.k) / 2 - x0 * view.k;
+  view.y = (rh - graph.bounds.h * view.k) / 2 - y0 * view.k;
+  if (graph.vertical && graph.bounds.h * view.k > rh - pad * 2) view.y = pad - y0 * view.k;
   applyView();
 }
 
@@ -871,11 +917,16 @@ function render() {
   const lines = Object.entries(EDGES).filter(([k]) => graph.edges.some((e) => e.kind === k || (k === 'grants' && e.grant))).map(([, v]) => `<span><i style="background:${v.color}"></i>${v.label}</span>`).join('');
   const noteKey = showNotes ? '<span class="key-note gap">gap</span><span class="key-note gotcha">1.0 gotcha</span>' : '';
   const legend = $('#flow-legend');
-  const open = legend.dataset.touched ? legend.open : canvas.clientWidth > 1000;
   legend.innerHTML = lines ? `<summary>Key</summary><div class="flow-legend-body">${lines}${noteKey}<span class="key-help">Wheel zooms · drag pans · keys: + − arrows 0</span></div>` : '';
-  legend.open = open;
-  legend.ontoggle = () => { legend.dataset.touched = '1'; };
+  setLegend();
+  // only a click on the Key counts as the player's choice; Present keeps its own (closed unless opened there)
+  legend.ontoggle = () => {
+    if (legend.open === (legend.dataset.want === '1')) return;
+    legend.dataset[presenting() ? 'presentOpen' : 'userOpen'] = legend.open ? '1' : '0';
+    legend.dataset.want = legend.open ? '1' : '0';
+  };
   fitLabels();
+  renderCaption();
   document.fonts?.ready.then(() => fitLabels());
   setTimeout(fitLabels, 700);
   paint(); paintArt(); renderSide();
@@ -946,7 +997,36 @@ function paint(hover) {
 
 const tipLines = (lines) => (lines || []).map((l) => `<div class="tip-line">${esc(l)}</div>`).join('');
 
+// Present's caption plate: the selected card's name, what it says in full, and what it links to, in type a
+// stream can carry. Hidden with nothing selected.
+function renderCaption() {
+  const cap = $('#present-caption');
+  if (!cap) return;
+  const n = presenting() && selected && graph?.byId.get(selected);
+  cap.hidden = !n;
+  if (!n) { cap.innerHTML = ''; return; }
+  const name = (id) => esc(graph.byId.get(id)?.label || id);
+  const live = graph.edges.filter((e) => !e.internal);
+  const ins = [...new Set(live.filter((e) => e.to === n.id).map((e) => e.from))];
+  const outs = [...new Set(live.filter((e) => e.from === n.id).map((e) => e.to))];
+  const detail = (n.detail || []).map((l) => String(l).trim()).filter(Boolean).map((l) => (/[.!?:;…]$/.test(l) ? l : l + '.')).join(' ');
+  const more = detail && detail.length > 240 ? detail.slice(0, 237).replace(/s+S*$/, '') + '…' : detail;
+  const order = stepOrder(), at = order.indexOf(n.id);
+  cap.innerHTML = `<div class="cap-type" style="--c:${TYPES[n.type].color}">${esc(TYPES[n.type].label)}${n.era ? ` · ${esc(ERA[n.era] || n.era)}` : ''}${at >= 0 ? `<span class="cap-step">${at + 1} / ${order.length}</span>` : ''}</div>
+    <div class="cap-name">${esc(n.label)}</div>${n.summary ? `<p class="cap-sum">${esc(n.summary)}</p>` : ''}${more ? `<p class="cap-more">${esc(more)}</p>` : ''}
+    ${ins.length ? `<div class="cap-links"><b>From</b> ${ins.slice(0, 5).map(name).join(' · ')}</div>` : ''}${outs.length ? `<div class="cap-links"><b>Into</b> ${outs.slice(0, 5).map(name).join(' · ')}</div>` : ''}`;
+}
+
+// The order Present steps through with the arrow keys: along the flow, then across it.
+function stepOrder() {
+  if (!graph) return [];
+  const along = graph.vertical ? (n) => [n.y, n.x] : (n) => [n.x, n.y];
+  return graph.nodes.filter((n) => n.type !== 'gap').map((n) => { const b = n.host ? graph.byId.get(n.host) || n : n; return { id: n.id, k: along(b), sub: n.host ? 1 : 0, y: n.y }; })
+    .sort((a, b) => a.k[0] - b.k[0] || a.k[1] - b.k[1] || a.sub - b.sub || a.y - b.y).map((o) => o.id);
+}
+
 function renderSide() {
+  renderCaption();
   const an = state.analysis;
   if (state.view === 'flow') {
     const want = selected && !selected.startsWith('group:') ? `#flow?node=${encodeURIComponent(selected)}` : '#flow';
@@ -1126,15 +1206,43 @@ export function initFlow() {
     document.body.classList.toggle('presenting', on);
     if (on && !document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
     if (!on && document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
-    if (on && $('#flow-legend')) $('#flow-legend').open = false;
+    setLegend();
+    renderCaption();
     const title = $('#present-title');
     if (title) title.textContent = on ? (state.board?.name || 'Build') : '';
     requestAnimationFrame(() => requestAnimationFrame(() => { fitLabels(); if (on && selected) focusOn(selected); else fit(); }));
   };
   $('#flow-present').onclick = () => present(true);
+  // Export: the whole chart at full detail, whatever the zoom, without a selection's dimming
+  const exp = $('#flow-export');
+  exp.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-export]');
+    if (!b) return;
+    exp.open = false;
+    if (!graph) { toast('Nothing to export yet: run Analyse first'); return; }
+    toast('Exporting the chart…');
+    const keep = selected; selected = null; paint();
+    try { await exportChart(b.dataset.export, world, graph.bounds, state.board?.name || 'Build'); toast(b.dataset.export === 'svg' ? 'Chart saved as a drawing (SVG)' : 'Chart saved as a picture (PNG)'); }
+    catch (err) { toast(`Could not export: ${err?.message || err}`, 'bad'); }
+    finally { selected = keep; paint(); }
+  });
+  document.addEventListener('pointerdown', (e) => { if (exp.open && !e.target.closest('#flow-export')) exp.open = false; });
+  exp.addEventListener('keydown', (e) => { if (e.key === 'Escape' && exp.open) { e.stopPropagation(); exp.open = false; exp.querySelector('summary').focus(); } });
   $('#present-exit').onclick = () => present(false);
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('presenting')) present(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('presenting')) { e.preventDefault(); if (selected) { selected = null; paint(); renderSide(); } present(false); } }, true);
+  document.addEventListener('keydown', (e) => {
+    if (!presenting() || e.target.closest?.('input, textarea, select') || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Escape') { e.preventDefault(); if (selected) { selected = null; paint(); renderSide(); } present(false); return; }
+    // left and right walk the chart card by card, with the caption; Home goes back to the whole chart
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'PageDown' || e.key === 'PageUp') {
+      const order = stepOrder();
+      if (!order.length) return;
+      e.preventDefault(); e.stopPropagation();
+      const at = order.indexOf(selected), fwd = e.key === 'ArrowRight' || e.key === 'PageDown';
+      const next = at < 0 ? order[fwd ? 0 : order.length - 1] : order[clamp(at + (fwd ? 1 : -1), 0, order.length - 1)];
+      selected = next; paint(); renderSide(); focusOn(next);
+    } else if (e.key === 'Home') { e.preventDefault(); e.stopPropagation(); selected = null; paint(); renderSide(); fit(); }
+  }, true);
   $('#flow-orient').onclick = () => {
     dir = dir === 'tb' ? 'lr' : 'tb';
     localStorage.setItem('loom.flow.dir', dir);

@@ -43,7 +43,10 @@ function render() {
 }
 
 async function loadHistory() {
+  const had = history.filter((m) => m.role === 'assistant').length;
   try { history = (await api('/api/chat')).messages; } catch { /* keep what we have */ }
+  // a reply that lands while Counsel is closed puts a dot on its button
+  if (had && history.filter((m) => m.role === 'assistant').length > had && document.body.classList.contains('no-counsel')) $('#btn-counsel')?.classList.add('unread');
   render();
 }
 

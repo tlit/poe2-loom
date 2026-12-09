@@ -7,6 +7,7 @@ import { esc, forPlayer } from './core.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const LINE = 21, CH = 9.2, WRAP = 22; // line height, rough glyph width and wrap length of the hand
+const MIN_ARROW = 80; // a note sits at least this far from each card it points at (and a fork branch is at least this long), so no arrow is a stub
 
 // A gotcha whose status says it is settled ("safe", "cleared: …", "fixed", "resolved", "fine") needs no crayon.
 export const settled = (status) => /^\s*(safe|clear(ed)?|fixed|resolved|fine|ok|not an issue|non-issue)\b/i.test(String(status || ''));
@@ -260,6 +261,7 @@ function planArrow(r, targets, boxes, linePts, avoid = [], labels = []) {
         const bl = Math.hypot(end.x - fork.x, end.y - fork.y) || 1;
         const turn = ((end.x - fork.x) * u.x + (end.y - fork.y) * u.y) / bl;
         if (turn < 0) back += 1; // doubling back on the trunk reads badly
+        if (bl < MIN_ARROW) back += 3; // a stub of a branch reads as a tick, not an arrow
         bend += Math.max(0, 0.5 - turn); // a hard turn off the fork reads as a kink; the swoop needs room
         // sweep out along the trunk's heading, then come in square to the side it lands on
         const n = side(t, end);
@@ -378,6 +380,8 @@ export function drawNotes(layer, notes, graph, obstacles, handlers) {
       for (const p of placed) c += overlap({ x0: r.x0 - 14, y0: r.y0 - 14, x1: r.x1 + 14, y1: r.y1 + 14 }, p) * 10;
       c += points.count(r, 4) * 40;
       c += wires.count(r, 6) * 1e5; // the words never sit on a link line
+      // too close to a target: the arrow would be a stub
+      for (const t of tRects) { const gx = Math.max(0, t.x0 - r.x1, r.x0 - t.x1), gy = Math.max(0, t.y0 - r.y1, r.y0 - t.y1); if (Math.hypot(gx, gy) < MIN_ARROW) c += 1.5e5; }
       if (best && c >= best.c) return; // cannot win: skip planning the arrow
       let plan = null;
       if (tRects.length) { plan = planArrow(r, tRects, boxes, points, placed, labels); c += plan.cross * 90 + plan.len * 0.35; }
@@ -387,7 +391,7 @@ export function drawNotes(layer, notes, graph, obstacles, handlers) {
       // try round each target, and round the middle of them all when there are several
       const centres = tRects.map((t) => ({ x: (t.x0 + t.x1) / 2, y: (t.y0 + t.y1) / 2, hw: (t.x1 - t.x0) / 2, hh: (t.y1 - t.y0) / 2 }));
       if (centres.length > 1) centres.push({ x: centres.reduce((s, c) => s + c.x, 0) / centres.length, y: centres.reduce((s, c) => s + c.y, 0) / centres.length, hw: 0, hh: 0 });
-      for (const t of centres) for (const d of [50, 90, 140, 200, 270]) for (let a = 0; a < 360; a += 20) {
+      for (const t of centres) for (const d of [60, 100, 140, 200, 270, 340]) for (let a = 0; a < 360; a += 20) {
         const rad = a * Math.PI / 180;
         tryAt(t.x + Math.cos(rad) * (t.hw + d + w / 2), t.y + Math.sin(rad) * (t.hh + d * 0.6 + h / 2), 0);
       }

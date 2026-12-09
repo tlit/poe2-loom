@@ -925,3 +925,48 @@ body.presenting .flow-legend:not([open]) .key-help, body.presenting .key-help { 
   .reading-head { flex-wrap: wrap; row-gap: 6px; }
   .reading-head h2, .reading-title { min-width: 0; flex: 1 1 100%; }
 }
+
+/* round 5: Counsel a drawer up to 2100 px (the chart keeps the width), a dot for a reply that came while it was shut */
+@media (max-width: 2100px) {
+  #counsel { position: fixed; top: 58px; right: 0; bottom: 0; width: min(400px, 92vw); z-index: 40; border-left: 1px solid var(--gold); box-shadow: -18px 0 40px rgba(0,0,0,.6); }
+  .counsel-close { display: inline-flex; top: 10px; right: 10px; }
+  .counsel-head { padding-right: 46px; }
+}
+#btn-counsel { position: relative; }
+#btn-counsel.unread::after { content: ''; position: absolute; top: 4px; right: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold-hi); box-shadow: 0 0 6px var(--gold); }
+
+/* round 5: export menu */
+.flow-export { position: relative; }
+.flow-export > summary { list-style: none; cursor: pointer; }
+.flow-export > summary::-webkit-details-marker { display: none; }
+.flow-export[open] > summary { border-color: var(--gold-dim); color: var(--gold-hi); }
+.flow-export-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: 250px; display: grid; gap: 2px; padding: 5px;
+  background: linear-gradient(#1a1712, #100e0b); border: 1px solid var(--gold-dim); border-radius: 3px; box-shadow: 0 12px 30px rgba(0,0,0,.6); }
+.flow-export-menu button { display: grid; gap: 2px; text-align: left; padding: 7px 10px; background: none; border: 1px solid transparent; border-radius: 2px; color: var(--text); cursor: pointer; }
+.flow-export-menu button:hover, .flow-export-menu button:focus-visible { border-color: var(--line-2); background: #201c16; outline: none; }
+.flow-export-menu b { font: 600 14px/1.1 var(--serif); letter-spacing: .08em; color: var(--gold-hi); }
+.flow-export-menu span { font-size: 11.5px; color: #a89c84; }
+
+/* round 5 (stream): Present reads from the back of the room. Far out, the small print goes and names grow;
+   a selected card gets a caption plate; arrows step through the chart. */
+.present-caption, .present-hint { display: none; }
+body.presenting .present-caption:not([hidden]) { display: block; position: absolute; left: 22px; bottom: 20px; z-index: 6; max-width: min(760px, 62%);
+  padding: 14px 20px 16px; background: linear-gradient(rgba(26,23,18,.96), rgba(14,12,10,.96)); border: 1px solid var(--gold-dim); border-top: 2px solid var(--gold);
+  border-radius: 3px; box-shadow: 0 14px 40px rgba(0,0,0,.7); pointer-events: none; }
+.cap-type { font: 600 15px/1.2 var(--serif); letter-spacing: .14em; text-transform: uppercase; color: var(--c, var(--gold)); display: flex; gap: 12px; }
+.cap-step { margin-left: auto; color: var(--muted); letter-spacing: .08em; }
+.cap-name { font: 700 34px/1.1 var(--serif); letter-spacing: .04em; color: #f1e7d0; text-shadow: 0 1px 0 #000; margin: 2px 0 6px; }
+.cap-sum { margin: 0 0 6px; font: 500 21px/1.35 var(--prose); color: var(--text); }
+.cap-more { margin: 0 0 8px; font: 500 17px/1.4 var(--prose); color: #b9ae98; }
+.cap-links { font: 500 16px/1.4 var(--prose); color: #cfc3a8; }
+.cap-links b { font: 600 13px/1 var(--serif); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-right: 6px; }
+body.presenting .present-hint { display: block; position: absolute; right: 74px; bottom: 26px; z-index: 5; pointer-events: none;
+  font: 600 12px/1 var(--serif); letter-spacing: .12em; text-transform: uppercase; color: #8f8676; opacity: .75; }
+@media (pointer: coarse) { body.presenting .present-hint { display: none; } }
+body.presenting .flow-canvas.distant .fnode-sum, body.presenting .flow-canvas.distant .edge-tag { display: none; }
+body.presenting .flow-canvas.distant .fnode-type { font-size: 15px; }
+body.presenting .flow-canvas.distant .fnode-label, body.presenting .flow-canvas.distant .fnode-label.two {
+  font-size: 25px !important; line-height: 1.08; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-overflow: clip; }
+body.presenting .flow-canvas.distant .fnode.is-sub .fnode-label { font-size: 21px !important; }
+body.presenting .flow-canvas.distant .fring-label { font-size: 22px; }
+body.presenting .flow-canvas.distant .fnode-era { font-size: 14px; }
