@@ -199,7 +199,13 @@ function route(a, b, obst, linePts) {
     while (j > i + 1 && !clearRun(cells[i], cells[j])) j--;
     pts.push(cells[j]); i = j;
   }
-  // straight runs, rounded at each corner
+  return { ...roundPoly(pts), pts };
+}
+
+// A polyline as straight runs joined by rounded corners: each corner is a curve tangent to both runs, so there
+// is never a kink. Near-duplicate points are dropped first; a corner gets at most half of each run beside it.
+function roundPoly(raw) {
+  const pts = raw.filter((p, i) => !i || Math.hypot(p.x - raw[i - 1].x, p.y - raw[i - 1].y) > 1);
   const strokes = [];
   const lerp = (p, q, d) => { const l = Math.hypot(q.x - p.x, q.y - p.y) || 1; return { x: p.x + (q.x - p.x) * d / l, y: p.y + (q.y - p.y) * d / l }; };
   const mid = (p, q) => ({ x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 });
@@ -265,6 +271,7 @@ function planArrow(r, targets, boxes, linePts, avoid = [], labels = []) {
         bend += Math.max(0, 0.5 - turn); // a hard turn off the fork reads as a kink; the swoop needs room
         // sweep out along the trunk's heading, then come in square to the side it lands on
         const n = side(t, end);
+        if (u.x * -n.x + u.y * -n.y < -0.3) back += 1; // it lands against the trunk's heading: a U-turn into the card
         // a branch heading off sideways sweeps out less, so it turns without curling into a loop
         const k1 = Math.min(bl * 0.5, 120) * Math.max(0.3, Math.min(1, 0.35 + turn * 0.65)), k2 = Math.min(bl * 0.35, 60);
         const c1 = { x: fork.x + u.x * k1, y: fork.y + u.y * k1 }, c2 = { x: end.x + n.x * k2, y: end.y + n.y * k2 };
@@ -296,6 +303,35 @@ function planArrow(r, targets, boxes, linePts, avoid = [], labels = []) {
   return best ? settle(best, r, targets, boxes, linePts, [...avoid, ...labels]) : { cross: 99, strokes: [], len: 1e4 };
 }
 
+// A stroke with a head ends in a straight run along the side's normal, and the curve before it is already heading
+// that way, so the arrow meets the card at a right angle however it bowed on the way. Done before the strokes are
+// checked against the boxes, so what is drawn is what was checked.
+function square(s, fromNote, shape) {
+  const [a, c, b, head, , nrm] = s;
+  if (!head || !nrm) return [s];
+  const sl = strokeLen(s), run = Math.min(24, sl * 0.5), b2 = { x: b.x + nrm.x * run, y: b.y + nrm.y * run };
+  // how far the start stands out from the side, and how far it sits along it
+  const along = (b2.x - a.x) * nrm.x + (b2.y - a.y) * nrm.y, dt = { x: b2.x - a.x - nrm.x * along, y: b2.y - a.y - nrm.y * along };
+  const room = Math.max(0, -along), side = Math.hypot(dt.x, dt.y);
+  // the pull into the straight run is long enough that the turn is spread along the curve, never snapped round
+  // under the head; a start level with the side swoops a little past it and comes back in, a J rather than a kink
+  const k = Math.max(14, Math.min(80, Math.max(room * 0.55, side * 0.4)));
+  // straight from the note, the curve sets off along the side and turns once (a quarter-ellipse, not an S);
+  // a fork's branch keeps the trunk's heading, so the split still reads as one stroke
+  // (nearly in line already: head straight at the landing and bend once, or a small sideways step becomes an S)
+  let c1;
+  // (shape picks one on purpose: 'aim', 'side', or 'bow' to keep the planned bow)
+  const pick = shape || (side < room * 0.5 ? 'aim' : 'side');
+  if (fromNote && pick !== 'bow') c1 = pick === 'aim' ? { x: a.x + (b2.x - a.x) * 0.35, y: a.y + (b2.y - a.y) * 0.35 } : { x: a.x + dt.x * 0.5, y: a.y + dt.y * 0.5 };
+  else if (fromNote) c1 = c;
+  else {
+    // a branch whose card lies well off the trunk's heading follows it only briefly, or it curls back on itself
+    const hx = c.x - a.x, hy = c.y - a.y, vx = b2.x - a.x, vy = b2.y - a.y, cos = (hx * vx + hy * vy) / ((Math.hypot(hx, hy) * Math.hypot(vx, vy)) || 1);
+    c1 = cos < 0.35 ? { x: a.x + hx * 0.3, y: a.y + hy * 0.3 } : c;
+  }
+  return [[a, c1, b2, false, { x: b2.x + nrm.x * k, y: b2.y + nrm.y * k }], [b2, { x: (b2.x + b.x) / 2, y: (b2.y + b.y) / 2 }, b, true, null, nrm]];
+}
+
 // Keep every stroke of a plan off the boxes: a stroke that would touch any box but the one it points at, or
 // another note, is routed round instead. cross then counts only what could not be avoided, plus link-line hugging.
 function settle(plan, r, targets, boxes, linePts, avoid) {
@@ -308,26 +344,60 @@ function settle(plan, r, targets, boxes, linePts, avoid) {
     const obst = [...(dest ? boxes.filter((x) => key(x) !== key(dest)) : boxes), ...avoid, r];
     const sl = strokeLen(s);
     const n = Math.max(8, Math.ceil(sl / 5)); // close enough not to step over a corner
-    const pts = Array.from({ length: n }, (_, i) => at(s, (i + 1) / (n + 1)));
-    const bad = pts.filter((p) => obst.some((o) => inside(p, o, 4))).length;
-    if (!bad) { strokes.push(s); len += sl; continue; }
+    const fromNote = !plan.strokes.some((q) => !q[3]); // no trunk: every stroke leaves the note itself
+    // the preferred curve first; if it runs into something, the other shapes, and only then a route round
+    const hitsOf = (parts) => parts.flatMap((q) => Array.from({ length: n }, (_, i) => at(q, (i + 1) / (n + 1)))).filter((p) => obst.some((o) => inside(p, o, 4))).length;
+    let bad = 0, ok = null;
+    for (const shape of fromNote ? [null, 'aim', 'side', 'bow'] : [null]) {
+      const parts = square(s, fromNote, shape), h = hitsOf(parts);
+      if (!h) { ok = parts; break; }
+      if (shape === null) bad = h;
+    }
+    if (ok) { strokes.push(...ok); len += sl; continue; }
     // a routed branch still sets off along the trunk's heading for a moment, so the fork keeps its swoop
-    let from = a;
-    const lead = [];
+    let lead = null;
     if (s[4]) {
       const ul = Math.hypot(c.x - a.x, c.y - a.y) || 1, d = Math.min(28, ul);
       const p = { x: a.x + (c.x - a.x) / ul * d, y: a.y + (c.y - a.y) / ul * d };
-      if (!obst.some((o) => inside(p, o, CLEAR))) { lead.push([a, { x: (a.x + p.x) / 2, y: (a.y + p.y) / 2 }, p, false]); from = p; }
+      if (!obst.some((o) => inside(p, o, CLEAR))) lead = p;
     }
     // and comes in square: route to a point straight out from the side, then run straight in
     const nrm = s[5];
-    const pre = nrm && { x: b.x + nrm.x * 26, y: b.y + nrm.y * 26 };
-    const usePre = pre && !obst.some((o) => inside(pre, o, CLEAR));
-    const rt = route(from, usePre ? pre : b, obst, linePts);
+    // (40 out gives the turn into the last stretch room to be round; nearer in only when something is in the way)
+    // and, when the middle of the side is crowded, somewhere else along the same side
+    let pre = null, preD = 0, end = b;
+    if (nrm) {
+      const tx = -nrm.y, ty = nrm.x; // along the side
+      const half = dest ? (tx ? (dest.x1 - dest.x0) : (dest.y1 - dest.y0)) / 2 - 16 : 0;
+      // a full-length approach anywhere along the side beats a stub in the middle of it
+      search: for (const dd of [40, 30, 20, 12]) for (const off of [0, 30, -30, 60, -60, 90, -90]) {
+        if (Math.abs(off) > half && off) continue;
+        const e = { x: b.x + tx * off, y: b.y + ty * off };
+        if (dest && (tx ? (e.x < dest.x0 + 12 || e.x > dest.x1 - 12) : (e.y < dest.y0 + 12 || e.y > dest.y1 - 12))) continue;
+        const p = { x: e.x + nrm.x * dd, y: e.y + nrm.y * dd };
+        if (!obst.some((o) => inside(p, o, CLEAR))) { pre = p; preD = dd; end = e; break search; }
+      }
+    }
+    const usePre = !!pre;
+    // heading for a point off the side, the route keeps off the target too, so it cannot hug its edge or cut across it
+    const goal = usePre ? pre : b, rObst = usePre && dest ? [...obst, dest] : obst;
+    let rt = route(lead || a, goal, rObst, linePts);
+    // a lead that the route then turns back on would put a hairpin by the fork: go without it
+    if (rt && lead && rt.pts.length > 1) {
+      const u = { x: lead.x - a.x, y: lead.y - a.y }, v = { x: rt.pts[1].x - lead.x, y: rt.pts[1].y - lead.y };
+      if ((u.x * v.x + u.y * v.y) / ((Math.hypot(u.x, u.y) * Math.hypot(v.x, v.y)) || 1) < 0) { const alt = route(a, goal, rObst, linePts); if (alt) { rt = alt; lead = null; } }
+    }
     if (!rt) { strokes.push(s); hits += bad; len += sl; continue; }
-    if (usePre) rt.strokes.push([pre, { x: (pre.x + b.x) / 2, y: (pre.y + b.y) / 2 }, b, false]);
-    if (head) { const last = rt.strokes[rt.strokes.length - 1]; last[3] = true; last[5] = nrm; }
-    strokes.push(...lead, ...rt.strokes); len += rt.len + (lead.length ? 28 : 0) + (usePre ? 26 : 0);
+    // start, lead, route, the point off the side and the landing as one line, every corner rounded the same way
+    // pull the whole line taut once more, so corners close together (where the lead meets the route, or the route
+    // meets the point off the side) merge into one turn instead of a little step
+    const ends = [a, goal];
+    const sees = (p, q) => { const m = Math.max(2, Math.ceil(Math.hypot(q.x - p.x, q.y - p.y) / 5)); for (let i = 1; i < m; i++) { const t = { x: p.x + (q.x - p.x) * i / m, y: p.y + (q.y - p.y) * i / m }; if (ends.some((e) => Math.hypot(t.x - e.x, t.y - e.y) < 14)) continue; if (rObst.some((o) => inside(t, o, CLEAR - 3))) return false; } return true; };
+    const raw = [...(lead ? [a] : []), ...rt.pts], taut = [raw[0]];
+    for (let i = 0; i < raw.length - 1;) { let j = raw.length - 1; while (j > i + 1 && !sees(raw[i], raw[j])) j--; taut.push(raw[j]); i = j; }
+    const line = roundPoly([...taut, ...(usePre ? [end] : [])]);
+    if (head) { const last = line.strokes[line.strokes.length - 1]; last[3] = true; last[5] = nrm; }
+    strokes.push(...line.strokes); len += line.len;
   }
   let near = 0;
   for (const s of strokes) for (let i = 1; i < 8; i++) {
@@ -425,16 +495,24 @@ export function drawNotes(layer, notes, graph, obstacles, handlers) {
 
     // the arrow: trunk and branches as drawn by planArrow, an open two-stroke head on every branch
     if (best.plan?.strokes.length) {
-      let d = '';
+      let d = '', last = null;
+      const heads = [];
+      // one unbroken line wherever a stroke starts where the last one ended, so the joins are smooth crayon rather
+      // than two caps butting together; each head goes on afterwards as one chevron drawn through the tip
       for (const [a, c, b, head, c2, nrm] of best.plan.strokes) {
-        d += c2 ? `M${a.x} ${a.y} C${c.x} ${c.y} ${c2.x} ${c2.y} ${b.x} ${b.y} ` : `M${a.x} ${a.y} Q${c.x} ${c.y} ${b.x} ${b.y} `;
+        const join = last && Math.hypot(a.x - last.x, a.y - last.y) < 0.5;
+        d += (join ? '' : `M${a.x} ${a.y} `) + (c2 ? `C${c.x} ${c.y} ${c2.x} ${c2.y} ${b.x} ${b.y} ` : `Q${c.x} ${c.y} ${b.x} ${b.y} `);
+        last = b;
         if (head) {
           // the head points straight into the side it lands on
           const k = c2 || c, ang = nrm ? Math.atan2(-nrm.y, -nrm.x) : Math.atan2(b.y - k.y, b.x - k.x);
-          d += [-0.5, 0.5].map((s) => `M${b.x} ${b.y} L${b.x - Math.cos(ang + s) * 15} ${b.y - Math.sin(ang + s) * 15} `).join('');
+          const wing = (s) => `${b.x - Math.cos(ang + s) * 15} ${b.y - Math.sin(ang + s) * 15}`;
+          heads.push(`M${wing(-0.5)} L${b.x} ${b.y} L${wing(0.5)} `);
+          last = null;
         }
         for (const p of [a, c, b, ...(c2 ? [c2] : [])]) area = { x0: Math.min(area.x0, p.x), y0: Math.min(area.y0, p.y), x1: Math.max(area.x1, p.x), y1: Math.max(area.y1, p.y) };
       }
+      d += heads.join('');
       // later notes keep their words and arrows off this arrow
       for (const s of best.plan.strokes) for (let i = 1; i < 16; i++) points.add(at(s, i / 16));
       const g = document.createElementNS(NS, 'g');
