@@ -52,11 +52,13 @@ export function saveBoard() {
   }, 300);
 }
 
-export function toast(text, kind = '') {
-  const el = h('div', { class: `toast ${kind}` }, text);
+export function toast(text, kind = '', action = null) {
+  const el = h('div', { class: `toast ${kind}`, role: 'status' }, text);
+  if (action) el.append(h('button', { class: 'toast-act', type: 'button', onclick: () => { action.run(); el.remove(); } }, action.label));
   $('#toasts').append(el);
-  setTimeout(() => el.classList.add('out'), 4200);
-  setTimeout(() => el.remove(), 4800);
+  const life = action ? 8000 : 4200;
+  setTimeout(() => el.classList.add('out'), life);
+  setTimeout(() => el.remove(), life + 600);
 }
 
 export function setView(view) {

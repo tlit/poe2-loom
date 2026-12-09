@@ -80,7 +80,18 @@ function draw() {
 
   // skill areas under everything else
   for (const { a, rad } of s.areas) for (const c of centres(a)) disc(c.x, c.y, rad, a.color || COLORS[0], { fill: 0.16, width: 2 });
-  for (const { a, rad } of s.areas) { const c = centres(a)[0]; if (c && rad > 0) { ctx.font = '600 12px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = a.color || COLORS[0]; ctx.fillText(`${a.name || 'Area'} · ${fmt(rad)} m`, sx(c.x), sy(c.y) + rad * view.k + 15); } }
+  // area names sit under their rings; when two would land on each other, the later one steps down a line
+  const taken = [];
+  for (const { a, rad } of s.areas) {
+    const c = centres(a)[0];
+    if (!c || rad <= 0) continue;
+    ctx.font = '600 12px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = a.color || COLORS[0];
+    const text = `${a.name || 'Area'} · ${fmt(rad)} m`, w = ctx.measureText(text).width, x = sx(c.x);
+    let y = sy(c.y) + rad * view.k + 15;
+    while (taken.some((t) => Math.abs(t.x - x) < (t.w + w) / 2 + 6 && Math.abs(t.y - y) < 15)) y += 15;
+    taken.push({ x, y, w });
+    ctx.fillText(text, x, y);
+  }
 
   // presence
   disc(0, 0, s.pr, '#e9cf8a', { fill: 0.07, width: 2, label: `Your Presence · ${fmt(s.pr)} m` });
@@ -180,6 +191,18 @@ function build() {
     h('section', {}, h('h3', {}, 'Reading'), h('div', { id: 'range-readout' })),
     h('p', { class: 'range-note' }, 'Distances are in metres (1 m = 10 game units). Increased area scales the area, so radius grows by its square root: +100% area is about 1.41× the radius. Base Presence is 4 m and is changed only by Presence Area modifiers, not Skill Area ones (poe2db, patch 0.5.5e). Type in your own tooltip numbers, since 1.0 may change them.'),
     h('button', { class: 'btn-mini', onclick: () => { state.board.range = DEFAULTS(); view.fitted = false; changed(true); } }, 'Reset the sandbox'));
+  // screen readers hear what each field and button is for (the row's words and its section), not "m", "%" or "+"
+  for (const sec of panel.querySelectorAll('section')) {
+    const head = sec.querySelector('h3')?.textContent || '';
+    for (const el of sec.querySelectorAll('input, select, button')) {
+      if (el.getAttribute('aria-label')) continue;
+      const row = el.closest('.rrow, label, div');
+      const words = row?.querySelector(':scope > span')?.textContent?.trim() || el.closest('[data-rad]')?.dataset.rad || '';
+      const glyph = el.tagName === 'BUTTON' ? el.textContent.trim() : '';
+      const what = glyph === '−' ? `Remove one from ${head}` : glyph === '+' ? `Add one to ${head}` : glyph === '×' ? `Remove this ${head.toLowerCase().replace(/s$/, '')}` : glyph ? `${glyph} (${head})` : `${head}: ${words || (el.tagName === 'SELECT' ? 'centred on' : el.type === 'text' ? 'name' : 'value')}`;
+      el.setAttribute('aria-label', what);
+    }
+  }
   readout();
 }
 

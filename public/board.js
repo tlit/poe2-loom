@@ -40,11 +40,21 @@ function select(id) {
   $$('.card').forEach((el) => el.classList.toggle('selected', el.dataset.id === id));
 }
 
+const removed = []; // cards taken off the board this session, newest last, so they can be put back
 function removeCard(card) {
   state.board.cards = cards().filter((c) => c.id !== card.id);
   $(`.card[data-id="${card.id}"]`)?.remove();
   if (selected === card.id) selected = null;
+  removed.push(card);
   fitPlanes(); saveBoard();
+  toast(card.type === 'note' ? 'Note removed.' : 'Card removed.', '', { label: 'Undo', run: undoRemove });
+}
+function undoRemove() {
+  const card = removed.pop();
+  if (!card || cards().some((c) => c.id === card.id)) return;
+  cards().push(card);
+  planes[card.zone]?.append(cardEl(card));
+  select(card.id); fitPlanes(); saveBoard();
 }
 
 function cardEl(card) {
@@ -67,7 +77,7 @@ function cardEl(card) {
       onclick: () => { card.source = SOURCES[(SOURCES.indexOf(card.source || 'confirmed') + 1) % SOURCES.length]; replace(card); saveBoard(); },
     }, card.source || 'confirmed'));
   }
-  bar.append(h('span', { class: 'grip' }), h('button', { class: 'card-x', title: 'Remove (Delete)', onclick: () => removeCard(card) }, '×'));
+  bar.append(h('span', { class: 'grip' }), h('button', { class: 'card-x', title: 'Remove (Delete)', 'aria-label': 'Remove this card', onclick: () => removeCard(card) }, '×'));
   el.append(bar);
 
   if (card.type === 'note') {
@@ -250,6 +260,12 @@ export function initBoard() {
     cv.addEventListener('pointerdown', (e) => { if (e.target === cv || e.target === planes[z]) select(null); });
     cv.addEventListener('dblclick', (e) => { if (e.target === cv || e.target === planes[z]) { pointer.x = e.clientX; pointer.y = e.clientY; addNote(z); } });
     $(`[data-note="${z}"]`).addEventListener('click', () => addNote(z));
+    // a file picker, for anyone who does not know they can paste or drag screenshots in
+    $(`[data-pick="${z}"]`).addEventListener('click', () => {
+      const input = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*', multiple: true });
+      input.onchange = () => [...input.files].forEach((f, i) => addImage(f, z, i));
+      input.click();
+    });
     $(`[data-tidy="${z}"]`).addEventListener('click', () => tidy(z));
   }
 
@@ -266,7 +282,8 @@ export function initBoard() {
   });
 
   document.addEventListener('keydown', (e) => {
-    if (state.view !== 'board' || !selected || e.target.closest('input, textarea')) return;
+    if (state.view === 'board' && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.target.closest?.('input, textarea') && removed.length) { e.preventDefault(); undoRemove(); return; }
+    if (state.view !== 'board' || !selected || e.target.closest?.('input, textarea')) return;
     if (e.key === 'Delete' || e.key === 'Backspace') { const c = cards().find((x) => x.id === selected); if (c) removeCard(c); }
   });
 

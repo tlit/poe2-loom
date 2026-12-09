@@ -205,6 +205,15 @@ export async function initCodex() {
     const [, link] = entryFor(ev.target);
     if (link && !link.contains(ev.relatedTarget)) hide();
   });
+  // the keyboard gets the same card: tabbing onto a Codex link shows it, tabbing away hides it
+  document.addEventListener('focusin', (ev) => {
+    const [e, link] = entryFor(ev.target);
+    if (e && link !== shownFor) show(e, link);
+  });
+  document.addEventListener('focusout', (ev) => {
+    const [, link] = entryFor(ev.target);
+    if (link && link === shownFor) hide();
+  });
   document.addEventListener('scroll', hide, true);
   document.addEventListener('mousedown', hide, true);
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') hide(); });

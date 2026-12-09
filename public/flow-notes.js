@@ -37,7 +37,10 @@ export function collectNotes(an, byId) {
     const key = String(g.title).toLowerCase();
     const same = notes.find((n) => n.id.startsWith('node:') && (n.title.toLowerCase().includes(key) || key.includes(n.title.toLowerCase())));
     if (same) {
-      if (g.detail) same.rows.push(['', g.detail]);
+      // only add what the note does not already say (the two often share a sentence)
+      const said = same.rows.map(([, t]) => String(t).toLowerCase());
+      const fresh = String(g.detail || '').split(/(?<=[.!?])\s+/).filter((s) => s.trim() && !said.some((t) => t.includes(s.trim().toLowerCase().slice(0, 40))));
+      if (fresh.length) same.rows.push(['', fresh.join(' ')]);
       same.targets = ids([...(g.nodes || []), ...same.targets], '');
       continue;
     }
@@ -96,6 +99,25 @@ const at = ([a, c, b, , c2], t) => {
 const strokeLen = ([a, c, b, , c2]) => c2 ? Math.hypot(c.x - a.x, c.y - a.y) + Math.hypot(c2.x - c.x, c2.y - c.y) + Math.hypot(b.x - c2.x, b.y - c2.y) : Math.hypot(c.x - a.x, c.y - a.y) + Math.hypot(b.x - c.x, b.y - c.y);
 // The outward direction of the side of box r that point p (just off it) faces.
 const side = (r, p) => p.x >= r.x1 ? { x: 1, y: 0 } : p.x <= r.x0 ? { x: -1, y: 0 } : p.y >= r.y1 ? { x: 0, y: 1 } : { x: 0, y: -1 };
+// Points bucketed on a coarse grid, so "is anything near here" looks at a few cells, not every point on the chart.
+class PtGrid {
+  constructor(pts = [], cell = 24) { this.cell = cell; this.m = new Map(); for (const p of pts) this.add(p); }
+  key(i, j) { return i * 100003 + j; }
+  add(p) { const k = this.key(Math.floor(p.x / this.cell), Math.floor(p.y / this.cell)); let b = this.m.get(k); if (!b) this.m.set(k, (b = [])); b.push(p); }
+  // every point inside the rect, handed to fn; fn returning true stops the walk
+  each(x0, y0, x1, y1, fn) {
+    const c = this.cell;
+    for (let i = Math.floor(x0 / c); i <= Math.floor(x1 / c); i++) for (let j = Math.floor(y0 / c); j <= Math.floor(y1 / c); j++) {
+      const b = this.m.get(this.key(i, j));
+      if (b) for (const p of b) if (p.x > x0 && p.x < x1 && p.y > y0 && p.y < y1 && fn(p)) return true;
+    }
+    return false;
+  }
+  near(p, d) { return this.each(p.x - d, p.y - d, p.x + d, p.y + d, () => true); }
+  count(r, m = 0) { let n = 0; this.each(r.x0 - m, r.y0 - m, r.x1 + m, r.y1 + m, () => { n++; }); return n; }
+}
+const asGrid = (g) => (g instanceof PtGrid ? g : new PtGrid(g));
+
 // A bowed stroke from a to end on box t that comes in square to the side it lands on (the head then points straight in).
 const land = (a, cp, end, t, l) => { const n = side(t, end), k = Math.min(l * 0.35, 50); return [a, cp, end, true, { x: end.x + n.x * k, y: end.y + n.y * k }, n]; };
 
@@ -116,10 +138,10 @@ function route(a, b, obst, linePts) {
       if (x > o.x0 - CLEAR && x < o.x1 + CLEAR && y > o.y0 - CLEAR && y < o.y1 + CLEAR) blocked[j * W + i] = 1;
     }
   }
-  for (const p of linePts) {
+  linePts.each(X0, Y0, X0 + W * CELL, Y0 + H * CELL, (p) => {
     const i = Math.round((p.x - X0) / CELL), j = Math.round((p.y - Y0) / CELL);
     if (i >= 0 && i < W && j >= 0 && j < H) extra[j * W + i] = 1.2;
-  }
+  });
   const cellOf = (p) => clampY(Math.round((p.y - Y0) / CELL)) * W + clampX(Math.round((p.x - X0) / CELL));
   const si = cellOf(a), ti = cellOf(b);
   for (const c of [si, ti]) { // the ends sit just off a box edge: free the cells right round them
@@ -194,12 +216,12 @@ function route(a, b, obst, linePts) {
 // The arrow from a note as one hand-drawn tree: a trunk from the note to a fork in clear space, then a branch to
 // each target. One target is a single bowed stroke. Returns the strokes, how many sample points land on
 // other boxes, and the total length, so placement can pick the cleanest spot for the note.
-function planArrow(r, targets, boxes, linePts = [], avoid = []) {
+function planArrow(r, targets, boxes, linePts, avoid = []) {
   const nc = { x: (r.x0 + r.x1) / 2, y: (r.y0 + r.y1) / 2 };
   const own = new Set(targets.map((t) => `${t.x0},${t.y0}`));
   const others = boxes.filter((b) => !own.has(`${b.x0},${b.y0}`));
   // landing on another box counts in full; running along a link line counts too, a little less
-  const cross = (pts) => pts.reduce((s, p) => s + (others.some((b) => inside(p, b, 3)) ? 1 : linePts.some((q) => Math.abs(q.x - p.x) < 9 && Math.abs(q.y - p.y) < 9) ? 0.35 : 0), 0);
+  const cross = (pts) => pts.reduce((s, p) => s + (others.some((b) => inside(p, b, 3)) ? 1 : linePts.near(p, 9) ? 0.35 : 0), 0);
   const sample = (a, c, b) => Array.from({ length: 12 }, (_, i) => quad(a, c, b, (i + 1) / 13));
   if (targets.length === 1) {
     const end = attach(targets[0], nc);
@@ -305,7 +327,7 @@ function settle(plan, r, targets, boxes, linePts, avoid) {
   let near = 0;
   for (const s of strokes) for (let i = 1; i < 8; i++) {
     const p = at(s, i / 8);
-    if (linePts.some((q) => Math.abs(q.x - p.x) < 9 && Math.abs(q.y - p.y) < 9)) near++;
+    if (linePts.near(p, 9)) near++;
   }
   // routed strokes have corners: a few turns cost a little, so a clean bow wins when there is one
   const turns = strokes.length - plan.strokes.length;
@@ -327,7 +349,8 @@ export function drawNotes(layer, notes, graph, obstacles, handlers) {
     </filter></defs>`;
   layer.insertBefore(svg, layer.firstChild); // first in the layer, so the arrows pass behind the boxes (still above the link lines)
   const boxRect = (n) => ({ x0: n.x, y0: n.y, x1: n.x + n.w, y1: n.y + n.h });
-  const { boxes, labels, points, frames = [], wires = [] } = obstacles;
+  const { boxes, labels, frames = [] } = obstacles;
+  const points = asGrid(obstacles.points || []), wires = asGrid(obstacles.wires || []);
   const placed = [];
   const B = graph.bounds;
   let area = { x0: 0, y0: 0, x1: B.w, y1: B.h };
@@ -350,8 +373,8 @@ export function drawNotes(layer, notes, graph, obstacles, handlers) {
       for (const f of frames) if (overlap(g, f) > 0 && !(g.x0 >= f.x0 && g.x1 <= f.x1 && g.y0 >= f.y0 && g.y1 <= f.y1)) c += 1e6;
       for (const l of labels) c += overlap(r, l) * 6;
       for (const p of placed) c += overlap({ x0: r.x0 - 14, y0: r.y0 - 14, x1: r.x1 + 14, y1: r.y1 + 14 }, p) * 10;
-      for (const p of points) if (inside(p, r, 4)) c += 40;
-      for (const p of wires) if (inside(p, r, 6)) c += 1e5; // the words never sit on a link line
+      c += points.count(r, 4) * 40;
+      c += wires.count(r, 6) * 1e5; // the words never sit on a link line
       if (best && c >= best.c) return; // cannot win: skip planning the arrow
       let plan = null;
       if (tRects.length) { plan = planArrow(r, tRects, boxes, points, placed); c += plan.cross * 90 + plan.len * 0.35; }
@@ -406,7 +429,7 @@ export function drawNotes(layer, notes, graph, obstacles, handlers) {
         for (const p of [a, c, b, ...(c2 ? [c2] : [])]) area = { x0: Math.min(area.x0, p.x), y0: Math.min(area.y0, p.y), x1: Math.max(area.x1, p.x), y1: Math.max(area.y1, p.y) };
       }
       // later notes keep their words and arrows off this arrow
-      for (const s of best.plan.strokes) for (let i = 1; i < 16; i++) points.push(at(s, i / 16));
+      for (const s of best.plan.strokes) for (let i = 1; i < 16; i++) points.add(at(s, i / 16));
       const g = document.createElementNS(NS, 'g');
       g.setAttribute('class', `fnote-arrow kind-${note.kind}`);
       g.dataset.note = note.id;

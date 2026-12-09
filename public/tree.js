@@ -7,6 +7,7 @@ const sel = $('#tree-select'), selClass = $('#tree-class'), selAsc = $('#tree-as
 const RADIUS = { small: 30, attribute: 26, notable: 50, keystone: 74, socket: 50, start: 90, ascStart: 60, mastery: 40 };
 const cache = new Map();
 const view = { x: 0, y: 0, k: 0.03 };
+let needFit = false; // a fit asked for while the view was hidden waits until it shows
 let tree = null, byId = new Map(), edges = [], alloc = new Set(), matches = null, hover = null, preview = [], raf = 0;
 
 const conf = () => {
@@ -25,6 +26,8 @@ function fit(nodes = tree?.nodes.filter(visible)) {
   const xs = nodes.map((n) => n.x), ys = nodes.map((n) => n.y);
   const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
   const w = cv.clientWidth, ht = cv.clientHeight, pad = 60;
+  if (!w || !ht) { needFit = true; return; }
+  needFit = false;
   view.k = clamp(Math.min((w - pad * 2) / Math.max(maxX - minX, 600), (ht - pad * 2) / Math.max(maxY - minY, 600)), 0.008, 0.6);
   view.x = w / 2 - ((minX + maxX) / 2) * view.k;
   view.y = ht / 2 - ((minY + maxY) / 2) * view.k;
@@ -145,7 +148,7 @@ function showTip(n, cx, cy) {
   tip.innerHTML = `<div class="tip-head"><div class="tip-name">${esc(n.name || kind)}</div><div class="tip-kind">${kind}${n.asc ? ` · ${esc(n.asc)}` : ''}</div></div>` +
     (n.stats.length ? `<div class="tip-sep"></div>${n.stats.map((s) => `<div class="tip-line">${esc(s)}</div>`).join('')}` : '') +
     (n.options?.length ? `<div class="tip-sep"></div>${n.options.map((o) => `<div class="tip-line dim">${esc(o.name)}: ${esc(o.stats.join(', '))}</div>`).join('')}` : '') +
-    (n.flavour ? `<div class="tip-sep"></div><div class="tip-flavour">${esc(n.flavour)}</div>` : '') + cost;
+    (n.flavour ? `<div class="tip-sep"></div><div class="tip-flavour">${esc(String(n.flavour).replace(/\\n/g, '\n'))}</div>` : '') + cost;
   tip.hidden = false;
   const wrap = cv.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
   tip.style.left = `${clamp(cx + 18, 8, wrap.width - tw - 8)}px`;
@@ -283,7 +286,7 @@ export function initTree() {
   };
   initImport();
 
-  on('view', (v) => { if (v === 'tree') { requestAnimationFrame(() => { if (tree && view.k === 0.03) fit(); else schedule(); }); } });
+  on('view', (v) => { if (v === 'tree') { requestAnimationFrame(() => { if (tree && (needFit || view.k === 0.03)) fit(); else schedule(); }); } });
   on('tree-search', (q) => { search.value = q; if (!tree) return; runSearch(); requestAnimationFrame(() => { if (matches?.size) fit([...matches].map((id) => byId.get(id))); }); });
   on('trees-changed', () => refreshList().catch(() => {}));
   on('board', () => { if (tree) { alloc = new Set((conf().allocated || []).map(String).filter((x) => byId.has(x))); fillSelectors(); info(); schedule(); } });

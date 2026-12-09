@@ -27,10 +27,11 @@ for (const d of [DATA, IMAGES, TREES, VARIANTS]) fs.mkdirSync(d, { recursive: tr
 
 const SETTINGS = path.join(DATA, 'settings.json');
 const readSettings = () => { try { return { agent: 'auto', variant: 'main', ...JSON.parse(fs.readFileSync(SETTINGS, 'utf8')) }; } catch { return { agent: 'auto', variant: 'main' }; } };
-const variantDir = (id) => (!id || id === 'main' ? DATA : path.join(VARIANTS, id));
+const VARIANT_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const variantDir = (id) => (!id || id === 'main' || !VARIANT_ID.test(String(id)) ? DATA : path.join(VARIANTS, id));
 function activeVariant() {
   const v = readSettings().variant;
-  return v && v !== 'main' && fs.existsSync(path.join(VARIANTS, v, 'board.json')) ? v : 'main';
+  return v && v !== 'main' && VARIANT_ID.test(String(v)) && fs.existsSync(path.join(VARIANTS, v, 'board.json')) ? v : 'main';
 }
 const F = {
   get board() { return path.join(variantDir(activeVariant()), 'board.json'); },
@@ -69,7 +70,15 @@ function readBody(req, limit = 40 * 1024 * 1024) {
     req.on('error', reject);
   });
 }
-const jsonBody = async (req) => { const b = await readBody(req); return b.length ? JSON.parse(b.toString('utf8')) : {}; };
+class BadRequest extends Error {}
+const jsonBody = async (req) => {
+  const b = await readBody(req);
+  if (!b.length) return {};
+  let v;
+  try { v = JSON.parse(b.toString('utf8')); } catch { throw new BadRequest('The request body is not valid JSON.'); }
+  if (!v || typeof v !== 'object' || Array.isArray(v)) throw new BadRequest('The request body must be a JSON object.');
+  return v;
+};
 
 // ---------- live events (SSE) ----------
 const clients = new Set();
@@ -188,12 +197,30 @@ function boardImages(board, readings) {
   return [...new Set(order)].slice(0, 12).map((f) => path.join(IMAGES, f)).filter((f) => fs.existsSync(f));
 }
 
+// Drop what the Flow view cannot draw: entries that are not objects, nodes without an id, links to nowhere.
+// A node with no label takes its id as one.
+function cleanAnalysis(a) {
+  a.nodes = a.nodes.filter((n) => n && typeof n === 'object' && (typeof n.id === 'string' || typeof n.id === 'number'))
+    .map((n) => ({ ...n, id: String(n.id), label: typeof n.label === 'string' && n.label.trim() ? n.label : String(n.id) }));
+  const ids = new Set(a.nodes.map((n) => n.id));
+  a.edges = (Array.isArray(a.edges) ? a.edges : []).filter((e) => e && typeof e === 'object' && ids.has(String(e.from)) && ids.has(String(e.to)))
+    .map((e) => ({ ...e, from: String(e.from), to: String(e.to) }));
+  for (const k of ['groups', 'keywords', 'avoid', 'gaps', 'changes', 'gotchas', 'next', 'questions', 'readings']) if (k in a && !Array.isArray(a[k])) delete a[k];
+  for (const k of ['groups', 'gaps', 'gotchas', 'keywords']) if (a[k]) a[k] = a[k].filter((x) => x && (typeof x === 'object' || typeof x === 'string'));
+  return a;
+}
+
+// The analysis on disk, cleaned (it may have been edited by hand or by an agent).
+function readAnalysis() { const a = readJson(F.analysis, null); return a && Array.isArray(a.nodes) ? cleanAnalysis(a) : a; }
+
 // Parse a reply into data/analysis.json. Returns an error message, or null when saved.
 function saveAnalysis(text, allText, board, readings, cost) {
   const parsed = extractJson(text) || (allText || []).map(extractJson).filter(Boolean).pop();
-  if (!parsed || !Array.isArray(parsed.nodes)) {
-    fs.writeFileSync(path.join(DATA, 'analysis.raw.txt'), text || '', 'utf8');
-    return 'The analysis came back in a shape I could not read. The raw reply is saved in data/analysis.raw.txt.';
+  if (parsed && Array.isArray(parsed.nodes)) cleanAnalysis(parsed);
+  if (!parsed || !Array.isArray(parsed.nodes) || !parsed.nodes.length) {
+    const raw = path.join(variantDir(activeVariant()), 'analysis.raw.txt'); // beside the analysis it was meant to replace
+    fs.writeFileSync(raw, text || '', 'utf8');
+    return `The analysis came back in a shape I could not read, so the chart is unchanged. The raw reply is saved in ${(path.relative(ROOT, raw).startsWith('..') ? raw : path.relative(ROOT, raw)).split(path.sep).join('/')}. Try Analyse again; in copy-and-paste mode, paste only the reply's JSON.`;
   }
   // remember what each image says, so the next pass is faster
   const byId = new Map(board.cards.map((c) => [c.id, c]));
@@ -233,7 +260,7 @@ function pastePrompt(kind, message) {
   const board = readJson(F.board, DEFAULT_BOARD);
   const readings = readJson(F.readings, {});
   const chat = readJson(F.chat, { messages: [] });
-  const analysis = readJson(F.analysis, null);
+  const analysis = readAnalysis();
   const images = board.cards.filter((c) => c.type === 'image' && c.src).map((c) => ({ card: c.id, src: c.src, label: c.label || readings[path.basename(c.src)]?.name || '', file: path.basename(c.src) }));
   const known = JSON.stringify([board.cards.map((c) => `${c.label || ''} ${c.text || ''}`), readings, analysis?.nodes?.map((n) => n.label), message || '', chatTail(chat)]);
   const reference = codexFor(known);
@@ -272,7 +299,7 @@ async function doChat(message) {
   runEvent(kind, { type: 'start', text: message });
   try {
     const variant = activeVariant();
-    const prompt = chatPrompt({ message, board: readJson(F.board, DEFAULT_BOARD), analysis: readJson(F.analysis, null), trees: listTrees(), dataDir: path.relative(ROOT, variantDir(variant)) || 'data', variant, sharedDir: path.relative(ROOT, DATA) || 'data' });
+    const prompt = chatPrompt({ message, board: readJson(F.board, DEFAULT_BOARD), analysis: readAnalysis(), trees: listTrees(), dataDir: path.relative(ROOT, variantDir(variant)) || 'data', variant, sharedDir: path.relative(ROOT, DATA) || 'data' });
     const agent = run.agent;
     const earlier = chat.messages.length > 1 ? `Earlier in this conversation:\n${chatTail({ messages: chat.messages.slice(0, -1) })}\n\n` : '';
     // a saved session belongs to the agent that made it; switching agents starts fresh with the recent thread
@@ -340,14 +367,14 @@ async function route(req, res) {
     const b = await jsonBody(req);
     const name = String(b.name || '').trim();
     if (!name) return send(res, 400, { error: 'Name the variant first.' });
-    const from = b.from && b.from !== 'main' && fs.existsSync(path.join(VARIANTS, String(b.from), 'board.json')) ? String(b.from) : (b.from ? 'main' : activeVariant());
+    const from = b.from && b.from !== 'main' && VARIANT_ID.test(String(b.from)) && fs.existsSync(path.join(VARIANTS, String(b.from), 'board.json')) ? String(b.from) : (b.from ? 'main' : activeVariant());
     setVariant(branchVariant(name, from));
     return send(res, 200, listVariants());
   }
   if (p === '/api/variants/switch' && m === 'POST') {
     if (run) return send(res, 409, { error: `Busy (${run.kind}).` });
     const { id } = await jsonBody(req);
-    if (id !== 'main' && !fs.existsSync(path.join(VARIANTS, String(id), 'board.json'))) return send(res, 404, { error: 'No such variant' });
+    if (id !== 'main' && (!VARIANT_ID.test(String(id)) || !fs.existsSync(path.join(VARIANTS, String(id), 'board.json')))) return send(res, 404, { error: 'No such variant' });
     setVariant(String(id));
     return send(res, 200, listVariants());
   }
@@ -383,7 +410,7 @@ async function route(req, res) {
   if (p === '/api/codex' && m === 'GET') return send(res, 200, readJson(F.codex, { version: 1, entries: {} }));
   if (p.startsWith('/codex-icons/') && m === 'GET') return serveFile(res, CODEX_ICONS, p.slice('/codex-icons/'.length));
 
-  if (p === '/api/analysis' && m === 'GET') return send(res, 200, { analysis: readJson(F.analysis, null), readings: readJson(F.readings, {}) });
+  if (p === '/api/analysis' && m === 'GET') return send(res, 200, { analysis: readAnalysis(), readings: readJson(F.readings, {}) });
   if (p === '/api/settings' && m === 'PUT') {
     const b = await jsonBody(req);
     if (!['auto', 'claude', 'codex', 'paste'].includes(b.agent)) return send(res, 400, { error: 'Unknown agent' });
@@ -462,7 +489,7 @@ async function route(req, res) {
 }
 
 const server = http.createServer((req, res) => {
-  route(req, res).catch((e) => { if (!res.headersSent) send(res, 500, { error: e.message }); else res.end(); });
+  route(req, res).catch((e) => { if (!res.headersSent) send(res, e instanceof BadRequest ? 400 : 500, { error: e.message }); else res.end(); });
 });
 // Open Loom. In app mode, in a window of its own (Edge or Chrome's app mode) when one is installed.
 function openBrowser(url) {

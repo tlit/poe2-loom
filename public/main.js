@@ -132,4 +132,17 @@ async function boot() {
   initCodex();
 }
 
+// Toggle buttons say whether they are on, tabs say which is showing, and the panels say whether they are open,
+// to screen readers as well as to the eye. Kept in step with the "on" classes the rest of the page already sets.
+function syncAria() {
+  for (const b of document.querySelectorAll('#flow-gear, #flow-notes, #flow-rings, #flow-details, #flow-era button, .reading [data-tab]')) b.setAttribute('aria-pressed', b.classList.contains('on') ? 'true' : 'false');
+  for (const t of document.querySelectorAll('nav.tabs .tab')) { t.setAttribute('role', 'tab'); t.setAttribute('aria-selected', t.classList.contains('on') ? 'true' : 'false'); }
+  $('#btn-counsel')?.setAttribute('aria-expanded', document.body.classList.contains('no-counsel') ? 'false' : 'true');
+  $('#reading-toggle')?.setAttribute('aria-expanded', $('#reading')?.classList.contains('closed') ? 'false' : 'true');
+}
+let ariaRaf = 0;
+new MutationObserver(() => { if (!ariaRaf) ariaRaf = requestAnimationFrame(() => { ariaRaf = 0; syncAria(); }); })
+  .observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true });
+syncAria();
+
 boot().catch((e) => { console.error(e); toast(`Loom failed to start: ${e.message}`, 'bad'); });

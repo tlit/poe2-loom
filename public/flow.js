@@ -9,7 +9,7 @@ const SLOT_LABEL = new Map(SLOTS.map((s) => [s.id, s.label.replace(/s$/, '')]));
 let grantSig = '';
 const grantKey = (gs) => gs.map((g) => `${g.item.id}>${g.grant.skill}>${g.targets.map((t) => t.id).join(',')}`).join('|');
 
-const W = 236, H = 78, GX = 132, GY = 26;
+const W = 236, H = 78;
 const TYPES = {
   skill: { label: 'Skill', color: '#3fb8ae' },
   support: { label: 'Support', color: '#7f9bd1' },
@@ -69,8 +69,8 @@ let showNotes = localStorage.getItem('loom.flow.notes') !== 'off';
 // Other targets of the same grant keep a "grants" edge.
 const SUB_GAP = 22, SUB_H = H - 6, SUB_INSET = 8, SUB_PAD = 8;
 
-function layout(an, vertical = false, grants = []) {
-  const all = (an.nodes || []).filter((n) => n && n.id).map((n) => ({ ...n, type: TYPES[n.type] ? n.type : 'mechanic' }));
+function layout(an, vertical = false, grants = [], cgap = null) {
+  const all = (an.nodes || []).filter((n) => n && n.id).map((n) => ({ ...n, id: String(n.id), label: String(n.label ?? n.id), type: TYPES[n.type] ? n.type : 'mechanic' }));
   const byId = new Map(all.map((n) => [n.id, n]));
   const seen = new Set();
   const edges = (an.edges || []).filter((e) => {
@@ -208,7 +208,17 @@ function layout(an, vertical = false, grants = []) {
   // Each group is laid out on its own as a block (its members keep their layers), then every block, and every
   // ungrouped node as a block of one, is packed into the free space nearest the things it connects to. Blocks
   // never overlap, so a ring drawn round a group holds only that group.
-  const CGAP = vertical ? 30 : GY, PGAP = vertical ? 92 : GX;
+  // Gaps are kept near even in both directions, so the chart neither sprawls along the flow nor crams across it.
+  // Left to right, the gap between two columns grows only as far as the widest label on a link through it needs.
+  const CGAP = cgap ?? (vertical ? 40 : 42), PGAP = vertical ? 88 : 84;
+  const gapAfter = layers.map(() => PGAP);
+  if (!vertical) for (const e of edges) {
+    if (!e.label || e.internal) continue;
+    const la = layer.get(rep(e.from)), lb = layer.get(rep(e.to));
+    if (la === undefined || lb === undefined || la === lb) continue;
+    const need = Math.min(150, Math.min(e.label.length, 22) * 6.6 + 40); // a long label wraps to two lines
+    if (Math.abs(lb - la) === 1) { const l = Math.min(la, lb); gapAfter[l] = Math.max(gapAfter[l], need); }
+  }
   const PAD = RING_PAD, LBL = RING_LABEL;
   const sz = (n) => (vertical ? n.w : n.h); // across the flow
   const ln = (n) => (vertical ? n.h : n.w); // along it
@@ -218,7 +228,7 @@ function layout(an, vertical = false, grants = []) {
   const layerOf = (n) => layer.get(n.id);
   const layerLen = layers.map((L) => Math.max(vertical ? H : W, ...L.map(ln)));
   const P = [0];
-  layerLen.forEach((len, l) => { P[l + 1] = P[l] + len + PGAP; });
+  layerLen.forEach((len, l) => { P[l + 1] = P[l] + len + gapAfter[l]; });
 
   const blocks = [];
   for (const g of groups) {
@@ -643,7 +653,38 @@ function placeLabels(tagged) {
 // ---------- rendering ----------
 const eraMatch = (n) => era === 'all' || n.era === 'both' || n.era === era || !n.era;
 
-function applyView() { world.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.k})`; }
+function applyView() { world.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.k})`; world.style.setProperty('--k', view.k); }
+
+// A card's name is never cut short: a long one is set a little smaller, and if it still does not fit it takes
+// two lines (and the summary gives up a line for it).
+function fitLabels() {
+  for (const el of nodesEl.querySelectorAll('.fnode-label')) {
+    el.style.fontSize = ''; el.classList.remove('two');
+    el.closest('.fnode')?.classList.remove('long-name');
+    if (el.scrollWidth <= el.clientWidth) continue;
+    const base = parseFloat(getComputedStyle(el).fontSize);
+    let size = base;
+    while (size > base * 0.8 && el.scrollWidth > el.clientWidth) { size -= 0.5; el.style.fontSize = size + 'px'; }
+    if (el.scrollWidth > el.clientWidth) { el.style.fontSize = ''; el.classList.add('two'); el.closest('.fnode')?.classList.add('long-name'); }
+  }
+}
+
+// Bring a node into the middle of the chart at a zoom you can read (never zooming out to do it).
+function focusOn(id) {
+  const n = graph?.byId.get(id);
+  if (!n) return;
+  const host = n.host ? graph.byId.get(n.host) || n : n;
+  const r = canvas.getBoundingClientRect();
+  if (!r.width) return;
+  const k = clamp(Math.max(view.k, 0.8), 0.1, 2.2);
+  view.k = k;
+  view.x = r.width / 2 - (host.x + host.w / 2) * k;
+  view.y = r.height / 2 - (host.y + host.h / 2) * k;
+  world.classList.add('glide');
+  applyView();
+  setTimeout(() => world.classList.remove('glide'), 320);
+}
+const selectAndShow = (id) => { selected = id; paint(); renderSide(); focusOn(id); };
 
 function fit() {
   if (!graph) return;
@@ -653,7 +694,7 @@ function fit() {
   // top down, fit the width and let the chart scroll downwards rather than shrinking it to nothing
   view.k = graph.vertical
     ? clamp(Math.min((r.width - pad * 2) / graph.bounds.w, Math.max((r.height - pad * 2) / graph.bounds.h, 0.55)), 0.25, 1.15)
-    : clamp(Math.min((r.width - pad * 2) / graph.bounds.w, (r.height - pad * 2) / graph.bounds.h), 0.25, 1.15);
+    : clamp(Math.min((r.width - pad * 2) / graph.bounds.w, (r.height - pad * 2) / graph.bounds.h), 0.1, 1.15);
   const x0 = graph.bounds.x0 || 0, y0 = graph.bounds.y0 || 0;
   view.x = (r.width - graph.bounds.w * view.k) / 2 - x0 * view.k;
   view.y = (r.height - graph.bounds.h * view.k) / 2 - y0 * view.k;
@@ -685,9 +726,25 @@ function drawFlowNotes(an, labelRects) {
   const area = drawNotes(nodesEl, notes, graph, { boxes, labels, points, frames, wires }, {
     enter: (note, el) => { showNoteTip(note, el); paint({ ids: note.targets }); },
     leave: () => { hideNoteTip(); paint(); },
-    click: (note) => { if (note.targets[0]) { selected = note.targets[0]; paint(); renderSide(); } },
+    click: (note) => { if (note.targets[0]) selectAndShow(note.targets[0]); },
   });
   if (area) graph.bounds = { x0: area.x0 - 12, y0: area.y0 - 12, w: area.x1 - area.x0 + 24, h: area.y1 - area.y0 + 24 };
+}
+
+// Lay the chart out to suit the canvas. A long chart (many steps of flow) is held by its length when fitted, which
+// leaves room across it: the cards that share a column (or, top down, a row) are spread into that room, up to
+// the point where the chart would start to shrink to fit. So nothing sprawls one way while it crams the other.
+let layoutAspect = 0;
+function shapedLayout(src, vertical, grants) {
+  const c = $('#flow-canvas');
+  const ca = c && c.clientWidth && c.clientHeight ? c.clientWidth / c.clientHeight : 1.8;
+  layoutAspect = ca;
+  let g = layout(src, vertical, grants);
+  for (const cg of [54, 68, 84, 100, 118]) {
+    const t = layout(src, vertical, grants, cg), a = t.bounds.w / t.bounds.h;
+    if (vertical ? a <= ca : a >= ca) g = t; else break;
+  }
+  return g;
 }
 
 // The description itself lives in the Reading strip above every view (reading.js).
@@ -702,7 +759,7 @@ function render() {
   const grants = grantLinks(an.nodes);
   grantSig = grantKey(grants);
   hideNoteTip();
-  graph = layout(showNotes ? { ...an, nodes: (an.nodes || []).filter((n) => n?.type !== 'gap') } : an, dir === 'tb', grants);
+  graph = shapedLayout(showNotes ? { ...an, nodes: (an.nodes || []).filter((n) => n?.type !== 'gap') } : an, dir === 'tb', grants);
   graph.grants = grants;
   // which item each skill card comes from (for the details panel)
   graph.grantedFrom = new Map([...graph.grantOf].map(([id, g]) => [id, [g]]));
@@ -769,8 +826,14 @@ function render() {
 
   if (showNotes) drawFlowNotes(an, labelRects);
 
-  $('#flow-legend').innerHTML =
-    Object.entries(EDGES).filter(([k]) => graph.edges.some((e) => e.kind === k || (k === 'grants' && e.grant))).map(([, v]) => `<span><i style="background:${v.color}"></i>${v.label}</span>`).join('') || '';
+  const lines = Object.entries(EDGES).filter(([k]) => graph.edges.some((e) => e.kind === k || (k === 'grants' && e.grant))).map(([, v]) => `<span><i style="background:${v.color}"></i>${v.label}</span>`).join('');
+  const noteKey = showNotes ? '<span class="key-note gap">gap</span><span class="key-note gotcha">1.0 gotcha</span>' : '';
+  const legend = $('#flow-legend');
+  const open = legend.dataset.touched ? legend.open : canvas.clientWidth > 1000;
+  legend.innerHTML = lines ? `<summary>Key</summary><div class="flow-legend-body">${lines}${noteKey}<span class="key-help">Wheel zooms · drag pans · keys: + − arrows 0</span></div>` : '';
+  legend.open = open;
+  legend.ontoggle = () => { legend.dataset.touched = '1'; };
+  fitLabels();
   paint(); paintArt(); renderSide();
   requestAnimationFrame(fit);
 }
@@ -862,7 +925,7 @@ function renderSide() {
       </div>
       <button class="btn-mini side-back">Back to overview</button>`;
     $('.side-back', side).onclick = () => { selected = null; paint(); renderSide(); };
-    $$('[data-go]', side).forEach((el) => { el.onclick = () => { selected = el.dataset.go; paint(); renderSide(); }; });
+    $$('[data-go]', side).forEach((el) => { el.onclick = () => selectAndShow(el.dataset.go); });
     return;
   }
   const n = selected && graph?.byId.get(selected);
@@ -871,7 +934,8 @@ function renderSide() {
     const links = graph.edges.filter((e) => e.from === n.id || e.to === n.id).map((e) => {
       const other = graph.byId.get(e.from === n.id ? e.to : e.from);
       const out = e.from === n.id;
-      return `<div class="tip-link" data-go="${esc(other.id)}"><span style="color:${EDGES[e.kind].color}">${out ? '→' : '←'} ${esc(EDGES[e.kind].label)}</span> ${esc(other.label)}${e.label ? `<em> · ${esc(e.label)}</em>` : ''}</div>`;
+      const verb = `<span style="color:${EDGES[e.kind].color}">${esc(EDGES[e.kind].label)}</span>`;
+      return `<div class="tip-link" data-go="${esc(other.id)}">${out ? `→ ${verb} ${esc(other.label)}` : `← ${esc(other.label)} ${verb} this`}${e.label ? `<em> · ${esc(e.label)}</em>` : ''}</div>`;
     }).join('');
     const cards = (n.cards || []).map((id) => state.board.cards.find((c) => c.id === id)).filter(Boolean);
     const art = n.type === 'gap' ? [] : withArt(n);
@@ -881,7 +945,7 @@ function renderSide() {
       ...(graph.grantedFrom?.get(n.id) || []).map((g) => `Granted by ${esc(g.entry.name)}: ${esc(g.grant.skill)}${g.grant.level ? ` (level ${g.grant.level})` : ''}`),
     ];
     const thumbs = cards.map((c) => c.type === 'note'
-      ? `<button class="tip-card note" data-card="${c.id}">note</button>`
+      ? `<button class="tip-card note" data-card="${c.id}" title="${esc(c.label || '')}"><span>${esc((c.label || c.text || 'Note').slice(0, 60))}</span></button>`
       : `<button class="tip-card" data-card="${c.id}"><img src="${esc(c.src)}" alt=""></button>`).join('');
     side.innerHTML = `
       <div class="tip" style="--c:${t.color}">
@@ -896,7 +960,7 @@ function renderSide() {
       </div>
       <button class="btn-mini side-back">Back to overview</button>`;
     $('.side-back', side).onclick = () => { selected = null; paint(); renderSide(); };
-    $$('[data-go]', side).forEach((el) => { el.onclick = () => { selected = el.dataset.go; paint(); renderSide(); }; });
+    $$('[data-go]', side).forEach((el) => { el.onclick = () => selectAndShow(el.dataset.go); });
     $$('[data-card]', side).forEach((el) => { el.onclick = () => { setView('board'); emit('focus-card', el.dataset.card); }; });
     return;
   }
@@ -909,8 +973,8 @@ function renderSide() {
     sec('Gaps', an.gaps, (g) => `<div class="side-item sev-${esc(g.severity || 'medium')}"><b>${esc(g.title)}</b><p>${esc(g.detail || '')}</p></div>`) +
     sec('What 1.0 changes', an.changes, (c) => `<div class="side-item"><b>${esc(c.title)}</b> <span class="impact impact-${esc(c.impact || 'unknown')}">${esc(c.impact || 'unknown')}</span>${c.confidence && c.confidence !== 'solid' ? ` <span class="impact">${esc(c.confidence)}</span>` : ''}<p>${esc(c.detail || '')}</p></div>`) +
     sec('Next steps', an.next, (s, i) => `<div class="side-item step"><span>${i + 1}</span><p>${esc(s)}</p></div>`) +
-    sec('Claude needs from you', an.questions, (q) => `<div class="side-item ask"><p>${esc(q)}</p></div>`) +
-    `<div class="side-foot">${an.at ? `Read ${new Date(an.at).toLocaleString()}` : ''} · click a node for its details</div>`;
+    sec(state.agent?.agent === 'paste' ? 'Questions for you' : `${state.agent?.labels?.[state.agent?.agent]?.label || 'Claude'} needs from you`, an.questions, (q) => `<div class="side-item ask"><p>${esc(q)}</p></div>`) +
+    `<div class="side-foot">${an.at ? `Read ${new Date(an.at).toLocaleString()} · ` : ''}Click a node for its details</div>`;
   $$('[data-group-go]', side).forEach((el) => { el.onclick = () => { selected = `group:${el.dataset.groupGo}`; paint(); renderSide(); }; });
   $$('[data-kw]', side).forEach((el) => { el.onclick = () => { setView('tree'); emit('tree-search', el.dataset.kw); }; });
 }
@@ -938,11 +1002,27 @@ export function initFlow() {
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
     const r = canvas.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
-    const k = clamp(view.k * Math.exp(-e.deltaY * 0.0015), 0.2, 2.2);
+    const k = clamp(view.k * Math.exp(-e.deltaY * 0.0015), 0.1, 2.2);
     view.x = px - ((px - view.x) / view.k) * k; view.y = py - ((py - view.y) / view.k) * k; view.k = k;
     applyView();
   }, { passive: false });
 
+  canvas.tabIndex = 0;
+  canvas.setAttribute('aria-label', 'Build chart. Plus and minus zoom, arrow keys pan, 0 fits, Escape clears the selection.');
+  canvas.addEventListener('keydown', (e) => {
+    if (e.target.closest('input, textarea, select') || e.ctrlKey || e.metaKey || e.altKey) return;
+    const r = canvas.getBoundingClientRect();
+    const zoom = (f) => { const k = clamp(view.k * f, 0.1, 2.2), cx = r.width / 2, cy = r.height / 2; view.x = cx - ((cx - view.x) / view.k) * k; view.y = cy - ((cy - view.y) / view.k) * k; view.k = k; applyView(); };
+    const step = 80;
+    const keys = {
+      '+': () => zoom(1.2), '=': () => zoom(1.2), '-': () => zoom(1 / 1.2), '_': () => zoom(1 / 1.2), '0': fit,
+      ArrowLeft: () => { view.x += step; applyView(); }, ArrowRight: () => { view.x -= step; applyView(); },
+      ArrowUp: () => { view.y += step; applyView(); }, ArrowDown: () => { view.y -= step; applyView(); },
+      Escape: () => { if (!selected) return false; selected = null; paint(); renderSide(); },
+    };
+    const fn = keys[e.key];
+    if (fn && fn() !== false) e.preventDefault();
+  });
   $('#flow-fit').onclick = fit;
   $('#flow-orient').onclick = () => {
     dir = dir === 'tb' ? 'lr' : 'tb';
@@ -980,7 +1060,7 @@ export function initFlow() {
   on('analysis', () => { selected = null; render(); });
   // the Gear panel: hovering an item lights its nodes; clicking its icon selects the first one
   on('gear-hover', (ids) => paint(ids?.length ? { ids } : undefined));
-  on('flow-select', (id) => { if (!graph?.byId.has(id)) return; selected = id; paint(); renderSide(); });
+  on('flow-select', (id) => { if (!graph?.byId.has(id)) return; selectAndShow(id); });
   on('board', () => { if (selected && graph?.byId.has(selected)) renderSide(); });
   // the Codex decides which items grant which skills: redraw if that changed, otherwise just refresh the art
   on('codex-loaded', () => {
@@ -989,7 +1069,7 @@ export function initFlow() {
     if (selected) renderSide();
   });
   on('run', showRun);
-  on('view', (v) => { if (v === 'flow') requestAnimationFrame(fit); });
+  on('view', (v) => { if (v === 'flow') requestAnimationFrame(() => { fitLabels(); fit(); }); });
   window.addEventListener('resize', () => { if (state.view === 'flow') fit(); });
   // panels opening or closing beside the chart change its room without a window resize: refit then too
   let lastW = 0, lastH = 0;
@@ -997,7 +1077,8 @@ export function initFlow() {
     const { width, height } = en.contentRect;
     if (!width || (Math.abs(width - lastW) < 2 && Math.abs(height - lastH) < 2)) return;
     lastW = width; lastH = height;
-    fit();
+    // a big change of shape lays the chart out again (gaps follow the canvas); otherwise just refit
+    if (graph && layoutAspect && Math.abs(width / height - layoutAspect) / layoutAspect > 0.2) render(); else fit();
   }).observe(canvas);
   applyView();
 }

@@ -70,26 +70,28 @@ function row(item, slot) {
     return item;
   };
   const icon = h('button', {
-    class: 'gear-icon', type: 'button',
+    class: 'gear-icon', type: 'button', 'aria-label': linked.length ? `Show ${item?.name || slot.label} in the Flow chart` : `${slot.label}${item?.name ? ': ' + item.name : ', empty'}`,
     title: linked.length ? 'Show in the Flow chart' : item?.name ? 'Not in the Flow chart yet' : '',
     onclick: () => { if (linked.length) emit('flow-select', linked[0].id); },
   }, e?.icon ? h('img', { src: e.icon, alt: '', draggable: false }) : h('span', { class: 'gear-glyph' }, slot.label[0]));
   const name = h('input', {
-    class: 'gear-name', value: item?.name || '', placeholder: 'empty', spellcheck: false, autocomplete: 'off',
+    class: 'gear-name', value: item?.name || '', placeholder: 'empty', 'aria-label': `${slot.label} item`, spellcheck: false, autocomplete: 'off',
     oninput: (ev) => { ensure().name = ev.target.value; saveBoard(); },
     onchange: () => { prune(); render(); },
+    // an added row left empty goes away again when you click elsewhere
+    onblur: () => { if (item && !item.name && slot.many) setTimeout(() => { if (!item.name && !el.contains(document.activeElement)) { prune(); render(); } }, 120); },
   });
   name.setAttribute('list', 'gear-names');
   const note = h('input', {
-    class: 'gear-note', value: item?.note || '', placeholder: 'mods, rolls, why', spellcheck: false,
+    class: 'gear-note', value: item?.note || '', placeholder: 'mods, rolls, why', 'aria-label': `${slot.label} notes`, spellcheck: false,
     oninput: (ev) => { ensure().note = ev.target.value; saveBoard(); },
   });
   const plan = h('button', {
-    class: `gear-plan${item?.planned ? ' on' : ''}`, type: 'button',
+    class: `gear-plan${item?.planned ? ' on' : ''}`, type: 'button', 'aria-pressed': item?.planned ? 'true' : 'false',
     title: item?.planned ? 'Planned: a target piece you do not have yet. Click to mark it worn.' : 'Worn. Click to mark it as planned.',
     onclick: () => { if (!item?.name) return; item.planned = !item.planned; saveBoard(); render(); },
   }, item?.planned ? 'Planned' : 'Worn');
-  const del = slot.many && item ? h('button', { class: 'gear-del', type: 'button', title: 'Remove', onclick: () => { state.board.gear = gear().filter((g) => g !== item); saveBoard(); render(); } }, '×') : null;
+  const del = slot.many && item ? h('button', { class: 'gear-del', type: 'button', title: 'Remove', 'aria-label': `Remove ${item.name || slot.label}`, onclick: () => { state.board.gear = gear().filter((g) => g !== item); saveBoard(); render(); } }, '×') : null;
   el.append(icon, h('div', { class: 'gear-body' }, h('div', { class: 'gear-slot' }, slot.label, item?.name ? plan : null, del), name, item?.name ? note : null, grantChips(item, linked)));
   return el;
 }
