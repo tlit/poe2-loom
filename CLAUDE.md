@@ -44,6 +44,8 @@ chat, the Flow view and its panels, into a link to the poe2db page with the card
   skill makes or does ("Ancient Blooms"). Never fold the skill into the item's node or into what it makes.
   Make what it makes a separate node and give it an edge from the skill's node, not from the item. So
   snapshot granted skills too.
+- A skill node's `supports: ["Name", ...]` (socket order) draws each support as a gem icon under the skill's
+  card, hoverable for its Codex card. Fill it from the cards, never guess, and snapshot supports that are missing.
 - Outside Loom (editor, terminal) write the first mention as a markdown link to the entry's `url`.
 - Before you mention a skill, support or unique that is not in the Codex, snapshot it. Use the
   `codex-snapshot` skill to sweep the whole build, and run `snap --all` once 1.0 is live.

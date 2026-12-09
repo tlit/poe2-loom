@@ -112,6 +112,8 @@ const at = ([a, c, b, , c2], t) => {
   const s = 1 - t;
   return { x: s * s * s * a.x + 3 * s * s * t * c.x + 3 * s * t * t * c2.x + t * t * t * b.x, y: s * s * s * a.y + 3 * s * s * t * c.y + 3 * s * t * t * c2.y + t * t * t * b.y };
 };
+// Where a stroke ends and which way it is heading there.
+const endHeading = ([, c, b, , c2]) => { const q = c2 || c, l = Math.hypot(b.x - q.x, b.y - q.y) || 1; return { p: b, u: { x: (b.x - q.x) / l, y: (b.y - q.y) / l } }; };
 const strokeLen = ([a, c, b, , c2]) => c2 ? Math.hypot(c.x - a.x, c.y - a.y) + Math.hypot(c2.x - c.x, c2.y - c.y) + Math.hypot(b.x - c2.x, b.y - c2.y) : Math.hypot(c.x - a.x, c.y - a.y) + Math.hypot(b.x - c.x, b.y - c.y);
 // Only the rects that come within m of the line p-q, or of a stroke's hull (a curve stays inside its control points):
 // a check then looks at the few boxes nearby, not every one on the chart.
@@ -250,14 +252,16 @@ function roundPoly(raw) {
   const mid = (p, q) => ({ x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 });
   let cur = pts[0];
   for (let k = 1; k < pts.length - 1; k++) {
-    const p = pts[k], rIn = Math.min(36, Math.hypot(p.x - pts[k - 1].x, p.y - pts[k - 1].y) / 2), rOut = Math.min(36, Math.hypot(pts[k + 1].x - p.x, pts[k + 1].y - p.y) / 2);
+    // (the last corner may use the whole of the last leg: still arriving square, but not snapped round in half a short run)
+    const lastLeg = k === pts.length - 2;
+    const p = pts[k], rIn = Math.min(36, Math.hypot(p.x - pts[k - 1].x, p.y - pts[k - 1].y) / 2), rOut = Math.min(36, Math.hypot(pts[k + 1].x - p.x, pts[k + 1].y - p.y) / (lastLeg ? 1 : 2));
     const inPt = lerp(p, pts[k - 1], rIn), outPt = lerp(p, pts[k + 1], rOut);
     if (Math.hypot(inPt.x - cur.x, inPt.y - cur.y) > 1) strokes.push([cur, mid(cur, inPt), inPt, false]);
     strokes.push([inPt, p, outPt, false]);
     cur = outPt;
   }
   const last = pts[pts.length - 1];
-  strokes.push([cur, mid(cur, last), last, false]);
+  if (!strokes.length || Math.hypot(last.x - cur.x, last.y - cur.y) > 1) strokes.push([cur, mid(cur, last), last, false]);
   const len = pts.slice(1).reduce((s, p, i) => s + Math.hypot(p.x - pts[i].x, p.y - pts[i].y), 0);
   return { strokes, len };
 }
@@ -318,7 +322,11 @@ function planArrow(r, targets, boxes, linePts, avoid = [], labels = []) {
         strokes.push(s);
         c += cross(Array.from({ length: 12 }, (_, i) => at(s, (i + 1) / 13))); total += bl;
       }
-      const score = c * 100 + back * 200 + bend * 120 + total * 0.1;
+      // measured on the strokes as they will be drawn (squared into their cards), a fork that wrenches a branch round loses
+      // (only for a fork that could still win: measuring is the costly part)
+      let score = c * 100 + back * 200 + bend * 120 + total * 0.1;
+      if (best && score >= best.score) continue;
+      score += bends([strokes[0], ...strokes.slice(1).flatMap((q) => square(q, false, null))]) * 150;
       if (!best || score < best.score) best = { score, cross: c + back * 2, strokes, len: total, back };
     }
   }
@@ -339,7 +347,12 @@ function planArrow(r, targets, boxes, linePts, avoid = [], labels = []) {
   }
   const fanScore = fan.cross * 100 + fan.len * 0.1 + 60; // a fork is tidier when it fits, so a fan starts a little behind
   if (!best || fanScore < best.score) best = fan;
-  return best ? settle(best, r, targets, boxes, linePts, [...avoid, ...labels]) : { cross: 99, strokes: [], len: 1e4 };
+  if (!best) return { cross: 99, strokes: [], len: 1e4 };
+  const got = settle(best, r, targets, boxes, linePts, [...avoid, ...labels]);
+  // a fork that only kinks once it is drawn (a branch wrenched off the trunk) loses to the fan when the fan runs cleaner
+  if (best === fan || !got.kinks) return got;
+  const alt = settle(fan, r, targets, boxes, linePts, [...avoid, ...labels]);
+  return alt.cross < got.cross ? alt : got;
 }
 
 // A stroke with a head ends in a straight run along the side's normal, and the curve before it is already heading
@@ -366,7 +379,9 @@ function square(s, fromNote, shape) {
   else {
     // a branch whose card lies well off the trunk's heading follows it only briefly, or it curls back on itself
     const hx = c.x - a.x, hy = c.y - a.y, vx = b2.x - a.x, vy = b2.y - a.y, cos = (hx * vx + hy * vy) / ((Math.hypot(hx, hy) * Math.hypot(vx, vy)) || 1);
-    c1 = cos < 0.35 ? { x: a.x + hx * 0.3, y: a.y + hy * 0.3 } : c;
+    // (but not so briefly that it snaps round at the fork: at least 30 along the trunk's heading where there is that much)
+    const hl = Math.hypot(hx, hy) || 1, f = Math.min(1, Math.max(0.3, 30 / hl));
+    c1 = cos < 0.35 ? { x: a.x + hx * f, y: a.y + hy * f } : c;
   }
   return [[a, c1, b2, false, { x: b2.x + nrm.x * k, y: b2.y + nrm.y * k }], [b2, { x: (b2.x + b.x) / 2, y: (b2.y + b.y) / 2 }, b, true, null, nrm]];
 }
@@ -377,7 +392,14 @@ function settle(plan, r, targets, boxes, linePts, avoid) {
   const key = (b) => `${b.x0},${b.y0}`;
   const strokes = [];
   let len = 0, hits = 0;
-  for (const s of plan.strokes) {
+  // the heading the drawn trunk arrives at the fork with: a routed trunk can come in from another side than planned,
+  // and a branch that still set off the planned way would snap round right at the fork
+  let arrive = null;
+  for (let s of plan.strokes) {
+    if (arrive && s[4] && Math.hypot(s[0].x - arrive.p.x, s[0].y - arrive.p.y) < 0.6) {
+      const L = Math.hypot(s[1].x - s[0].x, s[1].y - s[0].y);
+      s = [s[0], { x: s[0].x + arrive.u.x * L, y: s[0].y + arrive.u.y * L }, ...s.slice(2)];
+    }
     const [a, c, b, head] = s;
     const dest = head ? targets.find((t) => inside(b, t, 12)) : null;
     const obst = [...(dest ? boxes.filter((x) => key(x) !== key(dest)) : boxes), ...avoid, r];
@@ -392,7 +414,7 @@ function settle(plan, r, targets, boxes, linePts, avoid) {
       if (!h) { ok = parts; break; }
       if (shape === null) bad = h;
     }
-    if (ok) { strokes.push(...ok); len += sl; continue; }
+    if (ok) { strokes.push(...ok); len += sl; if (!head) arrive = endHeading(ok[ok.length - 1]); continue; }
     // a routed branch still sets off along the trunk's heading for a moment, so the fork keeps its swoop
     let lead = null;
     if (s[4]) {
@@ -438,7 +460,7 @@ function settle(plan, r, targets, boxes, linePts, avoid) {
       const u = { x: lead.x - a.x, y: lead.y - a.y }, v = { x: rt.pts[1].x - lead.x, y: rt.pts[1].y - lead.y };
       if ((u.x * v.x + u.y * v.y) / ((Math.hypot(u.x, u.y) * Math.hypot(v.x, v.y)) || 1) < 0) { const alt = route(a, goal, rObst, linePts); if (alt) { rt = alt; lead = null; } }
     }
-    if (!rt) { strokes.push(s); hits += bad; len += sl; continue; }
+    if (!rt) { strokes.push(s); hits += bad; len += sl; if (!head) arrive = endHeading(s); continue; }
     // start, lead, route, the point off the side and the landing as one line, every corner rounded the same way
     // pull the whole line taut once more, so corners close together (where the lead meets the route, or the route
     // meets the point off the side) merge into one turn instead of a little step
@@ -454,6 +476,7 @@ function settle(plan, r, targets, boxes, linePts, avoid) {
     const line = roundPoly([...taut, ...(usePre ? [end] : [])]);
     if (head) { const last = line.strokes[line.strokes.length - 1]; last[3] = true; last[5] = nrm; }
     strokes.push(...line.strokes); len += line.len;
+    if (!head) arrive = endHeading(strokes[strokes.length - 1]);
   }
   let near = 0;
   for (const s of strokes) for (let i = 1; i < 8; i++) {
@@ -462,7 +485,8 @@ function settle(plan, r, targets, boxes, linePts, avoid) {
   }
   // routed strokes have corners: a few turns cost a little, so a clean bow wins when there is one
   const turns = strokes.length - plan.strokes.length;
-  return { cross: hits * 3 + near * 0.35 + (plan.back || 0) * 2 + bends(strokes) * 2, strokes, len: len + turns * 25 };
+  const kinks = bends(strokes);
+  return { cross: hits * 3 + near * 0.35 + (plan.back || 0) * 2 + kinks * 6, strokes, len: len + turns * 25, kinks };
 }
 
 // How many sharp bends the drawn line has: turning more than 26 degrees within about 5 units either side, along

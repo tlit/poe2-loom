@@ -1,7 +1,7 @@
 // The Flow view: draws the analysis as a left-to-right chart of gems, gear and
 // passives feeding mechanics and payoffs, with item-tooltip style details.
 import { state, api, on, emit, h, $, $$, esc, clamp, setView, toast, forPlayer } from './core.js';
-import { codexIn, grantLinks } from './codex.js';
+import { codexIn, grantLinks, codexByName } from './codex.js';
 import { itemsForNode, SLOTS } from './gear.js';
 import { exportChart } from './export.js';
 import { collectNotes, drawNotes, showNoteTip, hideNoteTip, settled } from './flow-notes.js';
@@ -70,6 +70,11 @@ let showNotes = localStorage.getItem('loom.flow.notes') !== 'off';
 // as one compound node with the item. A grant with no node in the chart gets a faint card there instead.
 // Other targets of the same grant keep a "grants" edge.
 const SUB_GAP = 22, SUB_H = H - 6, SUB_INSET = 8, SUB_PAD = 8;
+// A skill's socketed supports (analysis node "supports": [names]) sit in a strip of gem icons along the bottom of
+// its card. The card grows by GEM_H, so lines and notes route round the strip as part of the card.
+const GEM_H = 30;
+const gemsOf = (n) => (Array.isArray(n?.supports) ? n.supports.map((g) => String(typeof g === 'object' && g ? g.name ?? '' : g ?? '').trim()).filter(Boolean) : []);
+const gemH = (n) => (gemsOf(n).length ? GEM_H : 0);
 
 function layout(an, vertical = false, grants = [], cgap = null) {
   const all = (an.nodes || []).filter((n) => n && n.id).map((n) => ({ ...n, id: String(n.id), label: String(n.label ?? n.id), type: TYPES[n.type] ? n.type : 'mechanic' }));
@@ -123,9 +128,9 @@ function layout(an, vertical = false, grants = [], cgap = null) {
   const rep = (id) => hostOf.get(id) || id;
   const nodes = all.filter((n) => !hostOf.has(n.id)); // what the layout places
   for (const n of nodes) {
-    const k = subsOf.get(n.id)?.length || 0;
-    n.w = W; n.h = H + (k ? k * (SUB_GAP + SUB_H) + SUB_PAD : 0);
-    if (k) n.subs = subsOf.get(n.id);
+    const subs = subsOf.get(n.id) || [];
+    n.w = W; n.h = H + gemH(n) + (subs.length ? subs.reduce((t, s) => t + SUB_GAP + SUB_H + gemH(s.node), 0) + SUB_PAD : 0);
+    if (subs.length) n.subs = subs;
   }
   // an edge inside a compound is not drawn: the box itself says they belong together
   edges.forEach((e) => { if (rep(e.from) === rep(e.to)) e.internal = true; });
@@ -306,11 +311,14 @@ function layout(an, vertical = false, grants = [], cgap = null) {
   rings.forEach((r) => { r.x -= minX; r.y -= minY; });
 
   // cards inside a compound, stacked under the item
-  for (const n of nodes) (n.subs || []).forEach((s, i) => {
-    s.x = n.x + SUB_INSET; s.y = n.y + H + SUB_GAP + i * (SUB_GAP + SUB_H); s.w = W - SUB_INSET * 2; s.h = SUB_H;
-    s.stripY = n.y + H + i * (SUB_GAP + SUB_H);
-    if (s.node) Object.assign(s.node, { x: s.x, y: s.y, w: s.w, h: s.h, host: n.id });
-  });
+  for (const n of nodes) {
+    let at = n.y + H + gemH(n); // under the item's own card and its gem strip
+    for (const s of n.subs || []) {
+      s.stripY = at; s.x = n.x + SUB_INSET; s.y = at + SUB_GAP; s.w = W - SUB_INSET * 2; s.h = SUB_H + gemH(s.node);
+      at = s.y + s.h;
+      if (s.node) Object.assign(s.node, { x: s.x, y: s.y, w: s.w, h: s.h, host: n.id });
+    }
+  }
   const bounds = {
     w: Math.max(...nodes.map((n) => n.x + n.w), ...rings.map((r) => r.x + r.w)),
     h: Math.max(...nodes.map((n) => n.y + n.h), ...rings.map((r) => r.y + r.h)),
@@ -450,7 +458,22 @@ const mid = (x1, y1, c1, c2, x2, y2) => {
 // so its links do not cross the item above it.
 function endBox(n) {
   if (graph?.vertical) return n.host ? graph.byId.get(n.host) : n;
-  return n.subs ? { x: n.x, y: n.y, w: n.w, h: H } : n;
+  return n.subs ? { x: n.x, y: n.y, w: n.w, h: H + gemH(n) } : n;
+}
+
+// The socketed supports as a row of gem icons under the card's head. Each gem with a Codex entry carries its
+// slug, so hovering it shows the Codex card; a gem not in the Codex yet shows its initials and its name on hover.
+function gemStrip(n, top) {
+  const gems = gemsOf(n);
+  if (!gems.length) return null;
+  const initials = (name) => name.replace(/\b(I{1,3}|IV|V)\b/g, '').split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+  return h('span', { class: 'fgems', style: { top: `${top}px` } },
+    h('span', { class: 'fgems-key' }, 'Supports'),
+    ...gems.map((name) => {
+      const e = codexByName(name);
+      return h('span', { class: `fgem${e ? '' : ' unknown'}`, dataset: e ? { codex: e.slug } : {}, title: e ? '' : `${name} (not in the Codex yet)`, 'aria-label': name },
+        e?.icon ? h('img', { src: e.icon, alt: '', loading: 'lazy', draggable: 'false' }) : h('span', { class: 'fgem-glyph' }, initials(name)));
+    }));
 }
 
 // ---------- routing round boxes ----------
@@ -907,7 +930,7 @@ function render() {
     const t = TYPES[n.type];
     const sub = !!n.host;
     const el = h('button', {
-      class: `fnode type-${n.type} conf-${n.confidence || 'solid'}${n.subs ? ' has-subs' : ''}${sub ? ' is-sub' : ''}`, dataset: { id: n.id },
+      class: `fnode type-${n.type} conf-${n.confidence || 'solid'}${n.subs ? ' has-subs' : ''}${sub ? ' is-sub' : ''}${gemsOf(n).length ? ' has-gems' : ''}`, dataset: { id: n.id },
       style: { left: `${n.x}px`, top: `${n.y}px`, width: `${n.w}px`, height: `${n.h}px`, '--c': t.color },
       onclick: (ev) => { ev.stopPropagation(); selected = selected === n.id ? null : n.id; paint(); renderSide(); if (selected && (ev.detail === 0 || ev.pointerType === 'touch')) focusOn(selected); },
       onmouseenter: () => paint(n.id), onmouseleave: () => paint(n.host || undefined),
@@ -919,6 +942,7 @@ function render() {
           h('span', { class: 'fnode-label' }, n.label || n.id),
           h('span', { class: 'fnode-sum' }, n.summary || ''))),
       n.era && !sub ? h('span', { class: `fnode-era era-${n.era}` }, ERA[n.era] || n.era) : null,
+      gemStrip(n, sub ? SUB_H : H),
       // what the item grants, stacked inside it: a strip, then the skill's own card (drawn separately, over
       // this space, so it can be hovered and selected on its own)
       ...(n.subs || []).flatMap((s) => [
@@ -926,6 +950,8 @@ function render() {
           h('span', { class: 'fsub-key' }, 'Grants skill'), s.grant.level ? h('span', { class: 'fsub-lvl' }, `level ${s.grant.level}`) : null),
       ]));
     el.style.setProperty('--c', t.color);
+    el.style.setProperty('--head-h', `${sub ? SUB_H : H}px`);
+    el.style.setProperty('--gems-h', `${gemH(n)}px`);
     return el;
   }));
 
@@ -1100,6 +1126,7 @@ function renderSide() {
         <div class="tip-head">${art.length ? `<div class="side-art">${art.map((e) => `<a href="${esc(e.url)}" target="_blank" rel="noopener" data-codex="${esc(e.slug)}" class="kind-${e.kind}"><img src="${esc(e.icon)}" alt="${esc(e.name)}"></a>`).join('')}</div>` : ''}<div class="tip-name">${esc(n.label)}</div><div class="tip-kind">${t.label}</div></div>
         <div class="tip-meta">${n.era ? `<span class="era-${n.era}">${ERA[n.era] || esc(n.era)}</span>` : ''}<span>${esc(n.confidence || 'solid')}</span></div>
         ${grantLines.length ? `<div class="tip-sep"></div>${grantLines.map((l) => `<div class="tip-line tip-grant">${l}</div>`).join('')}` : ''}
+        ${gemsOf(n).length ? `<div class="tip-sep"></div><div class="tip-line tip-gems">Supported by ${gemsOf(n).map(esc).join(', ')}</div>` : ''}
         ${worn.length ? `<div class="tip-sep"></div>${worn.map((g) => `<div class="tip-line tip-worn">${g.planned ? 'Planned for' : 'Worn in'} ${esc(SLOT_LABEL.get(g.slot) || g.slot)}: ${esc(g.name)}${g.note ? ` · ${esc(g.note)}` : ''}</div>`).join('')}` : ''}
         ${n.summary ? `<div class="tip-sep"></div><div class="tip-sum">${esc(n.summary)}</div>` : ''}
         ${n.detail?.length ? `<div class="tip-sep"></div>${tipLines(n.detail)}` : ''}
