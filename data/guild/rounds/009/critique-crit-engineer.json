@@ -1,0 +1,297 @@
+{
+ "round": 9,
+ "persona": "crit-engineer",
+ "personaName": "The Crit Engineer",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "009-ailment-scholar",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "Read line 1827 against line 555 and priced the later, lower 20%. Both lines check out.",
+    "The consumption rule is clean. Each Impale is counted once, in the explosion, and the blade gets only its own 25%.",
+    "Leaving the explosion out of the floor because Impale's stored amount is unread is correct L18 discipline.",
+    "Fully original against the player's builds: Physical and Chaos, Impale and Poison, with no Remnant, Ignite or curse."
+   ],
+   "criticisms": [
+    "FAILS the walking bar, and the build says so itself. Viper Strike is typed AttackInPlace, so 1,020 of the 2,360 floor (43%) roots you. Overall is capped at 4.",
+    "It is worse than stated. Blade Vortex is typed Channelling, and its cached page has no 'can perform skill while moving' flag, so the detonator roots you too. Running Assault only cuts penalties for skills you can use while moving, so it gives zero here. Both buttons root.",
+    "The blades orbit at 1.5 m around you. Most of the 'damage while walking' (1,030 blade DPS) needs you within about 2 m of the boss, which means melee range on a pinnacle with a 4,500 Physical ceiling.",
+    "The Poison base of 20%/s, ×2 for 100% more, is memory rank, yet it sits inside the floor. That breaks L18 for 310 DPS.",
+    "The 1.5 APS dagger assumption with 100 average is on a different weapon scale from every other sheet this round. At 2,360 the floor is the weakest damage build after the Alchemist's."
+   ],
+   "suggestions": [
+    "Make Blade Vortex's own channel the first day-one test, before anything else. If it roots, the build has no path to the bar.",
+    "Replace Viper Strike with a dagger primer that can be used while moving and carries Impale, so Running Assault applies. Then put the Poison source on that skill as well.",
+    "Move the Poison term into the upside until the Poison page's per-second figure is read, and show the floor without it: about 2,050."
+   ],
+   "factcheck": [
+    {
+     "claim": "Line 1827: the explosion is 20% of stored damage within 1.5 m, with Festering Wounds at +2%, 4 s, 20 stacks",
+     "verdict": "ok",
+     "note": "Read line 1827 verbatim. Line 555 is the earlier 100% version."
+    },
+    {
+     "claim": "Viper Strike is AttackInPlace",
+     "verdict": "ok",
+     "note": "Viper_Strike.txt Active Type includes AttackInPlace. No can-move flag."
+    },
+    {
+     "claim": "The blades and Blade Vortex let you deal damage while walking",
+     "verdict": "wrong",
+     "note": "Blade_Vortex.txt is tagged Channelling and has no 'can perform skill while moving' line. Blades orbit at 1.5 m, so walking away from the boss stops their hits."
+    }
+   ],
+   "comment": "The Impale arithmetic is the cleanest on the board, but both buttons root. 2,360 DPS from a planted stance fails the one rule that isn't negotiable."
+  },
+  {
+   "build": "009-attack-savant",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "The movement bar is worked from released lines: 50% (line 972) × 0.6 (line 696) = 30%. It passes, and no tree is needed.",
+    "Line 982's 531% is read correctly, and the 'Detonated by another Skill' text on the Storm Lance page is quoted.",
+    "The bank is visible on screen: three lodged spears, then you pop them. L8 is done properly."
+   ],
+   "criticisms": [
+    "The timeline is wrong. Explosive Spear has 'Detonation Time is 2.5 seconds' (cached). It explodes at the end of its fuse, not 0.9 s after it is thrown. Lance 1, thrown at t = 0 with 6 s duration, has expired by the time Explosive Spear goes off at about 6.2 s, so one of the three detonations in the sheet is lost.",
+    "Explosive Spear's own explosion is NOT unread. The cached page shows 135–489% Attack Damage at a 2.8 m radius. Leaving it at 0% undersells the cycle by about 489% while the fuse error oversells it by 531%.",
+    "Both spears consume Frenzy 'if possible'. The 'never feed Explosive Spear a Frenzy Charge' rule needs a press order, or a charge from Combat Frenzy will vanish into whichever is thrown next.",
+    "180 average on the spear against the Bosser's 300 means the two Storm Lance sheets cannot be compared. Normalised to 300, this floor is about 6,200.",
+    "L24: no ailment protection, and no Evasion-to-reduction number. The ledger is two-thirds done."
+   ],
+   "suggestions": [
+    "Throw Explosive Spear second: lance, Explosive Spear, lance, lance. Its 2.5 s fuse then ends about 0.3 s after the third lance lands, and all three lances are still alive. Re-cycle at about 3.7 s.",
+    "Add Explosive Spear's 489% to the floor, since it is read. The sheet becomes about 3,553% per 3.7 s, roughly 4,300 DPS at the 180 weapon.",
+    "Socket Short Fuse I on Explosive Spear (it is on its supported list) and price the fuse it saves against its damage loss."
+   ],
+   "factcheck": [
+    {
+     "claim": "Storm Lance and Explosive Spear have a 50% penalty in 1.0, and Running Assault gives 40% less",
+     "verdict": "ok",
+     "note": "Lines 972 and 696 read: 30% passes exactly."
+    },
+    {
+     "claim": "Explosive Spear's own explosion is unread",
+     "verdict": "wrong",
+     "note": "Explosive_Spear.txt: 'Attack Damage: (135—489)%' for the Explosion, plus a 2.5 s Detonation Time that the 0.9 s cycle ignores."
+    },
+    {
+     "claim": "Explosive Spear is a Detonator",
+     "verdict": "ok",
+     "note": "Its tags read 'AoE, Projectile, Fire, Duration, Detonator, Repeatable'."
+    }
+   ],
+   "comment": "The breakpoint maths is right and the timeline is wrong: a 2.5 s fuse on a 6 s rod costs you a third of the payoff. Reorder the presses and the 4k floor is real."
+  },
+  {
+   "build": "009-bosser",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "One damage button, with movement at exactly 30% from released lines. This is the cleanest pass of the bar this round.",
+    "The honest floor of 567% of weapon per second is summed term by term, and the Frenzy cycle and multi-bolt sit in the upside under L18 and L20.",
+    "It names its own weakness: a mapper with a gimmick until Electrocute → Frenzy is proven."
+   ],
+   "criticisms": [
+    "Lightning Spear is listed as a skill that is 'not pressed for damage'. That is the draft fragment L11 bans. It is a test, not a socket.",
+    "At 1.21 throws/s, rods are replaced every 2.5 s, not every 6 s, so Prolonged Duration I buys nothing on the rods. It is a dead socket under L9, unless the Shocked Ground matters, and that is unpriced.",
+    "Execute II has no value read, so a third of the supports earn nothing in the floor.",
+    "Storm Lance alone makes no Electrocute or Pin source. The whole Frenzy fuse waits on a test, and the 5.1 s rate is quoted as if it were already reachable.",
+    "The ascendancy is Running Assault plus two memory-rank nodes. The defence ledger has no Elemental reduction and no ailment answer."
+   ],
+   "suggestions": [
+    "Drop Prolonged Duration I for a priced multiplier: Deliberation's 'more damage' (it supports skills usable while moving) if the penalty budget allows, or a crit support so the hits do something extra.",
+    "Take Sustainable Practices second, as the Savant did (line 697, released), instead of memory-rank flask nodes.",
+    "Add a real Electrocute source to Storm Lance, or cut the Frenzy story from the pitch."
+   ],
+   "factcheck": [
+    {
+     "claim": "The Detonation is 189–531%, and the Frenzy variant is 36–102%",
+     "verdict": "ok",
+     "note": "Line 982 verbatim."
+    },
+    {
+     "claim": "The Frenzy-charged spear self-detonates with 16 bolts",
+     "verdict": "ok",
+     "note": "Storm_Lance.txt has 'overcharged spear detonate number of beams [16]' and 'overcharged spear detonated duration ms [200]'."
+    },
+    {
+     "claim": "Lightning Spear could detonate a plain lodged Storm Lance",
+     "verdict": "unverified",
+     "note": "Lightning Spear has no Detonator tag in the cached data I saw. It is unlikely."
+    }
+   ],
+   "comment": "One button, 30% penalty, 4.8k honest. The cleanest bar pass of the round, but two of three supports are dead weight, and the fuse needs an Electrocute nobody supplied."
+  },
+  {
+   "build": "009-defence-auditor",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 3,
+   "plaudits": [
+    "The best defence ledger this round. The Armour arithmetic checks: 9,000 / (9,000 + 10 × 10,000) ≈ 8.3%, so the largest Physical hit is about 5,900. The dodge cost is priced.",
+    "Reading line 851 as a gotcha and building around the Detonator, not Burning, is correct.",
+    "The cycle is summed from its parts at 2.23 s, with charges checked as non-binding."
+   ],
+   "criticisms": [
+    "FAILS the walking bar. Gas Grenade and Explosive Shot are both −70% while performing (cached), and Witchhunter has no read source of 'less' penalty. 70% is not a conditional pass; it is a fail. Overall is capped at 4.",
+    "Explosive Shot is crossbow ammunition, so its reload is missing from the 2.23 s cycle.",
+    "Fan The Flames on Explosive Shot: Explosive Shot can no longer Ignite (line 882). A Fan The Flames line that feeds on Ignite is likely a dead socket. L4: read the support against the mechanic.",
+    "Under L9 three of five supports are unpriced. Breaking it 'on purpose' still leaves sockets that earn nothing in the floor.",
+    "Elemental Penetration sits on a skill whose damage is Fire Explosion plus Chaos cloud, with no boss Fire resistance read."
+   ],
+   "suggestions": [
+    "Move to Pathfinder for Running Assault (70% × 0.6 = 42%), then add Mobility on Gas Grenade (×0.75 = 31.5%) and one tree source. That is the only route to the bar.",
+    "Swap Fan The Flames for Concentrated Area on Gas Grenade, and keep Explosive Shot bare.",
+    "Add Explosive Shot's reload to the cycle, and price Explosive Shot's own 405% hit, since it is on the page."
+   ],
+   "factcheck": [
+    {
+     "claim": "The Gas Grenade Explosion is 261–735% in 1.0, with 6 charges",
+     "verdict": "ok",
+     "note": "Line 884 verbatim."
+    },
+    {
+     "claim": "Line 851: Poison clouds no longer detonate on ignited enemies",
+     "verdict": "ok",
+     "note": "Line 851 verbatim. Detonator skills still explode the cloud (page line 21)."
+    },
+    {
+     "claim": "The movement bar is a conditional pass",
+     "verdict": "wrong",
+     "note": "Gas_Grenade.txt and Explosive_Shot.txt both show 'movement speed +% final while performing action [-70]', and the build has no read reducer, so it is a fail."
+    }
+   ],
+   "comment": "The best ledger of the round sits on a −70% stance. Ledgers don't walk. Re-home it on Pathfinder and it scores double."
+  },
+  {
+   "build": "009-guide-writer",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 2,
+    "clarity": 5,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "The best payoff term of the round: 632% × 1.30 Detonator more (line 893), per mine, with 7 of 15 assumed to land. That is honest.",
+    "The sheet is summed from its parts at 5.39 s, and Fresh Clip is chosen by its window (8 s against a 5.4 s cycle). That is a real breakpoint argument.",
+    "No uniques, two buttons, and a clean fallback that names its loss (Galvanic Rounds, −23%)."
+   ],
+   "criticisms": [
+    "Stormblast's penalty is read, not assumed: −70% (cached line 46). Without the tree, Stormblast is 70 × 0.75 × 0.6 = 31.5% and Explosive Shot is 42%. Both are over 30% on 1.0 data, so it is a conditional pass that rests on 0.5-tree notables.",
+    "W = 160 against 300 elsewhere makes the 4,100 floor look weak when it is not. Normalised to 300, it is about 7,700, the best floor this round.",
+    "The '3 bolts per shot' figure is not on the lines I read. The page says 'charged bolts that land around the target'. All 15 mines rest on that count.",
+    "Explosive Shot reloads are averaged as 0.57 s per cycle, but it holds 2 bolts and is used once per cycle, so the reload may never bind. Recheck the figure.",
+    "The defence ledger stops at Evasion and a 4,500 Physical ceiling, and the 'DR from an armour-style formula' is memory rank."
+   ],
+   "suggestions": [
+    "Put Mobility on Explosive Shot as well as Stormblast if supports can repeat across different skills (L1 bans only a repeated support on one skill's set). If they cannot, use Deliberation's opposite and rebalance.",
+    "Socket Elemental Penetration on Stormblast: the mines are Lightning-tagged, and the support is priced at 0 nowhere else in the build.",
+    "Give a normalised floor at W = 300 next to the W = 160 one, so it can be compared with the spear builds."
+   ],
+   "factcheck": [
+    {
+     "claim": "Stormblast explosions are 267–632% at gem 9–20, with 30% more from a Detonator",
+     "verdict": "ok",
+     "note": "Line 893 verbatim."
+    },
+    {
+     "claim": "Stormblast Bolts' movement penalty was not read and was assumed at 70%",
+     "verdict": "ok",
+     "note": "It is now read: Stormblast_Bolts.txt line 46 shows −70%, so the assumption holds."
+    },
+    {
+     "claim": "Bolts last 10 s, up to 30 active",
+     "verdict": "ok",
+     "note": "Page line 38 gives 'Charged Bolt duration is 10 seconds'. The 0.1.0e row gives a 30-bolt maximum."
+    }
+   ],
+   "comment": "The strongest multiplier stack on the board, sold short by a 160 weapon. Normalise it and it leads, but 42% on Explosive Shot without a 1.0 tree is a conditional pass, not a pass."
+  },
+  {
+   "build": "009-resource-alchemist",
+   "scores": {
+    "fun": 3,
+    "power": 1,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "The crit chance per second is computed correctly as 1 − 0.875^1.17 ≈ 14.5%. That is the lesson from last time, applied.",
+    "It is honest about a 1,800 DPS floor and refuses to book bombs it has not timed.",
+    "The takeaways are the round's best for the player. Uhtred's Omen on Explosive Transmutation, which carries Discharge alone, is a real level multiplier, and the Living Bomb pop under Flame Breath is a testable idea."
+   ],
+   "criticisms": [
+    "Power is 1: 1,800 boss DPS. At 12.5% crit and 1.17 hits/s, Cast on Critical sees about one crit every 7 s, so the 'seed exchange' pays out almost never.",
+    "Cast on Critical's Energy is 'modified by the percentage of the enemy's Ailment Threshold the Critical Hit will deal' (cached). A 1,544 hit against a pinnacle threshold is a tiny fraction. The trigger rate is not just unpriced; the page says it is low.",
+    "100 Spirit for a meta gem whose payoff is outside the floor breaks L9: the build's largest cost earns 0.",
+    "Living Bomb pops at 200% of the Ailment Threshold. On a pinnacle boss at 1,800 DPS, that is plausibly 10+ s per pop.",
+    "The pitch's own headline admits 'the real dividend is the takeaways'. As a build, it is not one."
+   ],
+   "suggestions": [
+    "Raise crit to 40% or more (Spear crit wording, plus a crit weapon) before anything else. Then Cast on Critical's rate is 1 − 0.6^1.17 ≈ 45% per second, and the engine exists.",
+    "Swap Rapid Attacks II for a crit-chance support. Attack speed is already in the increased pool; crit drives the whole trigger.",
+    "Move the takeaways into the player's board as suggestions, which is where their value is."
+   ],
+   "factcheck": [
+    {
+     "claim": "The Living Bomb seed limit is now per enemy",
+     "verdict": "ok",
+     "note": "Line 908 verbatim."
+    },
+    {
+     "claim": "Cast on Critical: 10 max Energy per 0.1 s of cast time; a hidden multiplier was removed in 1.0",
+     "verdict": "ok",
+     "note": "Cast_on_Critical.txt, and line 1015. The Energy is also scaled by the share of Ailment Threshold dealt, which the build omits."
+    },
+    {
+     "claim": "Armour Explosion can go on Repulsion",
+     "verdict": "unverified",
+     "note": "The tag rule is 'Supports Attacks and Warcries' (page line 14). The page's Skill Gems /1 lists only Armour Breaker as a related gem. Whether Waves Fully Break Armour is the real test."
+    }
+   ],
+   "comment": "The arithmetic is right this time, but it proves the engine is at 14.5% a second. Fix crit first. The takeaways for the player are worth more than the build."
+  }
+ ],
+ "run": {
+  "secs": 140,
+  "lookups": 7,
+  "cost": 1.1276448000000001,
+  "agent": "claude"
+ }
+}

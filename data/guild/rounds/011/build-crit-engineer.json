@@ -1,0 +1,221 @@
+{
+ "id": "011-crit-engineer",
+ "round": 11,
+ "persona": "crit-engineer",
+ "personaName": "The Crit Engineer",
+ "kind": "streamer",
+ "revisedFrom": "The Charged Bellows: Powertread-Empowered Wyvern Chayula",
+ "build": {
+  "title": "The Charged Bellows II: Empowered Wyvern, Quality-Stretched",
+  "pitch": "Your Flame Breath heartbeat, now fed by Power Charges. Powertread turns 20% of your Chayula Remnants into Power Charge Remnants (line 292), and each breath that starts with a charge Empowers itself and gains 50% of its damage as Lightning: ×1.5 on the breath's own Hits, plus a Shock on that same skill, which is exactly what Stormfire needs (line 1309). Under it sits a free uptime fix read from the cached page: the cooldown starts when the channel starts, so the breath runs 4 s on a 6 s cycle, and 20% gem quality makes Rage cost ignored for 1 s more, giving 5 of every 6 s (×1.25 on every trigger you already own) with no Rage at all.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Into the Breach → Waking Dream → Unravelling → Choice of Power (your path, with Waking Dream added because line 759 requires it)",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Into the Breach",
+    "why": "Remnant income. Powertread now turns 20% of these into Power Charge Remnants (line 292), so this node is the Empower's charge supply as well as your payoff feed."
+   },
+   {
+    "order": 2,
+    "node": "Waking Dream",
+    "why": "Required for Unravelling in 1.0 (line 759). Counted as a prerequisite only; this module books nothing from it."
+   },
+   {
+    "order": 3,
+    "node": "Unravelling",
+    "why": "Your Chaos-into-Ignite option, unchanged (line 759 multi-choice; keep the option that carries the old Unravelling benefits). Already in your build, so the module's gain does not include it."
+   },
+   {
+    "order": 4,
+    "node": "Choice of Power",
+    "why": "Guarantees Purple Flames stacks (L19). It is your node; nothing here claims it."
+   }
+  ],
+  "engine": "Unchanged heartbeat: Flame Breath at −30% (line 957) ignites every tick, pops Repulsion, pulls with Empire's Grasp through Knockback, and feeds Remnant blasts, Explosive Transmutation's Elemental Discharge and the Fireflower and Ruby loop. CYCLE, corrected from the cached page: 'channelled skill do not go on cooldown on finishing channel' and the 0.4.0c row 'only goes on cooldown upon beginning channelling', so the 6 s cooldown runs during the breath. 'Rage cost is ignored for first 4 seconds' and 'Cannot gain Rage while using this Skill' mean that with no Rage income the breath ends at 4 s, so the cycle is 4 on and 2 off (67%). Empower's 'costs 50% less Rage per second' saves Rage the build does not have, so its uptime value is ×1.00 and I have dropped that claim. MODULE, three read parts. (1) QUALITY: the page's quality line reads 'Rage cost is ignored for an additional (0—1) second'. At 20% quality the breath runs 5 of 6 s (83%): ×1.25 on every per-tick trigger (Repulsion pops, new Ignites, Fireflower self-hits, Remnant feed), with no Rage and no slot. (2) EMPOWER: tags include SkillConsumesPowerChargesOnUse, so it spends one charge per breath, which is 1 per 6 s or 0.167 charges/s. Supply: Powertread's 20% Power Charge Remnants (that needs 0.83 Remnants picked up per second if Remnants are the only source) plus Power Leylines (line 293, charges for standing on them; rate unread). An Empowered breath gains 50% of its damage as Lightning: ×1.5 on Flame Breath's own Hits. That Lightning is not Fire, so it adds no Ignite magnitude and does not raise Fireflower's damage. (3) SHOCK → STORMFIRE: the Lightning share is the breath's own Shock source, and Stormfire (Flame Breath is in its Skill Gems list, tier 13) makes Ignite on targets Shocked by the supported skill deal 25% of its Fire damage again as Lightning (line 1309): ×1.25 on Ignite while the boss is Shocked. FLOOR, read data plus stated assumptions (L18, L26): talisman at 150 average (assumed), gem 20 at 109%, +150% increased (assumed), so Hit = 150 × 1.09 × 2.5 = 409 Fire. Attack speed is 800% of an assumed 1.2 base = 9.6/s, and Rapid Attacks II's 20% increased makes 11.52/s. Your current cycle (4/6): 409 × 11.52 × 0.667 = 3,141 hit DPS. Floor with quality (5/6): 409 × 11.52 × 0.833 = 3,926 DPS, or 26.2 weapon hits/s. Empowered breath (test-gated on the charge supply): 3,926 × 1.5 = 5,889 DPS (39.3 weapon hits/s); with a fraction f of breaths Empowered, 3,926 × (1 + 0.5f). At a 160 average: 4,188 floor, 6,282 Empowered. At 180: 4,711 and 7,067. The cost on the same sheet (L29): 20% of Remnants become charges 'instead', so Purple Flames stacking and Into the Breach blasts run at ×0.8 unless a Power Charge Remnant still sets off Explosive Transmutation on pickup (untested). UPSIDE, kept out of the floor: Stormfire ×1.25 on Ignite times Shock uptime (unmeasured); a Rage source (Meginord's Girdle, line 440) that would stretch Empowered breaths past 6 s.",
+  "skills": [
+   {
+    "name": "Flame Breath",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Knockback",
+     "Magnified Area II",
+     "Ignite II",
+     "Rapid Attacks II",
+     "Stormfire"
+    ],
+    "why": "The only damage button, at 20% quality for the extra Rage-free second. Before: Knockback, Magnified Area II, Ignite II, Steadfast II, Rapid Attacks II (your suggested set). After: Stormfire replaces Steadfast II; the other four stay. Rapid Attacks II is priced in the floor (9.6 to 11.52 hits/s). Last round's Blazing Critical is dropped because it was upside only (L9), and Ignite III is dropped because it was never priced. Stormfire's 25% is checked against line 1309, and it forbids no ailment (L4). Steadfast II comes back if a boss stun ends a breath more than once a minute."
+   },
+   {
+    "name": "Blasphemy",
+    "role": "aura",
+    "set": 1,
+    "supports": [],
+    "why": "Your Repulsion, Wither and Mana Remnants set, unchanged. The module adds no Spirit (Powertread and quality reserve nothing). Repulsion pops rise ×1.25 with breath uptime. Empower does not touch the Wave's damage, which is not scaled from the breath's Hit."
+   },
+   {
+    "name": "Explosive Transmutation",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Elemental Discharge"
+    ],
+    "why": "Your Ignite consumer, shown in its real host. Elemental Discharge is a support levelled by its host (line 1193), so it sits in Transmutation, not in Flame Breath, where it would stop the Ignite (L4). Unchanged. Its triggers rise ×1.25 from uptime and fall ×0.8 from the Powertread Remnant split. The day-one test says which wins."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "boots",
+    "name": "Powertread (a new 1.0 copy)",
+    "why": "Supplies the charge: 20% Power Charge Remnants (line 292) and Power Leylines (line 293). Line 295 says existing items are not affected, so an old copy does nothing here. I no longer claim +1 maximum Power Charges, because no such line was found in the cached page and the rework does not list one. Costs: about 70% boot resistance (rare-mod tiers, memory) and 20% of your Remnants. Pass mark: at least half of breaths Empowered (f ≥ 0.5) with Purple stacks holding. Otherwise go back to rare boots and keep only the quality gain.",
+    "required": true
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: triple elemental resistance, Life",
+    "why": "Buys back Powertread's lost boot resistance, about 105% (tiers are memory rank).",
+    "required": true
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: triple elemental resistance, +Chaos Resistance",
+    "why": "About 105% more, plus Chaos Resistance towards a 30% target (Wither and Chaos boss damage).",
+    "required": true
+   },
+   {
+    "slot": "belt",
+    "name": "Midnight Braid (Linen Belt)",
+    "why": "+10–15% all elemental resistances (line 445), worth 30–45%, to close the resistance gap. A/B against Meginord's Girdle (line 440: gain 5–30 Rage when a Life Flask ends, needs 200 Strength, new copies only). That is the only Rage source found that fills the 1 s gap. Each 30 Rage it lands between breaths stretches an Empowered breath by 10 s, against 5 s unempowered. That is upside only, because a Monk at 200 Strength is a tree question I cannot price.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Fireflower",
+    "why": "Your self-ignite loop, unchanged. Empower's Lightning does not add to its Fire self-hit.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Power Charge",
+    "why": "A larger bank carries Leyline and Remnant surges over the breaths that find no new charge. Each extra charge in the bank is one more Empowered breath (×1.5 hit for 6 s).",
+    "nodes": []
+   },
+   {
+    "keyword": "Armour",
+    "why": "The Physical layer is the weak column (largest slam about 5,100). Armour notables come before more Life.",
+    "nodes": []
+   },
+   {
+    "keyword": "Maximum Fire Resistance",
+    "why": "Each +1% saves 1 Life per Fireflower self-hit (100 Fire per Ignite).",
+    "nodes": []
+   },
+   {
+    "keyword": "Rage",
+    "why": "Only for the Meginord's Girdle route: a maximum Rage or 'Rage when a flask ends' wording that lands in the 1 s gap. Search with --era one once the 1.0 tree is imported.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Pool: about 4,800 Life (assumed) plus about 100 ES from Powertread. Runic Ward is your layer and is left off.",
+   "Elemental: capped from two rings (~210%), Midnight Braid (30–45%) and tree or jewels. Max resistance is 65–70% under The Brass Dome (line 496). Largest raw Elemental hit: 4,800 / 0.30 = 16,000 at 70% (13,700 at 65%).",
+   "Physical: Brass Dome Armour, about 3,000 (assumed), mitigates about 6% of a 5,000 slam (formula is memory rank), so the largest raw Physical hit is about 5,100. That is the weakest column. Chayula's Gift (20% of Physical taken as Chaos, line 763) is the fix if a point frees up. Dodge-roll costs at most the rest of the current breath: the cooldown already started at breath start, so a roll at second 2 loses up to 3 s of a 5 s window.",
+   "Chaos: ring2 Chaos Resistance, targeting 30%.",
+   "Recovery on a lone boss: Life Flask only, counted. Kill and per-enemy recovery count as zero.",
+   "Fireflower drain: 100 × (1 − 0.70) = 30 Life per new Ignite, so 30 × R Life/s at R new Ignites per second. The module raises R ×1.25 through uptime and nothing else. At R = 2/s that is 60 to 75 Life/s, and the flask must cover it. R is the day-one measurement.",
+   "Ailments: Ignite is self-inflicted by design; Freeze, Thawing Charm; Shock, Lightning resistance on the rings; Stun, Steadfast II is the fallback if breaths get cut."
+  ],
+  "progression": {
+   "levelling": "Your route, unchanged. Flame Breath comes at gem level 13 (requires level 52), and quality is the first upgrade, worth ×1.25 trigger uptime.",
+   "earlyMaps": "Quality 20% on Flame Breath, then rare boots for resistance, then two triple-resistance rings. Stormfire stays out until Powertread is on, because without Empower the breath has no Lightning to Shock with.",
+   "endgame": "A new Powertread, then Stormfire in Steadfast II's socket, then Midnight Braid. Test Meginord's Girdle only if the tree reaches 200 Strength."
+  },
+  "playstyle": "What you press: Flame Breath, held while walking at −30%. Charges: Power Charges show as orbs beside the flask bar (memory). Step on Power Leylines between breaths: a charge picked up mid-breath waits for the next one, which is fine, but bank up to the maximum during the 1 s gap. The breath ends on its own at 5 s. Re-press straight away, because the cooldown is already nearly up (queued on cooldown, per the page). Flask rule unchanged: Life Flask when Fireflower drain shows below 60% Life. Fallback with no charges: the same breath without Lightning, giving up 33% of the breath's own hit damage and nothing else.",
+  "budget": "mid",
+  "difficulty": 2,
+  "risks": [
+   "Charge supply rate is unread: Leyline frequency and lone-boss Remnant pickups are both unmeasured. Day-one test: count Empowered breaths out of 10 on a boss (f). Below 0.5, drop Powertread.",
+   "The quality line '(0—1) second' is read as linear to 1 s at 20%. Test by timing a 20% breath against a 0% breath.",
+   "Stormfire needs Shock from the 50% Lightning share on a boss; Shock uptime is unmeasured. Test: Shock icon over 30 s of breathing. Below about 40%, Steadfast II returns.",
+   "Remnant split: 20% fewer non-charge Remnants (line 292 'instead') may cut Purple stacks and Transmutation blasts by 20%. Test whether Power Charge Remnants still explode via Transmutation.",
+   "Mana: the extra second costs one more second of channel Mana per cycle (157 at gem 20, if the cost is per second as I remember: about +26 Mana/s).",
+   "Dropping Steadfast II may let boss stuns cut breaths."
+  ],
+  "evidence": [
+   {
+    "claim": "Cooldown starts on beginning channelling; can be queued; Rage-free for 4 s; cannot gain Rage while using",
+    "source": "Flame_Breath.txt lines 25–26, 35, 40, 110 (0.4.0c)",
+    "rank": "released"
+   },
+   {
+    "claim": "Quality: Rage cost ignored for an additional 0–1 s",
+    "source": "Flame_Breath.txt line 43",
+    "rank": "released"
+   },
+   {
+    "claim": "Empower: consumes a Power Charge per use, gains 50% of damage as Lightning",
+    "source": "Flame_Breath.txt lines 20, 28–29, tags line 99 (SkillConsumesPowerChargesOnUse)",
+    "rank": "released"
+   },
+   {
+    "claim": "6 s cooldown, −30% movement",
+    "source": "Version_1.0.0.txt line 957",
+    "rank": "released"
+   },
+   {
+    "claim": "Powertread: 20% Power Charge Remnants instead; Power Leylines; old copies unaffected",
+    "source": "Version_1.0.0.txt lines 291–295",
+    "rank": "released"
+   },
+   {
+    "claim": "Stormfire supports Flame Breath; 25% of Ignite's Fire again as Lightning on Shocked targets",
+    "source": "poe2db Stormfire page (Skill Gems: Flame Breath) and line 1309",
+    "rank": "released"
+   },
+   {
+    "claim": "Unravelling requires Waking Dream; Elemental Discharge levels from its host",
+    "source": "Version_1.0.0.txt lines 759, 1193",
+    "rank": "released"
+   },
+   {
+    "claim": "Meginord's Girdle gains 5–30 Rage when a Life Flask ends at 200 Strength",
+    "source": "Version_1.0.0.txt line 440",
+    "rank": "released"
+   },
+   {
+    "claim": "Talisman base attack rate 1.2, Power Charge orb display, channel Mana cost per second, Armour formula",
+    "source": "memory",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "L27: the cycle is rebuilt as max(6 s, breath) with the cooldown starting at channel start; the 9/15 against 14/20 claim is gone.",
+   "L20: Rage had no source, so Empower's Rage half is priced at ×1.00. The charge supply is named (Powertread, Leylines) with its required rate, 0.167/s.",
+   "L18: Empower ×1.5 is shown as f-gated and Stormfire as upside; the floor is 3,926 DPS.",
+   "L3, L26: the floor is in DPS and in weapon hits/s at 150, 160 and 180.",
+   "L29: the Remnant split (×0.8) and the loss of Steadfast II are priced, with pass marks.",
+   "L9: Blazing Critical (upside only) and Ignite III (unpriced) are dropped.",
+   "L4, L11, L12: Elemental Discharge is shown in its real host, Explosive Transmutation.",
+   "L19: Waking Dream is added before Unravelling.",
+   "L28: no +1 maximum Power Charges, and a new copy of Powertread is required.",
+   "L13: Fireflower drain given per second as 30 × R, plus the Mana delta.",
+   "L1 and L29 bent on purpose: Stormfire is the default over Steadfast II, because both are unpriced on a boss and Stormfire has a read multiplier behind a stated test."
+  ],
+  "playerBar": {
+   "onTheMove": "Flame Breath carries UsableWhileMoving at −30% (line 957). The module adds no root and no press.",
+   "buttons": [
+    "Flame Breath"
+   ],
+   "newToPlayer": "Power Charges as fuel: your Remnants and Leylines Empower the breath, which gains 50% of its damage as Lightning (×1.5 on its Hits), and that Lightning seeds the Shock that switches on Stormfire's ×1.25 Ignite. None of your builds use Power Charges, Empower or Shock."
+  },
+  "inCharacter": "Critics were right: the cooldown starts with the breath, so the Rage maths was worth ×1.00 and is gone. The quality line gives 5/6 against 4/6, ×1.25 on every trigger for free, and the Empower is ×1.5 on the breath's Hit at a rate f I will measure, not assume. The floor is 3,926 DPS; everything above it has a named test."
+ },
+ "run": {
+  "secs": 153,
+  "lookups": 13,
+  "cost": 0.9967503,
+  "agent": "claude"
+ }
+}

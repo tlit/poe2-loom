@@ -1,0 +1,578 @@
+{
+ "nodes": [
+  {
+   "id": "into-the-breach",
+   "label": "Into the Breach",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Chayula Remnant income; now also the source of Power Charge Remnants",
+   "detail": [
+    "First ascendancy node, kept from the player's path.",
+    "Powertread turns 20% of these Remnants into Power Charge Remnants."
+   ]
+  },
+  {
+   "id": "waking-dream",
+   "label": "Waking Dream",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: Unravelling requires it in 1.0 (line 759), so it costs a point",
+   "detail": [
+    "Not on the sheet's path.",
+    "Line 759: 'Unravelling now requires Waking Dream'.",
+    "Either it costs a point or Choice of Power moves."
+   ]
+  },
+  {
+   "id": "unravelling",
+   "label": "Unravelling",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Chaos into Ignite; counted only with Choice of Power (L19)",
+   "detail": [
+    "The player's own node, kept and not claimed as part of the module's gain.",
+    "Choice of Power guarantees Purple Flames."
+   ]
+  },
+  {
+   "id": "chayula-remnants",
+   "label": "Chayula Remnants",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Remnant pickups; with Powertread, 20% become Power Charge Remnants",
+   "detail": [
+    "Line 292: 20% chance for Remnants to be Power Charge Remnants 'instead'.",
+    "That means 20% fewer Purple Flames and Explosive Transmutation pickups (Defence Auditor)."
+   ]
+  },
+  {
+   "id": "powertread",
+   "label": "Powertread",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Boots: Power Charge Remnants (line 292) and Power Leylines (line 293)",
+   "detail": [
+    "15–20% movement speed, about 100 ES.",
+    "+1 maximum Power Charges is read from the pre-rework page; line 295 says existing items are not affected.",
+    "Costs about 70% resistance from rare boots, which raises the resistance target to about 325%."
+   ]
+  },
+  {
+   "id": "power-charge",
+   "label": "Power Charge",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Consumed on use to Empower Flame Breath; about 0.17/s at one per 6 s cycle",
+   "detail": [
+    "The sheet budgets 0.05/s, which assumes 20 s cycles.",
+    "Critics put it at about 0.17/s, which means about 0.83 Remnants collected per second on a lone boss."
+   ]
+  },
+  {
+   "id": "rage-source",
+   "label": "Rage source",
+   "type": "resource",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: nothing refills Rage; 'Cannot gain Rage while using this Skill'",
+   "detail": [
+    "The whole uptime gain needs Rage at the start of each breath.",
+    "Max Rage of 30 is memory rank.",
+    "With 0 Rage, both versions channel for 4 s and the gain is ×1.00."
+   ]
+  },
+  {
+   "id": "flame-breath",
+   "label": "Flame Breath",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "The only button: channel at −30% movement (line 957), 6 s cooldown",
+   "detail": [
+    "Ignites every tick and pops Repulsion; feeds Remnant blasts and Discharges.",
+    "Hit floor: 409 Fire, 4,122 hit DPS Empowered at a 150 weapon average.",
+    "The cooldown starts when channelling begins (0.4.0c history row)."
+   ],
+   "supports": [
+    "Blazing Critical",
+    "Stormfire",
+    "Knockback",
+    "Ignite III"
+   ]
+  },
+  {
+   "id": "empower",
+   "label": "Empower",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Page: consumes a Power Charge; +50% as Lightning, 50% less Rage per second",
+   "detail": [
+    "Read from Flame Breath's own page; tag SkillConsumesPowerChargesOnUse.",
+    "The ×1.17 uptime claim (9/15 against 14/20) assumes the cooldown follows the channel, which it does not."
+   ]
+  },
+  {
+   "id": "lightning-share",
+   "label": "50% gained as Lightning",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "×1.5 on the breath's Hits while Empowered; adds nothing to Ignite size",
+   "detail": [
+    "Only on Empowered breaths, not on every tick.",
+    "This is the gain the page guarantees, and the sheet undersells it."
+   ]
+  },
+  {
+   "id": "shock",
+   "label": "Shock",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Seeded by the Lightning share; boss Shock uptime unmeasured",
+   "detail": [
+    "Stormfire: Ignite on Shocked targets deals 25% of its Fire again as Lightning (line 1309).",
+    "Shock's own 'more damage taken' is memory rank."
+   ]
+  },
+  {
+   "id": "ignite",
+   "label": "Ignite",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "20%/s of the final Fire Hit; Blazing Critical and Stormfire are upside",
+   "detail": [
+    "Blazing Critical: 91% buff uptime at a 5% base crit (memory), about ×1.14.",
+    "Crit was mostly removed from the tree (line 809)."
+   ]
+  },
+  {
+   "id": "elemental-discharge",
+   "label": "Elemental Discharge",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Ignite consumer, but missing a socket: it is a support gem in 1.0 (line 1193)",
+   "detail": [
+    "Listed as a trigger skill with no host.",
+    "Flame Breath's four sockets are full, so either something leaves or Discharge is lost."
+   ]
+  },
+  {
+   "id": "payoff-triggers",
+   "label": "Repulsion, Remnant blasts, Discharges",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "The player's existing payoffs, sold as ×1.17 more triggers",
+   "detail": [
+    "The ×1.17 rests on the wrong cooldown model and on Rage that is never supplied.",
+    "The Lightning share's ×1.5 on Hits does reach Repulsion and Remnant damage."
+   ]
+  },
+  {
+   "id": "fireflower",
+   "label": "Fireflower",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "+10–15 Spirit; take 100 Fire per Ignite you inflict (30–35 Life a hit)",
+   "detail": [
+    "Divine it to the 15 roll for +5 Spirit.",
+    "The drain is given per Ignite, not per second (L13)."
+   ]
+  },
+  {
+   "id": "brass-dome",
+   "label": "The Brass Dome",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "About 3,000 Armour; −5 to −10% max resistance (line 496)",
+   "detail": [
+    "Mitigates about 6% of a 5,000 hit (formula memory rank)."
+   ]
+  },
+  {
+   "id": "res-rings",
+   "label": "Triple-resistance rings + Midnight Braid",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "About 210% from two rings plus 30–45% from the Braid (line 445)",
+   "detail": [
+    "Ring resistance tiers are memory rank.",
+    "Rare jewels fill the last 0–45%."
+   ]
+  },
+  {
+   "id": "life-pool",
+   "label": "Life pool",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "About 4,800 Life; largest Physical hit about 5,100; Life Flask is the only recovery",
+   "detail": [
+    "Largest Elemental hit about 14,800.",
+    "No Chaos resistance line (Returning Casual)."
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "into-the-breach",
+   "to": "chayula-remnants",
+   "kind": "enables",
+   "label": "Remnant income"
+  },
+  {
+   "from": "powertread",
+   "to": "chayula-remnants",
+   "kind": "converts",
+   "label": "20% to charges"
+  },
+  {
+   "from": "chayula-remnants",
+   "to": "power-charge",
+   "kind": "converts",
+   "label": "Power Charge Remnants"
+  },
+  {
+   "from": "power-charge",
+   "to": "empower",
+   "kind": "enables",
+   "label": "consumed per use"
+  },
+  {
+   "from": "rage-source",
+   "to": "empower",
+   "kind": "requires",
+   "label": "Rage to save"
+  },
+  {
+   "from": "empower",
+   "to": "flame-breath",
+   "kind": "scales",
+   "label": "half Rage cost"
+  },
+  {
+   "from": "empower",
+   "to": "lightning-share",
+   "kind": "enables",
+   "label": "50% as Lightning"
+  },
+  {
+   "from": "lightning-share",
+   "to": "shock",
+   "kind": "triggers",
+   "label": "Shock chance"
+  },
+  {
+   "from": "lightning-share",
+   "to": "ignite",
+   "kind": "conflicts",
+   "label": "no Ignite size"
+  },
+  {
+   "from": "lightning-share",
+   "to": "payoff-triggers",
+   "kind": "scales",
+   "label": "×1.5 on Hits"
+  },
+  {
+   "from": "flame-breath",
+   "to": "ignite",
+   "kind": "triggers",
+   "label": "every tick"
+  },
+  {
+   "from": "shock",
+   "to": "ignite",
+   "kind": "scales",
+   "label": "Stormfire +25%"
+  },
+  {
+   "from": "waking-dream",
+   "to": "unravelling",
+   "kind": "requires",
+   "label": "line 759"
+  },
+  {
+   "from": "unravelling",
+   "to": "ignite",
+   "kind": "scales",
+   "label": "Chaos into Ignite"
+  },
+  {
+   "from": "ignite",
+   "to": "elemental-discharge",
+   "kind": "enables",
+   "label": "Ignite consumed"
+  },
+  {
+   "from": "flame-breath",
+   "to": "payoff-triggers",
+   "kind": "triggers",
+   "label": "per-tick triggers"
+  },
+  {
+   "from": "elemental-discharge",
+   "to": "payoff-triggers",
+   "kind": "triggers",
+   "label": "Discharges"
+  },
+  {
+   "from": "ignite",
+   "to": "fireflower",
+   "kind": "triggers",
+   "label": "100 Fire self-hit"
+  },
+  {
+   "from": "fireflower",
+   "to": "life-pool",
+   "kind": "conflicts",
+   "label": "30–35 Life each"
+  },
+  {
+   "from": "brass-dome",
+   "to": "fireflower",
+   "kind": "conflicts",
+   "label": "max res cut"
+  },
+  {
+   "from": "brass-dome",
+   "to": "life-pool",
+   "kind": "sustains",
+   "label": "3,000 Armour"
+  },
+  {
+   "from": "powertread",
+   "to": "res-rings",
+   "kind": "conflicts",
+   "label": "−70% boot res"
+  },
+  {
+   "from": "res-rings",
+   "to": "life-pool",
+   "kind": "sustains",
+   "label": "resistances capped"
+  }
+ ],
+ "groups": [
+  {
+   "id": "ascendancy",
+   "label": "Ascendancy path",
+   "note": "",
+   "nodes": [
+    "into-the-breach",
+    "waking-dream",
+    "unravelling"
+   ]
+  },
+  {
+   "id": "charge-supply",
+   "label": "Charge supply",
+   "note": "",
+   "nodes": [
+    "powertread",
+    "chayula-remnants",
+    "power-charge",
+    "rage-source"
+   ]
+  },
+  {
+   "id": "breath-engine",
+   "label": "Breath engine",
+   "note": "",
+   "nodes": [
+    "flame-breath",
+    "empower",
+    "lightning-share",
+    "shock",
+    "ignite",
+    "elemental-discharge",
+    "payoff-triggers"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defences",
+   "note": "",
+   "nodes": [
+    "fireflower",
+    "brass-dome",
+    "res-rings",
+    "life-pool"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Cooldown starts with the channel",
+   "detail": "Flame Breath's page and its 0.4.0c row say the cooldown begins when channelling begins, so the 9/15 against 14/20 cycles do not exist and the ×1.17 headline is not derived. Without Rage income both versions settle at 4 s on and 2 s off (about 67%), as nearly every critic found.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Ailment Scholar",
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Defence Auditor",
+    "The Juiced Farmer",
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Hardcore Survivalist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "flame-breath",
+    "empower"
+   ]
+  },
+  {
+   "title": "No Rage source",
+   "detail": "The page says 'Cannot gain Rage while using this Skill', and nothing in the kit refills Rage, so halving Rage spend saves Rage the build never has. Critics wanted this as the headline gate, not a risk line, and the newcomers could not tell what Rage is or how to see it.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The Minion Conductor",
+    "The League-Start Guide Writer",
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The Returning Casual",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "rage-source",
+    "empower"
+   ]
+  },
+  {
+   "title": "Discharge has no socket",
+   "detail": "Elemental Discharge is a support gem in 1.0 (line 1193), but Flame Breath's four sockets are already full. The Pinnacle Bosser and the Minion Conductor note that the engine's Ignite consumer is unsocketed, and the two supports being replaced are never named.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The Minion Conductor",
+    "The Diablo Convert",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "elemental-discharge",
+    "flame-breath"
+   ]
+  },
+  {
+   "title": "Unravelling needs Waking Dream",
+   "detail": "Line 759 makes Waking Dream a prerequisite, so Into the Breach, then Unravelling, then Choice of Power cannot be taken in that order. The League-Start Guide Writer says it either costs a point or Choice of Power moves.",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The League-Start Guide Writer"
+   ],
+   "nodes": [
+    "waking-dream",
+    "unravelling"
+   ]
+  },
+  {
+   "title": "Powertread's cost is uncounted",
+   "detail": "It takes about 70% of boot resistance and turns 20% of Remnants away from Purple Flames, and its +1 maximum Power Charges comes from a pre-rework page (line 295). The charge rate is also about 0.17/s, not 0.05/s.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Defence Auditor",
+    "The Off-Meta Alchemist",
+    "The Minion Conductor",
+    "The Pinnacle Racer",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "powertread",
+    "chayula-remnants",
+    "power-charge"
+   ]
+  },
+  {
+   "title": "One slam from death",
+   "detail": "With 4,800 Life and Armour that mitigates about 6%, the largest Physical hit survived is about 5,100, and Life Flask is the only lone-boss recovery. The Fireflower drain is given per Ignite instead of Life per second (L13).",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Hardcore Survivalist",
+    "The Defence Auditor",
+    "The Pinnacle Bosser",
+    "The Pinnacle Racer",
+    "The Juiced Farmer",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "life-pool",
+    "fireflower",
+    "brass-dome"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Empower read off the page",
+   "detail": "Every critic credited the 'Consumes a Power Charge if possible to Empower the Skill' line, read from Flame Breath's own page with its 50% Lightning and 50% less Rage. The Trigger Architect called it a hook on the heartbeat that nobody had fed before.",
+   "value": "high",
+   "by": [
+    "The Ailment Scholar",
+    "The Pinnacle Bosser",
+    "The Trigger Architect",
+    "The Juiced Farmer",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "empower",
+    "flame-breath",
+    "power-charge"
+   ]
+  },
+  {
+   "title": "Remnants fuel the breath",
+   "detail": "Powertread line 292 turns the player's own Chayula Remnant income into Empower fuel, which makes a closed loop. The Attack Savant said nothing else in the round wires the player's pieces together this tightly, and The Off-Meta Alchemist called it a clever loop built entirely from read text.",
+   "value": "high",
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Juiced Farmer",
+    "The Resource Alchemist",
+    "The Minion Conductor"
+   ],
+   "nodes": [
+    "powertread",
+    "chayula-remnants",
+    "power-charge"
+   ]
+  },
+  {
+   "title": "Honest floor, upside gated",
+   "detail": "Critics praised the build for refusing to count Lightning in the Ignite and for keeping Blazing Critical, Stormfire and Shock out of the floor (L18). They also noted that the crit chance per second is worked out correctly as 1 − 0.95^48.",
+   "value": "medium",
+   "by": [
+    "The Ailment Scholar",
+    "The Attack Savant",
+    "The Minion Conductor",
+    "The League-Start Guide Writer",
+    "The Pinnacle Racer"
+   ],
+   "nodes": [
+    "lightning-share",
+    "shock",
+    "ignite"
+   ]
+  }
+ ]
+}

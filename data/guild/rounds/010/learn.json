@@ -1,0 +1,137 @@
+{
+ "summary": "Round 10 went wrong on one misread line. Flame Breath's cached page says its cooldown starts when channelling begins ('do not go on cooldown on finishing channel', history row 0.4.0c), and line 957 cut the cooldown from 10 s to 6 s rather than adding one. So the 9/15 against 14/20 uptime sums, the 6 s 'dead gap' and the 10 s grenade cycle were all wrong; with no Rage the real cycle is 4 s on, 2 s off. The best ideas were bolt-ons that feed the engine: Power Charge Empower from Powertread, Deflect-fired charms from Legacy of Elevore, and the breath as a Detonator. Each had an unpriced cost, though: no named Rage source, a shared charm-charge pool, an old Briskwrap line mixed into the 1.0 item, and Runic Ward or Unravelling's Ignite option given up without a price. Two builds replaced the engine outright and were capped, which confirms that the bar beats any round theme.",
+ "lessons": [
+  {
+   "text": "Before building any cycle, read the skill's cooldown timing from its own page: hidden stats such as 'do not go on cooldown on finishing channel', 'can be queued on cooldown' and the version-history rows. A cooldown that starts when the channel begins gives a cycle of max(cooldown, channel), not channel + cooldown. Read 'previously X' as the old value, so a shorter cooldown never becomes a new gap.",
+   "why": "Every critic marked the 9/15 against 14/20 uptime (crit-engineer), the 6 s bridge gap (minion-conductor) and the 10 s cloud cycle (defence-auditor) wrong. Flame Breath's 0.4.0c row says the cooldown starts on beginning channelling, and line 957 says 'previously 10 seconds'.",
+   "evidence": [
+    "010-crit-engineer",
+    "010-minion-conductor",
+    "010-defence-auditor",
+    "010-trigger-architect"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L3",
+   "text": "Every build must state its boss floor as damage per second on one timeline. Each pressed or channelled skill gets only its own seconds; every cooldown is placed from the moment the page says it starts, with every fuse, Detonation Time, reload and weapon swap; every per-target cap is applied; and effects that orbit or centre on you count only while the boss is within their radius. A module that skips the sheet still gives the damage of one trigger times its rate.",
+   "why": "Builds that dropped the floor on purpose (survivalist, trigger-architect) were asked by most critics what each extra Cast on Charm Use is worth. The defence auditor's weapon swaps were never put on its timeline.",
+   "evidence": [
+    "010-survivalist",
+    "010-trigger-architect",
+    "010-defence-auditor"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L20",
+   "text": "For every trigger, charge or resource a module depends on (Freeze, Electrocute, Shock chance, Rage, Power Charges), name the socketed gem, item or node that supplies it, with its rate per second on the real cycle, and read any 'cannot gain X while using this skill' line. If nothing supplies it, the payoff is worth zero and cannot be the headline.",
+   "why": "Crit-engineer's ×1.17 needed 30 Rage at the start of every breath, but the page says 'Cannot gain Rage while using this Skill' and no Rage source was named. Trigger-architect's Shock rested on an invented 10% chance per tick.",
+   "evidence": [
+    "010-crit-engineer",
+    "010-trigger-architect",
+    "010-farmer"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L4",
+   "text": "Before socketing a support, read its host rule ('Supports any Spell that Hits' does not fit an Attack) and its whole text against every mechanic the skill feeds. A support that says it 'cannot inflict' an ailment (Elemental Discharge, Elemental Focus, Elemental Conflux) switches off the Ignite, Shock or Freeze the build sells, so list it under the host it actually fits.",
+   "why": "Trigger-architect socketed Elemental Discharge, a Spell-only support that forbids Freeze, Shock and Ignite, on Flame Breath, which is an Attack. Several builds left Discharge's real host unnamed.",
+   "evidence": [
+    "010-trigger-architect",
+    "010-crit-engineer",
+    "010-survivalist"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L16",
+   "text": "When charm charges limit a trigger, count charges as well as events. A second event adds Cast on Charm Use fires only when it spends a charm whose charges the existing loop is not already using: a random or extra pick that lands on a Ruby takes Fireflower's charges. Give charges gained per second against charges spent per second for each charm.",
+   "why": "Most critics noted that Legacy of Elevore's random charm draws from the same 40-charge Ruby pool, so the claimed 0.18 extra uses per second is partly overflow.",
+   "evidence": [
+    "010-survivalist"
+   ],
+   "scope": "all"
+  },
+  {
+   "text": "For a reworked unique, take its 1.0 stats only from the rework block in the notes. Any old-page line the rework does not list is gone, so never combine old and new lines. When the block says existing items are not affected, state that the build needs a new 1.0 copy.",
+   "why": "Survivalist's recovery ledger leaned on Briskwrap's 40–60% Flask Life Recovery, which the line 213 rework does not have. Powertread's +1 maximum Power Charges was read from the pre-rework page despite line 295.",
+   "evidence": [
+    "010-survivalist",
+    "010-crit-engineer"
+   ],
+   "scope": "all"
+  },
+  {
+   "text": "Whenever a module displaces a piece of the player's engine (The Brass Dome's Runic Ward, Unravelling's Chaos-into-Ignite option, a Remnant share turned into charges, a support), price what is lost on the same sheet as what is gained. Keep the player's piece as the default and offer the swap as a day-one A/B test with a pass mark.",
+   "why": "Survivalist and trigger-architect dropped The Brass Dome and pricing only the max-res line. Trigger-architect swapped a ×1.6 Ignite option for an unread ×1.5. Powertread's 'instead' takes 20% of Remnants away. Critics called each of these unpriced.",
+   "evidence": [
+    "010-survivalist",
+    "010-trigger-architect",
+    "010-crit-engineer"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L19",
+   "text": "Check every ascendancy path against its 1.0 prerequisites (Unravelling requires Waking Dream, line 759) and the nodes that guarantee what it books (Purple stacks need Choice of Power). Count everything each taken node gives, and cite the exact line: line 760 is Unravelling's Freeze option, line 763 is Chayula's Gift.",
+   "why": "Crit-engineer skipped Waking Dream. Trigger-architect booked 6 Purple stacks with no Choice of Power on its path, and its line numbers were off by one.",
+   "evidence": [
+    "010-crit-engineer",
+    "010-trigger-architect",
+    "010-survivalist"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L25",
+   "text": "Keep the player's Flame Breath engine, its class and its supports in every build, whatever the round's theme. Pitch a module it feeds, on the player's own chassis and weapon (Flame Breath requires a Talisman), price any weapon-set swap it needs, and say in one line what it adds per second.",
+   "why": "Farmer (no Flame Breath) and defence-auditor (Pathfinder, with Flame Breath as an empty-socketed fuse) were capped at 4 by every critic, and both strong ideas lived only in their takeaways. Survivalist put Flame Breath on a Quarterstaff.",
+   "evidence": [
+    "010-farmer",
+    "010-defence-auditor",
+    "010-survivalist"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L9",
+   "text": "Every socket, Spirit reservation and required item must earn something the floor counts. Drop duration when a skill's limit or a short gap already binds before its duration does (Prolonged Duration I on a wall recast every cycle), drop supports whose value is unread, and drop buffs or minions worth zero on a boss. Fill the slot with a priced multiplier or the missing primer.",
+   "why": "Prolonged Duration I against a 2 s gap, Raging Spirits for 30 Spirit with unread damage, and Hypothermia and Concentrated Area left unpriced were all called dead sockets.",
+   "evidence": [
+    "010-minion-conductor",
+    "010-farmer"
+   ],
+   "scope": "all"
+  }
+ ],
+ "retire": [],
+ "personaNotes": {
+  "010-crit-engineer": "Sell Empower for what the page guarantees: 50% of the breath gained as Lightning, which seeds Shock for Stormfire. Count the uptime stretch only after you name a Rage source with its Rage per second in the 2 s gap.",
+  "010-defence-auditor": "The Detonator fuse was the round's best seed. Resubmit it on the Chayula Wyvern with the 6 s cycle, the weapon-swap cost and the −70% throw stated, and try a Cooldown Recovery support in place of Concentrated Area.",
+  "010-farmer": "The player's bar overrides the round theme. Bring the Freeze clock to the Wyvern instead, for example Unravelling's Freeze option (line 760) feeding Combat Frenzy, and price Freeze against a pinnacle threshold.",
+  "010-minion-conductor": "Rebuild the bridge for a 2 s gap: one Flame Wall per cycle and no Prolonged Duration I. Put the tests first: does casting it end Wyvern form, and does its weaker Ignite shrink the next Discharge?",
+  "010-survivalist": "Keep the Legacy of Elevore hook, but put the rune in a Talisman, use the 1.0 Briskwrap text and give a charge ledger for each charm. Find Deflection without unbolting The Brass Dome, or price the Ward you lose.",
+  "010-trigger-architect": "The −98% Energy read was excellent. Next time, check each support's host rule as carefully. Keep the Ignite option in Unravelling and take Shock from the Empower Lightning instead."
+ },
+ "newcomerConfusions": [
+  "Explain every resource the build depends on (Rage, Power Charges, Empower): what fills it, what it looks like on screen, and what happens when it is empty.",
+  "Define Deflect in one plain sentence: the hit partly misses and you take less of it.",
+  "Show the socket layout before and after, naming the supports that leave. Never write 'your two lowest-value supports' or 'the player's existing set'.",
+  "List each gem under its real host: Repulsion inside Blasphemy, and Elemental Discharge on the spell it supports, not as a separate pressed skill.",
+  "Say whether a weapon-set swap is a key press, and whether it or casting a human-form spell ends the Wyvern form.",
+  "When the headline part (skulls, Deflect charm casts) is booked at zero, say plainly what you are paying for and what it is expected to do."
+ ],
+ "playerTakeaways": [
+  "Flame Breath's cooldown starts when the breath starts (page, 0.4.0c). With no Rage your cycle is 4 s on and 2 s off, and any Rage you start a breath with is pure extra breath time. Look for a Rage source that works between breaths. (010-crit-engineer critiques)",
+  "Powertread (line 292) turns 20% of your Remnants into Power Charge Remnants. Flame Breath consumes one per use to Empower, gaining 50% of its damage as Lightning, which is a Shock source for Stormfire (25%, line 1309) without giving up Unravelling's Ignite option. It costs about 70% of boot resistance and 20% of normal Remnants; you need a new 1.0 copy. (010-crit-engineer)",
+  "Legacy of Elevore Rune (line 1366): Use a Random Charm when you Deflect a Hit. That is a charm event driven by boss swings. Socket it in the Talisman, and fill the extra charm slots with non-Ruby charms so random picks don't spend Fireflower's Ruby charges. (010-survivalist)",
+  "Flame Breath carries the Detonator tag, so it explodes Gas Grenade clouds for 735% (line 884). On your empty weapon set 2 that is roughly 478 DPS sustained at a 150-average crossbow. It is a tapped second button at −70%; test whether the explosion keeps the crossbow's damage after you swap back. (010-defence-auditor)",
+  "One Flame Wall in the 2 s gap gives a fresh player Ignite for Fireflower. Test first whether casting it breaks Wyvern form, and whether its small Ignite shrinks the next Discharge consume. (010-minion-conductor)",
+  "The Ruby Charm's +25% Fire Resistance is up while Fireflower fires, so gear fire resistance can sit about 25 below cap. (010-survivalist, 010-defence-auditor)",
+  "Enfolding Dawn (+100 Spirit, +10–20% all resistances, line 398) removes The Brass Dome's −5 to −10% max-res cut. Weigh it against what Runic Ward gives the Remnant engine before swapping. (010-trigger-architect)",
+  "Igniferis (line 253) recovers about twice your Life regeneration per second in bursts, which works on a lone boss and pays for the Fireflower self-hits. (010-minion-conductor)"
+ ],
+ "themeIdea": "Fuel ledgers: each persona bolts one module onto the player's Chayula Wyvern and must give, on the true 6 s Flame Breath cycle (4 s on, 2 s off with no Rage), the per-second supply of every resource it spends (Rage, Power Charges, charm charges, Spirit) and the price of any engine piece it displaces, with the default kept and an A/B day-one test."
+}

@@ -1,0 +1,548 @@
+{
+ "nodes": [
+  {
+   "id": "waking-dream",
+   "label": "Waking Dream",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Required by Unravelling in 1.0 (line 759)",
+   "detail": [
+    "First point on the Chayula path",
+    "Released: Version_1.0.0.txt line 759"
+   ]
+  },
+  {
+   "id": "unravelling",
+   "label": "Unravelling (Freeze option)",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Takes 'Your Chaos Damage also contributes to Freeze Buildup' (line 760)",
+   "detail": [
+    "1.0 multi-choice node, lines 759–762",
+    "Taking only one option is inferred from 'multi-choice' (speculative)",
+    "Swapped in for the player's Ignite option on line 761"
+   ]
+  },
+  {
+   "id": "ignite-option",
+   "label": "Unravelling (Ignite option)",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Chaos into Flammability and Ignite Magnitude (line 761), given up",
+   "detail": [
+    "The player's own pick",
+    "Feeds the Ignite that Elemental Discharge consumes",
+    "The build prices the loss at about 0; critics say it is a real loss"
+   ]
+  },
+  {
+   "id": "choice-of-power",
+   "label": "Choice of Power",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Guarantees the Purple Flames stacks that the Freeze option reads",
+   "detail": [
+    "Unchanged from the player's path"
+   ]
+  },
+  {
+   "id": "purple-flames",
+   "label": "Purple Flames",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Adds extra Chaos to each breath tick, the only Freeze source",
+   "detail": [
+    "The size of the Chaos share against rare Freeze thresholds is unread"
+   ]
+  },
+  {
+   "id": "flame-breath",
+   "label": "Flame Breath",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "The one button: channelled, usable while moving, 6 s cooldown",
+   "detail": [
+    "30% movement penalty (line 957)",
+    "Costs 157 Mana per use ÷ 6 s = 26.2 Mana/s",
+    "3 s minimum channel, first 4 s free of Rage (cached page)"
+   ],
+   "supports": [
+    "Xoph's Pyre",
+    "Elemental Armament II",
+    "Burgeon II",
+    "Elemental Penetration",
+    "Concentrated Area"
+   ]
+  },
+  {
+   "id": "blasphemy",
+   "label": "Blasphemy",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Carries the Repulsion curse across the pack",
+   "detail": [
+    "Unchanged from the player's build"
+   ],
+   "supports": [
+    "Repulsion"
+   ]
+  },
+  {
+   "id": "repulsion-wave",
+   "label": "Repulsion Wave",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "About 326 base Physical per pop, 0.4 pops/s per target, 10/s pack cap",
+   "detail": [
+    "1,000 ms block after a pop plus a 1.5 s curse delay",
+    "0.5 s cooldown × 5 uses",
+    "About 130 base Physical/s on a lone boss"
+   ]
+  },
+  {
+   "id": "knockback-missing",
+   "label": "Knockback",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: no Knockback support for Empire's Grasp to reverse",
+   "detail": [
+    "Dropped from the Flame Breath sockets",
+    "Concentrated Area also shrinks the breath that does the pulling"
+   ]
+  },
+  {
+   "id": "empires-grasp",
+   "label": "Empire's Grasp",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Turns knockback into a pull, dragging packs into the middle",
+   "detail": [
+    "Needs a knockback source to reverse"
+   ]
+  },
+  {
+   "id": "freeze-buildup",
+   "label": "Freeze Buildup",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Built only by the Chaos share of each tick; no rate given",
+   "detail": [
+    "Threshold against juiced rares unread",
+    "Boss Freeze is not priced"
+   ]
+  },
+  {
+   "id": "frozen-pack",
+   "label": "Frozen kill zone",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Pulled packs Frozen inside the Repulsion and Transmutation radius",
+   "detail": [
+    "Pays off in maps only: ×1.00 on a boss",
+    "Remnant drops from shattered kills are unread"
+   ]
+  },
+  {
+   "id": "explosive-transmutation",
+   "label": "Explosive Transmutation",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Pops in the kill zone; Elemental Discharge consumes the Ignite",
+   "detail": [
+    "Discharge payout follows Ignite Magnitude"
+   ],
+   "supports": [
+    "Elemental Discharge"
+   ]
+  },
+  {
+   "id": "fireflower",
+   "label": "Fireflower",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Self-ignite loop with Ruby Charms and Cast on Charm Use",
+   "detail": [
+    "Kept: The Pandemonius was rejected so the loop stays"
+   ]
+  },
+  {
+   "id": "chayulas-gift",
+   "label": "Chayula's Gift",
+   "type": "defence",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "20% of Physical Damage taken as Chaos (line 763)",
+   "detail": [
+    "The build's Physical layer"
+   ]
+  },
+  {
+   "id": "brass-dome",
+   "label": "The Brass Dome",
+   "type": "defence",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Armour, but −10 to −5% max Elemental res (line 496)",
+   "detail": [
+    "Caps resistances at 65–70%, not 75%"
+   ]
+  },
+  {
+   "id": "thawing-charm",
+   "label": "Thawing Charm",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Freeze immunity in the Rune of Liberation charm slot",
+   "detail": [
+    "Cached page: Grants Immunity to Freeze, 40 charges",
+    "Answers the player being Frozen, not the module"
+   ]
+  },
+  {
+   "id": "boss-floor-missing",
+   "label": "Boss DPS floor",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: no whole-build boss DPS, only Repulsion's 130 base/s",
+   "detail": [
+    "Breath Hit, Ignite and Discharge are not on the timeline"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "waking-dream",
+   "to": "unravelling",
+   "kind": "requires",
+   "label": "prerequisite"
+  },
+  {
+   "from": "unravelling",
+   "to": "ignite-option",
+   "kind": "conflicts",
+   "label": "one option only"
+  },
+  {
+   "from": "choice-of-power",
+   "to": "purple-flames",
+   "kind": "enables",
+   "label": "guarantees stacks"
+  },
+  {
+   "from": "purple-flames",
+   "to": "flame-breath",
+   "kind": "scales",
+   "label": "extra Chaos"
+  },
+  {
+   "from": "flame-breath",
+   "to": "freeze-buildup",
+   "kind": "converts",
+   "label": "Chaos share"
+  },
+  {
+   "from": "unravelling",
+   "to": "freeze-buildup",
+   "kind": "enables",
+   "label": "Chaos builds Freeze"
+  },
+  {
+   "from": "flame-breath",
+   "to": "repulsion-wave",
+   "kind": "triggers",
+   "label": "hits pop curse"
+  },
+  {
+   "from": "blasphemy",
+   "to": "repulsion-wave",
+   "kind": "enables",
+   "label": "curses pack"
+  },
+  {
+   "from": "knockback-missing",
+   "to": "empires-grasp",
+   "kind": "enables",
+   "label": "knockback to reverse"
+  },
+  {
+   "from": "empires-grasp",
+   "to": "frozen-pack",
+   "kind": "enables",
+   "label": "pulls pack in"
+  },
+  {
+   "from": "freeze-buildup",
+   "to": "frozen-pack",
+   "kind": "enables",
+   "label": "locks pack"
+  },
+  {
+   "from": "repulsion-wave",
+   "to": "frozen-pack",
+   "kind": "scales",
+   "label": "pops held pack"
+  },
+  {
+   "from": "explosive-transmutation",
+   "to": "frozen-pack",
+   "kind": "scales",
+   "label": "pops held pack"
+  },
+  {
+   "from": "flame-breath",
+   "to": "fireflower",
+   "kind": "triggers",
+   "label": "self-ignite"
+  },
+  {
+   "from": "ignite-option",
+   "to": "explosive-transmutation",
+   "kind": "scales",
+   "label": "Discharge magnitude"
+  },
+  {
+   "from": "repulsion-wave",
+   "to": "boss-floor-missing",
+   "kind": "scales",
+   "label": "130 base/s"
+  },
+  {
+   "from": "flame-breath",
+   "to": "boss-floor-missing",
+   "kind": "scales",
+   "label": "uncounted"
+  },
+  {
+   "from": "brass-dome",
+   "to": "chayulas-gift",
+   "kind": "scales",
+   "label": "Armour layer"
+  }
+ ],
+ "groups": [
+  {
+   "id": "ascendancy",
+   "label": "Ascendancy choice",
+   "note": "",
+   "nodes": [
+    "waking-dream",
+    "unravelling",
+    "ignite-option",
+    "choice-of-power"
+   ]
+  },
+  {
+   "id": "engine",
+   "label": "The player's engine",
+   "note": "",
+   "nodes": [
+    "flame-breath",
+    "purple-flames",
+    "blasphemy",
+    "repulsion-wave",
+    "explosive-transmutation",
+    "fireflower"
+   ]
+  },
+  {
+   "id": "freeze-module",
+   "label": "Pull and Freeze",
+   "note": "",
+   "nodes": [
+    "knockback-missing",
+    "empires-grasp",
+    "freeze-buildup",
+    "frozen-pack"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defences",
+   "note": "",
+   "nodes": [
+    "chayulas-gift",
+    "brass-dome",
+    "thawing-charm"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Ignite option is not free",
+   "detail": "Elemental Discharge on Explosive Transmutation consumes the Ignite and scales with its magnitude, so giving up line 761 costs real boss damage (about ×1.6 on the Ignite by other builds' reading), not 'about 0'. Every critic raised this, and the Ailment Scholar, Off-Meta Alchemist, Pinnacle Bosser, Crit Engineer, League-Start Guide Writer, Minion Conductor, Hardcore Survivalist and Trigger Architect fact-checked it as wrong.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Ailment Scholar",
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Pinnacle Bosser",
+    "The Crit Engineer",
+    "The Defence Auditor",
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The League-Start Guide Writer",
+    "The Minion Conductor",
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Returning Casual",
+    "The Hardcore Survivalist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "ignite-option",
+    "unravelling",
+    "explosive-transmutation"
+   ]
+  },
+  {
+   "title": "No pull without Knockback",
+   "detail": "Flame Breath's sockets have no Knockback, so Empire's Grasp may have nothing to reverse and the pulled-pack premise falls over. The Off-Meta Alchemist, Minion Conductor, Pinnacle Racer and Hardcore Survivalist raised it, and the Ailment Scholar adds that Concentrated Area shrinks the breath doing the pulling.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Minion Conductor",
+    "The Pinnacle Racer",
+    "The Hardcore Survivalist",
+    "The Ailment Scholar"
+   ],
+   "nodes": [
+    "knockback-missing",
+    "empires-grasp"
+   ]
+  },
+  {
+   "title": "Worth ×1.00 on a boss",
+   "detail": "By its own sheet the module adds nothing to boss kills, and the only 'floor' is Repulsion's 130 base Physical/s with no breath, Ignite or Discharge DPS on the timeline. The Pinnacle Bosser, Crit Engineer, Hardcore Survivalist, League-Start Guide Writer, Off-Meta Alchemist and Fresh Exile all flagged it.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The Crit Engineer",
+    "The Hardcore Survivalist",
+    "The League-Start Guide Writer",
+    "The Off-Meta Alchemist",
+    "Fresh Exile",
+    "The Pinnacle Racer"
+   ],
+   "nodes": [
+    "boss-floor-missing",
+    "frozen-pack"
+   ]
+  },
+  {
+   "title": "Freeze maths never done",
+   "detail": "No Freeze buildup per second is given for the Chaos share of a roughly 400 tick against juiced rare thresholds, so the build may freeze only white packs that die to the pops anyway. The Ailment Scholar, Diablo Convert, Resource Alchemist, Pinnacle Racer and Trigger Architect raised it.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Diablo Convert",
+    "The Resource Alchemist",
+    "The Pinnacle Racer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "freeze-buildup",
+    "purple-flames"
+   ]
+  },
+  {
+   "title": "75% resistances impossible",
+   "detail": "The Brass Dome rolls −10 to −5% maximum Elemental resistances (line 496), so the cap is 65–70% and every Elemental figure is optimistic. The Crit Engineer and the Hardcore Survivalist fact-checked it.",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The Crit Engineer",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "brass-dome"
+   ]
+  },
+  {
+   "title": "Channel length is on page",
+   "detail": "The cached page gives a 3 s minimum channel and 4 Rage-free seconds, so 'base channel unread and Rage-limited' is wrong. The Minion Conductor fact-checked it, and the Crit Engineer and Trigger Architect add that per-use versus per-second Mana should be marked.",
+   "severity": "low",
+   "factcheck": true,
+   "by": [
+    "The Minion Conductor",
+    "The Crit Engineer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "flame-breath"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Best Repulsion maths",
+   "detail": "Nearly every critic singled out the per-target loop (1,000 ms block plus 1.5 s delay = 0.4 pops/s) kept apart from the 10/s pack cap. The League-Start Guide Writer and Resource Alchemist said every build should borrow it.",
+   "value": "high",
+   "by": [
+    "The Ailment Scholar",
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The League-Start Guide Writer",
+    "The Crit Engineer",
+    "The Trigger Architect",
+    "The Minion Conductor"
+   ],
+   "nodes": [
+    "repulsion-wave",
+    "blasphemy"
+   ]
+  },
+  {
+   "title": "One click, easy revert",
+   "detail": "The Off-Meta Alchemist, Fresh Exile, Returning Casual and Defence Auditor liked that it is one ascendancy choice with no new gear or button, a five-map A/B with a pass mark, and a click back if it fails. Freeze is also new to the player.",
+   "value": "high",
+   "by": [
+    "The Off-Meta Alchemist",
+    "Fresh Exile",
+    "The Returning Casual",
+    "The Defence Auditor",
+    "The Diablo Convert",
+    "The Attack Savant"
+   ],
+   "nodes": [
+    "unravelling",
+    "waking-dream"
+   ]
+  },
+  {
+   "title": "Real Physical layer, Mana read",
+   "detail": "The Defence Auditor, Ailment Scholar and Hardcore Survivalist praised Chayula's Gift (line 763) as the round's only real Physical layer. The Resource Alchemist and Attack Savant noted the correct 157 ÷ 6 s Mana budget.",
+   "value": "medium",
+   "by": [
+    "The Defence Auditor",
+    "The Ailment Scholar",
+    "The Hardcore Survivalist",
+    "The Resource Alchemist",
+    "The Attack Savant"
+   ],
+   "nodes": [
+    "chayulas-gift",
+    "flame-breath"
+   ]
+  }
+ ]
+}

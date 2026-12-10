@@ -1,0 +1,246 @@
+{
+ "round": 11,
+ "persona": "trigger-architect",
+ "personaName": "The Trigger Architect",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "011-crit-engineer",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "The quality find is the best free gain this round. Flame_Breath.txt line 43, 'Rage cost is ignored for an additional (0—1) second', on a cycle of max(6 s, breath) gives 5/6 against 4/6. That is ×1.25 on every per-tick trigger for one Gemcutter's Prism, with no slot used, and the arithmetic is right.",
+    "The Rage question is settled honestly. Line 26 says 'Cannot gain Rage while using this Skill' and no Rage source is named, so the 50% Rage saving from Empower is priced at ×1.00 and dropped (L20 applied properly).",
+    "Empower's charge demand is turned into a rate: 1 charge per 6 s is 0.167 charges/s, which needs 0.83 Remnants/s from Powertread alone. There is a pass mark (f ≥ 0.5) and the ×0.8 Remnant split is priced on the same sheet (L29).",
+    "Powertread is read only from the rework block. The +1 maximum Power Charges is removed and a new copy is required (L28)."
+   ],
+   "criticisms": [
+    "The ×1.25 assumes the 6 s cooldown binds. If the player's Khatal's Rejuvenation stacks (the minion-conductor build books 40% cooldown recovery from the board) cut it to about 4.3 s, the cycle is breath-bound. Quality then lifts duty from 4/4.3 (0.93) to 5/5 (1.0), which is ×1.075, not ×1.25. The build never says whether Khatal's is in the player's kit.",
+    "Stormfire's ×1.25 rests on Shock, and nothing gives Shock chance except the Empowered Lightning share, which itself depends on f. On un-Empowered breaths the socket earns zero. Taking Steadfast II out for a socket worth f × (Shock uptime) × 0.25 on Ignite is a bet that has not been priced.",
+    "Line 20 says Empower 'consumes a Power Charge if possible'. A charge picked up mid-breath waits for the next breath, but whatever charge is held when the breath starts is spent, so the bank never builds above one breath's worth unless Leylines pay more than 0.167/s. The 'Power Charge' keyword (more maximum charges) is therefore worth less than claimed.",
+    "The floor still uses an assumed +150% increased and a 1.2 base attack speed (memory rank). That is acceptable, but Ignite and Remnant-blast damage, which the player says are the real damage, are outside the floor. The ×1.25 applies to the trigger layer, which this sheet does not count.",
+    "Defences: the largest Physical hit is about 5,100 and Runic Ward is left off. That is the weakest column in the round, and Chayula's Gift is only mentioned."
+   ],
+   "suggestions": [
+    "Unravelling's line 762 option, 'Your Chaos Damage also contributes to Shock Chance', is a Shock primer that does not need f. Run it as an A/B against line 761 with Stormfire: if Shock uptime with Stormfire beats Chaos-into-Ignite's Ignite share, keep it. Price the loss of line 761 on the same sheet (L29).",
+    "State whether Khatal's Rejuvenation is in the player's Flame Breath setup. If it is, give the quality gain as ×1.075 and pitch the 5 s breath as 'never off cooldown' rather than ×1.25.",
+    "Keep Steadfast II as the default and put Stormfire in only once the day-one Shock test shows at least 40% uptime. This is the same pass mark the build already names, with the default turned round."
+   ],
+   "factcheck": [
+    {
+     "claim": "Quality: Rage cost ignored for an additional 0–1 s",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt line 43, word for word. The cooldown starts at channel start (0.4.0c row, line 110), so 5/6 against 4/6 holds when the 6 s cooldown binds."
+    },
+    {
+     "claim": "Empower consumes a Power Charge and gains 50% as Lightning",
+     "verdict": "ok",
+     "note": "Line 20 says 'Consumes a Power Charge if possible to Empower'; line 28 gives 'Gains 50% of'; tags include SkillConsumesPowerChargesOnUse (line 99)."
+    },
+    {
+     "claim": "Powertread: 20% Power Charge Remnants instead, Power Leylines, old copies unaffected",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt lines 291–295. Line 294 also removes the crit-per-charge line. No +1 maximum charges is listed, so dropping it was correct."
+    }
+   ],
+   "comment": "One input, fanned out three ways, and the first branch (quality, ×1.25 at 0 cost) is real. The Empower branch fires at 0.167/s only if Remnants deliver 0.83/s. Stormfire is a third-order dependency, so default it off until the Shock meter proves it."
+  },
+  {
+   "build": "011-defence-auditor",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "The rate is read properly. The Gas Grenade cooldown of 3 s × (1 + 100% from Mortar Cannon line 41) is a 0.667/s charge clock, against a fire rate of 1.6 × 0.75 × 0.5 = 0.6/s. min() binds at 0.6, and Cooldown Recovery II is correctly rejected as a dead socket (L9).",
+    "The fuse is real. Flame Breath carries the Detonator tag (Flame_Breath.txt line 11), and Gas_Grenade.txt line 21 says 'Burning effects or Detonator skills will cause the cloud to explode'. This is a genuine link between two triggers.",
+    "The movement breach on the deploy is stated plainly as a breach (about 0.35 s per 12 s) instead of being called a pass. The engine is left whole, and the module's whole Life bill is priced at ≤ 18/s."
+   ],
+   "criticisms": [
+    "The payoff is small. 430 DPS at a 150 average is about +11% on the crit-engineer's own 3,926 floor for the same chassis, and it costs a weapon set, two swap presses plus a deploy every 12 s, and about 7 Mana/s of deficit.",
+    "The cloud's own damage is lost and not priced. Gas Grenade's cloud deals 232–779% (page line 98), more than the 735% explosion. Every cloud the breath detonates within its first second or two gives up that cloud damage. 'Explode at once' during the breath may make the fuse a net loss against letting the clouds sit; that trade-off needs a number.",
+    "The module dies at day-one test 1. Whether a totem placed from set 2 keeps firing and keeps the crossbow's damage after you swap back is unread, and so is whether a weapon swap ends Wyvern form. Two stacked unknowns guard the whole module, so the expected value is well below 430.",
+    "The Ignite claim ('lifts the boss's Ignite above the breath's') contradicts the engine. Flame Breath's Ignites compound (page), so a 717 hit's single Ignite does not replace them. The +143/s line should come out."
+   ],
+   "suggestions": [
+    "Price two modes: detonate on breath against let the clouds tick (cloud 779% × 0.5 over its lifetime) and breathe only after they expire. Pick the default from the numbers.",
+    "If test 1 fails, the same fuse idea works with a Talisman-legal Fire ground effect. Flame Breath already lays burning ground (CreatesGroundEffect), so look for any Detonator payoff that does not need a weapon swap.",
+    "Drop the Ignite-lift claim and put the cloud's Poison (Chaos) into Unravelling's Chaos-into-Ignite line if it applies. That is a read link to the player's own option."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flame Breath carries the Detonator tag and detonates Gas Grenade clouds",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt line 11 lists Detonator; Gas_Grenade.txt line 21 says Detonator skills explode the cloud."
+    },
+    {
+     "claim": "Mortar Cannon: 100% increased grenade CDR, 50% less attack speed, 50% less damage, requires Crossbows",
+     "verdict": "ok",
+     "note": "Mortar_Cannon.txt lines 19, 41–43. The 1.0 changes are at line 888 (12 s, 50% less cost and Mana) and the CDR bug fix is at line 1637."
+    },
+    {
+     "claim": "Explosion converts 100% Physical to Fire",
+     "verdict": "ok",
+     "note": "Gas_Grenade.txt line 76: 'Converts 100% of Physical damage to Fire damage'."
+    }
+   ],
+   "comment": "The wiring is clean: the breath is the detonator, and 0.6 grenades/s is the binding rate. But a machine that adds 11% through two unproven swap behaviours, and throws away a 779% cloud to trigger a 735% blast, needs its own loop priced before I'd build it."
+  },
+  {
+   "build": "011-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "Unravelling line 760 is a real 1.0 option, cited correctly, with Waking Dream checked (line 759). It turns the player's pull into a hold with one ascendancy click.",
+    "There is an honest A/B with a pass mark and a revert path, and the boss value is stated as ×1.00 instead of being inflated.",
+    "Repulsion's per-target loop (1 s block plus 1.5 s delay = 0.4 pops/s on a lone boss) is a useful rate that other builds left unread."
+   ],
+   "criticisms": [
+    "The L29 price is wrong. 'Ignite Magnitude scales nothing counted' ignores Elemental Discharge on Explosive Transmutation, which consumes the Ignite and scales with its magnitude, and the player's Chaos-folded-into-Ignite is one of their own pieces. On a boss the swap is a net loss: it removes the line 761 share of Ignite damage and gives ×1.00 back. That loss needs a number.",
+    "The Freeze gain depends on 'the Chaos share of a tick' against map-monster Freeze thresholds, and that share is unread. Pulled packs in juiced Breach often die to the Repulsion and Transmutation pops before Freeze matters, so the value may be near zero where it is meant to pay.",
+    "The cycle is thin. 'Base channel length unread and Rage-limited' contradicts the page: line 25 gives 4 Rage-free seconds and line 26 forbids Rage gain. The Mana cost is read as 157 per use; the page format ('Mana 6 Rage per second') does not settle per use against per second, and that should be marked.",
+    "Freezing enemies may make them shatter, which can cut corpse- and kill-dependent effects. That is flagged, but the Remnant drops on frozen kills are the farmer's actual income, and they go untested until maps."
+   ],
+   "suggestions": [
+    "Price line 761's Ignite share against a Discharge consume (Discharge damage with and without Unravelling's Ignite option, on a dummy) and make the pass mark map-only, with a boss-day swap back. Unravelling allows ascendancy respecs, so say what a swap costs.",
+    "Look at line 762 (Chaos contributes to Shock Chance) as a third option. Shock raises damage taken, so it pays on bosses where Freeze does not.",
+    "Add 'Freeze Buildup' only once the test passes; until then keep the tree on Ignite."
+   ],
+   "factcheck": [
+    {
+     "claim": "Unravelling is multi-choice with a Freeze Buildup option, and requires Waking Dream",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt lines 759–762: four options, including Freeze (760), Ignite (761) and Shock (762)."
+    },
+    {
+     "claim": "Ignite Magnitude scales nothing counted, so the swap costs about 0",
+     "verdict": "wrong",
+     "note": "The player's engine consumes the Ignite with Elemental Discharge, whose damage follows Ignite magnitude, and Chaos-into-Ignite is on the alreadyHas list. The cost is real and unpriced."
+    },
+    {
+     "claim": "Flame Breath costs 157 Mana per use at gem 20",
+     "verdict": "unverified",
+     "note": "Flame_Breath.txt line 14 reads 'Cost: (88—157) Mana 6 Rage per second'. Whether the Mana is per use or per second is not clear from the line."
+    }
+   ],
+   "comment": "A hold is a nice second output from the same pull, but you have priced the input you give up at zero when it feeds the Discharge. On a boss this loop gives ×1.00 for a minus."
+  },
+  {
+   "build": "011-minion-conductor",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "This is the most honest revision this round. It withdraws the 6 s gap premise, rebuilds the cycle as max(6 ÷ 1.4, 4.0) = 4.3 s, and prices the wall's cost at about 360 DPS of breath time.",
+    "Skull damage is booked at zero because the page says 'base deal no damage', and there is an 8% time-to-kill pass mark with a drop rule. That is L18 done right.",
+    "Fireflower is restored over Igniferis, the player's socket groups are listed in full, and Elemental Discharge is named on its real host with the reason it cannot go on Flame Wall."
+   ],
+   "criticisms": [
+    "The module's expected value is negative until proven otherwise. It costs a measured 360 DPS for an unmeasured skull output with 1.08 skulls up on average, and the build itself admits a wall with a length rather than a radius may summon only one.",
+    "Casting a Spell in Wyvern form is a shapeshift question with no reading behind it. If the cast exits the form, add the re-shift to every wall and the 0.71 s cost grows.",
+    "The Fireflower '+1–4 to Level of all Fire Skills' applying to Raging Spirits needs the gem's Fire tag to be read; it is asserted, not cited. Without it the skulls get nothing from the amulet.",
+    "Elemental Discharge consuming the wall's weak Ignite instead of the breath's compounded one is a real way for the module to cut the player's own damage, and the press rule ('wall only after a Discharge') adds attention to an otherwise one-button loop."
+   ],
+   "suggestions": [
+    "Run the skull test while levelling (walls every 2–3 s, as the build says) and publish a skull DPS figure before Flame Breath comes in. If one skull's DPS × 1.08 is under 360, the build is the player's own.",
+    "Read Raging Spirits' tags for Fire before booking Fireflower's levels; if it is not Fire, the Spirit budget stands with no damage behind it.",
+    "If the test fails, put the 30 Spirit into something the floor reads: for example, supports on Into the Breach to lift Remnant output."
+   ],
+   "factcheck": [
+    {
+     "claim": "Raging Spirits: Fire Spells you use yourself; one Spirit per 1.5 m of radius; base deal no damage",
+     "verdict": "ok",
+     "note": "Raging_Spirits.txt lines 18, 21 and 25."
+    },
+    {
+     "claim": "Flame Breath's 1.0 cooldown is 6 s (previously 10 s) and starts when channelling begins",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt line 957; Flame_Breath.txt line 110 (0.4.0c)."
+    },
+    {
+     "claim": "Khatal's Rejuvenation gives 40% cooldown recovery at 8 stacks",
+     "verdict": "unverified",
+     "note": "The cached Khatal's Rejuvenation page shows a support for skills that generate Remnants and grants the buff on pickup. The 5% per stack figure came from the board, not from a line I read."
+    }
+   ],
+   "comment": "A clean cost sheet, 360 DPS out, and on the income side a skull with 'base deal no damage'. I'll believe the machine when the test gives me the skulls' DPS."
+  },
+  {
+   "build": "011-survivalist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 4,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "This is the right currency at last: charges, not events. Thawing gives 40 × 2 × 1.3 = 104 Energy and Amethyst gives 78 per pick. Ruby picks are counted as overflow at zero, which is L16 applied properly.",
+    "The idle-charge observation is a genuine new loop. Two charms that never meet their conditions on a boss are turned into Cast on Charm Use Energy, with refill ceilings of one Thawing per 7.4 s and one Amethyst per 5.6 s.",
+    "The Brass Dome is kept and Briskwrap's swap is priced and rejected (L29, L28), and Freeze cover is priced at about 66% instead of hand-waved."
+   ],
+   "criticisms": [
+    "Snap is itself an Ignite consumer ('Consume the elemental energy from a Frozen, Shocked or Ignited enemy'). Each payload cast now competes with Explosive Transmutation's Elemental Discharge for the same boss Ignite (L14). Neither the share each one takes nor the press order is given, so up to ×2 Snap casts may partly come out of the Discharge line.",
+    "The saturation case (+100%) rests on Fireflower's 'Take 100 Fire Damage' counting as a Hit that can be deflected. As worded on the amulet, it may be damage taken rather than a Hit, so the realistic case is +29% from boss swings at a memory-rank 35% Deflect chance with no Evasion source on the Dome.",
+    "No floor: the module multiplies Snap's line, but Snap's own numbers are unread, so ×1.29 is a multiplier on an unknown. L3 is broken on purpose, and the cost is that critics cannot rank it.",
+    "Whether The Hollow Mask can take an augment socket is memory rank, and the whole module depends on it."
+   ],
+   "suggestions": [
+    "Read Snap's page and give its per-cast damage, then a press-order rule between Snap and Explosive Transmutation's Discharge (for example, which consumer is worth more per Ignite).",
+    "Day-one test order: (1) socket the rune into The Hollow Mask, (2) stand in front of a dummy and watch for an Amethyst flash with no Chaos Hit. If there is no flash in 60 s, the self-hit is not deflectable, so book +29% and decide whether the Evasion investment is worth it.",
+    "If Deflect stays low, consider a 'Charm Charges gained' line plus a third non-Ruby charm to raise the ceiling instead of the rate."
+   ],
+   "factcheck": [
+    {
+     "claim": "Cast on Charm Use gains 2 Energy per Charge used; maximum Energy is 10 per 0.1 s of base cast time",
+     "verdict": "ok",
+     "note": "Cast_on_Charm_Use.txt lines 16 and 25."
+    },
+    {
+     "claim": "Legacy of Elevore: Use a Random Charm when you Deflect a Hit; helmet augment socket",
+     "verdict": "ok",
+     "note": "Line 1366 replaces the old charge-regeneration text. The cached page (line 12, 18) still shows the old effect, but says it goes into a Helmet's Augment Socket."
+    },
+    {
+     "claim": "Fireflower's self-hits can be deflected",
+     "verdict": "unverified",
+     "note": "No line read either way. The amulet's wording 'Take 100 Fire Damage' suggests damage taken rather than a Hit; it is the test that decides +29% against +100%."
+    }
+   ],
+   "comment": "You found 180 Energy sitting idle at full charge, and the rune spends it at 0.09 picks/s. But Snap and the Discharge now eat the same Ignite, so give me the press order before I count the second output as new."
+  }
+ ],
+ "run": {
+  "secs": 126,
+  "lookups": 8,
+  "cost": 0.9811811,
+  "agent": "claude"
+ }
+}

@@ -1,0 +1,251 @@
+{
+ "id": "011-defence-auditor",
+ "round": 11,
+ "persona": "defence-auditor",
+ "personaName": "The Defence Auditor",
+ "kind": "streamer",
+ "revisedFrom": "Firedamp: Breath-Fused Gas Grenade Pathfinder",
+ "build": {
+  "title": "Firedamp Mortar: Gas Clouds for the Chayula Wyvern",
+  "pitch": "The player's Chayula Wyvern engine runs exactly as it does today, but weapon set 2 now holds a crossbow with a Mortar Cannon that lobs Gas Grenades at the boss on its own. Flame Breath carries the Detonator tag, so every breath sets off whatever clouds have built up as 735% Fire blasts. This build answers the last round's criticisms: the engine is kept whole, the grenade is never thrown by hand, and there is one deploy every 12 s instead of 3.3 throws every 10 s.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula, the player's own path unchanged: Into the Breach, Purple Flames of Chayula, Choice of Power, Abundant Remnants, Harmonic Remnants, Waking Dream, then Unravelling (Chaos into Ignite option, line 761). Chayula's Gift (line 763) is offered as an A/B test, not taken by default.",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Into the Breach",
+    "why": "The player's Remnant income, unchanged. It is Persistent, so it reserves Spirit (L15)."
+   },
+   {
+    "order": 2,
+    "node": "Purple Flames of Chayula",
+    "why": "The player's Purple stacks of extra Chaos damage, unchanged."
+   },
+   {
+    "order": 3,
+    "node": "Choice of Power",
+    "why": "Guarantees the Purple stacks that node 2 counts on (L19)."
+   },
+   {
+    "order": 4,
+    "node": "Abundant Remnants",
+    "why": "More Remnants for Explosive Transmutation and Mana Remnants, unchanged."
+   },
+   {
+    "order": 5,
+    "node": "Harmonic Remnants",
+    "why": "Unchanged."
+   },
+   {
+    "order": 6,
+    "node": "Waking Dream",
+    "why": "Required before Unravelling in 1.0 (line 759)."
+   },
+   {
+    "order": 7,
+    "node": "Unravelling",
+    "why": "Line 761 option: Chaos damage also counts towards Flammability and Ignite Magnitude, which is the player's Chaos-into-Ignite. The grenade's explosion is pure Fire (page: 100% Physical converted to Fire), so this node does not raise it."
+   },
+   {
+    "order": 8,
+    "node": "Chayula's Gift",
+    "why": "A/B only. It takes 20% of Physical damage as Chaos (line 763); at 30% Chaos resistance a Physical hit becomes ×0.94. Take it only if a point is free without dropping a Remnant node (L29)."
+   }
+  ],
+  "engine": "THE ENGINE (set 1, unchanged; it gets the Ignite and burning ground of the explosions): Flame Breath as the Wyvern, Repulsion pops pulled in by Empire's Grasp, Remnants and Explosive Transmutation, Elemental Discharge consuming the Ignite, and Fireflower's self-Ignite feeding the Ruby Charm and Cast on Charm Use. THE MODULE (set 2): Mortar Cannon (meta gem; requires a crossbow) holding Gas Grenade. The 1.0 Mortar Cannon lasts 12 s, places at 50% less cost and gives 50% less Mana Cost to the grenade (line 888). Its page gives socketed grenades 100% increased Cooldown Recovery Rate (that bug was fixed, line 1637), 50% less attack speed and 50% less damage. Totems use your cooldowns and charges, and you pay their costs (lines 837–838). THE FUSE: Flame Breath carries the Detonator tag (cached page), and Gas Grenade's page says 'Burning effects or Detonator skills will cause the cloud to explode in a fiery blast'. Since line 851, an Ignited boss no longer sets a cloud off, so only the breath, or its burning ground, does. TIMELINE, one 12 s block = two breath cycles (the cooldown starts when channelling begins, page 0.4.0c; 6 s, line 957): t = 0–4 breathe (the first 4 s ignore the Rage cost). Clouds that form now explode at once, from the jet or from burning ground (L22: whether the ground counts is unread; the outcome is the same either way). t = 4–6, the gap: clouds from late throws wait at most 2 s, well inside their 6 s life, so none expire. In the gap at t ≈ 4.3, swap to set 2, deploy, swap back (one deploy per two cycles; with Limit 1 the new cannon replaces the old, so there is no downtime). t = 6–10 breathe; t = 10–12 gap. RATE: the charge clock is 1 per 3 s × (1 + 1.00) = 0.667/s. Fire rate is crossbow 1.6 attacks/s (memory) × 0.75 (page) × 0.5 (Mortar) = 0.6/s. The fire rate binds, so the 6 charges are never the limit and a Cooldown Recovery support would be a dead socket (L9). FLOOR (read data plus the one memory-rank attack-speed term, which lowers it): 735% (line 884) × 1.30 (Concentrated Area) × 0.5 (Mortar) = 477.75% of crossbow hit per explosion × 0.6/s = 287% of crossbow hit per second. That is 717 per blast and 430 DPS at a 150 average, or 860 per blast and 516 DPS at 180. UPSIDE, test-gated and not in the floor (L18): Long Fuse II's 35% more, if the cloud blast counts as a 'detonation' (×1.35 → 580 DPS at 150). Fire increases from the player's tree, unread. Each blast is a 717 Fire Hit, and if only the strongest Ignite applies (memory rank), it lifts the boss's Ignite above the breath's small per-tick Ignites for Elemental Discharge to consume. At 20% per second of the hit (cached Ignite page, L17), that is about 143/s while it lasts. Clouds sit inside the Repulsion pull, so the pack is clumped on them.",
+  "skills": [
+   {
+    "name": "Flame Breath",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Knockback"
+    ],
+    "why": "The player's heartbeat and this build's Detonator. Its socket set stays the player's own (only Knockback is named here; the rest come from their cards). One rule: Concentrated Area moves to Gas Grenade, so it must not also sit here (L1). If it already does, Gas Grenade takes Fire Mastery instead (floor ×1/1.30 → 331 DPS at 150)."
+   },
+   {
+    "name": "Mortar Cannon",
+    "role": "single-target",
+    "set": 2,
+    "supports": [],
+    "why": "Meta gem holding Gas Grenade. Deployed once every 12 s in a breath gap, at 61 Mana (121 at gem 20 × 50%, line 888). It is a totem, not Persistent, so it reserves no Spirit."
+   },
+   {
+    "name": "Gas Grenade",
+    "role": "single-target",
+    "set": 2,
+    "supports": [
+     "Concentrated Area",
+     "Long Fuse II"
+    ],
+    "why": "Socketed in Mortar Cannon and never thrown by hand. Concentrated Area: ×1.30 Area Damage. The cloud radius goes 1.8 m → 1.27 m, and it still grows up to 80% (page), to 2.29 m. Long Fuse II: 70% longer fuse (3.4 s, still inside the 6 s cycle). Since line 1241 the grenade can be set off early, and its 35% more is upside until a day-one test shows it applies to the cloud blast. Pass mark: blast tooltip or hit ≥ ×1.3. If it fails, swap Long Fuse II for Fire Mastery."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "The player's Talisman (unchanged)",
+    "why": "Flame Breath requires a Talisman. The engine's weapon, untouched.",
+    "required": true
+   },
+   {
+    "slot": "weapon2",
+    "name": "Rare Crossbow: % increased Physical Damage, flat Physical, attack speed",
+    "why": "Every blast is 735% of this weapon's hit, and attack speed is the binding rate term. 10% more attack speed is 10% more blasts until 0.667/s, which needs 1.78 attacks/s. A Trarthan Cannon has 15–25% increased Cooldown Recovery for grenades, but only new copies (line 1422), and that is worth zero here because the fire rate binds.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "The Hollow Mask (player's)",
+    "why": "Unchanged. Wildwood's Gifts refill charms and flasks.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "The Brass Dome (player's), −5% maximum resistances roll",
+    "why": "Unchanged Runic Ward. Its −10 to −5% to maximum Elemental Resistances (line 496) sets the elemental ceiling in the ledger.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Ruby Charm (player's)",
+    "why": "+25% Fire Resistance for 4 s (page) whenever Fireflower fires.",
+    "required": false
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Covers the module's 31 Mana/s against about 24/s base regeneration (see risks).",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "increased Fire Damage",
+    "why": "The blast is 100% Fire (page). The player's existing Fire nodes now scale it too, with no new pathing.",
+    "nodes": []
+   },
+   {
+    "keyword": "increased Attack Speed with Crossbows / Totem attack speed",
+    "why": "Fire rate is the binding term. Each 10% adds a blast until the 0.667/s charge clock.",
+    "nodes": []
+   },
+   {
+    "keyword": "Totem Duration",
+    "why": "Fewer deploys: at 24 s the −70% press drops to once per 24 s.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "POOL: about 5,200 Life (memory rank, level 90) plus the player's Runic Ward from The Brass Dome (value unread, so not counted).",
+   "ELEMENTAL: maximum resistance 70% with the −5% Dome roll (line 496); Fire is 70% at all times with the Ruby's +25% as over-cap headroom. Largest raw Elemental hit survived: 5,200 ÷ 0.30 = about 17,300 (Ward on top, unread).",
+   "PHYSICAL: no Armour counted (the Dome's Armour value is unread). Largest raw Physical hit survived is 5,200. A/B: Chayula's Gift (line 763) at 30% Chaos resistance gives ×0.94, so about 5,530. Answer to slams: dodge roll in the 2 s breath gap costs nothing. A dodge during the breath costs only the rest of that 4 s window, not the module: clouds wait 6 s.",
+   "CHAOS: from 0%. Target +30% on rings (memory-rank affix tier), which also makes Chayula's Gift worth taking.",
+   "RECOVERY ON A LONE BOSS: Life Flask, refilled by the player's Hollow Mask and Ancient Blooms (rate unread). Kill-based recovery counts as zero.",
+   "NEW LIFE COST: each blast that lands a new Ignite triggers Fireflower's 100 Fire on you, which is 30 after 70% resistance. At most 0.6/s × 30 = 18 Life/s extra self-damage. That is the module's whole Life bill (L13).",
+   "AILMENTS: Freeze is answered by the player's charm slot (memory rank). Ignite is held off by 70% Fire resistance plus the Ruby's +25% over cap. Shock: no item answer, gap."
+  ],
+  "progression": {
+   "levelling": "The player's engine as today. Gas Grenade from level 14 can be thrown by hand while levelling as a poison stand-in (L6). Mortar Cannon at gem level 11 (character level 41, page).",
+   "earlyMaps": "At 52, Flame Breath arrives and starts detonating clouds. Use Mortar Cannon on a rare crossbow in set 2. No uniques are added.",
+   "endgame": "A crossbow with 1.78+ attacks/s so that the charge clock binds; test Long Fuse II; Divine the Dome to −5%; Chaos resistance to 30%, then Chayula's Gift if a point frees up."
+  },
+  "playstyle": "Hold Flame Breath as you do now. In every second breath gap (once every 12 s), swap weapons, tap Mortar Cannon at the boss, then swap back. The cannon lobs a grenade about every 1.7 s, and the clouds grow green around the boss until the next breath lights them.",
+  "budget": "low",
+  "difficulty": 3,
+  "risks": [
+   "MOVEMENT BAR, stated plainly: Flame Breath is −30% (line 957), right at the limit, so the held skill passes. Mortar Cannon's deploy is −70% for the locked 50% of the deploy (page) with no released reducer on Chayula. That is about 0.3–0.4 s in every 12 s (≈3% of the fight, down from ≈14% last round). By a strict reading of L23 it is a breach on the second button. Fallback if the player rejects it: drop the module, and the engine is untouched (−430 DPS).",
+   "DAY-ONE TEST 1: does a cannon placed from set 2 keep firing, using the crossbow's damage, after you swap back to the Talisman? If it stops, the module is dead. If it uses the Talisman, the floor is 287% of the Talisman hit per second.",
+   "DAY-ONE TEST 2: does the weapon swap end Wyvern form? If it does, take the swap only in the 2 s gap, which is already the plan, and count the shapeshift time against the gap.",
+   "Each deploy is two weapon-swap presses plus one deploy press, once every 12 s. The swaps are not damage buttons, but they are inputs.",
+   "MANA: 43 per throw (86 × 50%, line 888, paid by you per line 837) × 0.6/s = 25.8/s, plus 61 per deploy ÷ 12 s = 5/s, for 30.8/s in total. Flame Breath costs Rage, not Mana. Against about 24/s base regeneration (memory) the deficit is about 7/s, so a 600 pool lasts about 85 s. The Mana Flask and the player's Mana Remnants (rate unread) cover it.",
+   "Fire rate is memory rank (1.6-aps crossbow). At 1.4 aps the floor is 376 DPS at 150.",
+   "Concentrated Area shrinks the starting cloud to 1.27 m. A boss that walks out before it forms loses the blast. Repulsion's pull and the cannon targeting the boss soften this; untested."
+  ],
+  "evidence": [
+   {
+    "claim": "Flame Breath has a 6 s cooldown and a 30% movement penalty",
+    "source": "Version_1.0.0.txt line 957",
+    "rank": "released"
+   },
+   {
+    "claim": "Flame Breath carries the Detonator tag; its cooldown starts when channelling begins; the first 4 s ignore the Rage cost",
+    "source": "cached Flame_Breath page and its 0.4.0c row",
+    "rank": "released"
+   },
+   {
+    "claim": "Gas Grenade's explosion is 261–735%, its cloud 232–779%, with 6 charges at gem 20 and a 1.8 m radius",
+    "source": "Version_1.0.0.txt line 884",
+    "rank": "released"
+   },
+   {
+    "claim": "Gas Grenade: Detonator or burning effects explode the cloud; the explosion converts 100% Physical to Fire; 2 s Detonation Time, Limit 6, 6 s cloud, 3 s cooldown, 75% attack speed, −70% movement, 86 Mana",
+    "source": "cached Gas_Grenade page",
+    "rank": "released"
+   },
+   {
+    "claim": "Mortar Cannon: 12 s duration, 50% less cost to place, 50% less Mana Cost for its grenade, cooldown equal to the grenade's; the CDR bug is fixed",
+    "source": "Version_1.0.0.txt lines 888, 1637",
+    "rank": "released"
+   },
+   {
+    "claim": "Mortar Cannon gives 100% increased grenade CDR, 50% less attack speed, 50% less damage, a −70% deploy (50% locked) and requires a crossbow",
+    "source": "cached Mortar_Cannon page (not otherwise changed by the notes)",
+    "rank": "released"
+   },
+   {
+    "claim": "Totems use your cooldowns and charges, and you pay their skill costs",
+    "source": "Version_1.0.0.txt lines 837–838",
+    "rank": "released"
+   },
+   {
+    "claim": "Ignited enemies no longer detonate poison clouds",
+    "source": "Version_1.0.0.txt line 851",
+    "rank": "released"
+   },
+   {
+    "claim": "Long Fuse II gives 35% more detonation damage and 70% increased Detonation Time, and since 1.0 can be set off early",
+    "source": "cached Long_Fuse_II page; Version_1.0.0.txt line 1241",
+    "rank": "released"
+   },
+   {
+    "claim": "Unravelling requires Waking Dream; the Chaos-into-Ignite option; Chayula's Gift takes 20% of Physical as Chaos",
+    "source": "Version_1.0.0.txt lines 759, 761, 763",
+    "rank": "released"
+   },
+   {
+    "claim": "Crossbow base attack speed is about 1.6/s",
+    "source": "memory",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "L25 and the bar: the Pathfinder is gone. This is the player's Chayula Wyvern with the full engine and Flame Breath supports, and the module sits on the empty weapon set 2.",
+   "L23: the grenade is no longer pressed. The −70% deploy is cut to one press every 12 s and is still named as a breach, not called a pass. No released reducer exists on Chayula, so I don't claim one.",
+   "L27: the cycle is redone as 6 s (cooldown from channel start, page 0.4.0c), 4 s on and 2 s off; the deploy and the swaps sit in the gap; the 6-cloud 'opener' is dropped because the fire rate binds.",
+   "L3 and L10: one 12 s timeline. The rate is min(charge clock 0.667, fire rate 0.6), and the CDR increases are added in their own pool (100% + nothing else).",
+   "L9: Cooldown Recovery II, which several critics suggested, is rejected because the fire rate binds, so it would be a dead socket. Long Fuse II is test-gated with a pass mark and a named swap.",
+   "L13: the Mana budget is redone. Totem costs are paid by the player (line 837), and Flame Breath's cost is Rage, which corrects last round's 157 Mana per breath. The new Fireflower Life cost is priced at ≤18/s.",
+   "L22 and L2: read the explosion's Physical-to-Fire conversion, Mortar's three 'less' lines and line 838 before building the sheet; searched the notes for Gas Grenade, Mortar Cannon, Long Fuse, Cooldown Recovery and Chayula.",
+   "L18 and L26: the floor carries only read multipliers plus a memory-rank attack-speed term that lowers it. It is given as 287% of crossbow hit per second and at both 150 and 180 averages.",
+   "L29: the module displaces nothing in the engine. Concentrated Area is the only possible clash and has a priced substitute; Chayula's Gift is an A/B test, not a swap.",
+   "L24 and L5: ledger redone for the Chayula chassis: a 70% ceiling from the Dome, 17,300 Elemental and 5,200 Physical largest hits, and dodge cost priced.",
+   "L11: Mortar Cannon → Gas Grenade → its supports are listed once; the swaps are stated as presses."
+  ],
+  "playerBar": {
+   "onTheMove": "The boss dies to the player's engine plus cannon blasts while you walk. Flame Breath is held at −30% (line 957). The cannon fires on its own. The one breach is Mortar Cannon's deploy: −70% for its locked half, about 0.35 s every 12 s.",
+   "buttons": [
+    "Flame Breath",
+    "Mortar Cannon"
+   ],
+   "newToPlayer": "Ammunition that the breath sets off. Today the player's Flame Breath detonates nothing. Here a cannon plants 735% Fire clouds while the breath is in its gap, and the next breath turns them into blasts. That adds 287% of crossbow hit per second, and bigger Fire Hits for the Ignite, on top of the unchanged engine."
+  },
+  "inCharacter": "What kills you? A Physical slam over 5,200, still, and I have written it down. The module now costs 3% of the fight at −70% instead of 14%, and it costs the engine nothing. If the cannon stops firing when you swap back, I will say on day one that the module is dead, rather than call it fine."
+ },
+ "run": {
+  "secs": 216,
+  "lookups": 7,
+  "cost": 1.1096648,
+  "agent": "claude"
+ }
+}

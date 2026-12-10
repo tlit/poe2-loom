@@ -1,0 +1,200 @@
+{
+ "id": "011-farmer",
+ "round": 11,
+ "persona": "farmer",
+ "personaName": "The Juiced Farmer",
+ "kind": "streamer",
+ "revisedFrom": "Cold Front: Frenzy-Shrapnel Glacial Lance Pathfinder",
+ "build": {
+  "title": "Cold Front Wyvern: Freeze-Locked Pulls for Juiced Maps",
+  "pitch": "The player's Flame Breath Chayula engine is kept whole: it ignites every tick, Repulsion pops, Empire's Grasp pulls packs in, and Fireflower loops the Ruby Charms. One choice changes. Unravelling's 1.0 option 'Your Chaos Damage also contributes to Freeze Buildup' (line 760) lets the breath's Purple Chaos Freeze the pack the breath has just pulled into the middle, so juiced Breach and Delirium packs are held in the Repulsion and Transmutation kill zone instead of attacking. The swap is a day-one A/B test with a pass mark, so the player's Ignite option stays one click away.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: the player's own path to Waking Dream → Unravelling (1.0 multi-choice, Freeze option) → Chayula's Gift. Into the Breach, Purple Flames, Choice of Power and the Remnant nodes stay as the player has them.",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Waking Dream",
+    "why": "Required by Unravelling in 1.0 (line 759). This is the L19 check."
+   },
+   {
+    "order": 2,
+    "node": "Unravelling",
+    "why": "1.0 multi-choice (line 759). This build takes 'Your Chaos Damage also contributes to Freeze Buildup' (line 760) instead of the player's 'Chaos Damage also contributes to Flammability and Ignite Magnitudes' (line 761). I infer from 'multi-choice' that only one option can be held (speculative). The price is on the sheet under risks and in lessonsApplied (L29)."
+   },
+   {
+    "order": 3,
+    "node": "Chayula's Gift",
+    "why": "In 1.0 it also gives 20% of Physical Damage taken as Chaos Damage (line 763). That is this build's Physical layer, and it answers last round's '4,200 Life with no Physical layer'."
+   },
+   {
+    "order": 4,
+    "node": "Choice of Power",
+    "why": "Unchanged from the player's path. It guarantees the Purple Flames stacks that supply the Chaos Damage the Freeze option reads (L19, L20)."
+   }
+  ],
+  "engine": "The engine is the player's, unchanged. Flame Breath (cached page: Attack, UsableWhileMoving, Channelling, 6 s cooldown from line 957, cooldown starts when channelling begins and the skill can be queued on cooldown, 'Ignites from a single use of this Skill Compound') is the heartbeat. Its Hits pop Blasphemy's Repulsion curse. Repulsion Wave is a Physical Attack that is not weapon-based: 50–204% of 5–128 to 7–192 base Physical, so about 326 base per wave at gem 20, with a 0.5 s cooldown and 5 uses. That caps it at 10 waves per second across the whole pack. Per target, the curse is blocked for 1,000 ms after a detonation and reapplies after a 1.5 s delay, so one target pops at most once every 2.5 s. Empire's Grasp turns the knockback into a pull, and Explosive Transmutation, Elemental Discharge and the Fireflower–Ruby Charm–Cast on Charm Use loop all run as the player built them. The only change is that the Chaos share of every breath tick (Purple Flames' extra Chaos, which Choice of Power guarantees) now builds Freeze (line 760). Packs that Empire's Grasp drags to the middle are Frozen there: they stop attacking, sit inside the Repulsion and Transmutation radius, and keep feeding pops. This is speculative because the Chaos share against map-monster Freeze thresholds is unread. I cut the Combat Frenzy and Frenzy-Charge clock from last round: on this chassis nothing read pays off a Frenzy Charge, so under L20 it is worth zero.",
+  "skills": [
+   {
+    "name": "Flame Breath",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Xoph's Pyre",
+     "Elemental Armament II",
+     "Burgeon II",
+     "Elemental Penetration",
+     "Concentrated Area"
+    ],
+    "why": "The player's heartbeat and support set (the pass-2 picks), unchanged. It is the one pressed damage button and the Freeze source through line 760. Penalty: 30% while used (line 957)."
+   },
+   {
+    "name": "Blasphemy",
+    "role": "aura",
+    "set": 1,
+    "supports": [
+     "Repulsion"
+    ],
+    "why": "Unchanged. It is the player's Repulsion curse carrier, and the Wave is the triggered damage."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Talisman (the player's own; Flame Breath requires Talismans, cached page)",
+    "why": "Unchanged chassis (L25). No weapon-set swap, so no swap time on the timeline.",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "Fireflower",
+    "why": "Kept. I checked The Pandemonius ('Blind Chilled enemies on Hit', cold) for this slot and rejected it, because it would displace Fireflower, the self-ignite loop.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "The Hollow Mask",
+    "why": "Unchanged. Wildwood's Gifts and Ancient Blooms refill the charms and flasks.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm",
+    "why": "This build Freezes packs, so it carries the Freeze answer. It takes the charm slot that Rune of Liberation adds in the Talisman (+1 Charm Slot in a weapon, line 1369), so the Ruby Charms keep their slots and their charges (L16). Its wording is memory-rank.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Freeze Buildup",
+    "why": "Raises the share of map packs that lock after a single pull. It is the dial for the module.",
+    "nodes": []
+   },
+   {
+    "keyword": "Chaos Damage / Damage Gained as Extra Chaos",
+    "why": "The Freeze option reads only the Chaos share of each tick, so more Chaos means faster Freezes.",
+    "nodes": []
+   },
+   {
+    "keyword": "Life Regeneration / Life Flask Recovery",
+    "why": "Lone-boss recovery that needs no kills.",
+    "nodes": []
+   },
+   {
+    "keyword": "Mana Regeneration Rate",
+    "why": "Closes the Flame Breath Mana budget below.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "POOL: the player's Life plus Runic Ward (Remnants of Kalguur, The Brass Dome). Not restated here because the module does not change it.",
+   "PHYSICAL: Chayula's Gift sends 20% of Physical taken as Chaos (line 763). The Brass Dome's Armour is the player's. Largest raw Physical hit survived is the pool ÷ (0.8 × Armour-taken fraction), which is about pool × 1.25 before Armour. With a 4,500 pool that is about 5,600 before Armour. The pool size is memory-rank.",
+   "ELEMENTAL: 75% resistances (Brass Dome's −10 to −5% max res is the player's known cost, line 496).",
+   "CROWD CONTROL (the module's defensive gain): Frozen pulled packs make no attacks while Frozen. This helps in maps only. On a pinnacle boss it adds nothing to the floor because the boss Freeze threshold is unread.",
+   "RECOVERY ON A LONE BOSS, NO KILLS: the Life Flask refilled by Ancient Blooms (the player's, rate unread) plus tree regeneration (memory, about 1.5% ≈ 65 Life/s at 4,500). Remnant and kill-based recovery count as zero here. If the Blooms prove kill-gated, the flask's own charges last about 3 uses (memory).",
+   "AILMENTS: Freeze → Thawing Charm (memory wording). Ignite → the player's self-ignite loop is intended, so no answer. Bleed and Shock → resistances only, which is an open gap."
+  ],
+  "progression": {
+   "levelling": "Exactly the player's route. Unravelling's Freeze option arrives with the Waking Dream → Unravelling points. Until then nothing in the build relies on Freeze, so no stand-in is needed (L6).",
+   "earlyMaps": "Take the player's Unravelling Ignite option first. At the first ascendancy point that lands on Unravelling, run the A/B test (risks) over five identical juiced maps on each option.",
+   "endgame": "If the Freeze option passes, stack Freeze Buildup and Extra Chaos on the tree and roll Breach and Delirium with pack-size juice. Pulled-and-frozen packs are where the module pays. Rune of Liberation's +1 charm slot holds the Thawing Charm."
+  },
+  "playstyle": "Press Flame Breath on cooldown while walking; nothing else is pressed for damage. ONE BOSS TIMELINE, 6 s cycle (the cooldown starts when channelling begins, so the cycle is max(6 s, channel). The base channel length is unread and Rage-limited at 6 Rage/s, and no Rage source is named): 0 s, breath starts and the curse is on the boss; 0–6 s, Repulsion pops once on hit, is blocked 1 s, reapplies after 1.5 s, pops again: at most 1 wave per 2.5 s = 2.4 waves per cycle × about 326 base ≈ 130 base Physical per second on a lone boss, before the player's increases. The 10-per-second cap (0.5 s × 5) binds only in packs: 4+ cursed targets × 0.4 pops/s. The Freeze option adds ×1.00 to this floor because boss Freeze is unpriced; a boss Freeze is test-gated upside. MANA: Flame Breath costs 157 at gem 20 (top of the cached 88–157 range) per use ÷ 6 s = 26.2 Mana/s. A 700 pool regenerates about 28/s (memory), so the budget is +1.8/s, roughly neutral. If regeneration is 20/s instead, the deficit is 6.2/s and the pool lasts about 113 s. Rage 6/s is spent only on prolonging the channel. In maps: walk, breathe, packs slam into the middle, go blue and Frozen, and shatter on the Transmutation pops.",
+  "budget": "low",
+  "difficulty": 2,
+  "risks": [
+   "L29 A/B: the Freeze option displaces the player's 'Chaos contributes to Flammability and Ignite Magnitudes' (line 761). Price: by the player's own reading, the damage is the triggered layer, and Fireflower fires a flat Hit per new Ignite, so Ignite Magnitude scales nothing counted. Flammability is the real cost: if the breath's own Fire already ignites every tick, it is about 0. Pass mark: Fireflower and Ruby Charm uses per minute within 10% of the Ignite option, and visibly Frozen pulled packs in at least half of Breach encounters. Fail either and revert.",
+   "The Chaos share of a tick may be too small to Freeze juiced rares. If so, the module drops to normal and magic packs only.",
+   "That Unravelling allows only one option is my inference from 'multi-choice' (speculative). If it allows two, take both and the cost vanishes.",
+   "Frozen enemies that die may shatter and leave no corpses. That is neutral for this kit, but Remnant drops from frozen kills are unread and are the day-one check.",
+   "Repulsion's 2.5 s per-target loop is read from the cached curse page (1,000 ms block plus 1.5 s delay). If reapplication skips the delay, single-target pops rise to 1/s."
+  ],
+  "evidence": [
+   {
+    "claim": "Unravelling requires Waking Dream and is multi-choice; one option is 'Your Chaos Damage also contributes to Freeze Buildup'",
+    "source": "Version_1.0.0.txt lines 759–762",
+    "rank": "released"
+   },
+   {
+    "claim": "Chayula's Gift also grants 20% of Physical Damage taken as Chaos Damage",
+    "source": "Version_1.0.0.txt line 763",
+    "rank": "released"
+   },
+   {
+    "claim": "Flame Breath: 6 s cooldown, 30% movement penalty",
+    "source": "Version_1.0.0.txt line 957",
+    "rank": "released"
+   },
+   {
+    "claim": "Flame Breath has UsableWhileMoving, the cooldown starts when channelling begins, it can be queued, costs 88–157 Mana plus 6 Rage/s, and requires Talismans",
+    "source": "cached poe2db Flame Breath page",
+    "rank": "released"
+   },
+   {
+    "claim": "Repulsion Wave: 50–204% Attack Damage from 5–128 to 7–192 base Physical, not weapon-based, 0.5 s cooldown × 5, 1,000 ms curse block after detonation, 1.5 s curse delay",
+    "source": "cached poe2db Repulsion page, unmentioned in notes",
+    "rank": "released"
+   },
+   {
+    "claim": "Combat Frenzy 6.1 s at gem 20 (table falls 0.1 per level from 7.3 at 8); Charge Regulation in 1.0 is 18–19% increased Skill Speed with a Frenzy Charge. Both were checked and cut, because neither adds anything to the counted triggered layer on a boss",
+    "source": "cached Combat Frenzy and Charge Regulation pages; line 1017",
+    "rank": "released"
+   },
+   {
+    "claim": "Rune of Liberation +1 Charm Slot in a weapon",
+    "source": "Version_1.0.0.txt line 1369",
+    "rank": "released"
+   },
+   {
+    "claim": "The Pandemonius is an amulet (cold, Blind Chilled), reworked in 1.0. Rejected because it would displace Fireflower",
+    "source": "cached poe2db page; lines 287–289",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L25 fixed: the build is now the player's Flame Breath engine, class, Talisman and supports, with one module bolted on.",
+   "L29: the Unravelling swap is priced against the player's option, with a day-one A/B and a pass mark.",
+   "L3: one 6 s boss timeline. Repulsion is capped by its own per-target block and delay (0.4/s) and by its 10/s pack cap, and the module's boss value is stated as ×1.00.",
+   "L13: Mana budget numbered (26.2/s against about 28/s regeneration), with the pool lifetime if regeneration is lower. Rage spend named, with no source.",
+   "L24: Physical layer from Chayula's Gift (line 763), and lone-boss recovery named without kills, marked where it is memory-rank.",
+   "L9 and L20: Combat Frenzy, Charge Regulation, Hypothermia and Concentrated Area on the lance are all gone. No Frenzy payoff is read on this chassis, so they would be dead Spirit and dead sockets.",
+   "L18: boss Freeze and map Freeze rates are upside, outside the floor.",
+   "L19: Waking Dream is on the path, and Choice of Power is kept because it guarantees the Chaos the Freeze option reads.",
+   "L16: the Thawing Charm uses the Rune of Liberation slot, not a Ruby Charm's charges.",
+   "L1: every support is listed once."
+  ],
+  "playerBar": {
+   "onTheMove": "Flame Breath carries UsableWhileMoving and a 30% movement penalty (line 957), which passes exactly. Every boss tick is dealt while walking.",
+   "buttons": [
+    "Flame Breath"
+   ],
+   "newToPlayer": "Freeze. The player's builds ignite and pull; this one also locks the pulled pack in place with Chaos-built Freeze (Unravelling's line 760 option), which no build on their list does. It turns the pull into a hold for juiced Breach and Delirium density."
+  },
+  "inCharacter": "Same Wyvern, same brrrr, but now the pack you drag in stays put and goes blue while the Remnants pop it. It's one ascendancy click and five maps of testing, and if it doesn't hold Breach packs, you click back. That's free maps per hour if it lands."
+ },
+ "run": {
+  "secs": 194,
+  "lookups": 8,
+  "cost": 1.0173812,
+  "agent": "claude"
+ }
+}

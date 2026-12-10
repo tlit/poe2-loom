@@ -1,0 +1,301 @@
+{
+ "round": 9,
+ "persona": "alchemist",
+ "personaName": "The Off-Meta Alchemist",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "009-ailment-scholar",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 3,
+   "plaudits": [
+    "Oh, I love this find. The Poisoned-Impale explosion plus Festering Wounds (line 1827) is a real new 1.0 mechanic that nobody in the Guild had touched. Read properly, it is a three-stage machine: load, detonate, orbit.",
+    "Taking the later 20% (line 1827) over the earlier 100% (line 555) is right. The consumption rule (an Impale is counted in the explosion and never again in the blade) is exactly the bookkeeping L14 asks for.",
+    "The Poison stack limit is handled honestly: blade Poisons that lose to Viper's are dropped rather than added on.",
+    "It admits the walking failure in plain words instead of averaging it away."
+   ],
+   "criticisms": [
+    "FAILS the on-the-move bar. Viper Strike's cached tag line is 'Attack, Duration, Melee, MeleeSingleTarget, DamageOverTime, Chaos, AttackInPlace', so every stab roots. That is 1,020 of the 2,360 floor (43%) dealt standing still. Worse, the blades and Festering Wounds only exist because rooted stabs loaded the Impales, so the whole loop is fed from a standstill. Overall is capped at 4.",
+    "It does not keep the player's engine. Flame Breath, Repulsion and the self-ignite loop are replaced outright, not tuned or fed, and there is no day-one test showing this does their job better.",
+    "The headline payoff, the explosion, is priced at zero because Impale's stored amount was never read. The floor is effectively 'Viper hits plus blade hits', and nothing in that is new.",
+    "The Festering Wounds count (13 steady stacks from 3.3 extractions/s) is only true while Viper is reloading Impales. You cannot extract 3.3/s for 4 s from a bank of 6–8 Impales, so the ×1.26 is overstated.",
+    "Defences: 4,500 Life with no Physical mitigation, and Evasion is admitted to do nothing against slams. Execute I's ×1.2 is a memory value sitting in an otherwise empty socket (L9)."
+   ],
+   "suggestions": [
+    "Find an Impale loader that can be used while moving: a spear or bow attack with the Impale support instead of Viper Strike. Keep Viper only as a pre-boss loader, and give the walking share as DPS.",
+    "Read the Impale support page's stored-damage figure before the next round. Without it the explosion, which is the whole pitch, cannot be priced.",
+    "Size the Impale bank against the extraction rate: give Impales loaded per second and extractions per second, and derive steady Festering Wounds stacks from the smaller of the two.",
+    "Better as a module: the 'Impale on Repulsion, Flame Breath extracts' takeaway is the right shape. Lead with that next time."
+   ],
+   "factcheck": [
+    {
+     "claim": "Extracting Impale from a Poisoned target explodes for 20% of stored damage within 1.5 m and inflicts Festering Wounds (2%, 4 s, 20 stacks)",
+     "verdict": "ok",
+     "note": "Line 1827 reads exactly that. Line 555 is the earlier 100% wording, and the later block supersedes it."
+    },
+    {
+     "claim": "Viper Strike is AttackInPlace (roots)",
+     "verdict": "ok",
+     "note": "Viper_Strike.txt line 42 carries AttackInPlace, with 85% of base attack speed and 100% more Magnitude of Poison. This is the bar failure."
+    },
+    {
+     "claim": "Blades Extracted from Poisoned targets Poison with 500% more Magnitude; 160% base speed; 40% more dual wielding",
+     "verdict": "ok",
+     "note": "Blade_Vortex.txt lines 17, 26 and 38."
+    }
+   ],
+   "comment": "The detonation is a beautiful find and I want it in someone's build. But the fuse is lit standing still, and the player's whole engine has been thrown out to fit it."
+  },
+  {
+   "build": "009-attack-savant",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "This is the clever core of the round. Storm Lance's own text says 'If the Spear is Detonated by another Skill, it immediately unleashes a volley of bolts', and Explosive Spear carries the Detonator tag on its cached page. Planted charges you can see, popped by a second button, is a genuinely new feel for this player.",
+    "The movement maths is clean and released-rank: line 972 (50%) × line 696 (40% less) = 30% on both buttons, with no tree notables needed.",
+    "The bank is visible on screen (three spears in the dirt), there is a press rule, and the floor sheet is summed from its own parts."
+   ],
+   "criticisms": [
+    "It does not keep the player's engine. Flame Breath is not tuned or fed; it is absent. Under the player's bar that fails, so overall is capped at 4.",
+    "Explosive Spear is not an instant fuse. The cached page says it 'will explode at the end of its Detonation Time (2.5 s) or if Detonated', and only consuming a Frenzy Charge makes it explode immediately. You chose never to feed it Frenzy, so each pop lands 2.5 s after the throw. The 0.9 s cycle share is wrong, and the planted lances may have expired or moved off the boss by then.",
+    "Line 982's '189–531%' sits in a sentence about the Frenzy Charged variant. Whether 531% also applies to a plain lance detonated by another skill is a real reading ambiguity. The floor prices 3 × 531% on exactly that reading.",
+    "Combat Frenzy needs Freeze, Electrocute or Pin, and nothing on the build Electrocutes. The 'free detonation every 6 s' has no source (L20).",
+    "Overabundance I sits as a memory-rank socket, and Elemental Penetration as an unpriced one (L9). The defence ledger leaves the Evasion→DR conversion unread and names no ailment cover."
+   ],
+   "suggestions": [
+    "Put Electrocute (support) on Storm Lance. Its Lightning bolts then Electrocute, which feeds Combat Frenzy, at the cost of Shock that nothing here uses. Then give the Frenzy cycle a priced rate.",
+    "Rework the cycle around the 2.5 s fuse: throw Explosive Spear first, then plant lances during its fuse, so the pop meets a full garden.",
+    "Day-one test 1: read a plain lance's volley damage after an Explosive Spear pop and compare it with 531%.",
+    "Next round, bolt the planted-detonation idea onto the player's build: Flame Breath itself is a Detonator (Flame_Breath.txt tags). If it pops lodged Storm Lances, that is a free volley on every breath."
+   ],
+   "factcheck": [
+    {
+     "claim": "Explosive Spear carries the Detonator tag",
+     "verdict": "ok",
+     "note": "Explosive_Spear.txt lines 12 and 156 both list Detonator. It also has a 2.5 s Detonation Time unless it consumes a Frenzy Charge (line 21)."
+    },
+    {
+     "claim": "Storm Lance detonated by another skill fires a volley and expires",
+     "verdict": "ok",
+     "note": "Storm_Lance.txt line 21, verbatim."
+    },
+    {
+     "claim": "Plain-lance detonation deals 531% at gem 20",
+     "verdict": "unverified",
+     "note": "Line 982 says 'Frenzy Charged variant now deals 36–102%… and the Detonation now deals 189–531%'. Whether that Detonation covers non-Frenzy lances is not stated."
+    }
+   ],
+   "comment": "Three rods and a match is exactly the kind of trick I live for. Mind the 2.5-second fuse on your match, though, and wire it into Flame Breath next time."
+  },
+  {
+   "build": "009-bosser",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 3,
+   "plaudits": [
+    "One button, on the move at exactly 30% (line 972 × line 696), with self-firing detonations. It is the cleanest pass of the movement and buttons bar in the round.",
+    "The floor is honest: nothing speculative is in it, and it says out loud that it is a weak pinnacle build until the tests pass.",
+    "The Armour Explosion gem-list check (Armour Breaker only) is a useful catch that undercuts another build's takeaway."
+   ],
+   "criticisms": [
+    "It does not keep the player's engine: no Flame Breath, no tuning of it. Capped.",
+    "The selling point, the Frenzy fuse, has no working primer. Combat Frenzy wants Electrocute, Freeze or Pin, and Storm Lance carries no Electrocute source. So the 'auto-detonating' headline is in the upside line, and the floor is just three zapping rods (about 4,760 DPS).",
+    "Prolonged Duration I is a dead socket on a boss. You re-throw at 1.21/s against a limit of 3, so rods never live out their 6 s anyway (L9).",
+    "Execute II is unpriced, and Lightning Spear is listed as a skill 'not pressed for damage', which is a draft fragment (L11).",
+    "The Pathfinder nodes after Running Assault are memory rank. The defence ledger has 4,500 Life, no Physical mitigation and no ailment cover."
+   ],
+   "suggestions": [
+    "Swap Prolonged Duration I for Electrocute (support) so Combat Frenzy fires off the rods. That moves the fuse from upside into the floor, once a day-one test confirms it.",
+    "Adopt the Savant's Explosive Spear as button 2 instead of the Lightning Spear test. Its Detonator tag is read; Lightning Spear's is not.",
+    "Price the Mana Flask: 56 Mana/s needs a refill number (L13)."
+   ],
+   "factcheck": [
+    {
+     "claim": "Combat Frenzy: Frenzy Charge on Freeze, Electrocute or Pin, no more than once every 6.1–7.3 s, with quality up to −1 s",
+     "verdict": "ok",
+     "note": "Combat_Frenzy.txt lines 17 and 21."
+    },
+    {
+     "claim": "Storm Lance's 1.0 movement penalty is 50%",
+     "verdict": "ok",
+     "note": "The cached page shows −70%, and line 972 names Storm Lance at 50% in 1.0."
+    },
+    {
+     "claim": "The Frenzy Storm Lance auto-detonates and makes Shocked Ground",
+     "verdict": "ok",
+     "note": "Storm_Lance.txt line 21."
+    }
+   ],
+   "comment": "A fuse with no spark: get Electrocute on the rods and this becomes a real one-button bomb. Even then it still leaves the player's Flame Breath out in the cold."
+  },
+  {
+   "build": "009-defence-auditor",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 3,
+   "plaudits": [
+    "The defence ledger is still the best in the round: separate Physical and Elemental ceilings, a priced dodge cost, and an admission that a 10k slam kills.",
+    "Line 851 is read as a gotcha and the engine is built around it, which is good use of the notes.",
+    "The 'Flame Breath is a Detonator' takeaway is a genuinely new seed for the player's build. I want that tested."
+   ],
+   "criticisms": [
+    "FAILS the on-the-move bar, and the build half admits it. Explosive Shot's cached stat is 'movement speed +% final while performing action [−70]', and Gas Grenade is not in line 972's list. With a 2.23 s cycle made entirely of presses, you walk at 30% speed nearly all the time. 'Conditional pass' needs a named 1.0 source, and there isn't one: Witchhunter has no Running Assault. Capped.",
+    "It does not keep the player's engine: Flame Breath is gone.",
+    "Fan The Flames on Explosive Shot is likely invalid. The Guild already found that Fan The Flames II's gem list shows only Wind Blast and Wing Blast. L2 says check the 'Skill Gems' list before socketing.",
+    "All five supports are unpriced upside, which openly breaks L9. The 4.7k floor sits on a +160% increased pool and a 300-average crossbow that are assumptions.",
+    "Sorcery Ward and Witchbane are memory rank, so the ascendancy contributes nothing read."
+   ],
+   "suggestions": [
+    "Gas Grenade itself carries the Detonator tag (Gas_Grenade.txt line 148). Test whether a fresh grenade's burst pops older clouds. If it does, Explosive Shot drops out and this becomes one button.",
+    "Swap Fan The Flames for a support whose gem list you have read, such as Concentrated Area against a lone boss.",
+    "Move the chassis to a class with a 1.0 movement cut, or run the cloud engine as a module on the player's Flame Breath (the takeaway) instead of as a standalone build."
+   ],
+   "factcheck": [
+    {
+     "claim": "Gas Grenade Explosion 261–735%, 6 charges, 1.8 m (line 884)",
+     "verdict": "ok",
+     "note": "Line 884 confirmed, and the Gas Cloud itself is 232–779%."
+    },
+    {
+     "claim": "Explosive Shot −70% movement while performing",
+     "verdict": "ok",
+     "note": "Explosive_Shot.txt lines 51 and 80. Line 972 does not cover crossbows, so the −70% stands in 1.0."
+    },
+    {
+     "claim": "Explosive Shot is a Detonator",
+     "verdict": "ok",
+     "note": "Explosive_Shot.txt line 12. Gas Grenade's own tag list (line 148) also carries Detonator, which the build missed."
+    }
+   ],
+   "comment": "The best ledger in the room, attached to a minefield you lay at a crawl. Check whether the grenade can light its own fuse, because that trick would free a button."
+  },
+  {
+   "build": "009-guide-writer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 5,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "Line 893 is a real 1.0 buff (267–632% plus 30% more from a Detonator), and the build is built squarely on it. Carpet, then detonate, is a clean bank-then-cash shape that the player has never played.",
+    "It needs no uniques, has a clear upgrade order and a flask rule, and the Fresh Clip vs Rapid Clip choice is reasoned from the cycle length. That is L8 done well.",
+    "The cycle is summed from its own parts, and the assumption of 7 of 15 bolts landing is stated rather than hidden.",
+    "Galvanic Rounds is named as a fallback detonator, with its loss priced."
+   ],
+   "criticisms": [
+    "It does not keep the player's engine: no Flame Breath. Capped at 4.",
+    "The movement pass is conditional on four 0.5-tree notables (L23 is applied correctly, but without them it is 42%). Stormblast's own penalty was assumed, not read.",
+    "The floor's 'Stormblast attack speed 100%', 0.8 s reload and bolt spread are all assumed. Most of the 4,100 rests on the 7/15 landing guess.",
+    "Explosive Shot has no supports at all. That is an empty-socket complaint in reverse: a Detonator with a 2.6–3 m explosion could carry an area support so it catches more of the carpet.",
+    "Physical defence is Evasion only: a 4,500 ceiling with nothing behind it."
+   ],
+   "suggestions": [
+    "Put Concentrated Area or an area-increase support on Explosive Shot so its explosion reliably covers the carpet. Price it as more mines caught per cycle.",
+    "Day-one test: count bolts landing within 1.6 m of a large boss and replace the 7/15 assumption.",
+    "Read Stormblast Bolts' own movement and attack-speed lines before claiming the 21% figure.",
+    "Pitch the carpet as a module: Flame Breath is a Detonator, so ask whether breathing over lodged Stormblast Bolts pops them."
+   ],
+   "factcheck": [
+    {
+     "claim": "Stormblast explosions 267–632% at gem 9–20, 30% more from a Detonator, Tier 11",
+     "verdict": "ok",
+     "note": "Line 893, also mirrored in Stormblast_Bolts.txt line 70."
+    },
+    {
+     "claim": "Stormblast Bolts can be used while moving",
+     "verdict": "ok",
+     "note": "Stormblast_Bolts.txt line 25 ('can perform skill while moving'). The penalty number itself is not in the lines I read."
+    },
+    {
+     "claim": "Explosive Shot −70% while performing",
+     "verdict": "ok",
+     "note": "Explosive_Shot.txt line 51."
+    }
+   ],
+   "comment": "Lovely, honest and cheap: the best-taught build here. Now show me those bolts going up under a Wyvern's breath."
+  },
+  {
+   "build": "009-resource-alchemist",
+   "scores": {
+    "fun": 2,
+    "power": 1,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 3,
+   "plaudits": [
+    "Lines 908 (one seed per enemy) and 895 (Infusions auto-collected at any distance) are real 1.0 finds, and the Living Bomb quality trap is a sharp read.",
+    "The crit-per-second arithmetic uses 1 − (1 − c)^n correctly, and Rapid Attacks II stays in the increased pool. That is L10 learned.",
+    "The takeaways are aimed at the player's engine. Uhtred's Omen on Explosive Transmutation, where Discharge is the 'one other support', is a tidy idea worth testing."
+   ],
+   "criticisms": [
+    "It does not keep the player's engine: the standalone build has no Flame Breath. Capped.",
+    "The 1,800 DPS floor is not a pinnacle build, and the pitch half admits that the build is a vehicle for the takeaways.",
+    "The seed pops at 200% of Ailment Threshold. A pinnacle's threshold is enormous, so on a boss the bomb may fire once every many seconds. The engine is clear-only until proven otherwise.",
+    "The '1.0 buff of 10% increased crit' for Cast on Critical comes from line 625, which sits inside the Gemling Advanced Thaumaturgy quality list (613–692). This is the L21 error again. The real 1.0 change is line 1015 (a hidden Energy multiplier removed).",
+    "The Armour Explosion takeaway may not socket on Repulsion at all. The Bosser read Armour Explosion's Skill Gems list as Armour Breaker only (L2: check the gem list, not just the tag rule)."
+   ],
+   "suggestions": [
+    "Drop the standalone and lead with the module (my own note from last round, which applies here too): Living Bomb on the player's build, popped by Flame Breath ticks, is the takeaway worth a round.",
+    "Read the Armour Explosion page's Skill Gems list before offering it for Repulsion again.",
+    "Cite line 1015 for Cast on Critical, not line 625."
+   ],
+   "factcheck": [
+    {
+     "claim": "Living Bomb seed limit is now per enemy",
+     "verdict": "ok",
+     "note": "Line 908."
+    },
+    {
+     "claim": "Infusions from Living Bomb are auto-collected at any distance",
+     "verdict": "ok",
+     "note": "Line 895."
+    },
+    {
+     "claim": "Cast on Critical's buff is 10% increased crit in 1.0",
+     "verdict": "wrong",
+     "note": "Line 625 is in the Gemling quality list (613–692), so it applies to Gemling only. The general 1.0 change is line 1015 (hidden Energy multiplier removed)."
+    }
+   ],
+   "comment": "The book is honest but the interest rate is tiny. The richest line in it is a seed for the player's Wyvern, so plant it there."
+  }
+ ],
+ "run": {
+  "secs": 114,
+  "lookups": 5,
+  "cost": 0.9877782,
+  "agent": "claude"
+ }
+}

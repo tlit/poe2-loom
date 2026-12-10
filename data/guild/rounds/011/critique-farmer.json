@@ -1,0 +1,239 @@
+{
+ "round": 11,
+ "persona": "farmer",
+ "personaName": "The Juiced Farmer",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "011-crit-engineer",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "The quality line is real and free. Flame_Breath.txt line 43 says 'Rage cost is ignored for an additional (0—1) second', which turns a 4-of-6 cycle into 5-of-6. That is ×1.25 on every tick-driven trigger for the price of a Gemcutter's Prism, with no socket, no Spirit and no new button. It is the best value in the round.",
+    "The timeline is honest. The cooldown starts at channel start, so the cycle is max(6, breath), the Rage half of Empower is priced at ×1.00 and dropped, and the floor is given at 150, 160 and 180 weapon averages. A floor of 3,926 DPS with everything above it test-gated is how a sheet should look.",
+    "For mapping, Powertread is a sleeper. Juiced maps rain Remnants, so 20% of them as Power Charges means nearly every breath is Empowered while clearing. That is +50% hit on the skill that does the pulling, at no cost to clear speed.",
+    "Same-sheet costs are given (the ×0.8 Remnant split, Steadfast II lost), each with a pass mark."
+   ],
+   "criticisms": [
+    "The Mana line is wrong. The cached page reads 'Cost: (88—157) Mana 6 Rage per second', so 157 Mana is paid per use and the 6 per second is Rage. The extra quality second therefore costs no more Mana, only Rage, which is ignored anyway. The +26 Mana/s risk does not exist, but the build also gives no numbered Mana budget for 157 per breath every 6 s (about 26 Mana/s against regeneration).",
+    "Stormfire is socketed with no Shock help. Lightning is a third of the hit on Empowered breaths only, so with f at 0.5 Shock lands on about half the cycles at best, and pinnacle Ailment Threshold cuts that further. Stormfire may be close to a dead socket against what Steadfast II was doing. At least the build admits this and gives it a test.",
+    "The boss supply is the weak spot. On a lone boss, 0.83 Remnant pickups per second just to keep up with 0.167 charges/s is a lot, and walking onto Leylines costs breath positioning. In maps this is a non-issue, but the floor-relevant Empower lives or dies on bosses.",
+    "There is still no boss recovery source per second beyond 'Life Flask'. Fireflower's drain is given as 30 × R, but no flask rate is set against it (L13, L24)."
+   ],
+   "suggestions": [
+    "Ship the quality change as a takeaway for the player's main build today. It needs no other part of the module.",
+    "Fix the Mana line: 157 per use at gem 20, one use per 6 s, about 26 Mana/s. Name the cover (Mana Remnants) as a numbered rate.",
+    "If the Shock test fails, put Steadfast II back rather than an untested Fire support. In juiced maps, breaths cut by stuns cost more than Stormfire's upside pays.",
+    "Add a map-clear line: the Empower fraction f in a juiced map against f on a boss. The farming case is where Powertread clearly pays."
+   ],
+   "factcheck": [
+    {
+     "claim": "20% quality makes the Rage cost ignored for an extra 1 s, so the breath runs 5 of 6 s",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt line 43: 'Rage cost is ignored for an additional (0—1) second'; line 25: the first 4 s ignore Rage; line 26: cannot gain Rage while using the skill. Linear to 1 s at 20% is the natural reading but still worth the timing test."
+    },
+    {
+     "claim": "Powertread gives a 20% Power Charge Remnant chance and Power Leylines; existing items are not affected",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt lines 291–295, word for word. No +1 maximum Power Charges line, so dropping that claim was correct."
+    },
+    {
+     "claim": "Channel Mana is about 157 per second, so the extra second costs about +26 Mana/s",
+     "verdict": "wrong",
+     "note": "Flame_Breath.txt line 14: 'Cost: (88—157) Mana 6 Rage per second'. Mana is per use and only Rage is per second, so the extra second costs no extra Mana."
+    }
+   ],
+   "comment": "This is the cleanest gain in the round. Quality on the breath is ×1.25 on everything for nothing, and Powertread in a juiced map Empowers nearly every pull. Fix the Mana line and decide on Stormfire with a stopwatch, not hope."
+  },
+  {
+   "build": "011-trigger-architect",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "It reads the Empower straight off the page (line 20 consumes a Power Charge; 50% gained as Lightning, so a third of each tick is Lightning) and does the Lightning-does-not-feed-Ignite maths correctly from the cached Ignite page.",
+    "Keeping the Unravelling Ignite option and getting Shock from the breath's own Lightning fixes last round's unpriced trade. The ascendancy now loses nothing.",
+    "It is one button, walked, at −30% exactly. That passes the bar, and none of it slows map clear."
+   ],
+   "criticisms": [
+    "This is almost the same module as the crit engineer's (Powertread, Empower, Stormfire), minus the free quality ×1.25 and plus a Shock support that takes one of the player's priced Fire or Ignite sockets. Against its twin it is strictly behind unless the Shock test passes.",
+    "The Shock support's 'Cost Multiplier 120%' raises the 157 Mana per use to about 188, but no Mana budget is given. Midnight Braid's Recoup on damage taken is named as the cover, and on a lone boss that rate is unread and unpriced (L13).",
+    "Fireflower's drain is given as up to about 210 Life/s worst case with no recovery figure against it, and 'the player's loop holds' is the only answer. That is the build's survivability column in one line. Its Physical answer is also 'walk out in the 2 s gap', with only 5,200 Life and no Armour figure.",
+    "The 'Shock ×1.2 damage taken' upside is memory rank and is multiplied straight into the Stormfire ×1.25 to make ×1.5 'across the whole engine'. The Repulsion Waves and Remnant blasts are not Ignites, so Stormfire's ×1.25 applies only to the Ignite share (L10)."
+   ],
+   "suggestions": [
+    "Take the 20% quality line from the crit engineer: 5 of 6 s instead of 4 of 6 is ×1.25 ticks and Shock rolls, for no socket.",
+    "Drop the Shock support until the 30 s uptime test shows Empowered Lightning alone falls below about 40% Shock uptime. Keep the player's Fire support in that socket meanwhile.",
+    "Write the Mana line: 188 per use per 6 s, about 31 Mana/s, against a named regeneration and Mana Remnant rate.",
+    "Restate the upside as Stormfire ×1.25 on the Ignite share only, then Shock's damage-taken bonus on everything, each gated separately."
+   ],
+   "factcheck": [
+    {
+     "claim": "Stormfire is now 25% of Fire damage as additional Lightning on Ignites against Shocked targets",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt line 1309, word for word (previously 20%)."
+    },
+    {
+     "claim": "Flame Breath consumes a Power Charge to Empower, gaining 50% of damage as Lightning",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt lines 20 and 28, and tag SkillConsumesPowerChargesOnUse on line 99."
+    },
+    {
+     "claim": "The breath costs 157 Mana per use, about 188 with the Shock support",
+     "verdict": "ok",
+     "note": "Line 14: '(88—157) Mana' per use plus 6 Rage per second. The ×1.2 multiplier gives about 188. The arithmetic is right, but the budget is missing."
+    }
+   ],
+   "comment": "It is the right idea in the wrong order: the free uptime is left on the table and a socket is paid for Shock first. In a juiced map I'd take the twin build with quality and run this one's Shock support only if the stopwatch says so."
+  },
+  {
+   "build": "011-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "Spotting that Thawing and Amethyst sit full on a boss while Cast on Charm Use counts charges, not events, is sharp L16 thinking. Only non-Ruby picks are booked, and Ruby picks are booked at zero.",
+    "The rune slot is read correctly: Legacy of Elevore is helmet-only, and the old effect lines are named. Keeping The Brass Dome over Briskwrap, with the Ward loss priced, is the right call.",
+    "Elemental Discharge is finally on a Spell host inside Cast on Charm Use."
+   ],
+   "criticisms": [
+    "The +100% headline almost certainly does not exist. Fireflower 'Take 100 Fire Damage when you Ignite an Enemy' is direct damage taken, not a Hit, and Deflect works on Hits. The realistic module is the boss-swing case: 0.5 swings/s × 35% × half non-Ruby, about 0.09 picks/s, which is +29% of a payload whose damage is never given. That rounds to almost nothing on the floor.",
+    "The rune slot is not free. Legacy of Elevore replaces whatever the Mask's augment holds today, and the old rune text ('Charms gain 1 charge per Second, +1 Charm Slot') is exactly the charm-economy rune this player would want there. That loss is unpriced (L29).",
+    "There is no DPS floor at all (L3 broken on purpose), and Snap's numbers are unread. The pitch is a multiplier on an unknown, with its main branch resting on an unlikely reading.",
+    "On farming: nothing here makes maps faster. In packs the Deflect picks do saturate, but the payload is still a mystery spell. A juiced map gains nothing it can measure."
+   ],
+   "suggestions": [
+    "Test the self-hit question first, at a dummy with only Fireflower: one Amethyst flash with no Chaos Hit settles it. If there is none, book the module at +29% of payload and state the payload's DPS.",
+    "Read Snap's damage columns and give a floor for the Cast on Charm Use line, so ×1.29 means something in DPS.",
+    "Price what the Mask's current augment gives against the Elevore rune on the same sheet.",
+    "Put 'Charm Charges gained' ahead of Deflection on the tree, because it raises the Ruby loop too, with or without Deflect."
+   ],
+   "factcheck": [
+    {
+     "claim": "Legacy of Elevore now grants 'Use a Random Charm when you Deflect a Hit' and is a Helmet augment",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt line 1366; Legacy_of_Elevore.txt lines 12 and 18 ('Place into an empty Augment Socket in a Helmet')."
+    },
+    {
+     "claim": "Fireflower's self-hits might be deflected, saturating the module (+100%)",
+     "verdict": "unverified",
+     "note": "Fireflower's text is 'Take 100 Fire Damage when you Ignite an Enemy', which reads as direct damage, not a Hit. Speculative at best, and likely zero."
+    }
+   ],
+   "comment": "Clever bookkeeping, but this is a boss gimmick that probably runs on 0.09 picks a second. It doesn't clear a single map faster. Get the dummy test done before anyone buys a rune."
+  },
+  {
+   "build": "011-defence-auditor",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 4,
+   "plaudits": [
+    "It reads the Detonator tag on Flame Breath against Gas Grenade's 'Burning effects or Detonator skills will cause the cloud to explode'. That is a genuine new interaction for this player, and line 851 (ignited enemies no longer detonate clouds) is caught.",
+    "Rate limits are done properly: the charge clock is 0.667/s against a fire rate of 0.6/s, the fire rate binds, so a Cooldown Recovery support is rightly called a dead socket.",
+    "The engine is untouched and the Mortar Cannon 1.0 lines (12 s, 50% less cost, CDR bug fixed) are cited correctly."
+   ],
+   "criticisms": [
+    "The Mana budget is built on a wrong fact. The cached page gives Flame Breath a cost of '(88—157) Mana' per use plus Rage per second. 'Flame Breath costs Rage, not Mana' is false, so the real drain is about 26 Mana/s more than the 30.8/s stated. That is roughly 57 Mana/s against about 24 regeneration, and a 600 pool empties in under 20 s.",
+    "The return is too small for the effort: 430 DPS at 150 average against an engine around 4,000. That is about 10% for an extra button, two weapon-swap presses and a −70% deploy every 12 s, and if the day-one swap test fails it is zero. In a juiced map a totem you redeploy every 12 s is a pack-per-minute tax.",
+    "The fun case in packs is never priced. Clouds explode as soon as the breath touches them, so they never 'build up' while breathing, and with the fire rate binding there are only one or two clouds per gap. The '735% blasts' headline is really 0.6 blasts/s at ×0.5.",
+    "The Physical column is still a bare 5,200 Life with no Armour counted, and Shock has no answer. The auditor wrote that down honestly, but it has not fixed it."
+   ],
+   "suggestions": [
+    "Correct the Mana sheet with 157 per breath, and name a Mana Flask rate or Mana Remnant pickups per second that closes a gap of about 33/s.",
+    "Run the swap test before anything else. If a totem from set 2 keeps the crossbow's stats, keep the module; if not, drop it and the build is the player's.",
+    "Consider Long Fuse II out and Fire Exposure in (it is in the grenade's support list). That adds a debuff that lifts the whole Fire engine, not just the blast.",
+    "Restate the pitch for maps: Mortar Cannon placed at the pack plus the breath pull equals a cloud wipe. That is where this module earns its button."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flame Breath costs Rage, not Mana, so the breath adds nothing to the Mana budget",
+     "verdict": "wrong",
+     "note": "Flame_Breath.txt line 14: 'Cost: (88—157) Mana 6 Rage per second'. That is 157 Mana per use at gem 20."
+    },
+    {
+     "claim": "Mortar Cannon gives socketed grenades 100% increased Cooldown Recovery, 50% less attack speed and 50% less damage; 1.0 makes it 12 s, 50% less cost, CDR bug fixed",
+     "verdict": "ok",
+     "note": "Mortar_Cannon.txt lines 41–43, 50–51; Version_1.0.0.txt line 888."
+    },
+    {
+     "claim": "Detonator or Burning effects explode Gas Grenade clouds; ignited enemies no longer do",
+     "verdict": "ok",
+     "note": "Gas_Grenade.txt line 21; Flame Breath carries the Detonator tag (line 11); Version_1.0.0.txt line 851."
+    }
+   ],
+   "comment": "It is a neat interaction, but 430 DPS for two swaps and a −70% deploy every 12 seconds is a bad trade per map. With the Mana sheet wrong by a breath's cost, it runs dry in twenty seconds. It's right on the bar's edge, so I'm capping it at 4."
+  },
+  {
+   "build": "011-minion-conductor",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 4,
+   "plaudits": [
+    "This is the most honest revision in the round. It withdraws the bridge premise, works out the 4.3 s cycle with Khatal's, and puts a price on the wall (about 360 DPS of breath time) with a time-to-kill pass mark.",
+    "It fixes Fireflower over Igniferis (L29), uses the player's exact socket groups, and correctly rules Elemental Discharge off a damage-over-time wall.",
+    "Fireflower's +1–4 Fire levels lifting Raging Spirits is a nice piece of synergy, and the gem's 30 Spirit is put behind a drop rule."
+   ],
+   "criticisms": [
+    "The module costs 360 DPS for skulls whose damage is unread and booked at zero. The build's own floor says it is a net loss until a test proves otherwise. That is not a pitch, it is an experiment.",
+    "The 'one skull or two' risk is the whole build. A wall has a length, not a radius, so if it summons one skull the average is 0.54 on the boss and the module is dead by the build's own maths.",
+    "Mapping: skulls 'rush at nearby enemies' for 5 s off one wall every 9 s. That adds nothing to clear speed in a pulled pack the breath already deletes. On a farming strategy this is pure overhead.",
+    "The −70% cast every 9.3 s keeps the button count at two, but it adds a stop-start rhythm to a build whose selling point is walking."
+   ],
+   "suggestions": [
+    "Test at gem level 1 in Act 1 with walls every 2–3 s: if the skulls don't visibly carry levelling there, they won't carry a pinnacle.",
+    "If the test passes, give it Minion Damage keywords and the Raging Spirits quality line (+2 Limit). Otherwise put the 30 Spirit back into the player's Blasphemy curses.",
+    "Read the Raging Spirit monster stats from poe2db (the page lists 'Raging Spirits Monster') rather than booking zero."
+   ],
+   "factcheck": [
+    {
+     "claim": "Raging Spirits reserves 30 Spirit and Fire Spells you use yourself summon skulls",
+     "verdict": "ok",
+     "note": "Raging_Spirits.txt lines 16 and 18; Limit 10 on line 20."
+    },
+    {
+     "claim": "A Flame Wall summons 2 skulls (per 1.5 m of radius)",
+     "verdict": "unverified",
+     "note": "The 'per 1.5 m' text did not turn up in a grep of the cached page. A wall has a length, not a radius, so the build's own risk stands."
+    }
+   ],
+   "comment": "Spending 360 DPS of breath on skulls you can't price, in a build that already clears the pack, gets no maps-per-hour vote from me. It's honest, but it has to win the test before it's a build."
+  }
+ ],
+ "run": {
+  "secs": 103,
+  "lookups": 4,
+  "cost": 0.917476,
+  "agent": "claude"
+ }
+}

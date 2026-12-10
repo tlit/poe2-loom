@@ -1,0 +1,409 @@
+# poe2db: Herald_of_Ash
+# source: https://poe2db.tw/us/Herald_of_Ash
+# fetched: 2026-12-10T05:20:04.264Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
+
+- Herald of Ash SkillGemHeraldOfAsh
+- Supported By /46
+- Herald of Ash UniqueSkillGemHeraldOfAsh
+- Supported By /46 (Data\GemEffects/SupportedBy2 - 3)
+- Microtransactions /21
+- herald_of_ash buff
+Herald of Ash
+Buff
+Persistent, AoE, Fire, Duration, Herald
+Tier: 4
+Level: (4—20)
+Reservation: 30 Spirit
+Requires: Level (10—90), (21—157) Str
+Requires: Any Martial Weapon
+While active, enemies you sufficiently Overkill with non-Herald Attacks will cause an explosion that Ignites nearby enemies based on the Overkill damage dealt.
+Buff
+Ignite surrounding enemies if Overkill damage is at least 20% of enemy's maximum Life
+base deal no damage [1]
+Explosion
+Explosion radius is 1.2 metres
+Ignite duration is 3 seconds
+Base Ignite damage is (17.67—23)% of Overkill damage
+display statset no hit damage [1]
+Additional Effects From Quality:
+An additional +(0—5)% of Overkill damage contributes to base Ignite damage
+Buff grants (0—20)% increased Fire damage
+Skills can be managed in the Skills Panel.
+- Herald of Ash: Now ignites as though dealing 30-49% of overkill Damage as Fire Damage at gem levels 4-20, rather than igniting for 17.67-23% of overkill damage as fire damage per second. This does not affect the basic functionality of the skill, but fixes a number of bugs that caused its ignites to not function properly.
+Show hidden stats
+## Recommended Support Gems /5
+Tier | Gems
+1 | Magnified Area I, Precision I
+2 | Herbalism I, Direstrike I
+3 | Deadly Herald, Cannibalism I
+4 | Herbalism II, Direstrike II
+5 | Fire Mastery
+## From /2
+Lament Amulet · Uncut Spirit Gem (Level 4)
+## Level Effect /37
+Level | Requires Level | Str | Base Ignite damage is 16.67% of Overkill damage
+4 | 10 | 21 | 17.67, 1
+5 | 14 | 28 | 18, 1
+6 | 18 | 35 | 18.33, 1
+7 | 22 | 41 | 18.67, 1
+8 | 26 | 48 | 19, 1
+9 | 31 | 57 | 19.33, 1
+10 | 36 | 65 | 19.67, 1
+11 | 41 | 74 | 20, 1
+12 | 46 | 82 | 20.33, 1
+13 | 52 | 92 | 20.67, 1
+14 | 58 | 103 | 21, 1
+15 | 64 | 113 | 21.33, 1
+16 | 66 | 116 | 21.67, 1
+17 | 72 | 126 | 22, 1
+18 | 78 | 137 | 22.33, 1
+19 | 84 | 147 | 22.67, 1
+20 | 90 | 157 | 23, 1
+21 | | | 23.33, 1
+22 | | | 23.67, 1
+23 | | | 24, 1
+24 | | | 24.33, 1
+25 | | | 24.67, 1
+26 | | | 25, 1
+27 | | | 25.33, 1
+28 | | | 25.67, 1
+29 | | | 26, 1
+30 | | | 26.33, 1
+31 | | | 26.67, 1
+32 | | | 27, 1
+33 | | | 27.33, 1
+34 | | | 27.67, 1
+35 | | | 28, 1
+36 | | | 28.33, 1
+37 | | | 28.67, 1
+38 | | | 29, 1
+39 | | | 29.33, 1
+40 | | | 29.67, 1
+Acronym
+Herald, Overkill damage, Ignite, Life
+Id
+HeraldOfAsh
+BaseType
+Herald of Ash
+Class
+Skill Gems
+TargetTypes
+Any
+Type
+Buff, HasReservation, CausesBurning, Area, DamageOverTime, Fire, Herald, Duration, OngoingSkill, Persistent, AttackInPlace
+BuffIcon
+ItemType
+Metadata/Items/Gems/SkillGemHeraldOfAsh
+ActiveSkillsCode
+herald_of_ash
+## Version history /2
+Version | Changes
+1.0.0 | - Herald of Ash: Now ignites as though dealing 30-49% of overkill Damage as Fire Damage at gem levels 4-20, rather than igniting for 17.67-23% of overkill damage as fire damage per second. This does not affect the basic functionality of the skill, but fixes a number of bugs that caused its ignites to not function properly.
+0.2.0 | - Ice crystals can no longer apply on kill effects such as Herald of Ash and Trampletoe's overkill.
+- Herald of Ash's Explosion Radius is now 1.2 metres (previously 1).
+- Herald of Ash quality now provides "An additional +0-5% of Overkill damage contributes to base Ignite Damage", instead of the previous "Ignite surrounding enemies if Overkill damage is at least 0-2% of Enemy's Maximum Life" benefit that was actively detrimental.
+## Supported By /46
+Brutality ISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types.
+Brutality IISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types.
+Brutality IIISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types, as well as giving Hits from that skill a chance to ignore Physical Damage reduction.
+Compressed Duration ISupports any skill that has a duration making that duration shorter.
+Compressed Duration IISupports any skill that has a duration making that duration shorter.
+Prolonged Duration ISupports any skill that has a duration, making that duration longer.
+Prolonged Duration IISupports any skill that has a duration, making that duration longer.
+Vitality ISupports Persistent Buff Skills, causing you to gain Life Regeneration while the Skill is active.
+Vitality IISupports Persistent Buff Skills, causing you to gain Life Regeneration while the Skill is active.
+Herbalism ISupports Persistent Buff Skills, causing you to gain increased Life recovery from Flasks while the Skill is active.
+Herbalism IISupports Persistent Buff Skills, causing you to gain increased Life recovery from Flasks while the Skill is active.
+Cannibalism ISupports Persistent Buff Skills, causing you to recover Life on kill while the Skill is active.
+Cannibalism IISupports Persistent Buff Skills, causing you to recover Life on kill while the Skill is active.
+Thornskin ISupports Persistent Buff Skills, causing you to deal increased Thorns Damage while the Supported Skill is active.
+Thornskin IISupports Persistent Buff Skills, causing you to deal increased Thorns Damage while the Supported Skill is active.
+Direstrike ISupports Persistent Buff Skills, causing you to deal increased Attack Damage while on Low Life while the Supported Skill is active.
+Direstrike IISupports Persistent Buff Skills, causing you to deal increased Attack Damage while on Low Life while the Supported Skill is active.
+Cool HeadedSupports Persistent Buff Skills, causing Ignite applied to you to last for a shorter duration while the Supported Skill is active.
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+Deadly HeraldSupports Herald Skills, making their triggered effects deal more damage at the expense of higher Spirit cost.
+Swift Affliction ISupports any skill that deals damage, causing it to deal more non-Ailment damage over time but have a shorter duration.
+Swift Affliction IISupports any skill that deals damage, causing it to deal more non-Ailment damage over time but have a shorter duration.
+Swift Affliction IIISupports any skill that deals damage, causing effects with a duration of one second or less to deal more non-Ailment damage over time.
+Precision ISupports Persistent Buff Skills, causing you to gain increased Accuracy while the Skill is active.
+Precision IISupports Persistent Buff Skills, causing you to gain increased Accuracy while the Skill is active.
+Warm BloodedSupports Persistent Buff Skills, causing Freeze applied to you to last for a shorter duration while the Supported Skill is active.
+Magnified Area ISupports any skill with an area of effect, making it larger.
+Magnified Area IISupports any skill with an area of effect, making it larger.
+Concentrated AreaSupports any skill with an area of effect, causing that area to be smaller but any area damage it deals to be higher.
+Fire MasterySupports Fire skills, granting them an additional level. Does not support skills which do not have levels.
+Clarity ISupports Persistent Buff Skills, causing you to gain increased Mana Regeneration while the Skill is active.
+Clarity IISupports Persistent Buff Skills, causing you to gain increased Mana Regeneration while the Skill is active.
+AcrimonySupports Skills which can Damage Enemies. Enemies affected by Damage over time from Supported Skills which was not caused by a Damaging Ailment have reduced Life regeneration rate. Only the strongest instance of this Debuff will apply. Does not Support Skills used by Minions.
+Mysticism ISupports Persistent Buff Skills, causing you to deal increased Spell Damage while on full Energy Shield while the Supported Skill is active.
+Mysticism IISupports Persistent Buff Skills, causing you to deal increased Spell Damage while on full Energy Shield while the Supported Skill is active.
+Upwelling ISupports Persistent Buff Skills, causing your Minions to deal increased Damage while you are not on full Mana while the Supported Skill is active.
+Upwelling IISupports Persistent Buff Skills, causing your Minions to deal increased Damage while you are not on full Mana while the Supported Skill is active.
+Strong HeartedSupports Persistent Buff Skills, causing Shock applied to you to last for a shorter duration while the Supported Skill is active.
+Atziri's CommunionSupports Persistent Skills, making them Reserve Life instead of Spirit. Cannot Support Skills which create Minions.
+Her DeclarationSupports Persistent Buff Skills, causing enemies that enter your Presence to become Intimidated while the Skill is active.
+Seraph's HeartSupports Persistent Buff Skills, providing a chance for enemies to calculate their Hits as though your Resistances were 90% while the skill is active.
+Arbiter's ReachSupports Persistent Buff Skills, causing you periodically grant Guard to allies in your Presence while the Skill is active.
+Runic ExtractionSupports any Skill that deals damage. Enemies you kill with supported Skills have a chance to drop a Verisium Infusion Remnant.
+Healing RunesSupports Persistent Buff Skills, causing you to lose Runic Ward and heal nearby allies based on the Ward lost. Healing done is split between allies who are not on full Life.
+Herald of Ash
+Buff
+Persistent, AoE, Fire, Duration, Herald
+Level: (1—20)
+Requires: Level (1—90)
+Requires: Any Martial Weapon
+While active, enemies you sufficiently Overkill with non-Herald Attacks will cause an explosion that Ignites nearby enemies based on the Overkill damage dealt.
+Buff
+Ignite surrounding enemies if Overkill damage is at least 20% of enemy's maximum Life
+base deal no damage [1]
+skill desired amount override [1]
+Explosion
+Explosion radius is 1.2 metres
+Ignite duration is 3 seconds
+Base Ignite damage is (16.67—23)% of Overkill damage
+display statset no hit damage [1]
+skill desired amount override [1]
+Skills can be managed in the Skills Panel.
+- Herald of Ash: Now ignites as though dealing 30-49% of overkill Damage as Fire Damage at gem levels 4-20, rather than igniting for 17.67-23% of overkill damage as fire damage per second. This does not affect the basic functionality of the skill, but fixes a number of bugs that caused its ignites to not function properly.
+Show hidden stats
+## Recommended Support Gems /5
+Tier | Gems
+1 | Magnified Area I, Precision I
+2 | Herbalism I, Direstrike I
+3 | Deadly Herald, Cannibalism I
+4 | Herbalism II, Direstrike II
+5 | Fire Mastery
+## From /1
+The Coming Calamity
+## Level Effect /40
+Level | Requires Level | Base Ignite damage is 16.67% of Overkill damage
+1 | 0 | 16.67, 1
+2 | 3 | 17, 1
+3 | 6 | 17.33, 1
+4 | 10 | 17.67, 1
+5 | 14 | 18, 1
+6 | 18 | 18.33, 1
+7 | 22 | 18.67, 1
+8 | 26 | 19, 1
+9 | 31 | 19.33, 1
+10 | 36 | 19.67, 1
+11 | 41 | 20, 1
+12 | 46 | 20.33, 1
+13 | 52 | 20.67, 1
+14 | 58 | 21, 1
+15 | 64 | 21.33, 1
+16 | 66 | 21.67, 1
+17 | 72 | 22, 1
+18 | 78 | 22.33, 1
+19 | 84 | 22.67, 1
+20 | 90 | 23, 1
+21 | | 23.33, 1
+22 | | 23.67, 1
+23 | | 24, 1
+24 | | 24.33, 1
+25 | | 24.67, 1
+26 | | 25, 1
+27 | | 25.33, 1
+28 | | 25.67, 1
+29 | | 26, 1
+30 | | 26.33, 1
+31 | | 26.67, 1
+32 | | 27, 1
+33 | | 27.33, 1
+34 | | 27.67, 1
+35 | | 28, 1
+36 | | 28.33, 1
+37 | | 28.67, 1
+38 | | 29, 1
+39 | | 29.33, 1
+40 | | 29.67, 1
+Acronym
+Herald, Overkill damage, Ignite, Life
+Id
+UniqueHeraldOfAsh
+BaseType
+Herald of Ash
+Class
+Skill Gems
+TargetTypes
+Any
+Type
+Buff, HasReservation, CausesBurning, Area, DamageOverTime, Fire, Herald, Duration, OngoingSkill, Persistent, AttackInPlace
+BuffIcon
+ItemType
+Metadata/Items/Gems/UniqueSkillGemHeraldOfAsh
+ActiveSkillsCode
+herald_of_ash
+## Version history /2
+Version | Changes
+1.0.0 | - Herald of Ash: Now ignites as though dealing 30-49% of overkill Damage as Fire Damage at gem levels 4-20, rather than igniting for 17.67-23% of overkill damage as fire damage per second. This does not affect the basic functionality of the skill, but fixes a number of bugs that caused its ignites to not function properly.
+0.2.0 | - Ice crystals can no longer apply on kill effects such as Herald of Ash and Trampletoe's overkill.
+- Herald of Ash's Explosion Radius is now 1.2 metres (previously 1).
+- Herald of Ash quality now provides "An additional +0-5% of Overkill damage contributes to base Ignite Damage", instead of the previous "Ignite surrounding enemies if Overkill damage is at least 0-2% of Enemy's Maximum Life" benefit that was actively detrimental.
+## Supported By /46
+Brutality ISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types.
+Brutality IISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types.
+Brutality IIISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types, as well as giving Hits from that skill a chance to ignore Physical Damage reduction.
+Compressed Duration ISupports any skill that has a duration making that duration shorter.
+Compressed Duration IISupports any skill that has a duration making that duration shorter.
+Prolonged Duration ISupports any skill that has a duration, making that duration longer.
+Prolonged Duration IISupports any skill that has a duration, making that duration longer.
+Vitality ISupports Persistent Buff Skills, causing you to gain Life Regeneration while the Skill is active.
+Vitality IISupports Persistent Buff Skills, causing you to gain Life Regeneration while the Skill is active.
+Herbalism ISupports Persistent Buff Skills, causing you to gain increased Life recovery from Flasks while the Skill is active.
+Herbalism IISupports Persistent Buff Skills, causing you to gain increased Life recovery from Flasks while the Skill is active.
+Cannibalism ISupports Persistent Buff Skills, causing you to recover Life on kill while the Skill is active.
+Cannibalism IISupports Persistent Buff Skills, causing you to recover Life on kill while the Skill is active.
+Thornskin ISupports Persistent Buff Skills, causing you to deal increased Thorns Damage while the Supported Skill is active.
+Thornskin IISupports Persistent Buff Skills, causing you to deal increased Thorns Damage while the Supported Skill is active.
+Direstrike ISupports Persistent Buff Skills, causing you to deal increased Attack Damage while on Low Life while the Supported Skill is active.
+Direstrike IISupports Persistent Buff Skills, causing you to deal increased Attack Damage while on Low Life while the Supported Skill is active.
+Cool HeadedSupports Persistent Buff Skills, causing Ignite applied to you to last for a shorter duration while the Supported Skill is active.
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+Deadly HeraldSupports Herald Skills, making their triggered effects deal more damage at the expense of higher Spirit cost.
+Swift Affliction ISupports any skill that deals damage, causing it to deal more non-Ailment damage over time but have a shorter duration.
+Swift Affliction IISupports any skill that deals damage, causing it to deal more non-Ailment damage over time but have a shorter duration.
+Swift Affliction IIISupports any skill that deals damage, causing effects with a duration of one second or less to deal more non-Ailment damage over time.
+Precision ISupports Persistent Buff Skills, causing you to gain increased Accuracy while the Skill is active.
+Precision IISupports Persistent Buff Skills, causing you to gain increased Accuracy while the Skill is active.
+Warm BloodedSupports Persistent Buff Skills, causing Freeze applied to you to last for a shorter duration while the Supported Skill is active.
+Magnified Area ISupports any skill with an area of effect, making it larger.
+Magnified Area IISupports any skill with an area of effect, making it larger.
+Concentrated AreaSupports any skill with an area of effect, causing that area to be smaller but any area damage it deals to be higher.
+Fire MasterySupports Fire skills, granting them an additional level. Does not support skills which do not have levels.
+Clarity ISupports Persistent Buff Skills, causing you to gain increased Mana Regeneration while the Skill is active.
+Clarity IISupports Persistent Buff Skills, causing you to gain increased Mana Regeneration while the Skill is active.
+AcrimonySupports Skills which can Damage Enemies. Enemies affected by Damage over time from Supported Skills which was not caused by a Damaging Ailment have reduced Life regeneration rate. Only the strongest instance of this Debuff will apply. Does not Support Skills used by Minions.
+Mysticism ISupports Persistent Buff Skills, causing you to deal increased Spell Damage while on full Energy Shield while the Supported Skill is active.
+Mysticism IISupports Persistent Buff Skills, causing you to deal increased Spell Damage while on full Energy Shield while the Supported Skill is active.
+Upwelling ISupports Persistent Buff Skills, causing your Minions to deal increased Damage while you are not on full Mana while the Supported Skill is active.
+Upwelling IISupports Persistent Buff Skills, causing your Minions to deal increased Damage while you are not on full Mana while the Supported Skill is active.
+Strong HeartedSupports Persistent Buff Skills, causing Shock applied to you to last for a shorter duration while the Supported Skill is active.
+Atziri's CommunionSupports Persistent Skills, making them Reserve Life instead of Spirit. Cannot Support Skills which create Minions.
+Her DeclarationSupports Persistent Buff Skills, causing enemies that enter your Presence to become Intimidated while the Skill is active.
+Seraph's HeartSupports Persistent Buff Skills, providing a chance for enemies to calculate their Hits as though your Resistances were 90% while the skill is active.
+Arbiter's ReachSupports Persistent Buff Skills, causing you periodically grant Guard to allies in your Presence while the Skill is active.
+Runic ExtractionSupports any Skill that deals damage. Enemies you kill with supported Skills have a chance to drop a Verisium Infusion Remnant.
+Healing RunesSupports Persistent Buff Skills, causing you to lose Runic Ward and heal nearby allies based on the Ward lost. Healing done is split between allies who are not on full Life.
+## Microtransactions /21
+Invisible Buff Effect
+Item Skin, Miscellaneous
+Cost: 50
+Removes the visual effects on the player from arctic armour, tempest shield, blood rage, molten shell, plague bearer, phase run, petrified blood, withering step, any aura, any blasphemied curse, or any herald gem.
+Ghostflame Herald of Ash
+Herald of Ash Skin, Ghostflame
+Cost: 80
+Your Herald of Ash becomes infused with ghostly fire.
+Gloom Herald Effect
+Herald Skin, Gloom
+Cost: 125
+Your Herald of Ash, Thunder or Ice becomes a dark effect.
+Divine Herald Effect
+Herald Skin, Miscellaneous
+Cost: 125
+Your Herald of Ash, Thunder or Ice becomes a divine effect.
+Purple Herald Effect
+Herald Skin, Purple
+Cost: 125
+Your Herald of Ash, Thunder or Ice becomes a purple effect.
+Gore Herald Effect
+Herald Skin, Gore
+Cost: 125
+Your Herald of Ash, Thunder or Ice becomes a gory effect.
+Innocence Herald Effect
+Herald Skin, Sin and Innocence
+Cost: 125
+Your Herald of Ash, Thunder or Ice becomes an innocence effect.
+Sin Herald Effect
+Herald Skin, Sin and Innocence
+Cost: 125
+Your Herald of Ash, Thunder or Ice becomes a sin effect.
+Wasteland Herald Effect
+Herald Skin, Apocalypse
+Cost: 125
+Your Herald of Ash, Thunder or Ice becomes a Wasteland Effect.
+Automaton Herald Effect
+Herald Skin, Apocalypse
+Cost: 125
+Your Herald of Ash, Thunder or Ice becomes an Automaton Effect.
+Celestial Herald Effect
+Herald Skin, Celestial
+Cost: 125
+Your Herald becomes a Celestial Effect.
+Blood Guard Herald Effect
+Herald Skin, Oriath
+Cost: 125
+Your Herald becomes a Blood Guard Effect.
+Faith Guard Herald Effect
+Herald Skin, Oriath
+Cost: 125
+Your Herald becomes a Faith Guard Effect.
+Demonic Herald Effect
+Herald Skin, Demonic
+Cost: 100
+Your Herald becomes a Demonic Effect.
+Sunprism Herald Effect
+Herald Skin, Sunprism
+Cost: 125
+Your Herald becomes a Sunprism Effect.
+White Herald Effect
+Herald Skin, Polaris
+Cost: 110
+Your Herald becomes a White Effect.
+Stygian Herald Effect
+Herald Skin, Stygian
+Cost: 125
+Your Herald becomes a Stygian Effect.
+Dragon Hunter Herald Effect
+Herald Skin, Dragon
+Cost: 130
+Your Herald becomes a Dragon Hunter Effect.
+Transcendence Herald Effect
+Herald Skin, Glimmerwood
+Cost: 145
+Your Herald becomes a Transcendence Effect.
+Darkwood Herald Effect
+Herald Skin, Darkwood
+Your Herald becomes a Darkwood Effect.
+Despair Herald Effect
+Herald Skin, Warlord
+Cost: 220
+Your Herald becomes a Despair Effect.
+Herald of Ash
+Overkilling an enemy will burn nearby enemies based on overkill damage.
+fire_damage_+%
+IsRemovable
+1
+IsSkillBuff
+1
+BuffGroupsID
+31
+IsBuffDefinition
+1
+BuffMergeModesID
+3
+##
+Codefire damage +%IsPublic1IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable1StatSemantics1
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

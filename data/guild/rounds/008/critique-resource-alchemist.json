@@ -1,0 +1,227 @@
+{
+ "round": 8,
+ "persona": "resource-alchemist",
+ "personaName": "The Resource Alchemist",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "008-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "It found a real 1.0 change nobody else priced as a payoff. Fan The Flames goes to 10 charges, one every 0.2 s (line 1207, checked), and Wing Blast is a Wind skill the Wyvern already has.",
+    "The boss sheet is honest. Fan is limited to the wingbeat rate on one target, and the 5/s cap is never added on a lone boss (L3).",
+    "Takeaway (1) fits the player's engine well. Wing Blast fills Flame Breath's 6 s cooldown (line 957) in the same form and on the same Talisman, which tunes the heartbeat instead of replacing it."
+   ],
+   "criticisms": [
+    "The boss floor is about 2.3k DPS before resistances. In ledger terms the build earns its keep in packs and is close to bankrupt on a pinnacle.",
+    "The whole boss payoff is gated on an Ignite that Wing Blast's roughly 28% Fire share has to land against a pinnacle threshold. Fan cannot Ignite, so a missed Ignite turns the floor into Wing Blast alone (about 1.56k).",
+    "Three of the four Invoker notables are from memory. An ascendancy path that is 75% unchecked is a ledger with blank rows.",
+    "Flamewalker's Spirit cost is assumed but not booked with a number, and Blasphemy plus Flammability sits beside it. The Spirit line has no total (L15).",
+    "Nothing turns Mana into damage. The −26/s Mana deficit is plugged with a flask, and the third socket is left empty. That is two unspent assets."
+   ],
+   "suggestions": [
+    "Make the third Wing Blast socket Elemental Penetration (line 1068) only once its value has been read. Until then, try a socket that raises the Ignite chance on Wing Blast's Fire share, because the Ignite is the one gate on the whole boss payoff.",
+    "Read the Invoker notables from poe2db before the next round and put a Spirit total on Blasphemy, Flammability and Flamewalker.",
+    "Make takeaway (1) the headline. As a second button on the Flame Breath build, Wing Blast and Fan spread the boss's compounded Ignite onto adds that are already present, which is worth more than the standalone build."
+   ],
+   "factcheck": [
+    {
+     "claim": "Fan The Flames: 10 cooldown charges, one every 0.2 s",
+     "verdict": "ok",
+     "note": "Line 1207 says exactly that, under the generic name 'Fan The Flames'. Whether it covers the II version stays a day-one test, as stated."
+    },
+    {
+     "claim": "Wing Blast: 0.3 s Added Attack Time and roughly 10% more damage in 1.0",
+     "verdict": "ok",
+     "note": "Line 970 confirms both."
+    }
+   ],
+   "comment": "I'll mark my own homework: the detonator is a real 1.0 find, but on a boss the income is 1.2 explosions a second, so it belongs as the Wyvern's second button rather than a build of its own."
+  },
+  {
+   "build": "008-attack-savant",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 4,
+   "plaudits": [
+    "Armour as a fuse is a genuinely new currency for this player. The Fully Broken plus Sundered chain is cited line by line (552, 553, 852, 396).",
+    "Floors are given with Sundered and without it, and the build admits that its on-the-move claim depends on the 0.5 tree. Those are honest risk lines.",
+    "The Uul-Netol's Embrace takeaway for Repulsion is a neat conversion. Physical turns into Chaos, and the Chaos breaks Armour at 5% (line 1327)."
+   ],
+   "criticisms": [
+    "The engine's fuel is wrong. Line 691 ('Wind Blast: Break Armour equal to 20% of Physical') sits under 'Gemling Legionnaire: Advanced Thaumaturgy additional Quality effects' (header at line 613–614). Wind Blast's ordinary quality gives more damage within 1.5 m (0.3.0 history on the cached page). A Pathfinder therefore breaks Armour only through Uul-Netol's 5% of Chaos, about 37 per hit instead of 413. Armour Explosion, Fully Broken and Sundered all stall.",
+    "The bar is met only through 0.5-tree notables: 70% × 0.6 = 42% without them, which fails. The build flags this, but the floor still assumes those notables.",
+    "Wind Blast is listed twice as a skill on two sets, with a 'not a second socket set' caveat. That is a draft fragment (L11).",
+    "Rapid Attacks II is priced at ×1.2 with its page unread. It is 20% increased attack speed, not ×1.2 more damage on top of the tree.",
+    "The Mana budget runs at −73/s with about 14 s of pool. That is an unpaid cost carried into every boss fight."
+   ],
+   "suggestions": [
+    "Either switch to Gemling Legionnaire, where line 691 actually applies, or find a real Armour-break source (an Armour Break support, or a staff or tree Armour-break stat) and reprice the break rate.",
+    "Put Armour Break III in the slot Magnified Area II holds, so that the fuse has fuel.",
+    "Book the Mana: Mana Leech on the staff or a cost-efficiency keyword, with the net figure per second."
+   ],
+   "factcheck": [
+    {
+     "claim": "Wind Blast at 20% quality breaks Armour equal to 20% of Physical (line 691)",
+     "verdict": "wrong",
+     "note": "Line 691 is in the Gemling Legionnaire Advanced Thaumaturgy list of extra quality effects (lines 613–692). A Pathfinder does not get it."
+    },
+    {
+     "claim": "Running Assault: 40% less Movement Speed Penalty",
+     "verdict": "ok",
+     "note": "Line 696 confirms it. 70% × 0.6 = 42% before tree notables."
+    }
+   ],
+   "comment": "Lovely ledger, but the deposit line belongs to another ascendancy: the Armour-break income is a Gemling quality perk, so a Pathfinder's account opens with about 37 Armour per swing."
+  },
+  {
+   "build": "008-crit-engineer",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 3,
+   "plaudits": [
+    "Crit treated as a currency that buys triggered spells is a good frame for a 1.0 where crit is scarce, and the cut of Supercritical (×1.035) is shown with its arithmetic.",
+    "Cast on Critical's Energy per crit is kept out of the floor and made a day-one test, as L18 asks.",
+    "The warning not to chase crit on the Repulsion Wave is a useful note for the player."
+   ],
+   "criticisms": [
+    "Fails the on-the-move bar. Line 655 ('Ice Shot: 20% reduced Movement Speed Penalty') is a Gemling Legionnaire alternative-quality line (the Advanced Thaumaturgy list, lines 614–692), not a base change. Ice Shot's own quality gives 0–40%, so the penalty is 70% × 0.6 = 42%, above 30%. The overall is capped at 4.",
+    "Elemental Focus reads 'Supported Skills cannot inflict Elemental Ailments' (cached page), and Freeze is an Elemental Ailment. It switches off Ice Shot's Freeze, which removes Cold Exposure and the Freeze that Discharge consumes. That is two sockets bought and then shut down (L4, L9).",
+    "Endless Munitions at ×1.5 is labelled speculative but sits inside the floor. A floor should hold only read data (L18).",
+    "Elemental Discharge appears both in Cast on Critical's support list and on Frost Bomb, and Frost Bomb is listed as a support. The socket map is muddled (L1, L11)."
+   ],
+   "suggestions": [
+    "Swap Elemental Focus for Supercritical or a flat Cold multiplier. Keeping Freeze is worth more, because it funds both Exposure and Discharge.",
+    "Fix movement with Pathfinder's Running Assault (42% × 0.6 = 25%), or play Gemling to get line 655's extra 20%. Otherwise choose a bow skill with a lower penalty.",
+    "Write the socket map once: Cast on Critical → Frost Bomb → Elemental Discharge."
+   ],
+   "factcheck": [
+    {
+     "claim": "Ice Shot has 20% reduced movement penalty in 1.0 plus 40% from quality, giving 28%",
+     "verdict": "wrong",
+     "note": "Line 655 sits under the Gemling Legionnaire alternative-quality list. The cached Ice Shot page shows −70% with (0–40)% reduced from quality, so the result is 42%."
+    },
+    {
+     "claim": "Elemental Focus is safe because the hit is all Cold",
+     "verdict": "wrong",
+     "note": "The cached page says 'Supported Skills cannot inflict Elemental Ailments', so Freeze is lost."
+    }
+   ],
+   "comment": "You spent the Freeze twice, on Exposure and on Discharge, and then sold it to Elemental Focus for 25%. That ledger doesn't balance, and at 42% movement penalty the archer is planted."
+  },
+  {
+   "build": "008-pinnacle-racer",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "The movement maths is clean and checked: Twister's 50% (line 972) × 0.6 from Running Assault (line 696) = 30%, exactly on the bar.",
+    "Two buttons, a cheap no-unique budget, and a primer named for every stage (L6).",
+    "The Overchannel-on-Flame-Breath takeaway is sound: a 3 s minimum channel (line 1093 and the cached page) always clears its 1.5 s threshold."
+   ],
+   "criticisms": [
+    "Line 985: Twisters fired together can hit the same target only once per 1 s. The '2.5 explosions/s on a boss' floor ignores this, so Fan's boss rate is about the number of live Twister casts per second, not contact frequency.",
+    "There is no boss DPS figure at all, only explosion counts. A ledger with no totals.",
+    "Overchannel sits in Twister's support list, and Rapid Attacks II is listed as a 'skill' only to explain the swap. These are draft fragments (L11).",
+    "Searing Flame II's value is from memory and its 1.0 notes were not searched (L2). Brew Concoction and Explosive Concoction are also from memory.",
+    "The headline (Fan The Flames' 1.0 bank) is the same find as 008-alchemist's, so it is less new in the round, though still new to the player."
+   ],
+   "suggestions": [
+    "Reprice the boss rate under line 985: casts per second × twister duration overlap, at one hit per cast per second, and give a DPS floor.",
+    "Put Rapid Attacks II straight into Twister's third socket and delete the Overchannel line.",
+    "Charges for Explosive Concoction come from flasks. Give the flask-charge income per second against the 4 s press cadence (L13)."
+   ],
+   "factcheck": [
+    {
+     "claim": "Twister movement penalty 50%, so 30% with Running Assault",
+     "verdict": "ok",
+     "note": "Lines 972 and 696 confirm it."
+    },
+    {
+     "claim": "Floor of about 2.5 Fan explosions/s on a single boss",
+     "verdict": "wrong",
+     "note": "Line 985 limits Twisters from one cast to one hit per target per 1 s, so the rate depends on how many casts are live, not on 'contact'."
+    }
+   ],
+   "comment": "Ten charges in the bank and a 5/s salary, but line 985 pays a boss Twister once a second per cast. Show me the payslip before you quote the bonus."
+  },
+  {
+   "build": "008-trigger-architect",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "This is a true resource conversion: ailments become Energy and Energy becomes Comets, with the 240 Energy cap derived from Comet's 2.4 s cast (line 899) and line 836's Monster Power cap named as a risk.",
+    "The best takeaway of the round for the player. Cast on Elemental Ailment holding Firestorm turns Ignites that Flame Breath already applies every tick into free Fire Hits, more Fireflower triggers and more Compounding Ignite. That is waste turned into fuel.",
+    "The Shock and Freeze rates are kept apart, and the floor is Shock-only (L16, L18)."
+   ],
+   "criticisms": [
+    "L2 broken twice. Lightning Penetration (line 1240) and Cold Penetration (line 1168) can no longer be obtained, and both became Elemental Penetration.",
+    "Elemental Focus on Comet means 'cannot inflict Elemental Ailments' (cached page), so Comet can never Freeze. That kills the Freeze refill loop and Cold Exposure's trigger on the same skill. The 'L4 checked' claim is wrong.",
+    "Movement: Ball Lightning is −70% while casting. The 23% figure is a time average over a 2.4 s press cadence, which stretches the bar's 'while used'. It needs the cast-speed source named.",
+    "The Stormweaver notables are from memory, and the Freeze upside rests on Shaper of Winter."
+   ],
+   "suggestions": [
+    "Replace both penetration gems with Elemental Penetration on one skill only (L1). Comet is the better home.",
+    "Take Elemental Focus off Comet and put in a Freeze-buildup or flat Cold multiplier, so that the Freeze refill can actually happen.",
+    "For the Wyvern takeaway, give the Spirit trade explicitly: 100 Spirit for Cast on Elemental Ailment against what it displaces (Wither or Into the Breach supports), with the expected Firestorm triggers per second on a lone boss."
+   ],
+   "factcheck": [
+    {
+     "claim": "Lightning Penetration and Cold Penetration as supports",
+     "verdict": "wrong",
+     "note": "Lines 1240 and 1168: no longer obtainable, converted into Elemental Penetration."
+    },
+    {
+     "claim": "Elemental Focus is safe on Comet because Freeze comes from Shaper of Winter",
+     "verdict": "wrong",
+     "note": "The cached Elemental Focus page says supported skills cannot inflict Elemental Ailments, so Comet cannot Freeze whatever builds the buildup."
+    },
+    {
+     "claim": "Energy per threshold-scaled instance capped at Monster Power",
+     "verdict": "ok",
+     "note": "Line 836 confirms it. Whether the cap covers the flat Freeze gain is correctly left as a risk."
+    }
+   ],
+   "comment": "Now that's a ledger I like: free Ignites converted into Firestorms at no button cost. Fix the two penetration gems that no longer exist and stop Elemental Focus confiscating your Freeze dividend."
+  }
+ ],
+ "run": {
+  "secs": 117,
+  "lookups": 11,
+  "cost": 0.9595945000000001,
+  "agent": "claude"
+ }
+}

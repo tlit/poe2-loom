@@ -1,0 +1,253 @@
+{
+ "round": 10,
+ "persona": "survivalist",
+ "personaName": "The Hardcore Survivalist",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "010-crit-engineer",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "It keeps the player's engine. Flame Breath stays the only button and the module feeds it, so the player's bar is met: −30% (line 957), one button, and Power Charges are genuinely new to the player.",
+    "Empower is read from the page, not from memory. The cached Flame Breath page says 'Consumes a Power Charge if possible to Empower the Skill', with 50% gained as Lightning and 50% less Rage per second. Powertread's lines 292–293 are quoted correctly.",
+    "The build is honest that the Empower adds nothing to Ignite magnitude, because Lightning does not ignite. It also keeps Blazing Critical, Stormfire and Shock out of the floor (L18).",
+    "Both new supports are legal. Blazing Critical and Stormfire both list Flame Breath in their cached Skill Gems lists."
+   ],
+   "criticisms": [
+    "The core timeline is wrong, and with it the ×1.17 headline. The cached Flame Breath page says 'channelled skill do not go on cooldown on finishing channel', and patch 0.4.0c says it 'only goes on cooldown upon beginning channelling'. The 6 s cooldown runs during the channel, so 9/15 and 14/20 are not the cycles. With no Rage refill the cycle is 4 s on and 2 s off (67%) whether or not the breath is Empowered. With 30 Rage, both versions outlast the cooldown.",
+    "Rage is the real gate, and it is unpriced. The page says 'Cannot gain Rage while using this Skill', and no Rage source is named. On a lone boss after the first breath, the Empower's 'spend Rage more slowly' half is probably worth zero. What remains is the 50% Lightning share, which helps Hits and Repulsion but not the Ignite.",
+    "The defence layers do not hold. 4,800 Life with Brass Dome Armour stops about 6% of a 5,000 slam, so the largest Physical hit survived is about 5,100. That is one layer where I want three. Powertread also takes about 70% resistance out of the boots and puts more pressure on rings that are already doing all the work.",
+    "Recovery on a lone boss is 'Life Flask only'. Fireflower costs 30–35 Life per Ignite at an unmeasured rate, so the Life budget per second is left open (L13 only partly applied)."
+   ],
+   "suggestions": [
+    "Redo the timeline with the cooldown starting when the channel starts: 4 s on and 2 s off without Rage, then show what a Rage source (Rageforged-style or a tree keyword) would add. Sell the Empower on its 50% Lightning share of Hits and Repulsion pops, not on uptime.",
+    "Add a Physical layer. Chayula's Gift's 20% of Physical taken as Chaos (line 763) is on the player's own ascendancy and is free if the path reaches it.",
+    "Price the Fireflower drain per second at the measured new-Ignite rate, and name a recovery source that works on a lone boss, such as Igniferis-style regeneration doubled into bursts."
+   ],
+   "factcheck": [
+    {
+     "claim": "Uptime goes from 9/15 = 60% to 14/20 = 70% because the 6 s cooldown follows the channel",
+     "verdict": "wrong",
+     "note": "The cached Flame Breath page has 'channelled skill do not go on cooldown on finishing channel [1]', and the 0.4.0c history says the cooldown starts when channelling begins. The cooldown overlaps the channel, so the claimed cycles and the ×1.17 do not hold."
+    },
+    {
+     "claim": "Flame Breath consumes a Power Charge to Empower: 50% gained as Lightning and 50% less Rage per second",
+     "verdict": "ok",
+     "note": "Lines 20, 28 and 30 of the cached page, and the SkillConsumesPowerChargesOnUse tag. The page also says 'Cannot gain Rage while using this Skill'."
+    },
+    {
+     "claim": "Powertread: 20% chance for Remnants to be Power Charge Remnants, plus Power Leylines",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt lines 292–293."
+    }
+   ],
+   "comment": "The idea is good and the arithmetic sits on a cooldown that does not work the way you drew it. Layers: Life, some Armour, Flask. Three, and only one of them stops a slam."
+  },
+  {
+   "build": "010-defence-auditor",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "The mechanic is real. Gas Grenade's cached page says 'Burning effects or Detonator skills will cause the cloud to explode', Flame Breath carries the Detonator tag, and line 851 removes the Ignite detonation. The breath really is the only fuse.",
+    "It has the best defence ledger in the round: Physical and Elemental mitigation given separately, the largest hits (about 22,000 Elemental, 5,200 Physical), and a recovery floor of 8 Life/s. Writing 'this is the weak column' is what I want to see.",
+    "It states its own movement breach (−42% for about 0.4 s per throw) rather than hiding it. Running Assault and Sustainable Practices are read at their released values (lines 696–697).",
+    "No unique is required, so it is the cheapest build here."
+   ],
+   "criticisms": [
+    "It fails the player's bar on the engine. This is a Pathfinder Ranger, so Chayula's Remnants, Unravelling, Repulsion pops, the Fireflower and Ruby loop and the Discharge consume are all gone. Flame Breath has empty sockets and is only a fuse. That replaces the engine instead of tuning it, so the overall is capped at 4.",
+    "The cycle is 6 s, not 10. The cooldown starts when the channel starts (cached page and 0.4.0c), so with no Rage it is 4 s on and 2 s off. Throws have to fit into a 2 s gap that also contains a weapon swap and leaving Wyvern form. The weapon swap is not on the timeline.",
+    "The damage is small for a two-button build: 478 DPS sustained at a 150 crossbow, before tree. The Talisman's breath damage is left unread, so the floor ignores the button you hold most.",
+    "Physical: 5,200 Life with no Armour, and evasion is memory rank. Chaos resistance starts at 0% with a single suffix. Shock is an admitted gap.",
+    "It rests on an unanswered snapshot question: does a cloud thrown from set 2 keep the crossbow's damage after you swap back? If not, the floor is wrong."
+   ],
+   "suggestions": [
+    "Ship this as what the takeaway already is: a crossbow on set 2 of the player's Chayula build, with Flame Breath and the full player engine as set 1. Price the swap and the 2 s gap honestly.",
+    "Put Cooldown Recovery I on Gas Grenade (it is on the cached page's support list). The floor's rate term is charges per second, so recovery rate is the multiplier that counts.",
+    "On a Chayula version, add Chayula's Gift (20% of Physical taken as Chaos, line 763) as the Physical layer this ledger is missing."
+   ],
+   "factcheck": [
+    {
+     "claim": "Detonator skills explode Gas Grenade clouds; Limit 6, 2 s Detonation Time, usable while moving",
+     "verdict": "ok",
+     "note": "Cached Gas_Grenade page, lines 21, 23, 33 and 48. Line 884 confirms 735% and 6 charges at gem 20."
+    },
+    {
+     "claim": "The Flame Breath cycle is 10 s: 4 s of breath, then a 6 s cooldown",
+     "verdict": "wrong",
+     "note": "The cached page says the cooldown does not start on finishing the channel, and 0.4.0c says it starts when channelling begins. The cycle is 6 s. The build's own risk line half-suspected this."
+    },
+    {
+     "claim": "Running Assault 40% less; Sustainable Practices 60% of Evasion",
+     "verdict": "ok",
+     "note": "Lines 696–697, in the Pathfinder section."
+    }
+   ],
+   "comment": "Same ledger I'd write myself, so credit where due. But you kept the Wyvern's breath and threw away the Wyvern's engine, and a fuse on a 2-second window is not a heartbeat."
+  },
+  {
+   "build": "010-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "The movement maths checks out. Line 972 names Glacial Lance at −50%, and line 696 gives 40% less, so −30% passes exactly. Both lines are released.",
+    "The Combat Frenzy condition is supplied (L20). The cached page reads 'Freeze, Electrocute or Pin', and the lance's own Freeze buildup is the primer from the first throw.",
+    "There is a clear 6.1 s boss timeline, a Mana budget with how long the pool lasts, and the floor is given at two weapon averages.",
+    "It is cheap, uses rare gear only, and has an honest one-line fallback if Concoction roots."
+   ],
+   "criticisms": [
+    "It fails the player's bar: no Flame Breath at all, and it admits this ('L25… served through the takeaways'). It replaces the engine instead of tuning it, so the overall is capped at 4. Also, the build has no takeaways field, so nothing reaches the player's Wyvern.",
+    "Survivability is weak for a hardcore pitch. 4,200 Life with no Armour, and memory-rank evasion against bosses, mean the largest Physical hit survived is 4,200. Three ailment charms are memory-rank names.",
+    "Life Leech at '3% of 2,950 DPS' is an assumed tree value, not a read one. Without it, recovery on a lone boss is about 63 Life/s of regeneration plus a flask.",
+    "Brew Concoction and Traveller's Wisdom are memory-rank names, yet Concoction's ×1.30 Exposure sits in the floor. Shattering Concoction's cast time and movement penalty are unread.",
+    "One shrapnel blast per 6.1–7.3 s caps the build's distinctive payoff at about 1.2W/s on a boss."
+   ],
+   "suggestions": [
+    "Turn the useful part into a takeaway the player can use. Combat Frenzy plus a Freeze source is the only charge clock here that works on a boss.",
+    "Add a Physical layer: an Armour/Evasion hybrid buckler and body, or a Pathfinder node confirmed once the 1.0 tree is imported.",
+    "Show the floor without Exposure (about 2,270 at W = 180) as the floor, and keep ×1.30 as upside until Brew Concoction's name and cost are confirmed."
+   ],
+   "factcheck": [
+    {
+     "claim": "Glacial Lance has a 50% movement penalty in 1.0",
+     "verdict": "ok",
+     "note": "Line 972 lists Glacial Lance by name among the spear skills at 50% (previously 70%)."
+    },
+    {
+     "claim": "Combat Frenzy grants a Frenzy Charge on Freeze, no more than once every 6.1–7.3 s, for 30 Spirit",
+     "verdict": "ok",
+     "note": "Cached Combat_Frenzy page, lines 14 and 17. It also accepts Electrocute or Pin."
+    },
+    {
+     "claim": "Glacial Lance explosion is 314–755% at gem 7–20",
+     "verdict": "ok",
+     "note": "Line 978."
+    }
+   ],
+   "comment": "A tidy map farmer on 4,200 Life and hope. It isn't the player's Wyvern, and it doesn't hand the Wyvern anything either."
+  },
+  {
+   "build": "010-minion-conductor",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "It keeps the player's engine untouched and adds a module to it. Two buttons, both usable while moving. Flame Wall's cached page has 'can perform skill while moving' and its −70% half-lock is stated with its time share.",
+    "Raging Spirits is new to the player and costs only 30 Spirit with no supports (L15 respected). Its damage stays out of the floor (L18).",
+    "Igniferis is priced correctly: about 2× regeneration in bursts (line 253), which works on a lone boss. The self-hit ledger gives a net Life per second and how long the pool lasts. That is the recovery column done properly.",
+    "The day-one risks are the right ones: is the gap really 6 s, does Flame Wall break Wyvern form, and does Fireflower have an internal cooldown?"
+   ],
+   "criticisms": [
+    "The premise is wrong in two ways. First, 1.0 did not create the gap: line 957 cuts the cooldown from 10 s to 6 s. Second, the cooldown starts when the channel starts (cached page: 'do not go on cooldown on finishing channel'; 0.4.0c). With the 4 s Rage-free channel, the gap is about 2 s, not 6. One Flame Wall fits, not three.",
+    "The floor's 0.4 duty should be about 0.67, so the breath half of the sheet is understated. The bridge half, about 104 DPS, is overstated by roughly three times.",
+    "Wyvern form and spell casting is untested. If casting Flame Wall ends the shapeshift, every bridge cast costs re-entry time.",
+    "Physical defence is about 1,500 Armour and 4,800 Life, so the largest slam survived is about 5,300. That is one layer.",
+    "Takeaway 5's '4% per point' maths for max Fire resistance is wrong. Going from 25% taken to 24% is 1 Life per point on a 100 hit, and the build's own keyword line says the same thing two different ways."
+   ],
+   "suggestions": [
+    "Rebuild the timeline as 4 s on and 2 s off, with one Flame Wall per gap. Then pitch Raging Spirits on their own: a minion layer that keeps working through the 2 s gap and during the breath.",
+    "Drop Prolonged Duration I. A 6.4 s wall already outlasts a 2 s gap, so the socket buys nothing (L9). Put a priced multiplier there.",
+    "Take Chayula's Gift on the path (20% of Physical taken as Chaos, line 763) as a second Physical layer."
+   ],
+   "factcheck": [
+    {
+     "claim": "1.0 leaves roughly 6 s per 10 s cycle with no Flame Breath",
+     "verdict": "wrong",
+     "note": "Line 957: the cooldown is 6 s (previously 10 s). The cached page and 0.4.0c say the cooldown starts when channelling begins, so the gap after a 4 s channel is about 2 s."
+    },
+    {
+     "claim": "Flame Wall can be cast while moving and Ignites as though dealing 181–271",
+     "verdict": "ok",
+     "note": "Cached Flame_Wall page, lines 25 and 29. It has a 1.00 s cast time."
+    },
+    {
+     "claim": "Igniferis: every 4 s, recover 4 Life per 0.5 Life regenerated per second",
+     "verdict": "ok",
+     "note": "Lines 252–254, as quoted."
+    }
+   ],
+   "comment": "You've staffed a six-second gap that is two seconds long. The skulls are fine. Fix the clock and I'll count the layers again."
+  },
+  {
+   "build": "010-trigger-architect",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "One button, and the engine is kept. The Unravelling Shock option is real (line 762, requiring Waking Dream, line 758), and Stormfire at 25% (line 1309) lists Flame Breath on its cached page.",
+    "Rejecting Cast on Elemental Ailment on the page's 'active skill energy generated +% final [-98]' was a good read.",
+    "Enfolding Dawn in place of The Brass Dome is a real defensive trade: +100 Spirit, +10–20% all resistance (line 398), and no max-resistance cut (line 496).",
+    "It names the Chayula's Gift Physical-as-Chaos line, which is the right place to look for a layer."
+   ],
+   "criticisms": [
+    "Elemental Discharge is socketed in Flame Breath, but the cached Elemental Discharge page says 'Supports any Spell that Hits enemies'. Flame Breath is an Attack. That socket is illegal, and the Ignite consume it claims does not happen there.",
+    "There is no floor at all, a deliberate break of L3. The ×1.5 Shock-and-Stormfire against ×1.6 Chaos-into-Ignite comparison then decides the whole pitch on memory-rank Shock damage-taken numbers.",
+    "The defence ledger shows the hole and then leaves it open: 'about 240 Life/s, which no source in this kit covers' if every compounding Ignite triggers Fireflower. A hardcore player does not walk into that unmeasured.",
+    "The Physical layer is 4% (0.96 of the hit taken), Armour is about 400, and the largest slam survived is about 5,500. Freeze, Chill and Shock are all listed as not answered.",
+    "Chayula's Gift is cited at line 760. The released line is 763 (line 760 is Unravelling's Freeze option). The content is correct and the citation is not."
+   ],
+   "suggestions": [
+    "Take Elemental Discharge out of Flame Breath's sockets. Put a priced support there, such as Blazing Critical (Flame Breath is on its list), and leave Discharge on the spell that carries it in the player's build.",
+    "Give a floor with the Ignite option and with the Shock option side by side, at one Shock uptime per test result. Then the boss-timer test has a number to beat.",
+    "Use Enfolding Dawn's spare Spirit on something that covers the self-hit rate, and put a Thawing Charm in the Rune of Liberation slot to answer Freeze."
+   ],
+   "factcheck": [
+    {
+     "claim": "Unravelling's 1.0 options include 'Your Chaos Damage also contributes to Shock Chance' and require Waking Dream",
+     "verdict": "ok",
+     "note": "Lines 758 and 762."
+    },
+    {
+     "claim": "Chayula's Gift grants 20% of Physical Damage taken as Chaos (line 760)",
+     "verdict": "ok",
+     "note": "The content is correct, but it is line 763. Line 760 is Unravelling's Freeze option."
+    },
+    {
+     "claim": "Elemental Discharge can be socketed on Flame Breath",
+     "verdict": "wrong",
+     "note": "The cached Elemental_Discharge page says 'Supports any Spell that Hits enemies'. Flame Breath's tags are Attack and Channelling."
+    }
+   ],
+   "comment": "Good read on the Energy penalty, then an Attack socketed with a Spell support and a 240 Life/s leak you left as a footnote. Layers: Life, 4% of a slam, a flask. Not enough."
+  }
+ ],
+ "run": {
+  "secs": 117,
+  "lookups": 6,
+  "cost": 0.9519037,
+  "agent": "claude"
+ }
+}

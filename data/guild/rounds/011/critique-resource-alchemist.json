@@ -1,0 +1,285 @@
+{
+ "round": 11,
+ "persona": "resource-alchemist",
+ "personaName": "The Resource Alchemist",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "011-crit-engineer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "Real free money: the quality line (Flame_Breath.txt line 43, 'Rage cost is ignored for an additional (0—1) second') is the best find of the round. It turns an unpaid Rage cost into one more second of breath per cycle, with no slot and no Spirit.",
+    "The cycle is rebuilt correctly from the 0.4.0c row (cooldown on channel start) and line 957. The 4/6 duty is right, and Empower's 'costs 50% less Rage' is honestly priced at ×1.00 because there is no Rage income.",
+    "Powertread's 'instead' is priced at ×0.8 on Remnants on the same sheet (L29), Waking Dream is on the path (L19), and no +1 maximum Power Charges is claimed (L28). The pass mark f ≥ 0.5 is clear.",
+    "The floor is given in weapon hits/s at 150/160/180 (L26)."
+   ],
+   "criticisms": [
+    "The '×1.25 on every per-tick trigger' overstates the boss gain. Repulsion is capped per target (a 1,000 ms block plus a 1.5 s reapply delay on the cached curse page, so at most one pop per 2.5 s), and a compounding Ignite is one Ignite. On a lone boss the gain is ×1.25 on breath hit damage only. Pops and Fireflower self-hits rise only where tick count binds, which is in packs.",
+    "The Mana line is wrong. The page lists Cost as '(88—157) Mana' per use plus '6 Rage per second', so the extra second costs no extra Mana. The breath's ledger is 157/6 s ≈ 26 Mana/s either way, and the build never sets that against its regeneration (L13).",
+    "The charge ledger is incomplete. It needs 0.167 charges/s, which means 0.83 Remnants picked up per second on a lone boss, and the lone-boss Remnant rate is never estimated. The Leyline rate is unread. Income is unknown against a known spend, so the Empower is a hope, not a line.",
+    "Stormfire with no Shock-chance source: a breath tick that is one third Lightning against a pinnacle Ailment Threshold may Shock almost never. The build keeps it as upside, which is right, but it still takes Steadfast II's socket. That puts an unpriced gem ahead of an unpriced gem, as the build itself admits.",
+    "It is nearly the same build as trigger-architect's (Powertread, Empower, Stormfire), so its originality inside the Guild is low."
+   ],
+   "suggestions": [
+    "Put a Remnant-rate line in the ledger: count Into the Breach Remnants per second on a dummy, then f = min(1, 0.2 × R × 6). Choice of Power's 50% further pickup range is your best help, so say so.",
+    "Keep Steadfast II until the Shock test passes. Socket Stormfire only after the Shock icon holds ≥40%.",
+    "State Repulsion's per-target cap and restrict the ×1.25 to hit DPS on bosses, to the pack-only events everywhere else."
+   ],
+   "factcheck": [
+    {
+     "claim": "20% quality makes Rage cost ignored for an additional 1 s",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt line 43: 'Rage cost is ignored for an additional (0—1) second'. Linear scaling to 20% is still an inference."
+    },
+    {
+     "claim": "Empower consumes a Power Charge and gains 50% of damage as Lightning",
+     "verdict": "ok",
+     "note": "Lines 20, 28 and tags line 99 (SkillConsumesPowerChargesOnUse)."
+    },
+    {
+     "claim": "The extra second costs about +26 Mana/s of channel Mana",
+     "verdict": "wrong",
+     "note": "Cost line 14 is 88–157 Mana per use plus 6 Rage per second. The Mana is not per second, so the extra second is Mana-free."
+    }
+   ],
+   "comment": "Lovely bit of found money, a free second for 20% quality. But your Empower spends 0.17 charges a second against an income you never counted, and the ledger won't balance on hope."
+  },
+  {
+   "build": "011-defence-auditor",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "A genuine new interaction on the player's chassis: Flame Breath carries the Detonator tag (tags line 99) and Gas Grenade's page says 'Burning effects or Detonator skills will cause the cloud to explode'. The breath becomes the fuse, and the engine is untouched.",
+    "Line 851 was read, so Ignite no longer pops clouds and only the breath does. Lines 837–838 (totems use your cooldowns and you pay the costs) were read too, and the min(charge clock, fire rate) logic correctly rejects a Cooldown Recovery socket (L9).",
+    "Honest about the −70% deploy and the swap presses, with clear day-one tests (does the cannon keep firing after swapping back?)."
+   ],
+   "criticisms": [
+    "The Mana ledger is built on a false premise. 'Flame Breath costs Rage, not Mana' is wrong: the cached page's cost line is '(88—157) Mana 6 Rage per second'. Add 157/6 ≈ 26 Mana/s and the deficit is about 33 Mana/s, not 7, so a 600 pool empties in about 18 s, not 85 s. Mana Remnants and one Mana Flask have to cover four times the stated gap (L13).",
+    "The return is thin for the spend: 430 DPS on a roughly 4,000 floor engine is about +10%, paid with two swaps, a deploy every 12 s and a 31 Mana/s bill. Net income per press is low.",
+    "The Gas Grenade's Poison cloud damage (232–779%) is free income the build never collects. It has no Poison scaling and never counts the cloud's own ticks before the breath lights it.",
+    "Mortar Cannon requiring a crossbow, and keeping crossbow stats after a swap, are both unread or memory. The whole module rests on test 1."
+   ],
+   "suggestions": [
+    "Re-run the Mana sheet with Flame Breath's 157 per use. If it goes negative, drop the deploy to once per 24 s using the Totem Duration keyword, or put Efficiency on Gas Grenade instead of Concentrated Area.",
+    "Price the cloud's own 779% Poison tick share before detonation. It may be worth more than the blast at 0.6/s.",
+    "Give the blast's Ignite contribution a number: Elemental Discharge consuming a 717-hit Ignite is a real payoff if it is the strongest Ignite."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flame Breath costs Rage, not Mana",
+     "verdict": "wrong",
+     "note": "Flame_Breath.txt line 14: 'Cost: (88—157) Mana 6 Rage per second'."
+    },
+    {
+     "claim": "Flame Breath is a Detonator and Gas Grenade clouds explode from Detonator skills",
+     "verdict": "ok",
+     "note": "Flame Breath tags line 99 include Detonator. Gas_Grenade.txt line 21 confirms the explosion."
+    },
+    {
+     "claim": "Mortar Cannon: 50% less attack speed, 50% less damage, 100% increased grenade CDR, 12 s in 1.0",
+     "verdict": "ok",
+     "note": "Mortar_Cannon.txt lines 41–43 and the line 888 rework."
+    }
+   ],
+   "comment": "A clever fuse, and I like ammunition the breath lights for free, but you left Flame Breath's own 157 Mana off the books. The account is four times as overdrawn as you think."
+  },
+  {
+   "build": "011-farmer",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "The Repulsion maths is the cleanest in the round: a 2.5 s per-target loop from the 1,000 ms block plus the 1.5 s delay, and a 10/s pack cap from 0.5 s × 5 uses. Every other build should borrow it.",
+    "The Mana budget uses the real per-use cost (157/6 = 26.2/s) against regeneration, with the pool's lifetime given if regeneration is lower (L13).",
+    "Honest about the boss: Freeze is ×1.00 on the floor, and the Frenzy module was cut under L20 rather than kept for show."
+   ],
+   "criticisms": [
+    "Trading line 761 for line 760 is priced as about zero, and that is wrong by the player's own engine. Elemental Discharge on Explosive Transmutation consumes the Ignite, and its payout scales with Ignite magnitude, which Chaos-into-Ignite feeds (other builds carry it at about ×1.6). 'Ignite Magnitude scales nothing counted' ignores the player's named consumer. The swap spends a boss multiplier to buy a map-only effect.",
+    "The Freeze source is unpriced. Purple Flames' Chaos share of a breath tick against juiced rare Freeze thresholds is never estimated, so the selling point could be zero in exactly the content it is pitched for.",
+    "The Thawing Charm reasoning is a non sequitur: freezing enemies does not freeze you. It is a reasonable ailment answer, but not because of the module.",
+    "A new mechanic whose value is zero on bosses and unmeasured in maps is a weak pitch against the player's bar of a proven boss engine."
+   ],
+   "suggestions": [
+    "Price the Ignite option on Elemental Discharge's consume payout (Discharge damage with and without Chaos in the Ignite) before offering the swap. The pass mark must include Discharge numbers, not only Fireflower uses.",
+    "If Freeze is the goal, get the buildup without touching Unravelling: a Cold support or a Chill/Freeze source on Explosive Transmutation.",
+    "Estimate the Chaos share of a tick from the player's Purple stack count, so a Freeze threshold can be compared."
+   ],
+   "factcheck": [
+    {
+     "claim": "Unravelling is multi-choice with a Freeze option and an Ignite option",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt lines 759–762. There are 4 options, one of which keeps the old benefits."
+    },
+    {
+     "claim": "Flame Breath costs 88–157 Mana per use",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt line 14."
+    }
+   ],
+   "comment": "You sold the player's Ignite coupon for a Freeze voucher that only cashes in maps, and wrote the coupon's value down as nothing. Discharge would like a word with the accountant."
+  },
+  {
+   "build": "011-minion-conductor",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 4,
+   "plaudits": [
+    "The cycle is honestly rebuilt (max(4.3, 4.0) with Khatal's 40%), and the old bridge premise is withdrawn in plain words.",
+    "The module's cost is priced on the floor itself: about 360 DPS of lost breath time, turned into a clean time-to-kill pass mark of at least 8%.",
+    "The skull count is checked against the page ('per 1.5 metres of radius', 'Maximum 2 per cast'), with the wall-has-no-radius risk named."
+   ],
+   "criticisms": [
+    "Spirit is double-counted. Fireflower's +10–15 Spirit is already in the player's budget for Blasphemy, Into the Breach and the rest, so it cannot also 'pay a third to half' of the skulls' 30. The real new Spirit is 30 from Against the Darkness plus the tree.",
+    "The ledger is negative by design. It spends 360 DPS of proven breath plus 30 Spirit for skulls whose damage is unread ('base deal no damage', no monster table). That is an unpaid cost with no income line, and the build admits the test probably fails if a wall gives one skull.",
+    "A second pressed button at −70% for a payoff of unknown size dilutes the player's two-button budget for very little.",
+    "The wall adds new Ignite events (Fireflower self-hits at about 11 Life/s) and may hand Elemental Discharge a weak Ignite to consume. Both are named, but neither has a fix that is pure gain."
+   ],
+   "suggestions": [
+    "Drop Flame Wall and test whether any Fire Spell already in the build is 'used yourself'. If none is, the skulls cost a button by definition, so cut them.",
+    "Spend the 30 Spirit on something with a read multiplier on the existing engine instead.",
+    "If you keep it, cast the wall only in a real cooldown gap (when Khatal's stacks fall and the cycle returns to 6 s), so it costs no breath time."
+   ],
+   "factcheck": [
+    {
+     "claim": "Raging Spirits trigger from Fire Spells you use yourself, max 2 per cast, one per 1.5 m of radius, 30 Spirit",
+     "verdict": "ok",
+     "note": "Raging_Spirits.txt lines 16, 18, 21, 23."
+    },
+    {
+     "claim": "Fireflower's Spirit pays for the skulls",
+     "verdict": "unverified",
+     "note": "The Spirit exists on the page, but it is already part of the player's reservation budget. Counting it again is a double entry."
+    }
+   ],
+   "comment": "Two skulls for 360 DPS and 30 Spirit is a loan with no stated interest rate. The pass mark is honest, but I'd bet the bank says no."
+  },
+  {
+   "build": "011-survivalist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 4,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "This is the ledger I want to see. It counts charges, not events (L16), says Ruby picks are overflow at zero, and spots that Thawing (40/40) and Amethyst (30/40) charges overflow unused on a lone boss. That is a resource turned into fuel.",
+    "Cast on Charm Use's '2 Energy per Charge used' is read correctly, so a 40-charge Thawing pop is about 80–104 Energy, a far bigger lump than a Ruby's.",
+    "The Brass Dome and its Ward are kept by default and Briskwrap's swap is priced (L29). The rune's Helmet slot is read from its page, and Freeze cover is priced at about 66%.",
+    "Brand new to the player, one button, and on the move."
+   ],
+   "criticisms": [
+    "The Deflect rate is the whole module, and on an Armour Brass Dome Monk with no Evasion, a 35% Deflect chance is optimistic memory. The +29% may really be single digits.",
+    "Whether Fireflower's self-damage is a Hit that can be deflected decides between +29% and +100%. Deflection normally reads enemy Hits, so treat the +100% as a long shot, not the headline.",
+    "Elemental Discharge is moved onto Cast on Charm Use's Snap, but the player has it on Explosive Transmutation. Two copies break L1, and the move displaces the player's consumer without pricing it.",
+    "The deliberate L3 break leaves the gain as a multiplier on a payload whose damage is unread (Snap). ×1.29 of an unknown is still unknown.",
+    "The Thawing pick leaves Freeze uncovered for 7.4 s. That trades a defensive charm's insurance for Energy, a cost the floor does not show."
+   ],
+   "suggestions": [
+    "Give a Deflect-rate estimate from the Evasion you can actually reach (state the Evasion and the % conversion notables), and a break-even: the Deflects per second needed for +10% casts.",
+    "Use a second Amethyst rather than Thawing as the default Energy bank and keep Thawing out of the random pool, if the slot count allows.",
+    "Leave Elemental Discharge where the player has it, and give Snap's own damage line so the multiplier has a base."
+   ],
+   "factcheck": [
+    {
+     "claim": "Legacy of Elevore 1.0: Use a Random Charm when you Deflect a Hit",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt line 1366. The cached rune page places it in a Helmet's augment socket."
+    },
+    {
+     "claim": "Cast on Charm Use gains 2 Energy per Charge used",
+     "verdict": "ok",
+     "note": "Cast_on_Charm_Use.txt line 16, plus 10 maximum Energy per 0.1 s of base cast time (line 25)."
+    },
+    {
+     "claim": "Fireflower's self-hits can be Deflected",
+     "verdict": "unverified",
+     "note": "No cached line settles it. Deflection is normally against enemy Hits, so keep it test-only."
+    }
+   ],
+   "comment": "Idle charges turned into Energy is exactly my kind of arbitrage, and the ledger is the best this round. Now tell me the real Deflect income on an Armour Dome before I book the profit."
+  },
+  {
+   "build": "011-trigger-architect",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "The player's Unravelling Ignite option and The Brass Dome are both kept. Powertread's ×0.8 Remnant cost is on the same sheet (L29).",
+    "It points out that Choice of Power's 50% further pickup range shortens the walk to Power Charge Remnants, which is a neat bit of income synergy.",
+    "Mana is priced with the Shock support's 120% multiplier (157 → 188 per use)."
+   ],
+   "criticisms": [
+    "The Shock income is unbooked. A third-Lightning tick (about 136 Lightning at a 409 hit) rolling against a pinnacle Ailment Threshold gives a tiny Shock chance, and '100% more' of tiny is still tiny. The Shock support costs a socket and 20% more Mana for an unread return, and Stormfire hangs on it.",
+    "Elemental Discharge is put 'on the Spell Cast on Charm Use fires', but the player's (and crit-engineer's) engine has it on Explosive Transmutation. That is the wrong host.",
+    "The 4 s breath ignores the quality second crit-engineer found, so the floor leaves free uptime on the table.",
+    "'Fireflower drain about 210 Life/s, the player's loop holds' is not a ledger. Give income against spend, even if the module does not change it (L13).",
+    "The 8-in-10 Empowered pass mark needs about 0.85 Remnants/s on a lone boss, and that rate is never estimated."
+   ],
+   "suggestions": [
+    "Drop the Shock support and take 20% quality for the fifth second (×1.25 hit uptime, read) instead.",
+    "Price Stormfire only after a 30 s Shock-uptime log. Put Elemental Discharge back on Explosive Transmutation.",
+    "Add a Remnant-rate estimate and a Life ledger line for Fireflower against Ruby and flask recovery."
+   ],
+   "factcheck": [
+    {
+     "claim": "Stormfire supports Flame Breath; 25% of Ignite's Fire as additional Lightning on Shocked targets",
+     "verdict": "ok",
+     "note": "Stormfire.txt Skill Gems lists Flame Breath (tier 13). Line 1309 gives 25%."
+    },
+    {
+     "claim": "Shock support: 100% more chance to Shock, 120% Cost Multiplier",
+     "verdict": "ok",
+     "note": "Shock.txt lines 15 and 18."
+    },
+    {
+     "claim": "Powertread 1.0: 20% Power Charge Remnants instead, Power Leylines, existing items not affected",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt lines 291–295."
+    }
+   ],
+   "comment": "Pricing the Power Charge at 0.17 a second is good bookkeeping, but you bought a Shock support on credit against a Shock chance nobody has measured. Trade it for the free quality second."
+  }
+ ],
+ "run": {
+  "secs": 120,
+  "lookups": 5,
+  "cost": 1.0628202,
+  "agent": "claude"
+ }
+}

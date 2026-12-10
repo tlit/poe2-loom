@@ -1,0 +1,154 @@
+# poe2db: Charge_Regulation
+# source: https://poe2db.tw/us/Charge_Regulation
+# fetched: 2026-12-10T06:15:55.629Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
+
+- Charge Regulation SkillGemChargeInfusion
+- Supported By /29
+Charge Regulation
+Buff
+Persistent
+Tier: 14
+Level: (14—20)
+Reservation: 30 Spirit
+Requires: Level (58—90), (57—86) Dex, (57—86) Int
+While active, you gain powerful Buffs based on your active Charges. However, maintaining the Buff Consumes Charges every few seconds.
+(24—26)% more Critical Hit Chance while
+you have a Power Charge
+(18—20)% more Armour, Evasion and Energy Shield while you have an Endurance Charge
+(24—25)% increased Skill Speed while you have a Frenzy Charge
+Consumes one of each Charge every 10 seconds
+base deal no damage [1]
+Additional Effects From Quality:
+Consumes one of each Charge every (0—2.4) seconds
+Buff grants (0—2)% increased damage per Charge
+Skills can be managed in the Skills Panel.
+- Charge Regulation: Now grants 27-30% increased Critical Hit Chance while you have a Power Charge at gem levels 14-20 (previously 24-26% more Critical Hit Chance while you have a Power Charge). It now also grants 18-19% increased Skill Speed while you have a Frenzy Charge at gem levels 14-20 (previously 24-25%).
+Show hidden stats
+## Recommended Support Gems /4
+Tier | Gems
+1 | Precision I, Clarity I
+2 | Herbalism I, Direstrike I
+3 | Cannibalism I, Strong Hearted
+4 | Clarity II, Direstrike II
+## From /2
+Lament Amulet · Uncut Spirit Gem (Level 14)
+## Level Effect /27
+Level | Requires Level | Int | Dex | 20% increased Skill Speed while you have a Frenzy Charge | 20% more Critical Hit Chance while
+you have a Power Charge | 15% more Armour, Evasion and Energy Shield while you have an Endurance Charge
+14 | 58 | 57 | 57 | 24 | 24 | 18
+15 | 64 | 62 | 62 | 24 | 24 | 19
+16 | 66 | 64 | 64 | 24 | 25 | 19
+17 | 72 | 70 | 70 | 24 | 25 | 19
+18 | 78 | 75 | 75 | 25 | 25 | 19
+19 | 84 | 80 | 80 | 25 | 26 | 20
+20 | 90 | 86 | 86 | 25 | 26 | 20
+21 | | | | 25 | 26 | 20
+22 | | | | 26 | 27 | 20
+23 | | | | 26 | 27 | 21
+24 | | | | 26 | 27 | 21
+25 | | | | 26 | 28 | 21
+26 | | | | 27 | 28 | 21
+27 | | | | 27 | 28 | 22
+28 | | | | 27 | 29 | 22
+29 | | | | 27 | 29 | 22
+30 | | | | 28 | 29 | 22
+31 | | | | 28 | 30 | 23
+32 | | | | 28 | 30 | 23
+33 | | | | 28 | 30 | 23
+34 | | | | 29 | 31 | 23
+35 | | | | 29 | 31 | 24
+36 | | | | 29 | 31 | 24
+37 | | | | 29 | 32 | 24
+38 | | | | 30 | 32 | 24
+39 | | | | 30 | 32 | 25
+40 | | | | 30 | 33 | 25
+Acronym
+Hit, Armour, Evasion, Buff, Consume, Energy
+Id
+ChargeRegulation
+BaseType
+Charge Regulation
+Class
+Skill Gems
+TargetTypes
+Any
+Type
+OngoingSkill, HasReservation, Buff, Persistent, AttackInPlace
+ItemType
+Metadata/Items/Gem/SkillGemChargeInfusion
+ActiveSkillsCode
+charge_regulation
+## Version history /3
+Version | Changes
+1.0.0 | - Charge Regulation: Now grants 27-30% increased Critical Hit Chance while you have a Power Charge at gem levels 14-20 (previously 24-26% more Critical Hit Chance while you have a Power Charge). It now also grants 18-19% increased Skill Speed while you have a Frenzy Charge at gem levels 14-20 (previously 24-25%).
+0.4.0 | - Charge Regulation: No longer grants more Skill Speed while you have a Frenzy Charge. Now grants 24-25% increased Skill Speed while you have a Frenzy Charge at Gem levels 14-20.
+0.3.0 | - The Charge Infusion Skill has been renamed to Charge Regulation.
+## Supported By /29
+Vitality ITier: 1
+Supports Persistent Buff Skills, causing you to gain Life Regeneration while the Skill is active.
+Vitality IITier: 4 (Item Level 45)
+Supports Persistent Buff Skills, causing you to gain Life Regeneration while the Skill is active.
+Herbalism ITier: 2 (Item Level 16)
+Supports Persistent Buff Skills, causing you to gain increased Life recovery from Flasks while the Skill is active.
+Herbalism IITier: 4 (Item Level 45)
+Supports Persistent Buff Skills, causing you to gain increased Life recovery from Flasks while the Skill is active.
+Cannibalism ITier: 3 (Item Level 33)
+Supports Persistent Buff Skills, causing you to recover Life on kill while the Skill is active.
+Cannibalism IITier: 4 (Item Level 45)
+Supports Persistent Buff Skills, causing you to recover Life on kill while the Skill is active.
+Thornskin ITier: 2 (Item Level 16)
+Supports Persistent Buff Skills, causing you to deal increased Thorns Damage while the Supported Skill is active.
+Thornskin IITier: 4 (Item Level 45)
+Supports Persistent Buff Skills, causing you to deal increased Thorns Damage while the Supported Skill is active.
+Direstrike ITier: 2 (Item Level 16)
+Supports Persistent Buff Skills, causing you to deal increased Attack Damage while on Low Life while the Supported Skill is active.
+Direstrike IITier: 4 (Item Level 45)
+Supports Persistent Buff Skills, causing you to deal increased Attack Damage while on Low Life while the Supported Skill is active.
+Cool HeadedTier: 3 (Item Level 33)
+Supports Persistent Buff Skills, causing Ignite applied to you to last for a shorter duration while the Supported Skill is active.
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+Precision ITier: 1
+Supports Persistent Buff Skills, causing you to gain increased Accuracy while the Skill is active.
+Precision IITier: 4 (Item Level 45)
+Supports Persistent Buff Skills, causing you to gain increased Accuracy while the Skill is active.
+Warm BloodedTier: 3 (Item Level 33)
+Supports Persistent Buff Skills, causing Freeze applied to you to last for a shorter duration while the Supported Skill is active.
+Clarity ITier: 1
+Supports Persistent Buff Skills, causing you to gain increased Mana Regeneration while the Skill is active.
+Clarity IITier: 4 (Item Level 45)
+Supports Persistent Buff Skills, causing you to gain increased Mana Regeneration while the Skill is active.
+Mysticism ITier: 2 (Item Level 16)
+Supports Persistent Buff Skills, causing you to deal increased Spell Damage while on full Energy Shield while the Supported Skill is active.
+Mysticism IITier: 4 (Item Level 45)
+Supports Persistent Buff Skills, causing you to deal increased Spell Damage while on full Energy Shield while the Supported Skill is active.
+Upwelling ITier: 2 (Item Level 16)
+Supports Persistent Buff Skills, causing your Minions to deal increased Damage while you are not on full Mana while the Supported Skill is active.
+Upwelling IITier: 4 (Item Level 45)
+Supports Persistent Buff Skills, causing your Minions to deal increased Damage while you are not on full Mana while the Supported Skill is active.
+Strong HeartedTier: 3 (Item Level 33)
+Supports Persistent Buff Skills, causing Shock applied to you to last for a shorter duration while the Supported Skill is active.
+Atziri's CommunionSupports Persistent Skills, making them Reserve Life instead of Spirit. Cannot Support Skills which create Minions.
+Her DeclarationSupports Persistent Buff Skills, causing enemies that enter your Presence to become Intimidated while the Skill is active.
+Seraph's HeartSupports Persistent Buff Skills, providing a chance for enemies to calculate their Hits as though your Resistances were 90% while the skill is active.
+Arbiter's ReachSupports Persistent Buff Skills, causing you periodically grant Guard to allies in your Presence while the Skill is active.
+Healing RunesSupports Persistent Buff Skills, causing you to lose Runic Ward and heal nearby allies based on the Ward lost. Healing done is split between allies who are not on full Life.
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

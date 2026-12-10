@@ -1,0 +1,135 @@
+{
+ "summary": "Round 11 was the first where every build kept the player's Flame Breath engine whole, and the best gains were read straight off a page. The crit-engineer found that 20% quality gives one more Rage-free second plus up to 20% more area, and the farmer read Repulsion's per-target cap. The most common failures were reading Flame Breath's cost line wrongly (its Mana is per use, its Rage per second), pricing a displaced piece of the player's kit at zero when Elemental Discharge consumes it, and socketing a payoff (Stormfire, Deflect, Raging Spirits) with no source for what it needs. Two personas pitched almost the same Powertread–Empower–Stormfire module. Critics kept asking for one netted number when a module raises one damage layer and taxes another.",
+ "lessons": [
+  {
+   "text": "Copy each pressed skill's Cost line exactly: in '(88—157) Mana 6 Rage per second' the Mana is paid per use and only the Rage per second, so the main skill's Mana per use goes into the Mana ledger (157 per 6 s is about 26 Mana/s), and a longer channel costs no extra Mana.",
+   "why": "The defence-auditor said 'Flame Breath costs Rage, not Mana', and the crit-engineer charged 157 Mana per second. Seven critics fact-checked one or the other as wrong. The defence-auditor's deficit grew from 7/s to about 33/s.",
+   "evidence": [
+    "011-defence-auditor",
+    "011-crit-engineer"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L29",
+   "text": "When a module displaces any of the player's pieces, price the loss through every consumer that reads it, never as about 0. Line 761's Chaos into Ignite Magnitude feeds the Ignite's own damage and Elemental Discharge's consume. Keep the player's piece as the default, with a day-one A/B and a pass mark on boss kill time.",
+   "why": "Every critic fact-checked the farmer's claim that 'Ignite Magnitude scales nothing counted' as wrong. Critics also flagged the survivalist for moving Elemental Discharge off Explosive Transmutation without pricing the move.",
+   "evidence": [
+    "011-farmer",
+    "011-survivalist"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L25",
+   "text": "Take the player's socket layout and hosts from their board, never as stand-ins: Knockback stays on Flame Breath for the Empire's Grasp pull, and Elemental Discharge stays on Explosive Transmutation. When a new support takes a socket, name the gem it replaces and what that gem was worth.",
+   "why": "The farmer dropped Knockback, which removes the pull the pitch depends on. The trigger-architect wrote 'stand-ins, keep theirs' and put Discharge on the wrong host, which left newcomers unable to say what goes in each socket.",
+   "evidence": [
+    "011-farmer",
+    "011-trigger-architect"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L6",
+   "text": "A payoff that needs an ailment or state on the target (Stormfire needs Shock) is off by default until a socketed or ascendancy source supplies it. Give that source's chance per second as 1 − (1 − c)^hits with c stated, and keep the old socket until a day-one uptime test passes.",
+   "why": "Most critics marked down the crit-engineer for putting Stormfire in place of Steadfast II with no Shock source. Even with the trigger-architect's Shock support, critics asked for a stated c.",
+   "evidence": [
+    "011-crit-engineer",
+    "011-trigger-architect"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L10",
+   "text": "Apply type-limited multipliers only to the share they touch: Fire-only increases do not scale gained Lightning, and Stormfire touches only the Ignite. When a module raises one layer and taxes another (×1.5 on breath Hits against ×0.8 on Remnants), state each layer's share of total boss damage and give the net multiplier.",
+   "why": "The Pinnacle Bosser, Pinnacle Racer and Attack Savant all pointed out that the Empower multiplies the one term that is not the player's damage while the Remnant tax hits the terms that are. The trigger-architect spread Stormfire × Shock across the whole engine.",
+   "evidence": [
+    "011-crit-engineer",
+    "011-trigger-architect"
+   ],
+   "scope": "all"
+  },
+  {
+   "text": "Before booking an uptime or rate gain as '×N on every trigger', check each trigger's own limit (Repulsion pops once per 2.5 s per target) and whether the cooldown or the channel binds after cooldown recovery. Book the gain only on the terms that tick count actually limits, and read the whole quality block, because it can hold a second stat.",
+   "why": "Critics trimmed the crit-engineer's ×1.25 quality gain because Repulsion is capped per target on a boss, and it falls to about ×1.075 if Khatal's Rejuvenation shortens the cooldown. The same quality block's (0—20)% more Area was missed.",
+   "evidence": [
+    "011-crit-engineer",
+    "011-farmer"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L20",
+   "text": "Check that a trigger's condition can happen on this chassis: Deflect needs Deflection Rating from Evasion the build actually has, 'Take X Damage' is damage taken and not a Hit, and an item socket on a unique (an augment socket on The Hollow Mask) must be read before the module can be the headline. If any of these is unread, book the module at zero and put the gate first in the pitch.",
+   "why": "The survivalist's Deflect module had no Evasion on The Brass Dome, a long-shot self-hit branch, and an unverified augment socket. Every critic named at least one of the three.",
+   "evidence": [
+    "011-survivalist"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L14",
+   "text": "Consuming a state destroys whatever it had left: detonating a gas cloud forfeits its cloud damage, and Discharge consuming an Ignite cuts the Ignite's damage over time short. Price both branches, and when two skills consume the same state, give the share each one takes and the order that decides it.",
+   "why": "The defence-auditor counted the 735% blast but not the 779% cloud it destroys. The minion-conductor booked a full 4 s Ignite that Discharge eats. In the survivalist's build, Snap and Discharge compete for the same Ignite.",
+   "evidence": [
+    "011-defence-auditor",
+    "011-minion-conductor",
+    "011-survivalist"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L24",
+   "text": "State resistances at the caps the gear actually allows (The Brass Dome's −10 to −5% gives 65–70%, not 75%), count the mitigation already on worn items (The Hollow Mask's 15% additional Physical Damage Reduction, The Brass Dome's Armour), and give the largest Physical hit survived as one number.",
+   "why": "The farmer and the minion-conductor quoted 75% under the Dome. Defence critics pointed out that the Hollow Mask's PDR went uncounted, which left the Physical column at about 5,100–5,300 in every build.",
+   "evidence": [
+    "011-farmer",
+    "011-minion-conductor",
+    "011-crit-engineer",
+    "011-trigger-architect"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L19",
+   "text": "Name the exact Unravelling option by its line: line 759's 'previous benefits' is a different option from line 761's Chaos into Flammability and Ignite Magnitudes. Show the whole ascendancy path in order with a point count, so no node the build relies on drops out silently.",
+   "why": "Three critics fact-checked the crit-engineer's 'option that carries the old benefits' label as wrong. Its path and the farmer's dropped nodes that Choice of Power relies on.",
+   "evidence": [
+    "011-crit-engineer",
+    "011-farmer"
+   ],
+   "scope": "all"
+  }
+ ],
+ "retire": [],
+ "personaNotes": {
+  "crit-engineer": "Make the quality line (an extra Rage-free second and more area) the headline, and check whether Khatal's Rejuvenation shortens the cooldown. Give the breath's share of total damage before pricing the Empower against Powertread's ×0.8, and keep Steadfast II until Shock is shown landing.",
+  "trigger-architect": "Don't pitch the same module as another persona. Write all five of Flame Breath's sockets as real gems, keep Elemental Discharge on Explosive Transmutation, and give a whole-engine floor at a stated weapon average.",
+  "defence-auditor": "Put Flame Breath's own Mana in the ledger, price the cloud damage each detonation destroys, and fill the Physical column with The Brass Dome's Armour and the Hollow Mask's PDR before pitching another bolt-on worth about 10%.",
+  "farmer": "Never price a displaced Ignite option at zero. Keep Knockback, give a full boss floor, and if a module only pays in maps, say how to switch back before bosses and what that costs.",
+  "minion-conductor": "Find a read damage figure and a read summon count before pitching a minion layer, and default to casting at zero breath cost (opener only) so the pass mark is just 'any damage'.",
+  "survivalist": "Open with the gates (augment socket on The Hollow Mask, a Deflect source on an Armour chest, whether a self-hit counts as a Hit), read Snap's page for a real payload figure, and leave Elemental Discharge where the player has it."
+ },
+ "newcomerConfusions": [
+  "Say plainly how long the breath lasts and why ('the breath runs 4 s, 5 s with 20% quality') before quoting Rage rules.",
+  "Describe new on-screen resources (Power Charge orbs, Power Leylines) and how often they appear in a boss fight, or mark it as memory.",
+  "Explain any buff the cycle depends on (Khatal's Rejuvenation: where it comes from, what the stack counter shows).",
+  "List the exact gems in each socket in game order, and name the gem each new support replaces. Never write 'keep yours'.",
+  "Define jargon on first use: Detonator, Detonation Time, Deflection Rating, Cast on Charm Use Energy.",
+  "Show the whole ascendancy path in order with its point count, not just the changed nodes.",
+  "When two builds pitch the same module, say in one line what yours does differently.",
+  "Put a short 'what changes for you' list (gem quality, boots, one test) above the maths.",
+  "Say whether weapon swaps or spell casts end Wyvern form, or flag it as the first test."
+ ],
+ "playerTakeaways": [
+  "Put 20% quality on Flame Breath: 'Rage cost is ignored for an additional (0—1) second' plus (0—20)% more Area of Effect for a wider pull. Worth up to ×1.25 breath uptime if the 6 s cooldown binds, about ×1.075 if Khatal's Rejuvenation already shortens it. Test by timing a 0% breath against a 20% one (011-crit-engineer).",
+  "Repulsion pops at most once per 2.5 s per target (1,000 ms block plus 1.5 s delay), so on a lone boss more breath ticks do not add Waves. Spend boss tuning on Ignite, Discharge and Remnants instead (011-farmer).",
+  "A/B test: a new 1.0 Powertread turns 20% of Remnants into Power Charges, and each charge Empowers a breath (50% of its damage gained as Lightning, Hits only). Keep it only if boss kill time improves by 10% or more despite the ×0.8 Remnant tax (011-crit-engineer, 011-trigger-architect).",
+  "Unravelling's line 762 option (Chaos contributes to Shock Chance) is a possible Shock source for Stormfire on Flame Breath, priced against line 761 on Discharge damage (critique of 011-crit-engineer).",
+  "Day-one dummy test: does The Hollow Mask accept a Legacy of Elevore Rune, and do Thawing or Amethyst Charms fire with no Freeze or Chaos Hit? If yes, idle charm charges become Cast on Charm Use Energy (011-survivalist).",
+  "Rune of Liberation in the Talisman adds a charm slot (line 1369) for a Thawing Charm that does not compete for the Ruby charges (011-survivalist, 011-farmer).",
+  "Count the Hollow Mask's 15% additional Physical Damage Reduction, and weigh Chayula's Gift (20% of Physical taken as Chaos, line 763) for the Physical column (critiques across the round)."
+ ],
+ "themeIdea": "Second consumer: add one payoff that reads or consumes the breath's Ignite alongside Elemental Discharge on Explosive Transmutation. Price it against Discharge with a press or consumption order, give the breath's and the payoff's shares of total boss damage, copy every pressed skill's cost line into a Mana and Life ledger, and state resistances at the real Brass Dome caps."
+}

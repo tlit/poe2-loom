@@ -1,0 +1,256 @@
+{
+ "round": 9,
+ "persona": "defence-auditor",
+ "personaName": "The Defence Auditor",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "009-ailment-scholar",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "Read line 1827 under line 555 and priced the later, lower figure (20%). It also refused to count the Impale twice, once in the explosion and again in the blade. That is the consumption rule done properly.",
+    "The Poison stack limit is handled honestly: blade Poisons at 75/s lose to Viper's 123/s, so they are left out. Few sheets drop their own upside like that.",
+    "It says the walking bar may fail instead of averaging it away. I respect a build that names its own weak point.",
+    "The engine is new to the player: Physical and Poison into an Impale detonation, with no Ignite, Remnant or curse."
+   ],
+   "criticisms": [
+    "FAILS the on-the-move bar, and it is worse than the build admits. Viper Strike is typed AttackInPlace (cached page, line 42). Blade Vortex is a Channelling skill whose cached page has no 'can perform skill while moving' flag and no UsableWhileMoving tag. Both pressed buttons root you, so Running Assault has no penalty to reduce. The 'walk while the blades orbit' part is the time after you stop pressing, which is idle time. L23 says idle time does not count. Overall capped at 4.",
+    "Blades orbit YOU at 1.5 m with a 0.7 m radius (cached). To get the blade DPS (1,030, about 44% of the floor) you must stand in melee range of a pinnacle boss. That cuts against walking, and it is where slams land.",
+    "Defence: 4,500 Life and no Armour, so the largest raw Physical hit survived is 4,500, delivered at melee range. You are rooted on every stab. What kills you is the first slam during a 0.45 s Viper root, and no layer answers it.",
+    "L24: 'Elemental DR if it reaches 30% (assumed)' makes the 25,000 Elemental figure a guess. The Life Flask's '1,000 (memory)' is not a recovery per second.",
+    "Herald of Plague reserves Spirit for zero boss value, and the build says so. L9 still applies: a slot that the floor values at zero should earn something, such as a defensive Persistent buff."
+   ],
+   "suggestions": [
+    "To rescue the bar, keep the Poisoned-Impale explosion but change both hosts. Use a UsableWhileMoving Impale applier, and an extractor that does not channel (any hit that cannot Impale extracts, lines 554 and 556). If no such pair exists, the build does not fit this player.",
+    "Defensive layer: put an Armour/Evasion hybrid body base on and buy a named Physical layer. Without one, any slam over 4.5k kills you while you are rooted in melee.",
+    "Swap Herald of Plague's Spirit for a defensive Persistent buff and price it in the ledger.",
+    "First day-one test: Impale's stored amount. The explosion is the headline and it is not in the floor. Read it before anything else."
+   ],
+   "factcheck": [
+    {
+     "claim": "Extracting Impale from a Poisoned target explodes for 20% of stored damage within 1.5 m and applies Festering Wounds",
+     "verdict": "ok",
+     "note": "Line 1827 reads exactly that. Line 555 says 100%. Taking the later block is the right call."
+    },
+    {
+     "claim": "Viper Strike is AttackInPlace and roots",
+     "verdict": "ok",
+     "note": "Viper_Strike.txt line 42: 'Attack, Duration, Melee, MeleeSingleTarget, DamageOverTime, Chaos, AttackInPlace'."
+    },
+    {
+     "claim": "Blade Vortex's movement penalty is unread; test walking while channelling",
+     "verdict": "wrong",
+     "note": "It does not need a test. Blade_Vortex.txt carries 'AoE, Sustained, Physical, Duration, Channelling' with no UsableWhileMoving tag and no can-move flag, unlike Storm Lance and Stormblast, which have both. It roots."
+    }
+   ],
+   "comment": "Both buttons root you within 1.5 m of the boss, on 4,500 Life with no Armour. I can tell you exactly what kills you, and nothing on the sheet answers it."
+  },
+  {
+   "build": "009-attack-savant",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "The movement pass comes from released lines only: 50% (line 972) × 0.6 (line 696) = 30%. No tree notables are needed. That is clean.",
+    "The bank is visible: three lodged spears, then press. A newcomer can picture it.",
+    "L21 discipline: the section of every line was checked, and the Gemling lines were refused.",
+    "The headline is new to the player: placed Lightning charges popped by a second skill."
+   ],
+   "criticisms": [
+    "Explosive Spear's explosion is not unread. The cached table gives 489% at gem 20 (Explosive_Spear.txt row 20). The floor prices it at 0, which leaves about 490% per cycle off the sheet.",
+    "Explosive Spear has a 2.5 s Detonation Time (cached line 23). The garden pops 2.5 s after the throw lands, not at once. The 3.7 s cycle is really about 6 s unless you keep throwing lances during the fuse. Re-time the sheet.",
+    "Combat Frenzy is probably dead. In the cached support texts, Lightning damage only 'can inflict Electrocute' through the Electrocute support (or Eonyr's Thunder), and Storm Lance does not Pin. As built, 30 Spirit buys nothing. L9 applies.",
+    "Both Storm Lance and Explosive Spear consume a Frenzy Charge 'if you have one' (cached). 'Never feed it a Frenzy Charge' is not something you control. Whichever you press first takes it.",
+    "Defence: 5,000 Life, 0 Armour, so the largest Physical hit survived is about 4,900. The buckler's block chance is in the gear but not in the ledger. No ailment protection, and that gap is admitted. No recovery per second beyond a flask."
+   ],
+   "suggestions": [
+    "Put Explosive Spear's 489% explosion into the floor and re-time the cycle around the 2.5 s fuse. Throw lances during the fuse so the detonation lands on a full garden.",
+    "Either socket the Electrocute support on Storm Lance (and accept no Shock) to make Combat Frenzy real, or drop Combat Frenzy and spend the 30 Spirit on a defensive buff.",
+    "Price the buckler: give its block chance as a ledger line. Block is the only Physical layer this build can reach cheaply.",
+    "Name the ailment patch as an item: a Thawing Charm on the charm slot, not 'boots with reduction'."
+   ],
+   "factcheck": [
+    {
+     "claim": "Storm Lance and Explosive Spear have a 50% penalty (line 972); Running Assault makes it 30%",
+     "verdict": "ok",
+     "note": "Line 972 names both skills. Line 696 says 40% less. 50 × 0.6 = 30."
+    },
+    {
+     "claim": "Explosive Spear's own explosion is unread",
+     "verdict": "wrong",
+     "note": "The cached table has an Explosion column: 489% at gem 20. It also has a 2.5 s Detonation Time, which the cycle ignores."
+    },
+    {
+     "claim": "Combat Frenzy fires off Storm Lance's Electrocutes",
+     "verdict": "unverified",
+     "note": "Combat Frenzy needs Freeze, Electrocute or Pin. The cached supports show Lightning inflicting Electrocute only through the Electrocute support or Eonyr's Thunder, and neither is socketed."
+    }
+   ],
+   "comment": "A neat garden with an honest movement pass, but the detonator's 489% was sitting in the table unpriced. What kills you is still a 5k slam on a pool with no Physical layer."
+  },
+  {
+   "build": "009-bosser",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "One damage button with a released 30% movement penalty. It is the simplest pass on the bar this round.",
+    "The floor is built only from things that always happen (the throw and three rods), and the Frenzy fuse sits in the upside. Good L18 discipline.",
+    "It says plainly that the floor is weak. Honest sheets get trusted."
+   ],
+   "criticisms": [
+    "The floor assumes a 300-average spear. The Savant assumes 180 for the same skill. At 180 this floor is about 2,860 DPS, not 4,760. The headline number comes from the weapon assumption, not the engine.",
+    "Combat Frenzy is likely dead as socketed. Per the cached support texts, Lightning only Electrocutes through the Electrocute or Eonyr's Thunder support, and nothing here Pins. The fuse, which is the whole selling point, has no primer (L6, L20). Socket Electrocute or say the pitch is a mapper.",
+    "Lightning Spear is listed as a skill that is 'not pressed for damage' and is dropped if a test fails. L11 says not to list a gem you say does nothing.",
+    "Execute II is an unpriced socket (L9). Prolonged Duration I's value to the floor is zero while the rods are already capped at 3.",
+    "Defence: 4,500 Life, 0 Armour, no ES, so the largest Physical hit is 4,500. Two of three ascendancy nodes are memory-rank. Sustainable Practices is not taken even though the build stacks Evasion, so the Elemental layer is resistances only. No ailment protection is named as an item."
+   ],
+   "suggestions": [
+    "Make the second ascendancy node Sustainable Practices (line 697, released) instead of the memory-rank flask nodes. It is a real Elemental layer with a known value.",
+    "Socket the Electrocute support on Storm Lance so Combat Frenzy fires. It costs Shock, which the build does not use except for Shocked Ground.",
+    "Restate the floor at a 180-average weapon so it can be compared with the Savant's.",
+    "Cut Lightning Spear from the layout. Keep its test in the risks section."
+   ],
+   "factcheck": [
+    {
+     "claim": "The Frenzy-Charged Storm Lance detonates itself with 16 bolts and leaves Shocked Ground",
+     "verdict": "ok",
+     "note": "Storm_Lance.txt line 21: 'automatically Detonate at the end of its duration, and create Shocked Ground on Detonation'. 16 beams. Line 982 gives 531%."
+    },
+    {
+     "claim": "Combat Frenzy grants a Frenzy Charge on Electrocute or Pin, once every 6.1–7.3 s",
+     "verdict": "ok",
+     "note": "Combat_Frenzy.txt line 17 confirms. Whether Storm Lance can Electrocute without the Electrocute support is the open problem."
+    },
+    {
+     "claim": "Lightning Spear might count as 'Detonated by another Skill'",
+     "verdict": "unverified",
+     "note": "Explosive Spear carries the Detonator tag. Lightning Spear's cached tags do not show it, so the test is likely to fail."
+    }
+   ],
+   "comment": "One button, an honest pass, and a fuse that probably never lights without the Electrocute support. 4,500 Life with no Armour: one pinnacle slam ends it."
+  },
+  {
+   "build": "009-guide-writer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 5,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "The cycle is summed from its own parts (0.8 + 3.125 + 0.57 + 0.893 = 5.39 s). The spread is priced at 7 of 15 bolts landing, not all of them. This is the most auditable floor of the round.",
+    "Increased damage stays in one pool. Spray and Pray is ×1.25, not ×1.5 (L10 done right).",
+    "The rule that dodging costs nothing holds: the bolts stay lodged for 10 s and nothing channels. For once a dodge roll really is free.",
+    "No uniques, a clear 'what you press', and a named fallback (Galvanic Rounds arcs, −23%)."
+   ],
+   "criticisms": [
+    "The movement pass is conditional on four 0.5-tree notables. Without them Explosive Shot sits at 42% (70 × 0.6), above the bar. Stormblast's own penalty is assumed, not read. Per L23 this is a conditional pass, not a pass.",
+    "The defence ledger is the same thin sheet as everyone else's: 4,500 Life, Evasion only, largest Physical hit 4,500. The Elemental figure uses an 'armour-style formula, memory-rank' for the 7% DR, so 19,000 is a guess.",
+    "'Life gained per Enemy Hit' is a memory-rank affix that does nothing on a lone boss: Explosive Shot hits it once per 5.4 s cycle. Recovery on a lone boss is the flask alone.",
+    "Fresh Clip at ×1.05 is about the weakest priced socket on any skill this round. L9 asks whether a 5% socket earns its place."
+   ],
+   "suggestions": [
+    "Read Stormblast's penalty before anything else. If it is 70%, Mobility plus Running Assault gives 31.5% before the tree, a hair over the bar.",
+    "Replace the Life-on-Hit ring with a named per-second source that works on one target, for example Physical Attack Leech on gloves, priced against the mine hits.",
+    "Add a Physical layer: an Evasion/Armour hybrid body, or a buckler with block if the crossbow allows it. Name the value.",
+    "Test whether a second Detonator press (two clips banked, 30 bolts) is safe on pinnacle phases. If so, price the halved overhead."
+   ],
+   "factcheck": [
+    {
+     "claim": "Stormblast explosions deal 267–632% at gem 9–20 and 30% more when set off by a Detonator",
+     "verdict": "ok",
+     "note": "Line 893 confirms both. The cached gem-20 row still shows the old 470%. Pricing at 632% is correct under the released line."
+    },
+    {
+     "claim": "Explosive Shot is a Detonator and explodes in 2.6–3 m",
+     "verdict": "ok",
+     "note": "Explosive_Shot.txt tags include Detonator. 'Explosion radius is (2.6—3) metres'."
+    },
+    {
+     "claim": "Stormblast Bolts can be used while moving",
+     "verdict": "ok",
+     "note": "The cached page has 'can perform skill while moving [1]' and the UsableWhileMoving tag. The penalty value itself is not shown."
+    }
+   ],
+   "comment": "The cleanest floor of the round, and the bolts do not care when you roll. On 4,500 Life with no Armour, a slam kills you before your second clip."
+  },
+  {
+   "build": "009-resource-alchemist",
+   "scores": {
+    "fun": 2,
+    "power": 1,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "The crit maths is finally right: 1 − 0.875^1.17 ≈ 14.5%, and Rapid Attacks II stays inside the increased pool.",
+    "Taking a Mana ledger and a named leech affix is exactly what L13 and L24 ask for.",
+    "The takeaways are the best value in this entry, especially Uhtred's Omen on Explosive Transmutation, which levels Elemental Discharge through line 1193."
+   ],
+   "criticisms": [
+    "A 1,806 DPS floor with 100 Spirit spent on Cast on Critical, whose payoff is priced at zero. This is L9 by the letter: the most expensive item on the build earns nothing the floor counts. The build admits it, but admitting it does not fix it.",
+    "The Ailment Threshold pop on a pinnacle is the whole withdrawal, and it is not read (L20). At 14.5% chance of a crit per second, the Living Bomb seed rate on a boss is likely one every several seconds.",
+    "Leech is priced at 0 and there is 0 Armour, so recovery on a lone boss is a flask. The largest Physical hit is 4,500, and Chaos resistance is 0%.",
+    "Takeaway 3 is shaky. Armour_Explosion.txt's Skill Gems list shows only Armour Breaker. Its page also carries 'Cannot Break Armour' (line 21): if that line applies to the supported skill, socketing it on Repulsion stops the Waves from ever reaching a Full Break. That has to be read before it is suggested to the player.",
+    "Takeaway 2, Living Bomb as a second pressed button, would compete with the player's two-button budget. Its rate is also unread."
+   ],
+   "suggestions": [
+    "Drop Cast on Critical or make it pay. If you keep it, socket a crit chance source and price the Living Bomb rate from a day-one count. Otherwise spend the 100 Spirit on defence.",
+    "Take Sustainable Practices as the second ascendancy node. It is released, and you are already carrying 15k Evasion.",
+    "Before offering takeaway 3, read whether 'Cannot Break Armour' applies to the supported skill or to the explosion.",
+    "Add a Chaos resistance line. A 0% Chaos layer on 4,500 Life is the cheapest death at a pinnacle."
+   ],
+   "factcheck": [
+    {
+     "claim": "The Living Bomb seed limit is now per enemy",
+     "verdict": "ok",
+     "note": "Line 908 confirms."
+    },
+    {
+     "claim": "Lightning Spear has a 50% penalty in 1.0 and Running Assault makes it 30%",
+     "verdict": "ok",
+     "note": "Line 972 names Lightning Spear. Line 696 says 40% less."
+    },
+    {
+     "claim": "Armour Explosion on Repulsion turns each Full Break into a 365% Fire blast",
+     "verdict": "unverified",
+     "note": "Armour_Explosion.txt lists only Armour Breaker under Skill Gems and carries 'Cannot Break Armour' at line 21. Whether that line applies to Repulsion or to the explosion is not settled."
+    }
+   ],
+   "comment": "1,800 a second and 100 Spirit on an account nobody has audited. The takeaways are worth more than the build, and even those need one more read before the player banks them."
+  }
+ ],
+ "run": {
+  "secs": 112,
+  "lookups": 6,
+  "cost": 0.9102811,
+  "agent": "claude"
+ }
+}

@@ -1,0 +1,499 @@
+{
+ "nodes": [
+  {
+   "id": "crossbow",
+   "label": "Rare crossbow",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "300 average Physical, 1.65 attacks/s (assumed); every term on the sheet scales with it",
+   "detail": [
+    "% increased Physical Damage, flat Physical, +level of Projectile skills",
+    "The 4.7k floor moves one-for-one with the weapon multiple",
+    "Gas Grenade and Explosive Shot both need a crossbow"
+   ]
+  },
+  {
+   "id": "grenade-charges",
+   "label": "Cooldown charges",
+   "type": "resource",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "6 charges, 3 s recovery at gem 20; 0.9 grenades/s against a 2/s cap",
+   "detail": [
+    "Each grenade fired spends one charge (1.0 line 877)",
+    "6 charges at gem 20 (line 884)",
+    "Charges never bind on a 2.23 s cycle"
+   ]
+  },
+  {
+   "id": "gas-grenade",
+   "label": "Gas Grenade",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Lays the fuses: bouncing grenade, 58–163% impact, leaves a Poison cloud",
+   "detail": [
+    "75% of base attack speed, 2 s fuse, cloud limit 6 (cached page)",
+    "1.8 m radius in 1.0 (line 884)",
+    "Pressed twice per cycle, 0.81 s each",
+    "92% of the floor: 14.7 of 17.96 weapon multiples per cycle",
+    "All three supports carry unread 1.0 values: upside only"
+   ],
+   "supports": [
+    "Adhesive Grenades II",
+    "Elemental Penetration",
+    "Long Fuse II"
+   ]
+  },
+  {
+   "id": "explosive-shot",
+   "label": "Explosive Shot",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "The Detonator bolt: pops every cloud it hits, once per two grenades",
+   "detail": [
+    "Detonator tag read in cached tag lines",
+    "0.61 s share of the cycle; crossbow reload not counted",
+    "Can no longer Ignite (line 882)",
+    "Its own hit counts as 0 in the floor"
+   ],
+   "supports": [
+    "Rapid Attacks II",
+    "Fan The Flames"
+   ]
+  },
+  {
+   "id": "poison-cloud",
+   "label": "Poison cloud",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Explodes when hit by a Detonator; Ignite no longer pops it (line 851)",
+   "detail": [
+    "Cached page: detonated by Detonator skills or Burning effects",
+    "Line 851: Poison clouds no longer detonate when touching an ignited enemy",
+    "Engine assumes Burning does not pop clouds, so the Shot is the fuse",
+    "Necrotic Poison (line 540, 779% basis) counted as 0"
+   ]
+  },
+  {
+   "id": "cloud-explosion",
+   "label": "Cloud Explosion",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "261–735% Attack Damage per cloud (line 884); 2 per cycle ≈ 4.7k DPS floor",
+   "detail": [
+    "Cycle: 2 Explosions × 735% + 2 impacts × 163% = 17.96 × weapon",
+    "17.96 × 300 × 2.6 × 0.75 ÷ 2.23 s ≈ 4,700 DPS",
+    "Default: detonate on sight; hold the Shot only if the poison beats 0.3 Explosions per cycle"
+   ]
+  },
+  {
+   "id": "ignite-explode",
+   "label": "Explosive Shot Ignite blast",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "missing Ignite source: Shot explodes on Ignited enemies but cannot Ignite",
+   "detail": [
+    "Line 882: explodes on Ignited enemies for part of the Ignite's damage per second",
+    "Pitch says the fiery cloud blasts Ignite the boss: no card or line confirms the Explosion can Ignite",
+    "Upside only, kept out of the floor"
+   ]
+  },
+  {
+   "id": "increased-pool",
+   "label": "Grenade, Attack and Fire damage",
+   "type": "passive",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "+160% increased from tree and gear, one pool: ×2.6 (assumed)",
+   "detail": [
+    "Keyword: Grenade Damage / Grenade Cooldown Recovery Rate",
+    "No 1.0 tree imported: 0.5 wordings",
+    "Avoid Trarthan Ingenuity: 10 Mana Flask charges per grenade (line 798)"
+   ]
+  },
+  {
+   "id": "witchbane",
+   "label": "Witchbane",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "More damage as enemy pool drops (memory); unread, counted as 0",
+   "detail": [
+    "Witchhunter notable, second pick",
+    "Memory rank only, kept out of the 4.7k floor"
+   ]
+  },
+  {
+   "id": "movement-penalty",
+   "label": "−70% movement while performing",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Both buttons slow you to 30% speed; the cycle is all presses",
+   "detail": [
+    "Gas Grenade and Explosive Shot: 'movement speed +% final while performing action [−70]' (cached)",
+    "Gas Grenade not in line 972's list",
+    "Witchhunter has no Running Assault; no read 1.0 source cuts it"
+   ]
+  },
+  {
+   "id": "escape-shot",
+   "label": "Escape Shot",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Reposition out of slams; not a damage button",
+   "detail": [
+    "A dodge-roll costs about 0.6 s, roughly a quarter of a cycle (≈1,200 DPS while rolling)"
+   ],
+   "supports": []
+  },
+  {
+   "id": "armour-evasion",
+   "label": "Armour/Evasion ledger",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "5,400 Life, 9k Armour: largest hits 5.9k Physical, 21.6k Elemental",
+   "detail": [
+    "9,000 Armour stops about 8% of a 10k slam",
+    "75% elemental resistances, +30% Chaos from the amulet",
+    "A 10k pinnacle slam kills: roll every telegraphed slam",
+    "Freeze and Shock covered only by resistances"
+   ]
+  },
+  {
+   "id": "life-recovery",
+   "label": "Life recovery",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "About 140 Life/s regeneration plus Ultimate Life Flask bursts",
+   "detail": [
+    "2%/s tree regeneration plus amulet regeneration (assumed)",
+    "No kill-based recovery: holds on a lone boss"
+   ]
+  },
+  {
+   "id": "stone-charm",
+   "label": "Stone Charm",
+   "type": "gear",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Stun immunity while active (memory); value not priced",
+   "detail": [
+    "Prevents stun-lock between dodges"
+   ]
+  },
+  {
+   "id": "sorcery-ward",
+   "label": "Sorcery Ward",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Barrier from Armour and Evasion vs non-Physical hits (memory); counted as 0",
+   "detail": [
+    "Witchhunter notable, first pick",
+    "Size unread for 1.0: day-one test"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "crossbow",
+   "to": "gas-grenade",
+   "kind": "scales",
+   "label": "weapon multiple"
+  },
+  {
+   "from": "crossbow",
+   "to": "explosive-shot",
+   "kind": "enables",
+   "label": "fires the bolt"
+  },
+  {
+   "from": "grenade-charges",
+   "to": "gas-grenade",
+   "kind": "enables",
+   "label": "one per grenade"
+  },
+  {
+   "from": "gas-grenade",
+   "to": "poison-cloud",
+   "kind": "enables",
+   "label": "lays cloud"
+  },
+  {
+   "from": "explosive-shot",
+   "to": "poison-cloud",
+   "kind": "triggers",
+   "label": "Detonator hit"
+  },
+  {
+   "from": "poison-cloud",
+   "to": "cloud-explosion",
+   "kind": "triggers",
+   "label": "735% blast"
+  },
+  {
+   "from": "increased-pool",
+   "to": "cloud-explosion",
+   "kind": "scales",
+   "label": "×2.6 pool"
+  },
+  {
+   "from": "witchbane",
+   "to": "cloud-explosion",
+   "kind": "scales",
+   "label": "unread upside"
+  },
+  {
+   "from": "cloud-explosion",
+   "to": "ignite-explode",
+   "kind": "enables",
+   "label": "Ignite unread"
+  },
+  {
+   "from": "explosive-shot",
+   "to": "ignite-explode",
+   "kind": "triggers",
+   "label": "on Ignited enemy"
+  },
+  {
+   "from": "movement-penalty",
+   "to": "gas-grenade",
+   "kind": "conflicts",
+   "label": "−70% while pressing"
+  },
+  {
+   "from": "movement-penalty",
+   "to": "explosive-shot",
+   "kind": "conflicts",
+   "label": "−70% while pressing"
+  },
+  {
+   "from": "escape-shot",
+   "to": "armour-evasion",
+   "kind": "sustains",
+   "label": "dodge slams"
+  },
+  {
+   "from": "life-recovery",
+   "to": "armour-evasion",
+   "kind": "sustains",
+   "label": "140 Life/s"
+  },
+  {
+   "from": "stone-charm",
+   "to": "armour-evasion",
+   "kind": "sustains",
+   "label": "stun immunity"
+  },
+  {
+   "from": "sorcery-ward",
+   "to": "armour-evasion",
+   "kind": "sustains",
+   "label": "unread barrier"
+  }
+ ],
+ "groups": [
+  {
+   "id": "fuse-engine",
+   "label": "Fuse and match",
+   "note": "",
+   "nodes": [
+    "crossbow",
+    "grenade-charges",
+    "gas-grenade",
+    "explosive-shot",
+    "poison-cloud",
+    "cloud-explosion",
+    "ignite-explode"
+   ]
+  },
+  {
+   "id": "scaling",
+   "label": "Damage scaling",
+   "note": "",
+   "nodes": [
+    "increased-pool",
+    "witchbane"
+   ]
+  },
+  {
+   "id": "defence-ledger",
+   "label": "Defence ledger",
+   "note": "",
+   "nodes": [
+    "armour-evasion",
+    "life-recovery",
+    "stone-charm",
+    "sorcery-ward"
+   ]
+  },
+  {
+   "id": "movement",
+   "label": "On the move",
+   "note": "",
+   "nodes": [
+    "movement-penalty",
+    "escape-shot"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Fails the walking bar",
+   "detail": "Both buttons are −70% movement while performing and the 2.23 s cycle is all presses, so you walk at 30% nearly all the time; no read 1.0 source cuts it and Witchhunter has no Running Assault. Every critic capped the build at 4, and The Attack Savant and The Crit Engineer fact-checked the 'conditional pass' as wrong.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Ailment Scholar",
+    "The Hardcore Survivalist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "movement-penalty",
+    "gas-grenade",
+    "explosive-shot"
+   ]
+  },
+  {
+   "title": "Five supports priced at zero",
+   "detail": "Adhesive Grenades II, Elemental Penetration, Long Fuse II, Rapid Attacks II and Fan The Flames all carry unread 1.0 values, so L9 is broken on every socket. The Diablo Convert called it 'a shopping list, not a build', and The Ailment Scholar and The Resource Alchemist raised the same point.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Diablo Convert",
+    "The Resource Alchemist",
+    "The Pinnacle Racer",
+    "The Minion Conductor"
+   ],
+   "nodes": [
+    "gas-grenade",
+    "explosive-shot"
+   ]
+  },
+  {
+   "title": "Fan The Flames: dead socket",
+   "detail": "Explosive Shot can no longer Ignite (line 882), and the Guild found Fan The Flames II lists only Wind Blast and Wing Blast, so the socket is likely illegal or idle. The Off-Meta Alchemist and The Crit Engineer flagged it, and Fresh Exile and The Returning Casual could not follow the note about it.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Crit Engineer",
+    "The Juiced Farmer",
+    "The Pinnacle Racer",
+    "Fresh Exile",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "explosive-shot"
+   ]
+  },
+  {
+   "title": "Ascendancy adds nothing read",
+   "detail": "Sorcery Ward and Witchbane are both from memory and counted as 0, so the Witchhunter pick earns nothing on the sheet or the ledger. The Pinnacle Bosser asked why not a Pathfinder, and The League-Start Guide Writer noted that Running Assault is Pathfinder-only.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The League-Start Guide Writer",
+    "Fresh Exile",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "sorcery-ward",
+    "witchbane"
+   ]
+  },
+  {
+   "title": "Clouds left behind moving boss",
+   "detail": "The floor assumes both 1.8 m clouds sit under the boss when the Shot lands, and Adhesive Grenades II pays for staying still, the opposite of a walking build. The Trigger Architect and The Pinnacle Bosser said a moving pinnacle leaves the minefield behind, and The Crit Engineer added that the crossbow reload is missing from the 2.23 s cycle.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Trigger Architect",
+    "The Pinnacle Bosser",
+    "The Returning Casual",
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "poison-cloud",
+    "cloud-explosion"
+   ]
+  },
+  {
+   "title": "No Ignite source shown",
+   "detail": "Explosive Shot's Ignite blast needs the boss Ignited, but the Shot can no longer Ignite and nothing read says cloud Explosions do. The Ailment Scholar and Fresh Exile caught the contradiction.",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "Fresh Exile"
+   ],
+   "nodes": [
+    "ignite-explode"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Best defence ledger",
+   "detail": "Nearly every critic called it the round's best: pool, separate Physical and Elemental ceilings (5.9k and 21.6k), 140 Life/s, and each dodge-roll priced at about 1,200 DPS. The Hardcore Survivalist said 'that is how it should be written', and The Crit Engineer checked the Armour maths.",
+   "value": "high",
+   "by": [
+    "The Hardcore Survivalist",
+    "The Crit Engineer",
+    "The Ailment Scholar",
+    "The Diablo Convert",
+    "Fresh Exile"
+   ],
+   "nodes": [
+    "armour-evasion",
+    "life-recovery",
+    "escape-shot"
+   ]
+  },
+  {
+   "title": "Line 851 built around",
+   "detail": "Every critic praised reading 'Poison clouds no longer detonate when touching an ignited enemy' as a gotcha and making the Detonator, not Burning, the fuse. The Minion Conductor called it the best reading of line 851 in the round.",
+   "value": "high",
+   "by": [
+    "The Minion Conductor",
+    "The Juiced Farmer",
+    "The Trigger Architect",
+    "The League-Start Guide Writer"
+   ],
+   "nodes": [
+    "poison-cloud",
+    "explosive-shot"
+   ]
+  },
+  {
+   "title": "Floor adds up",
+   "detail": "The Ailment Scholar and The Pinnacle Bosser rechecked 17.96 weapon multiples over a 2.23 s cycle at about 4.7k DPS, with the charge cap checked (0.9/s against 2/s). The Returning Casual liked the default of detonating on sight, with a named swap trigger.",
+   "value": "medium",
+   "by": [
+    "The Ailment Scholar",
+    "The Pinnacle Bosser",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "cloud-explosion",
+    "grenade-charges"
+   ]
+  }
+ ]
+}

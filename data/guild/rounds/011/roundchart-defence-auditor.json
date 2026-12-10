@@ -1,0 +1,469 @@
+{
+ "nodes": [
+  {
+   "id": "flame-breath",
+   "label": "Flame Breath",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "The player's Wyvern breath, unchanged; its Detonator tag is the fuse",
+   "detail": [
+    "6 s cooldown from channel start, −30% movement (line 957)",
+    "Cost: 88–157 Mana plus 6 Rage per second (page line 14)",
+    "Detonator tag (page): sets off Gas Grenade clouds",
+    "Other supports come from the player's cards"
+   ],
+   "supports": [
+    "Knockback"
+   ]
+  },
+  {
+   "id": "chayula-engine",
+   "label": "Chayula Remnant engine",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Into the Breach, Purple Flames, Remnants, Unravelling: unchanged",
+   "detail": [
+    "Into the Breach, Purple Flames of Chayula, Choice of Power, Abundant and Harmonic Remnants, Waking Dream, Unravelling",
+    "Unravelling: Chaos counts towards Ignite (line 761); does not raise the pure-Fire blast",
+    "Chayula's Gift is an A/B test only (line 763)"
+   ]
+  },
+  {
+   "id": "weapon-swap",
+   "label": "Weapon set 2 swap",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Swap, deploy, swap back once per 12 s, in the 2 s breath gap",
+   "detail": [
+    "Three inputs every 12 s",
+    "Day-one test 2: does the swap end Wyvern form? Unread"
+   ]
+  },
+  {
+   "id": "crossbow",
+   "label": "Rare Crossbow",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Set 2 weapon: every blast is 735% of its hit",
+   "detail": [
+    "Attack speed is the binding rate term",
+    "1.6 aps is memory rank; at 1.4 aps the floor is 376 DPS"
+   ]
+  },
+  {
+   "id": "mortar-cannon",
+   "label": "Mortar Cannon",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Totem meta gem that lobs Gas Grenades by itself for 12 s",
+   "detail": [
+    "12 s, 50% less place cost, 50% less grenade Mana cost (line 888)",
+    "100% increased grenade CDR, 50% less attack speed, 50% less damage (page)",
+    "−70% deploy movement, half of it locked",
+    "You pay the totem's costs (line 837)"
+   ],
+   "supports": []
+  },
+  {
+   "id": "gas-grenade",
+   "label": "Gas Grenade",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Socketed in the cannon; its clouds explode for 735% Fire when lit",
+   "detail": [
+    "Explosion 261–735%, cloud 232–779% (line 884)",
+    "Explosion converts 100% Physical to Fire",
+    "2 s Detonation Time, 6 s cloud, 3 s cooldown, Limit 6",
+    "Rate: min(0.667 charge clock, 0.6 fire rate) = 0.6/s"
+   ],
+   "supports": [
+    "Concentrated Area",
+    "Long Fuse II"
+   ]
+  },
+  {
+   "id": "gas-cloud",
+   "label": "Gas cloud",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Poison cloud waiting for a Detonator; its own 232–779% is given up",
+   "detail": [
+    "Ignited enemies no longer set clouds off (line 851)",
+    "Concentrated Area: 1.8 m → 1.27 m start radius",
+    "Whether burning ground detonates it is unread"
+   ]
+  },
+  {
+   "id": "cannon-persists",
+   "label": "Cannon fires after swap",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: unread whether a set-2 totem keeps the crossbow after the swap",
+   "detail": [
+    "Day-one test 1: if it stops, the module is dead",
+    "If it uses the Talisman, the floor is 287% of the Talisman hit per second"
+   ]
+  },
+  {
+   "id": "fiery-blast",
+   "label": "Fiery blasts",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "735% × 1.30 × 0.5 per blast at 0.6/s: about 430 DPS at a 150 average",
+   "detail": [
+    "287% of crossbow hit per second",
+    "717 per blast at a 150 average; 860 at 180",
+    "Long Fuse II ×1.35 is test-gated upside"
+   ]
+  },
+  {
+   "id": "engine-ignite",
+   "label": "Engine Ignite",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "The player's Flame Breath, Repulsion and Discharge output, about 4,000 DPS",
+   "detail": [
+    "Unchanged engine; the module adds about 10%",
+    "The 'stronger Ignite from blasts' claim conflicts with compounding Ignites"
+   ]
+  },
+  {
+   "id": "mana-budget",
+   "label": "Mana budget",
+   "type": "resource",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Deficit about 33 Mana/s, not 7: Flame Breath costs Mana too",
+   "detail": [
+    "Module: 25.8/s throws + 5/s deploys = 30.8/s",
+    "Flame Breath: 157 every 6 s ≈ 26/s",
+    "A 600 pool lasts about 18 s"
+   ]
+  },
+  {
+   "id": "mana-flask",
+   "label": "Mana Flask",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Covers the Mana deficit with the player's Mana Remnants",
+   "detail": [
+    "Becomes a regular press at a 33/s deficit"
+   ]
+  },
+  {
+   "id": "brass-dome",
+   "label": "The Brass Dome",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Runic Ward and a 70% Elemental ceiling with the −5% roll",
+   "detail": [
+    "−10 to −5% maximum Elemental Resistances (line 496)",
+    "Largest Elemental hit about 17,300",
+    "Armour value unread, so not counted"
+   ]
+  },
+  {
+   "id": "physical-layer",
+   "label": "Physical mitigation",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: no Armour counted, so the largest Physical hit is 5,200",
+   "detail": [
+    "Chayula's Gift A/B: ×0.94 at 30% Chaos resistance",
+    "Shock has no answer either"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "chayula-engine",
+   "to": "flame-breath",
+   "kind": "scales",
+   "label": "Remnants and Ignite"
+  },
+  {
+   "from": "flame-breath",
+   "to": "engine-ignite",
+   "kind": "enables",
+   "label": "breath Ignite"
+  },
+  {
+   "from": "crossbow",
+   "to": "mortar-cannon",
+   "kind": "requires",
+   "label": "needs a crossbow"
+  },
+  {
+   "from": "weapon-swap",
+   "to": "mortar-cannon",
+   "kind": "enables",
+   "label": "deploy in gap"
+  },
+  {
+   "from": "cannon-persists",
+   "to": "mortar-cannon",
+   "kind": "requires",
+   "label": "day-one test 1"
+  },
+  {
+   "from": "mortar-cannon",
+   "to": "gas-grenade",
+   "kind": "triggers",
+   "label": "lobs every 1.7 s"
+  },
+  {
+   "from": "gas-grenade",
+   "to": "gas-cloud",
+   "kind": "enables",
+   "label": "after 2 s fuse"
+  },
+  {
+   "from": "flame-breath",
+   "to": "gas-cloud",
+   "kind": "triggers",
+   "label": "Detonator tag"
+  },
+  {
+   "from": "gas-cloud",
+   "to": "fiery-blast",
+   "kind": "converts",
+   "label": "Physical to Fire"
+  },
+  {
+   "from": "crossbow",
+   "to": "fiery-blast",
+   "kind": "scales",
+   "label": "735% of hit"
+  },
+  {
+   "from": "fiery-blast",
+   "to": "engine-ignite",
+   "kind": "scales",
+   "label": "about +10%"
+  },
+  {
+   "from": "mana-flask",
+   "to": "mana-budget",
+   "kind": "sustains",
+   "label": "covers deficit"
+  },
+  {
+   "from": "mana-budget",
+   "to": "mortar-cannon",
+   "kind": "sustains",
+   "label": "30.8 Mana/s"
+  },
+  {
+   "from": "mana-budget",
+   "to": "flame-breath",
+   "kind": "sustains",
+   "label": "157 per breath"
+  }
+ ],
+ "groups": [
+  {
+   "id": "engine",
+   "label": "The engine (set 1)",
+   "note": "",
+   "nodes": [
+    "chayula-engine",
+    "flame-breath",
+    "engine-ignite"
+   ]
+  },
+  {
+   "id": "module",
+   "label": "Mortar module (set 2)",
+   "note": "",
+   "nodes": [
+    "weapon-swap",
+    "crossbow",
+    "cannon-persists",
+    "mortar-cannon",
+    "gas-grenade",
+    "gas-cloud",
+    "fiery-blast"
+   ]
+  },
+  {
+   "id": "upkeep",
+   "label": "Upkeep and defences",
+   "note": "",
+   "nodes": [
+    "mana-budget",
+    "mana-flask",
+    "brass-dome",
+    "physical-layer"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Flame Breath costs Mana too",
+   "detail": "The page reads 'Cost: (88—157) Mana 6 Rage per second', so the deficit is about 33 Mana/s, not 7, and a 600 pool lasts about 18 s, not 85 s. Twelve critics marked the claim wrong, among them the Ailment Scholar, the Crit Engineer and the Resource Alchemist.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Ailment Scholar",
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Crit Engineer",
+    "The Diablo Convert",
+    "The Juiced Farmer",
+    "Fresh Exile",
+    "The Minion Conductor",
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Returning Casual",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "mana-budget",
+    "flame-breath"
+   ]
+  },
+  {
+   "title": "Module hangs on swap test",
+   "detail": "Nobody has read whether a cannon placed from set 2 keeps firing with the crossbow after the swap back, or whether the swap ends Wyvern form. The Off-Meta Alchemist, the Trigger Architect and the League-Start Guide Writer say that if it fails, the build is just the player's own.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Crit Engineer",
+    "The Trigger Architect",
+    "The League-Start Guide Writer",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "cannon-persists",
+    "weapon-swap"
+   ]
+  },
+  {
+   "title": "About +10% for three inputs",
+   "detail": "430 DPS against an engine of about 4,000 costs a weapon set, swap, deploy and swap every 12 s, and a −70% deploy. Almost every critic, from the Pinnacle Bosser to the Returning Casual, called it a small payload for the effort.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The Juiced Farmer",
+    "The Diablo Convert",
+    "The Returning Casual",
+    "The Crit Engineer",
+    "The Minion Conductor"
+   ],
+   "nodes": [
+    "fiery-blast",
+    "weapon-swap"
+   ]
+  },
+  {
+   "title": "Cloud damage thrown away",
+   "detail": "The cloud's own 232–779% is more than the 735% blast, and the breath pops clouds on contact, so that damage is never priced. The Ailment Scholar, the Trigger Architect and the Attack Savant ask the sheet to choose between blasting the clouds and letting them sit.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Trigger Architect",
+    "The Attack Savant",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "gas-cloud"
+   ]
+  },
+  {
+   "title": "Detonation reach is untested",
+   "detail": "Concentrated Area shrinks the cloud to 1.27 m, and nobody has read whether the jet or the burning ground reaches it. The Attack Savant and the Off-Meta Alchemist say the floor assumes every cloud blows, and the Pinnacle Racer adds a 2 s warm-up after each deploy.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Attack Savant",
+    "The Off-Meta Alchemist",
+    "The Pinnacle Racer",
+    "The League-Start Guide Writer"
+   ],
+   "nodes": [
+    "gas-cloud",
+    "gas-grenade"
+   ]
+  },
+  {
+   "title": "Physical column still bare",
+   "detail": "No Armour is counted, so one 5,200 slam is fatal, and Shock has no answer. Nearly every critic noted this weak spot in a build by the Defence Auditor.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Attack Savant",
+    "The Pinnacle Racer",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "physical-layer"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Breath lights the clouds",
+   "detail": "Flame Breath's Detonator tag and Gas Grenade's 'Detonator skills will cause the cloud to explode' is a genuine interaction the player has never used, and line 851 is read correctly. The Off-Meta Alchemist, the Trigger Architect and the Attack Savant praised it.",
+   "value": "high",
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Trigger Architect",
+    "The Attack Savant",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "flame-breath",
+    "gas-cloud",
+    "gas-grenade"
+   ]
+  },
+  {
+   "title": "Rate maths done right",
+   "detail": "min(charge clock 0.667/s, fire rate 0.6/s) binds on fire rate, so Cooldown Recovery is rightly a dead socket. The Crit Engineer called it the best timeline in the round.",
+   "value": "high",
+   "by": [
+    "The Crit Engineer",
+    "The Trigger Architect",
+    "The Ailment Scholar",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "mortar-cannon",
+    "gas-grenade"
+   ]
+  },
+  {
+   "title": "Engine whole, breach admitted",
+   "detail": "The module sits on the empty weapon set 2 and displaces nothing, and the −70% deploy is named as a breach with a clean fallback. The Hardcore Survivalist and the Returning Casual both praised the honesty.",
+   "value": "medium",
+   "by": [
+    "The Hardcore Survivalist",
+    "The Returning Casual",
+    "The Diablo Convert",
+    "The League-Start Guide Writer"
+   ],
+   "nodes": [
+    "chayula-engine",
+    "weapon-swap"
+   ]
+  }
+ ]
+}

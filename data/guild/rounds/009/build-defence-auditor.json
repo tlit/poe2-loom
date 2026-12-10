@@ -1,0 +1,245 @@
+{
+ "id": "009-defence-auditor",
+ "round": 9,
+ "persona": "defence-auditor",
+ "personaName": "The Defence Auditor",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "The Fuse Ledger: Gas-and-Spark Grenade Witchhunter",
+  "pitch": "Gas Grenade lays fuses and Explosive Shot, a Detonator bolt, sets them off: each cloud goes up in a 735% fiery blast (1.0 line 884). It is a walking minefield where every second shot cashes in two charges, and it sits on a hybrid Armour/Evasion Witchhunter whose ledger gives the largest hit it survives.",
+  "class": "Mercenary",
+  "ascendancy": "Witchhunter: Sorcery Ward, then Witchbane (both memory rank, unread, and kept out of the floor)",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Sorcery Ward",
+    "why": "From memory: a Ward-like barrier taken from Armour and Evasion that absorbs non-Physical hits first. Unread for 1.0, so the defence ledger counts it as 0 until a day-one test shows the barrier size."
+   },
+   {
+    "order": 2,
+    "node": "Witchbane",
+    "why": "From memory: more damage against enemies as their pool drops. Unread, so it is an upside line only and not in the 4.7k floor."
+   }
+  ],
+  "engine": "Gas Grenade (Attack, crossbow, cached page: 75% of base attack speed, 2 s fuse, usable while moving) fires a bouncing grenade. Its fuse bursts for 58–163% (impact, unchanged in 1.0) and leaves a Poison cloud (limit 6). In 1.0 it has 6 cooldown charges on a 3 s recovery at gem 20, a 1.8 m radius, and the cloud's Explosion deals 261–735% Attack Damage (line 884). Each grenade fired spends one charge (line 877). The cloud explodes 'if hit by a Detonator skill or Burning effects' (cached page), but line 851 says 'Poison clouds no longer detonate when they are touching an ignited enemy'. So I assume the Ignite does not set clouds off for free, and Explosive Shot (tagged Detonator in cached tag lines) is the fuse. Explosive Shot also explodes on Ignited enemies for part of the Ignite's damage per second (line 882), and the fiery blasts are what Ignite the boss. That explosion is test-gated upside, not floor. FLOOR SHEET, boss, one timeline (L3, L10). Assumptions, all memory or assumed: a rare crossbow at 300 average Physical after local mods and 1.65 attacks/s; +160% increased Grenade, Attack and Fire damage from the tree and gear (×2.6, added in one pool); ×0.75 for boss resistance and Armour. Cycle: Gas Grenade 0.81 s, Gas Grenade 0.81 s, Explosive Shot 0.61 s = 2.23 s. That is 0.9 grenades/s against a 2/s charge cap, so charges never bind. Clouds from the previous cycle are already past their 2 s fuse when the Shot lands. Per cycle: 2 Explosions × 735% + 2 impacts × 163% = 17.96 × weapon. 17.96 × 300 × 2.6 × 0.75 = 10,507 per 2.23 s = about 4,700 DPS floor. The Explosive Shot's own hit, the Necrotic Poison (line 540: one poison held while in the cloud, 779% basis), Adhesive Grenades II and Witchbane count as 0 in this floor. UPSIDE, test-gated (L18): Adhesive Grenades II gives 10% more per second stationary, up to 40% (line 1126). Grenades sit for about 1.5 of the 2 s fuse, so about ×1.15, if the cloud's Explosion counts as the grenade's damage. Holding the Shot 1 s longer per cycle adds the Necrotic Poison but costs about 30% of the Explosion rate. Pick 'detonate on sight' by default, and swap only if a day-one meter shows the poison worth more than 0.3 Explosions per cycle.",
+  "skills": [
+   {
+    "name": "Gas Grenade",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Adhesive Grenades II",
+     "Elemental Penetration",
+     "Long Fuse II"
+    ],
+    "why": "The fuse and 92% of the floor (14.7 of 17.96 weapon multiples per cycle). Adhesive Grenades II: up to 40% more for being stationary (line 1126), upside about ×1.15. Elemental Penetration replaces Fire Penetration (line 1209), magnitude unread, upside. Long Fuse II can now be detonated early 'for bonus damage' (line 1241), magnitude unread. Test it against Concentrated Area on day one and keep the winner. All three sockets are upside lines; I break L9 on purpose because the 1.0 values are not cached yet."
+   },
+   {
+    "name": "Explosive Shot",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Rapid Attacks II",
+     "Fan The Flames"
+    ],
+    "why": "The Detonator (tag read in cached pages). Pressed once per two grenades. Rapid Attacks II: increased attack speed (L10: an increased stat, not more), unread value, which only shortens the 0.61 s share of the cycle. Fan The Flames: off-limits for the player's own build ideas, but it is legitimate here on a different host. Value unread, upside."
+   },
+   {
+    "name": "Escape Shot",
+    "role": "movement",
+    "set": 1,
+    "supports": [],
+    "why": "Reposition out of slams. It is not a damage button."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare crossbow: % increased Physical Damage, flat Physical, +level of Projectile skills",
+    "why": "The weapon multiple scales every term on the sheet: 300 average assumed.",
+    "required": true
+   },
+   {
+    "slot": "body",
+    "name": "Rare Armour/Evasion body: +Life, +Armour, +Evasion, resistances",
+    "why": "Half the Armour and Evasion pool.",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: +Life, +Chaos Resistance, Life Regeneration per second",
+    "why": "Chaos resistance up to +30%, and about 40 of the 140 Life/s recovery.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Ultimate Life Flask (memory-rank base name)",
+    "why": "Burst recovery after a hit that lands.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Stone Charm (memory: Stun immunity while active)",
+    "why": "Prevents stun-lock between dodges.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Grenade Damage / Grenade Cooldown Recovery Rate",
+    "why": "Grenade damage is the bulk of the +160% pool. Cooldown recovery only matters once the cycle beats 2 grenades/s.",
+    "nodes": []
+   },
+   {
+    "keyword": "Trarthan Ingenuity",
+    "why": "A new keystone (line 798) that lets grenades be fired from any main-hand martial weapon. Do not take it: it spends 10 Mana Flask charges per grenade. Listed so you avoid it.",
+    "nodes": [
+     "Trarthan Ingenuity"
+    ]
+   },
+   {
+    "keyword": "Armour and Evasion / Life",
+    "why": "The defence ledger. No 1.0 tree is imported, so these are 0.5-tree wordings and test-gated.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Pool: about 5,400 Life (assumed). No Energy Shield.",
+   "Physical: about 9,000 Armour from hybrid gear (assumed). Against a 10,000 raw slam, about 8% is mitigated (PoE2 Armour formula from memory). Evasion is given no credit against slams.",
+   "Elemental: 75% resistances. Chaos: +30% from the amulet.",
+   "Largest raw hit survived: Physical about 5,900 (5,400 ÷ 0.92); Elemental about 21,600 (5,400 ÷ 0.25). The Physical number is the weak point: a 10k pinnacle slam kills, so dodge-roll every telegraphed slam. A roll costs about 0.6 s of cycle, roughly a quarter of a cycle, or about 1,200 DPS while rolling (L5).",
+   "Recovery on a lone boss: about 140 Life/s (2%/s from tree regeneration plus amulet regeneration, assumed), plus Ultimate Life Flask bursts. No kill-based recovery.",
+   "Ailments: Stone Charm against stun. Freeze and Shock are covered only by resistances, which is a gap.",
+   "Sorcery Ward: counted as 0 until its size is read in game."
+  ],
+  "progression": {
+   "levelling": "Gas Grenade from gem level 5 (cached requirement level 14), with any crossbow bolt as the fuse until Explosive Shot is available. Until then, fire grenades into the pack and shoot the clouds; burning from impacts may still pop them if line 851 is narrower than it reads.",
+   "earlyMaps": "Hybrid rares, Adhesive Grenades II, and Explosive Shot once unlocked. The floor scales almost linearly with the crossbow's average damage.",
+   "endgame": "300+ average crossbow, Armour above 9k, and a test of Long Fuse II against Concentrated Area. Witchbane goes in once read."
+  },
+  "playstyle": "Press Gas Grenade twice, then Explosive Shot once, and walk between presses. Clouds sit 2 s on the boss's path and the Shot pops them all at once. It feels like laying a minefield behind you and lighting it.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "Line 851 ('Poison clouds no longer detonate when they are touching an ignited enemy') may also stop Gas Grenade clouds from bursting on Burning. The build already assumes so, but if it also blocked Detonator hits the engine dies. Day-one test 1: shoot a cloud with Explosive Shot and confirm the 735% blast.",
+   "Movement bar: Gas Grenade and Explosive Shot both have −70% movement speed while performing (cached page). This is a conditional pass at best: no read 1.0 source cuts it to 30%, and no 1.0 tree is imported. Without one, each 0.6–0.8 s press is at −70% and I would fail it myself.",
+   "Weapon multiple, attack speed and the +160% increased pool are assumptions. The 4.7k floor moves one-for-one with them.",
+   "Physical slams above about 5,900 kill. The build lives on dodge-rolling."
+  ],
+  "evidence": [
+   {
+    "claim": "Gas Grenade Explosion 261–735% Attack Damage at gem 5–20, 6 cooldown charges at gem 20, 1.8 m radius",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 884",
+    "rank": "released"
+   },
+   {
+    "claim": "Each grenade fired consumes one cooldown charge",
+    "source": "Version_1.0.0.txt line 877",
+    "rank": "released"
+   },
+   {
+    "claim": "Gas Grenade: 3 s cooldown, 75% of base attack speed, 2 s Detonation Time, impact 58–163%, cloud limit 6, detonated by Detonator skills or Burning, −70% movement while performing",
+    "source": "node tools/poe2db.mjs page \"Gas Grenade\"",
+    "rank": "released"
+   },
+   {
+    "claim": "Poison clouds no longer detonate when touching an ignited enemy",
+    "source": "Version_1.0.0.txt line 851",
+    "rank": "released"
+   },
+   {
+    "claim": "Explosive Shot explodes on Ignited enemies for a portion of the Ignite's damage per second and can no longer Ignite",
+    "source": "Version_1.0.0.txt line 882",
+    "rank": "released"
+   },
+   {
+    "claim": "Explosive Shot, Flame Breath, Explosive Spear, Rolling Magma, Thunderous Leap, Detonating Arrow and Explosive Grenade carry the Detonator tag",
+    "source": "tag lines in cached data/poe2db/pre pages (Flame_Breath.txt lines 11 and 99)",
+    "rank": "released"
+   },
+   {
+    "claim": "Adhesive Grenades II: 10% more damage per second stationary, max 40%",
+    "source": "Version_1.0.0.txt line 1126",
+    "rank": "released"
+   },
+   {
+    "claim": "Elemental Discharge: 'Only deals Damage of Elements matching Consumed Ailments', 1.00 s cooldown, 10% crit; 1.0 scales it on the host gem's level",
+    "source": "poe2db.mjs page \"Elemental Discharge\"; line 1193",
+    "rank": "released"
+   },
+   {
+    "claim": "Explosive Transmutation is a Spell, 14% base crit, 0.5 s cooldown (5 uses); Physical 4–149 to 7–223, Fire 4–116 to 6–174, Cold 4–103 to 6–155",
+    "source": "poe2db.mjs page \"Explosive Transmutation\" (not in the 1.0 notes, so unchanged)",
+    "rank": "released"
+   },
+   {
+    "claim": "Repulsion Wave: Physical Attack not based on weapon, 50–204% of base, 5–128 to 7–192 base Physical, 6% crit, 1.5 m radius",
+    "source": "poe2db.mjs page \"Repulsion\"; 1.0 line 1008 changes only Ward cost and duration",
+    "rank": "released"
+   },
+   {
+    "claim": "Witchhunter notables Sorcery Ward and Witchbane and their effects",
+    "source": "memory",
+    "rank": "memory"
+   }
+  ],
+  "takeaways": [
+   {
+    "title": "Elemental Discharge deals Fire only: a Shocked boss adds a Lightning hit",
+    "socket": "No new socket. Make sure the boss is Shocked when Elemental Discharge's host spell consumes: raise Shock chance on the Lightning share that Lightning Attunement already gives Flame Breath (a ring or tree source of 'increased chance to Shock').",
+    "scales": "Each Elemental Discharge hit: it 'Only deals Damage of Elements matching Consumed Ailments', so a boss that is only Ignited gets only the Fire part.",
+    "source": "poe2db Elemental Discharge page ('Consume Freeze, Shock and Ignite on hit… deal damage of Types matching the Consumed Ailments'). On the pre-1.0 page the Lightning line's top is 120% against Fire's 60%. The 1.0 ratios are unread, so the size is speculative.",
+    "test": "On a target dummy or boss, read Elemental Discharge's damage numbers over 30 s: are there Fire only, or Fire and Lightning? Then add the Shock source and repeat. Keep it if each Discharge rises by 30% or more."
+   },
+   {
+    "title": "Only Explosive Transmutation and Elemental Discharge can crit off Spell crit, at 14% and 10% base",
+    "socket": "Passive tree: aim for 'Critical Hit Chance for Spells' and 'Critical Damage Bonus' wording. Flame Breath and Repulsion Wave are Attacks and ignore it, so it pays only the two Spell payoffs.",
+    "scales": "Each Explosive Transmutation blast (14% base crit) and each Elemental Discharge (10% base crit).",
+    "source": "Cached poe2db pages for Explosive Transmutation and Elemental Discharge (neither changed in the 1.0 notes except Discharge's scaling, line 1193). Maths: +150% increased Spell crit chance gives 35% and 25%. At a +100% crit bonus (memory), that is ×1.35 against ×1.14 now for the blast (+18%) and ×1.25 against ×1.10 for the Discharge (+14%).",
+    "test": "Take two Spell crit notables, then check the crit chance shown on Explosive Transmutation's tooltip (it should read about 1.5× the base) and count yellow crit numbers on Remnant blasts over 60 s of mapping."
+   },
+   {
+    "title": "Repulsion Wave ignores weapon damage but should take flat 'Adds Physical to Attacks' at ×2.04",
+    "socket": "Rings and gloves: 'Adds # to # Physical Damage to Attacks'. The same flat also goes into Flame Breath, which converts it to Fire, so it feeds the Ignite too.",
+    "scales": "Each Repulsion Wave (Physical Attack, 204% of base at gem 20, base 5–128 to 7–192, average 160). Two rings at about 16 average each (memory) add about +20% to the Wave's base.",
+    "source": "poe2db Repulsion page ('Deals Physical Attack damage… not based on your Weapon's damage', 'Attack Damage: 204% of base'). Whether global added Attack damage counts in that base is not on the page: speculative.",
+    "test": "Swap one ring with flat Physical to Attacks in and out and read Repulsion Wave's tooltip damage. If it rises, the ring pays the Wave and the Flame Breath Ignite at once."
+   },
+   {
+    "title": "Flame Breath is a Detonator, so it can set off clouds or bolts for free (outside the three payoffs)",
+    "socket": "Optional and costly: needs a grenade source, such as Mortar Cannon carrying Gas Grenade (line 888: fires on the grenade's cooldown). That is a second placed button, and grenades need a crossbow unless you take Trarthan Ingenuity (line 798, 10 Mana Flask charges per grenade).",
+    "scales": "A new 735% Explosion per Gas Grenade cloud (line 884), not the three payoffs. Listed because nothing else on the board knows Flame Breath carries the tag.",
+    "source": "Flame_Breath.txt tag lines 11 and 99 ('…Channelling, Detonator'), Version_1.0.0.txt lines 884, 888 and 798.",
+    "test": "Breathe on a single Gas Grenade cloud in the Wyvern form and see whether it detonates. If it does not, drop the idea."
+   }
+  ],
+  "lessonsApplied": [
+   "L3: one-timeline sheet: 2.23 s cycle, 17.96 weapon multiples, about 4.7k DPS with every assumption named",
+   "L10: increased damage added in one pool (+160% = ×2.6); Rapid Attacks II treated as increased, not more",
+   "L18: Witchbane, Adhesive Grenades II, Long Fuse II, poison and the Explosive Shot explosion all kept out of the floor as upside",
+   "L2: Fire Penetration replaced by Elemental Penetration (line 1209); every grenade line read in the 1.0 notes",
+   "L21: line 851 read as a gotcha and the engine built around it (Detonator, not Burning)",
+   "L24, L5: ledger with pool, separate Physical and Elemental mitigation, 140 Life/s, largest hits of 5.9k and 21.6k, and the cost of a dodge-roll priced",
+   "L8: default chosen (detonate on sight) with a named swap trigger",
+   "L9 broken on purpose: four supports carry unread 1.0 values. They are priced as upside with tests rather than left as dead sockets, because no read multiplier exists yet for grenades.",
+   "L23: the movement bar admitted as a conditional pass with no 1.0 source to cut the −70%",
+   "Evidence budget: about ten lookups, over the eight asked for, because I switched builds after finding round 9 already had two Storm Lance detonation builds"
+  ],
+  "playerBar": {
+   "onTheMove": "The damage comes from clouds left on the boss's path, popped while walking. Each press of Gas Grenade or Explosive Shot is −70% movement for about 0.6–0.8 s (cached page). This is a conditional pass: there is no read 1.0 source to cut it to 30% yet.",
+   "buttons": [
+    "Gas Grenade",
+    "Explosive Shot"
+   ],
+   "newToPlayer": "Placed charges and a separate Detonator. Damage is banked on the ground and cashed in on demand, rather than triggered off Ignites, curses or Remnant pickups. None of Chayula, Remnants, curses or self-ignite is involved."
+  },
+  "inCharacter": "What kills you? A 10k Physical slam, and I wrote down that it will: 5,900 is the ceiling, so you roll. Everything else is on the ledger: two fuses, one match, 4.7k a second before a single unread support is allowed to count."
+ },
+ "run": {
+  "secs": 391,
+  "lookups": 22,
+  "cost": 1.7119486999999998,
+  "agent": "claude"
+ }
+}

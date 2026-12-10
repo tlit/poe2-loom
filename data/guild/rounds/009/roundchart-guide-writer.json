@@ -1,0 +1,493 @@
+{
+ "nodes": [
+  {
+   "id": "rare-crossbow",
+   "label": "Rare crossbow",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Every mine is 632% of this weapon's physical damage; physical damage per hit comes first",
+   "detail": [
+    "Physical damage per hit, +levels to Projectile skills, attack speed",
+    "The floor assumes W = 160 (assumed); at 300 the floor is about 7,700 DPS",
+    "No unique needed at any stage"
+   ]
+  },
+  {
+   "id": "stormblast-bolts",
+   "label": "Stormblast Bolts",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "5 shots per clip, 3 bolts per shot, which lodge for 10 s (max 30); usable while moving",
+   "detail": [
+    "Impact 72% at gem 20 (cached page)",
+    "Bolt count of 3 per shot is not on the lines read: 'charged bolts that land around the target'",
+    "Attack speed assumed at 100% of base; reload assumed 0.8 s",
+    "Movement penalty −70% (cached), read by The Crit Engineer",
+    "63 Mana at gem 20 (cached table)"
+   ],
+   "supports": [
+    "Mobility",
+    "Fresh Clip",
+    "Double Barrel I"
+   ]
+  },
+  {
+   "id": "lodged-bolts",
+   "label": "Lodged bolt field",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Up to 30 bolts banked on the ground for 10 s; dodge rolls lose no stored damage",
+   "detail": [
+    "Each bolt is a 1.6 m mine",
+    "Floor assumes 7 of 15 bolts land within 1.6 m of a boss (assumed)",
+    "Bolts stay where they land if the boss moves"
+   ]
+  },
+  {
+   "id": "explosive-shot",
+   "label": "Explosive Shot",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Detonator: its 2.6–3 m blast sets off every lodged bolt in range",
+   "detail": [
+    "213–405% of base, 70% of base attack speed",
+    "30% less reload, +1 bolt per clip (holds 2)",
+    "−70% movement speed while performing (cached)",
+    "No supports socketed; the explosion's own % was not read"
+   ],
+   "supports": []
+  },
+  {
+   "id": "detonator-bonus",
+   "label": "Detonator: 30% more",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Bolts set off by a Detonator deal 30% more (1.0 line 893, released)",
+   "detail": [
+    "Explosion 267–632% at gem 9–20",
+    "Arcing shots (Galvanic Rounds) can also detonate, without the 30% more"
+   ]
+  },
+  {
+   "id": "mine-explosions",
+   "label": "Mine explosions",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "About 2,761 per mine; about 87% of the 4,100 DPS boss floor",
+   "detail": [
+    "6.32 × 160 × 1.30 × 2.0 × 1.05 = 2,761",
+    "Cycle 0.8 + 3.125 + 0.57 + 0.893 = 5.39 s",
+    "7 mines per cycle on a boss (assumed); about 15 on packs",
+    "Upside 9–10k: more bolts landing, Spray and Pray, Double Barrel, 2-clip stacks"
+   ]
+  },
+  {
+   "id": "fresh-clip-bonus",
+   "label": "Fresh Clip",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "1% more per bolt reloaded in 8 s; priced ×1.05 on 5, may be ×1.15 on 15",
+   "detail": [
+    "1.0 line 1214; Rapid Clip is 2% per bolt over 4 s (line 1215)",
+    "Fresh Clip I has a 6 s window and II has 8 s; a 5.39 s cycle fits both",
+    "Whether a Stormblast reload counts has not been read"
+   ]
+  },
+  {
+   "id": "tree-damage",
+   "label": "Increased damage pool",
+   "type": "passive",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "+100% generic increased (×2.0); Spray and Pray's 50% makes it ×2.5 (that is ×1.25)",
+   "detail": [
+    "Crossbow, Projectile and Area damage wording",
+    "Spray and Pray: 50% increased Attack Damage while moving (0.5 tree, memory rank)"
+   ]
+  },
+  {
+   "id": "running-assault",
+   "label": "Running Assault",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "40% less Movement Speed Penalty from using Skills while moving (1.0 line 696)",
+   "detail": [
+    "Pathfinder, first pick",
+    "Up from 30% before 1.0"
+   ]
+  },
+  {
+   "id": "move-notables",
+   "label": "Movement penalty notables",
+   "type": "passive",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Spray and Pray, Run and Gun, Freedom of Movement, Unhindered: 33% reduced (0.5 tree)",
+   "detail": [
+    "Memory rank until a 1.0 tree is imported",
+    "Without them: Stormblast 31.5%, Explosive Shot 42%, both over the 30% bar",
+    "With them: Stormblast 21%, Explosive Shot 28.1%"
+   ]
+  },
+  {
+   "id": "movement-bar",
+   "label": "On-the-move bar",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Conditional pass: both buttons fail the 30% bar without 0.5-tree notables",
+   "detail": [
+    "Galvanic Rounds fallback loses the ×1.3 (about −23%) and may need a third button"
+   ]
+  },
+  {
+   "id": "sustainable-practices",
+   "label": "Sustainable Practices",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "60% of Evasion Rating also grants Elemental Damage Reduction (1.0 line 697)",
+   "detail": [
+    "About 12,000 Evasion gives about 7,200 Elemental DR rating",
+    "The DR formula is memory rank, so the 19,000 hit ceiling is a guess"
+   ]
+  },
+  {
+   "id": "evasion-life",
+   "label": "Evasion and Life",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "About 4,500 Life and Evasion; no Physical layer, so the largest slam survived is 4,500",
+   "detail": [
+    "75% resistances",
+    "Thawing Charm covers Freeze only"
+   ]
+  },
+  {
+   "id": "life-recovery",
+   "label": "Life Flask and Life on hit",
+   "type": "resource",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Life on hit is about 0 on a lone boss; the flask is the only real recovery",
+   "detail": [
+    "Explosive Shot hits a boss once per 5.39 s cycle",
+    "Life gained per Enemy Hit is a memory-rank affix"
+   ]
+  },
+  {
+   "id": "mana-budget",
+   "label": "Mana budget",
+   "type": "resource",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: no Mana budget, yet Stormblast costs 63 Mana at gem 20",
+   "detail": [
+    "The build says the cost was not read; the cached table shows it",
+    "The only sustain is the Life Flask and regeneration"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "rare-crossbow",
+   "to": "stormblast-bolts",
+   "kind": "scales",
+   "label": "632% of weapon"
+  },
+  {
+   "from": "stormblast-bolts",
+   "to": "lodged-bolts",
+   "kind": "enables",
+   "label": "3 bolts per shot"
+  },
+  {
+   "from": "lodged-bolts",
+   "to": "mine-explosions",
+   "kind": "enables",
+   "label": "1.6 m mines"
+  },
+  {
+   "from": "explosive-shot",
+   "to": "lodged-bolts",
+   "kind": "triggers",
+   "label": "detonates in 2.6–3 m"
+  },
+  {
+   "from": "explosive-shot",
+   "to": "detonator-bonus",
+   "kind": "enables",
+   "label": "is a Detonator"
+  },
+  {
+   "from": "detonator-bonus",
+   "to": "mine-explosions",
+   "kind": "scales",
+   "label": "30% more"
+  },
+  {
+   "from": "fresh-clip-bonus",
+   "to": "mine-explosions",
+   "kind": "scales",
+   "label": "×1.05"
+  },
+  {
+   "from": "tree-damage",
+   "to": "mine-explosions",
+   "kind": "scales",
+   "label": "×2.0 increased"
+  },
+  {
+   "from": "rare-crossbow",
+   "to": "explosive-shot",
+   "kind": "scales",
+   "label": "405% of weapon"
+  },
+  {
+   "from": "running-assault",
+   "to": "movement-bar",
+   "kind": "enables",
+   "label": "40% less penalty"
+  },
+  {
+   "from": "move-notables",
+   "to": "movement-bar",
+   "kind": "requires",
+   "label": "33% reduced"
+  },
+  {
+   "from": "movement-bar",
+   "to": "stormblast-bolts",
+   "kind": "enables",
+   "label": "21% while moving"
+  },
+  {
+   "from": "movement-bar",
+   "to": "explosive-shot",
+   "kind": "enables",
+   "label": "28.1% while moving"
+  },
+  {
+   "from": "sustainable-practices",
+   "to": "evasion-life",
+   "kind": "converts",
+   "label": "Evasion to Elemental DR"
+  },
+  {
+   "from": "life-recovery",
+   "to": "evasion-life",
+   "kind": "sustains",
+   "label": "flask under 50%"
+  },
+  {
+   "from": "mana-budget",
+   "to": "stormblast-bolts",
+   "kind": "sustains",
+   "label": "63 Mana per shot"
+  }
+ ],
+ "groups": [
+  {
+   "id": "mine-engine",
+   "label": "Carpet and detonate",
+   "note": "",
+   "nodes": [
+    "stormblast-bolts",
+    "lodged-bolts",
+    "explosive-shot",
+    "detonator-bonus",
+    "mine-explosions",
+    "fresh-clip-bonus"
+   ]
+  },
+  {
+   "id": "walking-bar",
+   "label": "On the move",
+   "note": "",
+   "nodes": [
+    "running-assault",
+    "move-notables",
+    "movement-bar"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defences",
+   "note": "",
+   "nodes": [
+    "sustainable-practices",
+    "evasion-life",
+    "life-recovery",
+    "mana-budget"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Both buttons fail walking bar",
+   "detail": "Stormblast is 70 × 0.75 × 0.6 = 31.5% and Explosive Shot is 42% without four 0.5-tree notables that are not in a 1.0 tree. Raised by nearly every critic, including The Crit Engineer and The Juiced Farmer; the Galvanic Rounds fallback may add a third button (The Diablo Convert, The Returning Casual, The Hardcore Survivalist).",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Pinnacle Bosser",
+    "The Crit Engineer",
+    "The Defence Auditor",
+    "The Juiced Farmer",
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Hardcore Survivalist",
+    "The Trigger Architect",
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The Minion Conductor",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "movement-bar",
+    "move-notables",
+    "explosive-shot"
+   ]
+  },
+  {
+   "title": "7 of 15 landing guessed",
+   "detail": "About 87% of the floor rests on 7 of 15 bolts landing within 1.6 m, and the bolt spread was never read (The Minion Conductor, The Pinnacle Racer). The Trigger Architect adds that the bolts must also be inside the Shot's 2.6–3 m blast, and The Attack Savant that a moving boss leaves the field.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Minion Conductor",
+    "The Pinnacle Racer",
+    "The Trigger Architect",
+    "The Attack Savant",
+    "The Juiced Farmer",
+    "The Off-Meta Alchemist"
+   ],
+   "nodes": [
+    "lodged-bolts",
+    "mine-explosions"
+   ]
+  },
+  {
+   "title": "Stormblast speed and bolts unread",
+   "detail": "The 3.125 s firing phase, 58% of the cycle, rests on an assumed 100% attack speed (The Attack Savant, The Trigger Architect). The Crit Engineer notes that '3 bolts per shot' is not on the page lines read, and every one of the 15 mines depends on it.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Attack Savant",
+    "The Trigger Architect",
+    "The Crit Engineer",
+    "The Off-Meta Alchemist"
+   ],
+   "nodes": [
+    "stormblast-bolts"
+   ]
+  },
+  {
+   "title": "Mana cost was on page",
+   "detail": "The build says Stormblast's Mana cost was not read, but the cached table shows 63 Mana at gem 20 (The Juiced Farmer). There is still no Mana budget, so L13 is broken (The Resource Alchemist).",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The Juiced Farmer",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "mana-budget",
+    "stormblast-bolts"
+   ]
+  },
+  {
+   "title": "No Physical layer, no boss sustain",
+   "detail": "4,500 Life with Evasion only means any slam over 4.5k kills, and the Elemental DR formula is memory rank (The Defence Auditor, The Hardcore Survivalist). Life on hit is about zero on a lone boss, and a dodge roll mid-clip delays the detonation (The Pinnacle Racer, The Pinnacle Bosser).",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Defence Auditor",
+    "The Hardcore Survivalist",
+    "The Ailment Scholar",
+    "The Pinnacle Racer",
+    "The Pinnacle Bosser"
+   ],
+   "nodes": [
+    "evasion-life",
+    "life-recovery"
+   ]
+  },
+  {
+   "title": "Weak sockets: Fresh Clip, Double Barrel",
+   "detail": "Fresh Clip's ×1.05 is the weakest priced socket this round, and The Pinnacle Bosser says Concentrated Area on 1.6 m mines beats it; Double Barrel I sits in a socket priced at 0. The Off-Meta Alchemist wants an area support on the unsupported Explosive Shot, and The Trigger Architect asks which Fresh Clip (6 s or 8 s window) is meant.",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The Defence Auditor",
+    "The Ailment Scholar",
+    "The Off-Meta Alchemist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "fresh-clip-bonus",
+    "explosive-shot"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Line 893 priced right",
+   "detail": "Every critic checked 632% × 1.30 Detonator more as a 'more' multiplier kept apart from Fresh Clip; The Ailment Scholar reproduced 2,629 per mine, and The Crit Engineer called it the best payoff term of the round.",
+   "value": "high",
+   "by": [
+    "The Ailment Scholar",
+    "The Crit Engineer",
+    "The Attack Savant",
+    "The Returning Casual",
+    "The Minion Conductor"
+   ],
+   "nodes": [
+    "detonator-bonus",
+    "mine-explosions"
+   ]
+  },
+  {
+   "title": "Most auditable cycle sheet",
+   "detail": "The 5.39 s cycle is summed from its parts, including Explosive Shot's reload, and the landing assumption is stated rather than hidden; The Defence Auditor and The Pinnacle Bosser called it the cleanest timeline of the round.",
+   "value": "high",
+   "by": [
+    "The Defence Auditor",
+    "The Pinnacle Bosser",
+    "The Trigger Architect",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "mine-explosions",
+    "explosive-shot"
+   ]
+  },
+  {
+   "title": "Bank-then-detonate, no uniques",
+   "detail": "Carpet, then tap: the clip counter is a visible bank, the lodged bolts make dodge rolls cost no stored damage, and no unique is ever needed. Fresh Exile, The Diablo Convert and The Returning Casual said it was the guide they would actually follow.",
+   "value": "medium",
+   "by": [
+    "Fresh Exile",
+    "The Diablo Convert",
+    "The Returning Casual",
+    "The Off-Meta Alchemist"
+   ],
+   "nodes": [
+    "lodged-bolts",
+    "rare-crossbow"
+   ]
+  }
+ ]
+}

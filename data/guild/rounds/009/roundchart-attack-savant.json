@@ -1,0 +1,444 @@
+{
+ "nodes": [
+  {
+   "id": "rare-spear",
+   "label": "Rare Spear",
+   "type": "gear",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "About 180 average Physical per hit (assumed); every bolt and pop scales off it",
+   "detail": [
+    "Increased Physical, added Physical, Attack Speed",
+    "Storm Lance's damage is Attack Damage converted from Physical",
+    "180 average and a 1.5 base attack speed are memory rank"
+   ]
+  },
+  {
+   "id": "storm-lance",
+   "label": "Storm Lance",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Fast thrower: lodges up to 3 spears for 6 s, 1.08 throws per second",
+   "detail": [
+    "60% of base attack speed, 85–187% projectile",
+    "100% converted to Lightning",
+    "Can be used while moving, 50% penalty (line 972)",
+    "Costs 46 Mana per throw"
+   ],
+   "supports": [
+    "Elemental Penetration",
+    "Overabundance I"
+   ]
+  },
+  {
+   "id": "lodged-spears",
+   "label": "Lodged Spears",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Visible bank of 3: each zaps a chaining bolt every 0.8 s at 91%",
+   "detail": [
+    "Limit 3, 6 s duration (cached page)",
+    "Count three in the dirt, then pop",
+    "Overabundance I may raise the Limit (memory rank)"
+   ]
+  },
+  {
+   "id": "explosive-spear",
+   "label": "Explosive Spear",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Detonator: 489% explosion, but a 2.5 s fuse before it goes off",
+   "detail": [
+    "Detonator tag (Explosive_Spear.txt line 12)",
+    "Explosion 135–489% Attack Damage, 2.8 m radius",
+    "Detonation Time 2.5 s unless it consumes a Frenzy Charge",
+    "Consumes a Frenzy Charge if you have one"
+   ],
+   "supports": [
+    "Close Combat I"
+   ]
+  },
+  {
+   "id": "detonation-volley",
+   "label": "Storm Lance Detonation",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "16 bolts within 3 m at 531% per lodged lance (line 982); floor counts 1 bolt",
+   "detail": [
+    "'If the Spear is Detonated by another Skill, it immediately unleashes a volley of bolts and expires'",
+    "Line 982's 531% may refer only to the Frenzy variant",
+    "Extra bolts on one boss are upside, not tested"
+   ]
+  },
+  {
+   "id": "lodged-bolts",
+   "label": "Lodged Bolts",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Hands-free zaps from planted spears, about 10 bolts × 91% per cycle",
+   "detail": [
+    "Damage arrives while you walk, with no input",
+    "Fourth lance cut short if the cycle runs longer than 6 s"
+   ]
+  },
+  {
+   "id": "combat-frenzy",
+   "label": "Combat Frenzy",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "30 Spirit: Frenzy Charge on Freeze, Electrocute or Pin, once per 6.1 s",
+   "detail": [
+    "Nothing in the build Electrocutes or Pins",
+    "Both spear skills consume the charge, so press order decides who gets it"
+   ],
+   "supports": []
+  },
+  {
+   "id": "electrocute-source",
+   "label": "Electrocute source",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: no Electrocute support or Pin, so Combat Frenzy never fires",
+   "detail": [
+    "Lightning only Electrocutes via the Electrocute support (cached text), which also stops Shock",
+    "Storm Lance converts all Physical, so it cannot Pin"
+   ]
+  },
+  {
+   "id": "overcharged-lance",
+   "label": "Overcharged Lance",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Frenzy-fed lance: a bolt every 0.2 s for 1.5 s, then it detonates itself",
+   "detail": [
+    "Leaves Shocked Ground for 8 s",
+    "Sold as a free detonation every 6 s, but it has no primer"
+   ]
+  },
+  {
+   "id": "running-assault",
+   "label": "Running Assault",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "40% less movement penalty: both spears at 30%, exactly on the bar",
+   "detail": [
+    "Line 696, under ## Pathfinder",
+    "50% (line 972) × 0.6 = 30%"
+   ]
+  },
+  {
+   "id": "sustainable-practices",
+   "label": "Sustainable Practices",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "60% of Evasion also grants Elemental Damage Reduction (line 697)",
+   "detail": [
+    "Conversion of Evasion to DR% is unread"
+   ]
+  },
+  {
+   "id": "evasion-life",
+   "label": "Evasion and Life",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "About 5,000 Life, 20,000 Evasion, no Physical mitigation: 4,900 hit kills",
+   "detail": [
+    "Rare buckler and evasion body",
+    "Buckler block not in the ledger",
+    "Recovery: one Life Flask"
+   ]
+  },
+  {
+   "id": "ailment-cover",
+   "label": "Ailment protection",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: no Freeze or Shock answer, named as a gap with no item",
+   "detail": [
+    "Suggested: boots or a charm against Freeze and Shock, unvalued"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "rare-spear",
+   "to": "storm-lance",
+   "kind": "scales",
+   "label": "weapon damage"
+  },
+  {
+   "from": "rare-spear",
+   "to": "explosive-spear",
+   "kind": "scales",
+   "label": "weapon damage"
+  },
+  {
+   "from": "running-assault",
+   "to": "storm-lance",
+   "kind": "enables",
+   "label": "30% penalty"
+  },
+  {
+   "from": "running-assault",
+   "to": "explosive-spear",
+   "kind": "enables",
+   "label": "30% penalty"
+  },
+  {
+   "from": "storm-lance",
+   "to": "lodged-spears",
+   "kind": "enables",
+   "label": "plants up to 3"
+  },
+  {
+   "from": "lodged-spears",
+   "to": "lodged-bolts",
+   "kind": "triggers",
+   "label": "every 0.8 s"
+  },
+  {
+   "from": "explosive-spear",
+   "to": "lodged-spears",
+   "kind": "triggers",
+   "label": "detonates after 2.5 s"
+  },
+  {
+   "from": "lodged-spears",
+   "to": "detonation-volley",
+   "kind": "triggers",
+   "label": "16 bolts each"
+  },
+  {
+   "from": "electrocute-source",
+   "to": "combat-frenzy",
+   "kind": "requires",
+   "label": "needs Electrocute"
+  },
+  {
+   "from": "combat-frenzy",
+   "to": "overcharged-lance",
+   "kind": "enables",
+   "label": "Frenzy Charge"
+  },
+  {
+   "from": "overcharged-lance",
+   "to": "detonation-volley",
+   "kind": "triggers",
+   "label": "self-detonates"
+  },
+  {
+   "from": "explosive-spear",
+   "to": "combat-frenzy",
+   "kind": "conflicts",
+   "label": "eats the charge"
+  },
+  {
+   "from": "evasion-life",
+   "to": "sustainable-practices",
+   "kind": "converts",
+   "label": "Evasion to reduction"
+  }
+ ],
+ "groups": [
+  {
+   "id": "garden",
+   "label": "The spear garden",
+   "note": "",
+   "nodes": [
+    "storm-lance",
+    "lodged-spears",
+    "lodged-bolts",
+    "explosive-spear",
+    "detonation-volley"
+   ]
+  },
+  {
+   "id": "frenzy-loop",
+   "label": "Frenzy self-pop",
+   "note": "",
+   "nodes": [
+    "combat-frenzy",
+    "electrocute-source",
+    "overcharged-lance"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Pathfinder defences",
+   "note": "",
+   "nodes": [
+    "running-assault",
+    "sustainable-practices",
+    "evasion-life",
+    "ailment-cover"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "2.5 s fuse not timed",
+   "detail": "Explosive Spear only explodes at the end of its 2.5 s Detonation Time unless it consumes a Frenzy Charge, so the cycle is about 6 s, not 3.7 s, and the first lance may expire first. The Ailment Scholar, Off-Meta Alchemist, Pinnacle Bosser, Crit Engineer, Minion Conductor, Trigger Architect and Resource Alchemist put the floor at roughly 2.5–3.1k.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Ailment Scholar",
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Crit Engineer",
+    "The Defence Auditor",
+    "The Juiced Farmer",
+    "The Minion Conductor",
+    "The Resource Alchemist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "explosive-spear",
+    "lodged-spears"
+   ]
+  },
+  {
+   "title": "Combat Frenzy never fires",
+   "detail": "Combat Frenzy needs Freeze, Electrocute or Pin, and nothing in the build applies any of them. The Trigger Architect, League-Start Guide Writer and Defence Auditor note that Lightning only Electrocutes through the Electrocute support, so the 30 Spirit buys nothing and the levelling primer is wrong.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Trigger Architect",
+    "The League-Start Guide Writer",
+    "The Defence Auditor",
+    "The Hardcore Survivalist",
+    "The Minion Conductor",
+    "The Diablo Convert",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "combat-frenzy",
+    "electrocute-source",
+    "overcharged-lance"
+   ]
+  },
+  {
+   "title": "531% may be Frenzy-only",
+   "detail": "Line 982 puts 'the Detonation now deals 189–531%' in a sentence about the Frenzy Charged variant, and 52% of the floor rests on it also applying to a lance detonated by another skill. The Off-Meta Alchemist and Pinnacle Racer call this a real reading ambiguity.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Racer"
+   ],
+   "nodes": [
+    "detonation-volley"
+   ]
+  },
+  {
+   "title": "Explosion priced at zero",
+   "detail": "Explosive Spear's own explosion is on the cached page at 135–489% Attack Damage with a 2.8 m radius, so it is not unread. Five critics flagged it, and the Ailment Scholar adds that all three lances must sit within 2.8 m of the landing point.",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The Ailment Scholar",
+    "The Crit Engineer",
+    "The Defence Auditor",
+    "The Juiced Farmer",
+    "The Pinnacle Bosser"
+   ],
+   "nodes": [
+    "explosive-spear"
+   ]
+  },
+  {
+   "title": "Frenzy press order unwritten",
+   "detail": "Both spear skills consume a Frenzy Charge if you have one, so 'never feed Explosive Spear' is not a choice you control. The Crit Engineer, Juiced Farmer and Pinnacle Racer want a written press order.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Crit Engineer",
+    "The Juiced Farmer",
+    "The Pinnacle Racer",
+    "The Defence Auditor",
+    "The League-Start Guide Writer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "explosive-spear",
+    "combat-frenzy"
+   ]
+  },
+  {
+   "title": "Thin defences, no ailment cover",
+   "detail": "About 5,000 Life with no Physical mitigation means a 4,900 slam kills, and ailment protection is named as a gap with no item. The Hardcore Survivalist and Defence Auditor say that admitting the gap does not close it.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Hardcore Survivalist",
+    "The Defence Auditor",
+    "The Pinnacle Bosser",
+    "The Ailment Scholar"
+   ],
+   "nodes": [
+    "evasion-life",
+    "ailment-cover"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Movement bar from released lines",
+   "detail": "Every critic checked it: line 972 puts both spears at 50% and Running Assault's 40% less (line 696, under Pathfinder) gives exactly 30%, with no tree notables needed.",
+   "value": "high",
+   "by": [
+    "The Ailment Scholar",
+    "The Pinnacle Bosser",
+    "The Defence Auditor",
+    "The League-Start Guide Writer",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "running-assault",
+    "storm-lance",
+    "explosive-spear"
+   ]
+  },
+  {
+   "title": "Three spears you can count",
+   "detail": "Fresh Exile, the Diablo Convert and the Returning Casual call it the clearest bank in the round: three lodged spears means full, then press the detonator. Nothing in the player's own build is a placed object.",
+   "value": "high",
+   "by": [
+    "Fresh Exile",
+    "The Diablo Convert",
+    "The Returning Casual",
+    "The Trigger Architect",
+    "The League-Start Guide Writer"
+   ],
+   "nodes": [
+    "lodged-spears",
+    "detonation-volley"
+   ]
+  },
+  {
+   "title": "Detonation rule read right",
+   "detail": "The Ailment Scholar and Hardcore Survivalist confirm the 'Detonated by another Skill' text and Explosive Spear's Detonator tag. Counting 1 of 16 bolts keeps the floor honest.",
+   "value": "medium",
+   "by": [
+    "The Ailment Scholar",
+    "The Hardcore Survivalist",
+    "The Off-Meta Alchemist"
+   ],
+   "nodes": [
+    "detonation-volley",
+    "explosive-spear"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "id": "008-crit-engineer",
+ "round": 8,
+ "persona": "crit-engineer",
+ "personaName": "The Crit Engineer",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "The Hoarfrost Metronome: Crit-Clocked Ice Shot Deadeye",
+  "pitch": "Ice Shot is the heartbeat: one bow button that you fire while walking, with a 7-shard cone on every hit. Its Critical Hits fill Cast on Critical's Energy bar, which fires a socketed Frost Bomb whose Elemental Discharge consumes the Freeze that Ice Shot keeps building. It is exciting because crit stops being a damage stat and becomes a clock: in 1.0 crit chance is scarce (line 809), so crits are priced here as a currency that buys triggered spells, not as a multiplier dressed up as one.",
+  "class": "Ranger",
+  "ascendancy": "Deadeye: Endless Munitions, Far Shot, Gathering Winds, Bullseye",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Endless Munitions",
+    "why": "'Skills fire an additional Projectile' (cached Deadeye page). Ice Shot's shard count cannot be changed in 1.0 (line 859), so the extra projectile becomes a second arrow and a second 7-shard cone. Against a large boss hitbox I price it at ×1.5, not ×2 (speculative: both arrows will not always land)."
+   },
+   {
+    "order": 2,
+    "node": "Far Shot",
+    "why": "Up to 20% more Hit damage once a projectile has travelled 7 m (cached). The arrow is the boss hit and you shoot from 7 m or more while kiting, so this is ×1.2 on the arrow and ×1.0 on the shards, which start at the target."
+   },
+   {
+    "order": 3,
+    "node": "Gathering Winds",
+    "why": "Tailwind, which you lose on Hit (line 693). Its value is from memory and not on the sheet: utility only."
+   },
+   {
+    "order": 4,
+    "node": "Bullseye",
+    "why": "Applies 10 Critical Weakness when a Mark is consumed (cached). It needs a Mark, so it stays at zero on the floor and is an upside only if a self-applied Mark source is found on the 1.0 tree (L18)."
+   }
+  ],
+  "engine": "DAMAGE SHEET, boss, one timeline (L3). Ice Shot arrow: 344% Attack Damage at gem 20 (cached), 80% Physical converted to Cold, 90% of base attack speed. Multipliers on the arrow: Endless Munitions ×1.5 (speculative), Far Shot ×1.2 (read), and crit at 16% chance (bow base about 8% [memory] × 2.0 from quiver, amulet and jewels, because the tree's crit chance is gone, line 809) with a +160% Critical Damage Bonus (base 100% plus 60% from jewels, line 1468), which gives ×(1 + 0.16 × 1.6) = ×1.256. Supercritical (75%, line 1313) would make that 12.8% × 2.35 = ×1.30, only ×1.035 better, so it does not earn a socket (L9). Cold Exposure: Freeze applies Exposure, −30% Cold Resistance (lines 1167, 547), worth ×1.3 against a 0% boss while Frozen. The floor leaves it out until a day-one test shows Freeze uptime on a pinnacle (L20). FLOOR = 3.44 × 1.5 × 1.2 × 1.256 = ×7.78 of weapon damage per attack, Ice Shot alone. PAYOFF CLOCK (test-gated, not in the floor). Cast on Critical: 'Gains 1 Energy per Power of enemies you Critically Hit, modified by the percentage of the enemy's Ailment Threshold the Critical Hit will deal', +57% Energy gained at gem 20, and maximum Energy = 10 per 0.1 s of the socketed spell's base cast time (cached). Socket Frost Bomb, supported by Elemental Discharge. Discharge has a 1 s cooldown and 10% base crit (cached), and since line 1193 it deals Spell damage scaled by the host gem's level. It consumes Freeze for its Cold portion (80–120% band). Energy per boss crit is the unknown: price it only after the day-one test. Clear is Ice Shot's 7 shards (line 859) times two cones, with Frost Bomb going off whenever crits come quickly.",
+  "skills": [
+   {
+    "name": "Ice Shot",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Cold Exposure",
+     "Elemental Focus",
+     "Concentrated Area"
+    ],
+    "why": "The heartbeat. A fast, wide Cold hitter with 25% more Freeze buildup (cached), which primes both the Exposure and the Discharge. Cold Exposure turns Freeze into −30% resistance (lines 1167, 547). Elemental Focus is valid because the arrow is 80% Cold and the shards 100% Cold, so it applies to the whole hit (L10). It costs the Ignite and Shock this build never uses, and Freeze is buildup, not an ailment chance; check in game that Freeze buildup is not cut (L4). If it is, swap in Supercritical (×1.035). Concentrated Area tightens the shard cone onto the boss."
+   },
+   {
+    "name": "Cast on Critical",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Frost Bomb",
+     "Elemental Discharge"
+    ],
+    "why": "100 Spirit (cached). It triggers the socketed Frost Bomb when its Energy bar is full, and socketed skills deal 20% less damage (cached). The buff's crit chance is now 10%, and a hidden energy multiplier was removed (lines 625, 1015). On screen it shows as a buff with an Energy count (memory). You press nothing."
+   },
+   {
+    "name": "Frost Bomb",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Elemental Discharge"
+    ],
+    "why": "A cheap socketed spell, so the Energy cap stays low. It hits, so Elemental Discharge consumes Freeze for a Cold blast (1 s cooldown). Infusions from Frost Bomb are now collected automatically (line 895)."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare bow: high physical damage, added Cold damage, critical hit chance",
+    "why": "Ice Shot is 344% of this weapon's damage. Critical hit chance on the bow is one of the few crit sources left after line 809.",
+    "required": true
+   },
+   {
+    "slot": "offhand",
+    "name": "Rare quiver: increased critical hit chance, projectile damage",
+    "why": "The second crit chance source on the sheet (roughly half the ×2.0).",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Rare: added Cold damage to attacks, life",
+    "why": "Critical Damage Bonus can no longer roll on gloves (line 1463), so they carry flat damage.",
+    "required": false
+   },
+   {
+    "slot": "jewel",
+    "name": "Rare jewel: increased Critical Damage Bonus, increased critical hit chance",
+    "why": "Critical Damage Bonus now rolls on every jewel type (line 1468). This is the +60% on the sheet.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare: movement speed, life, resistances",
+    "why": "Kiting speed protects Far Shot's 7 m.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Critical Damage Bonus",
+    "why": "Line 809: the tree's crit chance became Critical Damage Bonus and 'when you Critically Hit' damage. Take every cheap cluster.",
+    "nodes": []
+   },
+   {
+    "keyword": "Freeze Buildup",
+    "why": "Freeze is the primer for Cold Exposure and for Discharge's Cold blast. The day-one test decides how much to path here.",
+    "nodes": []
+   },
+   {
+    "keyword": "Projectile damage",
+    "why": "Generic and applies to both arrow and shards.",
+    "nodes": []
+   },
+   {
+    "keyword": "Evasion Rating",
+    "why": "The defence base for a kiting archer.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Evasion from a Dex base plus Tailwind (memory). Target 60% chance to evade.",
+   "Range: the boss hit comes from 7 m or more (Far Shot), and Ice Shot's Chill (50% more magnitude, cached) slows whatever closes in.",
+   "Freeze on rares and bosses as a breather. Unmeasured on pinnacles; that is test 1.",
+   "Life about 4,500 at endgame on a rare-gear baseline. Largest survivable raw hit about 4,500 ÷ (1 − 0.30 armour/evasion-mitigated share) ≈ 6,400 Physical (rough; no rooted channel, so L5 applies lightly)."
+  ],
+  "progression": {
+   "levelling": "Before gem level 31 (Ice Shot's requirement), level with Lightning Arrow or a basic bow attack, and take Endless Munitions first. Switch to Ice Shot at level 31 with Cold Exposure. Frost Bomb is self-cast from early on as the Freeze primer (L6) until Cast on Critical comes in at level 58 and takes it over.",
+   "earlyMaps": "Ice Shot plus Cast on Critical holding Frost Bomb and Elemental Discharge. Get the quiver and bow crit first. Put 20% quality on Ice Shot early, because it is what takes the movement penalty under 30%.",
+   "endgame": "Crit Damage Bonus jewels, a higher-level Cast on Critical (+57% Energy), and a 21+ Frost Bomb (Discharge scales with the host gem's level, line 1193; numbers above 20 are extrapolated)."
+  },
+  "playstyle": "Hold Ice Shot and walk. Arrows fly 7 m or more into the boss, shards spray off it, and every few seconds a Frost Bomb lands by itself and pops a Cold Discharge on the Frozen boss. One damage button. You read the Cast on Critical Energy buff to see the next bomb coming.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "Cast on Critical Energy per boss crit is unknown: Power × the share of the Ailment Threshold one crit deals is small against pinnacle thresholds, and line 1015 cut hidden energy. If a bomb takes more than about 5 s to arrive, the payoff is clear-only and the boss floor is Ice Shot alone (×7.78).",
+   "Crit chance in 1.0 comes mostly from gear (line 809). The 16% assumes about 8% bow base (memory) doubled by gear.",
+   "Pinnacle Freeze uptime is unmeasured, so Cold Exposure's ×1.3 and Discharge's Cold blast depend on it (L20).",
+   "The movement penalty reaches 28% only if quality's 40% reduced stacks additively with Ice Shot's 20% reduced (standard 'reduced' stacking, inferred). Without quality it is 56%, which fails the bar.",
+   "Elemental Focus may also stop Freeze buildup. If it does, swap it for Supercritical."
+  ],
+  "evidence": [
+   {
+    "claim": "Cast on Critical: Energy = enemy Power × share of Ailment Threshold dealt, +39–57% Energy gained, max Energy 10 per 0.1 s of the socketed spell's base cast, 100 Spirit, socketed skills deal 20% less damage. 1.0: buff crit chance is 10%, and a hidden energy multiplier was removed",
+    "source": "poe2db Cast on Critical page (cached); 1.0 notes lines 625, 1015",
+    "rank": "released"
+   },
+   {
+    "claim": "Repulsion Wave is a Physical Attack with 6% base crit, 0.5 s cooldown ×5, 50–204% attack damage not based on weapon damage",
+    "source": "poe2db Repulsion page (cached)",
+    "rank": "released"
+   },
+   {
+    "claim": "Exposure is −30% by default in 1.0; Potent Exposure gives 30% increased effect; Cold Exposure triggers on Freeze",
+    "source": "1.0 notes lines 547, 1264, 1167",
+    "rank": "released"
+   },
+   {
+    "claim": "Elemental Discharge: 1 s cooldown, 10% base crit, now Spell damage scaled by the supported gem's level",
+    "source": "poe2db Elemental Discharge page; 1.0 notes line 1193",
+    "rank": "released"
+   },
+   {
+    "claim": "Supercritical is 75% increased Critical Damage Bonus and 20% less crit chance in 1.0",
+    "source": "poe2db Supercritical page; 1.0 notes line 1313",
+    "rank": "released"
+   },
+   {
+    "claim": "Tree crit chance largely removed; Critical Damage Bonus and Ailment-effect-from-crits now roll on all jewel types; Critical Damage Bonus no longer on gloves",
+    "source": "1.0 notes lines 809, 1468, 1463",
+    "rank": "released"
+   },
+   {
+    "claim": "Ice Shot: 7 shards fixed, 20% reduced movement penalty, base −70% while attacking, quality up to 40% reduced penalty, 344% at gem 20",
+    "source": "1.0 notes lines 655, 859; poe2db Ice Shot page",
+    "rank": "released"
+   },
+   {
+    "claim": "Endless Munitions, Far Shot (20% after 7 m) and Bullseye wording; Deadeye's only 1.0 note is a wording change to Gathering Winds",
+    "source": "poe2db Deadeye page; 1.0 notes line 693",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L2: searched the 1.0 notes for every gem used (Cast on Critical, Supercritical, Ice Shot, Cold Exposure, Elemental Discharge, Frost Bomb) and priced at 1.0 values.",
+   "L9 and L10: dropped Supercritical because it is ×1.035 at 16% crit, and showed the arithmetic. Elemental Focus applies only because the hit is all Cold.",
+   "L18 and L20: Cast on Critical Energy and Freeze uptime are kept out of the floor and made day-one tests. The floor is Ice Shot alone, ×7.78 of weapon damage.",
+   "L1: Elemental Discharge is socketed once only, on Frost Bomb inside Cast on Critical.",
+   "L8: the Energy buff is the bar to watch (memory). Default Elemental Focus; swap to Supercritical if Freeze buildup drops.",
+   "L12: Elemental Discharge goes on Frost Bomb, the spell that actually hits and consumes, not on the meta gem.",
+   "L15: Cast on Critical is given its 100 Spirit line.",
+   "TAKEAWAYS FOR THE PLAYER'S HEARTBEAT BUILD. (1) Cast on Critical as a second clock for their Elemental Discharge. Slot: a Spirit gem (100 Spirit) holding a cheap Fire spell supported by Elemental Discharge. Flame Breath's Critical Hits and the Repulsion Wave's (6% base crit, and it is 'Skills', so it counts) fill the Energy bar, the spell consumes the Ignite that Flame Breath reapplies on its next tick, and the Discharge's Fire Spell damage scales with the host gem's level (line 1193). Test-gated: measure seconds per trigger on a boss before giving up Spirit that Into the Breach needs. (2) Crit-ailment jewels. Slot: jewel sockets. 'Increased effect of Ailments from Critical Hits' and Critical Damage Bonus now roll on every jewel type (line 1468). This scales the Fire Ignite magnitude of every critting Flame Breath tick, and that is the Ignite Discharge consumes and Fireflower answers. The roll values are unread, so take them as upside. (3) A warning, not a socket: do not chase crit on the Repulsion Wave. At 6% base and with no tree crit (line 809), Supercritical on Repulsion is worth ×(1 + 0.048 × 2.35)/(1 + 0.06 × 2.0) ≈ ×1.0 against Physical Wave damage. Spend the socket on a flat multiplier. (4) If they ever take Fire Exposure, it is now −30%, and −39% with Potent Exposure (lines 547, 1264). That scales Ignite, Discharge and the Fireflower self-hit from a single debuff, but name the Exposure source first (unchecked here)."
+  ],
+  "playerBar": {
+   "onTheMove": "Ice Shot is cast while moving: −70% base × (1 − 20% reduced in 1.0 − 40% reduced from 20% quality) = −28% while attacking (additive 'reduced', inferred). That is under the 30% bar only with 20% quality; at 0% quality it is −56%, which fails. Cast on Critical's Frost Bomb is triggered and adds no penalty.",
+   "buttons": [
+    "Ice Shot"
+   ],
+   "newToPlayer": "Crit as a trigger currency: Cast on Critical turns Critical Hits into Energy that fires a socketed spell, and Elemental Discharge consumes a Cold Freeze rather than a Fire Ignite. None of the player's builds use crit-gated triggers, Freeze priming or a bow: their triggers come from Remnants, charms and curses."
+  },
+  "inCharacter": "Sheet first: 3.44 × 1.5 × 1.2 × 1.256 = ×7.78 of weapon damage, and every line on it is read. Supercritical is ×1.035 here and gets cut, because a 'more' that is really an additive bonus is the thing I distrust most. Cast on Critical is an unpriced option until a stopwatch prices it, and that is the same test I'd give the Wyvern: count seconds per Discharge, then decide on the Spirit."
+ },
+ "run": {
+  "secs": 157,
+  "lookups": 6,
+  "cost": 0.8003960999999999,
+  "agent": "claude"
+ }
+}

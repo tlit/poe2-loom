@@ -1,0 +1,149 @@
+# poe2db: Dreadfist
+# source: https://poe2db.tw/us/Dreadfist
+# fetched: 2026-12-10T05:37:18.305Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
+
+- Dreadfist Unique
+- Fists of Stone
+## Dreadfist
+Dreadfist
+Bolstered Mitts
+Gloves
+Quality: +20%
+Armour: (144-180)
+Requires: Level 27, 35 Str
+(60—100)% increased Armour
+(20—30)% increased Critical Damage Bonus
+Critical Hits inflict Impale
+Critical Hits cannot Extract Impale
+(20—31) to (32—49) Physical Thorns damage
+What is worse, the sting of the past, the pain of the present, or the fear of the future?
+- Hits that can inflict Impale are now always prevented from extracting Impale. The Dreadfist Unique Gloves no longer have the Critical Hits cannot Extract Impale modifier, as that is now an automatic consequence of their Critical Hits inflict Impale modifier.
+## Unique Runeforging /1
+Runemastered Bolstered MittsArmour: 80
+Runic Ward: 27
+Requires: Level 38, 48 Str
+Cost: Verisium 150, Medved's Crest of the Circle 1
+## Vaal Orb Corrupted Enchantment /9
+111Armour(15—25)% increased Armour
+Item LevelLocalWeight1(15—25)% increased Armour Armour 1
+Close
+111(10—20)% reduced Attribute Requirements
+Item LevelLocalWeight1(10—20)% reduced Attribute Requirements 1
+Close
+111Damage Elemental FireDamage Penetrates (10—15)% Fire Resistance
+Item LevelGlobalWeight1Damage Penetrates (10—15)% Fire Resistance Damage Elemental Fire 1
+Close
+111Damage Elemental ColdDamage Penetrates (10—15)% Cold Resistance
+Item LevelGlobalWeight1Damage Penetrates (10—15)% Cold Resistance Damage Elemental Cold 1
+Close
+111Damage Elemental LightningDamage Penetrates (10—15)% Lightning Resistance
+Item LevelGlobalWeight1Damage Penetrates (10—15)% Lightning Resistance Damage Elemental Lightning 1
+Close
+111Break (10—15)% increased Armour
+Item LevelGlobalWeight1Break (10—15)% increased Armour 1
+Close
+111(5—10)% increased Quantity of Gold Dropped by Slain Enemies
+Item LevelGlobalWeight1(5—10)% increased Quantity of Gold Dropped by Slain Enemies 1
+Close
+111+1 to Maximum Frenzy Charges
+Item LevelGlobalWeight1+1 to Maximum Frenzy Charges 1
+Close
+111Attack+1 to Level of all Melee Skills
+Item LevelGlobalWeight1+1 to Level of all Melee Skills Attack 1
+Close
+91Total
+## Version history /1
+Version | Changes
+1.0.0 | - Hits that can inflict Impale are now always prevented from extracting Impale. The Dreadfist Unique Gloves no longer have the Critical Hits cannot Extract Impale modifier, as that is now an automatic consequence of their Critical Hits inflict Impale modifier.
+The Market
+Acronym
+Hit, Armour, Thorns, Hits
+Icon
+Art/2DItems/Armours/Gloves/Uniques/Dreadfist
+Release Version
+Dawn of the Hunt
+BaseType
+Bolstered Mitts
+## (60—100)% increased Armour
+FamilyDefencesPercentDomainsItem (1)GenerationTypeUnique (3)Stats
+- local physical damage reduction rating +% 60 — 100 Local
+Craft Tagsdefences Armour
+## (20—30)% increased Critical Damage Bonus
+FamilyCriticalStrikeMultiplierDomainsItem (1)GenerationTypeUnique (3)Stats
+- base critical strike multiplier + 20 — 30 Global
+Craft TagsDamage Critical
+## Critical Hits inflict Impale
+FamilyImpaleOnHitDomainsItem (1)GenerationTypeUnique (3)Stats
+- critical hits always apply impale 1 — 1 Global
+Craft TagsPhysical Attack
+## Critical Hits cannot Extract Impale
+FamilyCannotImpaleDomainsItem (1)GenerationTypeUnique (3)Stats
+- critical hits cannot consume impale 1 — 1 Global
+Craft TagsCritical
+## (20—31) to (32—49) Physical Thorns damage
+FamilyThornsDomainsItem (1)GenerationTypeUnique (3)Stats
+- thorns maximum base physical damage 32 — 49 Global
+- thorns minimum base physical damage 20 — 31 Global
+Craft Tagsphysical_damage Damage Physical
+Dreadfist
+Fists of Stone
+Gloves
+Quality: +20%
+Requires: Level 1
+Has +3 to Evasion Rating per player level
+Has +1 to maximum Energy Shield per player level
+local level requirement override [1]
+(15—20)% more Global Evasion Rating and Energy Shield
++(1.5—2)% to Critical Hit Chance
+(25—35)% increased Thorns Critical Damage Bonus
+Deal your Thorns damage to enemies you Critically Hit with Melee Attacks
+(24—35) to (36—57) Cold Thorns damage
+Unmodifiable
+What is worse, the sting of the past, the pain of the present, or the fear of the future?
+## Has +3 to Evasion Rating per player level
+Has +1 to maximum Energy Shield per player level
+local level requirement override [1]
+FamilyHandWrapsImplicitLocalBaseEvasionAndEnergyShieldDomainsItem (1)GenerationTypeUnique (3)Stats
+- local level requirement override 1 — 1 Local
+- local hand wraps energy shield per level 1 — 1 Local
+- local hand wraps evasion rating per level 3 — 3 Local
+##
+FamilyHandWrapsImplicitLocalBaseEvasionAndEnergyShieldDomainsItem (1)GenerationTypeUnique (3)
+## (15—20)% more Global Evasion Rating and Energy Shield
+FamilyEvasionEnergyShieldDomainsItem (1)GenerationTypeUnique (3)Stats
+- hand wraps evasion rating and energy shield +% final 15 — 20 Global
+Craft Tagsdefences Evasion Energy Shield
+## +(1.5—2)% to Critical Hit Chance
+FamilyBaseCriticalHitChanceDomainsItem (1)GenerationTypeUnique (3)Stats
+- additional base critical strike chance 150 — 200 Global
+Craft TagsCritical
+## Deal your Thorns damage to enemies you Critically Hit with Melee Attacks
+FamilyThornsOnMeleeCritDomainsItem (1)GenerationTypeUnique (3)Stats
+- deal thorns damage on melee crit 1 — 1 Global — Unscalable Value
+## (25—35)% increased Thorns Critical Damage Bonus
+FamilyThornsDomainsItem (1)GenerationTypeUnique (3)Stats
+- base thorns critical strike multiplier + 25 — 35 Global
+Craft TagsCritical
+## (24—35) to (36—57) Cold Thorns damage
+FamilyThornsDomainsItem (1)GenerationTypeUnique (3)Stats
+- thorns maximum base cold damage 36 — 57 Global
+- thorns minimum base cold damage 24 — 35 Global
+Craft Tagselemental_damage Damage Elemental Cold
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

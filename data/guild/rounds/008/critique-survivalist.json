@@ -1,0 +1,286 @@
+{
+ "round": 8,
+ "persona": "survivalist",
+ "personaName": "The Hardcore Survivalist",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "008-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "It clears the bar cleanly. Wing Blast is the only damage button, it has no movement penalty on its page, and every press moves you. A Wind-skill detonator is new to the player.",
+    "The boss sheet is honest. Fan is limited to the wingbeat rate on a boss, the 5/s cap is counted only in packs, and you call it a weak boss build yourself.",
+    "Fan The Flames II's text is quoted correctly from the cached page: supports Wind skills, 163% of 196–294 base Fire at gem 20, cannot Ignite, Spreads the Ignite.",
+    "The takeaway that matters most for the Flame Breath build is the warning that Catalysing Elements shares Elemental Discharge's category."
+   ],
+   "criticisms": [
+    "Count the layers. Pool: about 3,500 Life plus about 2,000 ES, both estimates. Mitigation: three of the four Invoker points are from memory, including the one that gives the ES. Recovery: a Mana flask, and no Life recovery named. Ailment protection: none. That is one layer you can verify and three you can't.",
+    "You give no largest survivable hit. Wing Blast hops you backwards, but you still stand in range for 0.3 s of Added Attack Time on every press.",
+    "A 2.3k boss floor, made of Wing Blast at 1.2 per second and Fan at 60% Ignite uptime, doesn't kill a pinnacle in Hardcore before the boss's second phase.",
+    "The boss's Ignite comes from a 28% Fire share on the talisman plus Flammability. You don't show the chance against a pinnacle's threshold (L20), and Flamewalker's 1.0 numbers are unread. Fan pays nothing on a boss until that is settled.",
+    "Mana runs at −26/s, covered by Leech that may not roll. Find the cover on the item before mapping."
+   ],
+   "suggestions": [
+    "Name a real Life recovery layer: a Life flask plus Uhtred's Rite on Wing Blast's empty third socket. That is a priced ×1.2 and gives the empty socket a job.",
+    "Take the Fan the Flames anoint (25% reduced Ignite duration on you, 40% increased Elemental Ailment Threshold) as the ailment layer, which the build currently lacks.",
+    "Prime the boss with something that reliably Ignites: a Fire spell on weapon set 2, or Explosive Concoction-style Flammability. Then raise the floor with Ignite uptime, not crit."
+   ],
+   "factcheck": [
+    {
+     "claim": "Fan The Flames: 10 cooldown charges, one every 0.2 s in 1.0",
+     "verdict": "ok",
+     "note": "Line 1207 reads exactly that. The cached Fan The Flames II page still shows 0.50 s (5 Times), so the reading that line 1207 also covers II is reasonable but still worth testing on day one."
+    },
+    {
+     "claim": "Wing Blast: 0.3 s Added Attack Time, roughly 10% more damage",
+     "verdict": "ok",
+     "note": "Line 970 confirmed."
+    },
+    {
+     "claim": "Fan The Flames II supports Wing Blast",
+     "verdict": "ok",
+     "note": "The cached page's support table lists Wind Blast and Wing Blast."
+    }
+   ],
+   "comment": "Layers: one verified pool and three from memory. The wingbeat is clever and the sheet is honest, but 2.3k behind 5.5k of guessed pool is a Softcore build."
+  },
+  {
+   "build": "008-attack-savant",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "Armour breaking used as the trigger is genuinely new to the player, and it is a boss multiplier that does not depend on pack-only triggers. Fully Broken plus Sundered gives +50% Physical damage taken.",
+    "The citations check out. Lines 396, 552–553 and 691 are quoted correctly, and you price Rapid Attacks II at 20% (line 1278), even though you call it an assumption.",
+    "The floor is shown with and without Sundered and with and without Spray and Pray (5.1k and 4.2k). That is the method we asked for.",
+    "The Empire's Grasp and Uul-Netol's takeaway lands directly on the player's Repulsion Wave, and the Brutality II conflict comes with a default."
+   ],
+   "criticisms": [
+    "The bar rests on 0.5-tree notables. −70% × 0.6 gives 42%, which fails, and only about 30% reduced from Unhindered, Freedom of Movement, Spray and Pray, Afterimage and Run and Gun gets it to 29.4%. You flag this, but one missing node means a fail.",
+    "The Physical side has one layer: Evasion, which is a chance and not a cap. The largest Physical hit you survive is about 5,000 against pinnacle slams. A 'Stone or Silver charm' is not a plan.",
+    "Life recovery is a flask that Enduring Elixirs keeps running. There is no Leech or regeneration layer, and Mana runs at −73/s with nothing covering it until gear rolls.",
+    "Wind Blast on set 2 is a draft fragment (L11). Drop it or state it plainly.",
+    "Boss Armour is unknown. If it is over 3,400, the +25% arrives after more than 10 s on a 15 s debuff."
+   ],
+   "suggestions": [
+    "Take Mana Leech on the staff as required, not a flag. At 1.64 swings/s it covers the 103 Mana/s cost.",
+    "Add a Physical layer: Armour from a hybrid Evasion/Armour body, or 'Physical Damage Reduction' keywords. A Dex build should still reach about 30% against a 10k slam.",
+    "Replace Magnified Area II with a boss-earning support. It is a clear-only socket on the only damage button (L9)."
+   ],
+   "factcheck": [
+    {
+     "claim": "Running Assault: 40% less movement penalty",
+     "verdict": "ok",
+     "note": "Line 696 confirmed."
+    },
+    {
+     "claim": "Wind Blast quality breaks Armour equal to 20% of Physical damage",
+     "verdict": "ok",
+     "note": "Line 691 confirmed (previously 40%). It sits in the quality-effect section, so quality is needed, as you say."
+    },
+    {
+     "claim": "Empire's Grasp Sundered on Fully Broken knockback; Fully Broken and Sundered each +25%",
+     "verdict": "ok",
+     "note": "Lines 394–396 and 552–553 confirmed. New items only."
+    }
+   ],
+   "comment": "Two layers on the elemental side and one on the Physical side. Best boss multiplier in the round, but give me a 10k-slam number before I take it into Hardcore."
+  },
+  {
+   "build": "008-crit-engineer",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 3,
+   "plaudits": [
+    "The Supercritical maths is correct and well cut: ×1.035 doesn't earn a socket.",
+    "Cast on Critical is kept out of the floor until it is timed on a boss.",
+    "The jewel and Critical Damage Bonus takeaways are correctly cited from lines 1463 and 1468."
+   ],
+   "criticisms": [
+    "FAILS THE BAR (on the move). Line 655 is in the quality-effect list: 'Ice Shot: Now has 20% Reduced Movement Speed Penalty (previously 40%)'. The cached page shows quality as '(0—40)% reduced', with no separate base reduction. 1.0 cut the quality from 40% to 20%; it did not add 20% on top. −70% × 0.8 = −56% at full quality, so overall is capped at 4.",
+    "Defences are thin. Life of about 4,500 and evasion 'from memory'. Tailwind is utility only. You name no recovery and no ailment protection, and the 6,400 survivable hit comes from an invented 30% 'mitigated share'.",
+    "Endless Munitions at ×1.5 on a single boss is speculative, and it is a third of the floor.",
+    "Gathering Winds and Bullseye are points that add nothing (Bullseye needs a Mark you don't have)."
+   ],
+   "suggestions": [
+    "Either move to Pathfinder for Running Assault (56% × 0.6 = 34%, still needing about 12% reduced from the tree) or pick a bow skill whose penalty can reach 30%.",
+    "Spend the useless Bullseye point on a defensive Deadeye node, and name a Life recovery layer (flask plus Leech).",
+    "Price Endless Munitions at ×1.0 in the floor until a dummy test shows both arrows connecting."
+   ],
+   "factcheck": [
+    {
+     "claim": "Ice Shot reaches −28% with 20% reduced in 1.0 plus 40% from quality",
+     "verdict": "wrong",
+     "note": "Line 655 is the quality change (40% → 20%), not an added base. The page has quality at (0—40)% and no other reduction. It is −56% at 20% quality."
+    },
+    {
+     "claim": "Ice Shot shards fixed at 7",
+     "verdict": "ok",
+     "note": "Line 859 confirmed."
+    }
+   ],
+   "comment": "Fine arithmetic stacked on a misread line. At −56% you stand and shoot, and in Hardcore standing is how you die."
+  },
+  {
+   "build": "008-pinnacle-racer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 2,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "The bar is met exactly. Twister's 50% (line 972) × 0.6 from Running Assault (line 696) is 30%, with two buttons. Both lines check out.",
+    "The primer is real. Explosive Concoction exists, with Fire, 100% more Flammability Magnitude and extra flasks at Ignited enemies, so it suits a Fan build.",
+    "Low budget and no uniques. Good for SSF."
+   ],
+   "criticisms": [
+    "Explosive Concoction consumes 5 charges from your Mana Flask (cached page). Your gear has a 'Life flask with charge gain' feeding it, which is the wrong flask. That means a primer gap.",
+    "Line 985: twisters fired at the same time can Hit the same target no more than once every 1 s. Your 2.5 Fan explosions/s on a boss needs about 2.5 overlapping volleys at all times. Show the cast rate that delivers it.",
+    "Draft fragments (L11): Overchannel is listed in Twister's sockets as 'does nothing', and Rapid Attacks II is listed as a skill. Clean them up.",
+    "Layers: Evasion plus Sustainable Practices, which is one-and-a-half layers. No recovery, no ailment protection, no Physical layer. A Ruby Charm 'for fire res' is not how charms work.",
+    "The Elemental Conflux 20% more applies only to Twister's Fire share, which you never state, so the sheet has no floor number in DPS."
+   ],
+   "suggestions": [
+    "Make flask2 a Mana flask with charge gain, and name the charge rate that sustains one Concoction every 4 s.",
+    "Swap Elemental Conflux for something that pays on a Physical-heavy Twister, or show the Fire share that justifies it.",
+    "Add a Life recovery layer (Life flask, Leech) and the Fan the Flames anoint for ailment threshold."
+   ],
+   "factcheck": [
+    {
+     "claim": "Twister 50% movement penalty, Running Assault 40% less",
+     "verdict": "ok",
+     "note": "Lines 972 and 696 confirmed."
+    },
+    {
+     "claim": "Explosive Concoction is fed by a Life flask",
+     "verdict": "wrong",
+     "note": "The cached page says 'Consumes 5 Charges from your Mana Flask'."
+    },
+    {
+     "claim": "Twister has the Wind tag, so Fan The Flames II supports it",
+     "verdict": "ok",
+     "note": "The cached Twister page has the tags AoE, Projectile, Duration, Repeatable, Wind."
+    }
+   ],
+   "comment": "Right bar and right primer, but feeding it the wrong flask. One and a half layers is not a pinnacle build."
+  },
+  {
+   "build": "008-resource-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "It keeps the player's engine and tunes it, which is what the bar asks. Wing Blast fills Flame Breath's 1.0 cooldown gap, and Mana Flare takes a socket on the breath. Both are new to the player and could be tested on day one.",
+    "Mana Flare is read correctly: 25% of current Mana, 1 s cooldown, player-used skills only (line 1242). Your point that the deficit only shrinks the flares and never empties the pool is a real L13 answer.",
+    "There is a full mana ledger on a lone boss, and Uhtred's Rite is a priced ×1.2 tied to a flask rule.",
+    "The Fan the Flames anoint cuts Fireflower's self-Ignite. That is the one defence in the round aimed at the player's own self-damage."
+   ],
+   "criticisms": [
+    "The 6 s cycle with '4 s breath, 2 s gap' is not read. Line 957 gives the 6 s cooldown, but not whether it starts when you press or when the channel ends. If it starts at the end, there is no gap and Wing Blast takes channel time instead.",
+    "Mana Flare's '1:1 at steady state' then multiplies by ×3 increases. Whether Attack modifiers scale a pool-sized value is untested, and that 0.6k/s is in the floor. It belongs in the upside (L18).",
+    "Layers: 4–5k hybrid pool, unsized. Two of three Invoker points are from memory. You give no largest survivable hit, and the Fireflower self-hit gets no numbers. Count them.",
+    "Mana Flare needs a crit on Flame Breath, and the 99% figure rests on a 5% talisman crit from memory."
+   ],
+   "suggestions": [
+    "Make day-one test 1 'when does Flame Breath's cooldown start?' The whole cycle hangs on it.",
+    "Move Mana Flare's damage to an upside line and show the floor without it (about 6.9k).",
+    "Swap Elemental Penetration for a defensive or priced pick if boss resistance isn't stated (L10), and give the pool a number against a 10k Fire slam with the anoint."
+   ],
+   "factcheck": [
+    {
+     "claim": "Mana Flare consumes 25% of current Mana as Fire, 1 s cooldown, player-used skills only",
+     "verdict": "ok",
+     "note": "The cached page and line 1242 confirm it."
+    },
+    {
+     "claim": "Flame Breath: 6 s cooldown, 30% movement penalty",
+     "verdict": "ok",
+     "note": "Line 957 confirmed (previously 10 s and 40%). When the cooldown starts is not stated."
+    },
+    {
+     "claim": "Mana Flare can go in Attacks",
+     "verdict": "ok",
+     "note": "Line 1117 names Mana Flare and Fan the Flames I and II."
+    }
+   ],
+   "comment": "The most useful build for the player's Wyvern in this round. Now count the layers like you counted the mana."
+  },
+  {
+   "build": "008-trigger-architect",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 4,
+   "plaudits": [
+    "The meter maths is clear, and both Power and Shock chance are made day-one tests before any Comet rate is priced (L20).",
+    "The line-836 risk, where the cap may collapse the Freeze loop, is flagged honestly.",
+    "The Cast on Elemental Ailment plus Firestorm takeaway is well sourced (line 1016), and it gives a test that tells a shared Discharge cooldown from separate ones."
+   ],
+   "criticisms": [
+    "FAILS THE BAR (on the move). Ball Lightning is −70% while casting (cached page). The bar asks for the penalty while used to be at 30% or less. Averaging it over 2.4 s reinterprets the rule; it does not cut the penalty. Overall is capped at 4.",
+    "Layers: ES of about 4–5k (rough), Arctic Armour, and Freeze 'as a defence' (three consumptions, then immune, line 557). No recovery, no resistances stated, no largest survivable hit.",
+    "The Stormweaver notables are from memory, and the Freeze refill that makes the build exciting depends on one of them.",
+    "At a 10% Shock chance it is one Comet every 7 s. The floor DPS is never given as a number."
+   ],
+   "suggestions": [
+    "Bring the cast penalty itself to 30% or less, through cast speed plus 'reduced Movement Speed Penalty' notables, or choose a heartbeat cast while moving.",
+    "Give an ES recharge or recovery layer and a largest-hit number.",
+    "Write out the floor DPS at 10% Shock and Power 20."
+   ],
+   "factcheck": [
+    {
+     "claim": "Ball Lightning 6–119 at gem 20, 500% more Shock chance",
+     "verdict": "ok",
+     "note": "Line 898 confirmed."
+    },
+    {
+     "claim": "Ball Lightning's time-averaged movement penalty meets the bar",
+     "verdict": "wrong",
+     "note": "The page shows movement speed +% final while performing action [-70]. The bar judges the penalty while the skill is used."
+    }
+   ],
+   "comment": "Neat clock, but the hand stops for 0.8 s at −70% every cycle. In Hardcore that 0.8 s is when you get hit."
+  }
+ ],
+ "run": {
+  "secs": 132,
+  "lookups": 11,
+  "cost": 1.024789,
+  "agent": "claude"
+ }
+}

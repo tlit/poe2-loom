@@ -1,0 +1,249 @@
+{
+ "round": 8,
+ "persona": "pinnacle-racer",
+ "personaName": "The Pinnacle Racer",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "008-alchemist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "Good find: line 1207 does say 10 charges, one every 0.2 s. The cached Fan The Flames II page does say 'Supports Wind Skills', and it lists Wind Blast and Wing Blast. That makes the Wyvern's own wing the right host.",
+    "Honest boss sheet. The 5/s cap is never added on a single target, and Fan is limited to the wingbeat rate. Calling 2.3k 'a weak boss build' is the right call, and I respect it.",
+    "Takeaway 1 is the useful part of the round for the player. It puts Wing Blast plus Fan II in the same Talisman and the same Wyvern form, to fill the gap left by Flame Breath's 6 s cooldown. The gap itself is real, because the cached page carries 'channelled skill do not go on cooldown on finishing channel', so the cooldown starts when the channel starts."
+   ],
+   "criticisms": [
+    "Boss time: a 2.3k floor against a pinnacle is a kill time measured in minutes, not seconds. As a standalone build it fails my clock, however clean the clear is.",
+    "Three of the four ascendancy notables are from memory. The ES-on-Evasion pool that the defences rely on comes from one of those three unchecked nodes.",
+    "Flamewalker's Spirit cost, its Ignite magnitude, and whether its Ignites count for Fan are all unread. Yet it is the endgame primer, and the floor's 60% Ignite uptime has no source.",
+    "Blasphemy is in the build only to hold Flammability. That costs Spirit and a curse on a build whose Fire share is about 28% of the hit. Price the Ignite chance against a pinnacle threshold (L20), or don't price the uptime at all.",
+    "This build and 008-resource-alchemist are the same Wing Blast plus Fan II idea. The resource version is the one that actually keeps Flame Breath as the heartbeat."
+   ],
+   "suggestions": [
+    "Ship it as a takeaway, not a standalone build: Wing Blast plus Fan The Flames II as the player's second button, pressed only in Flame Breath's cooldown gap.",
+    "Line 1117 names Fan the Flames I and II among the trigger supports that can now go into Attacks and Spells. Day-one test: try socketing Fan II into Flame Breath itself. If the Wind restriction has gone, every breath tick on an Ignited pack spends the 10-charge bank, and you need no second button.",
+    "Swap Blasphemy plus Flammability for Fire Attunement on Wing Blast. That makes the blast a bigger Fire Hit for Ignite chance without spending Spirit."
+   ],
+   "factcheck": [
+    {
+     "claim": "Fan The Flames: 10 charges, one every 0.2 s in 1.0",
+     "verdict": "ok",
+     "note": "Line 1207 says exactly that. The cached Fan II page still shows 0.50 s (5 Times), so it applies to II by inference. The build's own test covers it."
+    },
+    {
+     "claim": "Fan The Flames II supports only Wind skills, so it cannot go on Flame Breath",
+     "verdict": "unverified",
+     "note": "The page says 'Supports Wind Skills which Hit enemies', but line 1117 lists Fan the Flames I and II among the trigger supports that can now be socketed into Attacks and Spells. Whether the Wind restriction survives needs a day-one socket test."
+    },
+    {
+     "claim": "Wing Blast: 0.3 s Added Attack Time, roughly 10% more damage",
+     "verdict": "ok",
+     "note": "Line 970, word for word."
+    }
+   ],
+   "comment": "Lovely line-1207 spot, and the boss sheet is honest. But 2.3k on a pinnacle is a long fight. As a second button on the Wyvern this is a 9; as a build on its own it's a 5."
+  },
+  {
+   "build": "008-attack-savant",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 4,
+   "plaudits": [
+    "The idea of Armour as a fuse is new to the player, and Fully Broken (+25%) plus Sundered (+25%) from the 1.0 Empire's Grasp is a real, sourced multiplier (lines 396, 552–553).",
+    "One button, with floors shown without Sundered and without Spray and Pray. The Mana ledger is −73/s, the hole is named, and the cover is given.",
+    "Brutality II was correctly kept off the Fire Armour Explosion (L4), and the same clash was flagged on the player's Repulsion."
+   ],
+   "criticisms": [
+    "The engine is wrong. Line 691, 'Wind Blast: Break Armour equal to 20% of Physical', sits under the Gemling Legionnaire heading: it is the Advanced Thaumaturgy alternate quality. A Pathfinder's Wind Blast quality gives 0–20% more damage within 1.5 m. Without it, the only break source is Uul-Netol's 5% of the 40% Chaos share, about 2% of the Physical hit. That is roughly 38 Armour per swing instead of 413, so Fully Broken on a boss takes minutes. Armour Explosion, the +25% and Sundered all collapse.",
+    "On the move by 0.6%. Wind Blast is −70%, Running Assault brings it to 42%, and the last 30% reduced comes from five notables on the 0.5 tree. The build admits that if the 1.0 tree moves them, the build fails the bar. A pass that thin is not a pass I'd bank.",
+    "Set 2 lists the same Wind Blast with the same four supports, and then says it may not exist. That is a draft fragment (L11), and duplicate supports break L1.",
+    "Rapid Attacks II is 'assumed ×1.2, page not read', but the other alchemist read it as 20% increased in this same round. Your attack rate also stacks it multiplicatively on top of the tree's increases.",
+    "Physical defence is about 5k raw with no Armour, on a build that walks into melee range to use a cone."
+   ],
+   "suggestions": [
+    "If Armour break is the fuse, play it as a Gemling Legionnaire with Advanced Thaumaturgy. That is where line 691 actually applies. Then re-check the movement penalty without Running Assault, because it will fail.",
+    "Or keep Pathfinder and get the break from a source with its own page, such as a break-Armour support or Armour-break gear rolls. Price the seconds to Fully Break a boss before counting Sundered.",
+    "For the player's takeaway, Empire's Grasp Sundered needs a break source on Repulsion. Day-one test: Uul-Netol's plus Repulsion on a map boss. Count the seconds until the Fully Broken icon appears; if it is over 15 s, drop the takeaway."
+   ],
+   "factcheck": [
+    {
+     "claim": "Wind Blast at 20% quality breaks Armour equal to 20% of Physical (line 691)",
+     "verdict": "wrong",
+     "note": "Line 691 is in the Gemling Legionnaire 'Advanced Thaumaturgy' quality list (lines 613–692). The cached Wind Blast page's own quality line is 'more Damage to enemies within 1.5 m', with the break line beside it, which looks like poe2db merging in the Gemling alternate. A Pathfinder does not get it."
+    },
+    {
+     "claim": "Running Assault gives 40% less Movement Speed Penalty",
+     "verdict": "ok",
+     "note": "Line 696."
+    },
+    {
+     "claim": "Armour Explosion: 75–365% Attack Damage at the parent level, 1.6 m",
+     "verdict": "ok",
+     "note": "Line 1136."
+    }
+   ],
+   "comment": "Your break source belongs to a different ascendancy, so on a Pathfinder the fuse never lights, and the bar is passed by 0.6% of tree nodes that may not exist in 1.0. Rebuild it on Gemling and I'll time it again."
+  },
+  {
+   "build": "008-crit-engineer",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "The movement maths is read and correct. Ice Shot is −70% with 20% reduced (line 655, cut from 40%) and up to 40% reduced from quality (cached page), which gives 28%. The build also admits that at 0% quality it is 56% and fails.",
+    "The Supercritical cut is the right call: ×1.035 at 16% crit, with the arithmetic shown. Exposure at −30% is checked against lines 547 and 1167.",
+    "The takeaways are disciplined, especially the warning not to chase crit on a 6% base Repulsion Wave."
+   ],
+   "criticisms": [
+    "No boss kill time. The floor is '×7.78 of weapon damage' with no weapon damage and no attacks per second, so I can't put it on a timeline or compare it with any other build this round.",
+    "Elemental Discharge appears in two socket lists, on Cast on Critical and on Frost Bomb. The build says 'once only', but the sheet says otherwise (L1/L10 hygiene).",
+    "The Cast on Critical payoff is close to dead on a pinnacle. Line 836 caps threshold-scaled Energy at Monster Power per instance, and a single arrow crit deals a small share of a pinnacle's Ailment Threshold, so Energy per crit is a fraction of Power. With 16% crit, the bomb could be well over 5 s apart. Pricing it at zero is honest, but then the build is just Ice Shot.",
+    "Endless Munitions at ×1.5 carries about a third of the floor and is marked speculative, so it should sit in the upside line (L18), not the floor.",
+    "Elemental Focus on a Freeze-primed build is left to an in-game check. If it cuts Freeze, Cold Exposure goes too, and that is the whole payoff layer."
+   ],
+   "suggestions": [
+    "Write the sheet in DPS: a rare bow's average damage × attacks per second × 7.78. Then give the boss kill time.",
+    "Move Endless Munitions to the upside, and show a floor at ×5.2.",
+    "Drop Elemental Discharge from the Cast on Critical list, and state the meta-gem's Energy cap as 10 × Frost Bomb's base cast time."
+   ],
+   "factcheck": [
+    {
+     "claim": "Ice Shot has 20% reduced movement penalty in 1.0, and quality adds up to 40% reduced",
+     "verdict": "ok",
+     "note": "Line 655, and the cached Ice Shot quality line reads (0–40)% reduced Movement Speed Penalty while moving. The additive stacking is inferred, as the build says."
+    },
+    {
+     "claim": "Ice Shot shards fixed at 7",
+     "verdict": "ok",
+     "note": "Line 859."
+    },
+    {
+     "claim": "Energy per crit is the only unknown in the Cast on Critical rate",
+     "verdict": "unverified",
+     "note": "Line 836 also caps threshold-scaled Energy at Monster Power per instance. That is a second limit on the same rate, and the build does not name it."
+    }
+   ],
+   "comment": "Every number is read, and not one of them is in seconds. Give me DPS and a kill time, and take the speculative ×1.5 out of the floor."
+  },
+  {
+   "build": "008-resource-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "This is the only build this round that keeps Flame Breath as the heartbeat and spends its new cooldown. The 2 s gap is real: line 957 gives a 6 s cooldown, the cached page ignores the Rage cost for the first 4 s, and the cooldown starts when the channel starts.",
+    "Two buttons, a 30% penalty on the bar's line, and Mana Flare and Fan triggering themselves. It passes all three bar rules and tunes the engine instead of replacing it.",
+    "Mana Flare's self-limiting drain is correctly read: it consumes 25% of current Mana and deals that much as Fire (cached page). It was also correctly placed under lines 1117 and 1242 on a skill the player uses themselves.",
+    "One timeline per 6 s cycle, with the Fan bank written out and the mana ledger built from the build's own per-cast figures (L3, L13)."
+   ],
+   "criticisms": [
+    "The Ignite line, '0.32 × Fire Hit (20%/s × 0.4 × 4 s)', has an unexplained ×0.4. Per the cached Ignite page, Ignite is 20%/s of the hit, and with compounding it is not a flat share. That 1.9k/s is a quarter of the floor and cannot be checked.",
+    "Flame Breath at 10 hits/s × 180 × 1.09 is asserted with no source for the per-hit percentage. Where does 109% come from?",
+    "Flame Breath now holds four supports, Mana Flare among them, but the player's Flame Breath already has a support set. The takeaway does not say which socket Mana Flare replaces, or what that costs.",
+    "Fan's pack value relies on Wing Blast reaching Ignited enemies after the breath ends. Ignite lasts about 4 s, so blasts late in the gap hit packs whose Ignite is almost gone. That works, but it shows the timing is tight.",
+    "Two of the three Invoker picks are from memory, and the defence is a vague 4–5k with no largest survivable hit."
+   ],
+   "suggestions": [
+    "Name the swap: Mana Flare replaces Elemental Penetration on Flame Breath if the player already has a Fire Exposure or penetration source. Otherwise it replaces Uhtred's Rite, and you can test the two against each other on a dummy.",
+    "Day-one test from line 1117: socket Fan The Flames II straight into Flame Breath. If that works, it saves the second button for something else.",
+    "Rebuild the Ignite from the Ignite page: total Ignite = 0.2 × hit × duration, with Compounding taken from its own card. Show the result."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flame Breath: 6 s cooldown, 30% movement penalty",
+     "verdict": "ok",
+     "note": "Line 957 (previously 10 s and 40%)."
+    },
+    {
+     "claim": "Mana Flare consumes 25% of current Mana as that much Fire damage, and in 1.0 only on skills you use yourself",
+     "verdict": "ok",
+     "note": "Cached Mana_Flare page line 23; lines 1117 and 1242."
+    },
+    {
+     "claim": "Flame Breath's cooldown leaves a 2 s gap in each 6 s",
+     "verdict": "ok",
+     "note": "The cached page has 'channelled skill do not go on cooldown on finishing channel' and 'Rage cost is ignored for first 4 seconds'. So the cooldown runs from the start of the channel, and a 4 s free channel leaves about 2 s."
+    }
+   ],
+   "comment": "This is the one I'd hand the player today: same Wyvern, a used cooldown, two buttons. Clean up the Ignite maths and name the socket it replaces, and it's an 8."
+  },
+  {
+   "build": "008-trigger-architect",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "The takeaway is the best of the round: Cast on Elemental Ailment holding Firestorm, charged by the Ignite on every Flame Breath tick. Since line 1016, Ignite magnitude raises the Energy gained, so the player's existing Ignite scaling buys more triggers per second and more Fireflower self-hits with no button pressed. That is exactly 'feed the heartbeat'.",
+    "The Discharge test (count 20 against 10 Discharges in 10 s) is a test whose result changes the plan (L11).",
+    "Comet's 2.4 s base cast giving 240 Energy is read correctly from line 899, and line 836's possible cap on Freeze Energy is honestly flagged as the risk that could end the loop."
+   ],
+   "criticisms": [
+    "No boss DPS at all. Comet's damage is never priced, and Ball Lightning's 6–119 is tiny, so I can't give a kill time.",
+    "The rate table contradicts itself. You press one ball every 2.4 s and a ball crosses the boss in about 1.4 s, so '2 balls alive' never happens on a single target. The floor shock rate is closer to 5 × 0.3 × (1.4/2.4) ≈ 0.9 Shocks/s, which means a Comet every 8 s at Power 20.",
+    "The movement penalty is averaged over time. Ball Lightning is −70% while casting, and the bar is about the penalty while the skill is used. 23% averaged is a reading I'd challenge. The 'locked duration 50%' line is the better argument, and it is not tested.",
+    "Shaper of Storms and Shaper of Winter are both from memory, and the ceiling of the whole loop sits on Shaper of Winter."
+   ],
+   "suggestions": [
+    "Price one Comet hit at gem 20 and give the kill time at a Comet every 8 s, plus Ball Lightning. If that is too slow, say so.",
+    "Make the takeaway the headline of the write-up, since it is what the player will actually use. Give its Spirit line: 100 before supports, and Elemental Discharge raises it. Give the drop order too: Wither or Arctic Armour goes first, never Blasphemy.",
+    "Day-one test 0: hold Ball Lightning's cast and measure walking speed with a stopwatch to settle the 70%-or-averaged question."
+   ],
+   "factcheck": [
+    {
+     "claim": "Comet has a 2.4 s base cast time in 1.0",
+     "verdict": "ok",
+     "note": "Line 899."
+    },
+    {
+     "claim": "Ball Lightning 6–119 at gem 20, 500% more Shock chance",
+     "verdict": "ok",
+     "note": "Line 898."
+    },
+    {
+     "claim": "Energy from threshold-scaled gains is capped at Monster Power per instance",
+     "verdict": "ok",
+     "note": "Line 836. It also caps each Flame Breath Ignite in the takeaway at 1 × Power, as the build states."
+    }
+   ],
+   "comment": "The standalone build has no clock and its rate table counts two balls where there is one. Ship the Firestorm meter to the Wyvern instead: it's the best extra trigger rate anyone found this round."
+  }
+ ],
+ "run": {
+  "secs": 124,
+  "lookups": 5,
+  "cost": 0.9014335000000001,
+  "agent": "claude"
+ }
+}

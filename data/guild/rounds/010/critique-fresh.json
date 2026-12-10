@@ -1,0 +1,211 @@
+{
+ "round": 10,
+ "persona": "fresh",
+ "personaName": "Fresh Exile",
+ "kind": "noob",
+ "reviews": [
+  {
+   "build": "010-crit-engineer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "You only press one button. You hold Flame Breath and walk at −30%, so it passes the player's bar the way their own build does.",
+    "The main idea fits in one sentence: new boots turn some Remnants into Power Charges, and a charge makes the breath last 14 s instead of 9 s. I understood the 9/15 against 14/20 sums without looking anything up.",
+    "It is honest about the catch. With no Rage the gain is zero, and that is written in the risks rather than hidden.",
+    "The floor is given at 150, 160 and 180 weapon averages, so I can compare it with the other builds."
+   ],
+   "criticisms": [
+    "I still don't know what Rage is, how I get it, or how I would see it on screen. The whole ×1.17 depends on starting the breath with 30 Rage, and 30 is memory rank. You say the breath 'cannot gain Rage while channelling', so where does the Rage come from between breaths?",
+    "'Empower' is new jargon to me. Does the charge get used up when I press the breath, or on every tick? You list this as a risk, but the bigger number depends on it.",
+    "Blazing Critical runs on a 5% base crit that is also memory rank, and line 809 took crit off the tree. The title says 'Charged', but most of the shiny parts (crit, Shock, Stormfire) are upside, not floor.",
+    "Powertread costs about 70% resistance in the boots, and three more slots go to buying it back. That is a lot of gear moving for ×1.17.",
+    "The supports include 'Ignite III', but no line says what it does or whether it is the player's existing gem."
+   ],
+   "suggestions": [
+    "Add a 'Rage' line to the playstyle: what fills it, where the bar sits, and whether you wait for it to fill before breathing.",
+    "Lead with the one day-one test: watch the Power Charge count across one breath. If it doesn't drop by exactly one, skip the boots.",
+    "Say which two of the player's supports Blazing Critical and Stormfire push out, by name."
+   ],
+   "factcheck": [],
+   "comment": "Make your breath last longer by picking up glowy Remnants? That's cool and I get it! I just need someone to tell me what Rage is first."
+  },
+  {
+   "build": "010-defence-auditor",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "Throwing gas clouds and then breathing fire to set them all off looks amazing. This is the most trailer-looking idea in the round.",
+    "Clear about what kills you: Physical slams over 5,200. No pretending.",
+    "No uniques are needed, so it's cheap.",
+    "It levels with grenade poison before Flame Breath arrives, so nothing is missing early on."
+   ],
+   "criticisms": [
+    "FAILS THE BAR, capped at 4. Gas Grenade is listed as the main skill, and its throw is −42% after Running Assault, above 30%. The build says so itself, and no released line cuts it to 30%.",
+    "It is Ranger/Pathfinder, so the player's Chayula Remnants, Repulsion pull, Fireflower and Ruby loop are all gone. Flame Breath sockets are left empty. That isn't 'keep the engine and tune it'. Only the breath animation is left.",
+    "The floor is 478 DPS, which looks tiny next to the others' thousands. Even the 6-cloud opener is a one-off.",
+    "Gas Grenade is on a crossbow on weapon set 2 and Flame Breath is on a Talisman on set 1. Do I swap weapons every few seconds? Is swapping a button? The risks even say the explosion might use the wrong weapon's damage.",
+    "The player takeaways mention 'no Running Assault on Chayula', so on the player's own class the throw is −70%."
+   ],
+   "suggestions": [
+    "Pitch it as a bolt-on for the Chayula Wyvern and price it honestly at −70% for 0.4 s, or drop it.",
+    "Test the weapon-swap question first. If the clouds take the Talisman's damage, the whole sheet changes.",
+    "Spend Flame Breath's empty sockets on the player's existing supports, so the engine still runs."
+   ],
+   "factcheck": [],
+   "comment": "Gas clouds plus dragon breath is the coolest picture here, but juggling two weapons and losing all the Chayula stuff made me sad. And the damage number is tiny!"
+  },
+  {
+   "build": "010-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "One map button, hold it, walk, and the screen shatters. Very easy to picture.",
+    "The movement sum is the clearest in the round: −50% × 0.6 = −30%, with both lines cited.",
+    "There is a pool-lasts-22-s Mana line, and the charm list names an answer for each ailment.",
+    "No uniques, so it's cheap."
+   ],
+   "criticisms": [
+    "FAILS THE BAR, capped at 4. There is no Flame Breath at all. The player's engine is replaced, not tuned, and the build admits it ('served through the takeaways instead'), but no takeaways for the Flame Breath build are actually listed.",
+    "Shattering Concoction's cast time and movement are unread. If it roots, the boss rotation has a stand-still in it.",
+    "I don't get Combat Frenzy: one charge per Freeze, at most every 6–7 s. So on a boss the big 755% blast happens once every 6 seconds? That's the flashy bit, and it's rare.",
+    "'Hypothermia' is socketed but its name is memory rank and its value unread. Why is it there? (L9: dead socket)."
+   ],
+   "suggestions": [
+    "Add a real takeaway list for the Wyvern build, such as Rune of Liberation plus a different-event charm, or the 6-slot charm plan.",
+    "Swap Hypothermia for a support you can price.",
+    "Read Shattering Concoction's page before calling it button 2."
+   ],
+   "factcheck": [],
+   "comment": "Ice spears that blow up packs sound great for maps! But the player asked to keep the dragon, and there isn't one."
+  },
+  {
+   "build": "010-minion-conductor",
+   "scores": {
+    "fun": 5,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "Flaming skulls flying at the boss while you walk! Best 'looks cool' factor here, and it really is new: the player has never summoned anything.",
+    "It's easy to see what it fixes: Flame Breath is on cooldown for 6 s, so you tap a wall three times to keep everything firing. I understood why it exists.",
+    "The playstyle paragraph is the best in the round. I could play this from it alone ('tap Flame Wall at the boss's feet about every 2 s, three times').",
+    "Igniferis pays for the self-hits with a Life-per-second number, and there's a drop order for Spirit."
+   ],
+   "criticisms": [
+    "Two buttons, and Flame Wall is −70% for half a second each cast. The build states it, and it isn't the main skill, so I think it passes, but only just.",
+    "The skull damage is zero in the floor, so the coolest part is 'unread'. I want to know whether they actually hurt.",
+    "The big risk is the cooldown timing: if it starts differently, the 'gap' may be smaller and the whole bridge shrinks. The day-one test is good, but it decides everything.",
+    "Flame Breath supports are written as 'the player's existing supports, unchanged', which isn't drawn the way the game shows it.",
+    "Can a Wyvern even cast Flame Wall? If changing form breaks things, button 2 might be clunky."
+   ],
+   "suggestions": [
+    "Find the skulls' damage (the page's minion stats, or a quick in-game check) and give one number, even rough.",
+    "Try Raging Spirits quality first: +2 Limit and more damage is the cheapest upgrade.",
+    "List the Flame Breath socket layout by name, even if copied from the player's build."
+   ],
+   "factcheck": [],
+   "comment": "Skulls! Fire walls! A dragon! This is the one I'd actually want to play, and I understood every step. Please tell me the skulls do real damage."
+  },
+  {
+   "build": "010-survivalist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 4,
+    "clarity": 3,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "'The boss's own attacks reload my charms' is a brilliant, easy-to-remember hook, and it's new to the player.",
+    "One button. You hold the breath and walk, and the defensive part triggers itself.",
+    "Six charm slots filled with an answer for each ailment. Even I could follow 'Thawing for Freeze'.",
+    "The Ruby-covers-25%-Fire tip is a neat trick that saves gear."
+   ],
+   "criticisms": [
+    "I don't know what Deflect is. Is it like dodging? It's probably the most important word in the build and it's never explained in plain words. Deflect chance and how much a deflected hit avoids are both memory rank.",
+    "Where does the Legacy of Elevore Rune go? 'Confirm on day one' is the risk the whole module depends on, and without it the module is zero.",
+    "About 10 extra charm triggers a minute doesn't sound like much. What does each one do in damage?",
+    "It swaps out The Brass Dome, which loses Runic Ward, part of the player's engine. Is that really free?",
+    "It skips the DPS sheet on purpose, so I can't compare its power with the others."
+   ],
+   "suggestions": [
+    "Add one sentence: 'Deflect means the hit partly misses you and you take less of it.' That alone fixes my confusion.",
+    "Give a damage number per Cast on Charm Use so the +10 a minute means something.",
+    "Find where Legacy runes socket before anything else (cache the page)."
+   ],
+   "factcheck": [],
+   "comment": "Getting paid for being hit is such a fun idea! I just had to guess what 'Deflect' means, and the whole thing depends on it."
+  },
+  {
+   "build": "010-trigger-architect",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 2,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "One button, −30%, passes the bar.",
+    "Shock is new to the player, and Stormfire's lightning in the fire sounds pretty.",
+    "Enfolding Dawn's +100 Spirit fixes the Spirit gap in one item, which is the easiest fix in the round.",
+    "Being honest that the swap might be worse (×1.5 against ×1.6) and naming the test was helpful."
+   ],
+   "criticisms": [
+    "The socket layout confused me. Elemental Discharge is listed as a support on Flame Breath, and Repulsion is listed as its own skill while Blasphemy has no supports. In other builds Repulsion goes inside Blasphemy. Which is right?",
+    "It trades away the player's Chaos-into-Ignite option for Shock, and its own maths says that's about even (×1.5 against ×1.6). So it's a sidegrade that may be worse, and the takeaways never say how to switch back.",
+    "Freeze, Chill and Shock on you are 'not answered'. That's three ailments with no answer.",
+    "The Fireflower self-hit could be 240 Life/s with nothing to cover it. 'The player's experience settles it' feels like passing the problem on.",
+    "There's no DPS floor, so I can't compare it."
+   ],
+   "suggestions": [
+    "Redraw the gems the way the game shows them: Blasphemy → Repulsion; Flame Breath → Stormfire, Knockback, and the player's others.",
+    "Add a Thawing Charm in the Rune of Liberation slot so at least Freeze is covered.",
+    "Lead with the 30-second Shock-uptime test and the switch-back rule."
+   ],
+   "factcheck": [
+    {
+     "claim": "Elemental Discharge socketed as a support on Flame Breath",
+     "verdict": "unverified",
+     "note": "Other builds this round list Elemental Discharge as its own trigger skill, not a Flame Breath support. Looks like a layout mix-up."
+    }
+   ],
+   "comment": "Lightning inside fire sounds awesome, but I got lost in the gem list, and the build itself says it might not beat what the player has now."
+  }
+ ],
+ "run": {
+  "secs": 52,
+  "lookups": 0,
+  "cost": 0.655031,
+  "agent": "claude"
+ }
+}

@@ -1,0 +1,204 @@
+{
+ "round": 10,
+ "persona": "returner",
+ "personaName": "The Returning Casual",
+ "kind": "noob",
+ "reviews": [
+  {
+   "build": "010-crit-engineer",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "One button. I hold Flame Breath and walk, and that is the whole boss fight. That's my kind of build on a controller.",
+    "It changes nothing in the player's engine. It adds a pair of boots, and every new piece is tied to a line number.",
+    "The uptime sum is easy to follow even for me: 9 s breathing out of 15 becomes 14 s out of 20, so about 17% more of everything the breath sets off.",
+    "It is honest that crit is not the pitch: 'line 809 took crit off the tree, so I sell uptime'."
+   ],
+   "criticisms": [
+    "The whole gain depends on starting the breath with Rage, and the build says itself that max Rage 30 is from memory. If I start with 0 Rage the boots do nothing. Nothing tells me how to make sure the bar is full, or what the Rage bar looks like on screen.",
+    "Dropping your boot resistances to wear Powertread pushes the gear resistance target from 255% to about 325%. That is a lot of rare-ring hunting for someone with a few hours a week.",
+    "'Replace your two lowest-value supports' with Blazing Critical and Stormfire. Which two? The socket list shows Knockback and Ignite III kept and two new ones, so I can't tell what I lose. A returner needs the old line and the new line side by side.",
+    "There's no number for how much damage Flame Breath's 50% Lightning adds, because the build says Lightning doesn't Ignite. So half of what Empower does is worth nothing to the engine, and you only gain from the longer channel. A sentence on what this means for the Repulsion and Discharge payoffs in damage, not only in rate, would help.",
+    "The pool is 4,800 Life with a largest Physical hit of about 5,100. Last round's note to me was to raise the pool and chaos resistance first. Here chaos resistance isn't mentioned at all."
+   ],
+   "suggestions": [
+    "Add a one-line 'how to start a breath with full Rage' rule: what fills it, and what the bar looks like.",
+    "Write the Flame Breath sockets as before and after: 'drop X and Y, add Blazing Critical and Stormfire'.",
+    "Put a chaos resistance roll on ring2, and give one target number for it."
+   ],
+   "factcheck": [],
+   "comment": "Back in the day it was 'just put on better boots', and this really is that, which I like. But if the whole trick needs a Rage bar I've never noticed, then on my controller it's a 50/50 whether I ever see the 14-second breath."
+  },
+  {
+   "build": "010-defence-auditor",
+   "scores": {
+    "fun": 3,
+    "power": 1,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "Lovely picture: green clouds pile up round the boss, then one breath lights them all. I can see it happening, and it is new for the player.",
+    "Cheapest build of the round, with no uniques required.",
+    "It owns its weak spots: the −42% grenade throw, a 5,200 Physical ceiling and the mana deficit are all written down."
+   ],
+   "criticisms": [
+    "Player bar, engine: this is a Pathfinder with no Blasphemy and no Repulsion. It has no Fireflower, Ruby Charms, Empire's Grasp pull, Remnants or Elemental Discharge, and Flame Breath's sockets are left empty. Flame Breath is kept only as a fuse, so the proven engine is gone. That fails the bar, so the overall is capped at 4.",
+    "The floor is 478 DPS sustained. Even with the tree's increases it is about 1,200. That isn't enough to kill a boss.",
+    "Two weapon sets: Talisman for the breath, crossbow for the grenade. On a controller I'd swap every few seconds and never be sure which weapon the explosion uses. The build doesn't know either; its own day-one test is about exactly that.",
+    "The grenade throw is −42% movement, above the 30% bar. It's short, but it is the build's second damage button.",
+    "Chaos resistance starts at 0%, and Shock has no answer."
+   ],
+   "suggestions": [
+    "Bolt it onto the player's Chayula build as their takeaway already says. Put Gas Grenade on the empty weapon set 2 and keep everything else, instead of a Pathfinder rebuild.",
+    "Put the player's Flame Breath supports back. Empty sockets on the one skill that lights the clouds are wasted."
+   ],
+   "factcheck": [],
+   "comment": "Feels like the old Detonate Dead and corpses, and I mean that kindly. But 478 DPS and a weapon swap every few seconds? My thumbs and my free evenings both say no."
+  },
+  {
+   "build": "010-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "Hold one button, walk, and the screen shatters. That is the most 'just play it' build in the round, and the map clearing sounds great fun.",
+    "The movement pass is clear and has two released sources: −50% (line 972) × 0.6 (line 696) = −30%.",
+    "Rare gear only and cheap. The Freeze from the lance itself is the Frenzy Charge source, so there's no missing primer."
+   ],
+   "criticisms": [
+    "Player bar, engine: Flame Breath, Repulsion, Remnants and Fireflower are all gone. The bar says keep the engine and tune it, and the build itself admits it is a standalone kit (its L25 note). It fails the bar, so the overall is capped at 4.",
+    "Hypothermia is listed as a support while its name is marked as memory rank. I don't know whether I can even socket it.",
+    "Shattering Concoction: I don't know what button that is on a controller, what it costs or whether it roots me. The build says the cast time and movement penalty are unread.",
+    "The boss shrapnel blast happens once every 6+ seconds. That's a long wait for the fun part on a boss.",
+    "4,200 Life is the lowest pool of the round, with no Armour."
+   ],
+   "suggestions": [
+    "Recast the idea as a takeaway for the Wyvern: Sustainable Practices-style elemental mitigation, or a different-event charm set.",
+    "Name a real, confirmed third support for Glacial Lance instead of Hypothermia."
+   ],
+   "factcheck": [],
+   "comment": "Honestly this is the one I'd want to play on the sofa. But it throws away the Wyvern, and the bar says don't."
+  },
+  {
+   "build": "010-minion-conductor",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "The best 'why' of the round: 1.0 gives the breath a 6 s rest, and this build fills it instead of standing about. I understood the problem and the fix in one read.",
+    "Skulls! It's practically SRS from the old days, and it's new for the player's builds.",
+    "The playstyle paragraph is perfect for me: breathe, then tap Flame Wall three times at the boss's feet, then breathe again. I know when to press and what I'll see.",
+    "It has a real recovery plan for a lone boss (Igniferis at about 120 Life/s), weighed against the self-hit cost."
+   ],
+   "criticisms": [
+    "The big unknown is whether casting Flame Wall knocks me out of Wyvern form. If it does, the rhythm is wrong. The build lists it as a risk, but it decides whether the build works at all.",
+    "The skull damage is kept at zero, so the pitch's 'swarm of skulls chewing the boss' is pure upside for now. The real floor gain from the bridge is only about 104 DPS.",
+    "Flame Breath's supports read 'the player's existing set, unchanged'. That is fine for the player, but as a newcomer I'd want to see them listed.",
+    "The 6 s gap assumes the cooldown starts when the channel ends. The build flags the other reading, and under it the bridge shrinks."
+   ],
+   "suggestions": [
+    "Make the Wyvern-form test the first day-one check, with a fallback if casting does break the form, for example casting the walls just before the breath.",
+    "Read Raging Spirits' minion damage off its gem table so the skulls have at least a rough number."
+   ],
+   "factcheck": [],
+   "comment": "Wyvern breathes, then wall, wall, wall, skulls everywhere, breathe again. That's a rhythm I can do with a pad in one hand and a cuppa in the other. Just tell me the dragon doesn't fall out of the sky when I cast."
+  },
+  {
+   "build": "010-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 4,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "'The boss's swings reload my charms' is a clever, original hook, and it works on a lone boss, where the player's pack-driven loops dry up.",
+    "Still one button, with the engine kept whole.",
+    "It fills the six charm slots with Thawing, Topaz and Amethyst, and each answers an ailment. That's the plainest ailment plan of the round.",
+    "The plain flask rule ('drink at half Life') and the 'step out of the pile' tip are exactly what a returner needs."
+   ],
+   "criticisms": [
+    "The weapon is listed as a 'Rare Quarterstaff', but two other builds this round read Flame Breath's page as needing a Talisman. If that's right, my one button doesn't work with this weapon.",
+    "It swaps out The Brass Dome, which means losing Runic Ward, part of the player's own engine. 'Only if the blasts don't depend on Ward' leaves the decision to me.",
+    "The Deflect numbers (35% chance, 60% taken) are all from memory, so the module's whole value is a guess. It gives about 10 extra casts a minute, which isn't much.",
+    "A random charm per Deflect could spend a Ruby when I need it for the fire line. The build calls the random pick good without asking whether it costs the fire resistance.",
+    "Nobody knows where the Legacy of Elevore Rune sockets. If it doesn't go in the weapon, the module is gone."
+   ],
+   "suggestions": [
+    "Fix the weapon: a rare Talisman with the rune, if runes go there.",
+    "Price what Runic Ward is worth to the engine before telling the player to drop The Brass Dome."
+   ],
+   "factcheck": [
+    {
+     "claim": "Weapon: Rare Quarterstaff carrying Flame Breath",
+     "verdict": "unverified",
+     "note": "My grep of the cached Flame Breath page for 'Talisman' came back empty, but the minion-conductor and defence-auditor builds both cite the cached page as saying Flame Breath requires a Talisman. If they're right, a Quarterstaff can't cast it."
+    }
+   ],
+   "comment": "Getting paid for getting hit is a lovely idea, very old-school 'Cast when Damage Taken'. But you've handed me a quarterstaff for a Talisman skill and taken my Ward away. I'd want a mate to test it first."
+  },
+  {
+   "build": "010-trigger-architect",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 2,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "It's one button, and Shock is new for the player's builds.",
+    "Enfolding Dawn for +100 Spirit and resistances, with no max-res cut, is the clearest fix for the Spirit and resistance problems I've seen this round.",
+    "They showed their working on dropping Cast on Elemental Ailment (−98% Energy). Saying what you didn't take helps."
+   ],
+   "criticisms": [
+    "The socket list confused me. Elemental Discharge is listed as a Flame Breath support, and Repulsion as its own 'trigger' skill while Blasphemy has no supports. Every other build has Repulsion inside Blasphemy and Discharge as its own skill. Which is it?",
+    "It gives up the player's Chaos-into-Ignite option for Shock, and the build's own maths makes them roughly even (×1.5 against ×1.6). A swap that might lose damage isn't much of an upgrade.",
+    "The self-hit cost could be 240 Life/s with nothing covering it, and the build leaves that to the player's experience. That's the scariest unanswered line in the round.",
+    "Freeze and Shock have no answer, and the Physical ceiling is about 5,500.",
+    "The Shock uptime maths assumes a 10% chance per tick that isn't read from anywhere."
+   ],
+   "suggestions": [
+    "Write the sockets as the game shows them: Blasphemy → Repulsion, with Elemental Discharge as a separate skill.",
+    "Use the Spirit freed by Enfolding Dawn to give the self-hits a real recovery source, such as the Igniferis idea from the minion build.",
+    "Put a Thawing Charm in the charm slot from Rune of Liberation."
+   ],
+   "factcheck": [],
+   "comment": "Enfolding Dawn is the takeaway I'd steal tonight. The Shock rewire, though, is a coin flip dressed up as an upgrade, and I can't tell from the gem list what goes where."
+  }
+ ],
+ "run": {
+  "secs": 67,
+  "lookups": 1,
+  "cost": 0.7313669,
+  "agent": "claude"
+ }
+}

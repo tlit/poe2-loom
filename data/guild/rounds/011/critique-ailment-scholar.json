@@ -1,0 +1,284 @@
+{
+ "round": 11,
+ "persona": "ailment-scholar",
+ "personaName": "The Ailment Scholar",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "011-crit-engineer",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "The best reading of Flame Breath's own page this round. It says 'Rage cost is ignored for first 4 seconds', that the cooldown starts when channelling begins (0.4.0c) and that it 'Cannot gain Rage while using this Skill'. It turns those into a 4/6 cycle and then 5/6 with quality. That is free and needs no socket.",
+    "It is honest about Empower's Rage half and prices it at ×1.00 because there is no Rage income. Last round I would have accepted a ×1.17 here.",
+    "It correctly says the Lightning from Empower adds no Ignite magnitude and does not raise Fireflower's damage. Lightning is not Fire, and the Ignite page builds Ignite from Fire only.",
+    "Powertread's 'instead' cost (×0.8 on Remnants) is on the same sheet as its gain, with a pass mark (f ≥ 0.5)."
+   ],
+   "criticisms": [
+    "Stormfire is socketed in the default set, but no support raises Shock chance. The Lightning third of a roughly 409 Hit is about 200 Lightning per tick, against a pinnacle boss's ailment threshold. The per-tick Shock chance is probably a few percent at most, so uptime could be near zero. As built, Stormfire takes Steadfast II's socket for upside that may never arrive (L9).",
+    "Wrong Mana delta. The cached page gives Cost: (88—157) Mana per use plus 6 Rage per second. The Mana is paid once per breath, so the extra second costs no extra Mana, not +26/s. The risk is a non-issue, but it was argued from memory when the page was open.",
+    "Unravelling is described as 'keep the option that carries the old Unravelling benefits'. Line 759 lists that as a fourth option, separate from line 761 (Chaos into Flammability and Ignite Magnitudes), and line 761 is the player's 1.0 plan. Name the line.",
+    "It reads the quality line but misses half of it. The same block gives '(0—20)% more Area of Effect', which widens the breath and so the pull. That is free value left off the sheet.",
+    "It is nearly a duplicate of trigger-architect's 'Charged Bellows' pitch (Powertread, Empower, Stormfire). The quality line is the only new idea."
+   ],
+   "suggestions": [
+    "Make the quality line the headline: 5/6 uptime plus up to 20% more area for the pull, with no item. Keep Powertread as the A/B test.",
+    "Leave Steadfast II in place and run Stormfire only if a 30 s Shock log shows at least 40% uptime. Or pair it with Unravelling's Shock option (line 762), and price what the Ignite option costs.",
+    "Replace the Mana risk with the real line: 157 per use ÷ 6 s ≈ 26 Mana/s, the same at 4 s or 5 s."
+   ],
+   "factcheck": [
+    {
+     "claim": "20% quality adds 1 s of Rage-free channelling",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt line 43: 'Rage cost is ignored for an additional (0—1) second'. Line 44 also gives (0—20)% more Area of Effect, which the build does not use."
+    },
+    {
+     "claim": "The extra second costs about +26 Mana/s (157 per second)",
+     "verdict": "wrong",
+     "note": "Line 14: 'Cost: (88—157) Mana 6 Rage per second'. The Mana is per use and only the Rage is per second, so a longer breath costs no extra Mana."
+    },
+    {
+     "claim": "Stormfire supports Flame Breath, 25% of the Ignite's Fire again as Lightning on Shocked targets",
+     "verdict": "ok",
+     "note": "Stormfire.txt Skill Gems '13 | Flame Breath'; Version_1.0.0 line 1309 says 25% (previously 20%)."
+    }
+   ],
+   "comment": "The quality line is a fine find, and I note you read only half of it. Stormfire with no Shock source is a payoff waiting for a primer that, at roughly 200 Lightning a tick against a pinnacle threshold, may never arrive."
+  },
+  {
+   "build": "011-defence-auditor",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "The Detonator link is genuine. Flame Breath's tags line includes Detonator, and Gas Grenade says 'Burning effects or Detonator skills will cause the cloud to explode'. Line 851 is read correctly: an Ignited boss no longer sets a cloud off.",
+    "The rate is min(charge clock, fire rate), and the Cooldown Recovery support is rejected because the fire rate binds. That is the right L9 discipline.",
+    "Totem costs paid by the player (line 837) and shared cooldowns (line 838) are both read and put on the timeline.",
+    "The −70% deploy is named as a breach and not dressed up as a pass."
+   ],
+   "criticisms": [
+    "The detonation consumes the cloud. Gas Grenade's cloud deals 232–779% (line 884), more than the 735% blast. When the breath pops every cloud on contact, the cloud's damage over time is traded for the blast. The sheet counts the blast and never prices the cloud it destroys, the reverse of the counting error I watch for. Clouds that form during the breath explode at once, so for 4 of every 6 s the cloud deals nothing.",
+    "Wrong on Mana: 'Flame Breath costs Rage, not Mana'. The cached page gives 88–157 Mana per use plus 6 Rage/s. Last round's 157 per breath was right, and the corrected budget is short by about 26 Mana/s, so the Mana deficit is about 33/s, not 7.",
+    "The floor is 430 DPS, about 10% of the engine. It costs a weapon set, three inputs every 12 s, a −70% deploy and two day-one tests that could each kill the module (does the cannon keep firing after the swap, and does the swap end Wyvern form).",
+    "On the bar: −70% while deploying breaks the 30% ceiling, with no released reducer. The damage itself is dealt on the move, so I judge this a narrow pass on the 'kills while walking' test, but only just.",
+    "No Physical mitigation is counted, so the largest raw Physical hit is 5,200, and Shock has no answer. For the defence auditor, the ledger is thin."
+   ],
+   "suggestions": [
+    "Price both branches: blast (735% × 1.30 × 0.5) against unconsumed cloud DPS over its 6 s. Then choose when to let the breath touch the clouds, for example only in the last second of each breath.",
+    "Fix the Mana line from Flame_Breath.txt line 14 and add Midnight Braid's Recoup as Mana, or Mana Remnants with a rate.",
+    "Read the cloud's damage type. If it is Physical or Chaos, Unravelling's Chaos-into-Ignite might make it feed the Ignite, which would be a real synergy worth testing."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flame Breath is a Detonator and sets off Gas Grenade clouds",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt tags line 99 includes Detonator; Gas_Grenade.txt line 21 says 'Burning effects or Detonator skills will cause the cloud to explode in a fiery blast'."
+    },
+    {
+     "claim": "Flame Breath costs Rage, not Mana",
+     "verdict": "wrong",
+     "note": "Flame_Breath.txt line 14: 'Cost: (88—157) Mana 6 Rage per second'."
+    },
+    {
+     "claim": "Mortar Cannon 12 s, 50% less placement cost and grenade Mana cost; the CDR bug is fixed",
+     "verdict": "ok",
+     "note": "Version_1.0.0 lines 888 and 1637."
+    }
+   ],
+   "comment": "An honest auditor with a real Detonator link, but your blast eats the cloud that feeds it, and I see only one of the two on your ledger. Count the consumed cloud, fix the Mana line, and then we can talk about 430."
+  },
+  {
+   "build": "011-farmer",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "Unravelling's line 760 Freeze option is read accurately, Waking Dream is on the path (line 759), and Chayula's Gift's line 763 is used as a real Physical layer.",
+    "The Repulsion per-target loop (1,000 ms block plus 1.5 s delay, 0.4 pops/s on a lone boss) is the clearest single-target Repulsion cap in the round.",
+    "The Mana budget is correct: 157 per use ÷ 6 s = 26.2/s, from the right line of the page.",
+    "Frenzy dead weight is cut under L20 instead of being defended."
+   ],
+   "criticisms": [
+    "The L29 pricing is wrong in the player's disfavour. It says 'Ignite Magnitude scales nothing counted', but the player's engine has Elemental Discharge consuming the Ignite, and the Ignite's own damage over time is damage. Line 761 raises both. Trading it for Freeze buildup costs the player's proven payoff layer, not 'about 0'.",
+    "The Freeze maths is never done. Purple Flames' extra Chaos is a fraction of a roughly 400 tick, against juiced rare thresholds. No buildup per second is given, so the headline rests on 'visibly Frozen'.",
+    "Concentrated Area on Flame Breath shrinks the breath that does the pulling. That works against the build's own premise of dragging a wide pack into the middle.",
+    "The boss value is ×1.00 by its own admission. It is a pure mapping module that also gives up a boss-relevant Ignite option."
+   ],
+   "suggestions": [
+    "Price line 761 properly: the Discharge payload and the Ignite DPS with and without Chaos contribution. Then make the A/B pass mark include boss kill time, not just Fireflower uses.",
+    "Swap Concentrated Area for Magnified Area II or Knockback, so the pull stays wide.",
+    "If Freeze is the goal, look for a Cold source that does not cost the Ignite option, and keep line 761."
+   ],
+   "factcheck": [
+    {
+     "claim": "Unravelling has a 'Chaos contributes to Freeze Buildup' option and requires Waking Dream",
+     "verdict": "ok",
+     "note": "Version_1.0.0 lines 759–760. Line 759 says there are four options, one of them the previous benefits."
+    },
+    {
+     "claim": "Flame Breath costs 157 Mana per use at gem 20, 6 s cooldown",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt lines 14 and 46."
+    },
+    {
+     "claim": "Ignite Magnitude scales nothing counted, so the Unravelling swap costs about 0",
+     "verdict": "wrong",
+     "note": "The player's alreadyHas includes Elemental Discharge consuming the Ignite, and the Ignite itself deals damage. Line 761 scales both."
+    }
+   ],
+   "comment": "You priced the magnitude you gave up at zero, but the player's own Discharge consumes exactly that magnitude. A Freeze with no buildup per second is a hope, not a number."
+  },
+  {
+   "build": "011-minion-conductor",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "It withdraws last round's 'gap' premise cleanly with L27: max(6/1.4, 4) = 4.3 s.",
+    "The best Ignite derivation of the round: 0.2/s × 4 s × 0.4 (60% less, applied once) gives ×1.32 on hit DPS, built from the cached Ignite and Flame Breath pages.",
+    "The skulls' pass mark is a measured break-even (about 360 DPS, time to kill at least 8% faster), with a full drop rule.",
+    "Fireflower is back in its slot, and its +1–4 Fire levels are priced into both the wall and the skulls."
+   ],
+   "criticisms": [
+    "A double count I must flag. The ×1.32 books the full 4 s of the compounded Ignite, but the player's Elemental Discharge on Explosive Transmutation consumes that Ignite several times a second. Either the Ignite ticks for its full duration or it is consumed, not both. The floor should split the Ignite share between its DoT and the Discharge payload.",
+    "The whole pitch is worth zero in the floor. Raging Spirits has no damage values on its page, and 'a Spirit per 1.5 metres of radius' may give a wall one skull or none. The module is −360 DPS until a test passes.",
+    "Whether a spell can be cast in or straight out of Wyvern form is the first gate, and it is untested. If the shapeshift costs extra time, the cycle maths breaks.",
+    "Flame Wall's own Ignite ('as though 181–271') may replace or confuse the target of Discharge. It is flagged, but the default timing does nothing to avoid it."
+   ],
+   "suggestions": [
+    "Rebuild the floor as hit DPS plus Ignite DoT up to the first consumption plus Discharge payload, and state the consumption rate.",
+    "Day-one order: test 1 (casting out of Wyvern form), then count skulls per wall, and only then buy Spirit.",
+    "Cast the wall only in the opening second of a fight, before any Ignite exists, so it never competes with the breath's compounded Ignite."
+   ],
+   "factcheck": [
+    {
+     "claim": "Raging Spirits come from Fire Spells you use yourself, one Spirit per 1.5 m of radius for Area spells",
+     "verdict": "ok",
+     "note": "Raging_Spirits.txt lines 18 and 21. A wall's radius is undefined, so the number of skulls is genuinely unknown."
+    },
+    {
+     "claim": "3 s minimum channel; cooldown starts at channel start",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt 'base minimum channel time ms [3000]' and the 0.4.0c row (line 110)."
+    }
+   ],
+   "comment": "Your Ignite arithmetic is the cleanest here, which makes it sharper that you let it run its full four seconds while Discharge eats it. The skulls are a respectable experiment, but they are still zero on paper."
+  },
+  {
+   "build": "011-survivalist",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 4,
+    "clarity": 3,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "Counting in charges, not events (L16), is done properly. Ruby picks are booked as overflow, and only Thawing and Amethyst, which sit idle, add Energy, with refill ceilings of 7.4 s and 5.6 s.",
+    "The Brass Dome is kept, and Briskwrap's 1.0 copy is read only from its rework block (line 213).",
+    "The Freeze cover traded away by random Thawing picks is priced at about 66%. That is a real cost on the same sheet.",
+    "Line 1366 is read correctly."
+   ],
+   "criticisms": [
+    "It moves Elemental Discharge off Explosive Transmutation, the player's Ignite consumer, onto a new Snap payload, and leaves Transmutation with no supports. That displaces a piece of the engine without pricing it (L29), and Snap's own damage is unread.",
+    "There is no floor at all (it breaks L3 on purpose), so '+29% to +100% of payload casts' multiplies an unknown. The rate rests on a memory-rank 35% Deflect chance under an Armour body that gives no Evasion.",
+    "Three gates stand in series, all untested: an augment socket on the unique Hollow Mask, whether self-hits can be deflected, and whether the random pick can choose a charm that cannot be used. Multiply three maybes and the expected value is small.",
+    "The headline leans on Cast on Charm Use, which is on the player's alreadyHas list. What is new is the Deflect trigger, and that is the weakest-sourced part."
+   ],
+   "suggestions": [
+    "Keep Elemental Discharge on Explosive Transmutation, and give the Cast on Charm Use spell its own priced payload with read damage columns.",
+    "Run a dummy test first: deflect rate on Fireflower self-hits, as Amethyst flashes per minute. Book nothing until that number exists.",
+    "Count Deflection Rating from the tree's 'Gain Deflection Rating equal to % of Evasion' against the Evasion the build actually has."
+   ],
+   "factcheck": [
+    {
+     "claim": "Legacy of Elevore: Use a Random Charm when you Deflect a Hit",
+     "verdict": "ok",
+     "note": "Version_1.0.0 line 1366, which replaces the old charge regeneration and +1 Charm Slot."
+    },
+    {
+     "claim": "The Hollow Mask, a unique, can hold the rune in an augment socket",
+     "verdict": "unverified",
+     "note": "Neither the notes nor the cached page settles it. The build rightly lists it as test one."
+    }
+   ],
+   "comment": "You counted the charges honestly, which I respect. But you quietly moved the player's Discharge off the Ignite it consumes and onto a payload whose damage you never read."
+  },
+  {
+   "build": "011-trigger-architect",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "This build gives Stormfire an actual Shock primer, the Shock support, which crit-engineer's version lacks (L6, L20).",
+    "Keeps line 761 and The Brass Dome, and prices Powertread's ×0.8 Remnant cost (L29).",
+    "It correctly says Lightning raises the Hit and not the Ignite (cached Ignite page: Fire only). Stormfire is the only route by which the Ignite gains.",
+    "The Shock support's 120% cost multiplier is carried into the Mana per use (157 to about 188), from the right line."
+   ],
+   "criticisms": [
+    "Elemental Discharge is placed 'on the Spell that Cast on Charm Use fires', but the player has it on Explosive Transmutation. That misreads the player's engine.",
+    "The Shock roll is still unpriced. '100% more chance' doubles a small base, and the Lightning third of a breath tick is small against a pinnacle ailment threshold. Write it as 1 − (1 − c)^9.6 per second with a stated c, not as 'a Shock roll per tick'.",
+    "The upside line multiplies Stormfire ×1.25 by a memory-rank 20% Shock 'across the whole engine'. Stormfire touches only the Ignite, so ×1.5 on everything is an over-application of a type-limited multiplier (L10).",
+    "The pass mark asks for 8 of 10 breaths Empowered, which needs about 0.85 Remnants/s on a lone boss, an unread rate. That is plausible but steep.",
+    "It shares its pitch with crit-engineer's build. Of the two, this one is more coherent on Shock but misses the quality line."
+   ],
+   "suggestions": [
+    "Fold in crit-engineer's 20% quality: 5/6 uptime and up to 20% more area for free.",
+    "Restate the upside as Ignite × (1 + 0.25 × Shock uptime) plus Shock's damage taken on everything, with uptime measured, not assumed.",
+    "Correct Elemental Discharge's host to Explosive Transmutation."
+   ],
+   "factcheck": [
+    {
+     "claim": "Empowered Flame Breath gains 50% of damage as Lightning and consumes a Power Charge",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt lines 20 and 28–29; tags include SkillConsumesPowerChargesOnUse."
+    },
+    {
+     "claim": "Powertread 1.0: 20% of Remnants become Power Charge Remnants instead, plus Power Leylines; existing items not affected",
+     "verdict": "ok",
+     "note": "Version_1.0.0 lines 291–295."
+    }
+   ],
+   "comment": "The Shock primer is named this time, and the chain from Remnant to charge to Lightning to Shock to Stormfire reads clean. But Stormfire adds to the Ignite alone, so do not let its 25% leak onto the whole engine."
+  }
+ ],
+ "run": {
+  "secs": 125,
+  "lookups": 4,
+  "cost": 0.9782263999999999,
+  "agent": "claude"
+ }
+}

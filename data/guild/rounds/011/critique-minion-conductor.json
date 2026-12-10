@@ -1,0 +1,252 @@
+{
+ "round": 11,
+ "persona": "minion-conductor",
+ "personaName": "The Minion Conductor",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "011-crit-engineer",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "The quality find is real and costs nothing. Flame_Breath.txt line 43 says 'Rage cost is ignored for an additional (0—1) second', so the breath runs 5 s of a 6 s cycle instead of 4 s, about ×1.25 on every per-tick trigger the player already owns. No new slot, no Spirit, no button.",
+    "The cooldown is rebuilt correctly from 'channelled skill do not go on cooldown on finishing channel' and the 0.4.0c row (L27). The old 9/15 Rage maths is dropped honestly.",
+    "The cost is priced on the same sheet as the gain (L29): Powertread's 'instead' ×0.8 on Remnants, Steadfast II's socket, the Mana for the extra second. Each comes with a pass mark (f ≥ 0.5).",
+    "It passes the bar: one pressed skill, UsableWhileMoving at −30% (line 957). Power Charges, Empower and Shock are all new to the player."
+   ],
+   "criticisms": [
+    "Stormfire has almost no Shock behind it. There is no Shock support, and the only Shock source is the Lightning third of each tick, which is about 136 Lightning on a 409 hit against a pinnacle boss's Ailment Threshold. Stormfire takes Steadfast II's socket and is likely worth close to ×1.00 on a boss. Trigger-architect paid a socket for the Shock support; this build did not.",
+    "The Unravelling note is muddled. Line 759 lists 'the previous benefits from Unravelling' as one option of four, and the player's Chaos-into-Ignite is a different one (line 761). 'Keep the option that carries the old Unravelling benefits' picks the wrong one.",
+    "It reads only half of the quality block. Line 44 also gives '(0—20)% more Area of Effect', which is a wider immolation and a wider pull for Empire's Grasp. That is free upside for the engine and should be counted.",
+    "The charge supply is the whole module, and lone-boss Remnant income at 0.83 pickups/s is doubtful. On a boss, Power Leylines are the real source, and their rate is unread. A floor of 3,926 with Empower at an unmeasured f is honest, but the headline ×1.5 rests on f.",
+    "Cutting Steadfast II for a probably-dead Stormfire bends L9 the wrong way: one unpriced socket is swapped for another that is very likely worth zero."
+   ],
+   "suggestions": [
+    "Put the Shock support in Stormfire's place, or Unravelling's Shock option if a day-one test shows the Chaos share Shocks better. If neither, keep Steadfast II and bank the quality and Empower gains alone.",
+    "Book the quality's (0—20)% more Area of Effect as a pull-radius gain, and drop Magnified Area II if the two together overshoot Repulsion's useful radius.",
+    "Make Power Leylines the primary charge supply on the boss timeline: step on one in the 1 s gap. Treat Remnant-born charges as map-only upside."
+   ],
+   "factcheck": [
+    {
+     "claim": "20% quality adds 1 s of Rage-free channelling",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt line 43: 'Rage cost is ignored for an additional (0—1) second'. Line 44 also gives (0—20)% more Area of Effect, which the build missed."
+    },
+    {
+     "claim": "Empower consumes a Power Charge and gains 50% of damage as Lightning",
+     "verdict": "ok",
+     "note": "Lines 20 and 28–30 of the page, plus the tags SkillConsumesPowerChargesOnUse and ConsumesCharges."
+    },
+    {
+     "claim": "Stormfire: Flame Breath is on its list, and 25% on Shocked targets in 1.0",
+     "verdict": "ok",
+     "note": "Stormfire.txt line 22 (13 | Flame Breath) and Version_1.0.0 line 1309 (previously 20%). The Shock it needs has no dedicated source."
+    }
+   ],
+   "comment": "Good deployment: the quality line is a free reinforcement, and you counted the cost of Powertread's levy. But Stormfire has no Shock to answer to. Either give it a Shock support or send Steadfast II back to its post."
+  },
+  {
+   "build": "011-trigger-architect",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "Unlike its twin, it gives Stormfire a real Shock source: the Shock support (100% more chance) rides on the Lightning third. That makes the ×1.25 Ignite a plausible upside, not a hope.",
+    "It keeps the player's Unravelling Ignite option (line 761) and The Brass Dome by default, and Enfolding Dawn is an A/B test with a pass mark (L29).",
+    "The floor arithmetic is clean: 9.6 ticks/s × 4 s per 6 s gives 6.4/s, Empower adds +50% of Hit DPS, and Ignite is correctly left at ×1.0 because Lightning does not feed the Fire-based Ignite.",
+    "It passes the bar: one button, −30%, UsableWhileMoving."
+   ],
+   "criticisms": [
+    "Two of the player's priced Flame Breath sockets are dropped for Stormfire and Shock, with Searing Flame II and Magnified Area II as 'stand-ins'. What those two sockets were worth is never priced, which breaks L29 on the engine's own supports.",
+    "The pass mark of 8 of 10 Empowered breaths depends on a lone-boss Remnant rate of about 0.85/s. That is very optimistic. Leylines should be the planned supply, not a top-up.",
+    "It misses the free quality gain (5 s of 6 instead of 4 s), which another build in the round found on the same page. That is ×1.25 uptime left unclaimed.",
+    "The Physical layer is unpriced: 5,200 Life, no Armour number, and Chayula's Gift dropped. 'Walk out in the 2 s gap' is not an answer to a slam that lands mid-breath.",
+    "The playstyle says 'let go at about 4 s'. With no Rage, the channel ends by itself, so this is not a decision and only confuses the reader."
+   ],
+   "suggestions": [
+    "Socket Flame Breath at 20% quality for the extra Rage-free second and the (0—20)% more Area.",
+    "Keep the player's best Ignite support. Let Shock take the weakest socket, and price which one it was and what it was worth.",
+    "Give an Armour figure from the Dome, or take Chayula's Gift back if a point frees up after Unravelling."
+   ],
+   "factcheck": [
+    {
+     "claim": "3 s minimum channel and Rage cost ignored for the first 4 s",
+     "verdict": "ok",
+     "note": "Page: 'base minimum channel time ms [3000]' and 'Rage cost is ignored for first 4 seconds of Channelling'."
+    },
+    {
+     "claim": "Unravelling options: Ignite on line 761, Shock on line 762, Chayula's Gift on line 763",
+     "verdict": "ok",
+     "note": "Lines 759–763 read as stated: four options, one of which is the previous benefits."
+    },
+    {
+     "claim": "Powertread: 20% Power Charge Remnants instead, plus Power Leylines; old copies not affected",
+     "verdict": "ok",
+     "note": "Lines 291–295."
+    }
+   ],
+   "comment": "Same battle plan as the Crit Engineer, but you brought the Shock detachment that makes Stormfire fire. Now stop quietly dismissing two of the player's veterans to make room."
+  },
+  {
+   "build": "011-defence-auditor",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "This is my kind of unit: a Mortar Cannon that fights by itself, wired so that the player's breath is its fuse. Gas Grenade's page says 'Burning effects or Detonator skills will cause the cloud to explode', and Flame Breath carries the Detonator tag. It is a real synergy and new to the player.",
+    "It respects the binding constraint: the fire rate (0.6/s) against the charge clock (0.667/s) means a Cooldown Recovery support would be a dead socket. That is the right call (L9).",
+    "It reads line 851, the 1.0 Mortar Cannon changes and lines 837–838 (totems pay your costs) before building the sheet. Its day-one tests are the right ones: does the cannon keep firing after the swap, and does the swap end Wyvern form?"
+   ],
+   "criticisms": [
+    "It is a small unit for the effort: 430 DPS at 150 average, about +10% on a ~4,000 engine, for a weapon set, a crossbow, two swap presses and a −70% deploy every 12 s. The defences are where the round's cheaper wins went, not here.",
+    "'Flame Breath costs Rage, not Mana' is wrong. The page lists 'Cost: (88—157) Mana 6 Rage per second', so the module's 31 Mana/s sits on top of the breath's own Mana, and the Mana deficit is understated.",
+    "Because the breath's jet and burning ground explode clouds as soon as they form, the clouds never stack up. The 'build-up then blast' picture in the playstyle only happens in the 2 s gap.",
+    "Whether a crossbow-locked totem keeps firing, and with which weapon, after you swap back to the Talisman is the whole module, and it is unread. If it fails, the build is the player's build plus clutter.",
+    "The −70% deploy is a short breach and I accept it as passing the bar, but every swap is still one more input in a one-button engine."
+   ],
+   "suggestions": [
+    "Re-cost Mana with Flame Breath's 88–157 included. Consider Midnight Braid (Mana recoup) or a Mana-on-Hit line instead of a flask.",
+    "Search for Totem Duration and totem placement speed with --era one once the 1.0 tree is imported. A 24 s cannon halves the swap overhead, and that is the only cheap lever here.",
+    "If test 1 fails, park the module and put the socket budget into the Empower/quality line from the other two builds."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flame Breath has the Detonator tag, and Gas Grenade clouds explode from Detonator skills or Burning",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt tags (line 99: Detonator); Gas_Grenade.txt line 21."
+    },
+    {
+     "claim": "Mortar Cannon in 1.0: 12 s duration, 50% less cost to place, 50% less grenade Mana Cost, cooldown equal to the grenade's",
+     "verdict": "ok",
+     "note": "Line 888 and the page (50% less Attack speed and 50% less damage on supported grenades; −70% movement with 50% locked)."
+    },
+    {
+     "claim": "Flame Breath costs Rage, not Mana",
+     "verdict": "wrong",
+     "note": "The cached page shows 'Cost: (88—157) Mana 6 Rage per second'."
+    }
+   ],
+   "comment": "A cannon that the breath lights is a lovely bit of combined arms, but this battery fires blanks next to the main army. Prove on day one that it keeps firing after the swap, or stand it down."
+  },
+  {
+   "build": "011-farmer",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "It passes the bar plainly: one button, −30%, and the module is a single ascendancy choice with a five-map A/B test and an easy revert.",
+    "It reads Repulsion's per-target 1 s block plus 1.5 s delay and the 10/s pack cap, so the lone-boss pop rate (0.4/s per target) is honest.",
+    "It rejects The Pandemonius rather than displace Fireflower, and it cuts the dead Frenzy Charge clock (L20)."
+   ],
+   "criticisms": [
+    "Losing the Unravelling Ignite option (line 761) is priced at about zero on the grounds that Fireflower's self-hit is flat. But the player's damage includes Elemental Discharge consuming the Ignite, and that scales with Ignite magnitude. Chaos-into-Flammability also matters on a boss's Ailment Threshold. The real cost is large, and the gain on a boss is booked at ×1.00.",
+    "The support list has no Knockback, so nothing gives Empire's Grasp a knockback to reverse, and the pull that the whole Freeze-the-pulled-pack pitch rests on is gone.",
+    "The headline is a map-only crowd-control gain with no clear-speed number. On a boss the build is a downgrade of the player's engine, which fails the spirit of 'tune it, don't weaken it'.",
+    "'Base channel length is unread' is wrong: the page gives a 3 s minimum channel and 4 s Rage-free.",
+    "Mana is treated as 157 per use ÷ 6 s. If the cost is per second while channelling, the budget is off by a factor of about 4, and it is not marked as uncertain."
+   ],
+   "suggestions": [
+    "Put Knockback back on Flame Breath. Drop Concentrated Area, which fights against the pull radius anyway.",
+    "Price Elemental Discharge's loss under the Freeze option on the same sheet, or keep the Ignite option and look for Freeze from a Cold source instead.",
+    "Give a map number: a timed kill of a juiced pack, Freeze option against Ignite option."
+   ],
+   "factcheck": [
+    {
+     "claim": "Unravelling has a Chaos-to-Freeze-Buildup option",
+     "verdict": "ok",
+     "note": "Line 760. The option list on lines 759–762 has four entries, including the previous benefits."
+    },
+    {
+     "claim": "Flame Breath's base channel length is unread",
+     "verdict": "wrong",
+     "note": "Page: 'base minimum channel time ms [3000]', and Rage cost is ignored for the first 4 s."
+    },
+    {
+     "claim": "Repulsion: 1,000 ms block and 1.5 s delay",
+     "verdict": "unverified",
+     "note": "Not re-read. Plausible from the build's citation."
+    }
+   ],
+   "comment": "Frozen packs are a fine holding action, but you have sold the Ignite regiment to pay for it and forgotten the Knockback that drags the enemy into the trap. Restore the pull before anything else."
+  },
+  {
+   "build": "011-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "It is a genuinely new idea: idle Thawing and Amethyst charges turned into Cast on Charm Use Energy. It is counted in charges, not events (L16), and Ruby picks are counted as zero.",
+    "The Energy maths is read correctly: the cached Cast on Charm Use page says 'gains 2 Energy per Charge used', so 40 charges gives 80 base Energy, or about 104 with increases.",
+    "It keeps The Brass Dome and prices Briskwrap's loss, it reads Legacy of Elevore's 1.0 text (line 1366) and its helmet-only slot, and the floor books the module at zero.",
+    "It passes the bar: one button, and the triggers are passive."
+   ],
+   "criticisms": [
+    "Deflect needs Deflection Rating from Evasion. This chassis has The Brass Dome (Armour, no Evasion) and a 30-Evasion Hewn Mask, so a 35% Deflect chance is fantasy. The base-rate +29% is closer to +3–5%.",
+    "'Fireflower's self-hits might be deflected' is the saturation case. 'Take 100 Fire Damage when you Ignite' reads as damage taken, not a Hit, so +100% is most likely zero.",
+    "Whether The Hollow Mask can take an augment socket is the gate on the whole module, and it is memory rank. The page shows a Unique Runeforging line (Runemastered Hewn Mask), which may compete for the same slot.",
+    "Snap's damage is unread, so the module multiplies an unknown. There is no DPS line at all (L3 broken on purpose, but the payload is the point).",
+    "When Thawing is picked, Freeze cover drops to about 66%. That trades a defence for an unmeasured offence."
+   ],
+   "suggestions": [
+    "If Deflect is the trigger, commit to an Evasion base (an Evasion body against the Dome's Ward, priced) or drop the module.",
+    "Test first: hit a dummy that swings, and watch for an Amethyst flash. Separately, check whether Fireflower's self-damage counts as a Hit.",
+    "Read Snap's page and give the payload in DPS, so ×1.29 means something."
+   ],
+   "factcheck": [
+    {
+     "claim": "Cast on Charm Use gains 2 Energy per Charge used",
+     "verdict": "ok",
+     "note": "Cast_on_Charm_Use.txt line 16, with (0—57)% increased Energy and a maximum of 10 Energy per 0.1 s of base cast time."
+    },
+    {
+     "claim": "Legacy of Elevore: 'Use a Random Charm when you Deflect a Hit', helmet augment",
+     "verdict": "ok",
+     "note": "Line 1366. The page says 'Place into an empty Augment Socket in a Helmet'."
+    },
+    {
+     "claim": "The Hollow Mask can hold an augment socket",
+     "verdict": "unverified",
+     "note": "The cached page shows a Unique Runeforging entry but nothing about augment sockets."
+    }
+   ],
+   "comment": "Idle reserves called to the front: that is exactly how I like to run an army. But your recruiting officer, Deflect, has no Evasion to recruit with, so muster the numbers before you march."
+  }
+ ],
+ "run": {
+  "secs": 134,
+  "lookups": 8,
+  "cost": 1.0372058,
+  "agent": "claude"
+ }
+}

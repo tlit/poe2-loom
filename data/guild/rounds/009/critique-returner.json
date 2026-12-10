@@ -1,0 +1,226 @@
+{
+ "round": 9,
+ "persona": "returner",
+ "personaName": "The Returning Casual",
+ "kind": "noob",
+ "reviews": [
+  {
+   "build": "009-ailment-scholar",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 2,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "It's honest. It tells me straight that Viper Strike roots me for about 0.45 s a stab, and it doesn't average that away.",
+    "It priced the smaller number. I checked: line 1827 does say 20%, and line 555 does say 100%. It took the later and lower one.",
+    "No uniques at all. That suits someone with a few hours a week and no trade habit."
+   ],
+   "criticisms": [
+    "FAILS the walking bar. Viper Strike is AttackInPlace, and its 1,020 hit DPS (about 43% of the 2,360 floor) is dealt standing still. The build admits this. Capped at 4.",
+    "I didn't follow the core loop. Impale stops Viper from extracting, Blade Vortex extracts, then a blade orbits and Poisons. That's three new mechanics before I've killed anything. Back in PoE1 I'd have called this a spreadsheet build.",
+    "'Press Viper until Impales show about 6–8, hold Blade Vortex for a second, then walk' is a rotation with a counter to watch. On a controller I'd be squinting under the boss's debuff bar, and the build marks that bar as unseen.",
+    "Blade Vortex's movement penalty is unread too, so I can't even tell whether the second button walks.",
+    "There's a 52-level gap with no detonation. 'Level on plain hits' isn't a levelling plan.",
+    "About 4,500 Life with no Armour means one slam kills me. 'Roughly 45–55% evade' is a coin flip."
+   ],
+   "suggestions": [
+    "Find a primer that walks, a Poison and Impale attack that can be used while moving, and make Blade Vortex the main damage. Then the build might pass the bar.",
+    "Put the on-screen cue in plain words with a fallback, for example 'press Vortex every third Viper stab' if the Impale counter can't be seen.",
+    "Add Armour or a named Physical-reduction layer before pinnacle bosses. Even a hybrid body would help."
+   ],
+   "factcheck": [
+    {
+     "claim": "Line 1827: 20% of stored damage; line 555: 100%",
+     "verdict": "ok",
+     "note": "I read both lines in Version_1.0.0.txt. Line 1827 is the 20% version with Festering Wounds."
+    }
+   ],
+   "comment": "In PoE1 you hit things and they died. Here I'm loading Impales like it's a gun in a period drama, and standing still to do it. It's a clever ledger, but it's not my evening."
+  },
+  {
+   "build": "009-attack-savant",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "'Three spears in the dirt, count them, pop on the third' is the clearest bank in the round. I can see it on screen without a meter.",
+    "The movement maths uses real lines. Line 972 lists both Storm Lance and Explosive Spear at 50%, and line 696 gives Running Assault's 40% less. That's 30%, a pass, and I checked both lines.",
+    "It works with rare gear only and two buttons, and the timeline sums up properly.",
+    "The levelling stand-in is good: Combat Frenzy's self-detonation from Act 2 means I'm not stuck waiting for the payoff."
+   ],
+   "criticisms": [
+    "The whole payoff rests on an inference. Nothing I can read says Explosive Spear detonates Storm Lance; the build only has a tag. If that test fails, the 1,593% Detonation share vanishes and the floor drops to roughly 1,800 DPS.",
+    "30% is exactly on the line. Any extra penalty source tips it over the bar.",
+    "Overabundance I is socketed as 'memory rank, may raise the limit'. That's a guess in a socket, and the floor doesn't count it.",
+    "Combat Frenzy needs Electrocute. I don't know what in this build actually Electrocutes a boss, so the 'free fourth detonation' is a mystery to me.",
+    "The defences are thin: 5,000 Life, 0 Armour, and no ailment protection named."
+   ],
+   "suggestions": [
+    "Make 'does Explosive Spear pop the lodged lances?' the first five minutes of day one, and print the fallback floor next to the headline number.",
+    "Swap Overabundance I for a support whose value you've read, such as a priced damage multiplier on Storm Lance.",
+    "Name an Electrocute source for Combat Frenzy, or drop it and spend the 30 Spirit on something defensive."
+   ],
+   "factcheck": [
+    {
+     "claim": "Storm Lance and Explosive Spear are at 50% movement penalty (line 972); Running Assault gives 40% less (line 696)",
+     "verdict": "ok",
+     "note": "Read both lines. Explosive Spear is named on line 972."
+    }
+   ],
+   "comment": "This feels like old-school mine-laying, and I get it after one read. If the spear really pops the garden, I'm in. If not, it's a wet firework."
+  },
+  {
+   "build": "009-bosser",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "One button. Hold Storm Lance and walk. That's the most controller-friendly build in the round.",
+    "It's honest that the floor is about 4,800 DPS and calls itself 'a mapper with a nice gimmick' until the tests pass.",
+    "The Spirit line is clean: Combat Frenzy with no supports."
+   ],
+   "criticisms": [
+    "Lightning Spear sits in the socket list 'not pressed, test only'. That's a draft fragment. It confused me, because the levelling plan uses it as the damage.",
+    "The exciting part, the Frenzy fuse, depends on Storm Lance Electrocuting a pinnacle boss. Nothing shows that it does, so the pitch is an upside line.",
+    "Two of three ascendancy nodes are memory-rank placeholders. I'd be spending points on names that might not exist.",
+    "Execute II's value is unread and Prolonged Duration I isn't priced, so two of three sockets earn nothing on the sheet.",
+    "There's no Armour and about 4,500 Life, the same glass as the others."
+   ],
+   "suggestions": [
+    "Remove Lightning Spear from the socket list and put it in the levelling line only.",
+    "Add a real Electrocute source as a support on Storm Lance, then price the fuse.",
+    "Give the ascendancy picks after Running Assault as 'TBD at launch' rather than names from memory."
+   ],
+   "factcheck": [
+    {
+     "claim": "Storm Lance has a 50% movement penalty in 1.0 (line 972)",
+     "verdict": "ok",
+     "note": "Confirmed in the cached notes."
+    }
+   ],
+   "comment": "One button, walk around, things go zap. That's my kind of evening. But the bang that makes it exciting might never go off."
+  },
+  {
+   "build": "009-defence-auditor",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 4,
+   "plaudits": [
+    "The best defence ledger of the round: a 5,900 Physical and 21,600 Elemental ceiling, and a priced dodge cost.",
+    "It read line 851 and built around it rather than hoping.",
+    "There's a default (detonate on sight) and a named swap trigger. That's exactly what a newcomer needs."
+   ],
+   "criticisms": [
+    "FAILS the walking bar. Gas Grenade and Explosive Shot are both at −70% while performing, and the build admits no 1.0 source cuts that. Capped at 4.",
+    "All three Gas Grenade supports are unread upside, which the build calls breaking L9 on purpose. I'd be socketing three question marks.",
+    "Adhesive Grenades II rewards grenades sitting still, while the pitch is a walking minefield. Those two ideas pull against each other.",
+    "The note on Fan The Flames ('off-limits for the player's own build ideas') reads like an internal memo. I didn't understand why it's there.",
+    "The ascendancy is entirely memory rank: Sorcery Ward and Witchbane both count as 0."
+   ],
+   "suggestions": [
+    "Move to Pathfinder for Running Assault (−70% × 0.6 = 42%), plus Mobility on one skill, to try to reach the bar.",
+    "Replace unread supports with ones you've read, such as Concentrated Area, or leave sockets marked 'TBD' rather than pretending.",
+    "Delete the Fan The Flames remark and say plainly what it does here."
+   ],
+   "factcheck": [],
+   "comment": "Best armour sums in the room, but I'm crawling along at −70% every time I lob a grenade. That's not walking, that's wading."
+  },
+  {
+   "build": "009-guide-writer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "'Carpet, then detonate' is the easiest loop to picture: the clip counter is the bank, and you tap once to pop it.",
+    "There are no uniques ever, the levelling starts in Act 1, and the upgrade order is one sentence. This is the guide I'd actually follow.",
+    "Line 893 checks out: 632% at gem 20, 30% more from a Detonator, and Tier 11.",
+    "The flask rule and the dodge cost are spelled out."
+   ],
+   "criticisms": [
+    "The movement pass is conditional on four 0.5-tree notables. Without them Explosive Shot is at 42%, which fails the bar, and Stormblast's own penalty and attack speed were never read, just assumed at 70%.",
+    "The fallback (Galvanic Rounds arcs) is a third skill I don't know how to fit into two buttons.",
+    "Reload, five shots, then a detonate is fine for clearing packs. On a moving boss, 'assume 7 of 15 bolts land' is the whole floor, and it's a guess.",
+    "4,500 Life with Evasion only. 'Dodge-roll costs nothing' is generous when a missed roll means death."
+   ],
+   "suggestions": [
+    "Read Stormblast Bolts' movement penalty first. If it's 70%, Mobility has to go on Explosive Shot instead, and the plan changes.",
+    "Once a 1.0 tree is imported, confirm Spray and Pray and the penalty notables before selling the pass.",
+    "Name a Physical layer, such as an Armour/Evasion hybrid body, for the slam weak spot."
+   ],
+   "factcheck": [
+    {
+     "claim": "Stormblast explosions 267–632% and 30% more from a Detonator, now Tier 11 (line 893)",
+     "verdict": "ok",
+     "note": "Read line 893 in the cached notes."
+    }
+   ],
+   "comment": "Reminds me of the old mine builds, but I can follow it, which is a first. I'd love it if the penalty numbers turn out real, not borrowed from the 0.5 tree."
+  },
+  {
+   "build": "009-resource-alchemist",
+   "scores": {
+    "fun": 2,
+    "power": 1,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 4,
+   "plaudits": [
+    "One button and a clean 30% movement pass from read lines (972 and 696).",
+    "It uses crit chance per second worked out properly, 1 − 0.875^1.17, so it learned last round's lesson.",
+    "The takeaways for the player's own build are the most useful part. Uhtred's Omen on Transmutation and Armour Explosion on Repulsion are things I'd actually try."
+   ],
+   "criticisms": [
+    "About 1,800 boss DPS is too low to be fun. The build says itself that the real dividend is the takeaways, not the build.",
+    "A 14.5% chance of one crit a second feeding a 60-Energy meter means Living Bomb almost never shows up on a boss. The headline mechanic is close to idle.",
+    "Cast on Critical costs 100 Spirit to hold one occasional bomb. That's a lot of Spirit for a seed I might see once a minute.",
+    "The Fire Infusions overflow with nothing to spend them. Leaving a resource on the floor bugs me.",
+    "No Armour, 0% Chaos resistance, and the leech is priced at 0."
+   ],
+   "suggestions": [
+    "Either drive crit hard with a high-crit spear and crit keywords, and show the bomb rate, or drop Cast on Critical and press Living Bomb as button 2 on the boss.",
+    "Spend the Infusions with a skill or support that consumes Fire Infusion, or say plainly that it's a clear-only bonus.",
+    "Raise Chaos resistance before endgame."
+   ],
+   "factcheck": [],
+   "comment": "A bank account that pays interest once a fortnight. I'd steal the tips for my main and leave the spear in the stash."
+  }
+ ],
+ "run": {
+  "secs": 59,
+  "lookups": 1,
+  "cost": 0.6919517,
+  "agent": "claude"
+ }
+}

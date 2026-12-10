@@ -1,0 +1,475 @@
+{
+ "nodes": [
+  {
+   "id": "storm-lance",
+   "label": "Storm Lance",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "The only damage button: thrown spear, 85–187% at gem 20, usable while moving",
+   "detail": [
+    "Attack at 60% of base attack speed",
+    "About 1.21 throws/s with a 1.55 APS spear and +30% attack speed",
+    "46 Mana per throw, about 56 Mana/s"
+   ],
+   "supports": [
+    "Elemental Penetration",
+    "Prolonged Duration I",
+    "Execute II"
+   ]
+  },
+  {
+   "id": "rare-spear",
+   "label": "Rare spear",
+   "type": "gear",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Every figure is a % of this weapon's hit; the sheet assumes a 300-average hit",
+   "detail": [
+    "The Savant assumes 180 for the same skill",
+    "At 180 the floor is about 2,860 DPS, not 4,760"
+   ]
+  },
+  {
+   "id": "running-assault",
+   "label": "Running Assault",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "40% less movement penalty: 50% × 0.6 = 30% while throwing",
+   "detail": [
+    "1.0 line 696 (Pathfinder), released",
+    "Storm Lance penalty is 50% (line 972)"
+   ]
+  },
+  {
+   "id": "lodged-rods",
+   "label": "Lodged spears",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Up to 3 rods, each firing a 91% Lightning bolt every 0.8 s for 6 s",
+   "detail": [
+    "Chains 4–6",
+    "3 rods × 1.25/s × 91% = 341% of weapon hit/s",
+    "Re-throws replace a rod about every 2.5 s, so the 6 s duration never binds"
+   ]
+  },
+  {
+   "id": "electrocute-missing",
+   "label": "Electrocute source",
+   "type": "support",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: nothing Electrocutes or Pins, so Combat Frenzy never fires",
+   "detail": [
+    "The Electrocute support's text: 'Lightning Damage from Supported Skills can inflict Electrocute'",
+    "Storm Lance is 100% Lightning, so it cannot build Pin"
+   ]
+  },
+  {
+   "id": "combat-frenzy",
+   "label": "Combat Frenzy",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "30 Spirit: a Frenzy Charge on Freeze, Electrocute or Pin, every 6.1 s at best",
+   "detail": [
+    "No supports, so the cost stays 30 Spirit",
+    "Quality gives a chance of an extra charge, not a shorter cooldown"
+   ],
+   "supports": []
+  },
+  {
+   "id": "frenzy-charge",
+   "label": "Frenzy Charge",
+   "type": "resource",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Consumed by the next throw, which turns it into the fuse",
+   "detail": [
+    "Only source is Combat Frenzy"
+   ]
+  },
+  {
+   "id": "frenzy-fuse",
+   "label": "Frenzy lance",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "A bolt every 0.2 s for 1.5 s at 102%, then it detonates by itself",
+   "detail": [
+    "Line 982, released",
+    "7.5 bolts × 102% per cycle"
+   ]
+  },
+  {
+   "id": "detonation",
+   "label": "Detonation",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "16 bolts at 531% within 3 m; the upside is about 6,900 to 9,500 DPS",
+   "detail": [
+    "Line 982, up from 405%",
+    "Floor counts 1 bolt per boss; 4 bolts would add 312%/s",
+    "Upside, gated on the Electrocute test"
+   ]
+  },
+  {
+   "id": "shocked-ground",
+   "label": "Shocked Ground",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "8 s from each detonation; increased damage taken, unpriced",
+   "detail": [
+    "The boss must stand on it",
+    "Prolonged Duration I lengthens it"
+   ]
+  },
+  {
+   "id": "floor-dps",
+   "label": "Floor DPS",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "567% of weapon hit/s ≈ 4,760 DPS (300 spear, ×2.8 assumed)",
+   "detail": [
+    "Throw 226%/s + lodged bolts 341%/s",
+    "Weak for pinnacle bosses, by the author's own admission"
+   ]
+  },
+  {
+   "id": "lightning-spear",
+   "label": "Lightning Spear",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Never pressed: a test of whether it detonates plain rods",
+   "detail": [
+    "No Detonator tag on its cached page",
+    "Levelling damage from level 6"
+   ],
+   "supports": []
+  },
+  {
+   "id": "evasion-life",
+   "label": "Evasion and Life",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "About 4,500 Life, 15,000 Evasion, 0 Armour, 75% resistances",
+   "detail": [
+    "Largest Physical hit survived: about 4,500",
+    "Largest Elemental hit survived: about 18,000",
+    "No ailment protection named"
+   ]
+  },
+  {
+   "id": "memory-nodes",
+   "label": "Traveller's Wisdom / Sustained Flow",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Memory-rank flask notables, not verified in 1.0",
+   "detail": [
+    "May not be Pathfinder names in 1.0",
+    "Sustainable Practices (line 697, released) is skipped"
+   ]
+  },
+  {
+   "id": "flasks",
+   "label": "Life and Mana Flasks",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Life recovery while walking; Mana for about 56 Mana/s of throws",
+   "detail": [
+    "Life Flask: instant-recovery prefix"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "rare-spear",
+   "to": "storm-lance",
+   "kind": "scales",
+   "label": "% of weapon hit"
+  },
+  {
+   "from": "running-assault",
+   "to": "storm-lance",
+   "kind": "enables",
+   "label": "30% penalty"
+  },
+  {
+   "from": "storm-lance",
+   "to": "lodged-rods",
+   "kind": "triggers",
+   "label": "lodges spear"
+  },
+  {
+   "from": "lodged-rods",
+   "to": "floor-dps",
+   "kind": "scales",
+   "label": "341%/s"
+  },
+  {
+   "from": "storm-lance",
+   "to": "floor-dps",
+   "kind": "scales",
+   "label": "226%/s"
+  },
+  {
+   "from": "electrocute-missing",
+   "to": "combat-frenzy",
+   "kind": "requires",
+   "label": "Electrocute primer"
+  },
+  {
+   "from": "storm-lance",
+   "to": "electrocute-missing",
+   "kind": "requires",
+   "label": "needs support"
+  },
+  {
+   "from": "combat-frenzy",
+   "to": "frenzy-charge",
+   "kind": "triggers",
+   "label": "every 6.1 s"
+  },
+  {
+   "from": "frenzy-charge",
+   "to": "frenzy-fuse",
+   "kind": "converts",
+   "label": "next throw"
+  },
+  {
+   "from": "storm-lance",
+   "to": "frenzy-fuse",
+   "kind": "enables",
+   "label": "the throw"
+  },
+  {
+   "from": "frenzy-fuse",
+   "to": "detonation",
+   "kind": "triggers",
+   "label": "after 1.5 s"
+  },
+  {
+   "from": "detonation",
+   "to": "shocked-ground",
+   "kind": "triggers",
+   "label": "8 s"
+  },
+  {
+   "from": "shocked-ground",
+   "to": "floor-dps",
+   "kind": "scales",
+   "label": "damage taken, unpriced"
+  },
+  {
+   "from": "lightning-spear",
+   "to": "lodged-rods",
+   "kind": "triggers",
+   "label": "detonate? untested"
+  },
+  {
+   "from": "memory-nodes",
+   "to": "flasks",
+   "kind": "scales",
+   "label": "flask effect"
+  },
+  {
+   "from": "flasks",
+   "to": "evasion-life",
+   "kind": "sustains",
+   "label": "recovery"
+  },
+  {
+   "from": "flasks",
+   "to": "storm-lance",
+   "kind": "sustains",
+   "label": "Mana"
+  }
+ ],
+ "groups": [
+  {
+   "id": "rod-floor",
+   "label": "The rod floor",
+   "note": "",
+   "nodes": [
+    "rare-spear",
+    "running-assault",
+    "storm-lance",
+    "lodged-rods",
+    "floor-dps"
+   ]
+  },
+  {
+   "id": "frenzy-fuse-group",
+   "label": "The Frenzy fuse",
+   "note": "",
+   "nodes": [
+    "electrocute-missing",
+    "combat-frenzy",
+    "frenzy-charge",
+    "frenzy-fuse",
+    "detonation",
+    "shocked-ground"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defences",
+   "note": "",
+   "nodes": [
+    "evasion-life",
+    "memory-nodes",
+    "flasks"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Fuse has no primer",
+   "detail": "Combat Frenzy needs Freeze, Electrocute or Pin, and plain Lightning cannot Electrocute without the Electrocute support, so the headline detonation may never fire. Nearly every critic raised it, and the Trigger Architect marked 'Frenzy from Storm Lance' wrong.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Trigger Architect",
+    "The Attack Savant",
+    "The Defence Auditor",
+    "The Hardcore Survivalist",
+    "The Ailment Scholar",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "electrocute-missing",
+    "combat-frenzy",
+    "detonation"
+   ]
+  },
+  {
+   "title": "Frenzy every 6.1 s, not 5.1",
+   "detail": "Combat Frenzy's quality gives a chance of an extra charge, not a shorter cooldown, so the fuse comes every 6.1 s at best. The Resource Alchemist found this in the cached 0.3.0 row.",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "combat-frenzy",
+    "frenzy-charge"
+   ]
+  },
+  {
+   "title": "Floor is mostly the weapon",
+   "detail": "The 4,760 DPS rests on an assumed 300-average spear and ×2.8; on the Savant's 180 spear it is about 2,860. The Defence Auditor, Pinnacle Racer and Ailment Scholar all normalised it.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Defence Auditor",
+    "The Pinnacle Racer",
+    "The Ailment Scholar"
+   ],
+   "nodes": [
+    "rare-spear",
+    "floor-dps"
+   ]
+  },
+  {
+   "title": "Two dead sockets",
+   "detail": "Rods are replaced about every 2.5 s against the limit of 3, so Prolonged Duration I adds nothing, and Execute II's value is unread. Raised by the Ailment Scholar, Crit Engineer and League-Start Guide Writer, among others.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Crit Engineer",
+    "The League-Start Guide Writer",
+    "The Pinnacle Racer"
+   ],
+   "nodes": [
+    "storm-lance",
+    "lodged-rods"
+   ]
+  },
+  {
+   "title": "Lightning Spear does nothing",
+   "detail": "It is listed as a skill but never pressed, kept only for a test that its page (no Detonator tag) suggests will fail. Almost every critic called it a draft fragment under L11.",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "The Trigger Architect",
+    "The Diablo Convert",
+    "The Returning Casual",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "lightning-spear"
+   ]
+  },
+  {
+   "title": "Glass, with guessed nodes",
+   "detail": "4,500 Life and 0 Armour, so a 4.5k slam kills, with no named ailment answer. Two of the three ascendancy picks are memory rank, and the released Sustainable Practices is skipped, as the Hardcore Survivalist and Defence Auditor noted.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Hardcore Survivalist",
+    "The Defence Auditor",
+    "The Diablo Convert"
+   ],
+   "nodes": [
+    "evasion-life",
+    "memory-nodes"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "One button, exactly 30%",
+   "detail": "Every critic praised the cleanest bar pass of the round: one held damage button, with 50% × 0.6 from released lines 972 and 696. Fresh Exile and the Diablo Convert called it the build they would play first.",
+   "value": "high",
+   "by": [
+    "The Attack Savant",
+    "The Crit Engineer",
+    "Fresh Exile",
+    "The Diablo Convert"
+   ],
+   "nodes": [
+    "storm-lance",
+    "running-assault"
+   ]
+  },
+  {
+   "title": "Honest, test-gated floor",
+   "detail": "The floor counts only the throw and the three rods, while the Frenzy cycle and multi-bolt detonation sit in the upside under L18 and L20. The Ailment Scholar called it honest scholarship, and the Defence Auditor said honest sheets get trusted.",
+   "value": "high",
+   "by": [
+    "The Ailment Scholar",
+    "The Defence Auditor",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "floor-dps",
+    "lodged-rods",
+    "detonation"
+   ]
+  },
+  {
+   "title": "Self-firing detonation",
+   "detail": "The Attack Savant and Trigger Architect liked the 531% detonation that sets itself off with no extra press. The Resource Alchemist rated the Brutality III and Elemental Penetration takeaways the best in the round.",
+   "value": "medium",
+   "by": [
+    "The Attack Savant",
+    "The Trigger Architect",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "frenzy-fuse",
+    "detonation"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "id": "009-guide-writer",
+ "round": 9,
+ "persona": "guide-writer",
+ "personaName": "The League-Start Guide Writer",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "Minefield Messenger: the No-Unique Stormblast Pathfinder",
+  "pitch": "You walk a boss through a carpet of lodged Stormblast Bolts, then one Explosive Shot sets off the whole field, and each bolt explodes for 632% with 30% more because a Detonator set it off (1.0 line 893). It is a crossbow mine-layer that needs no uniques, so it levels on any rare crossbow and gets stronger with every bolt you add to the field.",
+  "class": "Ranger",
+  "ascendancy": "Pathfinder: Running Assault, then Sustainable Practices. The other two picks are memory-rank and not priced.",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Running Assault",
+    "why": "40% less Movement Speed Penalty from using Skills while moving (1.0 line 696, up from 30%). It is what lets both buttons pass the on-the-move bar."
+   },
+   {
+    "order": 2,
+    "node": "Sustainable Practices",
+    "why": "60% of Evasion Rating also grants Elemental Damage Reduction (1.0 line 697). Evasion from the gear also covers elemental slams."
+   }
+  ],
+  "engine": "Stormblast Bolts (Crossbow Ammunition, UsableWhileMoving, cached page) loads 5 shots per clip. Each shot fires 3 bolts that land around the target. Each bolt hits for 72% (gem 20) on landing and then lodges in the ground for 10 s (0.3.0 row on the cached page), up to 30 active bolts. A lodged bolt explodes when a Detonator hits it, for 267–632% attack damage at gem 9–20 and 30% more because a Detonator set it off (1.0 line 893, released). Explosive Shot is the Detonator (cached page tags: Detonator). Its flaming bolt explodes in a 2.6–3 m radius and sets off every lodged bolt in that area. Each mine is a 1.6 m explosion. FLOOR SHEET, one timeline, boss only. Assumptions are marked (A): average rare crossbow physical damage W = 160 (A), 1.6 attacks per second (A), +100% generic increased damage from the tree (A, ×2.0), Stormblast attack speed 100% of base (A, not read), 0.8 s reload (A). Per hit: bolt impact 0.72 × 160 × 2.0 = 230. Mine explosion 6.32 × 160 × 1.30 × 2.0 = 2,629, then × 1.05 Fresh Clip (line 1214: 1% more per bolt reloaded in the past 8 s, 5 bolts) = 2,761. Explosive Shot 4.05 × 160 × 2.0 = 1,296; that is the projectile's 405%, because the explosion's own % was not read. Cycle: reload Stormblast 0.8 s, then 5 shots at 1.6/s take 3.125 s. Explosive Shot holds 2 bolts (+1 per clip) with 30% less reload, so its reload averages 0.8 ÷ 0.7 ÷ 2 = 0.57 s per cycle. One Explosive Shot at 70% of base speed takes 1 ÷ 1.12 = 0.893 s. Total cycle 0.8 + 3.125 + 0.57 + 0.893 = 5.39 s. Hits on a large boss, assuming only 7 of the 15 bolts land within 1.6 m (A, spread not read): impacts 7 × 230 = 1,610, mines 7 × 2,761 = 19,327, Explosive Shot 1,296. Total 22,233 per cycle ÷ 5.39 s = about 4,100 DPS FLOOR. On packs every bolt is in range, so clear runs at about 15 mines per cycle. UPSIDE (test-gated, not in the floor): 12 of 15 bolts landing gives ×1.6 on the mine term. Spray and Pray (0.5 tree) adds 50% increased Attack Damage while moving to the pool, which is ×1.25. Double Barrel I adds a 6th shot per clip, 18 bolts. Stacking two clips (30 bolts) before one detonation halves the Explosive Shot overhead. Together that is about 9–10k.",
+  "skills": [
+   {
+    "name": "Stormblast Bolts",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Mobility",
+     "Fresh Clip",
+     "Double Barrel I"
+    ],
+    "why": "This lays the mines and owns the explosions, so its supports scale them. Mobility gives 25% less movement penalty (cached page), Fresh Clip ×1.05 (line 1214). Double Barrel I adds one shot per clip, worth 3 more mines. Its reload cost has not been read, so it is priced at 0 in the floor: test it on day one and swap it for Concentrated Area if the reload loss beats 20%."
+   },
+   {
+    "name": "Explosive Shot",
+    "role": "trigger",
+    "set": 1,
+    "supports": [],
+    "why": "The Detonator: one shot sets off every lodged bolt in 2.6–3 m for the ×1.30 Detonator bonus. Mobility cannot be socketed twice (L1), so this skill's movement pass rests on the tree (see playerBar). It gets no damage supports: the floor gets almost nothing from its own hit."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare crossbow: high physical damage per hit, +levels to Projectile skills, increased attack speed",
+    "why": "Every mine is 632% of this weapon. Physical damage per hit is the whole upgrade order.",
+    "required": true
+   },
+   {
+    "slot": "body",
+    "name": "Rare Evasion body armour: +Life, high Evasion",
+    "why": "Evasion is also Elemental Damage Reduction through Sustainable Practices.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: +Life, +1 to Level of all Projectile Skills (if it rolls), resistances",
+    "why": "Gem levels raise the 632% and the bolt count from quality.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: Life gained per Enemy Hit, resistances",
+    "why": "Each Explosive Shot hits up to 16 things at once, which is real Life recovery (affix memory-rank).",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Main recovery between cycles.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm",
+    "why": "Freeze breaks the cycle mid-clip (memory-rank name).",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "reduced Movement Speed Penalty from using Skills while moving",
+    "why": "Explosive Shot needs at least 28.6% reduced to reach 30% with Running Assault alone.",
+    "nodes": [
+     "Spray and Pray",
+     "Run and Gun",
+     "Freedom of Movement",
+     "Unhindered"
+    ]
+   },
+   {
+    "keyword": "increased Attack Damage while moving",
+    "why": "Spray and Pray's 50% counts on every mine, because you are always walking.",
+    "nodes": [
+     "Spray and Pray"
+    ]
+   },
+   {
+    "keyword": "increased Evasion Rating",
+    "why": "Doubles as Elemental Damage Reduction.",
+    "nodes": [
+     "Afterimage",
+     "Freedom of Movement"
+    ]
+   },
+   {
+    "keyword": "Crossbow / Projectile / Area damage",
+    "why": "This is the generic +100% the floor assumes.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Pool: about 4,500 Life at level 90 (assumed, rares). No Energy Shield.",
+   "Elemental: 75% resistances, plus Sustainable Practices turning 60% of about 12,000 Evasion into about 7,200 Elemental Damage Reduction rating (line 697). Largest raw elemental hit is about 4,500 ÷ (0.25 × 0.93) ≈ 19,000 (the DR comes from the armour-style formula, memory-rank).",
+   "Physical: Evasion chance only. Largest raw Physical hit survived is about 4,500. That is the weak spot: dodge-roll every telegraphed slam. It costs nothing, because the bolts stay lodged for 10 s and no channel breaks.",
+   "Recovery: Life Flask, plus Life gained per Enemy Hit on a ring. Explosive Shot hits each enemy in the field once per cycle.",
+   "Ailments: Thawing Charm against Freeze. The rest is open: the first gap to fill with a rare's mods."
+  ],
+  "progression": {
+   "levelling": "Act 1: any crossbow, Explosive Shot from the first gem, which kills packs by itself. Stormblast Bolts goes in as soon as it unlocks (Tier 9 before, Tier 11 in 1.0, line 893). From then on the loop is the whole build: carpet, then detonate. Running Assault at the first Trial.",
+   "earlyMaps": "Sustainable Practices. Mobility and Fresh Clip on Stormblast. Path to Spray and Pray and Run and Gun. Upgrade order: crossbow physical damage, then Life, then resistances, then Evasion.",
+   "endgame": "Double Barrel I tested. Freedom of Movement and Unhindered, so Explosive Shot drops under 30%. Stack two clips (30 bolts) before each detonation on bosses that stand still. A crossbow with +Projectile levels. No unique is ever required."
+  },
+  "playstyle": "Walk in a circle round the boss holding Stormblast Bolts, so every shot drops three glowing bolts on the ground beneath them. Once the clip is spent (5 shots, the clip counter on the skill bar), tap Explosive Shot at the boss's feet and the carpet goes up in one chain of blasts. Reload and repeat. Flask rule: Life Flask under 50%, Thawing Charm is automatic.",
+  "budget": "low",
+  "difficulty": 2,
+  "risks": [
+   "Stormblast Bolts' own movement penalty and attack speed were not read. I assumed 70% and 100% like Explosive Shot (cached: −70%).",
+   "The movement pass needs 0.5-tree notables (Spray and Pray, Run and Gun, Freedom of Movement, Unhindered) until a 1.0 tree is imported, so it is a conditional pass.",
+   "Bolt spread round the target is not read. The floor assumes 7 of 15 land within 1.6 m of a boss.",
+   "Whether Fresh Clip's 'bolts reloaded' counts 5 shots or 15 bolts is unclear. I used 5 (×1.05).",
+   "Explosive Shot's explosion % was not read. Its hit is priced at the projectile's 405%."
+  ],
+  "evidence": [
+   {
+    "claim": "Stormblast explosions deal 267–632% at gem 9–20 and 30% more when detonated by a Detonator; arcing shots can detonate",
+    "source": "Version_1.0.0.txt line 893",
+    "rank": "released"
+   },
+   {
+    "claim": "Stormblast Bolts: 5 shots per clip, 3 bolts per shot, 30 active max, 1.6 m explosion, impact 37–72%, UsableWhileMoving",
+    "source": "poe2db cached page Stormblast_Bolts.txt",
+    "rank": "released"
+   },
+   {
+    "claim": "Explosive Shot is a Detonator: 213–405% of base, 70% of base attack speed, 30% less reload, +1 bolt per clip, −70% movement while performing, explosion 2.6–3 m",
+    "source": "node tools/poe2db.mjs page \"Explosive Shot\"",
+    "rank": "released"
+   },
+   {
+    "claim": "Running Assault: 40% less Movement Speed Penalty from using Skills while moving",
+    "source": "Version_1.0.0.txt line 696 (Pathfinder section)",
+    "rank": "released"
+   },
+   {
+    "claim": "Sustainable Practices: 60% of Evasion also grants Elemental Damage Reduction",
+    "source": "Version_1.0.0.txt line 697",
+    "rank": "released"
+   },
+   {
+    "claim": "Mobility: 25% less Movement Speed penalty while using supported skills",
+    "source": "poe2db page Mobility",
+    "rank": "released"
+   },
+   {
+    "claim": "Fresh Clip: 1% more damage per bolt reloaded in the past 8 s; Rapid Clip 2% per bolt in 4 s",
+    "source": "Version_1.0.0.txt lines 1214–1215",
+    "rank": "released"
+   },
+   {
+    "claim": "Spray and Pray, Run and Gun, Freedom of Movement and Unhindered give 5–6% reduced movement penalty",
+    "source": "node tools/tree-search.mjs (0.5 live tree)",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "L3: one-timeline floor of 4,100 DPS, with the cycle summed from its parts (0.8 + 3.125 + 0.57 + 0.893 = 5.39 s).",
+   "L2: every gem searched in the notes. Fresh Clip II is now Rapid Clip, and I picked Fresh Clip because the 8 s window covers my 5.4 s cycle and the 4 s one does not.",
+   "L1: Mobility only once. Explosive Shot passes the bar through the tree instead.",
+   "L10: increased damage kept in one pool (×2.0). Spray and Pray's 50% would make it 2.5, which is ×1.25, not ×1.5.",
+   "L18: Spray and Pray, Double Barrel, bolt-landing upside and the 2-clip stack are all outside the floor.",
+   "L21: line 680 (Tempest Bell 5 hits) is Gemling-only, which is why I dropped Tempest Bell. Line 696 is checked as Pathfinder.",
+   "L23: conditional pass with the penalty given without notables (Explosive Shot 42%) and the fallback named.",
+   "L5/L24: no channel, so the dodge cost is zero. The defence ledger has the Physical weak spot as a number.",
+   "L9: Double Barrel I is priced at 0 and test-gated, with the swap named.",
+   "L13: partly broken: Stormblast's mana cost was not read, so mana sustain is a day-one check (Life Flask and regen only)."
+  ],
+  "playerBar": {
+   "onTheMove": "Both buttons are 'can perform skill while moving' at −70% base. Stormblast: 70 × 0.75 (Mobility) × 0.60 (Running Assault) × 0.67 (33% reduced from 4 notables and 2 small 6% nodes, 0.5 tree) = 21%. Explosive Shot (no Mobility): 70 × 0.60 × 0.67 = 28.1%. Without the tree it is 42%, so this is a CONDITIONAL PASS. Fallback: detonate with Galvanic Rounds arcs (line 893), which loses the ×1.3, about −23% on the floor.",
+   "buttons": [
+    "Stormblast Bolts",
+    "Explosive Shot"
+   ],
+   "newToPlayer": "Bank-then-detonate. You lay a field of bolts that sits on the ground for 10 s and cash it all with one Detonator shot. None of your builds stores damage on the ground for a later trigger; every payoff of yours fires the moment it is earned. It is also a ranged crossbow Pathfinder, with no Remnants, Ignite or curses in the engine."
+  },
+  "takeaways": [
+   {
+    "title": "Elemental Discharge now scales with Spell Damage and the host gem's level, not Intelligence",
+    "slot": "Discharge's host socket, plus the amulet",
+    "scales": "every Elemental Discharge hit",
+    "source": "1.0 line 1193 (Spell Damage scaling by the level of the supported gem); line 1493 (T1 increased Spell Damage on amulets is now 39–45%, up from 27–30%)",
+    "detail": "Move Discharge onto your highest-level gem. An amulet's 39–45% Spell Damage now adds to every Discharge, and any Intelligence you stacked for Discharge now adds nothing to it.",
+    "test": "On day one, read Discharge's tooltip, swap in a Spell Damage amulet, then move Discharge to a gem one level higher. The number should rise both times."
+   },
+   {
+    "title": "Spray and Pray adds 50% increased Attack Damage to every Repulsion Wave",
+    "slot": "passive tree notable",
+    "scales": "Repulsion Wave (a Physical Attack) and Flame Breath's Hits",
+    "source": "tree-search, 0.5 tree: '50% increased Attack Damage while moving / 5% reduced Movement Speed Penalty'; Flame Breath's 30% penalty, line 957",
+    "detail": "You are always walking while you breathe, so it is always on. It also cuts Flame Breath's 30% penalty to 28.5%. The accuracy loss does not matter, because Repulsion is not weapon-based.",
+    "test": "Check that the notable is in the 1.0 tree once imported (tree-search --era one), then compare a Repulsion Wave's damage standing against walking."
+   },
+   {
+    "title": "Repulsion's Ward cost is about 66% lower, so Ward no longer limits waves",
+    "slot": "Repulsion (Blasphemy), Runic Ward",
+    "scales": "how many waves you can afford",
+    "source": "1.0 line 1008: Runic Ward cost reduced by about 66%, now charged per explosion; duration 8–9 s",
+    "detail": "Waves now cost about a third as much Ward, so the 0.5 s, 5-use cooldown is the only limit. If Ward ran dry before, you can fire about 3× as many waves on the same Ward. Spend the spare Ward budget on damage gear.",
+    "test": "Run 30 s on a lone boss and watch the Ward bar. If it never drops below half, the Ward-sustain parts can come out."
+   },
+   {
+    "title": "Impending Doom sets off a Doom Blast from every Repulsion-cursed kill",
+    "slot": "Blasphemy's support socket",
+    "scales": "pack clear (a chain of detonations); worth 0 on a lone boss",
+    "source": "1.0 line 1232: Doom Blast is now triggered when targets Cursed by Supported Skills are killed",
+    "detail": "Every pack mob dies cursed, so each kill blasts its neighbours. Take it only if a Blasphemy socket is spare, because it adds nothing on bosses.",
+    "test": "Kill a cursed white pack and count the Doom Blasts. If there are none, Blasphemy's curse does not count as 'Supported Skills': take it out."
+   }
+  ],
+  "inCharacter": "Right, let's take this one step at a time: one crossbow, two buttons, and not a single unique anywhere on the plan. You lay the bolts while you walk, you tap the Detonator, and everything you laid goes off at once. When you want more damage, the upgrade is always the same: more physical damage on the crossbow, then one more bolt in the field."
+ },
+ "run": {
+  "secs": 238,
+  "lookups": 12,
+  "cost": 1.1536247,
+  "agent": "claude"
+ }
+}

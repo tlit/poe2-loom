@@ -1,0 +1,227 @@
+{
+ "round": 11,
+ "persona": "fresh",
+ "personaName": "Fresh Exile",
+ "kind": "noob",
+ "reviews": [
+  {
+   "build": "011-crit-engineer",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "Still one button, still walking. I hold the breath and the blue orbs make it hit harder. Even I can play that.",
+    "Gem quality for one more second of breath, worth ×1.25, is the kind of free upgrade I like: no new gear and no new button.",
+    "It's honest. It drops its own Rage claim from last round and says plainly that the floor is 3,926 and the ×1.5 is 5,889 only if the charges show up.",
+    "The pass mark (at least 5 of 10 breaths Empowered, otherwise take the boots off) is a test I can actually do."
+   ],
+   "criticisms": [
+    "This is almost the same build as the trigger-architect's: Powertread, Empower, Stormfire. I couldn't tell which one to pick. They differ by one support (Shock against Rapid Attacks II) and a quality line.",
+    "I don't get how the boss gets Shocked at all. You took out Steadfast II for Stormfire, but nothing adds Shock chance, so what makes the Lightning actually Shock? The trigger-architect adds a Shock support for this and you don't.",
+    "'Rage cost is ignored for 4 s' plus 'cannot gain Rage' took me three reads to understand as 'the breath lasts 4 seconds'. Please just say that.",
+    "Powertread takes about 70% resistance out of my boots and I have to buy two triple-res rings to get it back. That's a lot of shopping for a 'maybe ×1.5'.",
+    "You dropped Steadfast II, so what stops a boss slam from stunning me mid-breath? 'Bring it back if stunned more than once a minute' is a test, not an answer."
+   ],
+   "suggestions": [
+    "Put a plain line at the top: 'Your breath now lasts 5 seconds instead of 4 (gem quality), and costs a blue orb to hit 1.5× harder.'",
+    "Name a Shock source, or keep Stormfire out of the build until the Shock-icon test passes.",
+    "Agree with the trigger-architect on one version, or say what yours does better in one line (quality and attack speed versus Shock chance)."
+   ],
+   "factcheck": [
+    {
+     "claim": "Quality gives Rage cost ignored for an additional 0–1 second",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt line 43 says exactly that."
+    }
+   ],
+   "comment": "Ooh, blue orbs that make my dragon breath shoot lightning! I'd play this. I just don't understand what actually makes the boss Shocked, so tell me where the sparkles come from."
+  },
+  {
+   "build": "011-defence-auditor",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 2,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 4,
+   "plaudits": [
+    "A cannon that throws green clouds and my breath lights them up as fire blasts is a really cool picture.",
+    "It admits the −70% slowdown on the cannon deploy as a breach and gives a fallback, instead of pretending it's fine.",
+    "Clear day-one tests: does the cannon keep firing after I swap back, and does the swap end the dragon form?"
+   ],
+   "criticisms": [
+    "The bar says two damage buttons at most. It's Flame Breath plus Mortar Cannon, and every 12 s I also swap weapon, deploy, swap back, and I'm nearly stopped (−70%) while I do it. That's two pressed damage skills, two extra key presses and a standing-still moment, so it misses 'fights on the move'. Capped at 4.",
+    "430 DPS from all that pressing? The breath alone is around 4,000 in the other builds. It feels like a lot of work for 10% more.",
+    "Flame Breath's support list shows only Knockback, and then I'm told 'the rest come from their cards'. I can't see what goes in my sockets.",
+    "What's a Detonator? What's Detonation Time? I had to guess that clouds only blow up when the breath touches them.",
+    "It says Flame Breath costs Rage, not Mana. The cached page shows it costs both, so the Mana budget is missing the breath's cost."
+   ],
+   "suggestions": [
+    "Find a way to place the cannon without a weapon swap, or drop the module. Otherwise it fails the movement bar every 12 s.",
+    "Show the full Flame Breath socket list as the game shows it.",
+    "Add the breath's 157 Mana per use (about 26 Mana/s) to the Mana budget."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flame Breath's cost is Rage, not Mana (correcting 157 Mana per breath)",
+     "verdict": "wrong",
+     "note": "Flame_Breath.txt line 14: 'Cost: (88—157) Mana 6 Rage per second'. It costs both, so the Mana budget is short by about 26/s at a 6 s cycle."
+    }
+   ],
+   "comment": "Gas clouds that go boom sound awesome, but swap, press, swap again while I'm nearly standing still, every 12 seconds, for 10% more? My fingers already hurt."
+  },
+  {
+   "build": "011-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "One click in the ascendancy, no new gear, no new button, and you can click back. I love that.",
+    "'Packs get dragged into the middle and turn blue and Frozen' is the coolest sentence in the round.",
+    "Cheapest build here, and the five-maps A/B test is simple."
+   ],
+   "criticisms": [
+    "It does nothing on a boss (×1.00 by its own words). So when I hit a boss, why did I swap away from my Ignite option?",
+    "I'm confused about the price. You say Ignite Magnitude 'scales nothing counted', but other builds call that same Unravelling option about ×1.6 on the Ignite. Which is it?",
+    "The boss timeline counts Repulsion as '130 base Physical per second' and stops there. I don't know what my real boss damage is.",
+    "Frozen enemies might shatter and drop no Remnants. Remnants are my whole income, so that's a scary 'unread'.",
+    "The ascendancy list only shows four nodes, and Choice of Power comes after Chayula's Gift. Do I lose Purple Flames or Abundant Remnants?"
+   ],
+   "suggestions": [
+    "Say plainly: 'maps: Freeze option; bosses: switch back to Ignite.' Can you respec one ascendancy choice cheaply between them?",
+    "Give the Ignite option's real price in boss DPS, so the A/B has a number on both sides.",
+    "Show the whole ascendancy path in order, not just the changed nodes."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flame Breath costs 88–157 Mana plus 6 Rage/s",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt line 14 matches."
+    }
+   ],
+   "comment": "Brrr, frozen packs in the blender! Love it for maps. But if bosses get nothing, I'd want a big sign saying 'switch back before the boss'."
+  },
+  {
+   "build": "011-minion-conductor",
+   "scores": {
+    "fun": 5,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "FLAMING SKULLS. Breathe, breathe, wall, and skulls fly out. That's the most fun rhythm in the round.",
+    "'Breathe, breathe, wall' is a rhythm I can remember without a wiki.",
+    "It admits last round's 6-second gap never existed, and turns the skulls into a clear test: the boss must die 8% faster or they go home.",
+    "Keeps Fireflower and shows how its Fire levels make the skulls stronger, instead of swapping the amulet out."
+   ],
+   "criticisms": [
+    "The skulls' damage is zero in the floor because the page doesn't list it. So the whole pitch is a maybe, and the wall costs about 360 DPS for sure.",
+    "A wall isn't a circle, so it might only make one skull, and then the test 'almost certainly fails'. That sounds like it's already lost.",
+    "Two buttons is the limit, so this passes, but Flame Wall still slows me to −70% for half a second. Fine, but noticeable.",
+    "Khatal's Rejuvenation appears with no explanation. I don't know what it is or where it comes from."
+   ],
+   "suggestions": [
+    "Test one-or-two skulls per wall at Act 1 with Flame Wall, before buying any Spirit.",
+    "If skulls fail, say what replaces button 2 (or that there is none) in one line.",
+    "Explain Khatal's Rejuvenation in one plain sentence (what it is and how you get it)."
+   ],
+   "factcheck": [],
+   "comment": "Skeleton fire buddies! I'd try this the first night just for the look. I'm a bit sad the skulls might do zero, but at least I know how to check."
+  },
+  {
+   "build": "011-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 4,
+    "clarity": 2,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "'Charms sit full and wasted on bosses, this spends them' is a smart idea that even I get.",
+    "One button. Everything else happens by itself while I walk.",
+    "It keeps the Brass Dome and explains why, and the defence ledger is the most complete one here.",
+    "'Watch for an Amethyst flash with no Chaos hit' is something I can look for on screen."
+   ],
+   "criticisms": [
+    "Deflect, Deflection Rating, Energy, augment socket, payload... I needed the wiki five times. The 'what Deflect is in plain words' line helped, but it came late.",
+    "The whole module hinges on whether The Hollow Mask (a unique helmet) can even take a rune, and that's memory rank. If not, it does zero.",
+    "The floor books it at zero and there's no DPS sheet, so I have no idea how much stronger I am. '+29% payload casts' of what? Snap's damage is unread.",
+    "Deflect needs Evasion, but The Brass Dome gives none. So where does my Deflect chance come from, and how much tree does it cost?",
+    "When a Deflect picks my Thawing Charm, I'm unprotected from Freeze for 7 s. That sounds scary for a defensive build."
+   ],
+   "suggestions": [
+    "Do the helmet-socket check first and put the answer at the top of the pitch.",
+    "Give one DPS number for Snap per cast, so '+29%' means something.",
+    "Count the passive points needed for a useful Deflect chance without Evasion gear."
+   ],
+   "factcheck": [],
+   "comment": "Using my lazy charms is a clever trick! But I got lost in Energy and Deflection Rating, and I still don't know if my hat can even hold the rune."
+  },
+  {
+   "build": "011-trigger-architect",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "One button, walking, blue orb makes the breath zap. Same fun as the crit-engineer, and here I can see where the Shock comes from (the Shock support).",
+    "Keeps every ascendancy choice the player already has, so nothing is given up there.",
+    "Clear pass marks: 8 of 10 breaths Empowered, and kills at least 10% faster with the new boots.",
+    "Tells me what to look for on screen (a blue orb pip, a Shock icon) and admits it's memory."
+   ],
+   "criticisms": [
+    "It's nearly the same build as the crit-engineer's. I don't know why two Guild members pitched the same boots and gem.",
+    "'Searing Flame II and Magnified Area II stand in for the player's own sockets, keep theirs.' So which five go in? I can't tell what I should socket.",
+    "Elemental Discharge is listed as a skill with no supports, 'only to show it moved'. That confused me (L11 says not to list things like that).",
+    "Fireflower might cost about 210 Life a second worst case? That number scared me, and 'the player runs it today' doesn't explain it.",
+    "Dropping Chayula's Gift leaves no Physical layer. A 5,200 slam kills me, and 'walk out in the gap' isn't much of a plan."
+   ],
+   "suggestions": [
+    "Show the exact five gems for Flame Breath, in the order the game shows them.",
+    "Remove the empty Elemental Discharge entry and say 'unchanged' in one line instead.",
+    "Merge with the crit-engineer: take its gem-quality fifth second plus your Shock support."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flame Breath costs 157 Mana per use, about 188 with the Shock support",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt line 14 gives 88–157 Mana; the ×1.2 comes from the build's reading of the Shock support."
+    }
+   ],
+   "comment": "Lightning dragon breath is so cool! This version made the zapping make sense to me. Just tell me exactly which five gems to plug in."
+  }
+ ],
+ "run": {
+  "secs": 60,
+  "lookups": 1,
+  "cost": 0.7671052999999999,
+  "agent": "claude"
+ }
+}

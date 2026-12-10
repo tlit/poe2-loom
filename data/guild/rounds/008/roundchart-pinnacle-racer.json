@@ -1,0 +1,498 @@
+{
+ "nodes": [
+  {
+   "id": "spear",
+   "label": "Rare spear",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Added Fire, % Physical, attack speed: Twister scales from the weapon",
+   "detail": [
+    "Spear and buckler pairing",
+    "Added Fire is Twister's only Elemental share"
+   ]
+  },
+  {
+   "id": "twister",
+   "label": "Twister",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "The heartbeat: tapped nonstop on the move, 65–171% attack damage (line 984)",
+   "detail": [
+    "50% movement penalty on spear (line 972)",
+    "Lasts 20% longer (line 683)",
+    "The draft listed Overchannel in the third socket, which does nothing here. Rapid Attacks II goes there instead"
+   ],
+   "supports": [
+    "Fan The Flames II",
+    "Elemental Conflux",
+    "Rapid Attacks II"
+   ]
+  },
+  {
+   "id": "running-assault",
+   "label": "Running Assault",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "40% less Movement Speed Penalty from using Skills (line 696)",
+   "detail": [
+    "Second ascendancy point, taken first in early maps"
+   ]
+  },
+  {
+   "id": "move-penalty",
+   "label": "30% move penalty",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Twister's 50% × 0.6 = 30%, exactly on the bar",
+   "detail": [
+    "One 5% notable takes it to about 28.5%"
+   ]
+  },
+  {
+   "id": "spray-and-pray",
+   "label": "Spray and Pray",
+   "type": "passive",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "50% increased Attack Damage while moving, always on here",
+   "detail": [
+    "Comes from the 0.5 tree; no 1.0 tree has been checked",
+    "Keywords: reduced Movement Speed Penalty, Afterimage, Freedom of Movement"
+   ]
+  },
+  {
+   "id": "brew-concoction",
+   "label": "Brew Concoction",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Node name from memory; the cached gem page reads as a normal gem",
+   "detail": [
+    "First ascendancy point, so a possible wasted pick"
+   ]
+  },
+  {
+   "id": "explosive-concoction",
+   "label": "Explosive Concoction",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Fire primer: thrown at the boss every 4 s to keep it Ignited",
+   "detail": [
+    "461–691 base Fire at gem 20, 100–408% effectiveness (lines 705–706)",
+    "Throws extra flasks at nearby Ignited enemies (cached page)",
+    "Ignite chance on a pinnacle is unread (L20)"
+   ],
+   "supports": [
+    "Ignite",
+    "Searing Flame II"
+   ]
+  },
+  {
+   "id": "mana-flask",
+   "label": "Mana Flask charges",
+   "type": "resource",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Each throw consumes 5 Mana Flask charges, not Life Flask charges",
+   "detail": [
+    "Cached Explosive_Concoction page",
+    "No charge ledger for a throw every 4 s"
+   ]
+  },
+  {
+   "id": "ignite",
+   "label": "Ignite",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "The only boss Ignite source is the primer; the cones Cannot Ignite",
+   "detail": [
+    "Elemental Conflux stops Twister from inflicting ailments"
+   ]
+  },
+  {
+   "id": "charge-bank",
+   "label": "Fan cooldown charges",
+   "type": "resource",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "10 charges, one regained every 0.2 s: 5/s sustained cap (line 1207)",
+   "detail": [
+    "Cooldown Recovery raises the cap"
+   ]
+  },
+  {
+   "id": "hit-cap",
+   "label": "1 hit/s per cast",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Twisters fired together hit one target at most once every 1 s (line 985)",
+   "detail": [
+    "Boss Fan rate = live Twister casts on the boss, not contact frequency"
+   ]
+  },
+  {
+   "id": "fan-cone",
+   "label": "Fan the Flames cone",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Twister Hit on an Ignited enemy fires a 163% Fire cone, 3.5 m behind it",
+   "detail": [
+    "196–294 base Fire, attack damage not based on weapon",
+    "Cannot Ignite",
+    "Twister's place on the support's gem list is disputed"
+   ]
+  },
+  {
+   "id": "ignite-spread",
+   "label": "Ignite spread",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Each cone spreads the target's Ignite down the pack: the clear engine",
+   "detail": [
+    "The 10-charge bank empties into a pack in about 2 s"
+   ]
+  },
+  {
+   "id": "boss-dps",
+   "label": "Boss DPS",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: no per-hit figure, multiplier chain or boss total anywhere",
+   "detail": [
+    "About 400 per cone before increases (Off-Meta Alchemist)",
+    "Only explosion rates were given"
+   ]
+  },
+  {
+   "id": "sustainable-practices",
+   "label": "Sustainable Practices",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "60% of Evasion also counts as Elemental Damage Reduction (line 697)",
+   "detail": [
+    "Third ascendancy point"
+   ]
+  },
+  {
+   "id": "evasion",
+   "label": "Evasion and Life",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "About 60% Evasion and 5k Life; no Physical layer, no recovery",
+   "detail": [
+    "5k Life at 75% resistance is 20k raw Fire, not 15k",
+    "Ruby Charm for Fire resistance"
+   ]
+  },
+  {
+   "id": "takeaways",
+   "label": "Player takeaways",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Overchannel on Flame Breath; Elemental Conflux on the Repulsion Wave",
+   "detail": [
+    "Overchannel: 3 s minimum channel clears 1.5 s, about ×1.09 averaged (Attack Savant)",
+    "Conflux on Repulsion: ×1.10 from Ignite + Shock; its ailment block costs a Physical Wave nothing",
+    "Catalysing Elements shares a category with Elemental Discharge"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "spear",
+   "to": "twister",
+   "kind": "scales",
+   "label": "weapon damage"
+  },
+  {
+   "from": "running-assault",
+   "to": "move-penalty",
+   "kind": "scales",
+   "label": "50% → 30%"
+  },
+  {
+   "from": "move-penalty",
+   "to": "twister",
+   "kind": "enables",
+   "label": "attack while walking"
+  },
+  {
+   "from": "spray-and-pray",
+   "to": "twister",
+   "kind": "scales",
+   "label": "50% while moving"
+  },
+  {
+   "from": "brew-concoction",
+   "to": "explosive-concoction",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "mana-flask",
+   "to": "explosive-concoction",
+   "kind": "sustains",
+   "label": "5 charges a throw"
+  },
+  {
+   "from": "explosive-concoction",
+   "to": "ignite",
+   "kind": "triggers",
+   "label": "every 4 s"
+  },
+  {
+   "from": "twister",
+   "to": "fan-cone",
+   "kind": "triggers",
+   "label": "Hit on Ignited"
+  },
+  {
+   "from": "ignite",
+   "to": "fan-cone",
+   "kind": "enables",
+   "label": "target must burn"
+  },
+  {
+   "from": "charge-bank",
+   "to": "fan-cone",
+   "kind": "sustains",
+   "label": "5/s cap"
+  },
+  {
+   "from": "hit-cap",
+   "to": "fan-cone",
+   "kind": "conflicts",
+   "label": "caps boss rate"
+  },
+  {
+   "from": "fan-cone",
+   "to": "ignite-spread",
+   "kind": "triggers",
+   "label": "spreads Ignite"
+  },
+  {
+   "from": "ignite",
+   "to": "ignite-spread",
+   "kind": "enables",
+   "label": "Ignite to copy"
+  },
+  {
+   "from": "fan-cone",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "unpriced"
+  },
+  {
+   "from": "twister",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "unpriced"
+  },
+  {
+   "from": "sustainable-practices",
+   "to": "evasion",
+   "kind": "converts",
+   "label": "60% as Ele DR"
+  }
+ ],
+ "groups": [
+  {
+   "id": "heartbeat",
+   "label": "Twister heartbeat",
+   "note": "",
+   "nodes": [
+    "spear",
+    "twister",
+    "charge-bank",
+    "hit-cap",
+    "fan-cone",
+    "ignite-spread",
+    "boss-dps"
+   ]
+  },
+  {
+   "id": "primer",
+   "label": "Ignite primer",
+   "note": "",
+   "nodes": [
+    "brew-concoction",
+    "explosive-concoction",
+    "mana-flask",
+    "ignite"
+   ]
+  },
+  {
+   "id": "on-the-move",
+   "label": "On the move",
+   "note": "",
+   "nodes": [
+    "running-assault",
+    "move-penalty",
+    "spray-and-pray"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defences",
+   "note": "",
+   "nodes": [
+    "sustainable-practices",
+    "evasion"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Fan may not take Twister",
+   "detail": "The Pinnacle Bosser read the cached Fan The Flames II page as listing only Wind Blast and Wing Blast, so every explosion would be zero. The Trigger Architect and the Off-Meta Alchemist called it legal, so check the gem list on day one before anything else.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Pinnacle Bosser"
+   ],
+   "nodes": [
+    "fan-cone",
+    "twister"
+   ]
+  },
+  {
+   "title": "Boss floor ignores line 985",
+   "detail": "Twisters fired together hit one target at most once a second, so 2.5 explosions a second on a boss needs about 2.5 live casts on it at once, and that rate is never worked out. Almost every critic raised it, and the Attack Savant, Pinnacle Bosser and Resource Alchemist marked the floor wrong.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Attack Savant",
+    "The Pinnacle Bosser",
+    "The Resource Alchemist",
+    "The Ailment Scholar",
+    "The Defence Auditor",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "hit-cap",
+    "fan-cone"
+   ]
+  },
+  {
+   "title": "No boss DPS anywhere",
+   "detail": "The sheet gives explosion rates but no per-hit damage, multiplier chain or total, so its power cannot be judged. Every critic flagged it, and the Off-Meta Alchemist put a cone at about 400 before increases, which makes the payoff a clear tool on bosses.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Crit Engineer",
+    "The Juiced Farmer",
+    "The Diablo Convert",
+    "The Ailment Scholar"
+   ],
+   "nodes": [
+    "boss-dps"
+   ]
+  },
+  {
+   "title": "Primer drinks the Mana Flask",
+   "detail": "The cached Explosive Concoction page says it consumes 5 Mana Flask charges, but the gear line feeds it from a Life flask, and the charge cost of a throw every 4 s is never totalled. Raised by the League-Start Guide Writer, the Hardcore Survivalist and the Minion Conductor.",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The League-Start Guide Writer",
+    "The Hardcore Survivalist",
+    "The Minion Conductor"
+   ],
+   "nodes": [
+    "mana-flask",
+    "explosive-concoction"
+   ]
+  },
+  {
+   "title": "Primer rests on memory",
+   "detail": "The Brew Concoction node name, the primer's Ignite chance on a pinnacle and Searing Flame II's 1.0 value are all from memory, and the primer is the only boss Ignite source. The League-Start Guide Writer notes that the cached gem page reads like a normal gem, so the first ascendancy point may be wasted.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The League-Start Guide Writer",
+    "The Crit Engineer",
+    "The Off-Meta Alchemist",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "brew-concoction",
+    "ignite"
+   ]
+  },
+  {
+   "title": "Draft socket clutter",
+   "detail": "Overchannel is listed in Twister's sockets and then called useless, and Rapid Attacks II is listed as a skill, which breaks L11. Every critic tripped over it, and Fresh Exile and the Diablo Convert would have socketed the wrong gem.",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "Fresh Exile",
+    "The Diablo Convert",
+    "The Returning Casual",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "twister"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Cleanest movement maths",
+   "detail": "Every critic checked Twister's 50% (line 972) × 0.6 from Running Assault (line 696) = 30%, exactly on the bar with two buttons. The Ailment Scholar called it the cleanest pass of the round.",
+   "value": "high",
+   "by": [
+    "The Ailment Scholar",
+    "The Juiced Farmer",
+    "The League-Start Guide Writer",
+    "The Attack Savant"
+   ],
+   "nodes": [
+    "running-assault",
+    "move-penalty",
+    "twister"
+   ]
+  },
+  {
+   "title": "Sound socket takeaways",
+   "detail": "Overchannel on Flame Breath clears its 1.5 s threshold every channel (about ×1.09 averaged, per the Attack Savant). Elemental Conflux gives the Physical Repulsion Wave ×1.10 from ailments on the target at no cost. The Trigger Architect, Crit Engineer and League-Start Guide Writer called both cheap and testable.",
+   "value": "high",
+   "by": [
+    "The Trigger Architect",
+    "The Crit Engineer",
+    "The League-Start Guide Writer",
+    "The Ailment Scholar"
+   ],
+   "nodes": [
+    "takeaways"
+   ]
+  },
+  {
+   "title": "Cheap wildfire clear",
+   "detail": "The Juiced Farmer and Returning Casual liked one primed rare turning into cones that spread Ignite down the pack, with the 10-charge bank emptying in about 2 s. No uniques makes it the cheapest build of the round (Diablo Convert).",
+   "value": "medium",
+   "by": [
+    "The Juiced Farmer",
+    "The Returning Casual",
+    "The Diablo Convert"
+   ],
+   "nodes": [
+    "charge-bank",
+    "ignite-spread"
+   ]
+  }
+ ]
+}

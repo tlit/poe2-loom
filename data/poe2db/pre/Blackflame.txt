@@ -1,0 +1,145 @@
+# poe2db: Blackflame
+# source: https://poe2db.tw/us/Blackflame
+# fetched: 2026-12-10T05:10:22.006Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
+
+- Blackflame Unique
+- demon_claw_boss_blackflame_debuff buff
+## Blackflame
+Blackflame
+Amethyst Ring
+Rings
+Quality: +20%
+Requires: Level 20
++(7—13)% to Chaos Resistance
+(15—30)% increased Mana Regeneration Rate
+Ignite you inflict deals Chaos Damage instead of Fire Damage
+(80—100)% increased Ignite Magnitude
+(60—75)% reduced Ignite Duration on Enemies
+Withered you inflict also increases Fire Damage taken
+Withered does not expire on Enemies Ignited by you
+use unique blackflame ignite effect [1]
+Beyond the veil of death, there burns a fire
+by whose light night is borne.
+- Rebalanced Unique item: Blackflame.
+- Now has Withered you inflict also increased Fire Hit Damage Taken (previously all Fire Damage Taken).
+## Loreweave Modifiers /3
+Unique | Modifiers
+Blackflame | Ignite you inflict deals Chaos Damage instead of Fire Damage
+Blackflame | Withered you inflict also increases Fire Damage taken
+Blackflame | Withered does not expire on Enemies Ignited by you
+## Vaal Orb Corrupted Enchantment /12
+111Mana+(20—25) to maximum Mana
+Item LevelGlobalWeight1+(20—25) to maximum Mana Mana 1
+Close
+111Chaos Resistance+(13—19)% to Chaos Resistance
+Item LevelGlobalWeight1+(13—19)% to Chaos Resistance Chaos Resistance 1
+Close
+111Life(15—25)% increased Life Regeneration rate
+Item LevelGlobalWeight1(15—25)% increased Life Regeneration rate Life 1
+Close
+111Mana(20—30)% increased Mana Regeneration Rate
+Item LevelGlobalWeight1(20—30)% increased Mana Regeneration Rate Mana 1
+Close
+111Elemental Fire Cold Lightning Resistance+(5—10)% to all Elemental Resistances
+Item LevelGlobalWeight1+(5—10)% to all Elemental Resistances Elemental Fire Cold Lightning Resistance 1
+Close
+111(10—15)% increased Rarity of Items found
+Item LevelGlobalWeight1(10—15)% increased Rarity of Items found 1
+Close
+111Damage(20—30)% increased Damage
+Item LevelGlobalWeight1(20—30)% increased Damage Damage 1
+Close
+111Speed(4—6)% increased Skill Speed
+Item LevelGlobalWeight1(4—6)% increased Skill Speed Speed 1
+Close
+111Damage Critical(15—20)% increased Critical Damage Bonus
+Item LevelGlobalWeight1(15—20)% increased Critical Damage Bonus Damage Critical 1
+Close
+111Attribute+(10—15) to Strength
+Item LevelGlobalWeight1+(10—15) to Strength Attribute 1
+Close
+111Attribute+(10—15) to Dexterity
+Item LevelGlobalWeight1+(10—15) to Dexterity Attribute 1
+Close
+111Attribute+(10—15) to Intelligence
+Item LevelGlobalWeight1+(10—15) to Intelligence Attribute 1
+Close
+121Total
+## Version history /3
+Version | Changes
+1.0.0 | - Rebalanced Unique item: Blackflame.
+- Now has Withered you inflict also increased Fire Hit Damage Taken (previously all Fire Damage Taken).
+0.5.0 | * The Blackflame Unique Ring no longer has Enemies Ignited by you take Chaos Damage instead of Fire Damage from Ignite. It now has Withered you inflict also increases Fire Damage taken, Ignite you Inflict deals Chaos Damage instead of Fire damage, and Withered does not expire on enemies Ignited by you. Additionally, it now has 80-100% increased Ignite Magnitude (previously 50%), and 60-75% reduced Ignite Duration on Enemies (previously 50%). Ignite Magnitude and Duration modifiers can be updated to the new values using a Divine Orb, other modifiers will remain unchanged.
+0.3.0 | - Added a new Keystone Passive Skill to the north-west of the Witch/Sorceress starting location: Blackflame Covenant. This Keystone causes Fire Spells to convert Fire Damage to Chaos Damage, with this damage contributing to ignite chance and magnitude, and ignites inflicted with these spells dealing Chaos Damage.
+- Added a new Keystone Passive Skill to the north-west of the Witch/Sorceress starting location: Blackflame Covenant. This Keystone causes Fire Spells to convert Fire Damage to Chaos Damage, with this damage contributing to ignite chance and magnitude, and ignites inflicted with these spells dealing Chaos Damage.
+The Market
+Acronym
+Duration, Regeneration, Damage taken, Withered, Ignite, Magnitude, Mana
+Icon
+Art/2DItems/Rings/Uniques/Blackflame
+Release Version
+Version 0.1.0
+BaseType
+Amethyst Ring
+## +(7—13)% to Chaos Resistance
+FamilyChaosResistanceDomainsItem (1)GenerationTypeUnique (3)Req. level25 (Effective: 20)Stats
+- base chaos damage resistance % 7 — 13 Global
+Craft Tagschaos_resistance Chaos Resistance CatalystsChayula's Catalyst Refined Chayula's Catalyst
+## (15—30)% increased Mana Regeneration Rate
+FamilyManaRegenerationDomainsItem (1)GenerationTypeUnique (3)Stats
+- mana regeneration rate +% 15 — 30 Global
+Craft Tagsresource Mana CatalystsNeural Catalyst Refined Neural Catalyst
+## (60—75)% reduced Ignite Duration on Enemies
+FamilyBurnDurationDomainsItem (1)GenerationTypeUnique (3)Stats
+- ignite duration +% -75 — -60 Global
+Craft TagsElemental Fire Ailment CatalystsXoph's Catalyst Refined Xoph's Catalyst
+## Ignite you inflict deals Chaos Damage instead of Fire Damage
+use unique blackflame ignite effect [1]
+FamilyEnemiesIgniteChaosDamageDomainsItem (1)GenerationTypeUnique (3)Stats
+- base ignite deals chaos instead 1 — 1 Global
+- use unique blackflame ignite effect 1 — 1 Global
+Craft TagsElemental Fire Ailment CatalystsXoph's Catalyst Refined Xoph's Catalyst
+## (80—100)% increased Ignite Magnitude
+FamilyIgniteEffectDomainsItem (1)GenerationTypeUnique (3)Stats
+- base ignite effect +% 80 — 100 Global
+Craft Tagselemental_damage Damage Elemental Fire Ailment CatalystsXoph's Catalyst Refined Xoph's Catalyst
+## Withered you inflict also increases Fire Damage taken
+FamilyWitherAlsoIncreasesFireDamageDomainsItem (1)GenerationTypeUnique (3)Stats
+- wither inflicted also does fire 1 — 1 Global
+Craft TagsElemental Fire Chaos CatalystsXoph's Catalyst Chayula's Catalyst Refined Xoph's Catalyst Refined Chayula's Catalyst
+## Withered does not expire on Enemies Ignited by you
+FamilyEnemiesIgniteWitherNeverExpiresDomainsItem (1)GenerationTypeUnique (3)Stats
+- enemies you ignite wither does not expire 1 — 1 Global
+Craft TagsElemental Fire Ailment CatalystsXoph's Catalyst Refined Xoph's Catalyst
+Blackflame
+You have no Life or Energy Shield Recovery
+cannot_recover_life
+base_no_energy_shield_recovery
+BuffGroupsID
+31
+IsBuffDefinition
+1
+BuffMergeModesID
+3
+##
+Codecannot recover lifeIsPublic1IsLocal0IsWeaponLocal0IsProxiedIsParty1IsVirtual0IsScalable0StatSemantics4
+##
+Codebase no energy shield recoveryIsPublic0IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable0StatSemantics4
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

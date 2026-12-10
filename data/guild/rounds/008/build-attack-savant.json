@@ -1,0 +1,285 @@
+{
+ "id": "008-attack-savant",
+ "round": 8,
+ "persona": "attack-savant",
+ "personaName": "The Attack Savant",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "The Crowbar Gale: Armour-Popping Wind Blast Pathfinder",
+  "pitch": "A quarterstaff Pathfinder walks through maps swinging Wind Blast, a 6 m wind cone usable while moving that breaks armour. Every enemy it Fully Breaks goes off as an Armour Explosion (365% Attack Damage at gem 20 in 1.0, 1.6 m), every overkill sets off a Herald of Ash ignite burst, and the 1.0 Empire's Grasp turns each knockback into Sundered Armour. The heartbeat cracks armour, the pack explodes, and the boss takes +50% increased Physical damage while you keep walking.",
+  "class": "Ranger",
+  "ascendancy": "Pathfinder: Running Assault, Sustainable Practices, Enduring Elixirs (fourth point open; I did not read the rest of the 1.0 Pathfinder list)",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Running Assault",
+    "why": "1.0: 40% less Movement Speed Penalty from using Skills while moving (line 696, up from 30%), and Cannot be Heavy Stunned while Sprinting. It takes Wind Blast's −70% to −42% before the tree, and the tree takes it to 29% (see playerBar). This node is the reason the build can be on the move at all."
+   },
+   {
+    "order": 2,
+    "node": "Sustainable Practices",
+    "why": "1.0: 60% of Evasion Rating also grants Elemental Damage Reduction (line 697, up from 50%). This is the main defence against elemental hits for an Evasion character."
+   },
+   {
+    "order": 3,
+    "node": "Enduring Elixirs",
+    "why": "Life Flask effects are not removed when Unreserved Life is Filled, and Life Flask effects do not Queue (0.5 tree data; not named in the notes, so unchanged). It keeps flask recovery running through the whole fight while you walk."
+   }
+  ],
+  "engine": "WHAT YOU PRESS: hold Wind Blast while you walk. Nothing else is pressed for damage. THE HEARTBEAT: Wind Blast (cached page: Quarterstaff Attack, 6 m cone, 'can perform skill while moving', −70% movement while performing it, Knocks Back, Dazes on Hit, 150% more Stun buildup; 1.0 adds 10% more damage, line 1002). At 20% quality it breaks Armour equal to 20% of the Physical damage it deals (line 691). Uul-Netol's Embrace adds 40% of Physical as extra Chaos, and in 1.0 5% of that Chaos also breaks Armour (line 1327). Each swing therefore breaks Armour equal to 22% of its Physical hit. WHAT IT SETS OFF: (1) Armour Explosion, socketed in Wind Blast. When a swing Fully Breaks a target's Armour, the target explodes for 75–365% Attack Damage at the parent gem's level (line 1136), 1.6 m, with Physical converted to Fire (cached page). In a pack this goes off in a ripple: each enemy pops as its bar empties. On a boss it pops once, because Sundered keeps Fully Broken refreshed (line 852). (2) Herald of Ash (30 Spirit). Any non-Herald Attack that overkills an enemy by 20% or more of its maximum Life causes a 1.2 m explosion. The explosion Ignites as though dealing 30–49% of the overkill as Fire (line 1019). Armour Explosion kills feed it, so clear chains outwards. (3) Fully Broken Armour gives +25% increased Physical damage taken (line 552). Empire's Grasp, as a 1.0 drop, adds 'Sundered Armour on Knocking back enemies with Fully Broken Armour' (line 396), which gives another +25% (line 553) and refreshes Fully Broken (line 852). Wind Blast knocks back on every hit, so the boss sits at +50% increased Physical damage taken for as long as you keep swinging. Reversed by Empire's Grasp, Wind Blast's knockback pulls the pack into the cone, so each swing gathers the next batch of Armour Explosions. BOSS SHEET (one timeline, one button; assumed numbers marked). Rare staff of about 230 average Physical (assumed) × 291.5% (gem 20, 265% × 1.10) = 670. × 2.8 for about +180% increased, including Spray and Pray's 50% while moving (0.5 tree) = 1,877 Physical, plus 751 Chaos from Uul-Netol. Fully Broken + Sundered: 1,877 × 1.5 = 2,815, plus 751 Chaos = 3,566 per hit. Attack rate: 1.05 base for a staff (memory) × 1.3 from the tree × 1.2 from Rapid Attacks II (assumed; page not read) = 1.64 per second. DPS about 5.85k. FLOOR: without Sundered (a knockback-immune boss) 3,097 × 1.64 = 5.1k. Without Sundered and without Spray and Pray, about 4.2k. Each Fully Break takes 0.22 × 1,877 = 413 Armour per hit, or about 680 per second, so a boss with under about 3,400 Armour is Fully Broken within 5 s. Boss Armour is unknown: this is day-one test 2. TAKEAWAYS FOR THE PLAYER'S HEARTBEAT BUILD: see 'takeaways'.",
+  "takeaways": [
+   {
+    "name": "Empire's Grasp (1.0 drop) Sundered on knockback, with Fully Broken Armour",
+    "slot": "gloves (the player already wears Empire's Grasp; it must be a 1.0 drop, because 'Existing Items will not have these changes', line 396)",
+    "scales": "Repulsion Wave, which is Physical Attack damage not based on weapon damage (0.5 s cooldown, 5 uses). Fully Broken (+25%, line 552) plus Sundered (+25%, line 553) is +50% increased Physical damage taken. If the build has about +150% increased already, that is roughly ×1.2 on every Wave. Flame Breath's knockback and the Wave's knockback both apply Sundered, and Sundered keeps Fully Broken refreshed (line 852).",
+    "hinge": "Flame Breath is all Fire, so it breaks no Armour. The break source is takeaway 2. Test: does a Sundered icon appear on a map boss after 10 s of Breath plus Waves?"
+   },
+   {
+    "name": "Uul-Netol's Embrace + Armour Explosion on Repulsion",
+    "slot": "two Repulsion support sockets. Uul-Netol's Embrace is Breachlord category, the same as Xoph's Pyre (cached page), so only one Breachlord gem per skill, and Repulsion has none.",
+    "scales": "Repulsion has the Attack tag (cached page), so Armour Explosion can socket into it. Uul-Netol's adds 40% of the Wave's Physical as extra Chaos, which is about ×1.4 on Wave damage before Purple Flames. Purple Flames' extra Chaos then also breaks Armour at 5% (line 1327). When a Wave Fully Breaks a target, Armour Explosion deals 75–365% Attack Damage as Fire in 1.6 m (line 1136). That is a Fire Hit, so it is a new Ignite source for Fireflower. The Wave also becomes the Fully Break source that takeaway 1 needs.",
+    "conflict": "Brutality II, already suggested for Repulsion, is 'Gain 30% of Damage as extra Physical, 50% less Elemental' in 1.0 (line 1158). It no longer removes Chaos, so it stacks with Uul-Netol's. If supports carry into the triggered explosion, it halves Armour Explosion's Fire. Default: keep Brutality II and Uul-Netol's, and test Armour Explosion with Brutality II in and out."
+   },
+   {
+    "name": "Herald of Ash",
+    "slot": "Spirit: 30 reserved (cached page), plus supports if any. Spirit drop order: shed Herald of Ash supports first, then the Herald.",
+    "scales": "Overkill from any non-Herald Attack: Flame Breath ticks, Repulsion Waves (Attack-tagged) and Armour Explosion. An overkill of 20% of max Life or more causes a 1.2 m explosion that Ignites as though dealing 49% of the overkill as Fire at gem 20 (line 1019). Every one is a new Ignite on a fresh enemy, which is more Fireflower triggers per second in packs. It is clear only; count it as 0 on a lone boss.",
+    "hinge": "It needs 'Any Martial Weapon' (cached page). Check it stays active while in Wyvern form."
+   }
+  ],
+  "skills": [
+   {
+    "name": "Wind Blast",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Armour Explosion",
+     "Uul-Netol's Embrace",
+     "Rapid Attacks II",
+     "Magnified Area II"
+    ],
+    "why": "The heartbeat: a 6 m cone, castable while moving, with knockback, Daze and 150% more Stun. At 20% quality it breaks Armour equal to 20% of Physical. Armour Explosion is the pack detonation. Uul-Netol's gives ×1.4 damage as Chaos and adds 5% Chaos Armour break. Rapid Attacks II is the boss multiplier (value assumed ×1.2; page not read). Magnified Area II widens the cone for clear. No Brutality: its 50% less Elemental would hit Armour Explosion's Fire (L4)."
+   },
+   {
+    "name": "Herald of Ash",
+    "role": "aura",
+    "set": 1,
+    "supports": [],
+    "why": "30 Spirit. Overkill explosions chain Fire Ignites through packs after Armour Explosion kills. Clear only; 0 on bosses."
+   },
+   {
+    "name": "Wind Blast",
+    "role": "clear",
+    "set": 2,
+    "supports": [
+     "Armour Explosion",
+     "Uul-Netol's Embrace",
+     "Rapid Attacks II",
+     "Magnified Area II"
+    ],
+    "why": "The same gem on set 2 is not a second socket set: set 2 is the same staff base rolled for clear (area and knockback). Swapping costs no button press for damage. If the game does not share the gem across sets, set 2 is a second staff for swapping only, and set 1 carries the build. Optional."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Quarterstaff: high flat Physical, % increased Physical, Attack Speed, +levels to Melee skills",
+    "why": "Wind Blast and Armour Explosion are both weapon-scaled: the staff is about 70% of the damage sheet. Attack Speed raises the swing rate, which is both the break rate and the knockback rate.",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Empire's Grasp (a 1.0 drop; existing items do not get the change)",
+    "why": "Sundered Armour on knocking back Fully Broken enemies (line 396), for +25% Physical damage taken that never lapses. Reversed knockback turns Wind Blast into a vacuum. Upgrade, not requirement: the floor without it is 5.1k.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Evasion body armour: Life, Evasion, resistances",
+    "why": "Sustainable Practices turns 60% of Evasion into Elemental Damage Reduction.",
+    "required": true
+   },
+   {
+    "slot": "boots",
+    "name": "Rare boots: 30%+ Movement Speed, Life, resistances",
+    "why": "The whole build walks.",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: +levels to Melee skills or % Physical, Spirit, Life",
+    "why": "Gem levels raise Wind Blast and, through 'copying its parent Gem level', Armour Explosion too.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: Attack Speed, flat Physical to Attacks, resistances",
+    "why": "Swing rate and resistance cap.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: flat Physical, Life, resistances",
+    "why": "Resistance cap.",
+    "required": false
+   },
+   {
+    "slot": "belt",
+    "name": "Rare belt: Life, Flask Charges gained, resistances",
+    "why": "Feeds Enduring Elixirs' unbroken life flask.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Enduring Elixirs keeps it running.",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Wind Blast costs 63 Mana at gem 20; see the defences ledger.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Movement Speed Penalty from using Skills while moving",
+    "why": "This is the bar: −70% × 0.6 from Running Assault × (1 − 0.30 reduced) = 29.4%.",
+    "nodes": [
+     "Unhindered",
+     "Freedom of Movement",
+     "Spray and Pray",
+     "Afterimage",
+     "Run and Gun"
+    ]
+   },
+   {
+    "keyword": "Attack Damage while moving",
+    "why": "50% increased, always on for this build.",
+    "nodes": [
+     "Spray and Pray"
+    ]
+   },
+   {
+    "keyword": "Quarterstaff / Attack Speed",
+    "why": "Swing rate equals break rate, knockback rate and DPS.",
+    "nodes": []
+   },
+   {
+    "keyword": "Stun Buildup",
+    "why": "Wind Blast already has 150% more. Heavy Stun windows on bosses are free damage time. Not priced.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Pool: about 5,000 Life (assumed), 75% elemental resistances.",
+   "Sustainable Practices: 60% of Evasion as Elemental Damage Reduction (line 697). With about 20k Evasion, the largest raw elemental hit survived is about 25k (assumed reduction around 20%).",
+   "Physical hits: no Armour, so evasion is a chance, not a cap. The largest raw Physical hit survived is about 5,000. This is the weak side; a Stone or Silver charm is the patch.",
+   "Daze on every Wind Blast hit, and knockback/pull keeps packs in the cone rather than on you. Heavy Stun windows on bosses from 150% more Stun buildup.",
+   "Cannot be Heavy Stunned while Sprinting (Running Assault).",
+   "Mana ledger (lone boss): 63 Mana per swing × 1.64 per second = 103 Mana/s. Base regeneration of about 30/s leaves −73/s. The cover is a mana flask plus Mana Leech on the staff or rings; without either, a 1,000-Mana pool lasts about 14 s. Flag: needs Mana Leech or 'Mana cost' reductions on gear."
+  ],
+  "progression": {
+   "levelling": "Wind Blast from level 6 on a starter staff: it is castable while moving, has knockback and Daze from Act 1. Before quality there is no Armour break, so Armour Explosion waits. Clear with plain cone hits. Herald of Ash at level 10. Running Assault at the first ascendancy.",
+   "earlyMaps": "Quality Wind Blast to 20% (20% of Physical as Armour break) and socket Armour Explosion. Packs now ripple. Pick up the movement-penalty notables to reach 30% or less. Rare staff with about 230 average Physical.",
+   "endgame": "Uul-Netol's Embrace on Wind Blast, and a 1.0 Empire's Grasp for Sundered (about 4.2k → 5.85k boss DPS on this sheet). Then +levels amulet, and a staff with Attack Speed."
+  },
+  "playstyle": "Walk and hold Wind Blast. The cone slaps the pack, pulls it in (with Empire's Grasp) or shoves it out (without), and enemies pop one by one as their Armour bars empty. Herald of Ash spreads fire through the remains. On a boss, swing until the Armour bar is gone (about 5 s if boss Armour is under about 3,400), then keep walking circles while it takes +50% Physical. Dodge-roll freely: one button, so no stages to lose.",
+  "budget": "mid",
+  "difficulty": 2,
+  "risks": [
+   "The bar depends on 0.5-tree movement-penalty notables. The floor without them is −42% (fails). If the 1.0 tree drops them, the build fails the on-the-move bar.",
+   "Pinnacle Armour is unknown. If it is far above 3,400, Fully Broken takes over 10 s, and both the +25% and Sundered arrive late.",
+   "Bosses that ignore knockback may never take Sundered. The floor without it is 5.1k.",
+   "Armour Explosion fires once per Fully Break. On a boss that is a single pop, by design; on bosses it is clear only.",
+   "Mana deficit of about −73/s on a lone boss without Mana Leech.",
+   "Rapid Attacks II's value and the staff base attack speed are assumed, not read."
+  ],
+  "evidence": [
+   {
+    "claim": "Wind Blast can be performed while moving: −70% speed while performing, 6 m cone, Knockback, Dazes, 150% more Stun buildup",
+    "source": "cached poe2db Wind Blast page (unchanged in notes apart from lines 691, 1002)",
+    "rank": "released"
+   },
+   {
+    "claim": "Wind Blast quality breaks Armour equal to 20% of Physical damage; Wind Blast deals 10% more damage",
+    "source": "Version_1.0.0.txt lines 691, 1002",
+    "rank": "released"
+   },
+   {
+    "claim": "Running Assault: 40% less Movement Speed Penalty from using Skills while moving; Sustainable Practices: 60% of Evasion as Elemental DR",
+    "source": "Version_1.0.0.txt lines 696–697",
+    "rank": "released"
+   },
+   {
+    "claim": "Armour Explosion: 75–365% Attack Damage copying parent gem level, 1.6 m, triggered on Fully Break, Physical converted to Fire, supports Attacks and Warcries",
+    "source": "Version_1.0.0.txt line 1136, cached Armour Explosion page",
+    "rank": "released"
+   },
+   {
+    "claim": "Empire's Grasp grants Sundered Armour on knocking back Fully Broken enemies (new items only)",
+    "source": "Version_1.0.0.txt line 396",
+    "rank": "released"
+   },
+   {
+    "claim": "Fully Broken +25% and Sundered +25% increased Physical damage taken, 15 s duration, Sundered refreshes Fully Broken",
+    "source": "Version_1.0.0.txt lines 551–553, 852",
+    "rank": "released"
+   },
+   {
+    "claim": "Uul-Netol's Embrace: 40% of Physical as extra Chaos, Chaos breaks Armour at 5%, Breachlord category shared with Xoph's Pyre",
+    "source": "Version_1.0.0.txt line 1327, cached poe2db page",
+    "rank": "released"
+   },
+   {
+    "claim": "Herald of Ash Ignites as though dealing 30–49% of overkill as Fire; 30 Spirit; 20% overkill threshold; 1.2 m; Martial Weapon",
+    "source": "Version_1.0.0.txt line 1019, cached page",
+    "rank": "released"
+   },
+   {
+    "claim": "Brutality II in 1.0 is 30% extra Physical and 50% less Elemental, no longer removing Chaos",
+    "source": "Version_1.0.0.txt line 1158",
+    "rank": "released"
+   },
+   {
+    "claim": "Repulsion is Attack-tagged; the Wave is Physical Attack damage not based on weapon damage, 0.5 s cooldown with 5 uses",
+    "source": "cached poe2db Repulsion page",
+    "rank": "released"
+   },
+   {
+    "claim": "Tree has Unhindered, Freedom of Movement, Spray and Pray, Afterimage, Run and Gun (5–6% reduced penalty each)",
+    "source": "tools/tree-search.mjs on the 0.5 PoB tree (no 1.0 tree imported)",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L2: every socketed gem was searched in the 1.0 notes (Armour Explosion 1136, Uul-Netol's 1327, Brutality II 1158, Wind Blast 691/1002).",
+   "L3: one button on one timeline; Armour Explosion counted as a single boss pop, not a rate.",
+   "L4: Brutality II kept off Wind Blast because its 50% less Elemental would halve Armour Explosion's Fire; flagged the same clash on the player's Repulsion.",
+   "L5: not channelled or rooted; largest survivable hits given anyway.",
+   "L8: Armour bar emptying is what you watch; one-line default for the Brutality II conflict.",
+   "L9: every support earns a counted multiplier or the pack detonation.",
+   "L13: Mana ledger at −73/s with the cover named.",
+   "L15: Herald of Ash's Spirit line and drop order given.",
+   "L18: floor shown without Sundered and without the 0.5 tree's Spray and Pray; tree-dependence of the bar flagged as the top risk.",
+   "L19: Uul-Netol's Chaos is fed by the skill's own Physical (40%), counted in the sheet.",
+   "L20: the loop starts on Armour break, not an ailment; the break rate (413 per hit) is given and boss Armour is day-one test 2."
+  ],
+  "playerBar": {
+   "onTheMove": "Wind Blast is castable while moving at −70%. Running Assault (40% less, line 696) and about 30% reduced from Unhindered, Freedom of Movement, Spray and Pray, Afterimage, Run and Gun and two small nodes take it to 70 × 0.70 × 0.6 = 29.4%, under the 30% bar. Day-one test 1: compare walking speed holding Wind Blast against not holding it.",
+   "buttons": [
+    "Wind Blast"
+   ],
+   "newToPlayer": "Armour as a fuse. The player's builds never break Armour; this one Fully Breaks it with every swing, and each break becomes an Armour Explosion in packs and +50% Physical damage taken on bosses (with the 1.0 Empire's Grasp). It is also a weapon-scaled melee cone fought on the move, not a Wyvern breath."
+  },
+  "inCharacter": "Hear that crack? That's the Armour bar going, and the pack goes up right after it, one pop per enemy, all from a staff swing that never stops walking. Your Repulsion Wave is already a Physical Attack with knockback: feed it Uul-Netol's chaos and the new Empire's Grasp, and every Wave lands on a boss that takes half again more Physical."
+ },
+ "run": {
+  "secs": 340,
+  "lookups": 17,
+  "cost": 1.596569,
+  "agent": "claude"
+ }
+}

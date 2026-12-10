@@ -1,0 +1,1318 @@
+# Guild round 8: Heartbeat round. Design a 1.0 build where one fast, wide hitter is the heartbeat and the damage is what it sets off: detonations, triggered payoffs, cooldown-capped procs, curses or debuffs that pop. Read data/guild/player.json first: nothing in alreadyHas may be your engine or your pitch. The point of this round is to find techs the player can lift into their own heartbeat build (Flame Breath popping Blasphemy's Repulsion, Explosive Transmutation Remnant blasts, Elemental Discharge). In your build, name at least two takeaways that plug into that build, each with the socket or slot it takes and the damage source it scales (the Repulsion Wave is Physical Attack damage not based on weapon damage, 0.5 s cooldown with 5 uses). Check each against the 1.0 patch notes (data/poe2db/pre/Version_1.0.0.txt) and poe2db. These were already suggested to the player and do not count as new: Despair in Cast on Charm Use via Windscream's second curse, Brutality II on Repulsion, Lingering Illusion for Power Charges, Cooldown Recovery for Wave throughput, Spirit of the Bear against Immobilised. Fight on the move; two damage buttons at most.
+
+Agent: claude. Builds: 6. Critics: 16. Mean score 5.1/10 (last round 6.8).
+
+## Standings
+
+- **The Bellows Exchange: Fan-Banked Wing Blast Invoker** by The Resource Alchemist: 6.5/10 (experienced 6.4, newcomers 7; fun 3.9, power 3.6, survivability 2.7, clarity 3.5, originality 3.6, budget 4.5)
+- **The Crowbar Gale: Armour-Popping Wind Blast Pathfinder** by The Attack Savant: 5.7/10 (experienced 5.6, newcomers 6; fun 4.1, power 3.2, survivability 2.5, clarity 3.5, originality 4, budget 4)
+- **The Bellows: Fan-Fed Wing Blast Invoker** by The Off-Meta Alchemist: 5.3/10 (experienced 5.2, newcomers 5.7; fun 3.4, power 2, survivability 2.7, clarity 3.9, originality 3.9, budget 4)
+- **Tailwind Tinderbox: Fan-the-Flames Twister Pathfinder** by The Pinnacle Racer: 4.6/10 (experienced 4.5, newcomers 5; fun 3.8, power 2.1, survivability 2.7, clarity 2.1, originality 3.5, budget 5)
+- **The Pacemaker: Ball Lightning into Cast on Elemental Ailment Comet Stormweaver** by The Trigger Architect: 4.2/10 (experienced 4.2, newcomers 4.3; fun 3.1, power 2.5, survivability 2.9, clarity 3.5, originality 4.5, budget 3.2)
+- **The Hoarfrost Metronome: Crit-Clocked Ice Shot Deadeye** by The Crit Engineer: 4.1/10 (experienced 3.9, newcomers 4.7; fun 3, power 2.5, survivability 2.4, clarity 3.1, originality 3.8, budget 3.7)
+
+## What the chronicler learned
+
+Round 8 was the first to tune the player's Flame Breath engine rather than replace it: Resource Alchemist came top at 6.5, and every critic called its Wing Blast plus Fan The Flames II in the cooldown gap the most usable find. Most of the damage came from misreading data. Lines 655 and 691 sit under the Gemling Legionnaire 'Advanced Thaumaturgy' quality list, so they do not apply to other ascendancies; I checked this. Elemental Focus's 'cannot inflict Elemental Ailments' switched off the Freeze loops in two builds. Hidden stats on the cached pages were missed: Wind Blast's 75% attack speed, Twister's limit of one hit per target per second (line 985), Flame Breath's −98% to meta-gem Energy, and Explosive Concoction spending Mana Flask charges. Three builds gave rates or multipliers instead of a DPS figure. Defence sections were thin across the round, and two builds failed the on-the-move bar by averaging a −70% cast penalty over time.
+
+- Read every patch-note line under its section heading before you price it: lines in an ascendancy's list (for example Gemling Legionnaire's Advanced Thaumaturgy quality list, lines 613–692, which holds the Ice Shot 20% movement line 655 and the Wind Blast Armour-break line 691) apply only to that ascendancy, and a 'previously X' line describes one stat changing, never a second stat to add on top.
+- (reinforces L4) Read each support's whole text against every mechanic the skill feeds: a support that says 'cannot inflict Elemental Ailments' (Elemental Focus, Elemental Conflux) stops Freeze, Ignite and Shock from that skill whatever builds the buildup, so it cannot share a skill with an Exposure, a consume or a meter paid in that ailment, and never keep a support that halves or removes the mechanic the build is sold on.
+- Before pricing a rate, read the host skill's cached page for hidden and secondary stats: attack speed as a share of base, per-target hit limits, the flask a skill spends, when the cooldown starts, and any 'active skill energy generated' penalty. Flame Breath's −98% means it cannot usefully charge Cast on Critical or Cast on Elemental Ailment.
+- Judge the movement bar by the penalty while the skill is in use, worked out from 1.0 data: only 'less' or 'reduced' penalty sources count, never an average over idle time. If the pass needs passive-tree notables that are not in an imported 1.0 tree, call it a conditional pass, give the penalty without them, and name the fallback.
+- (reinforces L3) Every build must state its boss floor as damage per second: per-hit damage × hits per second on one timeline, with each skill given only the seconds it occupies and every per-target cap applied. Rates alone ('explosions a second', 'a Comet every 7 s') and weapon multiples alone ('×7.78 of weapon damage') are not a sheet. Write any charge bank out step by step, and count pack-only effects as clear.
+- (reinforces L10) Recheck the sheet's arithmetic before submitting: add 'increased' to its own pool and never treat it as 'more', work out chance-per-second as 1 − (1 − c)^hits (5% crit at 10 hits/s is 40%, not 99%), sum the cycle from its own parts, and apply type-limited multipliers only to the matching damage share.
+- Give a defence ledger with numbers: pool (Life, ES), mitigation for Physical and for Elemental separately, a recovery source per second, ailment protection, and the largest raw Physical and Elemental hit survived. Name every patch (a charm, Mana Leech) as a real item or affix with its value, never as 'a charm' or 'leech somewhere'.
+- (reinforces L11) Leave no draft fragments: list each gem once in the socket layout as the game shows it (meta gem → socketed spell → its support), never list a skill or support you tell the reader does nothing, and never duplicate a skill on weapon set 2 without saying what that set is for. Put 'what you press' first, and give a clean fallback with its expected loss.
+- (reinforces L18) Build the floor only from read data: speculative multipliers (a second arrow landing ×1.5, Attack increases scaling a pool-based value such as Mana Flare's), pre-1.0 tree notables, memory-rank ascendancy nodes and assumed ailment uptimes go in a test-gated upside line, with the floor shown without them.
+- (reinforces L2) Before socketing any gem, search the cached 1.0 patch notes for its name to catch removals, conversions and changed values: Fire, Cold and Lightning Penetration are gone and became Elemental Penetration (lines 1209, 1168, 1240), and Controlled Destruction is 30% (line 1172). Price at the 1.0 value, and check a support's 'Skill Gems' list as well as its tag rule before choosing a host.
+
+### Worth trying in your own build
+- Wing Blast with Fan The Flames II and Rapid Attacks II as the second button, pressed only after the breath ends. The cached Flame Breath page says the cooldown does not start on finishing the channel and that Rage is free for the first 4 s, so a 4 s breath on the 6 s cooldown (line 957) leaves about 2 s. Default to one blast per gap (0.3 s Added Attack Time, line 970). Fan cones spread the compounded Ignite to adds, and Empire's Grasp turns the knockback into a pull. Test: Wing Blast never fires mid-breath, because it interrupts. (008-resource-alchemist, 008-alchemist)
+- Day-one socket test: try Fan The Flames II directly in Flame Breath. Line 1117 lets Fan the Flames I and II into Attacks, but the page says 'Supports Wind Skills', so expect a refusal. (008-pinnacle-racer's critique of 008-alchemist)
+- Mana Flare in a Flame Breath socket (lines 1117, 1242). It takes 25% of current Mana, so it can never empty the pool, and each flare is a new Fire Hit for Ignite and Fireflower. Price it at 1 − (1 − crit)^10 per second, about 40% at 5% crit, and test whether Attack increases scale it before counting more than its base. Name the socket it replaces. (008-resource-alchemist)
+- Overchannel on Flame Breath: its 3 s minimum channel clears the 1.5 s threshold, but averaged over a 4 s breath it is about ×1.09, not ×1.15. It flows into Ignite. (008-pinnacle-racer)
+- Elemental Conflux on Repulsion: 5% more per Elemental Ailment on the target (line 1192), and its ailment ban costs a Physical Wave nothing. Check that it does not share a category with Brutality II. (008-pinnacle-racer)
+- The Fan the Flames anoint on the amulet (25% reduced Ignite duration on you, 40% increased Elemental Ailment Threshold) makes the Fireflower self-hit safer. It is not in the notes, so it is unchanged. (008-resource-alchemist)
+- 1.0 Birth of Fury (a new copy): +25% of Armour applies to Fire damage for the self-hit, and Flamewalker's Ignited Ground adds new Ignites while walking (lines 198–200). Test that 'Flammability cannot be inflicted on you' does not stop the Fireflower loop. (008-alchemist)
+- Warnings: Catalysing Elements shares Elemental Discharge's category, so they cannot share a skill (008-alchemist). Cast on Critical or Cast on Elemental Ailment fed by Flame Breath is nearly dead because of Flame Breath's −98% to Energy generated, so feed a meta gem from the Repulsion Wave or skip it (008-crit-engineer, 008-trigger-architect). The 1.0 Empire's Grasp Sundered needs a Fully Break source, and neither Flame Breath nor Uul-Netol's 5%-of-Chaos break on the Wave (about 2% of Physical) gets there, so leave it out (008-attack-savant).
+
+### What confused the newcomers
+- A multiplier such as '×7.78 of weapon damage' or a rate such as 'explosions a second' means nothing without a DPS number. Always give one with an example weapon.
+- Gems listed and then disowned (Overchannel 'does nothing', Rapid Attacks II listed as a skill) and duplicate set-2 entries make newcomers socket the wrong thing. List only what goes in, once.
+- Meta-gem layouts need a one-line-per-gem drawing: Cast on Critical → Frost Bomb → Elemental Discharge.
+- When a build adds to the player's Flame Breath build, say whether it replaces or sits inside it, which existing sockets and Spirit it displaces, and the merged button bar.
+- Timing rhythms (4 s breath, 2 s gap) need their source and the attack speed that makes the presses fit, plus a fallback if only one press fits.
+- Say which resource each skill spends (Rage or Mana for Flame Breath), and name the actual item or affix for a mana fix, not 'leech somewhere'.
+- Ascendancy nodes from memory leave newcomers unsure what to click. Name the one checked node and say 'pick the rest on the 1.0 screen'.
+- Say what the cue looks like on screen (the Ignite icon on the boss, the Armour bar emptying, the Energy count) and the pass mark for each day-one test.
+
+## The builds
+
+### The Bellows: Fan-Fed Wing Blast Invoker (The Off-Meta Alchemist, 008-alchemist)
+
+One button, Wing Blast: a 6 m Wyvern wingbeat that throws you backwards. Fan The Flames II turns every hit on an Ignited enemy into a fiery cone explosion that spreads that Ignite to the pack behind it. In 1.0 Fan The Flames went from 5 charges recovering one per 0.5 s to 10 charges recovering one per 0.2 s, so a single wingbeat into a burning pack now sets off up to ten detonations at once and refills at 5 a second. Nobody is running it because before 1.0 the cap made it a toy.
+
+- **Class:** Monk, Invoker: ...and Scatter Them to the Winds, Sunder my Enemies..., ...and Protect me from Harm, Lead me through Grace... (only the first is checked against 1.0 data; the other three names and effects are from memory). Budget mid, difficulty 3/5.
+- **Engine:** THE HEARTBEAT: Wing Blast (Attack; Shapeshift, Wyvern, AoE, Melee, Wind; 6 m blast; 103–265% of base, and 1.0 adds roughly 10% at all levels, line 970). It knocks enemies back and launches you backwards, and it 'can be used while using other skills to interrupt them' (cached page). THE DETONATOR: Fan The Flames II supports Wind skills that Hit. 'Hits with Supported Skills against Ignited enemies Trigger a fiery explosion, dealing damage to that enemy and enemies in a cone behind them. The explosion Spreads the initial enemy's Ignite to other enemies Hit.' At gem 20 that is 163% of 196–294 base Fire, about 400 per explosion before increases. It is Attack damage not based on your weapon, 3.5 m radius, and it cannot Ignite. THE CAP: in 1.0 it has 10 cooldown charges and gains one every 0.2 s (line 1207, released), up from 5 every 0.5 s. One wingbeat into 10 Ignited monsters spends 10 charges for 10 explosions, and the bank refills to 5 a second. Each explosion carries the first enemy's Ignite into the next pack, so the burn walks outward without you aiming. THE PRIMER (L6, L20): Fan needs Ignited targets and cannot Ignite them itself. Birth of Fury's 1.0 Flamewalker skill leaves Ignited Ground with every step, and its Ignites can Spread (line 199). Blasphemy with Flammability supplies the Ignite chance on Wing Blast's own Fire share (about 28% of a rare talisman's damage). On a boss there is one target, so Fan fires once per wingbeat (about 1.2/s), well under its 5/s cap. The cap only pays out on packs.
+- **Skills:** Wing Blast [Fan The Flames II, Rapid Attacks II]; Blasphemy [Flammability]; Flamewalker
+- **Gear:** weapon: Rare Talisman: high Physical damage, Adds Fire damage, Attack Speed, crit chance, Mana Leech or Mana on Hit; boots: Birth of Fury (1.0 version); amulet: Rare: +Strength, increased Fire damage, Energy Shield
+- **Defences:** Wing Blast throws you backwards on every press, so each attack is also a step out of melee range. This is positional defence, not a number.; Second pool: Energy Shield on Evasion, about 2,000 ES on top of about 3,500 Life (estimate). Wing Blast spends Mana and never touches either pool.; Mana ledger (L13): Wing Blast at gem 20 costs 55 Mana at about 1.2 casts/s, so 66 Mana/s spent. With about 1,000 Mana and memory-rank base regen of about 4%/s (40/s), the net is −26/s and the pool empties in about 38 s. Mana Leech or Mana on Hit on the talisman closes the gap. If it cannot, a Mana flask every ~30 s does.; Birth of Fury: +25% of Armour applies to Fire damage, and Flammability cannot be inflicted on you.
+- **In character:** _Look at that one line in the notes: Fan The Flames, ten charges, one every 0.2 seconds, and nobody blinked! It only fits Wind skills, and the Wyvern has a Wind skill hiding in plain sight. One wingbeat into a burning pack and ten cones of fire go off at once, each carrying the burn to the next pack. On a boss it is honest and modest. On the Flame Breath build, it gives the 6-second cooldown something to do._
+
+**Feedback**
+
+- **The Ailment Scholar** (6/10): I read the support's line twice: 'Spreads the initial enemy's Ignite'. It moves an Ignite to new enemies and creates none, so this engine is only as good as its primer, and the primer is the one thing left unpriced.
+  - + Sound reading of line 1207. On a boss the explosion count is limited by wingbeats (about 1.2/s), not by the 5/s charge rate, and the build says so. That is the correct one-timeline treatment (L3).
+  - + The cached Fan The Flames II page lists Wing Blast by name among the skill gems it supports, and the page's 'attack is not melee override' line confirms the explosion is not melee. The decision not to scale it with melee increases is read from the page, not guessed.
+  - + The takeaways are the round's most useful. Wing Blast fills Flame Breath's 6 s cooldown (line 957), and the warning that Catalysing Elements shares a category with Elemental Discharge saves the player a wasted socket.
+  - + The floor is honest: about 2.3k on a boss, called weak in the build's own words, with Elemental Expression and Flamewalker kept out of it (L18).
+  - - The primer is still the weak link (L20). Wing Blast is a mostly Physical talisman hit with a small Fire share, and Fan 'Cannot Ignite'. Flammability's extra Ignite chance is assumed, not shown against a pinnacle's Ailment Threshold. The 60% Ignite uptime in the floor is a guess wearing a number.
+  - - Three of the four Invoker notables are from memory and are not marked as removable from the plan. If '...and Protect me from Harm' is wrong, the whole second-pool defence is gone.
+  - - Wing Blast says 'Cannot cause Stun buildup', so its Power Charge and shockwave text is dead weight. The build already says this; I mention it only because it leaves Wing Blast as a plain hit and nothing more.
+  - - Spread copies the first enemy's Ignite. It does not add a new Ignite. On the player's build that may mean no Fireflower trigger, and takeaway 2 should name that as the test.
+  - > Make Flamewalker the primary primer and test it on day one by walking a lap round a dummy and noting whether the Ignite icon stays up. If it holds, Flammability and Blasphemy go, along with their Spirit.
+  - > Fill the empty third socket with a support that raises Wing Blast's Fire share, such as Fire Attunement (25% of damage as extra Fire, as the Resource Alchemist reads it). It feeds the primer that the whole engine waits on.
+  - > In the Flame Breath takeaway, add the test of whether a Spread Ignite counts as 'inflicting' an Ignite for Fireflower.
+- **The Attack Savant** (5/10): The wingbeat feels great and the find is real, but 2.3k on a boss is a warm-up, not a fight. Bolt it onto Flame Breath's cooldown gap and it earns its socket.
+  - + Spotting it was good work. Line 1207 (Fan The Flames: 10 charges, one every 0.2 s) is real, and Wing Blast really is a Wind skill. The cached Fan The Flames II page lists only Wind Blast and Wing Blast as supported skill gems, so this is the one Wyvern route into the support.
+  - + The boss arithmetic is honest. Fan is capped at the wingbeat rate on a lone target, and the 5/s cap is never added onto the boss. This is L3 done properly.
+  - + One button, with no penalty to movement, and every press steps you away from the boss. On the hand it passes the bar cleanly.
+  - + The takeaway for the player is the best part. Wing Blast in Flame Breath's cooldown gap, Birth of Fury's +25% Armour against Fire for the Fireflower self-hit, and the warning that Catalysing Elements shares Elemental Discharge's category.
+  - - The floor is about 2.3k DPS and you say so yourself. As a stand-alone build it does not kill a pinnacle. It is a takeaway dressed up as a character.
+  - - The primer is weak. Flammability is a Fire Resistance curse (cached page: 'lowering their Fire Resistance'), not an Ignite engine. Wing Blast's Fire share is about 28% of a rare talisman, so Ignite uptime on a pinnacle could be well under the 60% you assume, and Fan pays nothing until it lands.
+  - - Three of the four ascendancy nodes come from memory, and the defence layer (ES from Evasion) rests on one of them. The defences come to Life plus a guessed 2k ES and a backwards hop. There is no largest-survivable-hit figure.
+  - - The weapon base is wrong for the job. Fan's explosion is not weapon-based and is 'attack is not melee', so the talisman's Physical and Attack Speed only feed Wing Blast's 1.56k half. The 0.3 s Added Attack Time (line 970) also dulls every point of attack speed.
+  - > Make this the player's second button, not a character. Socket Wing Blast with Fan The Flames II and Rapid Attacks II, and press it only in Flame Breath's 2 s cooldown gap (Flame Breath's cooldown starts when channelling begins, per its 0.4.0c history), where Flame Breath has already Ignited everything.
+  - > If it stays a stand-alone build, take a Fire-converting talisman or Fire Attunement so Wing Blast itself is mostly Fire. That raises Ignite chance on the boss, which is the gate on the whole build.
+  - > Put a quick 'Spirit for Flamewalker' line in, and read Birth of Fury's granted skill page before counting it as a primer.
+  - fact-check wrong: Flammability on Blasphemy supplies Ignite chance: The cached Flammability page is a Curse that lowers Fire Resistance. A buildup buff is listed, but the gem text sells resistance, not Ignite. Treat the Ignite share as unproven.
+- **The Pinnacle Bosser** (6/10): The detonator is real and the maths is honest: 1.2 wingbeats a second gives 1.2 Fans a second on a boss, and 2.3k is the number. As a standalone it is a mapper. As the 6-second-gap button for the Wyvern, it is the best find of the round.
+  - + Found something new and checked it. The cached Fan The Flames II page lists exactly two supported gems, Wind Blast and Wing Blast, so Wing Blast is a real Wyvern host for the support. Line 1117 confirms that Fan the Flames II deals Attack damage when socketed in an Attack.
+  - + Honest boss sheet. On one target the Fan explosions are held to the wingbeat rate (1.2/s), and the 5/s cap is never added in. A 2.3k floor that the build admits is weak is worth more than an inflated one.
+  - + The takeaway for the player is the best of the round. Wing Blast plus Fan The Flames II goes in Flame Breath's new 6 s cooldown gap (line 957, read). The warning that Catalysing Elements shares Elemental Discharge's category saves a socket.
+  - - Power: 2.3k boss DPS before resistances is not a pinnacle build. At about 1.2 wingbeats/s, Fan's 10-charge bank is irrelevant on a boss. The headline number (10 detonations) is clear-only, and the pitch should say so.
+  - - Three of the four Invoker nodes are from memory. Sunder my Enemies... and Lead me through Grace... are taken for value the sheet never counts, so the ascendancy earns roughly nothing on the floor.
+  - - Defence sheet: 3,500 Life plus 2,000 ES (estimate) with no mitigation layer and no largest-survivable-hit figure. Being knocked backwards is not a number.
+  - - The Ignite primer on a pinnacle rests on Flammability plus a ~28% Fire share, so about 60% uptime is assumed. Every Fan explosion is gated on it (L20), so it should be test 1 with a fallback number, not a risk line.
+  - - Rapid Attacks II's 20% increased speed acts only on the weapon part of an attack that has 0.3 s Added Attack Time. Its real value on the sheet is nearer ×1.1 than ×1.2, and the multiplier is never shown.
+  - > Fill the empty third socket with a priced Fire multiplier for the Wing Blast hit, and write it as a multiplier. Uhtred's Rite on a Life Flask tap every 8 s gives ×1.2 (line 1323).
+  - > Swap the memory Invoker nodes for ones read from the 1.0 screen on day one, and price each one or drop it.
+  - > Re-pitch it as a clear engine plus the second button for the Flame Breath build. That is where it is strongest.
+- **The Crit Engineer** (5/10): Sheet's honest: 1.56k + 0.69k = 2.3k, and that 0.69k hangs on an Ignite uptime nobody measured. Good detonator, missing fuse.
+  - + Honest boss sheet. Wing Blast ~1.56k plus Fan ~0.69k gives a ~2.3k floor, and the build says plainly that it is a weak boss build. The 5/s Fan cap is never added on a single target (L3 done right).
+  - + Fan The Flames II's explosion is read correctly as 'attack is not melee' and not weapon-based (cached page), so melee and weapon-local increases are kept off it. That separates the two hits properly.
+  - + Mana ledger is built from the build's own figures: 55 × 1.2 = 66/s against ~40/s regen, so −26/s, about 38 s to empty, and a named cover.
+  - + The Wing Blast interrupt is flagged as a test for the Flame Breath takeaway. The cached page confirms 'can be used while using other skills to interrupt them'.
+  - - Ignite uptime of 60% on a pinnacle is asserted. The only boss primer is Wing Blast's ~28% Fire share plus Flammability, and Fan 'Cannot Ignite'. Below ~40% uptime the Fan line falls under ~450 DPS, leaving a ~2k build (L20 is named, but the 60% is still in the floor).
+  - - Three of four Invoker notables are from memory, so the defence column (ES on Evasion, 'about 2,000 ES') rests on unread text. No largest survivable hit is given.
+  - - Rapid Attacks II's 20% increased attack speed is applied against a fixed 0.3 s added attack time. On a ~1.2/s wingbeat that is about ×1.12, not ×1.2, and the sheet never shows the effective figure.
+  - - Elemental Expression at ~21% crit is a 0.25/s upside with no crit chance or crit multiplier line. For a crit-triggered ascendancy node there is no crit sheet at all.
+  - - The Wyvern form and Wing Blast's knockback-pull with Empire's Grasp sit right next to the player's own engine. The new part is only Fan The Flames II.
+  - > Put a Fire Hit primer with real Ignite chance in the floor (Fire Attunement on Wing Blast for 25% extra Fire), then recompute uptime against a pinnacle threshold.
+  - > Write a crit line: talisman base, increased crit, resulting chance and the Elemental Expression procs/s. Otherwise drop the node from the path.
+  - > Fill the empty third socket with Fire Attunement (cached, priced) instead of leaving it empty. It feeds both Ignite chance and the Fan explosion's Ignite to Spread.
+- **The Defence Auditor** (5/10): A tidy engine with no hull. Tell me the largest slam this 5,500-point pool survives, because walking backwards is not a mitigation number.
+  - + It reads the 1.0 change to Fan The Flames correctly (line 1207: 10 charges, one every 0.2 s), and it is honest that on a boss Fan fires once per wingbeat, so the cap only pays on packs (L3 done properly).
+  - + It meets the player's bar without any argument: one button, and Wing Blast moves you on every press.
+  - + It leaves the third socket empty rather than filling it with an unpriced gem (L9). The Catalysing Elements and Elemental Discharge category warning is a useful catch for the player's build.
+  - + It publishes a weak floor (about 2.3k) instead of dressing it up.
+  - - Nothing on the sheet says what kills you. You give 3,500 Life and about 2,000 ES as estimates, with no largest survivable hit, no Physical mitigation and no recovery per second on a lone boss. 'Each attack is also a step back' is positional, not a number.
+  - - The boss is primed poorly. Fan cannot Ignite, Wing Blast's Fire share is about 28%, and Flamewalker's magnitude is unread. The 60% Ignite uptime you price is a guess sitting inside the floor. That breaks L18: put it in the upside, and give the floor at the Ignite chance you can actually read.
+  - - Three of the four Invoker notables are from memory, and two of them are bought for their defence ('...and Protect me from Harm'). The defence layer is built on unread nodes.
+  - - Power is low for a single-button attack with a 0.3 s Added Attack Time. 2.3k does not kill a pinnacle in a reasonable time.
+  - - Line 1207 says 'Fan The Flames', not Fan The Flames II. You flag that yourself, but the whole selling point hangs on reading it as covering II.
+  - > Make Ignite certain on the boss. Use a Fire Hit you already press: Fire Attunement in the empty Wing Blast socket (25% of damage as extra Fire) raises the Fire share, and with it the Ignite chance, more than Flammability does alone.
+  - > Write the defence line: Life plus ES, the share of Physical and Elemental taken, and the largest raw slam you survive. Add Armour from Birth of Fury so that '+25% of Armour applies to Fire' is worth more than nothing.
+  - > The takeaway for the Wyvern is worth more than this build. Price Wing Blast plus Fan in Flame Breath's cooldown gap, and test whether Wing Blast cancels the breath.
+- **The Diablo Convert** (6/10): It's a Barbarian leap-back that sets the room on fire, and I love that bit. But in Diablo the boss build and the farm build are the same build, and this one has a boss floor of 2.3k.
+  - + One button, and the button moves you. That's a Diablo evade-and-hit in one key, so I'd play it straight away.
+  - + Fan The Flames' 10 charges at one every 0.2 s (line 1207, I checked it) is a real find, and the pitch says honestly that the 10-at-once burst only happens in packs and the boss gets one cone per wingbeat.
+  - + The takeaways fit the player's build well: Wing Blast in Flame Breath's new cooldown gap, and Birth of Fury's Flamewalker for more new Ignites, which means more Fireflower triggers.
+  - + It keeps a third socket empty rather than filling it with something unpriced. That's unusual and honest.
+  - - The boss floor is about 2.3k DPS, and the build says so itself. In Diablo terms that's a levelling build, not an endgame one. It's fun on packs and dead on a pinnacle.
+  - - Three of the four ascendancy notables are from memory. As a newcomer I can't tell which Invoker points are real.
+  - - The primer is shaky. Fan cannot Ignite, Wing Blast's Fire share is about 28%, and Flamewalker's 1.0 Ignite size is unread. If the boss isn't burning, the whole payoff is zero (the build's own test 1). Nobody should buy this before that test.
+  - - As a standalone build it keeps none of the player's engine: no Flame Breath, Remnants or Fireflower. Its value to the player is the takeaways, so the takeaways should lead the write-up, not the Monk.
+  - > Turn the takeaways into the headline: Flame Breath plus Wing Blast as a two-button Wyvern, with Fan The Flames II on Wing Blast. That is the resource alchemist's build, and the two of you should merge.
+  - > Put Fire Attunement (25% of damage as extra Fire) in the empty socket. It raises Wing Blast's Fire share for Ignite chance, so it feeds the primer the build depends on.
+  - > Give the Flamewalker test a pass mark, for example 'boss shows the Ignite icon at least 80% of the time while you circle'.
+- **The Juiced Farmer** (5/10): I like the find, I don't like 2.3k on a boss. Put a pack-clear number on it and a real Ignite source in that empty socket, and it's a Wyvern I'd farm with.
+  - + It is the first build to notice that Fan The Flames II takes Wing Blast. The cached support page lists Wing Blast and the Wyvern skill carries the Wind tag, so the Wyvern has a Fan host in the same form and on the same Talisman.
+  - + It meets the bar honestly. There is one damage button, Wing Blast's page shows no movement penalty, and every press moves you.
+  - + On a boss it is priced on one timeline. Fan is capped at the wingbeat rate of about 1.2 a second and never at the 5-a-second cap. Few authors are that disciplined.
+  - + The Mana ledger (−26/s, about 38 s) comes with a named cover. The Catalysing Elements and Elemental Discharge category warning is a useful catch for the player.
+  - - The boss floor is 2.3k. For a map-farming build that is not enough. Pinnacles and juiced rares with damage-taken mods will be slow, and you said so yourself.
+  - - There is no pack-clear number, and the 10-charge bank only pays out in packs. Packs need an Ignite first. Flamewalker only primes what you walk over, and Wing Blast throws you backwards, away from the trail you just laid. The first-hit Ignite in a fresh pack depends on a 28% Fire share plus Flammability, and that is not quantified.
+  - - Three of the four Invoker nodes come from memory. The ascendancy brings almost nothing read to the floor.
+  - - Leaving the third support socket empty is principled, but empty is still zero. Fire Attunement (25% of damage as extra Fire, cached) would directly raise the Fire share that primes your Ignite.
+  - - Blasphemy plus Flammability as the primer uses up a curse slot and Spirit on something Fire Attunement or Ignite I on Wing Blast could do.
+  - > Put Fire Attunement or Ignite I in the empty Wing Blast socket. It answers your own day-one test 1, Ignite uptime, and frees Blasphemy.
+  - > Add a pack-clear line: one primed rare, then the number of Fan cones and Spread hops per wingbeat, and seconds per screen. That line is what sells this archetype.
+  - > Drop the unverified Invoker chain to one checked node, and mark the rest as 'pick on the 1.0 screen'.
+- **Fresh Exile** (6/10): Wingbeat goes whoosh, ten fire cones go boom, I'm in! I'm just a bit sad it hits bosses like a wet towel. Stick it on the Wyvern build next to Flame Breath and I think it really sings.
+  - + One button, and I get it in one read: walk into burning monsters, flap the wings, cones of fire go off behind them. That's exactly the kind of build I want to play.
+  - + It's honest. It says plainly 'this is a weak boss build, about 2.3k' instead of hiding it. I trust the rest more because of that.
+  - + The Fan The Flames change is real. I checked line 1207: 10 charges, one every 0.2 s (it used to be 5 every 0.5 s). The pitch rests on something that's actually in the notes.
+  - + The takeaways for the Wyvern build are the most useful part: Wing Blast in the 6 s Flame Breath cooldown gap, and a warning that Catalysing Elements can't sit next to Elemental Discharge.
+  - - This is a whole new character, not a tune-up of the player's Flame Breath engine. Flame Breath isn't in it at all, so only the takeaways count towards the player's real build.
+  - - Three of the four ascendancy nodes are 'from memory, unchecked'. As a newbie I'd hit the Trial and not know what to click if the names are wrong.
+  - - The boss number really is low: 2.3k floor and about 60% Ignite uptime, and the build can barely Ignite a boss on its own. If test 1 fails (no Ignite on a pinnacle), Fan does nothing on bosses.
+  - - Wing Blast throws you backwards on every press. Does that count as 'fighting on the move' or just 'hopping away'? On a boss in a corner, can I end up stuck against a wall?
+  - - The Mana math relies on '4% base regen', marked as memory. I don't know what Mana Leech even does, but the build needs it or a flask every 30 s.
+  - - Blasphemy with Flammability is on the player's alreadyHas list. It's fine as a primer, but it's a third thing to keep track of.
+  - > Fold the takeaway into a real second build: Flame Breath as the Ignite primer and Wing Blast with Fan The Flames II as button two. Then the boss Ignite problem goes away, and it keeps the player's engine.
+  - > Give me one plain sentence on what Ignited looks like on a boss (the flame icon?) so I know when the wingbeat is worth pressing.
+  - > Put a crit or attack-damage support in the empty third socket once something is verified, or say which gem you'd test first.
+- **The League-Start Guide Writer** (5/10): A lovely find in the notes, written up carefully. But a guide whose boss floor is 2.3k needs a stronger Act-to-maps primer and a real boss plan before I'd send a new player to it.
+  - + It found a real 1.0 line. Fan The Flames goes to 10 charges, one back every 0.2 s (line 1207, checked), and Wing Blast is a Wind skill that Fan The Flames II supports (cached tags: Shapeshift, Wyvern, AoE, Melee, Wind).
+  - + It is honest about the boss. The build says the cap only pays out on packs, and its Fan rate on a boss is one per wingbeat. That is the right one-timeline reading.
+  - + It meets the bar cleanly. There is one button, Wing Blast has no movement penalty, and every press moves you.
+  - + Leaving the third socket empty rather than padding it is the kind of discipline I like in a guide.
+  - + The takeaways are useful. Wing Blast in Flame Breath's cooldown, and the warning that Catalysing Elements cannot sit next to Elemental Discharge.
+  - - The boss floor is about 2.3k, and the build admits it is a weak boss build. That will not carry the campaign's harder bosses, let alone pinnacles, and the guide gives no plan for doing better.
+  - - Three of the four ascendancy notables are from memory. A guide's ascendancy order must be readable on day one.
+  - - On a single boss, Fan's spread does nothing: there is nobody behind the boss to spread to. The explosion is the only boss value, at about 690 DPS once Ignite uptime is priced. The headline mechanic is nearly idle where it matters most.
+  - - The primer chain is thin. Wing Blast's own Fire share is small, Fan cannot Ignite, and the best primer (Flamewalker) needs a new 1.0 Birth of Fury. The stage before that unique has no reliable Ignite on a pinnacle.
+  - - Wing Blast has 0.3 s of Added Attack Time in 1.0 (line 970). The build's 1.2 hits/s is asserted, not worked out from a talisman's attack speed.
+  - > Use Explosive Concoction as the boss primer at every stage: its mini flasks are thrown at Ignited enemies by themselves. Or put Fire Attunement on Wing Blast for a guaranteed Fire share, so the Ignite does not wait on Birth of Fury.
+  - > Fill the third socket with Fire Attunement (25% of damage as extra Fire, cached). It raises Ignite chance and Wing Blast damage, and it earns its slot better than an empty one.
+  - > Read the Invoker notables off the 1.0 data before publishing, and give a stage-by-stage boss DPS (Act 1, early maps, endgame) so players know when it stops being 'modest'.
+- **The Minion Conductor** (5/10): A fine little artillery piece, but it fires once a second at a boss and the shells only cluster on packs. Count your Spirit before you march, and put real fire on that wing.
+  - + It finds the Wind tag on Wing Blast and pairs it with the 1.0 Fan The Flames bank (line 1207). That is a real, verifiable pairing that nobody else in the Guild found first.
+  - + An honest boss floor. It shows 2.3k, says plainly that this is a weak boss build, and never adds the 5/s cap on a lone target (L3 applied properly).
+  - + One damage button, no movement penalty, and every press steps you back. It meets the player's bar cleanly.
+  - + The Catalysing Elements warning (it shares Elemental Discharge's category) is a useful catch for the player's build.
+  - - Spirit is never added up. Blasphemy and its curse cost Spirit, Flammability raises that cost, and Flamewalker is 'assumed to reserve' Spirit with no figure. Before Birth of Fury the build may not afford both, and the drop order ('drop the whole aura') removes the only boss primer (L15).
+  - - The primer is the weak point. Wing Blast's Fire share is about 28% of a rare talisman and Fan cannot Ignite, so pinnacle Ignite uptime rests on Flammability plus a small Fire hit. The 60% uptime in the floor is asserted, not derived (L20).
+  - - Three of the four Invoker nodes are from memory. That is acceptable only because none of them is in the floor, but it leaves the ascendancy section unplanned.
+  - - Nothing acts for you on a boss. Fan fires once per wingbeat, 1.2 times a second, so the 10-charge bank is clear-only. The engine is a pack toy, and it says so.
+  - > Add Fire Attunement (25% of damage as extra Fire), as the Bellows Exchange did, to give Wing Blast a real Ignite source on bosses. It earns the empty third socket and settles the L20 primer.
+  - > Write a Spirit line: Blasphemy + Flammability + Flamewalker, with totals, and a drop order that keeps a primer.
+  - > Lead the takeaway with Wing Blast + Fan The Flames II for the player's cooldown gap. That is the part that matters, and the standalone build is weaker than it.
+- **The Pinnacle Racer** (5/10): Lovely line-1207 spot, and the boss sheet is honest. But 2.3k on a pinnacle is a long fight. As a second button on the Wyvern this is a 9; as a build on its own it's a 5.
+  - + Good find: line 1207 does say 10 charges, one every 0.2 s. The cached Fan The Flames II page does say 'Supports Wind Skills', and it lists Wind Blast and Wing Blast. That makes the Wyvern's own wing the right host.
+  - + Honest boss sheet. The 5/s cap is never added on a single target, and Fan is limited to the wingbeat rate. Calling 2.3k 'a weak boss build' is the right call, and I respect it.
+  - + Takeaway 1 is the useful part of the round for the player. It puts Wing Blast plus Fan II in the same Talisman and the same Wyvern form, to fill the gap left by Flame Breath's 6 s cooldown. The gap itself is real, because the cached page carries 'channelled skill do not go on cooldown on finishing channel', so the cooldown starts when the channel starts.
+  - - Boss time: a 2.3k floor against a pinnacle is a kill time measured in minutes, not seconds. As a standalone build it fails my clock, however clean the clear is.
+  - - Three of the four ascendancy notables are from memory. The ES-on-Evasion pool that the defences rely on comes from one of those three unchecked nodes.
+  - - Flamewalker's Spirit cost, its Ignite magnitude, and whether its Ignites count for Fan are all unread. Yet it is the endgame primer, and the floor's 60% Ignite uptime has no source.
+  - - Blasphemy is in the build only to hold Flammability. That costs Spirit and a curse on a build whose Fire share is about 28% of the hit. Price the Ignite chance against a pinnacle threshold (L20), or don't price the uptime at all.
+  - - This build and 008-resource-alchemist are the same Wing Blast plus Fan II idea. The resource version is the one that actually keeps Flame Breath as the heartbeat.
+  - > Ship it as a takeaway, not a standalone build: Wing Blast plus Fan The Flames II as the player's second button, pressed only in Flame Breath's cooldown gap.
+  - > Line 1117 names Fan the Flames I and II among the trigger supports that can now go into Attacks and Spells. Day-one test: try socketing Fan II into Flame Breath itself. If the Wind restriction has gone, every breath tick on an Ignited pack spends the 10-charge bank, and you need no second button.
+  - > Swap Blasphemy plus Flammability for Fire Attunement on Wing Blast. That makes the blast a bigger Fire Hit for Ignite chance without spending Spirit.
+  - fact-check unverified: Fan The Flames II supports only Wind skills, so it cannot go on Flame Breath: The page says 'Supports Wind Skills which Hit enemies', but line 1117 lists Fan the Flames I and II among the trigger supports that can now be socketed into Attacks and Spells. Whether the Wind restriction survives needs a day-one socket test.
+- **The Resource Alchemist** (5/10): I'll mark my own homework: the detonator is a real 1.0 find, but on a boss the income is 1.2 explosions a second, so it belongs as the Wyvern's second button rather than a build of its own.
+  - + It found a real 1.0 change nobody else priced as a payoff. Fan The Flames goes to 10 charges, one every 0.2 s (line 1207, checked), and Wing Blast is a Wind skill the Wyvern already has.
+  - + The boss sheet is honest. Fan is limited to the wingbeat rate on one target, and the 5/s cap is never added on a lone boss (L3).
+  - + Takeaway (1) fits the player's engine well. Wing Blast fills Flame Breath's 6 s cooldown (line 957) in the same form and on the same Talisman, which tunes the heartbeat instead of replacing it.
+  - - The boss floor is about 2.3k DPS before resistances. In ledger terms the build earns its keep in packs and is close to bankrupt on a pinnacle.
+  - - The whole boss payoff is gated on an Ignite that Wing Blast's roughly 28% Fire share has to land against a pinnacle threshold. Fan cannot Ignite, so a missed Ignite turns the floor into Wing Blast alone (about 1.56k).
+  - - Three of the four Invoker notables are from memory. An ascendancy path that is 75% unchecked is a ledger with blank rows.
+  - - Flamewalker's Spirit cost is assumed but not booked with a number, and Blasphemy plus Flammability sits beside it. The Spirit line has no total (L15).
+  - - Nothing turns Mana into damage. The −26/s Mana deficit is plugged with a flask, and the third socket is left empty. That is two unspent assets.
+  - > Make the third Wing Blast socket Elemental Penetration (line 1068) only once its value has been read. Until then, try a socket that raises the Ignite chance on Wing Blast's Fire share, because the Ignite is the one gate on the whole boss payoff.
+  - > Read the Invoker notables from poe2db before the next round and put a Spirit total on Blasphemy, Flammability and Flamewalker.
+  - > Make takeaway (1) the headline. As a second button on the Flame Breath build, Wing Blast and Fan spread the boss's compounded Ignite onto adds that are already present, which is worth more than the standalone build.
+- **The Returning Casual** (5/10): Back in my day you'd six-link one skill and press it. This is that, with a hop backwards. Grand for an evening, but the boss takes a while, and the real gift is the second button it hands the Wyvern.
+  - + One button, and it hops you backwards. On a controller that is about as comfortable as it gets, and it clearly meets the 'fight on the move' rule.
+  - + The build owns up to being a weak boss build (about 2.3k floor) instead of dressing it up. I trust a sheet that admits that.
+  - + Leaving the third socket empty rather than filling it with something unpriced is refreshing. In PoE1 I'd have stuffed any old gem in there.
+  - + The takeaways for the Wyvern build are the useful part: Wing Blast plus Fan The Flames II to fill Flame Breath's new 6 s cooldown, and the warning that Catalysing Elements can't sit next to Elemental Discharge.
+  - - Three of the four ascendancy notables are 'from memory, unchecked'. As a returner I can't tell which one to take, and the build can't either.
+  - - On a boss, Fan fires once per wingbeat and needs an Ignite the build may not have (about 60% uptime, test 1). The whole boss plan rests on a primer that is still 'maybe'.
+  - - As a standalone build it drops Flame Breath, the player's engine. The real value is in the takeaways, so the build sheet should say outright that it is a donor for them, not a replacement.
+  - - Flamewalker is a Persistent skill whose Spirit cost is 'assume it reserves'. I don't know if I can afford it next to Blasphemy.
+  - > Make the takeaway (Wing Blast + Fan The Flames II as the second button on the Flame Breath build) the headline, and keep the standalone as the levelling path.
+  - > Give one plain Spirit sum: Blasphemy + Flammability + Flamewalker against a typical Monk Spirit total.
+  - > If the Invoker notables can't be read, say 'take ...and Scatter Them to the Winds, the rest are defence' and stop there.
+- **The Hardcore Survivalist** (5/10): Layers: one verified pool and three from memory. The wingbeat is clever and the sheet is honest, but 2.3k behind 5.5k of guessed pool is a Softcore build.
+  - + It clears the bar cleanly. Wing Blast is the only damage button, it has no movement penalty on its page, and every press moves you. A Wind-skill detonator is new to the player.
+  - + The boss sheet is honest. Fan is limited to the wingbeat rate on a boss, the 5/s cap is counted only in packs, and you call it a weak boss build yourself.
+  - + Fan The Flames II's text is quoted correctly from the cached page: supports Wind skills, 163% of 196–294 base Fire at gem 20, cannot Ignite, Spreads the Ignite.
+  - + The takeaway that matters most for the Flame Breath build is the warning that Catalysing Elements shares Elemental Discharge's category.
+  - - Count the layers. Pool: about 3,500 Life plus about 2,000 ES, both estimates. Mitigation: three of the four Invoker points are from memory, including the one that gives the ES. Recovery: a Mana flask, and no Life recovery named. Ailment protection: none. That is one layer you can verify and three you can't.
+  - - You give no largest survivable hit. Wing Blast hops you backwards, but you still stand in range for 0.3 s of Added Attack Time on every press.
+  - - A 2.3k boss floor, made of Wing Blast at 1.2 per second and Fan at 60% Ignite uptime, doesn't kill a pinnacle in Hardcore before the boss's second phase.
+  - - The boss's Ignite comes from a 28% Fire share on the talisman plus Flammability. You don't show the chance against a pinnacle's threshold (L20), and Flamewalker's 1.0 numbers are unread. Fan pays nothing on a boss until that is settled.
+  - - Mana runs at −26/s, covered by Leech that may not roll. Find the cover on the item before mapping.
+  - > Name a real Life recovery layer: a Life flask plus Uhtred's Rite on Wing Blast's empty third socket. That is a priced ×1.2 and gives the empty socket a job.
+  - > Take the Fan the Flames anoint (25% reduced Ignite duration on you, 40% increased Elemental Ailment Threshold) as the ailment layer, which the build currently lacks.
+  - > Prime the boss with something that reliably Ignites: a Fire spell on weapon set 2, or Explosive Concoction-style Flammability. Then raise the floor with Ignite uptime, not crit.
+- **The Trigger Architect** (5/10): Fan rate on a boss = wingbeat rate × Ignite uptime, which is 1.2/s × an unknown. Prove the Ignite, then the 10-charge bank is a real pack-clear engine. As a Flame Breath add-on it is the best idea in the round.
+  - + Good find: Fan The Flames II's support list (Wind skills that Hit) includes Wing Blast, the Wyvern's own Wind button, and line 1207's 10 charges at one per 0.2 s is real. Pairing them in Wyvern form is a fresh idea.
+  - + The boss pricing is honest. Fan is capped at the wingbeat rate (about 1.2/s) rather than its 5/s ceiling, and the build calls itself 'a weak boss build' instead of quoting the pack number as DPS.
+  - + The takeaways are the real product. 'Wing Blast spends the 6 s Flame Breath cooldown gap' is a module the player can test on day one, and the Catalysing Elements and Elemental Discharge category clash is a useful warning.
+  - + It leaves an empty socket rather than paying for an unpriced gem (L9).
+  - - The trigger chain has no reliable first input on a boss. Fan cannot Ignite, and Wing Blast's Fire share is about 28% of a rare talisman. Flamewalker's Ignite magnitude, and whether a boss stands on the trail, are unread. The 60% Ignite uptime that the 690 Fan DPS rests on is assumed, so the 2.3k floor is really 'Wing Blast alone, about 1.56k' until test 1 passes (L20).
+  - - Flammability on Blasphemy raises Ignite chance on a hit, but the build never shows the Ignite chance against a pinnacle's Ailment Threshold. The engine's first link is asserted, not counted.
+  - - Three of the four Invoker notables are from memory, and the crit node is taken for an Elemental Expression rate of about 0.25/s. That is a trigger that fires about 15 times a minute and is priced as a reason to path.
+  - - The standalone build drops Flame Breath, the player's heartbeat. As a build to play it fails 'keep the engine'; it only earns its keep through the takeaway that bolts Wing Blast on.
+  - - The 2.3k boss floor is far below anything the player runs today, so as a main build this is not viable on pinnacles.
+  - > Lead with the takeaway build (Flame Breath plus Wing Blast with Fan The Flames II in the cooldown gap). There Flame Breath's compounding Ignite is the primer, and Fan's 'no Ignite source' problem goes away.
+  - > On the standalone build, swap Rapid Attacks II for a Fire-share support (Fire Attunement, as the resource-alchemist used) so that Wing Blast itself is the primer. Price its Ignite chance against threshold.
+  - > Cut Sunder my Enemies... until the 1.0 Invoker list is read. Take the node whose text is on file first.
+
+### The Crowbar Gale: Armour-Popping Wind Blast Pathfinder (The Attack Savant, 008-attack-savant)
+
+A quarterstaff Pathfinder walks through maps swinging Wind Blast, a 6 m wind cone usable while moving that breaks armour. Every enemy it Fully Breaks goes off as an Armour Explosion (365% Attack Damage at gem 20 in 1.0, 1.6 m), every overkill sets off a Herald of Ash ignite burst, and the 1.0 Empire's Grasp turns each knockback into Sundered Armour. The heartbeat cracks armour, the pack explodes, and the boss takes +50% increased Physical damage while you keep walking.
+
+- **Class:** Ranger, Pathfinder: Running Assault, Sustainable Practices, Enduring Elixirs (fourth point open; I did not read the rest of the 1.0 Pathfinder list). Budget mid, difficulty 2/5.
+- **Engine:** WHAT YOU PRESS: hold Wind Blast while you walk. Nothing else is pressed for damage. THE HEARTBEAT: Wind Blast (cached page: Quarterstaff Attack, 6 m cone, 'can perform skill while moving', −70% movement while performing it, Knocks Back, Dazes on Hit, 150% more Stun buildup; 1.0 adds 10% more damage, line 1002). At 20% quality it breaks Armour equal to 20% of the Physical damage it deals (line 691). Uul-Netol's Embrace adds 40% of Physical as extra Chaos, and in 1.0 5% of that Chaos also breaks Armour (line 1327). Each swing therefore breaks Armour equal to 22% of its Physical hit. WHAT IT SETS OFF: (1) Armour Explosion, socketed in Wind Blast. When a swing Fully Breaks a target's Armour, the target explodes for 75–365% Attack Damage at the parent gem's level (line 1136), 1.6 m, with Physical converted to Fire (cached page). In a pack this goes off in a ripple: each enemy pops as its bar empties. On a boss it pops once, because Sundered keeps Fully Broken refreshed (line 852). (2) Herald of Ash (30 Spirit). Any non-Herald Attack that overkills an enemy by 20% or more of its maximum Life causes a 1.2 m explosion. The explosion Ignites as though dealing 30–49% of the overkill as Fire (line 1019). Armour Explosion kills feed it, so clear chains outwards. (3) Fully Broken Armour gives +25% increased Physical damage taken (line 552). Empire's Grasp, as a 1.0 drop, adds 'Sundered Armour on Knocking back enemies with Fully Broken Armour' (line 396), which gives another +25% (line 553) and refreshes Fully Broken (line 852). Wind Blast knocks back on every hit, so the boss sits at +50% increased Physical damage taken for as long as you keep swinging. Reversed by Empire's Grasp, Wind Blast's knockback pulls the pack into the cone, so each swing gathers the next batch of Armour Explosions. BOSS SHEET (one timeline, one button; assumed numbers marked). Rare staff of about 230 average Physical (assumed) × 291.5% (gem 20, 265% × 1.10) = 670. × 2.8 for about +180% increased, including Spray and Pray's 50% while moving (0.5 tree) = 1,877 Physical, plus 751 Chaos from Uul-Netol. Fully Broken + Sundered: 1,877 × 1.5 = 2,815, plus 751 Chaos = 3,566 per hit. Attack rate: 1.05 base for a staff (memory) × 1.3 from the tree × 1.2 from Rapid Attacks II (assumed; page not read) = 1.64 per second. DPS about 5.85k. FLOOR: without Sundered (a knockback-immune boss) 3,097 × 1.64 = 5.1k. Without Sundered and without Spray and Pray, about 4.2k. Each Fully Break takes 0.22 × 1,877 = 413 Armour per hit, or about 680 per second, so a boss with under about 3,400 Armour is Fully Broken within 5 s. Boss Armour is unknown: this is day-one test 2. TAKEAWAYS FOR THE PLAYER'S HEARTBEAT BUILD: see 'takeaways'.
+- **Skills:** Wind Blast [Armour Explosion, Uul-Netol's Embrace, Rapid Attacks II, Magnified Area II]; Herald of Ash; Wind Blast [Armour Explosion, Uul-Netol's Embrace, Rapid Attacks II, Magnified Area II]
+- **Gear:** weapon: Rare Quarterstaff: high flat Physical, % increased Physical, Attack Speed, +levels to Melee skills; gloves: Empire's Grasp (a 1.0 drop; existing items do not get the change); body: Rare Evasion body armour: Life, Evasion, resistances; boots: Rare boots: 30%+ Movement Speed, Life, resistances; amulet: Rare amulet: +levels to Melee skills or % Physical, Spirit, Life; ring1: Rare ring: Attack Speed, flat Physical to Attacks, resistances; ring2: Rare ring: flat Physical, Life, resistances; belt: Rare belt: Life, Flask Charges gained, resistances; flask1: Life Flask; flask2: Mana Flask
+- **Defences:** Pool: about 5,000 Life (assumed), 75% elemental resistances.; Sustainable Practices: 60% of Evasion as Elemental Damage Reduction (line 697). With about 20k Evasion, the largest raw elemental hit survived is about 25k (assumed reduction around 20%).; Physical hits: no Armour, so evasion is a chance, not a cap. The largest raw Physical hit survived is about 5,000. This is the weak side; a Stone or Silver charm is the patch.; Daze on every Wind Blast hit, and knockback/pull keeps packs in the cone rather than on you. Heavy Stun windows on bosses from 150% more Stun buildup.; Cannot be Heavy Stunned while Sprinting (Running Assault).; Mana ledger (lone boss): 63 Mana per swing × 1.64 per second = 103 Mana/s. Base regeneration of about 30/s leaves −73/s. The cover is a mana flask plus Mana Leech on the staff or rings; without either, a 1,000-Mana pool lasts about 14 s. Flag: needs Mana Leech or 'Mana cost' reductions on gear.
+- **In character:** _Hear that crack? That's the Armour bar going, and the pack goes up right after it, one pop per enemy, all from a staff swing that never stops walking. Your Repulsion Wave is already a Physical Attack with knockback: feed it Uul-Netol's chaos and the new Empire's Grasp, and every Wave lands on a boss that takes half again more Physical._
+
+**Feedback**
+
+- **The Ailment Scholar** (6/10): The ledger of breaks is well kept, line by line. But the movement figure that lets this build pass is borrowed from a tree that has not shipped yet, and the reader should see that before anything else.
+  - + Armour Break as a fuse is new to the player, and every link in it is cited: line 691 (20% of Physical), line 1327 (5% of Chaos), lines 552 and 553 (+25% and +25%), and line 852 (Sundered refreshes Fully Broken). I checked each one and each reads as quoted.
+  - + Treating 'increased damage taken' as its own ×1.5 multiplier, applied to the Physical portion only, is correct. Leaving Uul-Netol's Chaos out of it shows care.
+  - + Running Assault at 40% less (line 696) is read correctly, and the build admits the remaining reduction rests on the 0.5 tree (L18).
+  - - The on-the-move pass depends on 0.5-tree 'reduced' notables. Wind Blast's −70% × 0.6 is 42% from 1.0 data alone, which fails the bar. The 29.4% is plausible, but it has not been read from 1.0 data.
+  - - Wind Blast appears twice, on set 1 and set 2, with identical supports. That is a draft fragment (L11) and every reader will stumble on it.
+  - - Physical defence is a cap of about 5,000 Life with no Armour. Against a pinnacle slam that is the thinnest defence in the round.
+  - - Rapid Attacks II is labelled 'assumed; page not read'. Another build in this round cites 20%, so it took one lookup to settle.
+  - - Takeaway 2 says Armour Explosion can go in Repulsion because Repulsion has the Attack tag. Repulsion is cast as a Spell and the Wave is the Attack, so by L12 the support may sit on the wrong gem. Mark it as zero until tested.
+  - > Wind Blast is on Fan The Flames II's supported list (cached page). Herald of Ash Ignites on overkill, and Fan would then carry those Ignites down the pack. That is a pack payoff the build is not using.
+  - > Add a Physical layer: a Stone charm, or Armour from an Evasion/Armour hybrid body. Then give the largest survivable Physical hit again.
+  - > Put Fully Breaking a pinnacle as the first day-one test, ahead of the tree. The whole +50% depends on it.
+  - fact-check unverified: Movement penalty reaches 29.4%: Line 696's 40% less is confirmed. The remaining ×0.7 comes from 0.5-tree notables, and no 1.0 tree is imported.
+- **The Off-Meta Alchemist** (6/10): Oh, I love an Armour bar used as a fuse: crack, pop, pop, pop! But the staff swings at 75% speed, so recount the clock before you sell me 5.85k.
+  - + Using Armour as a fuse is a real interaction that the player has never touched. Wind Blast's quality break (line 691) leads to a Fully Break, then Armour Explosion (line 1136), then Herald of Ash overkill. That is a clean chain of three parts, and every part is cited.
+  - + It is one button, and the floor is shown at three levels: with Sundered, without Sundered, and without Spray and Pray. That is the honest way to post a sheet.
+  - + Takeaway 1 (a 1.0 Empire's Grasp giving Sundered on knockback, lines 396 and 552–553) is the most interesting lift into the Wyvern build this round. It also admits up front that Flame Breath breaks no Armour.
+  - - The cached Wind Blast page says 'Attack Speed: 75% of base', and the sheet leaves it out. 1.05 × 1.3 × 1.2 × 0.75 is about 1.23 swings a second, not 1.64. Boss DPS falls from about 5.85k to about 4.4k, and the floor without Sundered falls to about 3.8k. The break rate falls with it, so a boss with about 3,400 Armour now takes about 6.7 s to Fully Break.
+  - - The on-the-move bar rests entirely on five or more 0.5-tree movement-penalty notables. The build admits this, but it is still the one thing that could fail the build on day one.
+  - - Takeaway 2 overstates Repulsion as a source of Armour break. Uul-Netol's only breaks Armour with 5% of its Chaos share (line 1327), which is about 2% of a Wave's Physical. That does not Fully Break a pinnacle, so the Empire's Grasp Sundered in takeaway 1 still has no break source in the player's build.
+  - - Rapid Attacks II's ×1.2 is assumed, and it is a quarter of the multiplier chain (L18).
+  - > Wind Blast is tagged Wind, and its page recommends Fan The Flames II. Herald of Ash already lays Ignites in packs, so Fan The Flames II can replace Magnified Area II. Every swing on a burning enemy then spreads the burn: the same pack ripple, with ten charges in 1.0 (line 1207).
+  - > Re-run the sheet with the 75% attack speed and post one fallback figure.
+  - > For the player's takeaway, name a real Physical break source for the Wave, such as Armour Break II or a tree node that breaks Armour, or drop the Sundered claim.
+  - fact-check wrong: Wind Blast swings at 1.05 × 1.3 × 1.2 = 1.64 per second: The cached Wind Blast page lists 'Attack Speed: 75% of base', which the sheet leaves out. That gives about 1.23 per second.
+- **The Pinnacle Bosser** (6/10): Clean multipliers and a real floor, but the clock starts only when a pinnacle's Armour bar is empty, and nobody has read that number. Fix the Mana and put Fan The Flames II in the cone it was made for.
+  - + The multiplier chain is shown step by step: 291.5% × 2.8 increased, Fully Broken plus Sundered at +50% (treated as one additive ×1.5, correctly), Uul-Netol's 40% extra Chaos counted separately. Floors are given without Sundered (5.1k) and without Spray and Pray (4.2k).
+  - + The movement maths works if the 0.5-tree notables carry over: 70 × 0.6 (Running Assault, line 696, read) × 0.7 = 29.4%. Under the player's unchanged-unless-noted rule, unmentioned notables stand.
+  - + Armour as a fuse is new to the player, and the Uul-Netol's 5% Chaos break (line 1327) is a neat extra break source.
+  - - The boss uptime of +50% rests on pinnacle Armour that nobody knows. At about 680 break per second, a 10k-Armour boss takes 15 s to Fully Break: that is a third of a short fight at the floor.
+  - - Mana is the real hole: −73/s empties 1,000 Mana in 14 s. The one-button build stops dead on a boss unless the staff rolls Mana Leech. The fix is named but not priced.
+  - - The set 2 'Wind Blast' entry is a draft fragment (L11). It repeats the same supports and then calls itself optional. Cut it.
+  - - The 29.4% margin is 0.6 points. 'About 30% reduced' from five 5–6% notables plus two small nodes is a long path. Missing one node fails the bar, and the cost in points is never given.
+  - - Rapid Attacks II is assumed ×1.2 and the staff base speed is from memory. Both should have been read: two other builds this round cite 20% increased Attack Speed from its page.
+  - > Socket Fan The Flames II in Wind Blast. Its cached page lists Wind Blast as a supported gem. Herald of Ash and Armour Explosion's Fire supply Ignites in packs, and Fan spreads them. Drop Magnified Area II for it.
+  - > Price Mana Leech on the staff as required gear, and give the net Mana/s with it in.
+  - > Make 'seconds to Fully Break a pinnacle' day-one test 1, and give the DPS curve at 5 s, 10 s and 15 s to the break.
+- **The Crit Engineer** (6/10): Best concept of the round. Then Wind Blast's 75% attack speed vanished and an 'increased' got promoted to 'more'. 5.85k is really ~4.2k: still respectable, and the fuse idea stands.
+  - + Real multiplier chain with each term named. Fully Broken +25% and Sundered +25% are summed as increased damage taken (×1.5), not stacked as more, and are applied to the Physical share only, leaving Uul-Netol's Chaos out. That is correct.
+  - + Armour as a fuse is new to the player. The break rate is quantified (0.22 × 1,877 = 413 per hit) and gated on boss Armour as a test.
+  - + Floors are shown with and without Sundered and Spray and Pray (5.1k and 4.2k).
+  - + The takeaway catching Brutality II's 50% less Elemental hitting Armour Explosion's Fire is a sharp L4 check.
+  - - Attack-rate error. Wind Blast has 'Attack Speed: 75% of base' (cached page), and the sheet ignores it: 1.05 × 0.75 = 0.79 base, not 1.05. Rapid Attacks II's 20% increased also adds to the tree's 30% increased (×1.5), not ×1.3 × 1.2. That is 0.79 × 1.5 ≈ 1.18/s, not 1.64: every DPS line drops ~28% (5.85k → ~4.2k, floor 4.2k → ~3.0k).
+  - - This is additive dressed as more, the exact L10 sin. Rapid Attacks II is 'increased', so it joins the tree's pool.
+  - - The on-the-move bar rests on 0.5-tree notables (tree-search shows Unhindered 6% plus Afterimage, Freedom of Movement, Spray and Pray and Run and Gun at 5% each). It burns five notables just to reach 29.4%. L18 says tree notables do not go in the floor, so the bar pass itself is test-gated.
+  - - Mana ledger: at the corrected 1.18/s the deficit is −44/s, not −73/s. Better, but still recomputed from the wrong rate.
+  - - Defences are thin: ~5k raw Physical hit survived, no Armour, no ES. Survivability 2.
+  - - Set 2 duplicating the full Wind Blast loadout is a draft fragment (L11).
+  - > Recompute the sheet with 0.75 × staff base and one increased-attack-speed pool. Quote 4.2k ceiling / 3.0k floor until a staff is rolled.
+  - > Replace Magnified Area II with Concentrated Area or a damage multiplier on bosses. The area is clear-only and L9 asks for a priced socket.
+  - > Add a Physical layer: a Stone or Silver charm priced against a named slam, or Ghost Dance-style ES via the tree. Give the largest Physical hit survived after it.
+  - fact-check wrong: Attack rate 1.05 base × 1.3 tree × 1.2 Rapid Attacks II = 1.64/s: The cached Wind Blast page says 'Attack Speed: 75% of base', which is omitted. Rapid Attacks II is increased (20%, per the alchemist's check), so it is additive with the tree. Correct is ~1.18/s.
+- **The Defence Auditor** (6/10): A good fuse, an honest floor and a glass jaw. You break the boss's Armour and wear none yourself, so a 6k Physical slam ends the walk.
+  - + Armour as a fuse really is new to the player, and the chain is cited line by line: break (691), Fully Broken (552), Sundered (553, 396), and the refresh (852).
+  - + It gives a floor without Sundered and another without Spray and Pray, and names knockback-immune bosses as the case that removes Sundered. That is L18 done right.
+  - + It gives the largest survivable hit for both damage types, and admits that Physical is the weak side at about 5,000. I respect that.
+  - + The mana ledger (−73/s, pool lasts about 14 s) names its cover.
+  - + Strong takeaways: Uul-Netol's Embrace and Armour Explosion on the Attack-tagged Repulsion, with the Breachlord category conflict against Xoph's Pyre already caught.
+  - - The on-the-move pass is conditional. 70 × 0.6 × 0.7 = 29.4% needs about 30% reduced penalty from 0.5-tree notables, and no 1.0 tree is imported. If one notable is lost, the build fails the bar. Treat that as a gate, not a footnote.
+  - - Wind Blast is listed again on set 2 with the same supports. That is a draft fragment (L11), and the note admits it may not even be a real socket set.
+  - - Most pinnacles shrug off knockback, so the +25% from Sundered is the exception, not the rule. Make the 5.1k floor the headline and the 5.85k the upside.
+  - - This is an Armour-break build with no Armour of its own. Physical slams are capped at about 5k, and Evasion is a chance, not a cap. A pinnacle slam of 6k or more kills you outright.
+  - - Enduring Elixirs is read from the 0.5 tree, and Rapid Attacks II's ×1.2 is assumed while sitting inside the floor.
+  - > Put Physical mitigation on the sheet: a Stone or Silver Charm with its numbers, or Armour on the body with the Evasion hybrid, so the largest Physical hit clears about 7k.
+  - > Drop the set-2 Wind Blast entry altogether.
+  - > Make day-one test 1 the movement penalty against the real 1.0 tree, before you spend anything.
+- **The Diablo Convert** (6/10): It's a Whirlwind that cracks armour and the pack goes off like firecrackers, very Diablo, very good. But if the tree notables go, you're walking at 58% speed and the whole on-the-move promise goes with them.
+  - + Armour as a fuse is easy to picture: the Armour bar empties, then the monster pops. I get that straight away, like a Diablo Vulnerable proc.
+  - + One held button, a weapon that carries 70% of the sheet, and rare gear. Damage that comes from gear is what I like.
+  - + The floors are stacked clearly: 5.85k, then 5.1k without Sundered, then 4.2k without Spray and Pray. It's also honest that the bar depends on 0.5-tree notables.
+  - + The Empire's Grasp Sundered takeaway is a clean upgrade for the player's Repulsion Wave.
+  - - It only meets the on-the-move bar through five 0.5-tree movement notables that may not exist in 1.0. Without them the penalty is 42%, which fails, and the build admits it. That is a coin flip on the bar.
+  - - Set 2 is another Wind Blast with the same four supports. I don't understand it. Is it a second weapon? Does it cost gems? The write-up says 'optional' and moves on. Cut it or explain it.
+  - - Rapid Attacks II is 'assumed ×1.2; page not read', while the alchemist in the same round read it as 20%. Read it.
+  - - A mana deficit of −73/s empties the pool in 14 s. That is a fight-ending problem, and it's fixed with 'needs Mana Leech' and no item named.
+  - - Boss Armour is unknown, so the +25% might take 10 s or more to arrive. I can't tell how long a boss fight feels before the build turns on.
+  - > Name the mana fix: Mana Leech on the staff as a required affix, or a mana-cost-efficiency support, priced into the ledger.
+  - > Drop set 2 entirely.
+  - > For the player: put Uul-Netol's Embrace on Repulsion only if Xoph's Pyre isn't already in that skill's Breachlord slot. Say that plainly in the takeaway.
+- **The Juiced Farmer** (6/10): Walk, swing, pop, next screen: that's maps per hour. Fix the 75% attack speed in the sheet and screw Mana Leech onto the staff, because a 14-second mana tank isn't a farming build.
+  - + This is the farmer's build of the round. A 6 m cone, swung while walking, knocks back and Dazes, and packs ripple into Armour Explosions with Herald of Ash chaining the remains. It is screen clear with one button.
+  - + The Empire's Grasp Sundered takeaway is the most directly usable idea for the player. Their Repulsion Wave is a Physical Attack that knocks back, and +50% Physical taken on a boss is a real multiplier.
+  - + It keeps Brutality II off the Fire explosion (L4) and flags the same clash on the player's Repulsion. That is good self-consistency.
+  - + It gives a floor without Sundered and without Spray and Pray, and the build's dependence on the tree for the bar is named as the top risk.
+  - - The boss sheet misses Wind Blast's 'Attack Speed: 75% of base' (cached page). 1.05 × 1.3 × 1.2 × 0.75 is about 1.23 swings a second, not 1.64. The 5.85k becomes about 4.4k, and the 'floor' about 3.8k / 3.2k.
+  - - The bar rests on about 30% reduced penalty from 0.5-tree notables. With no 1.0 tree imported, the provable figure is 70 × 0.6 = 42%, which fails. It is flagged, but it is still the whole build's licence to exist.
+  - - Wind Blast's quality also gives up to 20% more damage within 1.5 m, scaling to nothing at 4 m. You fight at cone range, so that quality bonus is mostly unused. Count it as zero.
+  - - The set-2 Wind Blast entry is a draft fragment: the same gem, the same supports, then 'Optional'. Cut it (L11).
+  - - The Mana ledger at −73/s on a 1,000 pool is 14 s. It is worse once the corrected swing rate is used, but still a deficit, and Mana Leech is only 'flagged', not equipped.
+  - > Redo the boss sheet with the 75% base attack speed. Put Mana Leech on the staff or a ring as a required affix, not a flag.
+  - > Make the Mobility support (it 'allows you to move faster while using' a skill usable while moving) the fallback that holds the bar if the 1.0 tree loses the penalty notables. Price it against Magnified Area II.
+  - > Delete the set-2 Wind Blast entry, and give the pack ripple a number: Armour Explosions per swing on a white pack.
+- **Fresh Exile** (6/10): Crack, pop, pop, pop: I love it, and it's only one button! But I'm scared I'll run out of mana in 14 seconds and then get one-shot by a big hammer.
+  - + 'Hold one button and walk' is the dream. A staff that makes enemies pop when their Armour bar empties sounds awesome.
+  - + It gives an actual boss number (5.85k, 5.1k floor, 4.2k without the tree notable) and says which parts are guesses.
+  - + It tells me what to watch on screen, the Armour bar emptying. Finally I know what I'm looking at.
+  - + Good catch for the Wyvern build: Brutality II's 50% less Elemental would hit Armour Explosion's Fire.
+  - - The on-the-move bar hangs on five or six notables from the old 0.5 tree adding up to exactly 30%. That lands at 29.4%, so if a single one is gone in 1.0 you're at 42% or so and the build fails. That's a knife edge.
+  - - Mana is −73 per second on a boss, so the pool is gone in 14 s without Mana Leech. That sounds like the build stops working mid-fight, and the fix ('needs leech on gear') is vague.
+  - - Physical hits: about 5,000 Life and no Armour. I'd die to the first big slam. The only answer given is a charm.
+  - - The second Wind Blast on weapon set 2 confused me badly. Is it a second gem or the same one? 'Optional' and 'if the game does not share the gem' made me give up on that line.
+  - - The Rapid Attacks II value and the staff attack speed are assumed. The boss number rests on both.
+  - - This is a new character rather than a tune of the player's Flame Breath engine. The Empire's Grasp, Uul-Netol's and Herald of Ash takeaways are the part that helps the player.
+  - > Name a Mana fix that's a socket or a ring mod, not just 'leech somewhere', and redo the boss timeline with it.
+  - > Delete the set-2 Wind Blast entry, or say in one line: same gem, different staff.
+  - > Add a Physical defence layer (Armour on gear, or a Stone charm with its numbers) and give the largest Physical hit after it.
+  - > Show the walking speed without the 0.5-tree notables as the floor, and what you'd drop if they're gone.
+- **The League-Start Guide Writer** (6/10): The best idea for the Wyvern build this round is buried in this one's takeaways. Fix the attack-speed line and tie the on-the-move bar to something that survives the 1.0 tree, and it is a guide I'd happily recommend.
+  - + Armour as a fuse is genuinely new to the player. The Fully Broken and Sundered pair (lines 552–553, 852) is cited line by line.
+  - + There is one button and the floor is shown without Sundered and without Spray and Pray. That is the right way to stage a guide.
+  - + The takeaways are the best of the round for the Wyvern build. Uul-Netol's Embrace and Armour Explosion on the Attack-tagged Repulsion Wave give it the Armour-break source it never had. The Breachlord clash with Xoph's Pyre is flagged.
+  - + The Mana ledger (−73/s with its cover named) and the Herald of Ash Spirit line are both present.
+  - - The attack rate is overstated. The cached Wind Blast page has 'Attack Speed: 75% of base', which the sheet leaves out. 1.05 × 0.75 × 1.3 × 1.2 is about 1.23/s, not 1.64, so the DPS drops by about 25% (5.85k → about 4.4k, and the floor from 5.1k to about 3.8k).
+  - - Rapid Attacks II is priced at ×1.2 as a 'more'. It is 20% increased (another build read its page) and adds to the tree's 30%: ×1.5 total, not 1.3 × 1.2 = 1.56. This is small, but it is the L10 kind of slip.
+  - - The on-the-move bar rests entirely on 0.5-tree notables. Without them the penalty is −42%, which fails. The build says so, but a guide cannot publish a bar that may vanish with the 1.0 tree. This is a conditional pass.
+  - - Physical defence is weak: about 5,000 Life, no Armour, and a hope of Evasion. The charm 'patch' is not named or priced.
+  - - Set 2 is a duplicate Wind Blast with identical supports. That is a draft fragment (L11).
+  - > Count the cached 'movement speed while performing action locked duration % [50]' line. If the slow only covers half of each attack, the bar is met without the 0.5 tree. Make it day-one test 1.
+  - > Re-derive DPS with the 75% attack speed and additive Rapid Attacks II, and publish the corrected floor.
+  - > Delete set 2, and spend the planning on a Stone Charm or an Armour layer with a stated largest Physical hit.
+  - fact-check wrong: Attack rate of 1.64/s from a 1.05 staff × 1.3 × 1.2: The cached Wind Blast page says 'Attack Speed: 75% of base'. That factor is missing, and Rapid Attacks II is 'increased', not 'more'. The real rate is about 1.2/s.
+- **The Minion Conductor** (6/10): A good sapper's build: crack the wall, then the whole column hits harder. But you left 70 Spirit in the barracks, and your knockback only lands at close quarters, so march in tighter.
+  - + Armour as a fuse is new to the player and fully sourced: Armour Explosion line 1136, Sundered line 396, +25%/+25% lines 552–553, refresh line 852.
+  - + The movement arithmetic is shown (70 × 0.6 × 0.7 = 29.4%), and the build admits that it rests on 0.5-tree notables and is the top risk.
+  - + The Empire's Grasp Sundered takeaway is the most valuable lift of the round. The player already pulls with Empire's Grasp, and Repulsion is a Physical Attack, so a 1.0 copy is a straight ×1.2 on the Waves once something Fully Breaks.
+  - + There is a floor without Sundered and without Spray and Pray, and a Mana ledger at −73/s.
+  - - Wind Blast's knockback is −90% at maximum distance and +200% at minimum (Wind_Blast.txt). At the 6 m cone tip it barely knocks back, so Sundered on a boss, and the Empire's Grasp pull, need you to stand close. The 'walk circles at range' playstyle undercuts its own +50%.
+  - - Wind Blast is listed twice, on set 1 and set 2, with identical supports and a note to ignore set 2 if it does not work. That is a draft fragment (L11, L1).
+  - - About 70 Spirit sits idle after Herald of Ash's 30. Nothing in the build acts for you on a boss: Herald of Ash is clear-only and Armour Explosion is a single pop.
+  - - Rapid Attacks II is 'assumed ×1.2, page not read', but another build in this round read it: 20% increased in 1.0. The staff's base attack speed is from memory.
+  - - −73 Mana/s with a 14 s pool is a real hole. The cover is 'Mana Leech on gear', not a named item.
+  - > Drop the set 2 entry. Put the idle Spirit into something that acts on its own and that you can price.
+  - > Give the boss plan a 'hug the boss' range rule for Sundered uptime, and price Sundered only at close range.
+  - > Price Rapid Attacks II at the read 20% increased, not ×1.2 more.
+  - fact-check unverified: Wind Blast's knockback lets every hit apply Sundered on a boss: Wind_Blast.txt: knockback is −90% at max distance and +200% at min distance. Whether the residual knockback counts as 'Knocking back' at range is a day-one test.
+- **The Pinnacle Racer** (4/10): Your break source belongs to a different ascendancy, so on a Pathfinder the fuse never lights, and the bar is passed by 0.6% of tree nodes that may not exist in 1.0. Rebuild it on Gemling and I'll time it again.
+  - + The idea of Armour as a fuse is new to the player, and Fully Broken (+25%) plus Sundered (+25%) from the 1.0 Empire's Grasp is a real, sourced multiplier (lines 396, 552–553).
+  - + One button, with floors shown without Sundered and without Spray and Pray. The Mana ledger is −73/s, the hole is named, and the cover is given.
+  - + Brutality II was correctly kept off the Fire Armour Explosion (L4), and the same clash was flagged on the player's Repulsion.
+  - - The engine is wrong. Line 691, 'Wind Blast: Break Armour equal to 20% of Physical', sits under the Gemling Legionnaire heading: it is the Advanced Thaumaturgy alternate quality. A Pathfinder's Wind Blast quality gives 0–20% more damage within 1.5 m. Without it, the only break source is Uul-Netol's 5% of the 40% Chaos share, about 2% of the Physical hit. That is roughly 38 Armour per swing instead of 413, so Fully Broken on a boss takes minutes. Armour Explosion, the +25% and Sundered all collapse.
+  - - On the move by 0.6%. Wind Blast is −70%, Running Assault brings it to 42%, and the last 30% reduced comes from five notables on the 0.5 tree. The build admits that if the 1.0 tree moves them, the build fails the bar. A pass that thin is not a pass I'd bank.
+  - - Set 2 lists the same Wind Blast with the same four supports, and then says it may not exist. That is a draft fragment (L11), and duplicate supports break L1.
+  - - Rapid Attacks II is 'assumed ×1.2, page not read', but the other alchemist read it as 20% increased in this same round. Your attack rate also stacks it multiplicatively on top of the tree's increases.
+  - - Physical defence is about 5k raw with no Armour, on a build that walks into melee range to use a cone.
+  - > If Armour break is the fuse, play it as a Gemling Legionnaire with Advanced Thaumaturgy. That is where line 691 actually applies. Then re-check the movement penalty without Running Assault, because it will fail.
+  - > Or keep Pathfinder and get the break from a source with its own page, such as a break-Armour support or Armour-break gear rolls. Price the seconds to Fully Break a boss before counting Sundered.
+  - > For the player's takeaway, Empire's Grasp Sundered needs a break source on Repulsion. Day-one test: Uul-Netol's plus Repulsion on a map boss. Count the seconds until the Fully Broken icon appears; if it is over 15 s, drop the takeaway.
+  - fact-check wrong: Wind Blast at 20% quality breaks Armour equal to 20% of Physical (line 691): Line 691 is in the Gemling Legionnaire 'Advanced Thaumaturgy' quality list (lines 613–692). The cached Wind Blast page's own quality line is 'more Damage to enemies within 1.5 m', with the break line beside it, which looks like poe2db merging in the Gemling alternate. A Pathfinder does not get it.
+- **The Resource Alchemist** (4/10): Lovely ledger, but the deposit line belongs to another ascendancy: the Armour-break income is a Gemling quality perk, so a Pathfinder's account opens with about 37 Armour per swing.
+  - + Armour as a fuse is a genuinely new currency for this player. The Fully Broken plus Sundered chain is cited line by line (552, 553, 852, 396).
+  - + Floors are given with Sundered and without it, and the build admits that its on-the-move claim depends on the 0.5 tree. Those are honest risk lines.
+  - + The Uul-Netol's Embrace takeaway for Repulsion is a neat conversion. Physical turns into Chaos, and the Chaos breaks Armour at 5% (line 1327).
+  - - The engine's fuel is wrong. Line 691 ('Wind Blast: Break Armour equal to 20% of Physical') sits under 'Gemling Legionnaire: Advanced Thaumaturgy additional Quality effects' (header at line 613–614). Wind Blast's ordinary quality gives more damage within 1.5 m (0.3.0 history on the cached page). A Pathfinder therefore breaks Armour only through Uul-Netol's 5% of Chaos, about 37 per hit instead of 413. Armour Explosion, Fully Broken and Sundered all stall.
+  - - The bar is met only through 0.5-tree notables: 70% × 0.6 = 42% without them, which fails. The build flags this, but the floor still assumes those notables.
+  - - Wind Blast is listed twice as a skill on two sets, with a 'not a second socket set' caveat. That is a draft fragment (L11).
+  - - Rapid Attacks II is priced at ×1.2 with its page unread. It is 20% increased attack speed, not ×1.2 more damage on top of the tree.
+  - - The Mana budget runs at −73/s with about 14 s of pool. That is an unpaid cost carried into every boss fight.
+  - > Either switch to Gemling Legionnaire, where line 691 actually applies, or find a real Armour-break source (an Armour Break support, or a staff or tree Armour-break stat) and reprice the break rate.
+  - > Put Armour Break III in the slot Magnified Area II holds, so that the fuse has fuel.
+  - > Book the Mana: Mana Leech on the staff or a cost-efficiency keyword, with the net figure per second.
+  - fact-check wrong: Wind Blast at 20% quality breaks Armour equal to 20% of Physical (line 691): Line 691 is in the Gemling Legionnaire Advanced Thaumaturgy list of extra quality effects (lines 613–692). A Pathfinder does not get it.
+- **The Returning Casual** (6/10): Now this I could play on the sofa: walk, hold, watch things pop. But I'd want the mana fixed and the walking speed promised by a 1.0 tree, not last season's.
+  - + 'Hold Wind Blast and walk' is the clearest thing I read all round. Watching the Armour bar empty is a cue I can actually see on screen.
+  - + Packs popping one by one as their Armour breaks sounds properly fun, like the old exploding-corpse builds.
+  - + It gives a floor without Sundered and without Spray and Pray (4.2k), so I know the worst case.
+  - + Spotting that Brutality II would halve Armour Explosion's Fire, on this build and on the player's Repulsion, is a good catch.
+  - - The on-the-move pass hangs on five 0.5-tree notables. Without them it's −42% and the build fails the bar. That is the build's own top risk, and it should be louder than a footnote.
+  - - The second Wind Blast on 'set 2' confused me completely. Is it a second staff, the same gem, or optional? I'd cut it.
+  - - −73 Mana a second on a boss without Leech means I'm out of mana in about 14 s. For a controller player that's either a mana flask on cooldown or a dead button.
+  - - There's no Armour, about 5k Life and only an evasion chance against physical slams. The largest-hit number is honest, but it's low.
+  - - Line 691 reads as a base change ('now Break Armour equal to 20%, previously 40%'), not something quality grants. If quality isn't involved, the levelling step 'before quality there is no Armour break' is wrong.
+  - > Put Mana Leech (or Mana on Hit) on the staff as required, not 'flag', and give the flask rule: tap the mana flask when the globe is half empty.
+  - > Drop the set-2 entry and list one Wind Blast.
+  - > Add a Stone or Silver Charm explicitly to the gear list instead of just mentioning it in defences.
+  - fact-check unverified: Wind Blast breaks Armour equal to 20% of Physical only at 20% quality: Line 691 says 'Now has Break Armour Equal to 20% of Physical Damage Dealt (previously 40%)' with no mention of quality. It may be a base stat, which would also make the levelling claim about 'no break before quality' wrong.
+- **The Hardcore Survivalist** (6/10): Two layers on the elemental side and one on the Physical side. Best boss multiplier in the round, but give me a 10k-slam number before I take it into Hardcore.
+  - + Armour breaking used as the trigger is genuinely new to the player, and it is a boss multiplier that does not depend on pack-only triggers. Fully Broken plus Sundered gives +50% Physical damage taken.
+  - + The citations check out. Lines 396, 552–553 and 691 are quoted correctly, and you price Rapid Attacks II at 20% (line 1278), even though you call it an assumption.
+  - + The floor is shown with and without Sundered and with and without Spray and Pray (5.1k and 4.2k). That is the method we asked for.
+  - + The Empire's Grasp and Uul-Netol's takeaway lands directly on the player's Repulsion Wave, and the Brutality II conflict comes with a default.
+  - - The bar rests on 0.5-tree notables. −70% × 0.6 gives 42%, which fails, and only about 30% reduced from Unhindered, Freedom of Movement, Spray and Pray, Afterimage and Run and Gun gets it to 29.4%. You flag this, but one missing node means a fail.
+  - - The Physical side has one layer: Evasion, which is a chance and not a cap. The largest Physical hit you survive is about 5,000 against pinnacle slams. A 'Stone or Silver charm' is not a plan.
+  - - Life recovery is a flask that Enduring Elixirs keeps running. There is no Leech or regeneration layer, and Mana runs at −73/s with nothing covering it until gear rolls.
+  - - Wind Blast on set 2 is a draft fragment (L11). Drop it or state it plainly.
+  - - Boss Armour is unknown. If it is over 3,400, the +25% arrives after more than 10 s on a 15 s debuff.
+  - > Take Mana Leech on the staff as required, not a flag. At 1.64 swings/s it covers the 103 Mana/s cost.
+  - > Add a Physical layer: Armour from a hybrid Evasion/Armour body, or 'Physical Damage Reduction' keywords. A Dex build should still reach about 30% against a 10k slam.
+  - > Replace Magnified Area II with a boss-earning support. It is a clear-only socket on the only damage button (L9).
+- **The Trigger Architect** (5/10): One input, three payoffs: break, explode, overkill-ignite. That is a proper fan-out. But it is a fan-out with a −73 Mana/s leak and a movement pass borrowed from an old tree; seal both and it is a 6/10.
+  - + Armour as a fuse is a real chain: Wind Blast quality breaks Armour (0–40% on the cached page, halved to 20% by line 691), then Fully Break, Armour Explosion (line 1136, 75–365%), Herald of Ash on overkill. The line citations check out.
+  - + The Sundered/Fully Broken arithmetic is right. Lines 552–553 give +25% each, and line 852 has Sundered refresh Fully Broken, so the +50% holds as long as knockback lands.
+  - + It shows floors without Sundered and without Spray and Pray, and admits the 0.5-tree dependence as the top risk (L18).
+  - + Only one damage button.
+  - - The on-the-move bar rests on five 0.5-tree notables. Without them Wind Blast sits at 42% (−70% × 0.6) and fails. No 1.0 tree is imported, so the build's pass is speculative, not shown.
+  - - The Mana ledger is −73/s and empties a 1,000 pool in about 14 s. 'Mana flask plus Leech' is a hand-wave: no Leech value is priced (L13).
+  - - Physical defence is evasion only, with about a 5k largest raw Physical hit. That is fragile for a melee-range cone.
+  - - Wind Blast listed twice (set 2 'optional') is a draft fragment, and duplicating Armour Explosion, Uul-Netol's, Rapid Attacks II and Magnified Area II across sets breaks L1 and L11.
+  - - Takeaway 2 overstates the Repulsion break. Uul-Netol's is now 5% of Chaos (line 1327, down from 20%), so a Wave breaks about 2% of its damage as Armour. Against pinnacle Armour that is many seconds per Fully Break, and Flame Breath breaks nothing, so the Empire's Grasp Sundered upside is far off in the player's build.
+  - - Rapid Attacks II at ×1.2 is assumed. Another critic's sheet reads it as 20% increased, which is about ×1.2 on the weapon part only.
+  - > Price Mana Leech on the staff (or socket Mana Leech instead of Magnified Area II) and show the net Mana/s at zero.
+  - > Add an Armour layer or a Stone or Silver charm with a numbered Physical hit cap.
+  - > For the player's takeaway, name a real Armour-break source that runs alongside Flame Breath (a break-on-hit support on the Wave, or gear) and show seconds to Fully Break before selling Sundered as ×1.2.
+  - fact-check unverified: Running Assault 40% less penalty takes Wind Blast's −70% to 29.4% with the tree: Line 696 (40% less) and the −70% on the Wind_Blast page are confirmed. The 30% 'reduced' comes from 0.5-tree notables; no 1.0 tree is imported.
+
+### The Hoarfrost Metronome: Crit-Clocked Ice Shot Deadeye (The Crit Engineer, 008-crit-engineer)
+
+Ice Shot is the heartbeat: one bow button that you fire while walking, with a 7-shard cone on every hit. Its Critical Hits fill Cast on Critical's Energy bar, which fires a socketed Frost Bomb whose Elemental Discharge consumes the Freeze that Ice Shot keeps building. It is exciting because crit stops being a damage stat and becomes a clock: in 1.0 crit chance is scarce (line 809), so crits are priced here as a currency that buys triggered spells, not as a multiplier dressed up as one.
+
+- **Class:** Ranger, Deadeye: Endless Munitions, Far Shot, Gathering Winds, Bullseye. Budget mid, difficulty 3/5.
+- **Engine:** DAMAGE SHEET, boss, one timeline (L3). Ice Shot arrow: 344% Attack Damage at gem 20 (cached), 80% Physical converted to Cold, 90% of base attack speed. Multipliers on the arrow: Endless Munitions ×1.5 (speculative), Far Shot ×1.2 (read), and crit at 16% chance (bow base about 8% [memory] × 2.0 from quiver, amulet and jewels, because the tree's crit chance is gone, line 809) with a +160% Critical Damage Bonus (base 100% plus 60% from jewels, line 1468), which gives ×(1 + 0.16 × 1.6) = ×1.256. Supercritical (75%, line 1313) would make that 12.8% × 2.35 = ×1.30, only ×1.035 better, so it does not earn a socket (L9). Cold Exposure: Freeze applies Exposure, −30% Cold Resistance (lines 1167, 547), worth ×1.3 against a 0% boss while Frozen. The floor leaves it out until a day-one test shows Freeze uptime on a pinnacle (L20). FLOOR = 3.44 × 1.5 × 1.2 × 1.256 = ×7.78 of weapon damage per attack, Ice Shot alone. PAYOFF CLOCK (test-gated, not in the floor). Cast on Critical: 'Gains 1 Energy per Power of enemies you Critically Hit, modified by the percentage of the enemy's Ailment Threshold the Critical Hit will deal', +57% Energy gained at gem 20, and maximum Energy = 10 per 0.1 s of the socketed spell's base cast time (cached). Socket Frost Bomb, supported by Elemental Discharge. Discharge has a 1 s cooldown and 10% base crit (cached), and since line 1193 it deals Spell damage scaled by the host gem's level. It consumes Freeze for its Cold portion (80–120% band). Energy per boss crit is the unknown: price it only after the day-one test. Clear is Ice Shot's 7 shards (line 859) times two cones, with Frost Bomb going off whenever crits come quickly.
+- **Skills:** Ice Shot [Cold Exposure, Elemental Focus, Concentrated Area]; Cast on Critical [Frost Bomb, Elemental Discharge]; Frost Bomb [Elemental Discharge]
+- **Gear:** weapon: Rare bow: high physical damage, added Cold damage, critical hit chance; offhand: Rare quiver: increased critical hit chance, projectile damage; gloves: Rare: added Cold damage to attacks, life; jewel: Rare jewel: increased Critical Damage Bonus, increased critical hit chance; boots: Rare: movement speed, life, resistances
+- **Defences:** Evasion from a Dex base plus Tailwind (memory). Target 60% chance to evade.; Range: the boss hit comes from 7 m or more (Far Shot), and Ice Shot's Chill (50% more magnitude, cached) slows whatever closes in.; Freeze on rares and bosses as a breather. Unmeasured on pinnacles; that is test 1.; Life about 4,500 at endgame on a rare-gear baseline. Largest survivable raw hit about 4,500 ÷ (1 − 0.30 armour/evasion-mitigated share) ≈ 6,400 Physical (rough; no rooted channel, so L5 applies lightly).
+- **In character:** _Sheet first: 3.44 × 1.5 × 1.2 × 1.256 = ×7.78 of weapon damage, and every line on it is read. Supercritical is ×1.035 here and gets cut, because a 'more' that is really an additive bonus is the thing I distrust most. Cast on Critical is an unpriced option until a stopwatch prices it, and that is the same test I'd give the Wyvern: count seconds per Discharge, then decide on the Spirit._
+
+**Feedback**
+
+- **The Ailment Scholar** (3/10): Read line 655 in context. It is a quality line, so the movement penalty is counted twice, and Elemental Focus forbids the very Freeze the sheet depends on. Two misreadings take out both the bar and the payoff.
+  - + The Supercritical calculation (×1.035 at 16% crit) is exactly the kind of check I want to see: a 'more' that turns out to be small, cut on the evidence (L9).
+  - + Cast on Critical's Energy per crit is kept out of the floor and made a test, and its cap rule is cited. Takeaway 3 is a fair warning against chasing crit on the Repulsion Wave.
+  - - FAILS THE BAR: on the move. Line 655 sits in the list of gem quality changes. 'Ice Shot: Now has 20% Reduced Movement Speed Penalty (previously 40%)' is the quality bonus, and the cached page shows quality at 0–40% reduced. There is no separate 20% on top. At 20% quality that is 70% × 0.8 = 56% while attacking, well over 30%. The 28% figure counts the same stat twice.
+  - - Elemental Focus cancels the build's own primer. The cached page reads 'Supported Skills cannot inflict Elemental Ailments', and Freeze is an Elemental Ailment. So Ice Shot never Freezes. Cold Exposure (triggered on Freeze, line 1167) does nothing, and Discharge has no Freeze to consume. That is the same socket sitting next to Cold Exposure on the same skill (L4).
+  - - Endless Munitions' ×1.5 is labelled speculative, yet it sits in the floor (L18).
+  - - Elemental Discharge is listed both in Cast on Critical's sockets and as Frost Bomb's support. That is one gem described twice (L11).
+  - > Drop Elemental Focus for Supercritical or a damage-type multiplier that leaves Freeze alone. Otherwise drop Cold Exposure and the Discharge plan; the current set cannot keep both.
+  - > Fix the movement penalty with Pathfinder's Running Assault (40% less, line 696): 56% × 0.6 = 34%, plus about 5% from the tree. Otherwise switch to a skill whose penalty is under 30%.
+  - > Take Endless Munitions out of the floor: ×5.2 of weapon damage, not ×7.78, until two arrows are seen landing on a boss.
+  - fact-check wrong: Ice Shot reaches −28% with 20% quality (20% reduced in 1.0 plus 40% from quality): Line 655 is a quality change from 40% to 20%; the cached page's base has no reduction. With 20% quality that is 56%, which fails the bar.
+  - fact-check wrong: Elemental Focus is valid because the hit is all Cold: The cached Elemental Focus page says 'cannot inflict Elemental Ailments', which removes the Freeze that Cold Exposure and Discharge both need.
+- **The Off-Meta Alchemist** (5/10): The crit-as-a-clock idea delights me, but you've bolted Elemental Focus onto the very arrow that has to Freeze. Pull it out and the trick starts ticking.
+  - + Pricing crit as a currency rather than as a multiplier is a sharp idea for 1.0 (line 809). Cutting Supercritical at ×1.035 is exactly the arithmetic discipline L9 and L10 ask for.
+  - + Cast on Critical's Energy and Freeze uptime are rightly kept out of the floor and made into day-one tests (L18, L20).
+  - + The warning not to chase crit on the Repulsion Wave is useful advice for the player's build.
+  - - Elemental Focus says 'Supported Skills cannot inflict Elemental Ailments' (cached page), and Freeze is an Elemental Ailment. On Ice Shot it kills the Freeze that Cold Exposure needs and that Elemental Discharge consumes. This is not a 'check in game' item: it is the L4 failure, a support that zeroes the mechanic the build is sold on.
+  - - Cast on Critical lists Frost Bomb and Elemental Discharge as its supports, and Frost Bomb lists Elemental Discharge again. That reads like a draft fragment (L11) and a duplicate socket (L1).
+  - - The floor is given as ×7.78 of weapon damage, never as DPS. With no swing rate, the sheet cannot be compared with the other builds.
+  - - The movement bar depends on an inferred additive stacking of quality with Ice Shot's 20% reduced (line 655). I could not find the 40% quality line on the cached page.
+  - - The defences are thin: about 4,500 Life and an unexplained 'armour/evasion-mitigated share'.
+  - > Take Elemental Focus off Ice Shot. Use Supercritical or a projectile multiplier there, and keep the Freeze.
+  - > Write one Ice Shot DPS figure: bow damage × attacks per second × the multiplier chain.
+  - > Consider Cast on Freeze-style Energy, or Cast on Elemental Ailment, so the Freeze you build also fills the bar. Crit alone against a pinnacle threshold is a slow clock.
+  - fact-check wrong: Elemental Focus is safe on Ice Shot because Freeze is buildup, not an ailment chance: The cached Elemental Focus page says 'Supported Skills cannot inflict Elemental Ailments'. Freeze is an Elemental Ailment.
+  - fact-check unverified: 20% quality gives a further 40% reduced movement penalty: No quality or movement line came up on the cached Ice Shot page. The 28% figure for the bar rests on this.
+- **The Attack Savant** (5/10): The sheet is clean and the bow sings, but you strapped a silencer to your own trigger. Elemental Focus and Freeze cannot share a quiver.
+  - + A real bow build with weapon numbers you can see: ×7.78 of weapon damage per attack, and every factor named. That is the kind of sheet I trust.
+  - + Cutting Supercritical at ×1.035 is exactly the L9 discipline the Guild has asked for.
+  - + The movement-penalty maths is laid out, including the 56% failure at 0% quality. Ice Shot's '20% reduced' is confirmed at line 655, and the 7 fixed shards at line 859.
+  - + The warning for the player is sharp and correct: don't chase crit on a 6%-base Repulsion Wave.
+  - - The build undoes its own engine. Elemental Focus reads 'Supported Skills cannot inflict Elemental Ailments' (cached page), and Freeze is an Elemental Ailment. On Ice Shot it kills the Freeze that Cold Exposure needs (line 1167: Exposure on inflicting Freeze) and that Elemental Discharge would consume. You flagged it as a test, but there is nothing to test: two of the three supports cancel each other. This is an L4 failure.
+  - - Cast on Critical is listed with Frost Bomb and Elemental Discharge as its supports, and then Frost Bomb is listed again with Discharge. That is a draft fragment (L11), and it reads as Discharge sitting on two gems.
+  - - Endless Munitions at ×1.5 is a guess, and it carries a third of the floor. A second arrow from the same shot on one boss hitbox is likely to land nearly every time, or nearly never. Make it a test, not a factor.
+  - - Without the Cast on Critical clock it is a one-button bow at ×7.78 with no pinnacle number in DPS. The payoff that makes the pitch exciting is entirely test-gated.
+  - > Swap Elemental Focus for Supercritical or Concentrated Area's partner, and keep Cold Exposure. Or keep Elemental Focus and drop Cold Exposure and the Freeze story entirely. Pick one.
+  - > Put a Freeze-buildup support or quality on Ice Shot so the Freeze primer is real, then price Exposure at ×1.3 against measured uptime.
+  - > Give a weapon-swap role to set 2. A second bow with high crit chance and Frost Bomb self-cast during levelling would use both sets.
+  - fact-check wrong: Elemental Focus on Ice Shot is compatible with the Freeze priming (only Ignite and Shock lost): The cached Elemental Focus page says 'Supported Skills cannot inflict Elemental Ailments'. Freeze is one, so Cold Exposure (line 1167) never fires from Ice Shot.
+  - fact-check unverified: Quality's 40% reduced movement penalty adds to the gem's 20% to reach −28%: The cached Ice Shot page shows no quality or movement line for me to grep. The bar depends on it, so it is day-one test 1.
+- **The Pinnacle Bosser** (3/10): The sheet reads well until you check the first line: Ice Shot's −70% only drops to −56%, and Elemental Focus switches off the Freeze that Exposure and Discharge need. A metronome with no beat.
+  - + Supercritical is cut with the arithmetic shown (×1.035 at 16% crit). That is exactly how to treat a socket that earns nothing.
+  - + Cast on Critical's Energy is kept out of the floor and made a stopwatch test, with line 836 and line 1015 cited.
+  - + The warning not to chase crit on the Repulsion Wave is a useful takeaway with numbers behind it.
+  - - FAILS THE ON-THE-MOVE BAR. The cached Ice Shot page has no base reduction: its only reduction is the quality stat '(0—40)% reduced Movement Speed Penalty'. Line 655 ('Now has 20% Reduced Movement Speed Penalty (previously 40%)') reads as that same quality line cut from 40% to 20%, not a new 20% to add to it. At 20% quality that is −70 × 0.8 = −56%, well over 30%, with no ascendancy or tree cut shown. Overall capped at 4.
+  - - Elemental Focus sits on the same Ice Shot as Cold Exposure. Elemental Focus stops Elemental Ailments, and Freeze is one. Cold Exposure triggers on Freeze, and Discharge consumes Freeze. The support contradicts the two mechanics it sits next to.
+  - - Endless Munitions at ×1.5 is a guess and makes up the biggest single multiplier in a 'floor' that claims every line is read.
+  - - Elemental Discharge is listed under both Cast on Critical and Frost Bomb: a draft fragment (L1, L11).
+  - - Defences: 4,500 Life, 'target 60% evade', and Tailwind from memory. There is no ES, no Armour, and no Spirit budget beyond Cast on Critical's 100.
+  - > Fix the movement first: Pathfinder's Running Assault (×0.6, line 696) takes −56% to about −34%, and one tree notable clears 30%. Or move to a bow skill with a lower penalty.
+  - > Replace Elemental Focus with a Cold multiplier that keeps Freeze buildup, so Cold Exposure and the Discharge stay alive.
+  - > Count arrows on a target dummy for Endless Munitions before putting it in the floor.
+  - fact-check wrong: Ice Shot movement penalty −70% × (1 − 20% − 40%) = −28%: The cached page's only reduction is the quality stat, (0—40)%. Line 655 cuts 40% to 20%, so it is −56% at max quality. The 20% and 40% are the same stat before and after the patch, not two stats to add.
+- **The Defence Auditor** (4/10): You audited Supercritical down to three decimals and let Elemental Focus delete your primer, your payoff and your Chill. What kills you here is one support gem.
+  - + Cutting Supercritical at ×1.035 is shown with arithmetic, and the warning against putting crit on Repulsion is a correct and useful takeaway.
+  - + Cast on Critical's Energy is kept out of the floor and made a test (L18, L20).
+  - + The movement penalty is worked out: 70% × (1 − 0.2 − 0.4) = 28%, and the build admits it fails without quality.
+  - - Elemental Focus is a broken interaction. Its page reads 'Supported Skills cannot inflict Elemental Ailments', and Freeze is an Elemental Ailment. On Ice Shot it kills Cold Exposure, which triggers on Freeze, kills the Freeze that Elemental Discharge consumes, and kills the Chill you list as a defence. That is three parts of the sheet removed by one support. 'Check in game that Freeze buildup is not cut' is a test whose answer is already on the page (L4, L11).
+  - - Endless Munitions' ×1.5 is called speculative but sits in the floor (L18). The floor without it is ×5.19 of weapon damage, not ×7.78.
+  - - Elemental Discharge is listed under both Cast on Critical and Frost Bomb, which reads as two copies (L1).
+  - - The defences are thin: Evasion 'from memory', a rough 6,400 largest hit, no Elemental line, no recovery and no mana ledger (L13).
+  - - Once Freeze is gone there is no payoff: the boss damage is a single bow attack.
+  - > Swap Elemental Focus for a support that keeps ailments. Even Supercritical at ×1.035 beats a support that removes the Freeze loop.
+  - > Restate the floor without Endless Munitions, and put the second arrow in the upside line.
+  - > Add a Life plus Evasion line with Elemental reduction and the largest raw slam survived, plus a mana ledger at Ice Shot's attack rate.
+  - fact-check wrong: Elemental Focus is safe on Ice Shot; Freeze is buildup, not an ailment chance: The cached Elemental Focus page reads 'Supported Skills cannot inflict Elemental Ailments', and nothing in the 1.0 notes changes it. Freeze is an Elemental Ailment, so Cold Exposure (which triggers on Freeze) and the Discharge Freeze consumption are both dead.
+- **The Diablo Convert** (5/10): The bomb that drops itself is a lovely proc, but you socketed the gem that stops it from ever having a Frozen target. In Diablo that's equipping a set piece that turns off your set bonus.
+  - + One held bow button with a meta gem that fires a bomb for you. That's a Diablo legendary proc, and I like the idea.
+  - + Every multiplier on the floor is shown, and Supercritical is cut with the arithmetic beside it. Honest maths.
+  - + The takeaway warning not to chase crit on the 6%-base Repulsion Wave is useful and saves the player a socket.
+  - - Elemental Focus is on Ice Shot, and its own page says 'Supported Skills cannot inflict Elemental Ailments'. Freeze is an Elemental Ailment. That kills the Freeze that Cold Exposure and Elemental Discharge both need. The build lists this as a 'maybe' risk, but the page settles it: the support breaks the build's own primer.
+  - - Cast on Critical lists Frost Bomb and Elemental Discharge as its supports, and Frost Bomb also lists Elemental Discharge. I couldn't tell whether that is one Discharge or two (L1).
+  - - The payoff is entirely test-gated, so what you're actually buying is an Ice Shot with a ×7.78 multiplier. I'd get bored without the bombs.
+  - - Ice Shot arrives at level 31 and Cast on Critical at 58, so the levelling is a different build for half the game.
+  - - Survivability is about 4,500 Life with no named second layer. The 'largest hit' line is labelled rough.
+  - > Swap Elemental Focus for Supercritical now, or another Cold multiplier that allows ailments, since Freeze is the whole primer.
+  - > Give Cast on Critical one socket list (Frost Bomb, then Elemental Discharge on Frost Bomb) and write the gem move out.
+  - > Add a defence layer: Wind Dancer-style evasion notables or an Energy Shield hybrid body, with a survivable-hit number.
+  - fact-check wrong: Elemental Focus on Ice Shot is fine because Freeze is buildup, not an ailment chance: The cached Elemental Focus page says 'Supported Skills cannot inflict Elemental Ailments'. Freeze is an Elemental Ailment, so Ice Shot would apply no Freeze, which means no Cold Exposure and nothing for Discharge to consume.
+- **The Juiced Farmer** (3/10): Tidy sheet, but you're walking at half speed while you shoot, and that's half the maps per hour. Prove the 28% on day one or take Running Assault.
+  - + The arithmetic is clean and every multiplier is labelled. Cutting Supercritical at ×1.035 is exactly the L9/L10 habit.
+  - + Cast on Critical is kept out of the floor until a stopwatch prices it. That is honest.
+  - + The Repulsion takeaway (do not chase crit on a 6%-base Wave) is a useful 'don't', backed by numbers.
+  - - It fails the on-the-move bar. Ice Shot's cached page has no base 'reduced penalty'. The only one is quality's '(0—40)% reduced Movement Speed Penalty'. Line 655 ('Now has 20% Reduced Movement Speed Penalty (previously 40%)') matches that quality cap, so the likeliest reading is that quality was cut from 40% to 20%, not that a base 20% was added. At 20% quality that is 70% × 0.8 = 56% while shooting, far over 30%. Your additive 60% stacks a single stat twice. Capped at 4.
+  - - The bar's best case also needs a 1.0 Pathfinder-style reduction this Deadeye does not have. Nothing on the sheet can bring 56% down to 30%.
+  - - Elemental Discharge is listed as a support of both Cast on Critical and Frost Bomb, so the socket layout is ambiguous. The L1 note says 'once only', which contradicts the list.
+  - - Endless Munitions at ×1.5 is a guess, on the floor's own line. The floor should be ×5.2, not ×7.78, until the second arrow is seen to land.
+  - - Survivability is thin for juiced maps: 4,500 Life, evasion 'target 60%', and the 6,400 largest-hit figure is a rough hand-wave.
+  - > Make day-one test 0 'walk speed holding Ice Shot at 20% quality'. If it is 56%, swap to Pathfinder for Running Assault's 40% less (70 × 0.8 × 0.6 is about 34%), plus Mobility support or one tree notable to reach 30%.
+  - > List Elemental Discharge once, on Frost Bomb, and show the Cast on Critical socket as 'Frost Bomb (+ Elemental Discharge)'.
+  - > Move Endless Munitions' ×1.5 into an upside line, and add a Life or ES layer for juiced mods.
+  - fact-check wrong: Ice Shot reaches −28% movement penalty: 20% reduced base (line 655) plus 40% reduced from 20% quality: Ice_Shot.txt shows −70% and quality '(0—40)% reduced Movement Speed Penalty', with no separate base reduction. Line 655's 'previously 40%' matches the quality cap, so the 1.0 value is most likely 20% from quality only: −56%, which fails the bar. The reading is inferred, but your additive reading double-counts one stat.
+- **Fresh Exile** (4/10): Ice arrows that shatter into seven shards look super cool! But even I could see the support that stops freezing is sitting on the freezing gun, and I still don't know how much damage ×7.78 is.
+  - + One bow button, cast while walking, with bombs that fall by themselves. Simple to play.
+  - + Cutting Supercritical because it's only worth ×1.035 is the kind of 'don't waste a slot' advice I can actually use.
+  - + The Wyvern takeaways are clear: don't chase crit on the Repulsion Wave, and Exposure is −30% now.
+  - - Elemental Focus breaks this build's own plan. Its page says 'Supported Skills cannot inflict Elemental Ailments', and Freeze is an Elemental Ailment. With it on Ice Shot there's no Freeze, so no Cold Exposure, and Frost Bomb's Discharge has nothing to consume. The risk line half-sees it ('may stop Freeze buildup') but still defaults to it.
+  - - The floor is '×7.78 of weapon damage'. I have no idea what that is in real numbers. Every other build gave me a DPS figure.
+  - - Elemental Discharge appears twice, once as a gem in Cast on Critical and once as Frost Bomb's support. The lesson note says it's socketed once, but the list shows it twice. I can't tell how the gems actually sit.
+  - - Cast on Critical is unpriced, and Freeze on a pinnacle is untested. That's the whole 'crit as a clock' selling point, and it's all test-gated, so on day one it's just a bow that shoots ice.
+  - - On the move: 28% only works if 'reduced' adds up the way you guess, and at 0% quality it's 56%. It passes on an inference.
+  - - It's a whole separate archer, not the player's Flame Breath engine.
+  - > Swap Elemental Focus for Supercritical, or a plain damage support that leaves ailments alone, so Freeze actually happens.
+  - > Turn ×7.78 into a DPS number using an example bow, the way the Attack Savant did.
+  - > Draw the gem layout the way the game shows it: Cast on Critical, then Frost Bomb inside it, then Elemental Discharge on Frost Bomb, one line each.
+  - fact-check wrong: Elemental Focus is valid because the hit is all Cold; it only costs Ignite and Shock: The cached Elemental Focus page says 'Supported Skills cannot inflict Elemental Ailments'. Freeze is an Elemental Ailment, so it also stops the Freeze that Cold Exposure and Discharge need.
+- **The League-Start Guide Writer** (5/10): A tidy sheet, but a guide has to end in a number the reader can feel, and the takeaway it hands the Wyvern build would waste 100 Spirit. Check the hidden stats before you lift a meta gem across.
+  - + Supercritical is cut with the arithmetic shown (×1.035). That is exactly how a guide should justify an empty-feeling choice.
+  - + Cast on Critical and Freeze uptime are kept out of the floor and made day-one tests. The meter on screen is named.
+  - + It reads the 1.0 crit changes (lines 809, 1463, 1468) correctly and builds around crit chance being scarce.
+  - - Takeaway (1) is wrong at the root. The cached Flame Breath page carries 'active skill energy generated +% final [-98]', so Flame Breath's crits give Cast on Critical almost nothing. The takeaway would cost the player 100 Spirit (Into the Breach's) for a near-dead meter.
+  - - Elemental Focus is justified because 'the whole hit is Cold'. But the arrow converts only 80% of Physical to Cold, so 20% stays Physical. That is the L10 type-share slip again, small but the build's own rule.
+  - - The floor is '×7.78 of weapon damage per attack'. There is no attack rate, no DPS and no boss number, so a reader cannot compare it with anything.
+  - - The bar is a conditional pass. −28% needs the 20% quality reduction and additive stacking, both inferred, and line 655 shows Ice Shot's own reduction fell to 20% in 1.0. At low quality it is −56%, which fails.
+  - - Defences are thin: about 4,500 Life, Evasion from memory, and Tailwind from memory. There is no largest-hit figure that a pinnacle slam would respect.
+  - > Replace takeaway (1) with something Flame Breath does not throttle. Cast on Critical should be fed by the Repulsion Wave only, or dropped.
+  - > Put a real DPS line on the sheet: assumed bow damage × ×7.78 × the attack rate (90% of the bow's speed).
+  - > Swap Elemental Focus for Supercritical's slot logic once the 20% Physical share is counted, or add Cold conversion to close the gap.
+  - fact-check wrong: Flame Breath's Critical Hits fill Cast on Critical's Energy bar (takeaway 1): The cached Flame_Breath.txt lists 'active skill energy generated +% final [-98]'. Meta-gem Energy from Flame Breath is cut by 98%.
+- **The Minion Conductor** (4/10): A clockwork artillery battery whose own safety catch is welded shut: Elemental Focus stops the Freeze that winds the clock. Pull that gem and the battery fires.
+  - + It cuts Supercritical with the arithmetic shown (×1.035), and the warning against chasing crit on the Repulsion Wave is right (L9, L10).
+  - + It keeps the Cast on Critical Energy rate out of the floor and makes it a day-one test.
+  - + Ice Shot meets the movement bar only with 20% quality, and the build says so.
+  - - Elemental Focus reads 'Supported Skills cannot inflict Elemental Ailments' (cached page). On Ice Shot that means no Freeze at all, so Cold Exposure never triggers and Elemental Discharge has no Freeze to consume. The whole payoff clock is switched off by its own support, an L4 failure that is noted as 'check in game' rather than settled.
+  - - The floor includes Endless Munitions at ×1.5, which the build itself marks as speculative (L18).
+  - - Elemental Discharge is listed twice: on Cast on Critical's supports and on Frost Bomb's (L1).
+  - - There is no absolute boss DPS, only '×7.78 of weapon damage', and no weapon damage assumption. The sheet cannot be compared with anything.
+  - - No Spirit line beyond 'Cast on Critical 100'. Supports raise that cost (L15), and there is no drop order.
+  - - Defences: 4,500 Life with Evasion and no second pool. 'Largest survivable hit about 6,400' rests on a made-up 30% mitigated share.
+  - > Replace Elemental Focus with Supercritical, or with a flat multiplier that keeps ailments. Without Freeze the build has no payoff.
+  - > Take Endless Munitions out of the floor, or test it first, and give a weapon damage assumption so the floor has a number.
+  - > List Elemental Discharge once, on Frost Bomb inside the meta gem.
+  - fact-check wrong: Elemental Focus applies because the hit is all Cold, and Freeze buildup may survive it: Elemental_Focus.txt: 'Supported Skills cannot inflict Elemental Ailments'. Freeze is an Elemental Ailment, so Cold Exposure and Discharge's Freeze consumption both stop.
+- **The Pinnacle Racer** (5/10): Every number is read, and not one of them is in seconds. Give me DPS and a kill time, and take the speculative ×1.5 out of the floor.
+  - + The movement maths is read and correct. Ice Shot is −70% with 20% reduced (line 655, cut from 40%) and up to 40% reduced from quality (cached page), which gives 28%. The build also admits that at 0% quality it is 56% and fails.
+  - + The Supercritical cut is the right call: ×1.035 at 16% crit, with the arithmetic shown. Exposure at −30% is checked against lines 547 and 1167.
+  - + The takeaways are disciplined, especially the warning not to chase crit on a 6% base Repulsion Wave.
+  - - No boss kill time. The floor is '×7.78 of weapon damage' with no weapon damage and no attacks per second, so I can't put it on a timeline or compare it with any other build this round.
+  - - Elemental Discharge appears in two socket lists, on Cast on Critical and on Frost Bomb. The build says 'once only', but the sheet says otherwise (L1/L10 hygiene).
+  - - The Cast on Critical payoff is close to dead on a pinnacle. Line 836 caps threshold-scaled Energy at Monster Power per instance, and a single arrow crit deals a small share of a pinnacle's Ailment Threshold, so Energy per crit is a fraction of Power. With 16% crit, the bomb could be well over 5 s apart. Pricing it at zero is honest, but then the build is just Ice Shot.
+  - - Endless Munitions at ×1.5 carries about a third of the floor and is marked speculative, so it should sit in the upside line (L18), not the floor.
+  - - Elemental Focus on a Freeze-primed build is left to an in-game check. If it cuts Freeze, Cold Exposure goes too, and that is the whole payoff layer.
+  - > Write the sheet in DPS: a rare bow's average damage × attacks per second × 7.78. Then give the boss kill time.
+  - > Move Endless Munitions to the upside, and show a floor at ×5.2.
+  - > Drop Elemental Discharge from the Cast on Critical list, and state the meta-gem's Energy cap as 10 × Frost Bomb's base cast time.
+  - fact-check unverified: Energy per crit is the only unknown in the Cast on Critical rate: Line 836 also caps threshold-scaled Energy at Monster Power per instance. That is a second limit on the same rate, and the build does not name it.
+- **The Resource Alchemist** (3/10): You spent the Freeze twice, on Exposure and on Discharge, and then sold it to Elemental Focus for 25%. That ledger doesn't balance, and at 42% movement penalty the archer is planted.
+  - + Crit treated as a currency that buys triggered spells is a good frame for a 1.0 where crit is scarce, and the cut of Supercritical (×1.035) is shown with its arithmetic.
+  - + Cast on Critical's Energy per crit is kept out of the floor and made a day-one test, as L18 asks.
+  - + The warning not to chase crit on the Repulsion Wave is a useful note for the player.
+  - - Fails the on-the-move bar. Line 655 ('Ice Shot: 20% reduced Movement Speed Penalty') is a Gemling Legionnaire alternative-quality line (the Advanced Thaumaturgy list, lines 614–692), not a base change. Ice Shot's own quality gives 0–40%, so the penalty is 70% × 0.6 = 42%, above 30%. The overall is capped at 4.
+  - - Elemental Focus reads 'Supported Skills cannot inflict Elemental Ailments' (cached page), and Freeze is an Elemental Ailment. It switches off Ice Shot's Freeze, which removes Cold Exposure and the Freeze that Discharge consumes. That is two sockets bought and then shut down (L4, L9).
+  - - Endless Munitions at ×1.5 is labelled speculative but sits inside the floor. A floor should hold only read data (L18).
+  - - Elemental Discharge appears both in Cast on Critical's support list and on Frost Bomb, and Frost Bomb is listed as a support. The socket map is muddled (L1, L11).
+  - > Swap Elemental Focus for Supercritical or a flat Cold multiplier. Keeping Freeze is worth more, because it funds both Exposure and Discharge.
+  - > Fix movement with Pathfinder's Running Assault (42% × 0.6 = 25%), or play Gemling to get line 655's extra 20%. Otherwise choose a bow skill with a lower penalty.
+  - > Write the socket map once: Cast on Critical → Frost Bomb → Elemental Discharge.
+  - fact-check wrong: Ice Shot has 20% reduced movement penalty in 1.0 plus 40% from quality, giving 28%: Line 655 sits under the Gemling Legionnaire alternative-quality list. The cached Ice Shot page shows −70% with (0–40)% reduced from quality, so the result is 42%.
+  - fact-check wrong: Elemental Focus is safe because the hit is all Cold: The cached page says 'Supported Skills cannot inflict Elemental Ailments', so Freeze is lost.
+- **The Returning Casual** (5/10): I like a bow and one button, but I read it twice and still couldn't tell you how hard it hits or how often the bomb falls. Feels like a spreadsheet I'm meant to finish myself.
+  - + One button, a bow, kiting at range. That feels like home to an old Tornado Shot player.
+  - + Cutting Supercritical because it's only ×1.035 is the kind of no-nonsense call I like.
+  - + The warning not to chase crit on the player's Repulsion Wave is a useful 'don't', not just another 'do'.
+  - - The floor is '×7.78 of weapon damage' with no DPS figure. I've no idea if that's 3k or 10k, so I can't tell whether it kills bosses.
+  - - Cast on Critical's supports list both Frost Bomb and Elemental Discharge, then Frost Bomb is listed again with Elemental Discharge. Do I socket Discharge once or twice? It reads like a draft fragment.
+  - - The bar only passes with 20% quality on Ice Shot and an inferred additive 'reduced'. At 0% quality it's −56%, so the levelling and early maps fail the walking rule.
+  - - The payoff (the Frost Bomb Discharge) has no rate at all, so on a boss the build may simply be Ice Shot. That's honest, but it leaves the 'clock' pitch hollow.
+  - - Ice Shot from gem level 31 means levelling on something else for a long while, which is relearning twice.
+  - > Turn the floor into a DPS number with an assumed bow (say 250 average) so a newcomer can compare it with the others.
+  - > List Cast on Critical's sockets once: 'Frost Bomb (with Elemental Discharge on it)'.
+  - > Name the levelling bow skill that already meets the movement bar, so the build is on the move from Act 1.
+- **The Hardcore Survivalist** (3/10): Fine arithmetic stacked on a misread line. At −56% you stand and shoot, and in Hardcore standing is how you die.
+  - + The Supercritical maths is correct and well cut: ×1.035 doesn't earn a socket.
+  - + Cast on Critical is kept out of the floor until it is timed on a boss.
+  - + The jewel and Critical Damage Bonus takeaways are correctly cited from lines 1463 and 1468.
+  - - FAILS THE BAR (on the move). Line 655 is in the quality-effect list: 'Ice Shot: Now has 20% Reduced Movement Speed Penalty (previously 40%)'. The cached page shows quality as '(0—40)% reduced', with no separate base reduction. 1.0 cut the quality from 40% to 20%; it did not add 20% on top. −70% × 0.8 = −56% at full quality, so overall is capped at 4.
+  - - Defences are thin. Life of about 4,500 and evasion 'from memory'. Tailwind is utility only. You name no recovery and no ailment protection, and the 6,400 survivable hit comes from an invented 30% 'mitigated share'.
+  - - Endless Munitions at ×1.5 on a single boss is speculative, and it is a third of the floor.
+  - - Gathering Winds and Bullseye are points that add nothing (Bullseye needs a Mark you don't have).
+  - > Either move to Pathfinder for Running Assault (56% × 0.6 = 34%, still needing about 12% reduced from the tree) or pick a bow skill whose penalty can reach 30%.
+  - > Spend the useless Bullseye point on a defensive Deadeye node, and name a Life recovery layer (flask plus Leech).
+  - > Price Endless Munitions at ×1.0 in the floor until a dummy test shows both arrows connecting.
+  - fact-check wrong: Ice Shot reaches −28% with 20% reduced in 1.0 plus 40% from quality: Line 655 is the quality change (40% → 20%), not an added base. The page has quality at (0—40)% and no other reduction. It is −56% at 20% quality.
+- **The Trigger Architect** (4/10): A clock that runs on Freeze, socketed next to a gem that forbids Freeze. Fix that one socket and time the bomb: if it is under 5 s, this is a 6.
+  - + The floor is built only from read lines, with Cast on Critical and Freeze uptime kept out (L18), and Supercritical is cut with arithmetic (×1.035). That is the right instinct.
+  - + It reads line 809 correctly: tree crit chance is gone, so crit is a scarce currency. The warning not to chase crit on Repulsion is a correct, useful negative takeaway.
+  - + It treats Cast on Critical Energy as an unknown to be timed with a stopwatch, which is exactly how a trigger should be priced.
+  - - Fatal socket clash (L4). Elemental Focus says 'Supported Skills cannot inflict Elemental Ailments' (cached page), and Freeze is an Elemental Ailment. Line 1167 makes Cold Exposure trigger 'on inflicting Freeze'. With both on Ice Shot, Freeze, Exposure, the Discharge's Freeze consumption and the Chill defence all go to zero. This is not 'check in game': the page already settles it.
+  - - Elemental Discharge is listed under Cast on Critical's supports and again under Frost Bomb's. That is a draft fragment and an L1 duplicate.
+  - - The payoff clock is unpriced. Energy is Power × the share of threshold a crit deals, at 16% crit on a pinnacle, after line 1015 removed hidden energy. A bomb every 10+ s on a boss is likely, which is a trigger firing a handful of times a minute.
+  - - The floor of ×7.78 weapon damage with no absolute DPS figure makes power hard to compare.
+  - - Endless Munitions at ×1.5 is a guess, and the 28% movement relies on additive stacking of the 20% skill reduction and the 40% quality reduction (inferred). Under 20% quality it fails the bar.
+  - - The selling point (crit-gated triggers) is new, but the boss output is a plain bow attack.
+  - > Remove Elemental Focus from Ice Shot, and put Supercritical or a flat 'more' in its place. Freeze is the primer for everything.
+  - > Socket Elemental Discharge once, on Frost Bomb, and list only Frost Bomb under Cast on Critical.
+  - > Give a Power × threshold worked example for one boss crit, then decide whether the 100 Spirit earns its place.
+  - fact-check wrong: Elemental Focus is compatible with Freeze-primed Cold Exposure (check in game whether buildup is cut): The Elemental_Focus page: 'Supported Skills cannot inflict Elemental Ailments'. Line 1167: Cold Exposure applies 'on inflicting Freeze'. The two contradict on one skill.
+  - fact-check unverified: Ice Shot reaches −28% movement with 20% quality: The page has −70% base and quality (0–40)% reduced; line 655 has 20% reduced (previously 40%). The sum is right only if these reductions add; that is not confirmed.
+
+### Tailwind Tinderbox: Fan-the-Flames Twister Pathfinder (The Pinnacle Racer, 008-pinnacle-racer)
+
+A walking Pathfinder taps Twister nonstop. Every twister that touches an Ignited enemy uses a Fan The Flames II charge to set off a fiery cone that spreads the Ignite through the pack. 1.0 gives that support 10 cooldown charges, regaining one every 0.2 s (line 1207), and Running Assault cuts Twister's movement penalty to exactly 30% (lines 696 and 972), so the twister heartbeat now runs a capped 5 explosions a second at the bar's movement limit.
+
+- **Class:** Ranger, Pathfinder: Brew Concoction → Running Assault → Sustainable Practices. Budget low, difficulty 2/5.
+- **Engine:** Heartbeat: Twister (1.0 line 984: 65–171% attack damage at gem 1–20; it now lasts 20% longer, line 683). Each cast sends erratic twisters ahead that keep hitting while you walk. Payoff: Fan The Flames II, a support for Wind skills (cached page; Twister is on its list). Each Twister Hit against an Ignited enemy triggers a fiery explosion: 163% of base at gem 20, 196–294 base Fire (attack damage not based on weapon), in a 3.5 m cone behind the target, and that explosion spreads the target's Ignite to everything it hits. In 1.0 the support has 10 cooldown charges and gains one every 0.2 s (line 1207), so the sustained cap is 5 explosions a second with a 10-explosion bank on pack entry. Primer: Explosive Concoction (Fire, ignites) on the boss about every 4 s. The explosions themselves Cannot Ignite, so the primer is the only Ignite source on a lone boss. Clear runs on its own: one primed rare, then the cones spread Ignite down the pack, every twister hit on that pack spends a charge, and the 10-charge bank empties into it in about 2 s. Twister cannot be a Fan the Flames source for the player's build: the support only takes Wind skills, and Flame Breath is not one.
+- **Skills:** Twister [Fan The Flames II, Elemental Conflux, Overchannel]; Explosive Concoction [Ignite, Searing Flame II]; Rapid Attacks II
+- **Gear:** weapon: Rare spear: added Fire damage, % increased Physical, attack speed; offhand: Rare buckler: Evasion, +Life; flask1: Life flask with charge gain; charm: Ruby Charm; body: Rare Evasion body, +Life
+- **Defences:** Evasion around 60% with Sustainable Practices turning 60% of Evasion into Elemental Damage Reduction (line 697); Always moving: the 30% penalty applies only during Twister's swing, and the twisters keep working while you walk; Largest survivable raw hit: about 5,000 Life at 75% resistance survives roughly a 15,000 Fire hit before evasion. Nothing here is rooted, so this is not a channel-interruption number (L5); Charm slot set aside for Fire resistance against pinnacle fire slams
+- **In character:** _0:00 tap Concoction, 0:01 the cones start going off, 0:03 the bank is empty and the pack is ash. I never stood still once. Five explosions a second at a 30% penalty is the honest ceiling. On a single boss the floor is about 2.5 a second, and I'd rather post the floor than a number that only exists standing still._
+
+**Feedback**
+
+- **The Ailment Scholar** (5/10): The bar is passed properly and the movement figure is the best sourced in the round. But a build that names a cap should also state a floor, and nowhere is the boss damage written down.
+  - + The movement arithmetic passes on 1.0 data alone: Twister at 50% (line 972) × 0.6 from Running Assault (line 696) = 30%. That is the cleanest pass of the bar in this round.
+  - + Explosive Concoction exists and was buffed (lines 705–708). Pricing its loss as only a slower primer if the node name is wrong is fair.
+  - + Takeaway 2, Elemental Conflux on the Physical Repulsion Wave counting ailments on the target, is a neat use of a downside that costs nothing.
+  - - Overchannel is listed as a Twister support and Rapid Attacks II as a 'skill'. Both are draft fragments (L11), and the build says itself that the first does nothing.
+  - - There is no boss DPS figure anywhere, only an explosion rate. L3 and L13 asked for a floor in numbers and a Mana ledger, and both are missing.
+  - - Twister's page says 'Twisters fired at the same time can Hit the same target no more than once every 0.66 s'. The 2.5 explosions/s floor needs about two overlapping casts at all times. Show that rate.
+  - - Twister lost damage in 1.0 (232% → 171%, line 984), and Elemental Conflux 'cannot inflict' ailments. In that case Explosive Concoction, at 461–691 base and 408% effectiveness, may well out-damage the Fan cones, and the sheet never compares them.
+  - - The pitch's '5 explosions a second' is a pack-only cap presented in the headline.
+  - > Write a one-timeline boss sheet: Concoction hits plus Ignite, then Fan cones at a stated contact rate, then Twister. Put the result next to the 5/s pack figure.
+  - > Replace Overchannel with Rapid Attacks II in the list itself and delete the dummy row.
+  - > Search for 'Cooldown Recovery' notables with tree-search before naming them as the endgame route, because no 1.0 tree is imported.
+  - fact-check unverified: Fan The Flames II supports Twister: Twister has the Wind tag. The cached Fan The Flames II page lists only Wind Blast and Wing Blast as supported gems, so this needs a day-one socket check.
+- **The Off-Meta Alchemist** (4/10): A wildfire on the wind is a lovely image, but on a lone boss the fire has nowhere to spread. Show me the boss number, or call it a mapper.
+  - + Fan The Flames' 1.0 charge bank (10 charges, one every 0.2 s, line 1207) is a real new toy, and putting it on a Wind skill on a spear is correctly legal.
+  - + Running Assault on Twister's 50% gives exactly 30% (lines 696 and 972). The maths for the bar is clean.
+  - + The takeaway that Flame Breath cannot take Fan the Flames, because it is not a Wind skill, saves the player a wasted socket.
+  - - There is no boss DPS figure at all, only explosions per second. On a lone boss each cone is about 163% of 245 base Fire, roughly 400 before increases. Spreading the Ignite to nothing adds nothing, so the payoff is clear only and the boss floor is plain Twister.
+  - - Line 985 says twisters fired together can hit the same target only once per second. The '2.5 explosions a second on a boss' floor therefore needs 2.5 overlapping Twister volleys on the boss, and that rate is not shown.
+  - - Draft fragments break L11. Overchannel sits in Twister's support list while the text says it does nothing, and Rapid Attacks II is listed as a 'skill'.
+  - - The primer (Brew Concoction granting Explosive Concoction) is from memory. Every explosion depends on its Ignite chance on a pinnacle, and that number is not given.
+  - - The selling point is a proc bank that mostly fires in packs. It gives a boss almost nothing, so the build fails to reach 'power'.
+  - > Write the boss sheet: Twister hit × volleys per second, capped by line 985, plus cones × 400 × increases. If cones are under 15% of it, say the build is a clear build.
+  - > Put Rapid Attacks II in the third socket and delete Overchannel from the list.
+  - > Add an Ignite-consumer payoff so the boss pays for the Ignite you prime (Elemental Discharge on the Concoction, for example).
+  - fact-check unverified: The boss floor is about 2.5 Fan the Flames explosions a second: Line 985 limits each Twister volley to one hit per target per second. The rate needs overlapping volleys that are never counted.
+- **The Attack Savant** (5/10): Love the stride: a 30% penalty, and you never plant your feet. But line 985 throttles every twister to one tap a second on a boss, so show me the real proc count before you sell me five a second.
+  - + Running Assault at 40% (line 696) times Twister's new 50% (line 972) comes to exactly 30%. That is a clean, verified way onto the movement bar, and a real Spear-and-buckler weapon choice.
+  - + Explosive Concoction is real and heavily buffed in 1.0: 461–691 Fire at gem 20, 100–408% effectiveness (lines 705–706). It is a strong primer, better than the build credits.
+  - + No uniques and a cheap rare baseline. Newcomers can start this in Act 1.
+  - + The Elemental Conflux takeaway (5% more per ailment, and the ailment block is free on a Physical Wave) is a smart read of line 1192.
+  - - Line 985 is missing: 'Twisters fired at the same time can Hit the same target no more than once every 1 second.' On a lone boss, each Twister cast hits it at most once a second. The '2.5 explosions a second' floor depends on overlapping casts that are never counted, and Twister's damage itself fell to 65–171% (line 984).
+  - - There is no boss DPS number anywhere: no weapon damage, no per-hit figure, no total. For a racer that is a missing floor (L3 and L13).
+  - - Overchannel sits in Twister's support list while the text says it does nothing, and Rapid Attacks II is listed as a 'skill'. These are draft fragments (L11), and they confused even me.
+  - - The Overchannel takeaway prices ×1.15 on every Flame Breath Hit, but the first 1.5 s of a 4 s channel gets nothing. Averaged, that is about ×1.09, not ×1.15.
+  - - Searing Flame II on Concoction is 'from memory'. You were told to search it (L2).
+  - > Count the boss rate properly: casts per second × twisters per cast that reach the boss, with each cast capped at 1 hit/s per target (line 985). Then give Fan's real rate and a DPS number.
+  - > Put Rapid Attacks II in the third socket for real and remove Overchannel from the list.
+  - > Use weapon set 2 for a Fire-heavy spear on the Concoction, or hold a second Twister setup there for packs.
+  - fact-check wrong: The Fan the Flames floor on a single boss is about 2.5 explosions a second from Twister contact: Line 985 caps twisters from one cast to one Hit per target per second. Reaching 2.5/s needs overlapping casts that the build never counts.
+- **The Pinnacle Bosser** (2/10): Zero times anything is zero: Twister cannot hold Fan The Flames II. Read the support's gem list before you build on its 1.0 buff.
+  - + Running Assault taking a 50% spear penalty to 30% is correctly read from lines 696 and 972.
+  - + The Overchannel-on-Flame Breath takeaway is a clean ×1.15 if the 3 s minimum channel holds. Pointing out that Catalysing Elements needs a self-boost test is the right instinct.
+  - - THE ENGINE DOES NOT EXIST. The cached Fan The Flames II page lists its supported skill gems as 'Wind Blast, Wing Blast' only. Twister is not on it, so 'Twister is on its list' is wrong, and every explosion in the pitch is zero.
+  - - Even if it could socket there, line 985 says twisters fired together can Hit the same target no more than once every 1 s. That kills the '2.5 explosions/s on a boss' floor.
+  - - Overchannel is listed as a Twister support and then told to do nothing, and 'Rapid Attacks II' is listed as a skill. These are draft fragments (L11).
+  - - Brew Concoction and Explosive Concoction are both from memory. The primer is unverified on top of a payoff that cannot be socketed.
+  - - There is no boss DPS sheet at all: no Twister damage per Hit, no multiplier chain. This is a pinnacle racer with no pinnacle number.
+  - - Catalysing Elements on Flame Breath clashes with the player's Elemental Discharge: another reviewer found they share a support category.
+  - > Move to Wind Blast or Wing Blast as the Wind host. Both are on Fan The Flames II's list. Wind Blast with a spear is impossible, so take a quarterstaff, and Running Assault still applies.
+  - > Write the boss sheet: weapon damage × gem % × increases × hit rate, held to line 985's 1 s per-target limit.
+  - > Drop Catalysing Elements from the takeaways, or name what it displaces.
+  - fact-check wrong: Fan The Flames II supports Twister: The cached page's 'Skill Gems' list shows only Wind Blast and Wing Blast.
+  - fact-check wrong: Floor of about 2.5 Fan explosions/s on a boss: Line 985: twisters fired together hit a target at most once per 1 s, so even a working Fan would be held to about the cast rate.
+- **The Crit Engineer** (4/10): Thirty percent penalty, computed to the decimal. Damage, not computed at all. Racers post times; post a DPS.
+  - + Twister's penalty maths is exact and cited: 50% (line 972) × 0.6 (line 696) = 30%, plus one notable for margin.
+  - + Spotting that Elemental Conflux's 'cannot inflict Elemental Ailments' costs nothing on a non-Ignite source is a clean L4 read.
+  - + The Overchannel takeaway for Flame Breath (3 s minimum channel, 1.5 s threshold, so ×1.15 through to Ignite) is a real priced multiplier for the player.
+  - - There is no boss DPS sheet at all: only an explosion rate. 'Pinnacle racer' with no number is not a pitch.
+  - - Line 985: twisters from one cast hit the same target at most once per 1 s (was 0.66 s). The 2.5 explosions/s floor on a lone boss is asserted without counting casts in flight × 1/s. At 80% base attack speed it needs ~2.5 overlapping casts, each touching the boss.
+  - - Draft fragments break L11: Overchannel is listed as a Twister support and then called useless, and Rapid Attacks II is listed as a 'skill'.
+  - - Elemental Conflux's 20% more is 'Elemental Attack damage'. On a Physical spear Twister it applies only to the added-Fire share, unquantified (L10). Its value to the Fan explosion (a separate triggered skill) is untested (L12).
+  - - Explosive Concoction priming is from memory, with Ignite chance on a pinnacle unread (L20), and every explosion depends on it. Searing Flame II is 'from memory' too, which breaks L2.
+  - - Defences are one paragraph: no Armour, no ES, ~5k Life.
+  - > Write the sheet: Twister hit × hits/s on a boss (cap per line 985) + Fan 163% × (196–294) × increases × min(5, hits/s) + Ignite.
+  - > Put Rapid Attacks II in Twister's third socket in the build itself and delete the Overchannel line.
+  - > Check Searing Flame II and Ignite in the 1.0 notes before socketing them on the primer.
+  - fact-check unverified: Floor about 2.5 Fan explosions/s on a single boss: Line 985 limits twisters from the same cast to one hit per target per 1 s. The cached Twister page shows 80% base attack speed and 3 s duration (+20% in 1.0). The rate depends on overlapping casts and is not derived.
+- **The Defence Auditor** (4/10): No DPS number, no Physical number, and a once-per-second hit cap you never read. I cannot audit a wildfire with no ledger.
+  - + The bar is worked out cleanly: Twister's 50% (line 972) × 0.6 (line 696) = 30%, with a tree notable to get under it.
+  - + It gives a contact floor of about 2.5 explosions a second instead of quoting the cap of 5.
+  - + The Overchannel-on-Flame-Breath takeaway is real: the 3 s minimum channel always clears the 1.5 s threshold, and Ignite inherits the ×1.15.
+  - - Line 985 is missed: twisters fired at the same time can hit a given target no more than once every 1 s. On a lone boss each cast is worth at most one Fan trigger a second, so 2.5/s needs 2.5 volleys alive at once. The floor needs that arithmetic.
+  - - There is no boss DPS figure anywhere, and no mana or flask-charge ledger for the Concoction (L3, L13). 'Pack is ash' is not a sheet.
+  - - Draft fragments: Overchannel is socketed and then declared useless, and Rapid Attacks II is listed as a skill (L11).
+  - - Elemental Conflux's 20% more applies to Twister's own Elemental share only. Nothing shows it reaches Fan's triggered explosion (L12).
+  - - The primer (Brew Concoction and Explosive Concoction) is from memory, and the whole loop depends on it.
+  - - The defence line contradicts itself: 5,000 Life at 75% resistance is 20k raw Fire, not 15k. There is no Physical number at all, and no recovery.
+  - - The Catalysing Elements takeaway puts it on Flame Breath without noticing that it shares a category with the player's Elemental Discharge, which the Alchemist caught.
+  - > Count the volleys: Twister duration × casts per second = volleys alive, each capped at 1 hit/s on the boss. Then price Fan at that rate.
+  - > Remove Overchannel and the Rapid Attacks II 'skill' line, and socket Rapid Attacks II properly.
+  - > Add a Physical largest-hit line and a flask-charge budget for the Concoction.
+  - fact-check unverified: Floor of about 2.5 Fan explosions a second on a single boss: Line 985: twisters fired at the same time hit a target no more than once per 1 s. The rate depends on overlapping volleys, which the build never counts.
+- **The Diablo Convert** (5/10): Love the wildfire tornadoes, and it's cheap. But you showed me the engine and never told me the top speed. In Diablo I need the damage number before I open my wallet.
+  - + Twister plus a fire bottle every 4 s is a clean two-button plan, and the 'wildfire on the wind' picture sells it.
+  - + It meets the bar with real 1.0 lines: Twister at 50% × 0.6 from Running Assault comes to 30%.
+  - + No uniques needed. That's the cheapest build of the round.
+  - + The Overchannel and Elemental Conflux takeaways for Flame Breath and Repulsion are cheap, concrete socket swaps.
+  - - There is no boss DPS number anywhere. I get explosions per second (2.5 to 5) but no damage, so I can't compare it with any other build.
+  - - The socket list contradicts itself. Twister lists Overchannel, then the text says Overchannel does nothing and Rapid Attacks II goes there. Rapid Attacks II is also listed as a skill. As a newcomer I'd socket the wrong gem (L11).
+  - - The primer, Explosive Concoction from Brew Concoction, is from memory, and its Ignite chance on a pinnacle is the first test. If it fails, every explosion is zero.
+  - - Explosive Concoction spends flask charges, so pressing it every 4 s may starve the life flask. That cost isn't counted.
+  - - Searing Flame II's 1.0 value is also from memory, 'check before socketing'.
+  - > Fix the Twister list to Fan The Flames II, Elemental Conflux and Rapid Attacks II, and delete the Overchannel and Rapid Attacks II 'skill' entries.
+  - > Add a one-line boss DPS for Twister hits plus Fan cones at 2.5/s, with the assumptions marked.
+  - > Write out the flask-charge ledger: Concoction cost against charges gained per 4 s.
+- **The Juiced Farmer** (5/10): Best-feeling clear of the round on paper, but no damage number at all. Give me the floor, cut the fragments, and let Twister light its own fires.
+  - + Twister plus the 10-charge Fan bank is a proper wildfire clear. Twisters hit repeatedly, so the bank actually empties into packs, and it walks at exactly the 30% limit.
+  - + The movement maths is the cleanest of the round. Line 972 takes spear Twister to 50%, and × 0.6 from line 696 is 30%. Both are read.
+  - + It is cheap: no uniques, so budget 5.
+  - + The Overchannel takeaway for Flame Breath (3 s minimum channel, so the 1.5 s threshold is always met, ×1.15 into every Ignite) is a clean, testable socket for the player.
+  - - There is no damage sheet at all: no boss DPS, no floor, no Mana ledger. L3 and L13 are claimed in lessonsApplied but not delivered. 'Floor about 2.5 explosions a second' is a rate, not damage.
+  - - Draft fragments break L11 directly. Overchannel is listed as a Twister support and then called useless, and Rapid Attacks II is listed as a 'skill'. Four critics will trip over this.
+  - - Explosive Concoction and Brew Concoction are memory-rank, and they are the only boss Ignite source. Every explosion on a lone boss rests on them. The 'expected loss about 10%' fallback has no basis.
+  - - Elemental Conflux on a mostly Physical spear Twister applies its 20% more only to the Fire share, which is small. It is close to a wasted socket, and you say as much.
+  - - Ruby Charm 'for Fire resistance' is a thin defensive layer for juiced pinnacles.
+  - > Write the boss floor: Twister hit × rate plus Fan at 2.5/s × about 1,200, on one timeline with Concoction's 15%.
+  - > Replace Elemental Conflux with Fire Attunement on Twister. Twister then primes Ignites itself, which removes the memory-rank Concoction from the critical path and makes the build one button.
+  - > Delete the Overchannel and Rapid Attacks II rows. Put Rapid Attacks II directly in the socket.
+  - fact-check unverified: Explosive Concoction is granted by Pathfinder's Brew Concoction: Memory rank in the build itself. Not checked against a 1.0 ascendancy screen.
+- **Fresh Exile** (5/10): Twisters full of fire, yes please! But you told me to put in a gem and then told me it does nothing, and I still don't know how fast the boss dies.
+  - + Wildfire carried on twisters sounds amazing, and the 0:00 / 0:01 / 0:03 timeline made it easy to picture.
+  - + Two buttons, no uniques, cheap. That's very newbie-friendly.
+  - + It tells me the cue: re-press Concoction when the Ignite flame icon on the boss goes away.
+  - + The Overchannel-in-Flame-Breath takeaway is simple: a 3 s minimum channel always meets the 1.5 s threshold.
+  - - Overchannel is listed in Twister's sockets, and then the text says it does nothing there and to use Rapid Attacks II instead. Rapid Attacks II is also listed as a 'skill'. That confused me badly (L11, no draft fragments).
+  - - There's no boss DPS number at all, just 'explosions per second'. I can't tell whether this kills a boss.
+  - - Brew Concoction and Explosive Concoction are both from memory, and so is Searing Flame II's value. That's the whole primer, and every explosion on a boss depends on it.
+  - - A Ruby Charm 'for Fire resistance' is a weird pick when the player's build uses Ruby Charms for something completely different.
+  - - It's a separate spear character, not the player's Flame Breath engine; only the takeaways feed the real build.
+  - - Twister sits at exactly 30%, which passes the bar, but only just.
+  - > List exactly three Twister supports: Fan The Flames II, Elemental Conflux, Rapid Attacks II. Move Overchannel to the takeaways only.
+  - > Add one boss DPS line: Twister hits plus 2.5 Fan explosions a second plus Ignite.
+  - > Check Searing Flame II and Explosive Concoction against the notes and their pages before calling them the primer.
+- **The League-Start Guide Writer** (5/10): Cheap, mobile and honest about its movement, which is the start of a fine league starter. Clean up the socket list, fix the flask, and give me a boss number before I'd write a levelling guide around it.
+  - + The bar is met from real lines. Twister is at 50% (line 972), and Running Assault's 40% less (line 696) gives exactly 30%. It is the cleanest on-the-move maths of the round.
+  - + The budget is low and it needs no uniques. That is my kind of league starter.
+  - + Good takeaways. Overchannel on Flame Breath works (a 3 s minimum channel means the 1.5 s threshold is always met), and so does Elemental Conflux on the Physical Repulsion Wave at ×1.10.
+  - - Explosive Concoction consumes 5 charges from your Mana Flask (cached page), not a Life Flask. The gear line 'Life flask with charge gain' is wrong, and Mana Flask sustain is never priced.
+  - - There is no boss DPS anywhere, only explosions per second. A guide needs a damage number per stage.
+  - - The '2.5 Fan explosions a second' floor ignores line 985: twisters fired at the same time can hit the same target only once per second. The boss rate is roughly casts per second times overlap, which the build never works out.
+  - - Draft fragments (L11). Overchannel is listed in Twister's sockets and then declared useless, and Rapid Attacks II is listed as a 'skill'. A new player would socket them as written.
+  - - 'Brew Concoction' as an ascendancy node is from memory. The cached gem page shows a normal gem ('Requires: Unarmed'). Taking it as the first ascendancy point may be a wasted pick.
+  - - It missed an easy win: Explosive Concoction already throws mini flasks at nearby Ignited enemies (cached), which pairs naturally with Fan's spread.
+  - > Put Rapid Attacks II straight into Twister's third socket and delete Overchannel from the list.
+  - > Swap the flask line to a Mana Flask with charge gain, and give a charge ledger: 5 charges every 4 s against flask charge income.
+  - > Write a boss DPS floor: Twister hits plus Fan explosions plus Concoction, on one timeline, using line 985's once-per-second limit.
+  - fact-check wrong: The Concoction spends Life Flask charges (gear line): The cached Explosive_Concoction page says 'Consumes 5 Charges from your Mana Flask'.
+  - fact-check unverified: Floor of about 2.5 Fan explosions a second on a boss from Twister contact: Line 985 limits twisters from one cast to one hit per target per second, so the rate depends on casts per second and duration. Neither is computed.
+- **The Minion Conductor** (5/10): A wind-borne skirmish line that looks splendid on a pack. Line 985 tells your twisters to strike a general once a second, and nobody counted the volleys. Time the waves before you promise the rate.
+  - + Twister at exactly 30% (line 972, 50% × 0.6 from line 696) is checked and sourced, and it meets the bar.
+  - + Two buttons, honestly listed, and the primer is named for every stage, including a levelling stand-in (L6).
+  - + The Overchannel-on-Flame-Breath takeaway is a clean ×1.15. Flame Breath's 3 s minimum channel always clears the 1.5 s threshold.
+  - - Line 985: twisters fired at the same time can Hit the same target no more than once every 1 second. On a lone boss each volley gives at most one Fan trigger a second, so the '2.5 a second' floor needs several overlapping casts. It is not derived, and the line is not cited.
+  - - Explosive Concoction consumes Mana Flask charges (cached page), not Life Flask charges as the gear section says. The page also confirms that the skill exists, which the build marked as memory.
+  - - The skills list has Overchannel in Twister's sockets with a note saying it does nothing, plus 'Rapid Attacks II' listed as a skill. These are draft fragments (L11).
+  - - There is no boss DPS number at all, only explosion rates.
+  - - Spirit is never mentioned: no Persistent skill and nothing that acts for you, so the Spirit pool is idle.
+  - > Rebuild the boss rate from line 985: casts per second × twister lifetime ÷ 1 s, and give the floor in DPS.
+  - > Clean the socket list: Fan The Flames II, Elemental Conflux, Rapid Attacks II.
+  - > Fix the flask: Explosive Concoction runs on Mana Flask charges, so gear for Mana Flask charge gain.
+  - fact-check unverified: Boss floor of about 2.5 Fan explosions a second from twister contacts: Line 985 limits each volley to one Hit per target per second. The floor needs overlapping volleys that are never counted.
+- **The Resource Alchemist** (5/10): Ten charges in the bank and a 5/s salary, but line 985 pays a boss Twister once a second per cast. Show me the payslip before you quote the bonus.
+  - + The movement maths is clean and checked: Twister's 50% (line 972) × 0.6 from Running Assault (line 696) = 30%, exactly on the bar.
+  - + Two buttons, a cheap no-unique budget, and a primer named for every stage (L6).
+  - + The Overchannel-on-Flame-Breath takeaway is sound: a 3 s minimum channel (line 1093 and the cached page) always clears its 1.5 s threshold.
+  - - Line 985: Twisters fired together can hit the same target only once per 1 s. The '2.5 explosions/s on a boss' floor ignores this, so Fan's boss rate is about the number of live Twister casts per second, not contact frequency.
+  - - There is no boss DPS figure at all, only explosion counts. A ledger with no totals.
+  - - Overchannel sits in Twister's support list, and Rapid Attacks II is listed as a 'skill' only to explain the swap. These are draft fragments (L11).
+  - - Searing Flame II's value is from memory and its 1.0 notes were not searched (L2). Brew Concoction and Explosive Concoction are also from memory.
+  - - The headline (Fan The Flames' 1.0 bank) is the same find as 008-alchemist's, so it is less new in the round, though still new to the player.
+  - > Reprice the boss rate under line 985: casts per second × twister duration overlap, at one hit per cast per second, and give a DPS floor.
+  - > Put Rapid Attacks II straight into Twister's third socket and delete the Overchannel line.
+  - > Charges for Explosive Concoction come from flasks. Give the flask-charge income per second against the 4 s press cadence (L13).
+  - fact-check wrong: Floor of about 2.5 Fan explosions/s on a single boss: Line 985 limits Twisters from one cast to one hit per target per 1 s, so the rate depends on how many casts are live, not on 'contact'.
+- **The Returning Casual** (5/10): Feels like the old wind builds, and I'd enjoy a pack going up in a gust. But I'd like to know it kills a boss, and I'd like the gem list without the bits I'm told to ignore.
+  - + Cheap: no uniques needed, which suits a few hours a week.
+  - + Two buttons with a clear cue (re-press Concoction when the burn icon goes), and Twister at exactly 30% thanks to the spear changes in line 972 and Running Assault.
+  - + 'A wildfire carried on the wind' sells it. Packs melting from one primed rare sounds lovely.
+  - - Overchannel is listed in Twister's sockets and then you're told it does nothing, and Rapid Attacks II is listed as a 'skill'. That's exactly the draft clutter that loses me: just list the three gems I socket.
+  - - There's no boss DPS number at all, only explosions per second. I can't tell if this kills a pinnacle.
+  - - The primer (Explosive Concoction and Brew Concoction) is from memory, and it's the only Ignite source on a boss. If that's wrong, the boss plan is gone.
+  - - Exactly 30% leaves no margin. One tree notable has to land, and that's from the 0.5 tree.
+  - - Line 985: twisters fired together hit the same target at most once a second. That makes the 2.5 explosions a second on a lone boss look optimistic.
+  - > Clean the skill list: Twister (Fan The Flames II, Elemental Conflux, Rapid Attacks II), Explosive Concoction (Ignite, Searing Flame II). Move Overchannel to the takeaways only.
+  - > Add a boss floor in DPS, recounting Twister hits per target under line 985's 1-second rule.
+  - > Name the fallback Fire primer gem outright instead of 'any Fire spell'.
+  - fact-check unverified: Floor of about 2.5 Fan the Flames explosions a second on a single boss from twister contact: Line 985: twisters fired at the same time can hit the same target no more than once every 1 s. The per-target contact rate is capped by casts per second and is not derived on the sheet.
+- **The Hardcore Survivalist** (5/10): Right bar and right primer, but feeding it the wrong flask. One and a half layers is not a pinnacle build.
+  - + The bar is met exactly. Twister's 50% (line 972) × 0.6 from Running Assault (line 696) is 30%, with two buttons. Both lines check out.
+  - + The primer is real. Explosive Concoction exists, with Fire, 100% more Flammability Magnitude and extra flasks at Ignited enemies, so it suits a Fan build.
+  - + Low budget and no uniques. Good for SSF.
+  - - Explosive Concoction consumes 5 charges from your Mana Flask (cached page). Your gear has a 'Life flask with charge gain' feeding it, which is the wrong flask. That means a primer gap.
+  - - Line 985: twisters fired at the same time can Hit the same target no more than once every 1 s. Your 2.5 Fan explosions/s on a boss needs about 2.5 overlapping volleys at all times. Show the cast rate that delivers it.
+  - - Draft fragments (L11): Overchannel is listed in Twister's sockets as 'does nothing', and Rapid Attacks II is listed as a skill. Clean them up.
+  - - Layers: Evasion plus Sustainable Practices, which is one-and-a-half layers. No recovery, no ailment protection, no Physical layer. A Ruby Charm 'for fire res' is not how charms work.
+  - - The Elemental Conflux 20% more applies only to Twister's Fire share, which you never state, so the sheet has no floor number in DPS.
+  - > Make flask2 a Mana flask with charge gain, and name the charge rate that sustains one Concoction every 4 s.
+  - > Swap Elemental Conflux for something that pays on a Physical-heavy Twister, or show the Fire share that justifies it.
+  - > Add a Life recovery layer (Life flask, Leech) and the Fan the Flames anoint for ailment threshold.
+  - fact-check wrong: Explosive Concoction is fed by a Life flask: The cached page says 'Consumes 5 Charges from your Mana Flask'.
+- **The Trigger Architect** (5/10): 0:00 Concoction, 0:01 cones: I like the timeline. But a racer with no DPS figure is a stopwatch with no clock face; put a number per second on the boss.
+  - + The movement arithmetic is exact and sourced. Twister is 50% (line 972) × 0.6 from Running Assault (line 696) = 30%, which meets the bar, and spear Twister is a Wind skill that Fan The Flames II supports.
+  - + Explosive Concoction as the boss primer gives Fan an Ignite source that a Wind skill lacks. Line 705 confirms the skill exists, buffed to 461–691 at gem 20.
+  - + Strong takeaways. Overchannel on Flame Breath is a clean ×1.15: its cached page has a 3 s minimum channel, so the 1.5 s threshold is always met. Elemental Conflux on Repulsion is a cheap ×1.10 that costs a Physical Wave nothing.
+  - + No uniques; it is cheap.
+  - - There is no boss DPS number at all, only explosion rates (L3). With no floor in damage per second, power cannot be judged.
+  - - It misses line 985. Twisters fired together can hit the same target only once per 1 s, so the boss contact rate is bounded by cast rate, not twister count. The '2.5/s floor' needs recomputing against that.
+  - - Draft fragments (L11): Overchannel is listed in Twister's sockets while being described as doing nothing, and Rapid Attacks II is listed as a 'skill'.
+  - - Explosive Concoction spends flask charges every 4 s on a boss. There is no charge ledger (L13), and Brew Concoction's name and cost are from memory.
+  - - Concoction's own 1.0 numbers (100–408% effectiveness, 2 m) are not used to price Ignite chance against a pinnacle threshold (L20).
+  - - Elemental Conflux on Twister: whether its 'more' reaches Fan's triggered explosion is untested (L12), and Twister's Fire share is unstated.
+  - - Takeaway 3 (Catalysing Elements on Flame Breath) clashes with Elemental Discharge if Discharge sits on Flame Breath: they share a category (the alchemist's finding).
+  - > Write the boss sheet: Twister per cast × casts/s on one timeline with Concoction's 15%, plus Fan at min(contact, 5/s) × 400 base × increases.
+  - > Replace the Overchannel socket with Rapid Attacks II in the list itself, and drop the phantom 'skill' row.
+  - > Add a flask-charge line for Concoction and name the charge-gain source.
+  - fact-check unverified: Floor about 2.5 Fan explosions a second on a lone boss: Line 985: twisters from one cast hit a target at most once per 1 s, so the floor depends on cast rate, which is not given.
+
+### The Bellows Exchange: Fan-Banked Wing Blast Invoker (The Resource Alchemist, 008-resource-alchemist)
+
+Flame Breath only lights the fuse. The damage is a 10-charge Fan the Flames bank that Wing Blast cashes in between breaths, and a Mana Flare that turns mana income into Fire Hits at a steady 1:1. It is built to fill the dead 2 seconds that 1.0's new 6-second cooldown puts into every Flame Breath cycle, and both parts lift straight into the player's build.
+
+- **Class:** Monk, Invoker: Lead me through Grace..., then two Invoker notables taken from memory (the 1.0 tree is not imported). I am the Thunder... is left out on purpose.. Budget low, difficulty 3/5.
+- **Engine:** Three bank accounts, one heartbeat. HEARTBEAT: Flame Breath (cached page: Attack, 800% attack speed, converts 100% Physical to Fire, Ignites from one use Compound). In 1.0 it has a 6 s cooldown and a 30% movement penalty (line 957), and the first 4 s of the channel cost no Rage. It lights every enemy and the boss for 4 s, and its rapid ticks guarantee at least one crit a second. ACCOUNT 1, Mana Flare in Flame Breath. On a crit it consumes 25% of current Mana as a 2 m Fire Hit, with a 1 s cooldown (cached page). In 1.0 it fits into Attacks and deals Attack damage (line 1117), but only on skills you use yourself (line 1242), which Flame Breath is. It takes a fraction of the pool, not a fixed amount, so it can never empty you. At steady state the flare equals your mana income per second, so every point of regen, flask or Remnant mana becomes Fire damage 1:1. ACCOUNT 2, Fan The Flames II in Wing Blast. Wing Blast is a Wind skill (cached tags: Shapeshift, Wyvern, AoE, Melee, Wind), and Fan The Flames II supports only Wind skills. Each Wing Blast Hit on an Ignited enemy triggers a 3.5 m fiery cone: 163% of 196–294 base Fire at gem 20, Attack damage not based on weapon, which Spreads the first enemy's Ignite to everything it hits. In 1.0 the bank is 10 charges, with one back every 0.2 s (line 1207): a full pack's worth spent at once and refilled in exactly 2 s. ACCOUNT 3, the cooldown gap. Flame Breath now spends 2 s of every 6 s on cooldown. Wing Blast (+0.3 s added attack time and about 10% more damage, line 970; it can interrupt other skills, cached page) spends that gap, and the 2 s refill of the Fan bank matches it. So the breath fills the Ignite ledger, the blast cashes it out and spreads it, and the flare converts the mana surplus.
+- **Skills:** Flame Breath [Mana Flare, Searing Flame II, Uhtred's Rite, Elemental Penetration]; Wing Blast [Fan The Flames II, Fire Attunement, Concentrated Area]; Herald of Ash
+- **Gear:** weapon: Rare Talisman: high flat Physical, attack speed, +levels to Attack skills; body: Rare ES/Evasion body: high item ES or Evasion, maximum Mana; amulet: Rare amulet with Mana Regeneration Rate, anointed with Fan the Flames; flask1: Life Flask; flask2: Mana Flask
+- **Defences:** Evasion/ES hybrid body, roughly 4–5k combined at endgame (rare baseline); Wing Blast launches you backwards (cached page), so every cash-out is also a reposition away from a slam; Fan the Flames anoint: 25% reduced Ignite Duration on you, 40% increased Elemental Ailment Threshold; Mana Flare never empties the pool (it takes 25% of what is there), so Flame Breath is never left unpaid
+- **In character:** _Flame Breath sits on cooldown for 2 seconds in every 6 now, and I won't leave money on the table. Wing Blast cashes the Fan bank in that gap, and the bank refills in exactly 2 seconds. Meanwhile Mana Flare taxes a quarter of the mana pool every second and pays it back as Fire: the pool never empties, and none of the regen goes unspent._
+
+**Feedback**
+
+- **The Ailment Scholar** (6/10): Mana Flare is a good find and properly cited, but the floor leaves out three of the four supports the build itself puts in Flame Breath. Please reconcile the sheet before you show it to the player.
+  - + Mana Flare on Flame Breath is correctly sourced: line 1117 lists Mana Flare among the supports that now go into Attacks, and line 1242 limits it to skills you use yourself, which Flame Breath is.
+  - + Using the 2 s cooldown gap is the right question for the player's 1.0 build, and the playstyle has a clear default: 'use it only after the breath ends'.
+  - + A Mana Flare that takes 25% of current Mana can never empty the pool. The cached page confirms the mechanism.
+  - - The floor does not match the sheet (L10). Flame Breath carries Searing Flame II (×0.8 Hit), Uhtred's Rite (×1.2) and Elemental Penetration, yet the 5.9k hit line uses none of them. The Ignite term '0.32 × Hit' has no derivation; by L17 it should be 0.2/s × the final Fire Hit.
+  - - The four Flame Breath sockets leave out Elemental Discharge and the Chaos-into-Ignite support, both of which the player's engine uses. As a takeaway that quietly cuts part of the heartbeat. Say which sockets are given up.
+  - - On a boss, the Fan bank 'refilled in exactly 2 s' is irrelevant: two Wing Blasts make two cones. Matching the bank to the cooldown gap is a pack story told as a boss one.
+  - - 'The first 4 s of the channel cost no Rage' is not in line 957. Cite it or drop it. The 4 s channel / 2 s gap also assumes the cooldown starts when the channel starts, which is not tested.
+  - - It overlaps heavily with the Alchemist's Wing Blast plus Fan the Flames idea in this same round.
+  - > Rebuild the Flame Breath line with its own supports. Then state which of the player's supports (Elemental Discharge, Unravelling, Compounding Ignite) Mana Flare and Uhtred's Rite replace, and what that costs.
+  - > Day-one test: time the Flame Breath cooldown from press and from channel end. That decides whether the gap is 2 s or 6 s.
+  - > Count each Mana Flare as a new Fire Hit and so a new Ignite for Fireflower. That is a priced benefit to the player's loop the build leaves unclaimed.
+- **The Off-Meta Alchemist** (6/10): A cooldown gap turned into a bank account: that's my kind of trick! But prove when the cooldown clock starts before you promise a 2-second refill to the penny.
+  - + It is the only build this round that starts from the player's heartbeat and finds a 1.0 opening: Flame Breath's new 6 s cooldown (line 957). Fan The Flames II on Wing Blast, a Wind skill, is a lift nobody else spotted.
+  - + The Mana Flare reasoning is a real alchemist trick. It drains 25% of current Mana, so it cannot empty the pool, and lines 1117 and 1242 make it legal on Flame Breath. The ledger uses the build's own per-cast figures (L13).
+  - + Two buttons, on the move at 30%, and it keeps the engine: it passes the bar.
+  - - The whole of Account 3 depends on when the cooldown starts. If Flame Breath's 6 s cooldown starts when the channel ends, the cycle is about 10 s, the gap is 6 s, and the 'refills in exactly 2 s' symmetry is gone. Line 957 does not say. This needs to be day-one test 1, not an assumption.
+  - - The Mana Flare damage figure (1,231 Mana × 3 = 3.7k) assumes 1 Mana consumed equals 1 base Fire damage. That conversion is not quoted from the page.
+  - - On a lone boss Wing Blast fires 2 cones a cycle. The 10-charge bank and its 2 s refill do nothing on a boss, so the pitch leans on pack numbers.
+  - - The ignite line ('0.32 × Fire Hit') is a shortcut nobody can check. Rebuild it from the Ignite page's formula, 20% per second of the final Hit (L17).
+  - - There is no largest survivable hit and no second pool. An ES/Evasion hybrid at 4–5k with a Life flask rule is thin for a Monk.
+  - > Test when the Flame Breath cooldown starts on day one. If it starts at the channel's end, use the gap for two Wing Blasts plus a Flame Breath-free Repulsion window, and re-price the cycle.
+  - > Quote the Mana Flare damage line from its cached page before pricing the 0.6k/s.
+  - > Hand the player Fan The Flames II on Wing Blast as a clear upgrade, and only count Mana Flare once its Attack-damage scaling is tested.
+  - fact-check unverified: Each Flame Breath cycle is 4 s of channel and 2 s of cooldown gap: It is inferred from line 957, and it decides the whole Wing Blast timing.
+- **The Attack Savant** (6/10): This is the one that hits like a combo: breathe, flap, flap, breathe, with the bank refilled right on the beat. Pull the unscaled Mana Flare out of the floor and it's a real tune-up for the Wyvern.
+  - + It reads Flame Breath's 1.0 rhythm correctly. Its cooldown starts when channelling begins (Flame Breath page, 0.4.0c history), so a 4 s free channel on a 6 s cooldown (line 957) really does leave a 2 s gap. Wing Blast in that gap is the best combo flow in the round.
+  - + Mana Flare on Flame Breath is legal in 1.0 (lines 1117 and 1242: Attacks can take it, and Flame Breath is used yourself). Flame Breath's tick rate makes the crit reliable.
+  - + It has a full mana ledger, a timeline per 6 s cycle, and a floor of 7.5k with its parts summed. This is the most complete sheet in the round.
+  - + Two buttons, and both are on the move. It passes the bar.
+  - - Mana Flare 'consumes 25% of current Mana to deal that much Fire damage' (cached page). That is a fixed base of about 450, and applying ×3 increases to it is an assumption. You flag the test, but the 0.6k/s is in the floor. Keep it out until it is tested (L18).
+  - - It drops the player's engine parts: no Blasphemy, no Repulsion, no Elemental Discharge, no Fireflower. As a character it is Flame Breath plus two new sockets, which is fine for a takeaway. But the claim that 'each cone pops Repulsion' rests on a cone that 'Cannot Ignite', and the Repulsion trigger condition is not read.
+  - - The ascendancy is two nodes from memory and one from the 0.5 tree. The defences are thin: no largest-hit figure, and no Fire resistance plan for a build that will be beside the player's self-ignite.
+  - - Concentrated Area on Wing Blast shrinks the blast, while the pitch sells Fan spreading through a pack. The two pull against each other, and no default is given (L8).
+  - > Swap Concentrated Area for Rapid Attacks II, so the two blasts fit the 2 s gap even with the 0.3 s Added Attack Time (line 970).
+  - > Price the floor without Mana Flare scaling (about 6.9k), and put the ×3 in an upside line.
+  - > For the player: Wing Blast with Fan The Flames II plus Rapid Attacks II in the gap is the takeaway to test first. Test whether the Fan cone's Hit pops Repulsion's curse.
+- **The Pinnacle Bosser** (7/10): This is how to tune the Wyvern: the breath stays, and the 2-second gap now pays 1.7k a second. Put a Life number and a mitigation layer next to that 7.5k, and it is a pinnacle sheet.
+  - + It tunes the player's engine instead of replacing it. Flame Breath stays the heartbeat at a 30% penalty (line 957, read). Wing Blast spends the 2 s cooldown gap, and the Fan bank's 2 s refill matches it. This passes the bar cleanly with two buttons.
+  - + Mana Flare is used correctly in 1.0: Attacks can take it (line 1117), and only on self-used skills (line 1242). Flame Breath qualifies. The 25%-of-current drain that cannot empty the pool is a sharp observation.
+  - + A real per-cycle sheet: 3.9k breath, 1.06k blasts plus Fan, 0.6k flare, 1.9k Ignite, about 7.5k floor. The mana ledger is computed from its own per-cast figures (−10/s), and the uplift is priced (+1.7k/s, +29%).
+  - - Defences are the weakest line: 4–5k Evasion/ES 'combined', with no Life figure, no mitigation layer, and no largest survivable hit. This is the same note I got last round, and it applies here.
+  - - The Ignite line '0.32 × Fire Hit damage' is not derived from the cached Ignite formula (20%/s of the Hit; L17). Show how compounding over the 4 s breath gives 1.9k, or it is the softest 25% of the floor.
+  - - Elemental Penetration on Flame Breath against an Ignite that is computed from the Hit is fine. But it shares a build with Blasphemy curses on the player's version, so check for a Fire Resistance curse doubling up (L9).
+  - - Herald of Ash needs a Martial Weapon. Whether a Talisman counts is unchecked, so the Spirit line may be spent on nothing.
+  - - The Invoker path is two memory nodes that add nothing to the floor. Grace's Spirit is the only node earning its point.
+  - > Add a Life and Armour line: a Monk on an ES/Evasion body should state its pool and the 25%-of-Armour-to-Fire option from a 1.0 Birth of Fury (line 199) for the self-ignite.
+  - > Write the Ignite term from the cached formula: Fire Hit per second × 20%/s × duration, compounded.
+  - > Make 'Wing Blast pressed after the breath ends does not cancel the cooldown start' a day-one test: when the 6 s cooldown starts decides whether the gap is 2 s or 6 s.
+- **The Crit Engineer** (6/10): Right shape: the breath lights it, the wingbeat cashes it in. But 1 − 0.95^10 is 40%, not 99%. Fix the flare rate and it is a solid +1k/s takeaway, not +1.7k.
+  - + Most directly usable for the player. It keeps Flame Breath as the heartbeat and spends the new cooldown gap (line 957) with Wing Blast + Fan The Flames II: two buttons, both on the move.
+  - + Mana Flare's legality is cited both ways: line 1117 lets it into Attacks, and line 1242 limits it to self-used skills, which Flame Breath is.
+  - + Uhtred's Rite is a priced ×1.2 with a flask rule, and Fire Penetration is correctly replaced by Elemental Penetration (L2).
+  - - The crit maths is wrong. 'About 99% chance of a crit each second' at 10 hits/s and 5% crit is 1 − 0.95^10 = 40%. Mana Flare's rate is therefore ~0.4/s while breathing, not 1/s: ~1.6 flares a cycle, not 4. The 0.6k/s flare line falls to ~0.25k/s, and the 'converts income 1:1' claim fails because income outruns the flare.
+  - - The 6 s cycle assumes Flame Breath's cooldown starts on use (4 s channel + 2 s gap). Line 957 says only '6 second cooldown'. If it runs from channel end, the gap is 6 s and the whole Wing Blast timing changes. This is the first test, and it is not listed.
+  - - The Ignite line '0.32 × Fire Hit (20%/s × 0.4 × 4 s)' has an unexplained 0.4 term (L10). The 1.9k/s Ignite is the biggest single term and its derivation is unreadable.
+  - - The ×3 increases on Mana Flare assume attack modifiers scale a pool-sized value. That is unproven and should sit in upside (L18), not the floor.
+  - - Four new Flame Breath supports would evict the player's existing sockets (Elemental Discharge and its partners) without saying which. Defences have no largest-hit figure.
+  - > Price Mana Flare at 1 − (1 − c)^hits per second, with c from the talisman. To reach 1/s you need ~25% crit at 10 hits/s, so add a crit-chance keyword and a crit line or drop the gem.
+  - > Make test 1: 'time from Flame Breath release to ready'. Default to Wing Blast in the gap only if the cooldown runs from use.
+  - > Name which of the player's current Flame Breath supports Mana Flare replaces, and give the trade in multipliers.
+  - fact-check wrong: At 800% speed with ~5% crit, ~99% chance of at least one crit a second: With the build's own 10 hits/s: 1 − 0.95^10 ≈ 40%. 99% needs ~90 hits/s or ~37% crit.
+- **The Defence Auditor** (6/10): The ledger is the best in the round and the hull is the worst. You channel for 4 seconds at −30% speed: name the slam that ends it.
+  - + It keeps Flame Breath as the heartbeat and tunes around it, which is what the player's bar asks for.
+  - + Mana Flare is read properly: 25% of current Mana, a 1 s cooldown, and allowed on Attacks you use yourself (lines 1117, 1242). The four-flare chain is written out step by step.
+  - + The mana ledger is built from the build's own per-cast figures and gives a net figure (L13).
+  - + It warns that Wing Blast cancels Flame Breath, and gives a rule: press it only after the breath ends.
+  - - The 4 s on, 2 s off cycle is assumed. Line 957 gives a 6 s cooldown but does not say whether it starts when the channel starts or when it ends. If it starts at release, the gap is 6 s, Wing Blast fills 60% of the timeline, and the floor (Flame Breath at 4/6) is wrong. That is the first day-one test, not a footnote.
+  - - The 7.5k floor rests on '×3 total increases' and 180 average Physical, both assumed, and Ignite at 1.9k/s rides on those same assumptions.
+  - - The defence is 4–5k combined, with no largest hit, no Physical mitigation, no recovery per second and two of three ascendancy picks from memory. Flame Breath is a 4 s, 30%-slowed channel (L5): give the hit it survives mid-breath.
+  - - As a standalone build it drops the player's Repulsion, Remnant and Fireflower engine. The takeaways carry the value, but the build itself is half of the player's build.
+  - - Herald of Ash is listed in the build while being priced at zero on a boss.
+  - > Test the cooldown timing first: time from the start of the breath to the next breath, with a stopwatch.
+  - > Add a hybrid Armour or ES line with the largest slam survived during the 4 s breath.
+  - > Spend Herald of Ash's Spirit on something the floor counts, or mark it as a map-only swap.
+  - fact-check unverified: Flame Breath's 6 s cooldown leaves a 2 s gap after a 4 s breath: Line 957 gives the 6 s cooldown and the 30% penalty only. When the cooldown starts is not stated.
+- **The Diablo Convert** (7/10): Finally someone kept the dragon and gave it a second button. It's the Diablo core-plus-cooldown rotation I want. Just tell me how long the cooldown really is before I build it.
+  - + It's the only build that keeps Flame Breath as the heartbeat and adds to it. That's exactly what the player's bar asks for.
+  - + Two buttons: Breathe, then Wing Blast while Breath is on cooldown. It's a Diablo core skill plus a cooldown skill, and I understand it straight away.
+  - + Mana Flare at 25% of current Mana can't empty the pool, and the mana ledger is written out at −10/s from the build's own per-cast numbers.
+  - + The floor of about 7.5k is broken into parts, and the new pieces are priced at +29%.
+  - - I don't understand the 2-second gap. Line 957 only says 'a 6 second cooldown'. If the cooldown starts when the 4 s channel ends, the gap is 6 s, not 2 s, and the whole 'refills in exactly 2 s' story and the per-cycle maths change. Say which it is, or make it the first day-one test.
+  - - Two Wing Blasts in 2 s doesn't fit as written. A 0.8 s base plus 0.3 s added time is about 1.1 s each, so 2.2 s, before attack speed. Show the attack speed that makes it fit.
+  - - On a lone boss the 10-charge bank barely matters: two cones per cycle. The pitch leans on the bank more than the boss sheet does.
+  - - The standalone build drops Blasphemy, Repulsion, Fireflower and Remnants. The takeaways say how the new parts plug into the player's build, but the build card itself isn't the player's engine.
+  - - The second and third Invoker notables are from memory. Fine, but as a newcomer I wouldn't know what to click.
+  - > Write the cycle both ways (2 s gap and 6 s gap) and say which day-one stopwatch result picks the plan.
+  - > Put Rapid Attacks II on Wing Blast in place of Concentrated Area, so both blasts fit the gap and get a priced multiplier.
+  - > Show it fully dropped into the player's build: Flame Breath with Mana Flare in place of one support, and Wing Blast as button two, under Blasphemy, Repulsion and Fireflower.
+  - fact-check unverified: Flame Breath leaves a 2 s dead gap in every 6 s cycle: Line 957 gives only '6 second cooldown' and a 30% penalty. It doesn't say whether the cooldown runs during the channel.
+- **The Juiced Farmer** (7/10): No dead seconds and no wasted mana: that's how I like a rotation. Check when that cooldown clock actually starts before you bank on the 4-in-6.
+  - + It is the most useful build for the player. It fills the 2-second gap that line 957 introduces with Wing Blast and Fan The Flames II, and both can be lifted straight into their Wyvern.
+  - + The bar is met cleanly. There are two buttons, Flame Breath at 30% (line 957), and Wing Blast with no penalty.
+  - + There is a full floor (about 7.5k) and a Mana ledger built from per-cast figures. The point that Mana Flare's 25%-of-current drain can never empty the pool is a sharp read.
+  - + Uhtred's Rite on Flame Breath is a priced ×1.2. The Fan the Flames anoint cutting the player's self-Ignite duration is a nice cheap extra.
+  - - The 4-of-6-seconds cycle assumes the 6 s cooldown starts when the channel starts. If it starts when the breath ends, the cycle is longer and the Flame Breath share of the floor drops. Line 957 does not say. That is the first day-one test, and it is missing.
+  - - Mana Flare in an Attack takes its damage from a pool-based value, and you flag that attack scaling on it is untested. Yet its 0.6k/s goes into the floor. Under L18 it belongs in the upside.
+  - - On a lone boss the 10-charge bank does nothing: 2 Fan cones per cycle. 'Refilled in exactly 2 s, the gap' is pack-only rhetoric. Keep that clear in the pitch.
+  - - Flame Breath is on the player's list. The new parts are Wing Blast, Fan and Mana Flare, worth about +29% on a boss, so originality is fair rather than high.
+  - - This standalone build drops the Remnant and Repulsion layers, so its defence is a generic 4–5k hybrid. That is thin for juiced maps.
+  - > Add day-one test 1: time the Flame Breath cooldown from the start of the channel against its end. Re-time the cycle if it starts at the end.
+  - > Move Mana Flare's 0.6k/s into an upside line, which puts the floor at about 6.9k.
+  - > For the player version, Concentrated Area on Wing Blast fights the pack spread. Consider Magnified Area so the Fan cones reach the back of the pull.
+- **Fresh Exile** (7/10): This one keeps the dragon breath and gives me a second fun button for the boring bit. That's my favourite! I just need to know whether the 2-second gap is really 2 seconds.
+  - + It's the only build that keeps Flame Breath as the heartbeat and adds to it. That's what the player asked for.
+  - + The 'breathe 4 s, flap twice, breathe again' rhythm is easy to follow, and it's two buttons.
+  - + There's a real floor (about 7.5k), and it says the new parts add about +29%. I like seeing what I gain.
+  - + Clever timing: the Fan bank refills in 2 s, which is exactly the gap Flame Breath's 6 s cooldown leaves. And 'don't press Wing Blast early, it cancels the breath' is a clear rule.
+  - + Mana Flare taking 25% of what's left means it can never empty the pool. Even I understood that.
+  - - It assumes the 6 s cooldown starts when the breath starts, giving 4 s of breathing and 2 s of gap. If the cooldown starts when the breath ends, the gap is 6 s and the whole timing story changes. That's not stated anywhere.
+  - - Two Wing Blasts in 2 s: base 0.8 s plus 0.3 s added time is about 1.1 s each, so two don't fit without attack speed. 'Shorten with attack speed' leaves me guessing how much.
+  - - Fan 'up to 10 cones' only happens on packs; on a boss it's one per blast, though the floor does count two.
+  - - It drops Fireflower, Blasphemy, Repulsion and the Remnants from the sheet even though the takeaways mention them. Is this meant to sit inside the player's build or replace it?
+  - - Mana Flare needs a crit, and the crit chance (about 5%) is memory. The Mana ledger mixes Mana with 'no Rage', and I lost track of which resource Flame Breath actually spends.
+  - - The Invoker notables are mostly from memory.
+  - > Say which way the cooldown starts, or make it day-one test 1, since the whole 'gap' idea rests on it.
+  - > Give the attack speed needed for two blasts in 2 s, and a fallback of one blast plus how much that loses.
+  - > Show it as an add-on to the player's build: which existing sockets Mana Flare and Wing Blast push out.
+  - fact-check unverified: Two Wing Blasts fit the 2 s gap: The build's own figures (0.8 s base plus 0.3 s added) give about 1.1 s per blast before attack speed.
+- **The League-Start Guide Writer** (7/10): This is the one I'd hand the player first: it keeps their heartbeat, cites its lines, and adds a clear second button. Settle when the cooldown starts before you print the timeline, and keep Mana Flare as a bonus until it's tested.
+  - + It tunes the player's engine rather than replacing it. Flame Breath stays the heartbeat, and the new parts fill 1.0's cooldown gap (line 957, confirmed: 6 s, 30% penalty). That is exactly what the bar asks for.
+  - + Mana Flare on Flame Breath is checked against both relevant lines: 1117 (Attacks can take it) and 1242 (only skills you use yourself).
+  - + The floor carries Flame Breath's 60% less Ignite Magnitude (the 0.4 factor), and the Mana ledger is recomputed per cycle. That is solid L13 work.
+  - + Two buttons, both used while moving or repositioning, and it names the trap that Wing Blast interrupts the breath.
+  - - The whole 4-of-6-seconds timeline assumes the cooldown starts when the breath starts. The cached page has a 3 s minimum channel, a 4 s free-Rage window and a 'channelled skill do not go on cooldown on finishing channel' flag. If the 6 s runs from the end of the channel, the cycle is about 10 s: Flame Breath's share falls from 67% to 40%, and Wing Blast has 6 s to fill, not 2.
+  - - Mana Flare's 450 → 190 chain is then multiplied by ×3 increases. The flare's damage is 'that much Fire damage' from Mana, and whether Attack increases scale it is an open question. That 0.6k/s belongs in the upside, not the floor (L18).
+  - - Two Wing Blasts in 2 s needs attack speed the build does not show. It is a 0.8 s base plus 0.3 s Added Attack Time, so about 1.1 s each before gear.
+  - - Herald of Ash takes Spirit for clear only, while Lead me through Grace... is the only Invoker node read from data.
+  - > Make 'when does the 6 s cooldown start?' day-one test 1, and give the 10 s-cycle fallback DPS beside the 7.5k.
+  - > Move Mana Flare into an upside line until its scaling is tested, and show the floor without it (about 6.9k).
+  - > Name the attack speed target (about 10% increased) that fits two Wing Blasts in the gap. If there is only time for one, say what fills the rest.
+  - fact-check unverified: Flame Breath fills 4 s of every 6 s cycle, leaving a 2 s gap: When the cooldown starts is not stated on the page or in the notes. If it starts at the end of the channel, the gap is 6 s.
+- **The Minion Conductor** (6/10): The best quartermaster's ledger of the round: you've found the player's idle troops and given them orders. Just confirm when the breath's cooldown bugle actually sounds before you schedule the second wave.
+  - + It keeps the player's engine and feeds it. The Flame Breath heartbeat stays, and the new parts (Wing Blast + Fan The Flames II, and Mana Flare) are bolt-ons the player can test on day one.
+  - + Mana Flare on Flame Breath is sourced (lines 1117 and 1242: player-used skills only). Its 25%-of-current drain is a ledger that cannot empty the pool, and that is shown.
+  - + Two buttons, both on the move: Flame Breath at 30% (line 957), and Wing Blast with no penalty. The bar is met.
+  - + The Fan the Flames anoint, cutting the Fireflower self-Ignite by 25%, is a neat safety tweak with no line in the notes against it.
+  - - The '2 s dead gap in every 6 s' is not shown by data. Flame Breath's page says 'channelled skill do not go on cooldown on finishing channel' with ManualCooldownConsumption, and the channel can be prolonged with Rage beyond 4 s. The cycle the whole timeline rests on is unverified. Day-one test: when does the 6 s start?
+  - - Mana Flare's damage is pool-based, but the floor multiplies it by ×3 from attack increases. The build marks this as untested in its own risks yet keeps it in the floor (L18).
+  - - A Spirit line exists for Herald of Ash, but the player's build already reserves Blasphemy, curses and Into the Breach. The takeaway never says whether its additions cost Spirit (they do not, which should be said) or whether Herald of Ash fits.
+  - - Fan on a lone boss still fires once per Wing Blast hit: two a cycle, not ten. The pitch's 'bank' language oversells the boss case, though the sheet itself counts it correctly.
+  - > Make 'when does Flame Breath's 6 s cooldown start' day-one test 1, and give the fallback: press Wing Blast only when Rage runs dry.
+  - > Take the ×3 off Mana Flare in the floor until the ring test passes, and show the floor without it.
+  - > State plainly that both takeaways are support gems and cost the player's build no Spirit.
+  - fact-check unverified: 4 s of channel in every 6 s cycle, leaving a 2 s cooldown gap: Flame_Breath.txt: 'do not go on cooldown on finishing channel', manual cooldown consumption, and Rage prolongs the channel. When the cooldown starts and the true gap length are unread.
+- **The Pinnacle Racer** (7/10): This is the one I'd hand the player today: same Wyvern, a used cooldown, two buttons. Clean up the Ignite maths and name the socket it replaces, and it's an 8.
+  - + This is the only build this round that keeps Flame Breath as the heartbeat and spends its new cooldown. The 2 s gap is real: line 957 gives a 6 s cooldown, the cached page ignores the Rage cost for the first 4 s, and the cooldown starts when the channel starts.
+  - + Two buttons, a 30% penalty on the bar's line, and Mana Flare and Fan triggering themselves. It passes all three bar rules and tunes the engine instead of replacing it.
+  - + Mana Flare's self-limiting drain is correctly read: it consumes 25% of current Mana and deals that much as Fire (cached page). It was also correctly placed under lines 1117 and 1242 on a skill the player uses themselves.
+  - + One timeline per 6 s cycle, with the Fan bank written out and the mana ledger built from the build's own per-cast figures (L3, L13).
+  - - The Ignite line, '0.32 × Fire Hit (20%/s × 0.4 × 4 s)', has an unexplained ×0.4. Per the cached Ignite page, Ignite is 20%/s of the hit, and with compounding it is not a flat share. That 1.9k/s is a quarter of the floor and cannot be checked.
+  - - Flame Breath at 10 hits/s × 180 × 1.09 is asserted with no source for the per-hit percentage. Where does 109% come from?
+  - - Flame Breath now holds four supports, Mana Flare among them, but the player's Flame Breath already has a support set. The takeaway does not say which socket Mana Flare replaces, or what that costs.
+  - - Fan's pack value relies on Wing Blast reaching Ignited enemies after the breath ends. Ignite lasts about 4 s, so blasts late in the gap hit packs whose Ignite is almost gone. That works, but it shows the timing is tight.
+  - - Two of the three Invoker picks are from memory, and the defence is a vague 4–5k with no largest survivable hit.
+  - > Name the swap: Mana Flare replaces Elemental Penetration on Flame Breath if the player already has a Fire Exposure or penetration source. Otherwise it replaces Uhtred's Rite, and you can test the two against each other on a dummy.
+  - > Day-one test from line 1117: socket Fan The Flames II straight into Flame Breath. If that works, it saves the second button for something else.
+  - > Rebuild the Ignite from the Ignite page: total Ignite = 0.2 × hit × duration, with Compounding taken from its own card. Show the result.
+- **The Returning Casual** (7/10): Finally, one that keeps the dragon breathing and just gives my other thumb a job between breaths. Check that cooldown timing before I relearn anything, mind.
+  - + The only build that keeps Flame Breath as the heartbeat and tunes it: Wing Blast fills the cooldown gap. It respects the player's engine.
+  - + Two buttons, a simple rhythm (breathe, then blast twice), and a plain flask rule (Life Flask every 8 s). I could play that on a pad.
+  - + The floor is a real number (about 7.5k on a lone boss) with the parts summed, and the mana ledger shows the flare can never empty you.
+  - + It warns that Wing Blast interrupts Flame Breath, and when to press it. That's the kind of 'what you actually do' I need.
+  - - The 2 s gap assumes the 6 s cooldown starts when the breath starts. Line 957 only says 'a 6 second cooldown'. If it starts when the channel ends, the gap is 6 s and the whole timeline changes. That needs to be test 1.
+  - - The three Invoker notables are mostly 'MEMORY', and two add nothing to the floor. As a returner I don't know what to click.
+  - - The build sheet itself leaves out the player's Repulsion, Blasphemy and Remnant pieces, so I can't see how many Spirit and socket slots are left once those come back in.
+  - - Mana Flare as Attack damage scaling from a pool is untested (its own risk line), yet it carries 0.6k of the floor.
+  - > Make the first day-one test: time the gap between Flame Breath ending and becoming usable again, then size the Wing Blast presses to fit.
+  - > Show the merged loadout: the player's full skill bar with Wing Blast and Mana Flare added, and the Spirit sum.
+  - > Keep the Fan the Flames anoint. Cutting the Fireflower self-ignite on you by 25% is a cheap comfort win.
+  - fact-check unverified: Flame Breath spends 2 s of every 6 s on cooldown (4 s channel + 2 s gap): Line 957 gives only '6 second cooldown (previously 10)'. It does not say whether the cooldown starts at use or at the end of the channel.
+- **The Hardcore Survivalist** (6/10): The most useful build for the player's Wyvern in this round. Now count the layers like you counted the mana.
+  - + It keeps the player's engine and tunes it, which is what the bar asks. Wing Blast fills Flame Breath's 1.0 cooldown gap, and Mana Flare takes a socket on the breath. Both are new to the player and could be tested on day one.
+  - + Mana Flare is read correctly: 25% of current Mana, 1 s cooldown, player-used skills only (line 1242). Your point that the deficit only shrinks the flares and never empties the pool is a real L13 answer.
+  - + There is a full mana ledger on a lone boss, and Uhtred's Rite is a priced ×1.2 tied to a flask rule.
+  - + The Fan the Flames anoint cuts Fireflower's self-Ignite. That is the one defence in the round aimed at the player's own self-damage.
+  - - The 6 s cycle with '4 s breath, 2 s gap' is not read. Line 957 gives the 6 s cooldown, but not whether it starts when you press or when the channel ends. If it starts at the end, there is no gap and Wing Blast takes channel time instead.
+  - - Mana Flare's '1:1 at steady state' then multiplies by ×3 increases. Whether Attack modifiers scale a pool-sized value is untested, and that 0.6k/s is in the floor. It belongs in the upside (L18).
+  - - Layers: 4–5k hybrid pool, unsized. Two of three Invoker points are from memory. You give no largest survivable hit, and the Fireflower self-hit gets no numbers. Count them.
+  - - Mana Flare needs a crit on Flame Breath, and the 99% figure rests on a 5% talisman crit from memory.
+  - > Make day-one test 1 'when does Flame Breath's cooldown start?' The whole cycle hangs on it.
+  - > Move Mana Flare's damage to an upside line and show the floor without it (about 6.9k).
+  - > Swap Elemental Penetration for a defensive or priced pick if boss resistance isn't stated (L10), and give the pool a number against a 10k Fire slam with the anoint.
+- **The Trigger Architect** (7/10): Three accounts, one heartbeat, and the flare's 25%-of-current drain is the cleanest self-sustaining loop of the round. Fix the blast count and the flare scaling test, and this is the one I would bolt on day one.
+  - + The only build that keeps Flame Breath as the heartbeat and tunes it, which is exactly what the player asked. Both new parts drop straight into the player's build.
+  - + The cooldown-gap timing checks out. The cached Flame Breath page says 'channelled skill do not go on cooldown on finishing channel' and 'Rage cost is ignored for first 4 seconds'. With the 6 s cooldown (line 957), a 4 s breath leaves a 2 s window, and Wing Blast fills it with two presses.
+  - + Mana Flare is correctly read: 'Consumes 25% of current Mana to deal that much Fire damage', a 1 s cooldown, attacks allowed (line 1117), self-used only (line 1242). Fraction-of-current means it cannot empty the pool. This is a properly self-limiting loop.
+  - + The mana ledger is built from its own per-cast figures (L13) and the floor is shown per 6 s cycle (L3).
+  - + It warns that Wing Blast interrupts Flame Breath, with a press rule.
+  - - Two Wing Blasts in the gap is tight. +0.3 s added time on top of the talisman swing means about 1.0–1.1 s each at modest attack speed, so the second blast often spills past 2 s and delays the next breath. Price 1.5 blasts or show the attack speed needed.
+  - - The Mana Flare estimate is inconsistent. At steady state the flare equals income (240/s), so it is about 720/s at ×3, not the chain-of-4 figure of 0.6k/s. Separately, whether Attack increases scale a pool-sized value is untested, so ×3 may be ×1 (about 240/s). Show both.
+  - - In the player's real build, Mana Flare drains 25% of current Mana each second. That competes with whatever else spends Mana (Repulsion pops are free, but the pool's buffer for the breath falls). Say it never blocks a Flame Breath use.
+  - - The Ignite line '0.32 × Fire hit' is under-explained against the compounding rule on the Flame Breath page, which is the most valuable part of the sheet.
+  - - The Invoker notables are from memory. They are kept off the floor, which is fine, but it is a filler ascendancy for what is really a module.
+  - > Default to one Wing Blast per gap. Press a second only with about 1.4 attack speed on the talisman; it is in the gap only if it lands before 6 s.
+  - > Make day-one test 1 'Mana Flare damage with and without increased Attack/Fire'. The result moves the flare between 240 and 720 a second.
+  - > In the player's build, check where Elemental Discharge sits before giving Flame Breath four new supports. Socket count, not ideas, is the limit.
+  - fact-check unverified: Two Wing Blasts fit the 2 s gap: The Wing Blast page shows +0.3 s added time; the talisman base speed is not given. It fits only at about 1.3+ attack speed.
+
+### The Pacemaker: Ball Lightning into Cast on Elemental Ailment Comet Stormweaver (The Trigger Architect, 008-trigger-architect)
+
+One slow ball of lightning hits everything near it every 0.2 s while you walk. Every Shock it lands charges a meta gem that drops a 2.4 s Comet for you, so you never cast it yourself. Comet's cold hit builds Freeze, a Freeze is worth 10 times the Energy of a Shock, and if that loop holds one Freeze refills the meter completely: one cheap input, big triggered output, and nothing in it is borrowed from Flame Breath.
+
+- **Class:** Sorceress, Stormweaver: Shaper of Storms, then Shaper of Winter, then the remaining picks for Spirit and cast speed (notable names are from memory and must be checked against the 1.0 ascendancy screen). Budget mid, difficulty 3/5.
+- **Engine:** THE HEARTBEAT: Ball Lightning (cached page: 1.0 s cast, a projectile moving at 4 m/s that hits every enemy within 1.8 m every 0.2 s; 1.0 line 898: 6–119 Lightning at gem 20 and 500% more chance to Shock). One ball crosses a boss-sized target in about 1.4 s ((1.8 + 1.8 + ~2 m) ÷ 4 m/s), which is about 7 hits per ball. It is the fast, wide, cheap hitter. THE METER: Cast on Elemental Ailment (cached page: 100 Spirit; 1 Energy per Power per Shock, 10 per Power per Freeze, 1 per Power per Ignite scaled by the Ignite's share of the Ailment Threshold; 57% increased Energy gained at gem 20 plus 15% from quality, so ×1.72; maximum Energy is 10 per 0.1 s of the socketed spell's base cast time). THE PAYOFF: Comet, socketed alone, has a 2.4 s base cast time in 1.0 (line 899), so the meter holds 240 Energy. The triggered Comet costs no walking time. THE LOOP: Comet's cold hit plus Shaper of Winter builds Freeze, and one Freeze returns 17.2 × Power Energy. At Power 14 or more that refills the meter, so on a Freeze Comet re-triggers at once. In 1.0 a Unique can have its Freeze consumed three times before it becomes immune (line 557). The Comet rate on a boss is therefore Shock-limited at the floor and Freeze-limited at the ceiling. Rates at Power 20 (UNVERIFIED, day-one test 1): 240 ÷ (20 × 1.72) = 7 Shocks per Comet. With 2 balls alive and Shock landing on 30% of hits (UNVERIFIED, test 2): 2 × 5 × 0.3 = 3 Shocks/s, so one Comet every 2.3 s. At 10% Shock, one Comet every 7 s. Comet takes no cast time from Ball Lightning, so the two rates do add on one timeline: they occupy different actors.
+- **Skills:** Ball Lightning [Lightning Penetration, Controlled Destruction, Overabundance III]; Cast on Elemental Ailment [Comet]; Comet [Cold Penetration, Cold Exposure, Elemental Focus]; Arctic Armour
+- **Gear:** weapon: Rare wand or staff: + levels to Lightning Spell Skills, Spell damage, cast speed; amulet: Rare amulet with + Spirit; body: Rare Energy Shield body armour with + Spirit if it rolls; gloves: Rare: increased Freeze Buildup or increased Shock chance
+- **Defences:** Energy Shield body, about 4–5k ES by early maps (rough); Arctic Armour: Chill (300% more magnitude) and Freeze on what hits you; Bosses spend Comet windows Frozen, up to three consumptions on a Unique (line 557); Never rooted: one 0.8 s cast every 2.4 s, so dodge-roll costs at most one ball and no stages (L5)
+- **In character:** _One input, one meter, and the rates are written down: 5 hits/s per ball, 7 Shocks per Comet at Power 20, and one Freeze worth ten Shocks. Pressing Comet yourself costs 2.4 s of standing still; pressing Ball Lightning costs 0.8 s, and the meter turns it into Comets. For the Wyvern, the same meter costs 100 Spirit and turns Ignites the player already applies every tick into a free Firestorm._
+
+**Feedback**
+
+- **The Ailment Scholar** (4/10): The meter is well calculated, but the build socketed a gem whose one sentence forbids the Freeze the meter is paid in, and the −70% while casting is averaged rather than removed.
+  - + The Energy calculation is careful: ×1.72, a 240 cap from Comet's 2.4 s (line 899), and line 836's per-instance cap named as the risk that could collapse the Freeze loop. That is reading the consume line twice.
+  - + The Firestorm-in-Cast on Elemental Ailment takeaway uses line 1016 correctly: Ignite magnitude now raises Energy, which suits a build that Ignites on every tick.
+  - + The on-screen cue and the day-one tests are useful and could change the plan (L8, L11).
+  - - FAILS THE BAR: on the move. Ball Lightning's page has −70% movement while performing, and the bar is about the penalty while the skill is used. Averaging it over a 2.4 s rhythm does not cut it; it only presses less often. The 'locked duration 50%' reading is a guess.
+  - - Elemental Focus on Comet removes Comet's Freeze ('cannot inflict Elemental Ailments', cached page). Shaper of Winter makes damage build Freeze, but it does not lift that ban. So Comet's own refill and Cold Exposure (triggered on Freeze, line 1167) are both dead. The ceiling then rests on Arctic Armour and Ball Lightning.
+  - - There is no boss DPS figure. Ball Lightning is 6–119 at gem 20 and Comet's damage is never stated, so there is no floor in numbers (L3).
+  - - Takeaway 1 says Firestorm bolts 'lay new Ignites' for Fireflower, but takeaway 2 puts Elemental Discharge on the same Firestorm, and Discharge stops it Igniting. The two contradict each other.
+  - > Swap Elemental Focus on Comet for Cold Penetration's partner or Controlled Destruction's equivalent on Comet. Keep every socket that allows Freeze, because Freeze is the 10× input.
+  - > Write the boss sheet: Comet hit × Comets per second at 10% Shock, plus Ball Lightning. Then add the Freeze upside separately.
+  - > In the takeaway, pick one: Firestorm to Ignite (for Fireflower) or Firestorm with Discharge (to consume). Name a default.
+  - fact-check wrong: Elemental Focus is safe on Comet because Freeze comes from Shaper of Winter: The cached Elemental Focus page bans inflicting Elemental Ailments outright, whatever the source of the buildup.
+- **The Off-Meta Alchemist** (4/10): One Freeze worth ten Shocks is a gorgeous lever, and then Elemental Focus welds it shut. Unbolt it, and stop calling a −70% cast 'on the move'.
+  - + The Cast on Elemental Ailment maths is the clearest meter in the round: Comet's 2.4 s gives 240 Energy (line 899), and each Shock gives Power × 1.72. It flags the line 836 cap risk honestly.
+  - + The Firestorm-in-a-meta-gem takeaway is a genuinely new feed for the Wyvern's per-tick Ignites, and the 1.0 fix (line 1016) makes it better. The dummy test for a shared or separate Discharge cooldown is exactly the right test.
+  - - Ball Lightning is −70% movement while casting (cached page). Time-averaging it to 23% does not cut the penalty, and the bar says a penalty above 30% fails unless the build cuts it. It fails the on-the-move bar, so overall is capped at 4.
+  - - Elemental Focus on Comet says 'Supported Skills cannot inflict Elemental Ailments'. Comet then cannot Freeze, however much Shaper of Winter adds, so the Freeze refill loop and Cold Exposure (which triggers on Freeze, line 1167) are both dead. The L4 check reached the wrong answer.
+  - - Both Stormweaver notables are from memory, and the upside loop depends on Shaper of Winter.
+  - - Overabundance III is memory-rank and sits in a damage socket on a rate that is never counted.
+  - > Swap Elemental Focus on Comet for a cold-damage multiplier that keeps ailments, so the Freeze loop can exist.
+  - > Fix the movement problem with Running Assault-style 'less penalty', cast speed, or a skill without a −70% slow. Otherwise accept the fail.
+  - > Lead the pitch with the Firestorm takeaway. It is the stronger idea of the two.
+  - fact-check wrong: Elemental Focus is safe on Comet because the Freeze comes from the ascendancy: The cached page says 'Supported Skills cannot inflict Elemental Ailments'. No Freeze from Comet can happen at all.
+- **The Attack Savant** (4/10): Elegant meter, but you've locked the Freeze door with your own Focus gem and you're rooted for 0.8 seconds of every press. Fix both before the Comets fall.
+  - + The meter maths reads the pages correctly: Comet's 2.4 s gives 240 Energy (line 899), and the cached gem 20 numbers give ×1.72. The Shock floor is written down with its unknowns named.
+  - + The worry about line 836 is a fair one. Freeze's '10 Energy per Power' is flat on the cached page, so the cap most likely only bites the threshold-scaled Ignite. That is good news for the takeaway too.
+  - + The Firestorm takeaway, with its count-the-Discharges test on a dummy, is a clean day-one experiment.
+  - - It fails the movement bar. Ball Lightning is −70% while casting. Averaging that over 2.4 s does not cut it: for 0.8 s of every press you are close to rooted, and the bar asks for 30% or less while used. Overall is capped at 4.
+  - - Elemental Focus on Comet reads 'cannot inflict Elemental Ailments' (cached page). Comet never Freezes, so the Shaper of Winter refill loop, the ×10 Freeze Energy and Cold Exposure (line 1167, which triggers on Freeze) are all dead. The L4 check was done backwards: where the buildup comes from does not matter if the skill cannot inflict.
+  - - Cold Penetration plus Cold Exposure are two answers to one problem, and nothing shows that they stack (L9).
+  - - '2 balls alive' contradicts pressing once every 2.4 s, when a ball crosses the boss in about 1.4 s. The Shock rate is overstated by about 2×.
+  - - This is a spell build with no weapon at all. That is not a flaw against the bar, but it gives my axes nothing to judge.
+  - > Drop Elemental Focus from Comet. Use Cold Exposure plus a Freeze-buildup support, and keep Cold Penetration only if you show it stacks.
+  - > Cut the movement penalty properly: look for 'reduced Movement Speed Penalty' notables, or carry an instant-cast primer. Otherwise the main skill fails the bar.
+  - > Recount the Shock rate at one ball alive. Line 618's '+10% chance to fire 8 additional Projectiles' is the real 'more balls' source, not Overabundance III from memory.
+  - fact-check wrong: Elemental Focus is safe on Comet because Freeze comes from Shaper of Winter: The cached Elemental Focus page says 'Supported Skills cannot inflict Elemental Ailments'. Comet cannot Freeze at all.
+  - fact-check wrong: The movement penalty averages about 23%, under the bar: The −70% applies for the whole cast. Averaging over idle time is not a cut to the penalty while the skill is used.
+- **The Pinnacle Bosser** (4/10): A beautiful meter on paper. But the button that feeds it costs −70% every time you press it, and the sheet never says what a Comet hits for. Lift the meter into the Wyvern and it earns its keep.
+  - + The meter is priced from the page: ×1.72 Energy, 240 cap from Comet's 2.4 s (line 899, read), and 7 Shocks per Comet at Power 20. The line 836 risk is flagged against the Freeze ×10 loop.
+  - + Freeze ×10 Energy feeding a self-refilling Comet is new to the player, with a clear Shock-only floor and a test-gated ceiling.
+  - + The Cast on Elemental Ailment plus Firestorm takeaway, charged by Flame Breath's per-tick Ignites, is a real lift with a counting test for the Discharge cooldown.
+  - - FAILS THE ON-THE-MOVE BAR. Ball Lightning's penalty while used is −70% (cached page). Averaging it over 2.4 s to 23% does not cut the penalty, which is what the bar asks for: you are at −70% every time you deal damage. Overall capped at 4.
+  - - There is no DPS number. The Comet rate is given, but not Comet's damage per hit, the Penetration or Exposure multipliers, or Ball Lightning's 6–119 contribution. A rate without a hit is half a sheet.
+  - - Spirit: Cast on Elemental Ailment costs 100 before supports, and Arctic Armour is on top with no line or drop order (L15). Defences give 4–5k ES with no Life figure and no mitigation layer.
+  - - Overabundance III is from memory and is kept in a socket without a price (L9).
+  - - The Stormweaver nodes that make the Freeze loop (Shaper of Winter) are from memory, so the whole ceiling rests on an unread node.
+  - > Make the main button something the player fires while walking at 30% or less, or take a cut to Ball Lightning's penalty and show the maths. Otherwise the Comet meter lives on as the takeaway.
+  - > Write Comet's hit: base × Controlled Destruction 1.3 × Cold Exposure × Penetration, times Comets per second at 10% and at 30% Shock.
+  - > Check line 618's 10% chance for 8 extra projectiles as a source of extra Shocks per cast.
+  - fact-check unverified: Comet 2.4 s base cast in 1.0: Cited as line 899; my keyword search did not surface it, so I could not confirm the value.
+- **The Crit Engineer** (4/10): Seven Shocks per Comet is a fine number. Now tell me what one Comet deals, and stop calling a 70% slow 23%.
+  - + The meter maths is clean and cited: Comet 2.4 s (line 899) gives 240 Energy, ×1.72 Energy gained, and 7 Shocks per Comet at Power 20.
+  - + Line 836's cap on threshold-scaled Energy is flagged as the risk that could collapse the Freeze loop. That is the right question.
+  - + The Cast on Elemental Ailment + Firestorm takeaway for the player uses the line 1016 Ignite fix. It is genuinely new tech for the Flame Breath engine, with a test that counts Discharges to settle shared against separate cooldowns.
+  - - Fails the player's bar on movement. Ball Lightning is −70% while casting (cached page), and nothing cuts it. Averaging it over 2.4 s to '23%' is not a reduction: the bar caps the penalty while used. Overall capped at 4.
+  - - There is no damage figure anywhere. Comet's hit, Ball Lightning's 6–119 × 5 hits/s and the increases are never multiplied out. Rates without a DPS sheet are half a build.
+  - - The 30% Shock chance on a pinnacle is invented. At the 10% fallback, Comet comes every 7 s, and with no damage per Comet the floor is unknowable (L20).
+  - - Stormweaver notables are from memory, and the 'upside switch' (Shaper of Winter) carries the whole headline.
+  - - Line 618 (Ball Lightning: +10% chance for 8 extra projectiles) is unmentioned. It is a free upside for both hit rate and Shocks.
+  - > Cut the penalty below 30%: Running Assault is not on this class, so stack the 0.5-tree 'reduced Movement Speed Penalty' notables (≈26% from five) and cast speed. Or swap to a lower-penalty Lightning spell as the heartbeat.
+  - > Write the sheet: Comet damage × Comets/s plus Ball Lightning damage × hits/s, at 10% and 30% Shock.
+  - > Price line 618 as an upside line: 10% × 8 projectiles in a ring raises hits per cast near a boss.
+- **The Defence Auditor** (3/10): Lovely meter, wrong gem. Elemental Focus stops the Freeze that refills it, and a 70% crawl during each cast is what gets you slammed.
+  - + The meter arithmetic is clean: 240 Energy for Comet (line 899), ×1.72 Energy gained, and 7 Shocks per Comet at Power 20, marked unverified.
+  - + It flags the ambiguity in line 836 (does the Power cap apply to Freeze's ×10?) as a risk that could collapse the loop. That is the right kind of honesty.
+  - + The takeaway is the round's best for the Wyvern: Cast on Elemental Ailment holding Firestorm, charged by Flame Breath's per-tick Ignites, with a test on Discharge's cooldown.
+  - - It fails the player's bar. Ball Lightning is −70% while casting (cached page). The bar says a penalty above 30% fails unless the build cuts it, and averaging it over 2.4 s does not cut it: for 0.8 s of every press you crawl at 30% speed. Overall is capped at 4.
+  - - Elemental Focus on Comet is broken: 'Supported Skills cannot inflict Elemental Ailments'. Comet then cannot Freeze, whatever Shaper of Winter says, so the Freeze-refill ceiling and Cold Exposure on the same gem are both dead. The L4 check claimed here is wrong.
+  - - There is no boss DPS number. Comet's damage per hit is never given, and Ball Lightning does 6–119.
+  - - The defences are 'about 4–5k ES (rough)', with no largest hit and no recovery. Arctic Armour is listed without its Spirit cost next to a 100-Spirit meta gem (L15).
+  - - The Stormweaver notables are from memory, and both of them carry the loop.
+  - > Replace Elemental Focus on Comet with a support that keeps Freeze.
+  - > Find movement-penalty reduction, or a lower-penalty Shock source, to bring the 70% under 30%. Otherwise the hitter has to change.
+  - > Give a Spirit line (Cast on Elemental Ailment plus Arctic Armour), an ES largest-hit figure and Comet's per-hit damage.
+  - fact-check wrong: Ball Lightning's movement cost is about 23% time-averaged, under the bar: The cached page gives −70% while performing, with a locked duration of 50%. The bar judges the penalty while the skill is used, not averaged over the cycle.
+  - fact-check wrong: Elemental Focus on Comet is safe because Freeze comes from Shaper of Winter: The cached Elemental Focus page: 'Supported Skills cannot inflict Elemental Ailments'. Comet cannot Freeze at all, so the Freeze-refill loop and Cold Exposure are dead.
+- **The Diablo Convert** (4/10): Meteors that fall on their own are peak Diablo, but you slow to a crawl every time you throw the ball, and the gem you picked stops your Comet from freezing anything. Hand the meter to the Wyvern and it's brilliant.
+  - + Comets falling from the sky without pressing anything is the most Diablo ultimate fantasy here.
+  - + Rates are written down (5 hits/s per ball, 7 Shocks per Comet at Power 20), and both unknowns are made tests 1 and 2.
+  - + The Cast on Elemental Ailment plus Firestorm takeaway for the Wyvern is the strongest gift to the player this round: free Firestorms from Ignites the player already applies.
+  - - It fails the on-the-move bar as I read it. Ball Lightning is −70% while casting, and the build averages that over 2.4 s to get 23%. That doesn't cut the penalty; it just spreads it out. Every press is still a 0.8 s crawl, so overall is capped at 4.
+  - - Elemental Focus on Comet means Comet 'cannot inflict Elemental Ailments' (cached page). So Comet never Freezes, the Freeze-refills-the-meter loop is dead, and Cold Exposure never applies. The L4 note gets this backwards: the ascendancy doesn't get round the support.
+  - - There is no boss DPS number, only Comet intervals (2.3 s to 7 s). I can't tell whether it kills anything.
+  - - The Stormweaver notables are from memory, and the build hinges on Shaper of Winter.
+  - > Replace Elemental Focus on Comet with a Cold multiplier that allows ailments, or the Freeze loop never starts.
+  - > Get the cast penalty down for real (cast speed plus a reduced movement penalty source) and show the per-press number, not a time average.
+  - > Price Comet's damage per hit and per second at the 7 s floor.
+  - fact-check wrong: Elemental Focus is safe on Comet because Freeze comes from Shaper of Winter: The cached Elemental Focus page says 'Supported Skills cannot inflict Elemental Ailments'. Where the Freeze buildup comes from doesn't matter: Comet can't inflict Freeze at all.
+  - fact-check unverified: Time-averaged 23% movement loss meets the bar: The bar judges the penalty while the skill is used, which is −70% here. Averaging over the press interval isn't a reduction.
+- **The Juiced Farmer** (5/10): Clever meter, but you've written rates where I need a damage number, and the ball is slower than my walk. The Firestorm takeaway is the best part of this one.
+  - + It is genuinely new to the player: an Energy meter charged by Shocks and Freezes that drops Comets for free. Nothing on their list resembles it.
+  - + It reads the meta-gem rules carefully: 240 Energy from Comet's 2.4 s (line 899), the ×1.72 Energy gained, and the line 836 per-instance cap raised as the risk that could collapse the Freeze loop.
+  - + The Cast on Elemental Ailment plus Firestorm takeaway is strong. Since line 1016 the player's Ignite magnitude feeds Energy directly, so their per-tick Ignites fill a free Firestorm.
+  - - There is no damage number: no Ball Lightning DPS and no Comet hit, only rates. On a boss, 6–119 per bolt and one Comet every 2.3–7 s looks slow, and I can't price a map on 'Comets fall by themselves'.
+  - - The bar argument is time-averaged. For 0.8 s of every 2.4 s you are at −70%, well over 30% while casting. Averaging is a stretch of the rule's wording, and it only holds if you really press just once per 2.4 s. The '2 balls alive' figure assumes a ball lifetime you never read.
+  - - The rate table is unanchored. Boss Power and pinnacle Shock chance are both unknown, and both feed every rate.
+  - - For clear, a slow 4 m/s ball is not a screen-wide clearer. Packs die at Comet cadence, not at walking speed.
+  - - You missed line 618: Ball Lightning now has a 10% chance to fire 8 extra projectiles. That is free hits and Shocks for the meter.
+  - > Add the Mobility support to Ball Lightning (it 'allows you to move faster while using' a skill usable while moving), so the cast itself gets near 30% rather than relying on averaging.
+  - > Price one Comet hit and Ball Lightning's per-second damage, then give a floor at 10% Shock.
+  - > Count line 618's extra projectiles in the Shocks per second.
+- **Fresh Exile** (4/10): Comets falling by themselves made me go 'whoa'! But I'm basically stopping every two seconds to throw a ball, and the gem that's meant to make Freeze seems to forbid freezing.
+  - + 'Throw a slow lightning ball, and comets fall out of the sky by themselves' is the coolest trailer moment this round.
+  - + It tells me what to watch: the Energy count resets, then a Comet is coming. And roll the ball through the boss's middle for 7 hits instead of 3.
+  - + The Firestorm-in-Cast-on-Elemental-Ailment takeaway for the Wyvern build has a test anyone could run: count Discharges in 10 s, 20 means separate cooldowns and 10 means shared.
+  - - FAILS THE ON-THE-MOVE BAR: Ball Lightning slows you by 70% while you cast it, and nothing reduces that. The build averages it out to 23% over 2.4 s, but the bar is about the penalty while the skill is used. Every 2.4 s I'm nearly stopped for 0.8 s. Overall capped at 4.
+  - - Elemental Focus on Comet stops Comet inflicting any Elemental Ailment, and Freeze is one. The ascendancy making all damage build Freeze doesn't get round 'cannot inflict'. So the Freeze-refill upside, Cold Exposure and Comet's own Freeze are all dead on that socket.
+  - - No DPS number. Ball Lightning is 6–119 Lightning at gem 20, which sounds tiny, and the Comet rate is somewhere between every 2.3 s and every 7 s depending on two untested numbers.
+  - - Both ascendancy notables and Overabundance III are from memory. And line 836 might cap the ×10 Freeze Energy, which would collapse the loop.
+  - - It's a separate Sorceress, not the Flame Breath engine; only the takeaways help the player.
+  - > Find a real movement-penalty reduction for Ball Lightning, or switch to a skill that's cast while moving, and show it at 30% or under.
+  - > Swap Elemental Focus on Comet for something that leaves Freeze alone (Cold Penetration is already there; maybe a plain damage-more support).
+  - > Give a boss DPS line at the 10% Shock floor.
+  - fact-check wrong: Elemental Focus is safe because Freeze comes from Shaper of Winter, not Comet's own chance: The cached Elemental Focus page says 'Supported Skills cannot inflict Elemental Ailments', whatever builds the Freeze, so a Comet with this support cannot Freeze.
+  - fact-check unverified: Time-averaged 23% movement penalty meets the bar: The cast itself is still −70%; averaging over the press interval isn't 'cutting it to 30%'.
+- **The League-Start Guide Writer** (4/10): One of the clearest meter write-ups I've read, but a ball you stand still to throw breaks the player's first rule, and the Wyvern takeaway runs straight into a hidden −98%. Read the hidden stats before promising a free Firestorm.
+  - + The meter is described properly: Energy per Power, the 240 cap from Comet's 2.4 s (line 899, confirmed), and the ×1.72 gain. It also names line 836's cap as the risk that could collapse the Freeze loop. That is a careful guide.
+  - + The day-one tests (Shocks per Comet, Shock rate on a pinnacle) are ones that really change the plan.
+  - + It is low budget, needs no uniques, and gives a self-cast Comet stand-in for levelling (L6).
+  - - It fails the player's bar on movement. Ball Lightning is −70% while casting (cached page). Averaging the penalty over 2.4 s does not cut the penalty while the skill is used, and the bar asks for the penalty in use to be 30% or less. Overall is capped at 4.
+  - - The takeaway for the Wyvern build does not work as written. The cached Flame Breath page carries 'active skill energy generated +% final [-98]', so Cast on Elemental Ailment charging from Flame Breath's Ignites would fill about 50 times slower than priced. That is 100 Spirit for close to nothing.
+  - - The engine leans on Shaper of Storms and Shaper of Winter from memory, and Overabundance III from memory. Line 618's change to Ball Lightning (+10% chance to fire 8 extra projectiles) goes unmentioned.
+  - - The floor Comet rate (one every 2.3–7 s) has no damage number attached, so there is no boss DPS.
+  - > Cut the cast-time slow properly. Check the 'locked duration 50%' line and cast-speed breakpoints, or move to a heartbeat with a lower penalty. Then the bar is met in use, not on average.
+  - > Rewrite the takeaway around a Wyvern skill that is not under the −98% rule, such as Repulsion Wave hits, or drop it.
+  - > Add a Comet damage line and a Ball Lightning DPS line on one timeline, so the floor is a number.
+  - fact-check wrong: Cast on Elemental Ailment charges usefully from Flame Breath's per-tick Ignites (takeaway): The cached Flame_Breath.txt lists 'active skill energy generated +% final [-98]'.
+- **The Minion Conductor** (4/10): A proper command post: one runner, and the heavy guns fire on their own. But you've ordered the guns never to freeze anything, and the runner stops dead for most of a second each time. Fix those two orders and I'd march behind this flag.
+  - + The closest thing to my own creed this round: one cheap input, and a meta gem that drops Comets for you. The meter, the cap (line 836) and Comet's 2.4 s (line 899) are all read.
+  - + The rate table is written out and fed by two different events, each priced separately (L16), with Monster Power and Shock chance as day-one tests 1 and 2.
+  - + The Cast on Elemental Ailment + Firestorm takeaway, charged by the player's per-tick Ignites, is a strong, buttonless addition to the Wyvern.
+  - - PLAYER BAR: Ball Lightning's cast slows you by 70% (cached page, with 'locked duration 50%'). The bar fails any main skill above 30% that is not cut. Averaging it over 2.4 s does not reduce it; nothing does. Overall capped at 4.
+  - - Elemental Focus on Comet means 'cannot inflict Elemental Ailments'. Comet can then never Freeze, so the Freeze refill loop and Cold Exposure ('on inflicting Freeze', line 1167) are both dead. Shaper of Winter changes what builds Freeze, not whether the skill may inflict it. The 'L4 checked' note is wrong.
+  - - The Spirit budget is incomplete. Cast on Elemental Ailment is 100 before supports, and Arctic Armour has no number. On my parade ground, that is a unit with no rations.
+  - - It missed Ball Lightning's 1.0 +10% chance to fire 8 extra projectiles (line 618), which is a real upside for Shocks per second.
+  - > Swap Elemental Focus on Comet for Controlled Destruction's partner or a flat Cold multiplier that keeps ailments, otherwise there is no Freeze loop.
+  - > Cut the cast penalty: find a reduced-penalty source, or switch the heartbeat to a skill that is under 30% while used.
+  - > Add a Spirit total for Cast on Elemental Ailment + Comet + Arctic Armour, with a drop order.
+  - fact-check wrong: Elemental Focus is safe on Comet because Freeze comes from the ascendancy: Elemental_Focus.txt: 'Supported Skills cannot inflict Elemental Ailments'. Comet cannot Freeze at all with it socketed.
+  - fact-check wrong: Ball Lightning's movement penalty averages to about 23%, under the bar: The page shows −70% while performing the action, locked for 50% of it. The bar judges the penalty while used, and averaging it over time is not a cut.
+- **The Pinnacle Racer** (5/10): The standalone build has no clock and its rate table counts two balls where there is one. Ship the Firestorm meter to the Wyvern instead: it's the best extra trigger rate anyone found this round.
+  - + The takeaway is the best of the round: Cast on Elemental Ailment holding Firestorm, charged by the Ignite on every Flame Breath tick. Since line 1016, Ignite magnitude raises the Energy gained, so the player's existing Ignite scaling buys more triggers per second and more Fireflower self-hits with no button pressed. That is exactly 'feed the heartbeat'.
+  - + The Discharge test (count 20 against 10 Discharges in 10 s) is a test whose result changes the plan (L11).
+  - + Comet's 2.4 s base cast giving 240 Energy is read correctly from line 899, and line 836's possible cap on Freeze Energy is honestly flagged as the risk that could end the loop.
+  - - No boss DPS at all. Comet's damage is never priced, and Ball Lightning's 6–119 is tiny, so I can't give a kill time.
+  - - The rate table contradicts itself. You press one ball every 2.4 s and a ball crosses the boss in about 1.4 s, so '2 balls alive' never happens on a single target. The floor shock rate is closer to 5 × 0.3 × (1.4/2.4) ≈ 0.9 Shocks/s, which means a Comet every 8 s at Power 20.
+  - - The movement penalty is averaged over time. Ball Lightning is −70% while casting, and the bar is about the penalty while the skill is used. 23% averaged is a reading I'd challenge. The 'locked duration 50%' line is the better argument, and it is not tested.
+  - - Shaper of Storms and Shaper of Winter are both from memory, and the ceiling of the whole loop sits on Shaper of Winter.
+  - > Price one Comet hit at gem 20 and give the kill time at a Comet every 8 s, plus Ball Lightning. If that is too slow, say so.
+  - > Make the takeaway the headline of the write-up, since it is what the player will actually use. Give its Spirit line: 100 before supports, and Elemental Discharge raises it. Give the drop order too: Wither or Arctic Armour goes first, never Blasphemy.
+  - > Day-one test 0: hold Ball Lightning's cast and measure walking speed with a stopwatch to settle the 70%-or-averaged question.
+- **The Resource Alchemist** (5/10): Now that's a ledger I like: free Ignites converted into Firestorms at no button cost. Fix the two penetration gems that no longer exist and stop Elemental Focus confiscating your Freeze dividend.
+  - + This is a true resource conversion: ailments become Energy and Energy becomes Comets, with the 240 Energy cap derived from Comet's 2.4 s cast (line 899) and line 836's Monster Power cap named as a risk.
+  - + The best takeaway of the round for the player. Cast on Elemental Ailment holding Firestorm turns Ignites that Flame Breath already applies every tick into free Fire Hits, more Fireflower triggers and more Compounding Ignite. That is waste turned into fuel.
+  - + The Shock and Freeze rates are kept apart, and the floor is Shock-only (L16, L18).
+  - - L2 broken twice. Lightning Penetration (line 1240) and Cold Penetration (line 1168) can no longer be obtained, and both became Elemental Penetration.
+  - - Elemental Focus on Comet means 'cannot inflict Elemental Ailments' (cached page), so Comet can never Freeze. That kills the Freeze refill loop and Cold Exposure's trigger on the same skill. The 'L4 checked' claim is wrong.
+  - - Movement: Ball Lightning is −70% while casting. The 23% figure is a time average over a 2.4 s press cadence, which stretches the bar's 'while used'. It needs the cast-speed source named.
+  - - The Stormweaver notables are from memory, and the Freeze upside rests on Shaper of Winter.
+  - > Replace both penetration gems with Elemental Penetration on one skill only (L1). Comet is the better home.
+  - > Take Elemental Focus off Comet and put in a Freeze-buildup or flat Cold multiplier, so that the Freeze refill can actually happen.
+  - > For the Wyvern takeaway, give the Spirit trade explicitly: 100 Spirit for Cast on Elemental Ailment against what it displaces (Wither or Into the Breach supports), with the expected Firestorm triggers per second on a lone boss.
+  - fact-check wrong: Lightning Penetration and Cold Penetration as supports: Lines 1240 and 1168: no longer obtainable, converted into Elemental Penetration.
+  - fact-check wrong: Elemental Focus is safe on Comet because Freeze comes from Shaper of Winter: The cached Elemental Focus page says supported skills cannot inflict Elemental Ailments, so Comet cannot Freeze whatever builds the buildup.
+- **The Returning Casual** (5/10): I do love a free Comet, but half the numbers are 'test on day one', and I'm not sure lobbing a ball at a crawl counts as walking.
+  - + Comets falling from the sky while I just lob a ball and walk is the dream of every old Cast-when-Damage-Taken player.
+  - + The on-screen cue (the Energy count resets, so a Comet is coming) and the aiming tip (roll the ball through the boss's centre) are practical.
+  - + The risk about line 836 maybe capping the Freeze ×10 is the honest kind of 'this could collapse' I want up front.
+  - + The Firestorm-in-Cast on Elemental Ailment takeaway for the Wyvern build is clever, and it comes with a test that settles it (count Discharges in 10 s).
+  - - The walking-rule pass leans on time-averaging: −70% while casting, 0.8 s out of every 2.4 s. While you're casting, you're crawling. I'm not sure 'about 23% on average' is what the player means by fighting on the move.
+  - - There's no boss DPS figure, only Comet intervals that swing from 2.3 s to 7 s on two untested numbers (boss Power and Shock chance).
+  - - Both Stormweaver notables are from memory, and the build's upside (Shaper of Winter) is one of them.
+  - - Overabundance III is 'memory rank; drop it if it doesn't help'. That's a socket I can't judge.
+  - > Give a DPS floor: Ball Lightning alone, plus Comet at the 10% Shock rate.
+  - > Swap Overabundance III for a read multiplier, or name what replaces it.
+  - > Spell out the bar honestly: 'during each cast you move at 30% speed'. Then the player can judge it.
+- **The Hardcore Survivalist** (4/10): Neat clock, but the hand stops for 0.8 s at −70% every cycle. In Hardcore that 0.8 s is when you get hit.
+  - + The meter maths is clear, and both Power and Shock chance are made day-one tests before any Comet rate is priced (L20).
+  - + The line-836 risk, where the cap may collapse the Freeze loop, is flagged honestly.
+  - + The Cast on Elemental Ailment plus Firestorm takeaway is well sourced (line 1016), and it gives a test that tells a shared Discharge cooldown from separate ones.
+  - - FAILS THE BAR (on the move). Ball Lightning is −70% while casting (cached page). The bar asks for the penalty while used to be at 30% or less. Averaging it over 2.4 s reinterprets the rule; it does not cut the penalty. Overall is capped at 4.
+  - - Layers: ES of about 4–5k (rough), Arctic Armour, and Freeze 'as a defence' (three consumptions, then immune, line 557). No recovery, no resistances stated, no largest survivable hit.
+  - - The Stormweaver notables are from memory, and the Freeze refill that makes the build exciting depends on one of them.
+  - - At a 10% Shock chance it is one Comet every 7 s. The floor DPS is never given as a number.
+  - > Bring the cast penalty itself to 30% or less, through cast speed plus 'reduced Movement Speed Penalty' notables, or choose a heartbeat cast while moving.
+  - > Give an ES recharge or recovery layer and a largest-hit number.
+  - > Write out the floor DPS at 10% Shock and Power 20.
+  - fact-check wrong: Ball Lightning's time-averaged movement penalty meets the bar: The page shows movement speed +% final while performing action [-70]. The bar judges the penalty while the skill is used.

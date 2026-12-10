@@ -1,0 +1,229 @@
+{
+ "id": "011-trigger-architect",
+ "round": 11,
+ "persona": "trigger-architect",
+ "personaName": "The Trigger Architect",
+ "kind": "streamer",
+ "revisedFrom": "The Voltage Bellows: Shock-Wired Flame Breath Chayula",
+ "build": {
+  "title": "The Charged Bellows: Empowered Flame Breath with a Stormfire Ignite",
+  "pitch": "The player's Flame Breath engine stays as it is, including Unravelling's Chaos-into-Ignite option. A new Powertread spends one Power Charge per breath to Empower it, so each tick gains 50% of its damage as Lightning, and a Shock support plus Stormfire turn that Lightning into Shock on the boss. Every Ignite on a Shocked boss then deals 25% of its Fire again as Lightning. Last round the build gave up an Unravelling option to get Shock; this version gets Shock without giving up anything in the ascendancy, so Stormfire is a pure gain.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Into the Breach → Choice of Power → Waking Dream → Unravelling (Chaos into Flammability and Ignite Magnitudes option)",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Into the Breach",
+    "why": "The Remnant income. It feeds the Purple stacks, Explosive Transmutation and, under Powertread, the Power Charges the Empower spends. This is the player's piece. Its Spirit line is under defences (L15)."
+   },
+   {
+    "order": 2,
+    "node": "Choice of Power",
+    "why": "Cached page: 'All Flames of Chayula that you manifest are Purple', Remnants get 50% increased effect, and they can be collected from 50% further away. This is the node that guarantees the Purple Chaos the Ignite option folds in (L19 fix). It also lets Power Charge Remnants be picked up 50% further away, so less walking to collect them."
+   },
+   {
+    "order": 3,
+    "node": "Waking Dream",
+    "why": "Required for Unravelling in 1.0 (line 759, released). Its own effect is memory rank and the floor does not count it."
+   },
+   {
+    "order": 4,
+    "node": "Unravelling",
+    "why": "This keeps the player's option, 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes' (line 761, released), worth about ×1.6 to Ignite by last round's estimate (the player's figure, not re-derived here). The Shock option (line 762) is not taken. Shock now comes from Lightning, so this round gives up nothing in the ascendancy."
+   }
+  ],
+  "engine": "HEARTBEAT (unchanged). Flame Breath (cached page: 800% of base Attack Speed, Physical converted to Fire, Ignites Compound, 60% less Ignite Magnitude, 2 m Immolation, 3 s minimum channel, Rage cost ignored for the first 4 s, tags include UsableWhileMoving). 1.0 line 957: 6 s cooldown and a 30% movement penalty. The 0.4.0c row says the cooldown starts when channelling begins. Each breath ignites, pops the Repulsion curses and pulls the pack in through Empire's Grasp. Ignites trigger Fireflower's Fire hit, which spends the Ruby Charms, which fire Cast on Charm Use. Remnants, Repulsion Waves and Elemental Discharge (on its own spell, where the player has it) are the damage. THE NEW MODULE. (1) Flame Breath's own page says it 'Consumes a Power Charge if possible to Empower the Skill' and 'Empowered Flame Breath Gains 50% of damage as Lightning damage'. One charge per breath, so the module needs 1 charge per 6 s, or 0.17 charges/s. (2) A new 1.0 Powertread supplies the charges: '20% chance for Remnants to be Power Charge remnants instead' plus Power Leylines (lines 291–295, released). (3) With the Empower, Lightning is a third of every tick (50 of 150). The Shock support ('Supported Skills have 100% more chance to Shock', cached and not in the notes, so unchanged) rolls that Lightning at about 9.6 ticks/s while breathing. (4) Stormfire (line 1309, released; the breath is on its Skill Gems list): 'Ignite on Targets Shocked by Supported Skills deals 25% of Fire Damage as Additional Lightning Damage'. Lightning does not feed Ignite (cached Ignite page: 20% per second of the Fire Hit), so the Empower raises the breath's Hit damage, not its Ignite. The Ignite gets more only through Stormfire on a Shocked boss. RATES. Talisman about 1.2 attacks/s (memory) × 8 = 9.6 ticks/s. Breathe 4 s (the free-Rage window) and walk 2 s per 6 s cycle, so 38 ticks per cycle, or 6.4/s on average. FLOOR (read data only, gem at about 100% damage). Unempowered breath Hit: 6.4 × W = 640% of weapon hit per second. Empowered: ×1.5 on Hit, or +320% of weapon hit per second, which is +512 DPS at W 160 and +576 at W 180. Every Hit multiplier, such as Searing Flame II's ×0.8, scales both equally, so the module is a flat +50% of whatever the breath's Hit DPS is. Ignite is ×1.0 in the floor. COST ON THE SAME SHEET (L29). Powertread's 'instead' turns 20% of Remnants into Power Charges, so Purple-stack refreshes and Explosive Transmutation blasts from pickups fall to ×0.8. Power Remnants beyond the 0.17/s needed are wasted. UPSIDE (test-gated, L18). With Shock up: Stormfire makes Ignite ×1.25, and Shock's increased damage taken (memory, about 20%) applies to every payoff. Ignite × 1.25 × 1.2 = ×1.5 across the whole engine, on top of the floor.",
+  "skills": [
+   {
+    "name": "Flame Breath",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Knockback",
+     "Searing Flame II",
+     "Magnified Area II",
+     "Stormfire",
+     "Shock"
+    ],
+    "why": "The player's heartbeat. Knockback stays for the Empire's Grasp pull. Searing Flame II and Magnified Area II stand in for the player's own Ignite and area sockets; keep theirs. Stormfire (category Stormfire) and Shock (category Shock) are different categories, so both fit. They take the player's two weakest priced sockets. The Shock support's 120% Cost Multiplier raises the breath's 157 Mana to about 188 per use. Elemental Discharge is NOT here: its page says 'Supports any Spell', and it cannot inflict Ignite or Shock (L4 fix)."
+   },
+   {
+    "name": "Blasphemy",
+    "role": "aura",
+    "set": 1,
+    "supports": [
+     "Repulsion"
+    ],
+    "why": "As the game shows it: Repulsion is the curse inside Blasphemy, not a separate button (L11 fix). Breath Hits pop the curses. A Shocked boss takes more from every Wave (upside)."
+   },
+   {
+    "name": "Elemental Discharge",
+    "role": "trigger",
+    "set": 1,
+    "supports": [],
+    "why": "Exactly where the player has it, on the Spell that Cast on Charm Use fires. It is listed only to show it moved off Flame Breath. Its sockets are the player's own."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "boots",
+    "name": "Powertread (a new 1.0 copy)",
+    "why": "Lines 291–295: '20% chance for Remnants to be Power Charge remnants instead' and Power Leylines. Existing items are not affected, so the build needs a 1.0 copy. Following L28, only the rework lines are booked; the old +1 maximum Power Charges and movement speed lines are not counted. One charge per breath is enough, so the base maximum covers it. Supply needed: 0.17 charges/s. The 20% share covers that if the lone-boss Remnant rate is at least about 0.85/s; walking over a Leyline tops it up. Cost: ×0.8 on Remnant pickups.",
+    "required": true
+   },
+   {
+    "slot": "body",
+    "name": "The Brass Dome (the player's, kept as default)",
+    "why": "L29: the player's Runic Ward stays. Enfolding Dawn is now a day-one A/B test (see risks), not the default.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Fireflower",
+    "why": "'Take 100 Fire Damage when you Ignite an Enemy' fires the Ruby Charm loop. A Vaal corruption with +1% to all Maximum Elemental Resistances cuts the self-hit by 1 Life each.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm",
+    "why": "Cached page: 'Used when you become Frozen', 'Grants Immunity to Freeze', 40 of 40 charges. It goes in the extra slot from Rune of Liberation (line 1369). Freeze is a different event from Ruby's Fire hit, so it takes no Ruby charges (L16).",
+    "required": false
+   },
+   {
+    "slot": "weapon",
+    "name": "Talisman with a Rune of Liberation",
+    "why": "Flame Breath needs a Talisman. The rune gives +1 Charm Slot (line 1369) for the Thawing Charm. Weapon average W: the floor is quoted at 160 and 180.",
+    "required": true
+   },
+   {
+    "slot": "jewel",
+    "name": "Against the Darkness (with the +6–8 Spirit per notable mod)",
+    "why": "Line 1473. With The Brass Dome kept, the −10 Spirit gap comes back. Two notables inside the 30% smaller radius (line 1471) give +12–16 Spirit and close it.",
+    "required": false
+   },
+   {
+    "slot": "belt",
+    "name": "Midnight Braid",
+    "why": "+10–15% to all Elemental Resistances (line 445). 50% of damage taken Recouped as Mana pays for the Shock support's dearer breath (about 188 Mana).",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Shock Chance",
+    "why": "Raises the per-tick roll from the Lightning third. This is the gate on Stormfire.",
+    "nodes": []
+   },
+   {
+    "keyword": "Remnant",
+    "why": "More Remnants means more Power Charges under Powertread and offsets its ×0.8 share.",
+    "nodes": []
+   },
+   {
+    "keyword": "Maximum Fire Resistance",
+    "why": "Each +1% takes 1 Life off every Fireflower self-hit.",
+    "nodes": []
+   },
+   {
+    "keyword": "Ignite Magnitude",
+    "why": "Stormfire's Lightning is 25% of the Ignite's Fire, so it scales with it.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "POOL: about 5,200 Life plus The Brass Dome's Runic Ward (the player's; rare baseline, memory rank). SPIRIT: The Brass Dome's −10 gap is closed by Against the Darkness at +12–16. Into the Breach is treated as reserving Spirit, and the Shock and Stormfire supports go on Flame Breath, which reserves none.",
+   "ELEMENTAL: 75/75/75 from the belt (30–45%), two resistance rings (about 140%) and the jewel tree. The Brass Dome's −10 to −5% max res (line 496) leaves the caps at 65–70%. Largest raw Elemental hit survived: 5,200 ÷ 0.32 ≈ 16,000.",
+   "PHYSICAL: Chayula's Gift is gone from the path (Choice of Power took its point), so the 20% Physical-as-Chaos layer (line 763) is lost. Physical mitigation is whatever The Brass Dome's Armour gives (unpriced). Largest raw Physical hit survived: about 5,200. Answer: walk out during the 2 s gap. A dodge roll mid-breath can end the channel, costing up to 4 s × 9.6 = 38 ticks (one breath) per roll.",
+   "RECOVERY ON A LONE BOSS: Life Flask plus the player's Ancient Bloom refills and Runic Ward. FIREFLOWER: 100 × (1 − 0.675) ≈ 33 Life per self-hit at the Brass Dome cap. If every compounding tick counts as a new Ignite, that is 6.4/s × 33 ≈ 210 Life/s. The player runs this loop today and it holds, so the module adds nothing here: Empower and Stormfire do not change how many Ignites there are.",
+   "AILMENTS: Freeze is answered by the Thawing Charm (immunity, 40-charge use). Ignite on you is answered by capped Fire res. Shock and Chill on you are still unanswered (a resistance-capped baseline only)."
+  ],
+  "progression": {
+   "levelling": "The player's levelling as before. Socket Stormfire and Shock on Flame Breath as soon as they drop; with no Power Charges yet they do nothing, so leave them out until Powertread.",
+   "earlyMaps": "A 1.0 Powertread (needs level 33). From then on, each breath is Empowered whenever a Power Remnant has been collected in the last 6 s. Add the Rune of Liberation and Thawing Charm when the weapon allows.",
+   "endgame": "Shock Chance on the tree, a Vaal Fireflower with +1% max res, and Midnight Braid. Then run the Enfolding Dawn A/B test."
+  },
+  "playstyle": "One button. Hold Flame Breath while walking at −30% (line 957); the page tags it UsableWhileMoving. Let go at about 4 s, before Rage costs start, and walk for the remaining 2 s of the cooldown, which started when you began breathing. Collecting a Power Remnant is a pickup, not a key press. Check the Power Charge pip beside the buff bar (memory: a small blue orb) before each breath. If it is empty, the breath runs un-Empowered and loses only the +50% Hit. Shocked bosses show a crackling Shock icon on their debuff bar (memory, unseen).",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "Power Charge supply (unread Remnant rate on a lone boss). Day-one test: 60 s on a pinnacle boss, counting breaths that start with a charge. Pass: at least 8 of 10 breaths Empowered. Below that, walk over Leylines or drop the module.",
+   "Powertread costs 20% of Remnants. A/B test: boss kill time with Powertread against the player's boots. Pass mark: at least 10% faster. Otherwise keep the player's boots and skip the Empower.",
+   "Shock chance from the Lightning third against a pinnacle Ailment Threshold is unread, so Stormfire and Shock's damage-taken bonus are upside only. Test: 30 s on the boss, logging Shock uptime. Below 50%, swap the Shock support for the player's best Fire support and keep Stormfire.",
+   "Enfolding Dawn A/B: +100 Spirit and +10–20% all res (line 398), with no max-res cut, against The Brass Dome's Runic Ward. Pass: the same boss kill time with fewer flask presses. Default: The Brass Dome.",
+   "Dropping Chayula's Gift for Choice of Power loses the 20% Physical-as-Chaos layer (line 763). If Physical slams kill, swap it back in place of Waking Dream plus Unravelling and lose the ×1.6 Ignite option. That trade is worse, so take it only if forced."
+  ],
+  "evidence": [
+   {
+    "claim": "Flame Breath: Empower consumes a Power Charge and gains 50% of damage as Lightning; 98% less meta Energy; cooldown starts when channelling begins; UsableWhileMoving",
+    "source": "data/poe2db/pre/Flame_Breath.txt lines 20, 28–32, 99, 110",
+    "rank": "released"
+   },
+   {
+    "claim": "Flame Breath 1.0: 6 s cooldown, 30% movement penalty",
+    "source": "Version_1.0.0.txt line 957",
+    "rank": "released"
+   },
+   {
+    "claim": "Powertread 1.0: 20% of Remnants become Power Charge Remnants, plus Power Leylines; 12% Critical Damage Bonus removed; existing items not affected",
+    "source": "Version_1.0.0.txt lines 291–295",
+    "rank": "released"
+   },
+   {
+    "claim": "Stormfire: 25% of Fire as additional Lightning on Ignites against Shocked targets; Flame Breath can take it; category Stormfire",
+    "source": "Version_1.0.0.txt line 1309; Stormfire.txt",
+    "rank": "released"
+   },
+   {
+    "claim": "Shock support: 100% more chance to Shock, 120% cost multiplier, category Shock; not in the 1.0 notes, so unchanged",
+    "source": "data/poe2db/pre/Shock.txt; notes searched",
+    "rank": "released"
+   },
+   {
+    "claim": "Unravelling needs Waking Dream; Ignite option is line 761, Shock option line 762; Chayula's Gift Physical-as-Chaos is line 763",
+    "source": "Version_1.0.0.txt lines 759–763",
+    "rank": "released"
+   },
+   {
+    "claim": "Choice of Power: all Flames of Chayula are Purple, Remnants 50% increased effect, collected from 50% further away",
+    "source": "data/poe2db/pre/Choice_of_Power.txt",
+    "rank": "released"
+   },
+   {
+    "claim": "Thawing Charm: Freeze immunity, used when Frozen, 40 charges",
+    "source": "data/poe2db/pre/Thawing_Charm.txt",
+    "rank": "released"
+   },
+   {
+    "claim": "Shock raises damage taken by about 20%",
+    "source": "memory",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "L4: Elemental Discharge is off Flame Breath ('Supports any Spell', cannot inflict Ignite or Shock) and back on the player's spell.",
+   "L29: the player's Unravelling Ignite option and The Brass Dome are both kept. Powertread's 20% Remnant loss is priced on the same sheet as its gain. Enfolding Dawn is now an A/B test with a pass mark.",
+   "L19: Choice of Power is on the path, so the Purple stacks are guaranteed. Line numbers are corrected (759 Waking Dream, 761 Ignite option, 763 Chayula's Gift). The cost of dropping Chayula's Gift is priced in defences.",
+   "L3/L26: the floor is now given. The module adds +320% of weapon hit per second, which is +512 DPS at W 160 and +576 at W 180, on a 6 s cycle that starts at channel start (4 s breathing, 2 s walking). L27 fix: the gap is 2 s, not 6 s.",
+   "L18: Shock uptime, Stormfire's ×1.25 and Shock's damage-taken bonus are all in an upside line. The floor uses read data only.",
+   "L20: the Power Charge is supplied by Powertread at a needed 0.17/s, with a pass mark. The Shock roll comes from a read 50% Lightning share, not an invented chance.",
+   "L11: Repulsion is listed inside Blasphemy. Collecting a Power Remnant is a pickup, not a key press.",
+   "L2/L28: the notes were searched for Shock, Stormfire, Powertread and Flame Breath. Powertread is booked only from its rework block.",
+   "L16: the Thawing Charm goes in the Rune of Liberation slot, a different event from Ruby's.",
+   "L13: Fireflower drain is about 210 Life/s worst case, unchanged by this module because it adds no Ignites. The player's live loop covers it today."
+  ],
+  "playerBar": {
+   "onTheMove": "Flame Breath is held while walking at −30% (line 957; the page tags it UsableWhileMoving). During the 2 s gap you walk, and everything else triggers itself.",
+   "buttons": [
+    "Flame Breath"
+   ],
+   "newToPlayer": "Power Charges and Shock. The player's builds never Empower the breath or Shock anything. Here a Remnant becomes a Power Charge, the charge makes the breath a third Lightning, and the Lightning Shocks the boss so Stormfire adds Lightning to every Ignite. All of that without giving up any of the player's ascendancy choices."
+  },
+  "inCharacter": "Input: one breath every 6 s, consuming one Power Charge, so 0.17 charges/s, which Powertread's 20% Remnant share can supply. Output: 9.6 ticks/s, each a third Lightning, each one a Shock roll, and every Ignite on a Shocked boss pays 25% again as Lightning. Last round I paid for Shock with an Unravelling option; this round it costs a pair of boots and one Remnant in five, and both are on the sheet."
+ },
+ "run": {
+  "secs": 137,
+  "lookups": 7,
+  "cost": 0.900911,
+  "agent": "claude"
+ }
+}

@@ -1,0 +1,518 @@
+{
+ "nodes": [
+  {
+   "id": "wind-blast",
+   "label": "Wind Blast",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "The heartbeat: 6 m cone used while moving, knocks back, Dazes; 10% more damage in 1.0",
+   "detail": [
+    "Quarterstaff Attack, 6 m cone, castable while moving at −70% speed",
+    "Knocks Back, Dazes on Hit, 150% more Stun buildup",
+    "1.0: 10% more damage (line 1002)",
+    "Attack Speed: 75% of base (cached page), left out of the sheet",
+    "63 Mana per swing at gem 20"
+   ],
+   "supports": [
+    "Armour Explosion",
+    "Uul-Netol's Embrace",
+    "Rapid Attacks II",
+    "Magnified Area II"
+   ]
+  },
+  {
+   "id": "quarterstaff",
+   "label": "Rare Quarterstaff",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "About 230 average Physical (assumed); about 70% of the damage sheet",
+   "detail": [
+    "Flat and % Physical, Attack Speed, +levels to Melee skills",
+    "Weapon-scaled: Wind Blast and Armour Explosion both read it"
+   ]
+  },
+  {
+   "id": "wind-blast-break",
+   "label": "Armour Break (quality)",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Claimed 20% of Physical as Armour break; line 691 is a Gemling-only quality",
+   "detail": [
+    "Claimed: 20% quality breaks Armour equal to 20% of Physical (line 691)",
+    "Line 691 sits under Gemling Legionnaire Advanced Thaumaturgy (lines 613–692)",
+    "A Pathfinder's quality gives more damage within 1.5 m instead",
+    "Claimed 413 break per hit; without it about 38"
+   ]
+  },
+  {
+   "id": "uul-netol-chaos",
+   "label": "Uul-Netol's Embrace",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "40% of Physical as extra Chaos; 5% of that Chaos breaks Armour",
+   "detail": [
+    "Line 1327: Chaos breaks Armour at 5% (down from 20%)",
+    "About 2% of the Physical hit as Armour break",
+    "Breachlord category, shared with Xoph's Pyre"
+   ]
+  },
+  {
+   "id": "fully-broken",
+   "label": "Fully Broken Armour",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "+25% increased Physical damage taken once the Armour bar empties",
+   "detail": [
+    "Line 552: +25% increased Physical damage taken",
+    "Boss Armour unknown: day-one test 2"
+   ]
+  },
+  {
+   "id": "armour-explosion",
+   "label": "Armour Explosion",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "75–365% Attack Damage as Fire, 1.6 m, on each Fully Break",
+   "detail": [
+    "Line 1136: copies parent gem level",
+    "Physical converted to Fire",
+    "One pop per Fully Break: a ripple in packs, a single pop on bosses"
+   ]
+  },
+  {
+   "id": "herald-of-ash",
+   "label": "Herald of Ash",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "30 Spirit; 20% overkill sets off a 1.2 m Ignite burst, 49% of overkill",
+   "detail": [
+    "Line 1019: Ignites as though dealing 30–49% of overkill as Fire",
+    "Needs a Martial Weapon",
+    "Clear only; 0 on a lone boss"
+   ],
+   "supports": []
+  },
+  {
+   "id": "empires-grasp",
+   "label": "Empire's Grasp",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "1.0 drop: Sundered Armour on knocking back Fully Broken enemies",
+   "detail": [
+    "Line 396; existing items do not get the change",
+    "Reversed knockback pulls the pack into the cone",
+    "Wind Blast knockback is −90% at max range (cached page)"
+   ]
+  },
+  {
+   "id": "sundered",
+   "label": "Sundered Armour",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Another +25% Physical taken; refreshes Fully Broken",
+   "detail": [
+    "Line 553: +25% increased Physical damage taken",
+    "Line 852: Sundered refreshes Fully Broken",
+    "Lost on knockback-immune bosses"
+   ]
+  },
+  {
+   "id": "running-assault",
+   "label": "Running Assault",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "40% less movement penalty from skills used while moving (line 696)",
+   "detail": [
+    "Takes Wind Blast's −70% to −42%",
+    "Cannot be Heavy Stunned while Sprinting"
+   ]
+  },
+  {
+   "id": "move-notables",
+   "label": "Movement-penalty notables",
+   "type": "passive",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "About 30% reduced from five 0.5-tree notables; gets 42% to 29.4%",
+   "detail": [
+    "Unhindered, Freedom of Movement, Spray and Pray, Afterimage, Run and Gun",
+    "No 1.0 tree imported; 0.6 points of margin",
+    "Spray and Pray also gives 50% Attack Damage while moving"
+   ]
+  },
+  {
+   "id": "sustainable-practices",
+   "label": "Sustainable Practices",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "60% of Evasion also grants Elemental Damage Reduction (line 697)",
+   "detail": [
+    "About 20k Evasion: largest raw elemental hit about 25k (assumed)"
+   ]
+  },
+  {
+   "id": "enduring-elixirs",
+   "label": "Enduring Elixirs",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Life Flask effects stay on when Life is full and do not Queue",
+   "detail": [
+    "Read from the 0.5 tree; not in the notes, so unchanged"
+   ]
+  },
+  {
+   "id": "physical-defence",
+   "label": "Physical mitigation",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: no Armour or ES; about 5,000 raw Physical hit survived",
+   "detail": [
+    "Evasion is a chance, not a cap",
+    "'Stone or Silver charm' named but not chosen"
+   ]
+  },
+  {
+   "id": "mana-sustain",
+   "label": "Mana sustain",
+   "type": "resource",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: −73 Mana/s on a boss; 1,000 pool lasts about 14 s",
+   "detail": [
+    "Cover named as Mana Leech on staff or rings, not priced",
+    "At the corrected 1.18/s swing rate the deficit is about −44/s"
+   ]
+  },
+  {
+   "id": "boss-payoff",
+   "label": "Boss: +50% Physical taken",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Claimed 5.85k DPS; about 4.2k at the corrected attack rate",
+   "detail": [
+    "Floor without Sundered: 5.1k claimed, about 3.8k corrected",
+    "Without Spray and Pray: 4.2k claimed, about 3.0k corrected"
+   ]
+  },
+  {
+   "id": "pack-payoff",
+   "label": "Pack ripple",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Enemies pop as their Armour bars empty; Herald of Ash spreads fire",
+   "detail": [
+    "Armour Explosion kills feed Herald of Ash overkill"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "quarterstaff",
+   "to": "wind-blast",
+   "kind": "scales",
+   "label": "weapon damage"
+  },
+  {
+   "from": "running-assault",
+   "to": "wind-blast",
+   "kind": "enables",
+   "label": "−70% to −42%"
+  },
+  {
+   "from": "move-notables",
+   "to": "wind-blast",
+   "kind": "enables",
+   "label": "down to 29.4%"
+  },
+  {
+   "from": "wind-blast",
+   "to": "wind-blast-break",
+   "kind": "enables",
+   "label": "20% of Physical"
+  },
+  {
+   "from": "wind-blast",
+   "to": "uul-netol-chaos",
+   "kind": "converts",
+   "label": "40% as Chaos"
+  },
+  {
+   "from": "wind-blast-break",
+   "to": "fully-broken",
+   "kind": "enables",
+   "label": "empties Armour"
+  },
+  {
+   "from": "uul-netol-chaos",
+   "to": "fully-broken",
+   "kind": "enables",
+   "label": "5% of Chaos"
+  },
+  {
+   "from": "fully-broken",
+   "to": "armour-explosion",
+   "kind": "triggers",
+   "label": "on Fully Break"
+  },
+  {
+   "from": "armour-explosion",
+   "to": "herald-of-ash",
+   "kind": "triggers",
+   "label": "overkill"
+  },
+  {
+   "from": "armour-explosion",
+   "to": "pack-payoff",
+   "kind": "scales",
+   "label": "Fire pops"
+  },
+  {
+   "from": "herald-of-ash",
+   "to": "pack-payoff",
+   "kind": "scales",
+   "label": "Ignite bursts"
+  },
+  {
+   "from": "empires-grasp",
+   "to": "sundered",
+   "kind": "enables",
+   "label": "on knockback"
+  },
+  {
+   "from": "fully-broken",
+   "to": "sundered",
+   "kind": "requires",
+   "label": "Fully Broken first"
+  },
+  {
+   "from": "sundered",
+   "to": "fully-broken",
+   "kind": "sustains",
+   "label": "refreshes"
+  },
+  {
+   "from": "fully-broken",
+   "to": "boss-payoff",
+   "kind": "scales",
+   "label": "+25% Physical taken"
+  },
+  {
+   "from": "sundered",
+   "to": "boss-payoff",
+   "kind": "scales",
+   "label": "+25% Physical taken"
+  },
+  {
+   "from": "mana-sustain",
+   "to": "wind-blast",
+   "kind": "sustains",
+   "label": "63 Mana a swing"
+  },
+  {
+   "from": "enduring-elixirs",
+   "to": "physical-defence",
+   "kind": "sustains",
+   "label": "flask recovery"
+  }
+ ],
+ "groups": [
+  {
+   "id": "heartbeat",
+   "label": "The heartbeat",
+   "note": "",
+   "nodes": [
+    "quarterstaff",
+    "wind-blast",
+    "running-assault",
+    "move-notables"
+   ]
+  },
+  {
+   "id": "armour-fuse",
+   "label": "Armour fuse",
+   "note": "",
+   "nodes": [
+    "wind-blast-break",
+    "uul-netol-chaos",
+    "fully-broken",
+    "empires-grasp",
+    "sundered",
+    "armour-explosion",
+    "herald-of-ash"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defences and upkeep",
+   "note": "",
+   "nodes": [
+    "sustainable-practices",
+    "enduring-elixirs",
+    "physical-defence",
+    "mana-sustain"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Armour break is Gemling only",
+   "detail": "The Pinnacle Racer and the Resource Alchemist found that line 691 sits in the Gemling Legionnaire Advanced Thaumaturgy quality list, so a Pathfinder's Wind Blast breaks no Armour. Only Uul-Netol's 5% of Chaos is left (about 38 per hit, not 413), so Fully Broken, Armour Explosion and Sundered stall on bosses.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "wind-blast-break",
+    "fully-broken",
+    "armour-explosion"
+   ]
+  },
+  {
+   "title": "Attack rate overstated",
+   "detail": "The Off-Meta Alchemist, the Crit Engineer, the Juiced Farmer and the League-Start Guide Writer note the sheet drops Wind Blast's 'Attack Speed: 75% of base' and multiplies Rapid Attacks II's 20% increased instead of adding it. The rate is about 1.18–1.23/s, not 1.64, so boss DPS falls from 5.85k to about 4.2k.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Crit Engineer",
+    "The League-Start Guide Writer",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "wind-blast",
+    "boss-payoff"
+   ]
+  },
+  {
+   "title": "On the move by 0.6%",
+   "detail": "Every critic flagged that 29.4% rests on five 0.5-tree notables, with no 1.0 tree imported; from 1.0 data alone the penalty is 42%, which fails the bar. The Pinnacle Bosser adds that missing one node fails it, and the point cost is never given.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Pinnacle Bosser",
+    "The Defence Auditor",
+    "The Hardcore Survivalist",
+    "The Diablo Convert"
+   ],
+   "nodes": [
+    "move-notables",
+    "running-assault"
+   ]
+  },
+  {
+   "title": "Mana runs dry in 14 s",
+   "detail": "The Pinnacle Bosser, the Diablo Convert and the Trigger Architect point out −73 Mana/s empties a 1,000 pool in about 14 s, and the Mana Leech cover is neither named nor priced. The Crit Engineer's corrected rate makes it −44/s, still a deficit.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The Diablo Convert",
+    "The Trigger Architect",
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "mana-sustain"
+   ]
+  },
+  {
+   "title": "No Physical layer",
+   "detail": "The Defence Auditor and the Hardcore Survivalist note an Armour-break build with no Armour of its own survives about a 5,000 raw Physical hit, with Evasion only a chance. The charm patch is not chosen.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Defence Auditor",
+    "The Hardcore Survivalist",
+    "Fresh Exile",
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "physical-defence"
+   ]
+  },
+  {
+   "title": "Sundered needs close knockback",
+   "detail": "The Minion Conductor notes Wind Blast's knockback is −90% at the cone tip, and the Defence Auditor that most pinnacles ignore knockback, so Sundered is the exception. The Off-Meta Alchemist adds that in the player's build nothing Fully Breaks, so the Empire's Grasp takeaway lacks a break source.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Minion Conductor",
+    "The Defence Auditor",
+    "The Off-Meta Alchemist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "empires-grasp",
+    "sundered"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Armour as a fuse",
+   "detail": "Nearly every critic called Armour-break-into-explosion new to the player, with each link cited line by line (552, 553, 852, 1136); the Diablo Convert and the Returning Casual liked that the emptying Armour bar is a cue you can see.",
+   "value": "high",
+   "by": [
+    "The Ailment Scholar",
+    "The Off-Meta Alchemist",
+    "The League-Start Guide Writer",
+    "The Diablo Convert",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "fully-broken",
+    "armour-explosion",
+    "pack-payoff"
+   ]
+  },
+  {
+   "title": "Empire's Grasp takeaway",
+   "detail": "The Off-Meta Alchemist, the Minion Conductor and the Juiced Farmer rated the 1.0 Empire's Grasp Sundered lift as the round's most usable idea for the player's Repulsion Wave: +50% Physical taken, summed correctly as increased, about ×1.2.",
+   "value": "high",
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Minion Conductor",
+    "The Juiced Farmer",
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "empires-grasp",
+    "sundered",
+    "boss-payoff"
+   ]
+  },
+  {
+   "title": "Honest floors, one button",
+   "detail": "The Pinnacle Bosser, the Crit Engineer and the Defence Auditor praised one held button with floors shown without Sundered and without Spray and Pray, plus the Brutality II clash with Armour Explosion's Fire caught on both builds.",
+   "value": "medium",
+   "by": [
+    "The Pinnacle Bosser",
+    "The Crit Engineer",
+    "The Defence Auditor",
+    "Fresh Exile"
+   ],
+   "nodes": [
+    "wind-blast",
+    "boss-payoff"
+   ]
+  }
+ ]
+}

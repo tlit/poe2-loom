@@ -1,7 +1,7 @@
 # poe2db: Despair
 # source: https://poe2db.tw/us/Despair
-# fetched: 2026-12-07T18:35:11.932Z
-# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+# fetched: 2026-12-10T05:18:01.808Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
 
 - Despair SkillGemDespair
 - Supported By /52
@@ -34,6 +34,11 @@ Additional Effects From Quality:
 (0—10)% increased Curse Magnitudes
 (0—50)% reduced Mana Cost
 Skills can be managed in the Skills Panel.
+- New Unique item: Domhan's Despair.
+- Now grants 5% increased Movement Speed, You are Cursed with Despair, and You count as on Low Life (previously while at 75% of maximum Life or Below). Existing items are unaffected by these changes.
+- Despair: Now has 20% more Area of Effect (previously 50% reduced mana cost).
+- Ancient Liquid Despair now grants increased Ailment Magnitude on Emeralds (previously Critical Hit Chance for Attacks).
+- Ancient Liquid Despair now grants Increased Skill Effect Duration when applied to Sapphires (previously Critical Hit Chance for Spells).
 Show hidden stats Open Video
 ## Recommended Support Gems /4
 Tier | Gems
@@ -94,15 +99,19 @@ ItemType
 Metadata/Items/Gems/SkillGemDespair
 ActiveSkillsCode
 despair
-## Version history /3
+## Version history /4
 Version | Changes
+1.0.0 | - New Unique item: Domhan's Despair.
+- Now grants 5% increased Movement Speed, You are Cursed with Despair, and You count as on Low Life (previously while at 75% of maximum Life or Below). Existing items are unaffected by these changes.
+- Despair: Now has 20% more Area of Effect (previously 50% reduced mana cost).
+- Ancient Liquid Despair now grants increased Ailment Magnitude on Emeralds (previously Critical Hit Chance for Attacks).
+- Ancient Liquid Despair now grants Increased Skill Effect Duration when applied to Sapphires (previously Critical Hit Chance for Spells).
 0.4.0 | - Temporal Chains, Elemental Weakness, Enfeeble, Vulnerability, Despair and Inevitable Agony now have lowered radius scaling for Gem Level 20+, increasing by 0.1 metres every 3 levels (previously every level).
 0.3.0 | - Despair: Curse now inflicts -41 to -49% to Chaos Resistance at Gem levels 9-20 (previously -20 to -24%).
 - Enabled the following existing Footprints Effect microtransactions for use in Path of Exile 2: Apollyon Footprints, Arcane Footprints, Arctic Footprints, Darkshard Footprints, Despair Footprints, Dragon Hunter Footprints, Ebony Footprints, Fire Footprints, Ghostflame Footprints, Gore Footprints, Huntsman Footprints, Ice Footprints, Infernal Footprints, Lightning Footprints, Madcap Footprints, Midnight Pact Footprints, Misery Footprints, Necrotic Footprints, Overseer Footprints, Pure Light Footprints, Radiant Footprints, Scavenger Footprints, Silver Wrangler Footprints, Wild Footprints, Wild Gold Footprints, and Wrangler Footprints.
 0.2.0 | - Despair now causes Cursed enemies to have -20% to Chaos Resistance at Gem level 9 (previously -32%), scaling up to -24% at Gem level 20 (previously -36%).
 - Fixed a bug where some modifiers that affected Delirium Splinters, such as Distilled Despair or the I'm not afraid of you! Notable Atlas Passive, were not working correctly.
 ## Supported By /52
-- Active Type: Spell, Area, Duration, Trappable, Totemable, Mineable, Multicastable, Triggerable, Cascadable, Chaos, AppliesCurse, Unleashable, AreaSpell, UsableWhileMoving
 Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
 Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
 LifetapSupports any Skill, turning its Mana cost into a Life cost. Does not support Skills which reserve Spirit.
@@ -140,7 +149,7 @@ Chaos MasterySupports Chaos skills, granting them an additional level. Does not 
 Spell CascadeSupports Cascadable Spells, causing them to Cascade to either side of the target area, along a randomly chosen axis.
 Cursed GroundSupports Curse Skills. Supported Curse Skills create areas which Curse Enemies so long as they are within them.
 Doedre's UndoingSupports Curse Skills. Supported Skills create an area which Curses Enemies within it, and spawns Witchtoads in that area. Witchtoads leap at enemies that get close, and seek out Cursed enemies with higher aggression. Dark Consequences will be Triggered when they hit enemies with their leap, violently exploding the Witchtoad.
-Burning InscriptionSupports any Skill which creates Runic Inscriptions when Cast, causing those Runic Inscriptions to trigger Burning Inscription when they expire. Burning Inscription is a Spell which creates Ignited Ground based off of your Maximum Mana.
+Burning Inscription
 Potent ExposureSupports Skills which apply Exposure to Enemies, increasing the effect of applied Exposure.
 Considered CastingSupports Spell Skills that Hit Enemies and you cast yourself, boosting Damage at the cost of Cast Speed.
 ExpanseSupports any Skill that you use yourself, granting it significantly higher Area of Effect but causing it to gain a long cooldown. Cannot support Skills which already have a cooldown.

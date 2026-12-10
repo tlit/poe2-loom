@@ -1,0 +1,239 @@
+{
+ "id": "010-farmer",
+ "round": 10,
+ "persona": "farmer",
+ "personaName": "The Juiced Farmer",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "Cold Front: Frenzy-Shrapnel Glacial Lance Pathfinder",
+  "pitch": "A walking Glacial Lance Pathfinder. Its piercing lances leave chilling fragments, and each lance that spends a Frenzy Charge blows its fragments up for 755% Attack Damage. Running Assault cuts the lance's −50% penalty to exactly −30%, so it clears juiced Breach and Delirium packs at walking pace with one button. It brings what the Flame Breath build lacks: a cold, Freeze-and-shatter, Evasion-plus-elemental-mitigation layer, and a charm and flask plan that pays for itself.",
+  "class": "Ranger",
+  "ascendancy": "Pathfinder: Running Assault → Sustainable Practices → Brew Concoction (memory-rank name; grants Shattering Concoction) → Traveller's Wisdom (memory-rank, optional)",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Running Assault",
+    "why": "40% less movement speed penalty from using skills (line 696). Glacial Lance's −50% (line 972) becomes −30%, which passes the bar exactly."
+   },
+   {
+    "order": 2,
+    "node": "Sustainable Practices",
+    "why": "60% of Evasion Rating also gives elemental damage reduction (line 697). With 8,000 Evasion that is 4,800 'armour' against elemental hits."
+   },
+   {
+    "order": 3,
+    "node": "Brew Concoction",
+    "why": "Memory-rank name. It grants Shattering Concoction: 90–281% added effectiveness, 12% crit (lines 698–699), and quality gives 30% increased Exposure Effect (line 701). This is the boss's −30% Cold Exposure (line 547)."
+   },
+   {
+    "order": 4,
+    "node": "Traveller's Wisdom",
+    "why": "Memory-rank, optional. Take the released defensive nodes first (L24). This point goes to whichever flask or charm node the imported 1.0 tree confirms."
+   }
+  ],
+  "engine": "Glacial Lance (cached page: Spear Attack, 60% of base attack speed, 405% at gem 20, 80% Physical→Cold, pierces all, 'can perform skill while moving', −70% penalty, which line 972 makes −50%) throws one piercing lance. It leaves icy fragments for 6 s that Chill within 1.2 m and carry 118–157% more Freeze buildup. If a Frenzy Charge is available, the lance consumes it and the first projectile's fragments explode after 1 s for 314–755% (line 978; 755% at gem 20, 100% Cold, 2.6 m explosion). In maps the Frenzy Charges come from kills. On a boss they come from Combat Frenzy: one charge when you Freeze, no more than once every 6.1–7.3 s (cached page). The primer is the lance's own Freeze buildup, so the L20 condition is supplied by a socketed gem. Shattering Concoction adds Cold Exposure: −30% Cold Resistance in 1.0 (line 547). Line 557 lets a Unique's Freeze be consumed three times, but nothing in this build consumes it. Freeze is the charge clock and the shatter-clear in packs.",
+  "skills": [
+   {
+    "name": "Glacial Lance",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Rapid Attacks II",
+     "Concentrated Area",
+     "Hypothermia"
+    ],
+    "why": "The only map button and boss button 1. Rapid Attacks II gives 20% increased attack speed in 1.0 (line 1278), which takes the lance from 0.9 to 1.08 throws/s. Concentrated Area and Hypothermia are not priced in the floor: their values are unread and Hypothermia's name is memory-rank (L18)."
+   },
+   {
+    "name": "Shattering Concoction",
+    "role": "single-target",
+    "set": 1,
+    "supports": [],
+    "why": "Boss button 2, pressed once per Exposure window. Cold Exposure is −30% (line 547), so it is ×1.30 on every Cold hit. It is paid in flask charges, not Mana (memory)."
+   },
+   {
+    "name": "Combat Frenzy",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Reserves 30 Spirit (cached). Gives 1 Frenzy Charge per Freeze, no more than once every 6.1–7.3 s. That is one 755% shrapnel blast per boss cycle."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Spear: high flat Physical, attack speed, +1 to Level of Projectile Skills; Rune of Liberation in its socket",
+    "why": "Every number scales from the weapon hit (W). Rune of Liberation: +1 Charm Slot when socketed into a weapon (line 1369).",
+    "required": true
+   },
+   {
+    "slot": "offhand",
+    "name": "Rare Buckler: Evasion, Life, resistances",
+    "why": "Evasion feeds Sustainable Practices.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Evasion body: Evasion %, Life, two resistances",
+    "why": "The core of the 8,000 Evasion.",
+    "required": true
+   },
+   {
+    "slot": "belt",
+    "name": "Rare belt with +2 Charm Slots implicit, Life, resistances",
+    "why": "Belt implicits are +1–2 Charm Slots in 1.0 (line 1492). The 6-slot cap (line 549) is reachable with the rune.",
+    "required": true
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Lone-boss recovery, refilled by Pathfinder flask charges (memory) and hits.",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Covers the 31 Mana/s deficit (see risks).",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm",
+    "why": "Freeze answer (memory-rank wording: used when Frozen).",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Staunching Charm",
+    "why": "Bleed answer (memory-rank).",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Dousing Charm",
+    "why": "Ignite answer (memory-rank).",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "increased Cold Damage / increased Projectile Damage",
+    "why": "The floor assumes +150% increased in total, added in one pool.",
+    "nodes": []
+   },
+   {
+    "keyword": "Frenzy Charge on kill / maximum Frenzy Charges",
+    "why": "More shrapnel blasts in maps.",
+    "nodes": []
+   },
+   {
+    "keyword": "Evasion Rating / Life",
+    "why": "Feeds Sustainable Practices; 4,200 Life target.",
+    "nodes": []
+   },
+   {
+    "keyword": "Leech Mana / Leech Life from Attack Damage",
+    "why": "Lone-boss recovery that works on hits.",
+    "nodes": []
+   },
+   {
+    "keyword": "Charm Effect / Charm Charges",
+    "why": "Ailment coverage.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "POOL: about 4,200 Life (rare gear, memory-rank estimate), no ES.",
+   "PHYSICAL: Evasion 8,000, roughly 45–50% evade chance against bosses (memory). No Armour. Largest raw Physical hit survived = 4,200 (pool ÷ 1.0). This is the weak side: dodge-roll slams. Lance throws are about 0.93 s each, so a roll costs about 1 throw, or 4.05W.",
+   "ELEMENTAL: 75% resistances, plus Sustainable Practices 60% × 8,000 = 4,800 elemental 'armour' (line 697). Largest raw Elemental hit survived is about 18,600: 25% after resistances = 4,650, minus about 9.5% from 4,800 ÷ (4,800 + 10 × 4,650), which lands near 4,200.",
+   "RECOVERY ON A LONE BOSS (no kills): Life Leech from attack hits, about 3% of 2,950 DPS ≈ 90 Life/s, plus about 1.5% regen ≈ 63 Life/s, so about 150 Life/s. Add the Life Flask on top (memory-rank values).",
+   "AILMENTS: Freeze → Thawing Charm. Bleed → Staunching Charm. Ignite → Dousing Charm. Chill and Shock are left to the 75% resistances. There are 5 charm slots in total (base plus belt +2, line 1492, plus Rune of Liberation +1, line 1369; cap 6, line 549).",
+   "CROWD CONTROL AS DEFENCE: fragments Chill within 1.2 m for 6 s and Freeze packs, so juiced rares are slowed before they reach you."
+  ],
+  "progression": {
+   "levelling": "Use any Spear Attack until gem level 7 unlocks Glacial Lance (cached: level 22 requirement). The Freeze primer is the lance itself from its first throw, so no stand-in is needed. Before Combat Frenzy, use Frenzy Charges from kills.",
+   "earlyMaps": "Pathfinder points 1–2: Running Assault for the −30% movement, then Sustainable Practices. All gear is rare, uniques none. Add Combat Frenzy at 30 Spirit.",
+   "endgame": "Brew Concoction for Exposure. Push the spear's W from 180 to 300, add Frenzy Charge generation and a 5th charm slot. Juice: Breach and Delirium, where pierce plus chilling fragments lock dense packs."
+  },
+  "playstyle": "Maps: hold Glacial Lance and keep walking. Lances pierce the screen, the fragments chill everything behind them, and charged throws shatter whole packs a second later. Boss: tap Shattering Concoction, then hold Glacial Lance while circling. When the Frenzy Charge pip appears by the buff bar (memory: a small orange charge icon), the next throw sets the shrapnel. ONE TIMELINE, 6.1 s cycle: 0–0.8 s Concoction (cast time memory-rank), 0.8–6.1 s Lance at 1.08 throws/s = 5.72 throws × 4.05W = 23.2W. The charged throw's explosion lands 1 s later: +7.55W, capped at 1 hit per boss because the fragment count is unread. Total 30.7W ÷ 6.1 s = 5.04W per second. At W = 180, ×2.5 (+150% increased) × 1.30 Exposure ≈ 2,950 boss DPS. At W = 300 it is about 4,910. Upside, outside the floor: if all fragments hit, Hypothermia and Concentrated Area. MANA: Lance costs 55 at gem 20 × 1.08 = 59.4 Mana/s. A 700 pool regenerates about 28/s, a deficit of 31.4/s. Tree Mana Leech plus the Mana Flask cover it; with neither, the pool lasts about 22 s.",
+  "budget": "low",
+  "difficulty": 2,
+  "risks": [
+   "The −30% pass needs both line 972 (Glacial Lance −50%) and line 696 (Running Assault 40% less). Both are released. Without Running Assault it is −50% and fails.",
+   "Shattering Concoction's movement penalty and cast time are unread. If it roots, its 0.8 s per 6.1 s is the only stand-still. Fallback: drop it and lose ×1.30, giving about 2,270 DPS at W = 180.",
+   "Combat Frenzy's 6.1–7.3 s gate makes the boss blast rare. If 6.1 is the low-level end, the cycle is 7.3 s and the floor falls to about 4.2W/s.",
+   "The Pathfinder notable names after Running Assault and Sustainable Practices are memory-rank until the 1.0 tree is imported.",
+   "Physical hits above 4,200 one-shot it; there is no Armour layer."
+  ],
+  "evidence": [
+   {
+    "claim": "Glacial Lance and other spear skills have a 50% movement penalty (was 70%)",
+    "source": "Version_1.0.0.txt line 972",
+    "rank": "released"
+   },
+   {
+    "claim": "Running Assault gives 40% less movement penalty (was 30%)",
+    "source": "Version_1.0.0.txt line 696 (Pathfinder section)",
+    "rank": "released"
+   },
+   {
+    "claim": "Glacial Lance explosion 314–755% at gem 7–20; lance 405% at 60% attack speed, pierce, Frenzy-charged fragments explode after 1 s, Mana cost 55",
+    "source": "line 978 + cached poe2db Glacial Lance page",
+    "rank": "released"
+   },
+   {
+    "claim": "Sustainable Practices: 60% of Evasion as elemental damage reduction; Shattering Concoction 90–281%, quality gives Exposure effect",
+    "source": "lines 697–701",
+    "rank": "released"
+   },
+   {
+    "claim": "Exposure is −30% in 1.0",
+    "source": "line 547",
+    "rank": "released"
+   },
+   {
+    "claim": "Combat Frenzy: 30 Spirit, Frenzy on Freeze, once every 6.1–7.3 s",
+    "source": "cached poe2db Combat Frenzy page, unmentioned in notes",
+    "rank": "released"
+   },
+   {
+    "claim": "Charm slots: cap 6, belts +1–2, Rune of Liberation +1 in a weapon",
+    "source": "lines 549, 1492, 1369",
+    "rank": "released"
+   },
+   {
+    "claim": "Against the Darkness +6–8 Spirit per notable in radius; Brass Dome −10 to −5% max res; Midnight Braid +10–15% all res; Revered Resin 0.3–0.5 Life Flask charges/s",
+    "source": "lines 1473, 496, 445, 463 + cached Revered Resin page",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L3: one 6.1 s timeline with setup (Concoction) and firing seconds; the explosion is placed 1 s after the charged throw.",
+   "L23: movement judged from the cached 'can perform skill while moving' flag, with line 972 (spears) × line 696.",
+   "L20: the Combat Frenzy condition (Freeze) comes from Glacial Lance's own Freeze buildup.",
+   "L18 and L26: the floor uses read gem numbers only, shown as 5.04W/s and in DPS at W = 180 and W = 300.",
+   "L13: Mana budget numbered, and how long the pool lasts.",
+   "L24: defence ledger with the largest Physical and Elemental hit survived, and recovery that needs no kills.",
+   "L10: Rapid Attacks II's 20% is 'increased' and enters the attack-speed pool once.",
+   "L16: the Dousing Charm takeaway uses a different event from the Ruby Charm.",
+   "L2: patch-note checks for Rapid Attacks II and Concoction were done; Hypothermia has no line and its name is memory-rank, so it is unpriced.",
+   "L25: the build itself is a standalone kit (the round's theme), so the Flame Breath engine is served through the takeaways instead."
+  ],
+  "playerBar": {
+   "onTheMove": "Glacial Lance is −50% (line 972) × 0.6 from Running Assault (line 696) = −30%. Every boss throw is made while walking.",
+   "buttons": [
+    "Glacial Lance",
+    "Shattering Concoction"
+   ],
+   "newToPlayer": "Cold Freeze and shatter instead of Fire Ignite, Frenzy-Charge-timed detonations instead of curse pops, and Evasion turned into elemental mitigation (Sustainable Practices) instead of Ward and Remnants."
+  },
+  "inCharacter": "One button, −30% and the screen shatters. That is three to four juiced maps an hour more than anything that stands still. It won't top a DPS chart, but nobody farming Breach needs it to."
+ },
+ "run": {
+  "secs": 215,
+  "lookups": 15,
+  "cost": 1.1695623,
+  "agent": "claude"
+ }
+}

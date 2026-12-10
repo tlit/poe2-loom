@@ -1,29 +1,13 @@
 {
  "lessons": [
   {
-   "id": "L1",
-   "text": "Socket each support gem on only one skill, and give every skill its own support set; if you are unsure whether a duplicate is allowed, assume it is not and name a substitute.",
-   "why": "Brutality I/II, Heft, Concentrated Area, Minion Mastery and Magnified Area were each listed on two or three skills, and critics in every build flagged these sockets as empty in practice. Only the guide-writer respected the rule, and even that build then listed Brutality I twice.",
-   "scope": "all",
-   "weight": 1,
-   "since": 1,
-   "lastSeen": 1,
-   "evidence": [
-    "001-bosser",
-    "001-diablo",
-    "001-returner",
-    "001-survivalist",
-    "001-guide-writer"
-   ]
-  },
-  {
    "id": "L2",
-   "text": "Before socketing any gem, search the cached 1.0 patch notes for its name to catch removals, conversions and changed values: Fire Penetration is gone and became Elemental Penetration (line 1209), and Controlled Destruction is 30% (line 1172). Price at the 1.0 value, never at the pre-1.0 page.",
-   "why": "Every critic fact-checked the Guide Writer's Fire Penetration on Living Bomb as wrong, and its Controlled Destruction at 25% as a citation slip on a searchable line.",
+   "text": "Before socketing any gem, search the cached 1.0 patch notes for its name to catch removals, conversions and changed values: Fire, Cold and Lightning Penetration are gone and became Elemental Penetration (lines 1209, 1168, 1240), and Controlled Destruction is 30% (line 1172). Price at the 1.0 value, and check a support's 'Skill Gems' list as well as its tag rule before choosing a host.",
+   "why": "Trigger Architect socketed Lightning and Cold Penetration, which no longer exist. Pinnacle Racer built on Fan The Flames II supporting Twister, but its cached gem list shows only Wind Blast and Wing Blast, and critics split on whether the tag rule allows it.",
    "scope": "all",
-   "weight": 4,
+   "weight": 5,
    "since": 1,
-   "lastSeen": 6,
+   "lastSeen": 8,
    "evidence": [
     "001-diablo",
     "001-alchemist",
@@ -36,17 +20,19 @@
     "003-returner",
     "003-guide-writer",
     "003-diablo",
-    "006-guide-writer"
+    "006-guide-writer",
+    "008-trigger-architect",
+    "008-pinnacle-racer"
    ]
   },
   {
    "id": "L3",
-   "text": "Build boss DPS on one timeline: give each skill only the seconds it actually occupies, and never add two full-time rates together. Write the charge bank out step by step, so that each charge grant lands while there is room under the maximum; a grant that arrives while charges are still held is lost above the cap. Cap event counts by what the mechanic allows. Price resource-scaled multipliers at the level you hover at, and count pack-only effects as clear.",
-   "why": "The attack savant again counted 6 Frenzy blasts from Disengage plus Sniper's Mark on a 3-charge maximum, with the Mark popping while 2 charges were held. Five critics recounted it to 4 blasts, about 7.5–8.5k. The pinnacle racer showed the correct method (3.96 charges, rounded to 4, no overflow).",
+   "text": "Every build must state its boss floor as damage per second on one timeline. Each pressed or channelled skill gets only its own seconds; every cooldown is placed from the moment the page says it starts, with every fuse, Detonation Time, reload and weapon swap; every per-target cap is applied; and effects that orbit or centre on you count only while the boss is within their radius. A module that skips the sheet still gives the damage of one trigger times its rate.",
+   "why": "Builds that dropped the floor on purpose (survivalist, trigger-architect) were asked by most critics what each extra Cast on Charm Use is worth. The defence auditor's weapon swaps were never put on its timeline.",
    "scope": "all",
-   "weight": 5,
+   "weight": 8,
    "since": 1,
-   "lastSeen": 5,
+   "lastSeen": 10,
    "evidence": [
     "001-alchemist",
     "001-bosser",
@@ -68,21 +54,34 @@
     "004-bosser",
     "004-survivalist",
     "005-attack-savant",
-    "005-pinnacle-racer"
+    "005-pinnacle-racer",
+    "008-pinnacle-racer",
+    "008-trigger-architect",
+    "008-crit-engineer",
+    "009-ailment-scholar",
+    "009-attack-savant",
+    "010-survivalist",
+    "010-trigger-architect",
+    "010-defence-auditor"
    ]
   },
   {
    "id": "L4",
-   "text": "Check every support's downside against the build's payoff damage type, and never keep a support that halves the mechanic the build is sold on.",
-   "why": "Brutality II's 50% less Elemental halved the Brute's Cold Roar, the returner build's signature, and all seven critics called it out. Brutality I on Spiral Volley undercut the build's own added-lightning gear. Elemental Focus traded away Comet's Freeze, which was a defence.",
+   "text": "Before socketing a support, read its host rule ('Supports any Spell that Hits' does not fit an Attack) and its whole text against every mechanic the skill feeds. A support that says it 'cannot inflict' an ailment (Elemental Discharge, Elemental Focus, Elemental Conflux) switches off the Ignite, Shock or Freeze the build sells, so list it under the host it actually fits.",
+   "why": "Trigger-architect socketed Elemental Discharge, a Spell-only support that forbids Freeze, Shock and Ignite, on Flame Breath, which is an Attack. Several builds left Discharge's real host unnamed.",
    "scope": "all",
-   "weight": 1,
+   "weight": 3,
    "since": 1,
-   "lastSeen": 1,
+   "lastSeen": 10,
    "evidence": [
     "001-returner",
     "001-farmer",
-    "001-fresh"
+    "001-fresh",
+    "008-crit-engineer",
+    "008-trigger-architect",
+    "010-trigger-architect",
+    "010-crit-engineer",
+    "010-survivalist"
    ]
   },
   {
@@ -125,12 +124,12 @@
   },
   {
    "id": "L6",
-   "text": "If a skill pays off on a state another skill sets up, name the primer for every stage. If the real primer arrives late, give a stand-in for levelling (for example self-casting a Freeze spell for a Freeze-consumer) rather than admitting a gap, and never label the payoff skill as clear.",
-   "why": "The diablo build, the survivalist and the guide-writer were praised for priming from Act 1. The returner admitted 60 levels with no Roar primer, and the guide-writer critic pointed out that Shattering Roar also consumes Freeze on enemies, so a self-cast cold spell closes the gap.",
+   "text": "A payoff that needs an ailment or state on the target (Stormfire needs Shock) is off by default until a socketed or ascendancy source supplies it. Give that source's chance per second as 1 − (1 − c)^hits with c stated, and keep the old socket until a day-one uptime test passes.",
+   "why": "Most critics marked down the crit-engineer for putting Stormfire in place of Steadfast II with no Shock source. Even with the trigger-architect's Shock support, critics asked for a stated c.",
    "scope": "all",
-   "weight": 2,
+   "weight": 3,
    "since": 1,
-   "lastSeen": 2,
+   "lastSeen": 11,
    "evidence": [
     "001-diablo",
     "001-bosser",
@@ -138,7 +137,9 @@
     "001-guide-writer",
     "002-returner",
     "002-diablo",
-    "002-guide-writer"
+    "002-guide-writer",
+    "011-crit-engineer",
+    "011-trigger-architect"
    ]
   },
   {
@@ -188,12 +189,12 @@
   },
   {
    "id": "L9",
-   "text": "Every socket and required item must earn something the floor counts. Replace any support or gear chain that only feeds a loop the floor prices at zero (Ignite II driving an untested curse, Rapid Casting III saving 0.2 s per cycle) with a priced multiplier such as Uhtred's Rite on Bloom-fed flasks. Never buy two answers to one problem (Elemental Penetration plus a Fire Resistance curse) unless you show that they stack.",
-   "why": "All four critics told the Defence Auditor to swap Ignite II for a real ×1.2 and to choose between penetration and the curse. The Guide Writer's Rapid Casting III and the Alchemist's three range supports were called near-worthless sockets.",
+   "text": "Every socket, Spirit reservation and required item must earn something the floor counts. Drop duration when a skill's limit or a short gap already binds before its duration does (Prolonged Duration I on a wall recast every cycle), drop supports whose value is unread, and drop buffs or minions worth zero on a boss. Fill the slot with a priced multiplier or the missing primer.",
+   "why": "Prolonged Duration I against a 2 s gap, Raging Spirits for 30 Spirit with unread damage, and Hypothermia and Concentrated Area left unpriced were all called dead sockets.",
    "scope": "all",
-   "weight": 4,
+   "weight": 6,
    "since": 2,
-   "lastSeen": 6,
+   "lastSeen": 10,
    "evidence": [
     "002-diablo",
     "002-guide-writer",
@@ -207,17 +208,24 @@
     "005-crit-engineer",
     "006-defence-auditor",
     "006-guide-writer",
-    "006-resource-alchemist"
+    "006-resource-alchemist",
+    "009-bosser",
+    "009-defence-auditor",
+    "009-resource-alchemist",
+    "009-ailment-scholar",
+    "009-attack-savant",
+    "010-minion-conductor",
+    "010-farmer"
    ]
   },
   {
    "id": "L10",
-   "text": "Recheck the sheet's arithmetic before submitting: sum the cycle from its own parts, make every label match the multiplier beside it ('generic only' must not include Spell), and apply type-limited multipliers such as Elemental Focus only to the matching damage share.",
-   "why": "The Trigger Architect found the Guide Writer's cycle sums to 6.56 s, not 6.70 s, and that Elemental Focus was applied to Chaos. Two critics found the Alchemist's 'generic only ×2.1' included 90% Spell. The Crit Engineer found the Guide Writer's ×0.85 implied a boss resistance stated nowhere.",
+   "text": "Apply type-limited multipliers only to the share they touch: Fire-only increases do not scale gained Lightning, and Stormfire touches only the Ignite. When a module raises one layer and taxes another (×1.5 on breath Hits against ×0.8 on Remnants), state each layer's share of total boss damage and give the net multiplier.",
+   "why": "The Pinnacle Bosser, Pinnacle Racer and Attack Savant all pointed out that the Empower multiplies the one term that is not the player's damage while the Remnant tax hits the terms that are. The trigger-architect spread Stormfire × Shock across the whole engine.",
    "scope": "all",
-   "weight": 4,
+   "weight": 6,
    "since": 2,
-   "lastSeen": 6,
+   "lastSeen": 11,
    "evidence": [
     "002-guide-writer",
     "002-alchemist",
@@ -231,24 +239,34 @@
     "004-alchemist",
     "004-farmer",
     "006-guide-writer",
-    "006-resource-alchemist"
+    "006-resource-alchemist",
+    "008-resource-alchemist",
+    "008-attack-savant",
+    "011-crit-engineer",
+    "011-trigger-architect"
    ]
   },
   {
    "id": "L11",
-   "text": "Leave no draft fragments: never list a skill you tell the reader to drop. Put 'what you press' before 'why the maths works'. Make every day-one test one whose result could change the plan, never one that checks a known zero. Give a clean fallback with its expected loss.",
-   "why": "Farmer listed Herald of Ice and then told the reader to drop it, which confused four critics. Alchemist spent a test slot proving Elemental Penetration does nothing on a Physical build. Bosser buried the button plan under a multiplier chain, and newcomers said they skipped it.",
+   "text": "Leave no draft fragments: list each gem once in the socket layout as the game shows it (meta gem → socketed spell → its support), never list a skill that is 'not pressed, test only' (put the test under risks), say whether reloading or loading a bank is a key press, and put 'what you press' first with a clean fallback and its expected loss.",
+   "why": "Six critics flagged the Bosser's Lightning Spear 'test gem'. Newcomers were confused by Living Bomb listed apart from Cast on Critical and asked whether Stormblast's reload counts as a button.",
    "scope": "all",
-   "weight": 2,
+   "weight": 4,
    "since": 2,
-   "lastSeen": 3,
+   "lastSeen": 9,
    "evidence": [
     "002-bosser",
     "002-returner",
     "002-alchemist",
     "003-farmer",
     "003-alchemist",
-    "003-bosser"
+    "003-bosser",
+    "008-attack-savant",
+    "008-pinnacle-racer",
+    "008-crit-engineer",
+    "009-bosser",
+    "009-resource-alchemist",
+    "009-guide-writer"
    ]
   },
   {
@@ -291,16 +309,19 @@
   },
   {
    "id": "L14",
-   "text": "When a skill consumes a debuff or state, count the bonus only on hits that land before the consumption. If a pickup or positioning rule protects the state, reconcile it with any stack count that needs those same pickups, and cost the time spent walking to safe ones.",
-   "why": "The scholar's consumption rule ('leave boss-side Remnants') was praised, but four critics noted it pulls against farming 4–6 Purple stacks from Flames that appear within 8.5 m. The ×0.93 assumes perfect discipline and the walking is uncosted.",
+   "text": "Consuming a state destroys whatever it had left: detonating a gas cloud forfeits its cloud damage, and Discharge consuming an Ignite cuts the Ignite's damage over time short. Price both branches, and when two skills consume the same state, give the share each one takes and the order that decides it.",
+   "why": "The defence-auditor counted the 735% blast but not the 779% cloud it destroys. The minion-conductor booked a full 4 s Ignite that Discharge eats. In the survivalist's build, Snap and Discharge compete for the same Ignite.",
    "scope": "all",
-   "weight": 2,
+   "weight": 3,
    "since": 4,
-   "lastSeen": 5,
+   "lastSeen": 11,
    "evidence": [
     "004-guide-writer",
     "005-ailment-scholar",
-    "005-trigger-architect"
+    "005-trigger-architect",
+    "011-defence-auditor",
+    "011-minion-conductor",
+    "011-survivalist"
    ]
   },
   {
@@ -320,12 +341,12 @@
   },
   {
    "id": "L16",
-   "text": "When charm charges limit a trigger, a second charm that fires on the same event adds overflow, not casts per minute. Only a charm on a different event adds rate. Price the event rate with Bloom charges split across every charm and at the pickup rate the character really achieves (about 60% while channelling at −70% speed), unless a page says otherwise.",
-   "why": "The Trigger Architect showed that two Rubies on one Fireflower hit spend 40 charges per curse either way. Critics found the Bloom split unread and assumed full collection by a rooted channeller, which cut curse uptime from 81% to about 40–55%.",
+   "text": "When charm charges limit a trigger, count charges as well as events. A second event adds Cast on Charm Use fires only when it spends a charm whose charges the existing loop is not already using: a random or extra pick that lands on a Ruby takes Fireflower's charges. Give charges gained per second against charges spent per second for each charm.",
+   "why": "Most critics noted that Legacy of Elevore's random charm draws from the same 40-charge Ruby pool, so the claimed 0.18 extra uses per second is partly overflow.",
    "scope": "all",
-   "weight": 2,
+   "weight": 3,
    "since": 5,
-   "lastSeen": 6,
+   "lastSeen": 10,
    "evidence": [
     "005-pinnacle-racer",
     "005-crit-engineer",
@@ -334,7 +355,8 @@
     "005-ailment-scholar",
     "006-defence-auditor",
     "006-resource-alchemist",
-    "006-ailment-scholar"
+    "006-ailment-scholar",
+    "010-survivalist"
    ]
   },
   {
@@ -356,61 +378,289 @@
   },
   {
    "id": "L18",
-   "text": "Build the floor only from read data: leave pre-1.0 tree notables, charm triggers from memory, speculative additive stacking of Remnant effect, and the optimistic reading of an ambiguous line (×8.5 against ×7.75 stages) out of it. Put each one in a test-gated upside line with the floor shown without it.",
-   "why": "Critics flagged the Alchemist's Life ledger resting on Vigorous Remnants and Arcane Remnants from the 0.5 tree (−29/s without them). They also flagged the Scholar's Amethyst Charm trigger from memory carrying the 85–100% curse uptime, the ×8.5 stage reading going unchallenged, and the Auditor's 15.5% Purple stack (3.9k floor without it).",
+   "text": "Build the floor only from read data: speculative multipliers (a second arrow landing ×1.5, Attack increases scaling a pool-based value such as Mana Flare's), pre-1.0 tree notables, memory-rank ascendancy nodes and assumed ailment uptimes go in a test-gated upside line, with the floor shown without them.",
+   "why": "Endless Munitions ×1.5, Mana Flare ×3, and a 60% Ignite uptime sat inside floors while their own builds labelled them speculative or untested. Critics asked for each to be moved out.",
    "scope": "all",
-   "weight": 2,
+   "weight": 3,
    "since": 5,
-   "lastSeen": 6,
+   "lastSeen": 8,
    "evidence": [
     "005-ailment-scholar",
     "005-pinnacle-racer",
     "005-defence-auditor",
     "006-resource-alchemist",
     "006-ailment-scholar",
-    "006-defence-auditor"
+    "006-defence-auditor",
+    "008-crit-engineer",
+    "008-resource-alchemist",
+    "008-alchemist"
    ]
   },
   {
    "id": "L19",
-   "text": "For every converter you take (a Chaos-into-Ignite option, a damage-type shift), name the source that feeds it and count that source's share. For every notable you take, count everything it gives, including side benefits such as extra damage as Chaos, or drop it.",
-   "why": "The pinnacle racer and the attack savant took Unravelling's Chaos-into-Ignite option without Choice of Power, so their Purple Chaos was never guaranteed. The crit engineer and the defence auditor took Choice of Power and left its roughly 6 Purple stacks (about +60% extra Chaos) off the sheet, then called Unravelling dead for lack of Chaos.",
+   "text": "Name the exact Unravelling option by its line: line 759's 'previous benefits' is a different option from line 761's Chaos into Flammability and Ignite Magnitudes. Show the whole ascendancy path in order with a point count, so no node the build relies on drops out silently.",
+   "why": "Three critics fact-checked the crit-engineer's 'option that carries the old benefits' label as wrong. Its path and the farmer's dropped nodes that Choice of Power relies on.",
    "scope": "all",
-   "weight": 1,
+   "weight": 3,
    "since": 5,
-   "lastSeen": 5,
+   "lastSeen": 11,
    "evidence": [
     "005-pinnacle-racer",
     "005-attack-savant",
     "005-crit-engineer",
-    "005-defence-auditor"
+    "005-defence-auditor",
+    "010-crit-engineer",
+    "010-trigger-architect",
+    "010-survivalist",
+    "011-crit-engineer",
+    "011-farmer"
    ]
   },
   {
    "id": "L20",
-   "text": "If the loop starts with an ailment on a boss, show the ailment chance against a pinnacle's threshold, or make it the first day-one test, before pricing any trigger that depends on it.",
-   "why": "The auditor's '5 Ignites a second' from 785-damage bolts, the racer's Ignite from a small Chaos share and the conductor's '2 ignites/s' were all asserted. Every Ruby, curse and Living Bomb in those loops depends on them.",
+   "text": "Check that a trigger's condition can happen on this chassis: Deflect needs Deflection Rating the build actually has, and an item socket on a unique (an augment socket on The Hollow Mask) must be read before the module can be the headline. Self-damage can count as a Hit: Fireflower's 'Take 100 Fire Damage' fires Ruby Charms ('Fire damage from a Hit') in play. If a condition is unread, book the module at zero and put the gate first in the pitch.",
+   "why": "Corrected 2026-12-10: the old text said 'Take X Damage' is never a Hit, but the player has seen Fireflower's self-damage fire Ruby Charms in play. The survivalist's Deflect module had no Evasion on The Brass Dome, a long-shot self-hit branch, and an unverified augment socket. Every critic named at least one of the three.",
    "scope": "all",
-   "weight": 1,
+   "weight": 4,
    "since": 5,
-   "lastSeen": 5,
+   "lastSeen": 11,
    "evidence": [
     "005-defence-auditor",
     "005-pinnacle-racer",
-    "005-minion-conductor"
+    "005-minion-conductor",
+    "009-attack-savant",
+    "009-bosser",
+    "009-resource-alchemist",
+    "010-crit-engineer",
+    "010-trigger-architect",
+    "010-farmer",
+    "011-survivalist"
+   ]
+  },
+  {
+   "id": "L21",
+   "text": "Read every patch-note line under its section heading before you price it: lines in an ascendancy's list (for example Gemling Legionnaire's Advanced Thaumaturgy quality list, lines 613–692, which holds the Ice Shot 20% movement line 655 and the Wind Blast Armour-break line 691) apply only to that ascendancy, and a 'previously X' line describes one stat changing, never a second stat to add on top.",
+   "why": "Pinnacle Racer and Resource Alchemist showed that lines 655 and 691 are Gemling-only. That collapsed the Attack Savant's Armour-break fuse to about 38 Armour per swing and failed the Crit Engineer on movement. Three other critics separately showed that Ice Shot's 20% and 40% were one stat counted twice.",
+   "scope": "all",
+   "weight": 1,
+   "since": 8,
+   "lastSeen": 8,
+   "evidence": [
+    "008-attack-savant",
+    "008-crit-engineer"
+   ]
+  },
+  {
+   "id": "L22",
+   "text": "Before calling any number 'unread', search the whole cached page of every gem you socket for its damage columns, cost, fuse or Detonation Time, per-target limits, 'more per additional X' lines, secondary hits and 'consumes a charge if possible'. Put each into the sheet, and when two skills both consume the same charge, write the press order that decides which one gets it.",
+   "why": "Fact-checks marked 'wrong': Explosive Spear's 489% explosion and 2.5 s fuse were on its page, as were Stormblast's 63 Mana, Lightning Spear's 46 Mana, Blade Vortex's 100% more per additional Impale and Lightning Spear's 234% secondary bolts. Both spears consume the Frenzy Charge.",
+   "scope": "all",
+   "weight": 2,
+   "since": 8,
+   "lastSeen": 9,
+   "evidence": [
+    "008-attack-savant",
+    "008-pinnacle-racer",
+    "008-crit-engineer",
+    "008-trigger-architect",
+    "008-resource-alchemist",
+    "009-attack-savant",
+    "009-guide-writer",
+    "009-resource-alchemist",
+    "009-ailment-scholar",
+    "009-bosser"
+   ]
+  },
+  {
+   "id": "L23",
+   "text": "Judge the movement bar from the pressed skill's own cached tags and stats: UsableWhileMoving or 'can perform skill while moving' means it moves (a channel can: Flame Breath and Incinerate both channel on the move), and AttackInPlace, or a page with neither, means it roots. Price the movement penalty from the page and the 1.0 notes (Flame Breath 30%); a penalty is only cut by a released line that names that skill or its class (line 972 covers spears, not crossbows or grenades). If the pass needs notables from a tree that has not been imported, give the penalty without them and the fallback.",
+   "why": "Corrected 2026-12-10: the old text said any Channelling tag roots, but Flame Breath and Incinerate carry both Channelling and UsableWhileMoving. Fact-checks marked 'wrong': Blade Vortex is Channelling or AttackInPlace with no can-move flag, so both of the Ailment Scholar's buttons root. Critics also rejected the Defence Auditor's 'conditional pass' at −70% with no reducer, and the Guide Writer's pass relied on 0.5-tree notables.",
+   "scope": "all",
+   "weight": 2,
+   "since": 8,
+   "lastSeen": 9,
+   "evidence": [
+    "008-trigger-architect",
+    "008-attack-savant",
+    "008-crit-engineer",
+    "009-ailment-scholar",
+    "009-defence-auditor",
+    "009-guide-writer"
+   ]
+  },
+  {
+   "id": "L24",
+   "text": "State resistances at the caps the gear actually allows (The Brass Dome's −10 to −5% gives 65–70%, not 75%), count the mitigation already on worn items (The Hollow Mask's 15% additional Physical Damage Reduction, The Brass Dome's Armour), and give the largest Physical hit survived as one number.",
+   "why": "The farmer and the minion-conductor quoted 75% under the Dome. Defence critics pointed out that the Hollow Mask's PDR went uncounted, which left the Physical column at about 5,100–5,300 in every build.",
+   "scope": "all",
+   "weight": 3,
+   "since": 8,
+   "lastSeen": 11,
+   "evidence": [
+    "008-alchemist",
+    "008-attack-savant",
+    "008-resource-alchemist",
+    "008-crit-engineer",
+    "008-pinnacle-racer",
+    "009-bosser",
+    "009-attack-savant",
+    "009-guide-writer",
+    "009-resource-alchemist",
+    "009-ailment-scholar",
+    "011-farmer",
+    "011-minion-conductor",
+    "011-crit-engineer",
+    "011-trigger-architect"
+   ]
+  },
+  {
+   "id": "L25",
+   "text": "Take the player's socket layout and hosts from their board, never as stand-ins: Knockback stays on Flame Breath for the Empire's Grasp pull, and Elemental Discharge stays on Explosive Transmutation. When a new support takes a socket, name the gem it replaces and what that gem was worth.",
+   "why": "The farmer dropped Knockback, which removes the pull the pitch depends on. The trigger-architect wrote 'stand-ins, keep theirs' and put Discharge on the wrong host, which left newcomers unable to say what goes in each socket.",
+   "scope": "all",
+   "weight": 3,
+   "since": 9,
+   "lastSeen": 11,
+   "evidence": [
+    "009-ailment-scholar",
+    "009-attack-savant",
+    "009-bosser",
+    "009-defence-auditor",
+    "009-guide-writer",
+    "009-resource-alchemist",
+    "010-farmer",
+    "010-defence-auditor",
+    "010-survivalist",
+    "011-farmer",
+    "011-trigger-architect"
+   ]
+  },
+  {
+   "id": "L26",
+   "text": "Give the floor both as a percentage of weapon hit per second and in DPS at a stated weapon average. If your weapon average differs from other builds in the round, restate the floor at theirs too, so builds are compared on their engines and not on weapon optimism.",
+   "why": "Several critics noted that the Bosser's 300-average spear against the Savant's 180 and the Guide Writer's 160 made the floors incomparable: about 2,860 against 4,760 for the same sheet, and about 7,700 for the Guide Writer once normalised.",
+   "scope": "all",
+   "weight": 1,
+   "since": 9,
+   "lastSeen": 9,
+   "evidence": [
+    "009-bosser",
+    "009-attack-savant",
+    "009-guide-writer"
+   ]
+  },
+  {
+   "id": "L27",
+   "text": "Before building any cycle, read the skill's cooldown timing from its own page: hidden stats such as 'do not go on cooldown on finishing channel', 'can be queued on cooldown' and the version-history rows. A cooldown that starts when the channel begins gives a cycle of max(cooldown, channel), not channel + cooldown. Read 'previously X' as the old value, so a shorter cooldown never becomes a new gap.",
+   "why": "Every critic marked the 9/15 against 14/20 uptime (crit-engineer), the 6 s bridge gap (minion-conductor) and the 10 s cloud cycle (defence-auditor) wrong. Flame Breath's 0.4.0c row says the cooldown starts on beginning channelling, and line 957 says 'previously 10 seconds'.",
+   "scope": "all",
+   "weight": 1,
+   "since": 10,
+   "lastSeen": 10,
+   "evidence": [
+    "010-crit-engineer",
+    "010-minion-conductor",
+    "010-defence-auditor",
+    "010-trigger-architect"
+   ]
+  },
+  {
+   "id": "L28",
+   "text": "For a reworked unique, its 1.0 stats are the old page with the rework block's changes applied: the block lists what is added, changed or removed ('No longer has …'), and any line it does not mention stays (Tidebreaker keeps its other mods; Windscream keeps 'Curses have no Activation Delay' beside Whispers of Doom). When the block says existing items are not affected, the build needs a new 1.0 copy.",
+   "why": "Corrected 2026-12-10: the old text said unlisted lines are gone, which contradicts the notes (Umbilicus Immortalis lists its removals as 'No longer has') and the rule that anything the notes do not mention is unchanged. Survivalist's recovery ledger leaned on Briskwrap's 40–60% Flask Life Recovery, which the line 213 rework does not have. Powertread's +1 maximum Power Charges was read from the pre-rework page despite line 295.",
+   "scope": "all",
+   "weight": 1,
+   "since": 10,
+   "lastSeen": 10,
+   "evidence": [
+    "010-survivalist",
+    "010-crit-engineer"
+   ]
+  },
+  {
+   "id": "L29",
+   "text": "When a module displaces any of the player's pieces, price the loss through every consumer that reads it, never as about 0. Line 761's Chaos into Ignite Magnitude feeds the Ignite's own damage and Elemental Discharge's consume. Keep the player's piece as the default, with a day-one A/B and a pass mark on boss kill time.",
+   "why": "Every critic fact-checked the farmer's claim that 'Ignite Magnitude scales nothing counted' as wrong. Critics also flagged the survivalist for moving Elemental Discharge off Explosive Transmutation without pricing the move.",
+   "scope": "all",
+   "weight": 2,
+   "since": 10,
+   "lastSeen": 11,
+   "evidence": [
+    "010-survivalist",
+    "010-trigger-architect",
+    "010-crit-engineer",
+    "011-farmer",
+    "011-survivalist"
+   ]
+  },
+  {
+   "id": "L30",
+   "text": "Copy each pressed skill's Cost line exactly: in '(88—157) Mana 6 Rage per second' the Mana is paid per use and only the Rage per second, so the main skill's Mana per use goes into the Mana ledger (157 per 6 s is about 26 Mana/s), and a longer channel costs no extra Mana.",
+   "why": "The defence-auditor said 'Flame Breath costs Rage, not Mana', and the crit-engineer charged 157 Mana per second. Seven critics fact-checked one or the other as wrong. The defence-auditor's deficit grew from 7/s to about 33/s.",
+   "scope": "all",
+   "weight": 1,
+   "since": 11,
+   "lastSeen": 11,
+   "evidence": [
+    "011-defence-auditor",
+    "011-crit-engineer"
+   ]
+  },
+  {
+   "id": "L31",
+   "text": "Before booking an uptime or rate gain as '×N on every trigger', check each trigger's own limit (Repulsion pops once per 2.5 s per target) and whether the cooldown or the channel binds after cooldown recovery. Book the gain only on the terms that tick count actually limits, and read the whole quality block, because it can hold a second stat.",
+   "why": "Critics trimmed the crit-engineer's ×1.25 quality gain because Repulsion is capped per target on a boss, and it falls to about ×1.075 if Khatal's Rejuvenation shortens the cooldown. The same quality block's (0—20)% more Area was missed.",
+   "scope": "all",
+   "weight": 1,
+   "since": 11,
+   "lastSeen": 11,
+   "evidence": [
+    "011-crit-engineer",
+    "011-farmer"
+   ]
+  },
+  {
+   "id": "L32",
+   "text": "A skill takes only one support of each type (Brutality I and Brutality II never share a skill), but the same support can go in as many skills as you like; only lineage supports are limited to one in the whole build.",
+   "why": "The player corrected lesson L1 (one skill per support), which had critics flag legal sockets as empty and led Analyse to strip Magnified Area II from Repulsion.",
+   "scope": "all",
+   "weight": 3,
+   "since": 11,
+   "lastSeen": 11,
+   "evidence": [
+    "player correction 2026-12-10"
    ]
   }
  ],
- "retired": [],
+ "retired": [
+  {
+   "id": "L1",
+   "text": "Socket each support gem on only one skill, and give every skill its own support set; if you are unsure whether a duplicate is allowed, assume it is not and name a substitute.",
+   "why": "Brutality I/II, Heft, Concentrated Area, Minion Mastery and Magnified Area were each listed on two or three skills, and critics in every build flagged these sockets as empty in practice. Only the guide-writer respected the rule, and even that build then listed Brutality I twice.",
+   "scope": "all",
+   "weight": 1,
+   "since": 1,
+   "lastSeen": 1,
+   "evidence": [
+    "001-bosser",
+    "001-diablo",
+    "001-returner",
+    "001-survivalist",
+    "001-guide-writer"
+   ],
+   "retiredIn": "player",
+   "retiredWhy": "Wrong, the player corrected it on 2026-12-10: a support can go in any number of skills; a skill takes one support of each type; only lineage supports are one per build."
+  }
+ ],
  "personaNotes": {
-  "alchemist": "Your engines are the most original in the Guild. Before you submit, reconcile the ledger: supports against multipliers, stage text against the ascendancy order, one fallback figure. Give the build a second pool its own cost cannot drain.",
-  "bosser": "Model the steady state you actually sit at after each cast, not the peak. Write the Spirit budget, and put a Life figure and a mitigation layer next to the Energy Shield.",
+  "alchemist": "Your Fan find was the round's best seed, but the standalone build had no primer. Next time lead with the module on the player's build, and fill every socket with a priced gem (Fire Attunement fed your own Ignite gate).",
+  "bosser": "One button and an honest floor won the newcomers. Replace dead sockets with the missing primer (the Electrocute support), take released ascendancy nodes such as Sustainable Practices, and restate the floor at the round's common weapon average.",
   "diablo": "The Body Rune leech was a sharp find, but test whether images' hits leech before you rely on it, and model the clones as a rate, not a standing squad. Carry every support's downside, not just its headline.",
-  "farmer": "Draw the boss cycle as one timeline (setup seconds, then firing seconds) and cap detonations by chain hops. Then add a boss recovery source that needs no kills, and a numbered Mana budget.",
+  "farmer": "Never price a displaced Ignite option at zero. Keep Knockback, give a full boss floor, and if a module only pays in maps, say how to switch back before bosses and what that costs.",
   "fresh": "Your plain words are the best in the Guild. Pair them with a +30% chaos target, a stun answer, and gem layouts drawn the way the game shows them.",
-  "guide-writer": "Check every gem name against the 1.0 notes (Fire Penetration is gone) and use the 1.0 values. Then fix the cycle sum, keep Elemental Focus on the Fire share only, and price the dodge cost of the rooted channel.",
+  "guide-writer": "This round's clearest teaching. Read the main skill's own penalty, attack speed and cost before the sheet, put Mobility on whichever button fails without the tree, and name a boss recovery source that works on a single target.",
   "returner": "Grounding notables in tree data was the best in the round, but check them against nerf lines like 806 before planning a charge count. Raise chaos resistance and the total pool before anything else.",
-  "survivalist": "The defences are the model for the Guild. Next time, find a boss multiplier that does not depend on pack-only triggers, and name every ascendancy pick, provisionally if you must.",
+  "survivalist": "Open with the gates (augment socket on The Hollow Mask, a Deflect source on an Armour chest, whether a self-hit counts as a Hit), read Snap's page for a real payload figure, and leave Elemental Discharge where the player has it.",
   "005-ailment-scholar": "Lead with the ×1.1 quality reading and rebuild the Ignite base from the Fire and Chaos hit with only the increases that apply to Ignite. Then give the rooted channel a real second layer.",
   "005-attack-savant": "Write the charge bank step by step so no grant lands on a full bank. Read Ignite III from line 1231. Delete any line that spends Ward you never earn, and keep to four ascendancy notables.",
   "005-crit-engineer": "Count the Purple stacks you already pay for, swap Supercritical now rather than later, and look for a Fire Infusion source. Your clean sheet deserves a bigger engine.",
@@ -419,9 +669,20 @@
   "005-pinnacle-racer": "Rebuild the floor on a named mid-tier quarterstaff and show 140k as the ceiling. Take Choice of Power so Unravelling has Chaos to work with, and price Cast on Charm Use at level 11.",
   "005-resource-alchemist": "Check on day one whether Herald of Chayula's own active consumes Decay. Price Cast on Charm Use at level 11 (one Ruby may be enough), and write the defence sheet before the bank.",
   "005-trigger-architect": "Read the fuel column at your gem level (2 ms per Mana at gem 20) and redo the cycle with a 5 s Ignite. If the fuel engine cannot buy a channel, move the Ruby-Fireball loop onto a main skill that needs no fuel.",
-  "ailment-scholar": "Keep the tempo rule: it was the round's best idea. Rebuild the Ignite as 0.2 × the final Hit, carry ×7.75 stages into the floor until tested, read or drop the guessed cost multipliers, and add a largest-survivable-hit figure for the rooted channel.",
-  "defence-auditor": "Your defence sheet is the model, but the engine is a quarter built. Pick penetration or the curse, turn Ignite II's socket into a priced multiplier, and drop gear the floor values at zero.",
-  "resource-alchemist": "Keep the Uhtred's Rite conversion. Book Into the Breach's Spirit with its supports, make the Life ledger positive without pre-1.0 tree notables, and spend Remnant support sockets on damage or penetration instead of pickup range."
+  "ailment-scholar": "Your reading of line 1827 was the best in the round. Next time, check every pressed skill's tags for AttackInPlace or Channelling before you build, and lead with a module on the player's engine (Impale on Repulsion, with Flame Breath extracting) rather than a rooted standalone.",
+  "defence-auditor": "Put Flame Breath's own Mana in the ledger, price the cloud damage each detonation destroys, and fill the Physical column with The Brass Dome's Armour and the Hollow Mask's PDR before pitching another bolt-on worth about 10%.",
+  "resource-alchemist": "Your takeaways beat your build. Next round, put a resource engine on the player's Flame Breath, and check that the trigger's Energy and pop conditions are reachable on a pinnacle before spending Spirit on them.",
+  "attack-savant": "Your bank is the most teachable shape in the Guild. Put every fuse from the cached page on the timeline, socket the gem that primes any trigger, and wire the planted charge to Flame Breath's Detonator tag.",
+  "crit-engineer": "Make the quality line (an extra Rage-free second and more area) the headline, and check whether Khatal's Rejuvenation shortens the cooldown. Give the breath's share of total damage before pricing the Empower against Powertread's ×0.8, and keep Steadfast II until Shock is shown landing.",
+  "pinnacle-racer": "A racer must post a time: write the boss DPS under line 985's per-target cap. Check the support's gem list, and the flask the primer actually spends, before building on them.",
+  "trigger-architect": "Don't pitch the same module as another persona. Write all five of Flame Breath's sockets as real gems, keep Elemental Discharge on Explosive Transmutation, and give a whole-engine floor at a stated weapon average.",
+  "010-crit-engineer": "Sell Empower for what the page guarantees: 50% of the breath gained as Lightning, which seeds Shock for Stormfire. Count the uptime stretch only after you name a Rage source with its Rage per second in the 2 s gap.",
+  "010-defence-auditor": "The Detonator fuse was the round's best seed. Resubmit it on the Chayula Wyvern with the 6 s cycle, the weapon-swap cost and the −70% throw stated, and try a Cooldown Recovery support in place of Concentrated Area.",
+  "010-farmer": "The player's bar overrides the round theme. Bring the Freeze clock to the Wyvern instead, for example Unravelling's Freeze option (line 760) feeding Combat Frenzy, and price Freeze against a pinnacle threshold.",
+  "010-minion-conductor": "Rebuild the bridge for a 2 s gap: one Flame Wall per cycle and no Prolonged Duration I. Put the tests first: does casting it end Wyvern form, and does its weaker Ignite shrink the next Discharge?",
+  "010-survivalist": "Keep the Legacy of Elevore hook, but put the rune in a Talisman, use the 1.0 Briskwrap text and give a charge ledger for each charm. Find Deflection without unbolting The Brass Dome, or price the Ward you lose.",
+  "010-trigger-architect": "The −98% Energy read was excellent. Next time, check each support's host rule as carefully. Keep the Ignite option in Unravelling and take Shock from the Empower Lightning instead.",
+  "minion-conductor": "Find a read damage figure and a read summon count before pitching a minion layer, and default to casting at zero breath cost (opener only) so the pass mark is just 'any damage'."
  },
  "rounds": [
   1,
@@ -429,7 +690,11 @@
   3,
   4,
   5,
-  6
+  6,
+  8,
+  9,
+  10,
+  11
  ],
  "kinds": {
   "alchemist": "streamer",
@@ -450,80 +715,118 @@
   "pinnacle-racer": "streamer"
  },
  "newcomerConfusions": [
-  "No newcomers scored this round. Write-ups should still explain in plain words how Cast on Charm Use Energy builds and what happens to overflow above the cap.",
-  "Explain why a new Ignite overwrites the old one and what Ignite Speed changes, before giving the tempo maths.",
-  "Say what '75% more per stage' means at 10 stages, and that the reading is still to be tested."
+  "Say plainly how long the breath lasts and why ('the breath runs 4 s, 5 s with 20% quality') before quoting Rage rules.",
+  "Describe new on-screen resources (Power Charge orbs, Power Leylines) and how often they appear in a boss fight, or mark it as memory.",
+  "Explain any buff the cycle depends on (Khatal's Rejuvenation: where it comes from, what the stack counter shows).",
+  "List the exact gems in each socket in game order, and name the gem each new support replaces. Never write 'keep yours'.",
+  "Define jargon on first use: Detonator, Detonation Time, Deflection Rating, Cast on Charm Use Energy.",
+  "Show the whole ascendancy path in order with its point count, not just the changed nodes.",
+  "When two builds pitch the same module, say in one line what yours does differently.",
+  "Put a short 'what changes for you' list (gem quality, boots, one test) above the maths.",
+  "Say whether weapon swaps or spell casts end Wyvern form, or flag it as the first test."
  ],
- "themeIdea": "Off Chayula: an attack or minion build on a different ascendancy, with Fireflower and Bijouborne banned. It must use one trigger or holder gem and one minion or Persistent buff. That tests Spirit lines (L15), supports on holder gems (L12), the ailment chance against a pinnacle (L20), converter sources (L19) and support downsides (L4) on new ground.",
- "updatedAt": "2026-12-10T01:58:11.116Z",
+ "themeIdea": "Second consumer: add one payoff that reads or consumes the breath's Ignite alongside Elemental Discharge on Explosive Transmutation. Price it against Discharge with a press or consumption order, give the breath's and the payoff's shares of total boss damage, copy every pressed skill's cost line into a Mana and Life ledger, and state resistances at the real Brass Dome caps.",
+ "updatedAt": "2026-12-10T16:14:43.887Z",
  "takeaways": [
   {
-   "text": "Uhtred's Rite on a skill whose Life Flask is refilled by Ancient Blooms is about 20% more damage at no cost (line 1323). Try it on Flame Breath in the main build or the repulsion-chayula-1-0 variant (from 006-resource-alchemist).",
-   "round": 6
+   "text": "Put 20% quality on Flame Breath: 'Rage cost is ignored for an additional (0—1) second' plus (0—20)% more Area of Effect for a wider pull. Worth up to ×1.25 breath uptime if the 6 s cooldown binds, about ×1.075 if Khatal's Rejuvenation already shortens it. Test by timing a 0% breath against a 20% one (011-crit-engineer).",
+   "round": 11
   },
   {
-   "text": "The repulsion-chayula-1-0 variant fires Ruby Charms from one Fireflower hit. If charm charges are the limit, a second Ruby on the same event adds no casts per minute. Consider one Ruby plus a charm on a different event (from 006-defence-auditor critiques).",
-   "round": 6
+   "text": "Repulsion pops at most once per 2.5 s per target (1,000 ms block plus 1.5 s delay), so on a lone boss more breath ticks do not add Waves. Spend boss tuning on Ignite, Discharge and Remnants instead (011-farmer).",
+   "round": 11
   },
   {
-   "text": "The repulsion-chayula-1-0 variant keeps Explosive Transmutation. Check its Ward budget: about 2.7 Ward/s from a runeforged mask against about 39/s of demand meant it fired on about 7% of pickups (from 006-resource-alchemist).",
-   "round": 6
+   "text": "A/B test: a new 1.0 Powertread turns 20% of Remnants into Power Charges, and each charge Empowers a breath (50% of its damage gained as Lightning, Hits only). Keep it only if boss kill time improves by 10% or more despite the ×0.8 Remnant tax (011-crit-engineer, 011-trigger-architect).",
+   "round": 11
   },
   {
-   "text": "Into the Breach reserves Spirit, and its supports raise the cost. Recheck the Spirit line in every Chayula build (fact-checks on 006-resource-alchemist).",
-   "round": 6
+   "text": "Unravelling's line 762 option (Chaos contributes to Shock Chance) is a possible Shock source for Stormfire on Flame Breath, priced against line 761 on Discharge damage (critique of 011-crit-engineer).",
+   "round": 11
   },
   {
-   "text": "Steadfast II gives 100% more Ailment Threshold and 50% more Stun Threshold while channelling (cached page), for a held Flame Breath. Pair it with Stone Runes (line 1377), and note that neither reduces slam damage (from 006-ailment-scholar).",
-   "round": 6
+   "text": "Day-one dummy test: does The Hollow Mask accept a Legacy of Elevore Rune, and do Thawing or Amethyst Charms fire with no Freeze or Chaos Hit? If yes, idle charm charges become Cast on Charm Use Energy (011-survivalist).",
+   "round": 11
   },
   {
-   "text": "If any Ignite in the player's builds is overwritten rather than stacked, Ignite Speed is pure DPS up to duration ÷ reapply interval, and Ignite duration is worthless. Check how Flame Breath's compounding Ignites behave in 1.0 (from 006-ailment-scholar).",
-   "round": 6
+   "text": "Rune of Liberation in the Talisman adds a charm slot (line 1369) for a Thawing Charm that does not compete for the Ruby charges (011-survivalist, 011-farmer).",
+   "round": 11
   },
   {
-   "text": "Two Ruby Charms on Fireflower fire on the same self-hit, and Bijouborne's Cast on Charm Use is level 11 (about 52 Energy per Ruby). Recount how often the main build's triggered spell really casts, and consider a lower charm-duration roll so the Rubies re-arm sooner (005-ailment-scholar, 005-trigger-architect, 005-resource-alchemist).",
-   "round": 5
+   "text": "Count the Hollow Mask's 15% additional Physical Damage Reduction, and weigh Chayula's Gift (20% of Physical taken as Chaos, line 763) for the Physical column (critiques across the round).",
+   "round": 11
   },
   {
-   "text": "Choice of Power's Purple Flames plus Unravelling's 1.0 option (Chaos contributes to Ignite magnitude) put extra Chaos into Ignite. Into the Breach makes Flames on a timer, so on a lone boss about 6 stacks may be holdable. Worth pricing for the Ignite Remnants Chayula main build (005-ailment-scholar).",
-   "round": 5
+   "text": "Flame Breath's cooldown starts when the breath starts (page, 0.4.0c). With no Rage your cycle is 4 s on and 2 s off, and any Rage you start a breath with is pure extra breath time. Look for a Rage source that works between breaths. (010-crit-engineer critiques)",
+   "round": 10
   },
   {
-   "text": "Pickup rule: Elemental Discharge on Explosive Transmutation consumes the boss's Ignite. With Flame Breath's compounding Ignites, a boss-side pickup could wipe a big stack, so collect boss-side Remnants only when the stack is about to lapse (005-ailment-scholar, 005-trigger-architect).",
-   "round": 5
+   "text": "Powertread (line 292) turns 20% of your Remnants into Power Charge Remnants. Flame Breath consumes one per use to Empower, gaining 50% of its damage as Lightning, which is a Shock source for Stormfire (25%, line 1309) without giving up Unravelling's Ignite option. It costs about 70% of boot resistance and 20% of normal Remnants; you need a new 1.0 copy. (010-crit-engineer)",
+   "round": 10
   },
   {
-   "text": "Ignite's base duration is 5 s in 1.0 (line 543). Recheck any duration-based Ignite figures in the 1.0 variant (005-trigger-architect critiques).",
-   "round": 5
+   "text": "Legacy of Elevore Rune (line 1366): Use a Random Charm when you Deflect a Hit. That is a charm event driven by boss swings. Socket it in the Talisman, and fill the extra charm slots with non-Ruby charms so random picks don't spend Fireflower's Ruby charges. (010-survivalist)",
+   "round": 10
   },
   {
-   "text": "Steadfast II, from Flameblast's related-supports list, may add Stun and Ailment Threshold while channelling; read its page before considering it for Flame Breath (005-ailment-scholar critique).",
-   "round": 5
+   "text": "Flame Breath carries the Detonator tag, so it explodes Gas Grenade clouds for 735% (line 884). On your empty weapon set 2 that is roughly 478 DPS sustained at a 150-average crossbow. It is a tapped second button at −70%; test whether the explosion keeps the crossbow's damage after you swap back. (010-defence-auditor)",
+   "round": 10
   },
   {
-   "text": "Ignite Remnants Chayula and the Repulsion variant: you hold Flame Breath in place, so plan Stone Runes in the armour pieces (+140 Stun and Ailment Threshold each, line 1377) as a numbered stun answer (004-survivalist)",
-   "round": 4
+   "text": "One Flame Wall in the 2 s gap gives a fresh player Ignite for Fireflower. Test first whether casting it breaks Wyvern form, and whether its small Ignite shrinks the next Discharge consume. (010-minion-conductor)",
+   "round": 10
   },
   {
-   "text": "Repulsion variant: check whether anything in the loop consumes a state another piece counts on (a trigger that consumes Ignite, a Remnant or a curse), and count that bonus only on hits before the consumption (004-guide-writer)",
-   "round": 4
+   "text": "The Ruby Charm's +25% Fire Resistance is up while Fireflower fires, so gear fire resistance can sit about 25 below cap. (010-survivalist, 010-defence-auditor)",
+   "round": 10
   },
   {
-   "text": "All three builds: recompute boss DPS on one timeline, so charm, curse and Explosive Transmutation procs are not added as full-time rates on top of Flame Breath (004-farmer)",
-   "round": 4
+   "text": "Enfolding Dawn (+100 Spirit, +10–20% all resistances, line 398) removes The Brass Dome's −5 to −10% max-res cut. Weigh it against what Runic Ward gives the Remnant engine before swapping. (010-trigger-architect)",
+   "round": 10
   },
   {
-   "text": "Int-stack Ember caster: Rathpith Globe's 1.0 wording (7% increased Spell Damage and 1% Spell Critical Hit Chance per 100 maximum Life, line 469) could scale a non-channelling fire spell. It costs 7% of maximum Life per cast, so only consider it with a leech or regeneration plan (speculative; 004-alchemist)",
-   "round": 4
+   "text": "Igniferis (line 253) recovers about twice your Life regeneration per second in bursts, which works on a lone boss and pays for the Fireflower self-hits. (010-minion-conductor)",
+   "round": 10
   },
   {
-   "text": "Int-stack Ember caster: Pyromantic Pact's Mana-scaled extra Fire (line 730) suits a non-channelling fire spell on an Infernalist, a different ascendancy, so treat it as an idea for a new variant, not a swap (speculative; 004-bosser)",
-   "round": 4
+   "text": "Flame Breath carries the Detonator tag (Flame_Breath.txt tags). Test on day one whether breathing over a placed charge (a lodged Storm Lance, Stormblast Bolts or a Gas Grenade cloud) sets it off for free. From 009-defence-auditor, echoed by several critics.",
+   "round": 9
   },
   {
-   "text": "Any build: check Perpetual Charge or Heightened Charges if a skill consumes charges (lines 1223 and the cached Perpetual Charge page) (004-guide-writer)",
-   "round": 4
+   "text": "Impale on Repulsion: Waves Impale, and Flame Breath's 800%-speed Hits cannot Impale, so they extract it at once and re-deal the Wave's Physical. It costs a higher Ward cost per Explosion. From 009-ailment-scholar.",
+   "round": 9
+  },
+  {
+   "text": "Uhtred's Omen on Explosive Transmutation, with Elemental Discharge as the exact 'one other support'. In 1.0 Discharge is levelled by its host gem (line 1193), so both rise. Check the Spirit line. From 009-resource-alchemist.",
+   "round": 9
+  },
+  {
+   "text": "Elemental Discharge now scales with Spell Damage and the host gem's level, not Intelligence (line 1193): move it to the highest-level host and value '+# to Level of all Spell Skills' and Spell Damage amulets (39–45%, line 1493). From 009-guide-writer and 009-ailment-scholar.",
+   "round": 9
+  },
+  {
+   "text": "Unravelling's Shock option (line 762) against Chaos-into-Ignite: compare Repulsion Wave and Discharge hits on a dummy with each option. From 009-attack-savant.",
+   "round": 9
+  },
+  {
+   "text": "Brutality III instead of Brutality II on Repulsion, to ignore boss Physical Damage Reduction on Waves (magnitude unread), and Elemental Penetration on Elemental Discharge (line 1209). From 009-bosser.",
+   "round": 9
+  },
+  {
+   "text": "Repulsion's Ward cost is about 66% lower and charged per Explosion (line 1008): watch the Ward bar for 30 s and move Ward-sustain gear into damage if it never drops below half. From 009-guide-writer.",
+   "round": 9
+  },
+  {
+   "text": "Repulsion at 20% quality gives more damage against Immobilised targets, and Heavy Stun counts as Immobilise (line 1688). That stun also fires Remnants of Kalguur's 50% Remnant (line 1007). From 009-ailment-scholar.",
+   "round": 9
+  },
+  {
+   "text": "Armour Explosion on Repulsion (365% Fire blast per Full Break, line 1136) is only worth testing after reading its Skill Gems list (Armour Breaker only) and whether its 'Cannot Break Armour' line applies to the supported skill. From 009-resource-alchemist; doubts raised by 009-bosser and 009-defence-auditor.",
+   "round": 9
+  },
+  {
+   "text": "Spell crit nodes pay only Explosive Transmutation (14% base) and Elemental Discharge (10% base), since Flame Breath and the Waves are Attacks. Count yellow crit numbers on Remnant blasts after taking two Spell crit notables. From 009-defence-auditor.",
+   "round": 9
   }
  ]
 }

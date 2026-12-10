@@ -48,7 +48,7 @@ Severity: **wreck** = engine gone, **dent** = a layer gone, **rough** = numbers 
 - Confirm: `diff "Fireflower"`, `page "Ruby Charm"`, then test in game on day one.
 - Workaround: Cast on Ignite as the trigger host for Elemental Weakness / Living Bomb (fires off the breath directly). Healing from Vigorous Remnants (3% life per remnant collected) plus Sap of Nightmares leech.
 - Knock-on: Bijouborne loses its reason to exist; swap to a life/res belt. Charm effect nodes become free points.
-- Status: **silent, test day one** (patch notes). Fireflower, Bijouborne and Cast on Charm Use unmentioned. Upside: charm slot cap is now 6 (was 3); belt implicits +1-2 (was +1-3); Rune of Liberation gives +1 charm slot in a weapon. Living Bomb's seed limit is now per enemy, which makes it a much better Cast on Charm Use pick.
+- Status: **safe** (2026-12-10): it works in play today, and the patch notes do not mention Fireflower, Ruby Charm, Bijouborne or Cast on Charm Use, so it is unchanged in 1.0. Upside: charm slot cap is now 6 (was 3); belt implicits +1-2 (was +1-3); Rune of Liberation gives +1 charm slot in a weapon. Living Bomb's seed limit is now per enemy, which makes it a much better Cast on Charm Use pick.
 
 ## 6. Living Lightning bundles stop taking Culmination, or stop spending your Combo — **dent**
 - How it works today: the bundles' melee attack takes Culmination II and spends Combo *you* built with

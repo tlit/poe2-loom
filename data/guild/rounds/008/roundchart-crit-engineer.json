@@ -1,0 +1,530 @@
+{
+ "nodes": [
+  {
+   "id": "bow",
+   "label": "Rare bow",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Physical, added Cold and crit chance: Ice Shot is 344% of this",
+   "detail": [
+    "Ice Shot deals 344% of the weapon's damage at gem 20 (cached)",
+    "Crit chance on the bow is one of the few crit sources left after line 809",
+    "Bow base crit of about 8% is from memory"
+   ]
+  },
+  {
+   "id": "quiver",
+   "label": "Rare quiver",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Crit chance and projectile damage: about half of the ×2.0 crit",
+   "detail": [
+    "Second crit chance source on the sheet",
+    "16% crit = about 8% bow base × 2.0 from quiver, amulet and jewels (inferred)"
+   ]
+  },
+  {
+   "id": "crit-jewels",
+   "label": "Crit Damage Bonus jewels",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Critical Damage Bonus now rolls on every jewel type (line 1468)",
+   "detail": [
+    "+60% Critical Damage Bonus on the sheet, for +160% in total",
+    "Gloves can no longer roll it (line 1463)",
+    "Crit at 16% gives ×1.256 on the arrow"
+   ]
+  },
+  {
+   "id": "endless-munitions",
+   "label": "Endless Munitions",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Second arrow, second 7-shard cone; priced at ×1.5 on a boss (guess)",
+   "detail": [
+    "'Skills fire an additional Projectile' (cached Deadeye page)",
+    "Ice Shot's shard count is fixed in 1.0 (line 859)",
+    "×1.5 is speculative, yet it is a third of the floor"
+   ]
+  },
+  {
+   "id": "far-shot",
+   "label": "Far Shot",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Up to 20% more Hit damage after 7 m: ×1.2 on the arrow",
+   "detail": [
+    "Shards start at the target, so ×1.0 on them",
+    "Kiting at 7 m or more keeps it on"
+   ]
+  },
+  {
+   "id": "ice-shot",
+   "label": "Ice Shot",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "The heartbeat: bow shot, 80% Phys to Cold, 7-shard cone, held while walking",
+   "detail": [
+    "344% Attack Damage at gem 20, 90% of base attack speed (cached)",
+    "25% more Freeze buildup (cached)",
+    "Movement penalty −70%; quality (0–40)% reduced, cut to 20% in 1.0 (line 655)"
+   ],
+   "supports": [
+    "Cold Exposure",
+    "Elemental Focus",
+    "Concentrated Area"
+   ]
+  },
+  {
+   "id": "move-penalty",
+   "label": "Movement penalty",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Claimed −28% while attacking; critics read −56% (or −42%)",
+   "detail": [
+    "Build: −70% × (1 − 0.2 − 0.4) = −28% (additive, inferred)",
+    "Most critics: line 655 is the quality line cut 40% → 20%, so −70% × 0.8 = −56%",
+    "Resource Alchemist: line 655 is a Gemling alt-quality line, giving −42%",
+    "Every reading but the build's fails the 30% bar"
+   ]
+  },
+  {
+   "id": "crit-hits",
+   "label": "Critical Hits",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "16% crit, +160% bonus: ×1.256 on the arrow and the trigger currency",
+   "detail": [
+    "Tree crit chance largely removed in 1.0 (line 809)",
+    "Supercritical cut: ×1.035 at 16% crit (line 1313)"
+   ]
+  },
+  {
+   "id": "freeze",
+   "label": "Freeze",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "The primer for Exposure and Discharge; Elemental Focus stops it",
+   "detail": [
+    "Elemental Focus: 'Supported Skills cannot inflict Elemental Ailments' (cached)",
+    "Freeze is an Elemental Ailment, so Ice Shot never Freezes with it socketed",
+    "Pinnacle Freeze uptime is unmeasured (L20)"
+   ]
+  },
+  {
+   "id": "cold-exposure",
+   "label": "Cold Exposure",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "−30% Cold Resistance on Freeze: ×1.3, kept out of the floor",
+   "detail": [
+    "Exposure is −30% by default in 1.0 (line 547)",
+    "Cold Exposure applies on inflicting Freeze (line 1167)",
+    "Socketed on Ice Shot"
+   ]
+  },
+  {
+   "id": "cast-on-critical",
+   "label": "Cast on Critical",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "100 Spirit; crits fill Energy that fires the socketed Frost Bomb",
+   "detail": [
+    "Energy per crit = enemy Power × share of Ailment Threshold dealt (cached)",
+    "+57% Energy gained at gem 20; socketed skills deal 20% less",
+    "Buff crit chance now 10%, hidden energy multiplier removed (lines 625, 1015)",
+    "Energy per boss crit unknown: bomb may be 10 s+ apart on a pinnacle"
+   ],
+   "supports": [
+    "Frost Bomb"
+   ]
+  },
+  {
+   "id": "frost-bomb",
+   "label": "Frost Bomb",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Cheap socketed spell that hits so Discharge can consume Freeze",
+   "detail": [
+    "Low base cast time keeps the Energy cap low",
+    "Infusions now collected automatically (line 895)",
+    "Self-cast as a Freeze primer while levelling"
+   ],
+   "supports": [
+    "Elemental Discharge"
+   ]
+  },
+  {
+   "id": "discharge-blast",
+   "label": "Cold Discharge blast",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Consumes Freeze for a Cold Spell blast, 1 s cooldown; unpriced",
+   "detail": [
+    "Elemental Discharge: 10% base crit, Spell damage scaled by host gem level (line 1193)",
+    "Needs Freeze, which Elemental Focus removes",
+    "Rate depends on Cast on Critical Energy: day-one test"
+   ]
+  },
+  {
+   "id": "ice-shot-hit",
+   "label": "Ice Shot boss hit",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Floor ×7.78 of weapon damage per attack; ×5.19 without Munitions",
+   "detail": [
+    "3.44 × 1.5 × 1.2 × 1.256 = ×7.78",
+    "No weapon damage or attack rate given, so no DPS figure",
+    "Clear: two 7-shard cones per shot"
+   ]
+  },
+  {
+   "id": "evasion",
+   "label": "Evasion and range",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Target 60% evade, Tailwind (memory), kite from 7 m",
+   "detail": [
+    "Gathering Winds' Tailwind is lost on Hit (line 693); value from memory",
+    "Ice Shot's Chill slows whatever closes in (needs ailments)"
+   ]
+  },
+  {
+   "id": "life-pool",
+   "label": "Life pool",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "missing second layer: about 4,500 Life, no ES, recovery or ailment cover",
+   "detail": [
+    "Largest survivable hit about 6,400 rests on an invented 30% mitigated share",
+    "No Spirit ledger beyond Cast on Critical's 100"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "bow",
+   "to": "ice-shot",
+   "kind": "scales",
+   "label": "344% of weapon"
+  },
+  {
+   "from": "bow",
+   "to": "crit-hits",
+   "kind": "scales",
+   "label": "base crit"
+  },
+  {
+   "from": "quiver",
+   "to": "crit-hits",
+   "kind": "scales",
+   "label": "crit chance"
+  },
+  {
+   "from": "crit-jewels",
+   "to": "crit-hits",
+   "kind": "scales",
+   "label": "+60% crit bonus"
+  },
+  {
+   "from": "endless-munitions",
+   "to": "ice-shot",
+   "kind": "scales",
+   "label": "second arrow"
+  },
+  {
+   "from": "far-shot",
+   "to": "ice-shot-hit",
+   "kind": "scales",
+   "label": "×1.2 after 7 m"
+  },
+  {
+   "from": "ice-shot",
+   "to": "move-penalty",
+   "kind": "requires",
+   "label": "under 30% bar"
+  },
+  {
+   "from": "ice-shot",
+   "to": "crit-hits",
+   "kind": "enables",
+   "label": "crits"
+  },
+  {
+   "from": "ice-shot",
+   "to": "freeze",
+   "kind": "conflicts",
+   "label": "Elemental Focus blocks"
+  },
+  {
+   "from": "freeze",
+   "to": "cold-exposure",
+   "kind": "triggers",
+   "label": "on Freeze"
+  },
+  {
+   "from": "cold-exposure",
+   "to": "ice-shot-hit",
+   "kind": "scales",
+   "label": "−30% Cold res"
+  },
+  {
+   "from": "ice-shot",
+   "to": "ice-shot-hit",
+   "kind": "enables",
+   "label": "arrow and shards"
+  },
+  {
+   "from": "crit-hits",
+   "to": "ice-shot-hit",
+   "kind": "scales",
+   "label": "×1.256"
+  },
+  {
+   "from": "crit-hits",
+   "to": "cast-on-critical",
+   "kind": "sustains",
+   "label": "Energy"
+  },
+  {
+   "from": "cast-on-critical",
+   "to": "frost-bomb",
+   "kind": "triggers",
+   "label": "full Energy bar"
+  },
+  {
+   "from": "frost-bomb",
+   "to": "discharge-blast",
+   "kind": "triggers",
+   "label": "Discharge on hit"
+  },
+  {
+   "from": "freeze",
+   "to": "discharge-blast",
+   "kind": "requires",
+   "label": "consumed"
+  },
+  {
+   "from": "evasion",
+   "to": "far-shot",
+   "kind": "enables",
+   "label": "kite at range"
+  }
+ ],
+ "groups": [
+  {
+   "id": "heartbeat",
+   "label": "Ice Shot heartbeat",
+   "note": "",
+   "nodes": [
+    "bow",
+    "endless-munitions",
+    "far-shot",
+    "ice-shot",
+    "move-penalty",
+    "ice-shot-hit"
+   ]
+  },
+  {
+   "id": "crit-clock",
+   "label": "Crit clock",
+   "note": "",
+   "nodes": [
+    "quiver",
+    "crit-jewels",
+    "crit-hits",
+    "cast-on-critical",
+    "frost-bomb",
+    "discharge-blast"
+   ]
+  },
+  {
+   "id": "freeze-primer",
+   "label": "Freeze primer",
+   "note": "",
+   "nodes": [
+    "freeze",
+    "cold-exposure"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defences",
+   "note": "",
+   "nodes": [
+    "evasion",
+    "life-pool"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Elemental Focus kills Freeze",
+   "detail": "Elemental Focus reads 'Supported Skills cannot inflict Elemental Ailments', so Ice Shot never Freezes, and Cold Exposure, the Discharge blast and the Chill defence all go to zero. Nearly every critic raised it: the page already settles it, so there is nothing to test in game.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Ailment Scholar",
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Pinnacle Bosser",
+    "The Defence Auditor",
+    "The Diablo Convert",
+    "The Minion Conductor",
+    "The Trigger Architect",
+    "Fresh Exile",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "ice-shot",
+    "freeze",
+    "discharge-blast"
+   ]
+  },
+  {
+   "title": "Fails the on-the-move bar",
+   "detail": "Line 655 reads as Ice Shot's quality line cut from 40% to 20%, not an extra 20%, so the penalty is −56% at full quality, not −28%. The Ailment Scholar, Pinnacle Bosser, Juiced Farmer and Hardcore Survivalist said this; the Resource Alchemist read it as a Gemling line (−42%), and the Pinnacle Racer accepted the −28%.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Ailment Scholar",
+    "The Pinnacle Bosser",
+    "The Juiced Farmer",
+    "The Hardcore Survivalist",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "move-penalty",
+    "ice-shot"
+   ]
+  },
+  {
+   "title": "Crit clock likely near dead",
+   "detail": "Energy per crit is Power × the share of a pinnacle's Ailment Threshold one crit deals, at 16% crit, and line 1015 removed hidden energy, so a bomb may come 10 s or more apart. The Pinnacle Racer and Trigger Architect warned the payoff could be clear-only, which leaves a plain bow attack.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Racer",
+    "The Trigger Architect",
+    "The Diablo Convert",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "cast-on-critical",
+    "discharge-blast"
+   ]
+  },
+  {
+   "title": "Guessed ×1.5 in the floor",
+   "detail": "Endless Munitions' ×1.5 is labelled speculative yet carries a third of the floor; without it the sheet is ×5.19, not ×7.78. There is also no weapon damage or attack rate, so no DPS to compare, as the Off-Meta Alchemist, Returning Casual and Pinnacle Racer noted.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Defence Auditor",
+    "The Juiced Farmer",
+    "The Attack Savant",
+    "The Pinnacle Racer",
+    "The Off-Meta Alchemist",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "endless-munitions",
+    "ice-shot-hit"
+   ]
+  },
+  {
+   "title": "Flame Breath takeaway is wrong",
+   "detail": "Flame Breath's page carries 'active skill energy generated +% final [-98]', so its crits barely fill Cast on Critical. The League-Start Guide Writer showed takeaway 1 would cost the player 100 Spirit for a near-empty meter.",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The League-Start Guide Writer"
+   ],
+   "nodes": [
+    "cast-on-critical"
+   ]
+  },
+  {
+   "title": "Thin defences, Discharge twice",
+   "detail": "Defence is about 4,500 Life with Evasion from memory and an invented 30% mitigated share, and there is no second layer, recovery or Spirit ledger. Several critics also found Elemental Discharge listed under both Cast on Critical and Frost Bomb, which leaves the socket map unclear (L1, L11).",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "The Defence Auditor",
+    "The Hardcore Survivalist",
+    "The Pinnacle Bosser",
+    "The Minion Conductor",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "life-pool",
+    "evasion",
+    "frost-bomb"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Supercritical cut with maths",
+   "detail": "Every critic liked the ×1.035 check at 16% crit: a 'more' that turns out small, cut on the evidence (L9). The Attack Savant and Hardcore Survivalist called it exactly the right discipline.",
+   "value": "high",
+   "by": [
+    "The Ailment Scholar",
+    "The Attack Savant",
+    "The Pinnacle Bosser",
+    "The Hardcore Survivalist",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "crit-hits",
+    "crit-jewels"
+   ]
+  },
+  {
+   "title": "Don't crit the Repulsion Wave",
+   "detail": "The warning not to chase crit on the 6%-base Wave was the takeaway the critics valued most for the player's build. Fresh Exile and the Juiced Farmer said it saves a socket with numbers behind it.",
+   "value": "high",
+   "by": [
+    "The Ailment Scholar",
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The Juiced Farmer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "crit-hits"
+   ]
+  },
+  {
+   "title": "Triggers kept off the floor",
+   "detail": "Cast on Critical's Energy and Freeze uptime are kept out of the floor and made stopwatch tests (L18, L20), the honest way to price a trigger. The Trigger Architect and Off-Meta Alchemist singled out crit as a currency as a sharp 1.0 frame.",
+   "value": "medium",
+   "by": [
+    "The Trigger Architect",
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Minion Conductor"
+   ],
+   "nodes": [
+    "cast-on-critical",
+    "ice-shot-hit"
+   ]
+  }
+ ]
+}

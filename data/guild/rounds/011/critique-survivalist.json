@@ -1,0 +1,247 @@
+{
+ "round": 11,
+ "persona": "survivalist",
+ "personaName": "The Hardcore Survivalist",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "011-crit-engineer",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "The cycle is finally read correctly. The cooldown starts at channel start (0.4.0c row) and Rage can't be gained while breathing, so the breath runs 4 s of a 6 s cycle, and Empower's Rage half is honestly priced at ×1.00.",
+    "Quality's 'additional (0—1) second' (Flame_Breath line 43) is a free ×1.25 on every per-tick trigger the player already owns, with no socket, no Spirit and no button. This is the cleanest gain in the round.",
+    "Powertread's 20% Remnant tax is put on the same sheet as the gain, with a pass mark (f ≥ 0.5) and a way back to rare boots. Requiring a new copy follows line 295.",
+    "Passes the bar cleanly: one button, UsableWhileMoving at −30%, and the boss multiplier (Empower) does not depend on packs, which is exactly what I asked for last round."
+   ],
+   "criticisms": [
+    "Unravelling is mislabelled. 'Keep the option that carries the old Unravelling benefits' is not the player's Chaos-into-Ignite. That is a separate option (line 761); 'previous benefits' is another of the four. Pick the wrong one and the player loses their Ignite fold.",
+    "The ascendancy path names only 4 nodes and drops Purple Flames of Chayula, Abundant Remnants and Harmonic Remnants without a word. Choice of Power 'guarantees Purple stacks' for a node that isn't on the path.",
+    "Physical is still the weak layer: about 5,100 largest slam, no Chayula's Gift taken, and Steadfast II traded away. Count them: Life, capped Elemental, a flask. That is three layers, one of which is a flask.",
+    "Stormfire needs Shock, and nothing on the breath raises Shock chance. You are relying on a Lightning third against a pinnacle Ailment Threshold, and that is a fifth socket spent on a hope.",
+    "Powertread costs about 70% boot resistance and needs two triple-resistance rings to buy it back. That is real SSF friction a mid budget understates."
+   ],
+   "suggestions": [
+    "Name Unravelling's line 761 option explicitly, and list the full path with Purple Flames of Chayula.",
+    "Take Chayula's Gift (line 763) over Harmonic Remnants if points are short: about ×0.94 on a Physical slam at 30% Chaos resistance, and the cheapest Physical layer available.",
+    "Keep Steadfast II until the Shock-uptime test passes; socket Stormfire only after it."
+   ],
+   "factcheck": [
+    {
+     "claim": "Quality makes the Rage cost ignored for an additional 0–1 s",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt line 43, verbatim."
+    },
+    {
+     "claim": "'Keep the option that carries the old Unravelling benefits' is the player's Chaos-into-Ignite",
+     "verdict": "wrong",
+     "note": "Line 759 lists the previous benefits as one of 4 options; Chaos into Flammability and Ignite Magnitudes is line 761, a different option."
+    },
+    {
+     "claim": "Meginord's Girdle: 5–30 Rage when a Life Flask ends at 200 Strength (line 440)",
+     "verdict": "ok",
+     "note": "Line 437 is the Meginord's Girdle heading, and line 440 is the Glory and Rage line, new modifiers only."
+    }
+   ],
+   "comment": "One button, one free second, one charge per breath. Fix the Unravelling label and put a real Physical layer under it, and I'd play this on Hardcore."
+  },
+  {
+   "build": "011-defence-auditor",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "The engine is kept whole on the player's chassis. The module sits on the empty weapon set 2 and displaces nothing (L25, L29 done properly).",
+    "The rules are read well: Gas Grenade's 'Burning effects or Detonator' line, Flame Breath's Detonator tag, line 851 (Ignite no longer pops clouds), and lines 837–838 on totem costs and cooldowns.",
+    "Honest about the bar. The −70% deploy is called a breach, its cost is priced at about 3% of the fight, and there is a fallback that leaves the engine untouched.",
+    "The ledger lays every layer out with a number, including the ≤18 Life/s Fireflower bill."
+   ],
+   "criticisms": [
+    "'Flame Breath costs Rage, not Mana' is wrong. The page reads 'Cost: (88—157) Mana 6 Rage per second'. Your Mana budget is short by about 26 Mana/s, so the deficit is about 33/s rather than 7/s, and a 600 pool empties in about 18 s, not 85 s.",
+    "The floor is 430 DPS at 150, about a tenth of the engine's breath DPS. That's a weapon swap, a crossbow and a Mana flask spent on about +10%.",
+    "The whole module hangs on day-one test 1 (does a set-2 cannon keep firing with the crossbow after swapping back?). If it fails, the build is the player's own build plus nothing.",
+    "No Armour is counted, so a 5,200 Physical slam is the ceiling. That's two layers and a dodge. And a three-press swap-deploy-swap every 12 s is more input than the pitch admits."
+   ],
+   "suggestions": [
+    "Redo the Mana line with the breath's 157 per use and name a real answer: Mana Flask uptime, Mana Remnants measured, or Efficiency on Gas Grenade.",
+    "Price the Brass Dome's Armour, or take Chayula's Gift outright: you have a Physical column and nothing in it.",
+    "If test 1 fails, fall back to a Gas Grenade-free set 2 rather than throwing grenades by hand."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flame Breath costs Rage, not Mana",
+     "verdict": "wrong",
+     "note": "Flame_Breath.txt line 14: 'Cost: (88—157) Mana 6 Rage per second'."
+    },
+    {
+     "claim": "Mortar Cannon: 12 s duration, 50% less cost to place, 50% less Mana Cost for its grenade",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt line 888."
+    },
+    {
+     "claim": "Gas Grenade's deploy is −70% with 50% locked",
+     "verdict": "ok",
+     "note": "Gas_Grenade.txt lines 36–38."
+    }
+   ],
+   "comment": "A tidy ledger with the Mana column added up wrong. Fix the Mana and find a Physical layer, then ask yourself whether 430 DPS is worth a weapon swap."
+  },
+  {
+   "build": "011-farmer",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "Cheap: one ascendancy click and an A/B test with a pass mark, and the player's Ignite option is one click away.",
+    "Freezing the pulled pack is a defensive layer as much as a farming one. Frozen monsters don't hit you, and the Thawing Charm in the Rune of Liberation slot keeps clear of the Ruby charges.",
+    "Chayula's Gift (line 763) is taken, so there is a Physical layer at last."
+   ],
+   "criticisms": [
+    "The boss value is stated as ×1.00. My note last round was to find a boss multiplier that doesn't depend on packs, and this is the opposite: a pack-only module.",
+    "'75% resistances' sits beside The Brass Dome, whose 1.0 roll is −10 to −5% maximum (line 496). Your caps are 65–70%, so every Elemental number in the ledger is optimistic.",
+    "The Flame Breath support set swaps in Elemental Armament II, Elemental Penetration and Concentrated Area and has no Knockback. The Empire's Grasp pull the whole pitch relies on needs a knockback source; name where it comes from.",
+    "The boss timeline counts only Repulsion pops (about 130 base/s). There is no breath DPS, no Remnant term, no floor in DPS (L3, L26).",
+    "Holding the Freeze option means giving up line 761's Chaos-into-Ignite. 'Ignite Magnitude scales nothing counted' contradicts the player's engine, where Elemental Discharge consumes that Ignite."
+   ],
+   "suggestions": [
+    "Restate the Elemental ledger at a 65–70% cap and name the Physical hit survived with a real pool.",
+    "Put Knockback back on Flame Breath in place of Concentrated Area.",
+    "Price Elemental Discharge's lost Ignite on the Freeze option before calling the swap free."
+   ],
+   "factcheck": [
+    {
+     "claim": "Unravelling's Freeze option is line 760 and requires Waking Dream",
+     "verdict": "ok",
+     "note": "Lines 759–760."
+    },
+    {
+     "claim": "Only one Unravelling option can be held",
+     "verdict": "unverified",
+     "note": "Line 759 says 'multi-choice Passive with 4 options' and does not say how many can be chosen. Correctly marked speculative."
+    },
+    {
+     "claim": "75% elemental resistances with The Brass Dome",
+     "verdict": "wrong",
+     "note": "Line 496: −10 to −5% to all Maximum Elemental Resistances, so the cap is 65–70%."
+    }
+   ],
+   "comment": "Frozen packs don't hit you, and I respect that. But on a boss this adds nothing, and the resistances are counted 5–10 points too high."
+  },
+  {
+   "build": "011-minion-conductor",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "It admits last round's premise was wrong and rebuilds the cycle from the 0.4.0c row and line 957.",
+    "It puts a hard number on the wall's cost (about 360 DPS of breath time) and gives the skulls a kill-time pass mark with a rule for dropping them. That is how a test should be written.",
+    "Fireflower is back in the amulet slot, and Igniferis's silent cut to the engine is owned up to.",
+    "Elemental Discharge is correctly kept off Flame Wall, because it supports Spells that Hit."
+   ],
+   "criticisms": [
+    "The skulls are zero in the floor, so on paper the module is −360 DPS for +41 from the wall. The pitch is a hope with a pass mark.",
+    "The Brass Dome's roll is given as '−1 to −5% max res', but the 1.0 value is −10 to −5% (line 496). That makes the '75% all' and the 19,200 Elemental hit wrong: at 65–70% it is about 14,000–16,000.",
+    "Whether Flame Wall can be cast from Wyvern form at all is untested (day-one test 1), and if it can't, button 2 is gone.",
+    "One Flame Wall gives 1.08 skulls on average and possibly 0.54 (a wall has no radius). That's a weak minion layer for 30 Spirit and a −70% press.",
+    "Physical is at 1,500 Armour and a 5,300 largest slam, with Chayula's Gift parked behind Abundant Remnants. That's still two layers and a roll."
+   ],
+   "suggestions": [
+    "Fix the Dome roll and restate the Elemental ledger.",
+    "Run the one-skull-versus-two test before buying Against the Darkness.",
+    "If the skulls fail, the honest fallback is the quality-20 Flame Breath (5 of 6 s) as a free gain, rather than another button."
+   ],
+   "factcheck": [
+    {
+     "claim": "The Brass Dome has −1 to −5% max res",
+     "verdict": "wrong",
+     "note": "Line 496: −10 to −5% (previously −5 to −1%)."
+    },
+    {
+     "claim": "Flame Breath's cooldown starts when channelling begins, with a 3 s minimum channel",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt lines 34, 35 and 110."
+    }
+   ],
+   "comment": "A good test plan attached to a weak army. Fix the Dome numbers, and if two skulls can't earn back 360 DPS, send them home as promised."
+  },
+  {
+   "build": "011-trigger-architect",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "It keeps every ascendancy choice the player has, and gets Shock from the Empower's Lightning instead of buying it with an Unravelling option.",
+    "Line numbers are now right (759 Waking Dream, 761 Ignite, 762 Shock, 763 Chayula's Gift), and Elemental Discharge is off Flame Breath.",
+    "Losing Chayula's Gift is priced in the defences, with a named swap-back. The Thawing Charm is a real Freeze answer that doesn't touch the Ruby charges.",
+    "One button, a boss-side multiplier, and a pass mark on Powertread (10% faster kills)."
+   ],
+   "criticisms": [
+    "This is nearly the same build as the crit-engineer's, without the free quality second. Their 5-of-6-s uptime is a ×1.25 you left on the table.",
+    "The floor is muddled. '640% of weapon hit per second' at about 100% gem with no increases gives +512 DPS for the module, which can't be compared with any other floor this round.",
+    "Fireflower drain is booked at up to 210 Life/s and waved through because 'the player's loop holds'. That's the biggest number in the ledger with no recovery source given against it.",
+    "The Physical layer is gone: Chayula's Gift dropped, Armour unpriced, 5,200 largest slam. You count three layers and call them five.",
+    "'×1.6 to Ignite, the player's figure' is the Guild's own estimate, not the player's. And Elemental Discharge is put on 'the Spell Cast on Charm Use fires', which doesn't match the player's card for it (Explosive Transmutation)."
+   ],
+   "suggestions": [
+    "Add Flame Breath quality for the extra Rage-free second (line 43).",
+    "Restate the floor at a stated weapon average with the same increases as crit-engineer, so the two can be compared.",
+    "Give the Fireflower drain a per-second recovery line on a lone boss (flask plus Ruby), or cut the worst case down to measured new Ignites."
+   ],
+   "factcheck": [
+    {
+     "claim": "Empowered Flame Breath gains 50% of damage as Lightning and consumes a Power Charge",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt lines 20 and 28–29, tag SkillConsumesPowerChargesOnUse (line 99)."
+    },
+    {
+     "claim": "Stormfire is 25% in 1.0",
+     "verdict": "ok",
+     "note": "Line 1309 (previously 20%)."
+    },
+    {
+     "claim": "Powertread: 20% Power Charge Remnants instead, Power Leylines, old copies unaffected",
+     "verdict": "ok",
+     "note": "Lines 291–295."
+    }
+   ],
+   "comment": "A sound idea, but the crit-engineer built it better. Take their free second, give the 210 Life/s a recovery line, and put a Physical layer back."
+  }
+ ],
+ "run": {
+  "secs": 96,
+  "lookups": 2,
+  "cost": 0.8719346,
+  "agent": "claude"
+ }
+}

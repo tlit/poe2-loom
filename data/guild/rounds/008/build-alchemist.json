@@ -1,0 +1,194 @@
+{
+ "id": "008-alchemist",
+ "round": 8,
+ "persona": "alchemist",
+ "personaName": "The Off-Meta Alchemist",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "The Bellows: Fan-Fed Wing Blast Invoker",
+  "pitch": "One button, Wing Blast: a 6 m Wyvern wingbeat that throws you backwards. Fan The Flames II turns every hit on an Ignited enemy into a fiery cone explosion that spreads that Ignite to the pack behind it. In 1.0 Fan The Flames went from 5 charges recovering one per 0.5 s to 10 charges recovering one per 0.2 s, so a single wingbeat into a burning pack now sets off up to ten detonations at once and refills at 5 a second. Nobody is running it because before 1.0 the cap made it a toy.",
+  "class": "Monk",
+  "ascendancy": "Invoker: ...and Scatter Them to the Winds, Sunder my Enemies..., ...and Protect me from Harm, Lead me through Grace... (only the first is checked against 1.0 data; the other three names and effects are from memory)",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "...and Scatter Them to the Winds",
+    "why": "Grants Elemental Expression: Triggers Fiery Explosion, Arcing Bolt or Icy Wave on Melee Critical Hit, 0.25 s cooldown (cached page). In 1.0 it is an Attack, and Fiery Explosion converts 100% to Fire at 95–296% base damage (line 780). Wing Blast is tagged Melee. At about 21% crit and 1.2 hits/s it fires about 0.25 times a second, so it sits in the upside, not the floor."
+   },
+   {
+    "order": 2,
+    "node": "Sunder my Enemies...",
+    "why": "Memory, unchecked against 1.0: crit-side value that raises the Elemental Expression rate. If the 1.0 text differs, take ...and Protect me from Harm first."
+   },
+   {
+    "order": 3,
+    "node": "...and Protect me from Harm",
+    "why": "Memory, unchecked: Energy Shield from Evasion. This is the second pool, which Wing Blast's Mana cost cannot drain."
+   },
+   {
+    "order": 4,
+    "node": "Lead me through Grace...",
+    "why": "Memory, unchecked: Evasion and movement value for a build that fights while repositioning."
+   }
+  ],
+  "engine": "THE HEARTBEAT: Wing Blast (Attack; Shapeshift, Wyvern, AoE, Melee, Wind; 6 m blast; 103–265% of base, and 1.0 adds roughly 10% at all levels, line 970). It knocks enemies back and launches you backwards, and it 'can be used while using other skills to interrupt them' (cached page). THE DETONATOR: Fan The Flames II supports Wind skills that Hit. 'Hits with Supported Skills against Ignited enemies Trigger a fiery explosion, dealing damage to that enemy and enemies in a cone behind them. The explosion Spreads the initial enemy's Ignite to other enemies Hit.' At gem 20 that is 163% of 196–294 base Fire, about 400 per explosion before increases. It is Attack damage not based on your weapon, 3.5 m radius, and it cannot Ignite. THE CAP: in 1.0 it has 10 cooldown charges and gains one every 0.2 s (line 1207, released), up from 5 every 0.5 s. One wingbeat into 10 Ignited monsters spends 10 charges for 10 explosions, and the bank refills to 5 a second. Each explosion carries the first enemy's Ignite into the next pack, so the burn walks outward without you aiming. THE PRIMER (L6, L20): Fan needs Ignited targets and cannot Ignite them itself. Birth of Fury's 1.0 Flamewalker skill leaves Ignited Ground with every step, and its Ignites can Spread (line 199). Blasphemy with Flammability supplies the Ignite chance on Wing Blast's own Fire share (about 28% of a rare talisman's damage). On a boss there is one target, so Fan fires once per wingbeat (about 1.2/s), well under its 5/s cap. The cap only pays out on packs.",
+  "skills": [
+   {
+    "name": "Wing Blast",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Fan The Flames II",
+     "Rapid Attacks II"
+    ],
+    "why": "The only damage button. Fan The Flames II is the payoff. Rapid Attacks II is 20% increased Attack Speed in 1.0 (line 1209 of its page history), which means more wingbeats and so more Fan triggers on a boss, where the cap is not the limit. A third support is left empty on purpose: nothing verified earns that socket, and Elemental Penetration's 1.0 value was not readable on the cached page (L9)."
+   },
+   {
+    "name": "Blasphemy",
+    "role": "aura",
+    "set": 1,
+    "supports": [
+     "Flammability"
+    ],
+    "why": "Used only as a primer, not the pitch. Flammability raises Wing Blast's chance to Ignite the boss so that Fan has something to hit. The Spirit line is Blasphemy plus one curse. Drop order: nothing to shed first; if Spirit is short, drop the whole aura and rely on Flamewalker."
+   },
+   {
+    "name": "Flamewalker",
+    "role": "utility",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by Birth of Fury. Persistent, so assume it reserves Spirit (L15) until its page says otherwise. Walking lays Ignited Ground that primes packs and bosses for Fan."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Talisman: high Physical damage, Adds Fire damage, Attack Speed, crit chance, Mana Leech or Mana on Hit",
+    "why": "Wing Blast requires Talismans. The added Fire is the build's own Ignite source; Fan's explosion ignores weapon damage.",
+    "required": true
+   },
+   {
+    "slot": "boots",
+    "name": "Birth of Fury (1.0 version)",
+    "why": "Flamewalker: Ignited Ground on every step with Ignites that can Spread, +25% of Armour applies to Fire damage, and Flammability cannot be inflicted on you (lines 199–200). 'These changes do not affect existing versions', so it must be a new copy. Without it, Flammability alone primes the boss and the floor falls (see risks).",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare: +Strength, increased Fire damage, Energy Shield",
+    "why": "Strength tilts Elemental Expression toward Fiery Explosion (cached: chance is proportional to Strength).",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Attack Speed",
+    "why": "In 1.0 Wing Blast has 0.3 s Added Attack Time (line 970). Speed only shortens the weapon part, so each 10% is worth less than it reads. It is still the boss multiplier, because on a boss Fan triggers once per wingbeat.",
+    "nodes": []
+   },
+   {
+    "keyword": "increased Fire Damage / Attack Damage",
+    "why": "Fan's explosion is a Fire Attack not based on weapon, so weapon-local mods do nothing for it. Generic Attack and Fire increases scale both hits.",
+    "nodes": []
+   },
+   {
+    "keyword": "Ignite chance / Flammability Magnitude",
+    "why": "Fan's whole payoff is gated on Ignited targets.",
+    "nodes": []
+   },
+   {
+    "keyword": "Critical Hit Chance (Melee)",
+    "why": "Raises the Elemental Expression rate.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Wing Blast throws you backwards on every press, so each attack is also a step out of melee range. This is positional defence, not a number.",
+   "Second pool: Energy Shield on Evasion, about 2,000 ES on top of about 3,500 Life (estimate). Wing Blast spends Mana and never touches either pool.",
+   "Mana ledger (L13): Wing Blast at gem 20 costs 55 Mana at about 1.2 casts/s, so 66 Mana/s spent. With about 1,000 Mana and memory-rank base regen of about 4%/s (40/s), the net is −26/s and the pool empties in about 38 s. Mana Leech or Mana on Hit on the talisman closes the gap. If it cannot, a Mana flask every ~30 s does.",
+   "Birth of Fury: +25% of Armour applies to Fire damage, and Flammability cannot be inflicted on you."
+  ],
+  "progression": {
+   "levelling": "Wing Blast is a Tier 3 gem (level 6) on any talisman, with Fan The Flames II (Tier 4, item level 45) once it drops. Before that, Fan The Flames (Tier 2) does the same trigger job. Prime with the talisman's own fire. Before Flamewalker, use Flammability.",
+   "earlyMaps": "Rare talisman with added Fire and Attack Speed, Blasphemy and Flammability, Rapid Attacks II. Take ...and Scatter Them to the Winds at the first Trial.",
+   "endgame": "Birth of Fury (new copy) for Flamewalker priming, then crit on the talisman to wake up Elemental Expression, then ES on Evasion."
+  },
+  "playstyle": "Walk through the pack, then tap Wing Blast. You hop backwards, the pack is shoved away (or pulled with Empire's Grasp), and every burning monster hit pops a cone of fire that sets the next group alight. On a boss you circle on Flamewalker's trail and tap Wing Blast whenever you need to step back. Each tap is one hit, one Fan explosion, and occasionally a Fiery Explosion.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "Boss floor, before resistances, on one timeline at 1.2 wingbeats/s. Wing Blast: about 160 average talisman damage × 2.92 × 2.8 increased = about 1,300 per hit, so about 1,560 DPS. Fan: about 400 × 2.4 (no melee increases; it is 'not melee') = about 960 per explosion × 1.2/s = about 1,150 DPS, at about 60% Ignite uptime about 690. Floor about 2.3k. With full Ignite uptime and Elemental Expression the upside is about 3.5–4k, gated on tests. This is a weak boss build. The engine is the point.",
+   "Ignite uptime on a pinnacle is unproven. Wing Blast's Fire share is small, and Fan cannot Ignite. This is day-one test 1.",
+   "Flamewalker's 1.0 Ignite magnitude, and whether its Ignites count as 'Ignited' for Fan, are unread (the notes give only the skill's description).",
+   "Line 1207 names 'Fan The Flames' generically. I read it as applying to Fan The Flames II's triggered skill too (the pre-1.0 page shows the same 0.5 s / 5 uses). Day-one test: count explosions from one wingbeat into a 10-pack.",
+   "Wing Blast 'Cannot cause Stun buildup', so its Shockwave on Heavy Stun only happens if something else primes the stun. I count it at zero."
+  ],
+  "evidence": [
+   {
+    "claim": "Fan The Flames: 10 cooldown charges, one gained every 0.2 s (was 5 / 0.5 s)",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 1207",
+    "rank": "released"
+   },
+   {
+    "claim": "Fan The Flames II supports Wind skills that Hit; on Ignited targets it triggers a 3.5 m cone explosion, 163% of 196–294 base Fire at gem 20, not weapon-based, Spreads Ignite, cannot Ignite",
+    "source": "poe2db Fan_The_Flames_II page (tools/poe2db.mjs page)",
+    "rank": "released"
+   },
+   {
+    "claim": "Wing Blast is tagged Wyvern, Melee, Wind, uses Talismans, launches you backwards, knocks back, and can be used during other skills to interrupt them; 1.0: 0.3 s Added Attack Time and roughly 10% more damage",
+    "source": "poe2db Wing_Blast page; Version_1.0.0.txt line 970",
+    "rank": "released"
+   },
+   {
+    "claim": "Flame Breath is not a Wind skill (tags: Shapeshift, Wyvern, AoE, Sustained, Fire, Duration, Channelling, Detonator), so Fan cannot go on it; in 1.0 it has a 6 s cooldown and a 30% movement penalty",
+    "source": "data/poe2db/pre/Flame_Breath.txt; Version_1.0.0.txt line 957",
+    "rank": "released"
+   },
+   {
+    "claim": "Birth of Fury now grants Flamewalker (Ignited Ground trail, Ignites can Spread), +25% of Armour applies to Fire damage, Flammability cannot be inflicted on you; existing copies unaffected",
+    "source": "Version_1.0.0.txt lines 198–200; Birth_of_Fury.txt",
+    "rank": "released"
+   },
+   {
+    "claim": "Elemental Expression triggers on Melee Critical Hit with a 0.25 s cooldown; in 1.0 it is an Attack and Fiery Explosion converts 100% to Fire",
+    "source": "poe2db Elemental_Expression page; Version_1.0.0.txt line 780",
+    "rank": "released"
+   },
+   {
+    "claim": "Rapid Attacks II is 20% increased Attack Speed in 1.0 (was 25%)",
+    "source": "data/poe2db/pre/Rapid_Attacks_II.txt version history",
+    "rank": "released"
+   },
+   {
+    "claim": "Catalysing Elements shares Elemental Discharge's support category, so the two cannot share a skill",
+    "source": "poe2db Catalysing_Elements page ('Category: Elemental Discharge')",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L2: every gem was checked against the 1.0 notes (Wing Blast 970, Fan 1207, Rapid Attacks II 20%, Flame Breath 957).",
+   "L3: boss DPS uses one timeline. The cap of 5/s is never added on a boss, where Fan is limited to the wingbeat rate.",
+   "L6 / L20: the Ignite primer is named for every stage, and Ignite uptime on a pinnacle is the first day-one test.",
+   "L9: the third support socket is left empty rather than filled with an unpriced gem.",
+   "L12: Fan's multiplier is applied only to Fan's own Hit; Wing Blast supports are not assumed to boost the triggered explosion.",
+   "L13: Mana ledger at −26/s with a named cover, plus a second pool (ES) the cost cannot drain, as asked of me last round.",
+   "L18: Elemental Expression, unverified ascendancy notables and Flamewalker priming are kept out of the floor.",
+   "L11: day-one tests are ones that can change the plan: Ignite uptime, and explosion count per wingbeat."
+  ],
+  "playerBar": {
+   "onTheMove": "Wing Blast has no movement-speed penalty on its page (0%). Every press moves you backwards, so the boss damage is dealt while repositioning.",
+   "buttons": [
+    "Wing Blast"
+   ],
+   "newToPlayer": "A Wind-skill detonator. The cooldown-capped explosion fires off existing Ignites and carries them from pack to pack, rather than creating Ignites or consuming them. TAKEAWAYS FOR THE FLAME BREATH BUILD: (1) Wing Blast + Fan The Flames II + Rapid Attacks II as the second button, on the same Talisman and in the same Wyvern form. It fills Flame Breath's new 6 s cooldown (line 957). Every hit on an Ignited enemy triggers a Fan explosion: Fire Attack damage not based on weapon, about 400 base at gem 20, scaled by the same attack and Fire increases as the Repulsion Wave. With 10 charges at 5/s it spreads the boss's compounded Ignite onto the pack behind. The wingbeat's knockback is reversed by Empire's Grasp into a pull, and each hit on a cursed enemy can keep Repulsion popping between breaths. Test: whether Wing Blast interrupting a running Flame Breath ends the channel. If it does, press it only in the cooldown gap. (2) Birth of Fury (1.0 copy) in the boots slot. Flamewalker's Ignited Ground means more new Ignites while you walk, so more Fireflower self-hits and Ruby Charm uses in Flame Breath's gaps. +25% of Armour applying to Fire damage makes the Fireflower self-hit safer. It scales with Ignite Magnitude; the 1.0 Flamewalker base is unread. Test: that 'Flammability cannot be inflicted on you' does not stop the Fireflower loop. (3) Warning: Catalysing Elements is in Elemental Discharge's support category, so it can never sit next to Elemental Discharge."
+  },
+  "inCharacter": "Look at that one line in the notes: Fan The Flames, ten charges, one every 0.2 seconds, and nobody blinked! It only fits Wind skills, and the Wyvern has a Wind skill hiding in plain sight. One wingbeat into a burning pack and ten cones of fire go off at once, each carrying the burn to the next pack. On a boss it is honest and modest. On the Flame Breath build, it gives the 6-second cooldown something to do."
+ },
+ "run": {
+  "secs": 218,
+  "lookups": 16,
+  "cost": 1.2566315000000001,
+  "agent": "claude"
+ }
+}

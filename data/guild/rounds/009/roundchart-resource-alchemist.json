@@ -1,0 +1,474 @@
+{
+ "nodes": [
+  {
+   "id": "running-assault",
+   "label": "Running Assault",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "40% less movement penalty from skills (line 696)",
+   "detail": [
+    "Pathfinder, first node, the only one priced",
+    "Lightning Spear's 50% penalty (line 972) × 0.6 = 30%"
+   ],
+   "supports": []
+  },
+  {
+   "id": "spear-weapon",
+   "label": "Rare spear",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "About 150 Physical per hit (assumed), attack speed, crit chance",
+   "detail": [
+    "Every Lightning Spear term scales with weapon damage",
+    "Crit chance sets the Cast on Critical rate"
+   ],
+   "supports": []
+  },
+  {
+   "id": "lightning-spear",
+   "label": "Lightning Spear",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "The only button: 343% at gem 20, 1.17 attacks/s, 22.5% penalty",
+   "detail": [
+    "50% movement penalty in 1.0 (line 972)",
+    "Cost 46 Mana at gem 20 (cached), not ~30",
+    "Secondary bolts (234%) hit other enemies only, so not on a lone boss"
+   ],
+   "supports": [
+    "Mobility",
+    "Rapid Attacks II"
+   ]
+  },
+  {
+   "id": "crit-chance",
+   "label": "Critical Hit Chance with Spears",
+   "type": "passive",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "12.5% crit: 1 − 0.875^1.17 ≈ 14.5% chance of a crit each second",
+   "detail": [
+    "Tree keyword that raises the Cast on Critical deposit rate"
+   ],
+   "supports": []
+  },
+  {
+   "id": "cast-on-critical",
+   "label": "Cast on Critical",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "100 Spirit; Energy per crit scaled by the boss's Ailment Threshold",
+   "detail": [
+    "Needs 60 Energy for Living Bomb's 0.6 s cast",
+    "1.0 removed a hidden Energy multiplier (line 1015)",
+    "Boss trigger rate unpriced, likely very low"
+   ],
+   "supports": []
+  },
+  {
+   "id": "living-bomb",
+   "label": "Living Bomb",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Seed: 481–721 Fire at gem 20, one per enemy in 1.0 (line 908)",
+   "detail": [
+    "Pops at 200% of the enemy's Ailment Threshold",
+    "Keep at 0% quality: quality raises the pop threshold by up to 200%"
+   ],
+   "supports": []
+  },
+  {
+   "id": "seed-pop",
+   "label": "Seed detonation",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Spear hits fill 200% of Ailment Threshold, then the seed explodes",
+   "detail": [
+    "Boss pop rate unread: plausibly 10+ s per pop at 1,800 DPS",
+    "In packs, kills chain the seeds: clear only"
+   ],
+   "supports": []
+  },
+  {
+   "id": "fire-infusion",
+   "label": "Fire Infusion",
+   "type": "resource",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Left by each pop, collected at any range (line 895); no spender",
+   "detail": [
+    "Unspent resource, an admitted L9 break"
+   ],
+   "supports": []
+  },
+  {
+   "id": "infusion-spender",
+   "label": "Infusion spender",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: nothing in the build spends the Fire Infusions",
+   "detail": [
+    "Author points them at the player's Remnant build instead"
+   ],
+   "supports": []
+  },
+  {
+   "id": "ignite",
+   "label": "Ignite",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Each bomb Fire Hit ignites for 20% of the Hit per second",
+   "detail": [
+    "Rides on the bomb, so as rare as the pops"
+   ],
+   "supports": []
+  },
+  {
+   "id": "spear-dps",
+   "label": "Boss floor: spear",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "150 × 3.43 × 3.0 ≈ 1,544 per hit × 1.17/s ≈ 1,806 DPS",
+   "detail": [
+    "The only priced damage; bombs excluded",
+    "Lowest floor of the round"
+   ],
+   "supports": []
+  },
+  {
+   "id": "pack-chain",
+   "label": "Pack chain detonations",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "One seed in every body, kills set off chains: counted as clear",
+   "detail": [
+    "Lines 908 and 895"
+   ],
+   "supports": []
+  },
+  {
+   "id": "life-pool",
+   "label": "Life and Evasion",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "About 4,500 Life, ~15k Evasion, 0 Armour, 0% Chaos resistance",
+   "detail": [
+    "Largest Physical hit ~4,500; Elemental ~18,000 at 75% res",
+    "Thawing Charm for Freeze; Shock and Ignite open"
+   ],
+   "supports": []
+  },
+  {
+   "id": "leech-gloves",
+   "label": "Physical leech gloves",
+   "type": "gear",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "6% Physical Attack Leech, priced at 0; recovery is a Life Flask",
+   "detail": [
+    "Lightning Spear's Physical share is unread"
+   ],
+   "supports": []
+  },
+  {
+   "id": "mana-ledger",
+   "label": "Mana ledger",
+   "type": "resource",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "46 Mana × 1.17/s ≈ −54/s vs ~40/s regen: about −14/s",
+   "detail": [
+    "800 Mana lasts about 57 s; Mana Flask needed",
+    "Author booked ~30 Mana from memory"
+   ],
+   "supports": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "running-assault",
+   "to": "lightning-spear",
+   "kind": "enables",
+   "label": "30% move penalty"
+  },
+  {
+   "from": "spear-weapon",
+   "to": "lightning-spear",
+   "kind": "scales",
+   "label": "weapon damage"
+  },
+  {
+   "from": "lightning-spear",
+   "to": "spear-dps",
+   "kind": "scales",
+   "label": "343% per hit"
+  },
+  {
+   "from": "crit-chance",
+   "to": "cast-on-critical",
+   "kind": "scales",
+   "label": "crits add Energy"
+  },
+  {
+   "from": "lightning-spear",
+   "to": "cast-on-critical",
+   "kind": "triggers",
+   "label": "Critical Hits"
+  },
+  {
+   "from": "cast-on-critical",
+   "to": "living-bomb",
+   "kind": "triggers",
+   "label": "at 60 Energy"
+  },
+  {
+   "from": "living-bomb",
+   "to": "seed-pop",
+   "kind": "enables",
+   "label": "plants seed"
+  },
+  {
+   "from": "lightning-spear",
+   "to": "seed-pop",
+   "kind": "triggers",
+   "label": "hits pop seed"
+  },
+  {
+   "from": "seed-pop",
+   "to": "ignite",
+   "kind": "enables",
+   "label": "Fire Hit"
+  },
+  {
+   "from": "seed-pop",
+   "to": "fire-infusion",
+   "kind": "enables",
+   "label": "leaves Infusion"
+  },
+  {
+   "from": "fire-infusion",
+   "to": "infusion-spender",
+   "kind": "requires",
+   "label": "no spender"
+  },
+  {
+   "from": "seed-pop",
+   "to": "pack-chain",
+   "kind": "scales",
+   "label": "chains on kills"
+  },
+  {
+   "from": "ignite",
+   "to": "pack-chain",
+   "kind": "scales",
+   "label": "burn"
+  },
+  {
+   "from": "lightning-spear",
+   "to": "mana-ledger",
+   "kind": "requires",
+   "label": "46 Mana each"
+  },
+  {
+   "from": "leech-gloves",
+   "to": "life-pool",
+   "kind": "sustains",
+   "label": "priced at 0"
+  },
+  {
+   "from": "lightning-spear",
+   "to": "leech-gloves",
+   "kind": "sustains",
+   "label": "Physical hits"
+  }
+ ],
+ "groups": [
+  {
+   "id": "spear-floor",
+   "label": "Spear floor",
+   "note": "",
+   "nodes": [
+    "running-assault",
+    "spear-weapon",
+    "lightning-spear",
+    "spear-dps"
+   ]
+  },
+  {
+   "id": "seed-exchange",
+   "label": "Seed exchange",
+   "note": "",
+   "nodes": [
+    "crit-chance",
+    "cast-on-critical",
+    "living-bomb",
+    "seed-pop",
+    "ignite",
+    "fire-infusion",
+    "infusion-spender",
+    "pack-chain"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defences and upkeep",
+   "note": "",
+   "nodes": [
+    "life-pool",
+    "leech-gloves",
+    "mana-ledger"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Bombs barely fire on bosses",
+   "detail": "Cast on Critical's Energy is scaled by the share of the boss's Ailment Threshold each crit deals, and seeds pop only at 200% of it, so at ~14.5% crit a second the bomb may land once a minute. The Ailment Scholar, Crit Engineer, Attack Savant and Trigger Architect say this is structurally low, not merely unpriced.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Ailment Scholar",
+    "The Crit Engineer",
+    "The Attack Savant",
+    "The Trigger Architect",
+    "The Pinnacle Racer"
+   ],
+   "nodes": [
+    "cast-on-critical",
+    "seed-pop"
+   ]
+  },
+  {
+   "title": "1,800 DPS boss floor",
+   "detail": "The only priced damage is a plain spear at about 1,806 DPS, the round's lowest, and the pitch admits the takeaways are the real dividend. The Pinnacle Racer clocks a 50M-Life pinnacle at over seven hours.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Racer",
+    "The Juiced Farmer",
+    "The Off-Meta Alchemist",
+    "The Diablo Convert",
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "spear-dps"
+   ]
+  },
+  {
+   "title": "100 Spirit earns nothing",
+   "detail": "Cast on Critical is the build's biggest cost and its payoff is booked at zero in the floor, breaking L9. The Defence Auditor and Minion Conductor call it Spirit spent on a trigger that rarely fires.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Defence Auditor",
+    "The Minion Conductor",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "cast-on-critical"
+   ]
+  },
+  {
+   "title": "Mana ledger runs negative",
+   "detail": "Cached Lightning Spear costs 46 Mana at gem 20, not ~30, so 54 Mana/s against ~40 regen is −14/s and 800 Mana lasts about 57 s. The Ailment Scholar and Juiced Farmer fact-checked it.",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The Ailment Scholar",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "mana-ledger",
+    "lightning-spear"
+   ]
+  },
+  {
+   "title": "Infusions never spent",
+   "detail": "Every pop leaves a Fire Infusion that nothing in the build uses, a knowing L9 break. Nearly every critic, from the Attack Savant to Fresh Exile, called it wasted loot.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Attack Savant",
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "fire-infusion",
+    "infusion-spender"
+   ]
+  },
+  {
+   "title": "Crit buff is Gemling-only",
+   "detail": "The '10% increased crit' change comes from line 625, inside the Gemling Advanced Thaumaturgy quality list, so it is not a general 1.0 change. The Off-Meta Alchemist and Trigger Architect point to line 1015 (hidden Energy multiplier removed) as the real one.",
+   "severity": "low",
+   "factcheck": true,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "cast-on-critical"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Takeaways for the player",
+   "detail": "Every critic rated the takeaways the round's best: Uhtred's Omen on Explosive Transmutation, with Elemental Discharge as the one other support, levels both through line 1193; Armour Explosion on Repulsion (line 1136) is priced and testable. The Pinnacle Bosser, Crit Engineer and League-Start Guide Writer led the praise.",
+   "value": "high",
+   "by": [
+    "The Pinnacle Bosser",
+    "The Crit Engineer",
+    "The League-Start Guide Writer",
+    "The Minion Conductor",
+    "The Defence Auditor"
+   ],
+   "nodes": [
+    "living-bomb",
+    "fire-infusion"
+   ]
+  },
+  {
+   "title": "One button, clean move pass",
+   "detail": "Lightning Spear at 50% (line 972) × 0.6 from Running Assault (line 696) = 30%, and 22.5% with Mobility, all from released lines. The Attack Savant, Bosser and Hardcore Survivalist all agreed it passes the bar.",
+   "value": "medium",
+   "by": [
+    "The Attack Savant",
+    "The Pinnacle Bosser",
+    "The Hardcore Survivalist",
+    "Fresh Exile"
+   ],
+   "nodes": [
+    "running-assault",
+    "lightning-spear"
+   ]
+  },
+  {
+   "title": "Crit maths and quality trap",
+   "detail": "Crit per second uses 1 − 0.875^1.17 ≈ 14.5% as L10 asks, and the floor carries no speculative bomb. The Ailment Scholar and Diablo Convert singled out the catch that Living Bomb quality raises its pop threshold.",
+   "value": "medium",
+   "by": [
+    "The Ailment Scholar",
+    "The Crit Engineer",
+    "The Diablo Convert",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "crit-chance",
+    "living-bomb"
+   ]
+  }
+ ]
+}

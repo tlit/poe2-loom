@@ -1,0 +1,234 @@
+{
+ "id": "009-ailment-scholar",
+ "round": 9,
+ "persona": "ailment-scholar",
+ "personaName": "The Ailment Scholar",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "The Barb Ledger: Poisoned-Impale Detonation Blade Vortex Pathfinder",
+  "pitch": "Every dagger stab poisons the boss and leaves an Impale in it. Blade Vortex then rips the Impales out, and on a Poisoned target each pull is a detonation in 1.0 (line 555, re-stated at 20% on line 1827) that adds a stack of Festering Wounds and turns into an orbiting blade. That blade poisons with 500% more Magnitude and cuts the boss while you walk. It is the first 1.0 build in the Guild to use the new Impale-from-Poison explosion. The engine is Physical and Chaos, with no Ignite, Remnant or curse in it.",
+  "class": "Ranger",
+  "ascendancy": "Pathfinder: Running Assault, then Sustainable Practices (the other points wait until a 1.0 tree is imported)",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Running Assault",
+    "why": "40% less movement penalty from using skills while moving (line 696). It applies to the Blade Vortex channel, and it is what keeps the walking bar within reach."
+   },
+   {
+    "order": 2,
+    "node": "Sustainable Practices",
+    "why": "60% of Evasion Rating also grants Elemental Damage Reduction (line 697): with about 12k Evasion that is the elemental layer in the ledger."
+   }
+  ],
+  "engine": "There are three stages, each read from a cached page. (1) PRIME: Viper Strike (dagger, 164% at gem 13 per the cached page, 85% of base attack speed) has 'Hits inflict Poison' and '100% more Magnitude of Poison'. With dual daggers both weapons hit separately at 25% less, and the target can hold +1 Poison from this skill. Impale (support) makes every hit Impale and stops it from extracting, so the stabs only load the boss. Impale has a 20-stack limit (line 554). (2) DETONATE: Blade Vortex (dagger channel, 160% of base attack speed, 40% more while dual wielding) 'hits one Impaled target per Attack time' to Extract an Impale. Extracting an Impale from a Poisoned target explodes for unscalable Physical damage equal to 20% of the Impale's stored damage, hits everything within 1.5 m, and inflicts Festering Wounds: +2% effect of Poison per stack, 4 s, up to 20 stacks (line 1827). (3) ORBIT: each extraction makes a blade (max 50, 5 hits each, one orbit every 0.67 s at 1.5 m). 'Blades Extracted from Poisoned targets Poison on Hit, with 500% more Magnitude.' Blades keep orbiting after you stop channelling, so most of the boss damage lands while you walk. My own rule, the consumption rule: an Impale is consumed once. Its stored damage is counted only in the explosion, never again in the blade, because the blade's damage is its own 25% hit. The Poison stack limit is counted honestly: only the two strongest Poisons tick (base 1, plus 1 from dual wielding), so blade Poisons only count where they beat Viper's.",
+  "skills": [
+   {
+    "name": "Viper Strike",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Impale",
+     "Brutality I"
+    ],
+    "why": "The primer and fast hitter. It applies Poison and Impale on every weapon hit, at about 3.3 hits/s with dual daggers. From range it dashes to the target, so each stab also closes the gap. Brutality I is here and only here, and it boosts the Physical that Impale stores (L1)."
+   },
+   {
+    "name": "Blade Vortex",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Execute I"
+    ],
+    "why": "The detonator. Each extraction is a Poisoned-Impale explosion plus a blade. Execute I is the only priced support: about ×1.2 on blade hits in the last 35% of the boss bar (memory value, upside only)."
+   },
+   {
+    "name": "Herald of Plague",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "For clearing only: on a kill it spreads each regular Poison to a different enemy (line 1022). It counts as zero on bosses, and it reserves Spirit (L15). It is dropped first if Spirit is short."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare dagger: high flat Physical, +% Physical, attack speed, Critical Hit Chance",
+    "why": "Viper's hit sets the Poison, the Impale's stored damage and the blade's 25% hit.",
+    "required": true
+   },
+   {
+    "slot": "offhand",
+    "name": "Rare dagger, same mods",
+    "why": "Dual wielding gives +1 Poison on the target and makes Blade Vortex 40% faster at extracting.",
+    "required": true
+   },
+   {
+    "slot": "body",
+    "name": "Rare evasion body: Life, Evasion, resistances",
+    "why": "Feeds Sustainable Practices.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: Life, +% Magnitude of Poison, attack speed",
+    "why": "Poison Magnitude is one of the few Poison scalers left after line 810.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Recovery: about 1,000 Life per use (memory).",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Magnitude of Poison",
+    "why": "Scales both ticking Poisons directly.",
+    "nodes": []
+   },
+   {
+    "keyword": "Impale Effect / Impale Magnitude",
+    "why": "Line 554 says the 1.0 tree has new Impale options. These scale the explosion, which is 20% of stored damage.",
+    "nodes": []
+   },
+   {
+    "keyword": "Movement Speed Penalty from using Skills while moving",
+    "why": "Stacks with Running Assault for the channel.",
+    "nodes": []
+   },
+   {
+    "keyword": "Evasion Rating",
+    "why": "Sustainable Practices turns it into Elemental Damage Reduction.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Pool: about 4,500 Life (rare gear, assumed).",
+   "Physical: Evasion about 12,000 (assumed), roughly 45–55% chance to evade (memory curve). That mitigates nothing against slams.",
+   "Elemental: 75% resistances, plus Sustainable Practices 60% of Evasion as Elemental Damage Reduction (line 697, capped by the game, memory).",
+   "Recovery: Life Flask about 1,000 per use. No leech priced.",
+   "Largest raw hit survived: Physical about 4,500 (no Armour); Elemental about 4,500 / (0.25 × 0.7) ≈ 25,000, if Elemental Damage Reduction reaches 30% (assumed).",
+   "Ailments: none beyond resistances. A Thawing Charm and a Stone Charm (rare charms) cover Freeze and Stun."
+  ],
+  "progression": {
+   "levelling": "No Viper Strike before level 52. Until then use any dagger or bow attack with Impale and walk Blade Vortex in at 52. Before Blade Vortex there is no detonation: you level on plain hits.",
+   "earlyMaps": "Viper Strike + Impale, Blade Vortex, Herald of Plague, rare daggers. Floor about 2,400 DPS (sheet below).",
+   "endgame": "+% Poison Magnitude and Impale nodes from the 1.0 tree, gem 20 Viper Strike (extrapolated), daggers with 150+ average Physical."
+  },
+  "playstyle": "FLOOR SHEET, lone boss, one 1 s timeline, rare daggers assumed at 100 average Physical, 1.5 APS, +150% increased Physical, +30% increased attack speed. VIPER: 100 × 2.5 × 1.64 × 0.75 (dual wield) = 307 per weapon hit; 1.5 × 0.85 × 1.3 = 1.66 strikes/s, 3.3 hits/s → 1,020 hit DPS. POISON (memory formula, 20%/s of Physical + Chaos hit; flagged): 307 × 0.2 × 2 (100% more) = 123/s, × 1.26 (Festering Wounds at about 13 steady stacks: 3.3 extractions/s × 4 s, capped at 20 → I take 13 to allow for misses) = 155. Two Poisons tick = 310 DPS. BLADES: one blade per extraction, 3.3/s; each lives 5 hits ≈ 3.3 s at about 1.5 boss hits/s, so about 11 alive, 16.5 hits/s × 62.5 (100 × 2.5 × 0.25) = 1,030 DPS. Blade Poison 62.5 × 0.2 × 6 = 75/s, below Viper's 123, so it is not counted (stack limit). EXPLOSIONS: 20% of stored Impale damage × 3.3/s. Impale's stored amount is unread, so this is an upside line and not in the floor. FLOOR ≈ 1,020 + 310 + 1,030 ≈ 2,360 DPS. ON SCREEN: the Impale stack count shows under the boss's debuff bar, and Festering Wounds shows as a stacked debuff (memory: unseen). Press Viper until Impales show about 6–8, hold Blade Vortex for a second, then walk.",
+  "budget": "low",
+  "difficulty": 3,
+  "risks": [
+   "WALKING BAR: Viper Strike's page carries no 'can perform skill while moving' flag and is typed AttackInPlace, so every stab roots for about 0.45 s. Only the dash from range moves you. I am not hiding it: on paper this build FAILS 'fights on the move' unless the day-one test shows the blades plus Poison carry about 55% of DPS while walking. The rooted share is the 1,020 Viper hit DPS.",
+   "Blade Vortex's movement penalty was not on the lines I read. Day-one test: walk while channelling with Running Assault taken.",
+   "Impale's stored damage and the Poison formula are memory rank. The explosion is kept out of the floor until it is read.",
+   "Line 555 says 100% of stored damage and line 1827, in the later block, says 20%. I priced the later and lower figure.",
+   "The Poison stack limit (1 base, +1 dual wield) is inferred from line 539, line 523 and Viper's own line. If the base limit is higher, Poison DPS scales up."
+  ],
+  "evidence": [
+   {
+    "claim": "Extracting Impale from a Poisoned target explodes for 20% of stored damage within 1.5 m and inflicts Festering Wounds (+2% Poison effect, 4 s, 20 stacks)",
+    "source": "Version_1.0.0.txt line 1827 (line 555 earlier at 100%)",
+    "rank": "released"
+   },
+   {
+    "claim": "Hits that can inflict Impale cannot Extract it; Impale limit 20 stacks",
+    "source": "Version_1.0.0.txt lines 554, 556; Impale support page",
+    "rank": "released"
+   },
+   {
+    "claim": "Blade Vortex extracts one Impale per attack time, 160% base speed, 40% more dual wielding; blades from Poisoned targets Poison with 500% more Magnitude; 50 blades, 5 hits, 0.67 s orbit",
+    "source": "poe2db page Blade Vortex (cached)",
+    "rank": "released"
+   },
+   {
+    "claim": "Viper Strike: 164% at gem 13, 85% attack speed, 100% more Poison Magnitude, +1 Poison dual wielding, AttackInPlace",
+    "source": "poe2db page Viper Strike",
+    "rank": "released"
+   },
+   {
+    "claim": "Poison base duration 4 s; Poison supports removed; tree Poison sources removed",
+    "source": "Version_1.0.0.txt lines 538, 1262, 810",
+    "rank": "released"
+   },
+   {
+    "claim": "Running Assault 40% less penalty; Sustainable Practices 60% Evasion as Elemental DR",
+    "source": "Version_1.0.0.txt lines 696–697",
+    "rank": "released"
+   },
+   {
+    "claim": "Elemental Discharge now scales with the level of the gem it supports (takeaway 2)",
+    "source": "Version_1.0.0.txt line 1193",
+    "rank": "released"
+   },
+   {
+    "claim": "Repulsion: Ward cost per Explosion; quality +20% more damage vs Immobilised; Remnants of Kalguur 50% Remnant on Immobilising (takeaways 1, 4)",
+    "source": "Version_1.0.0.txt lines 1008, 1007, 1688; poe2db page Repulsion",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L3: one-timeline floor of about 2,360 DPS with every term derived",
+   "L14: each Impale is consumed once, and its stored damage is not counted again in the blade",
+   "L18: the explosion and Execute I are kept out of the floor because Impale's stored amount is unread",
+   "L2 and L21: checked line 683 (Twister 20% duration), which is Gemling-only, and rejected Twister for it",
+   "L23: the walking bar is stated as a likely FAIL rather than averaged away",
+   "L1: each support on one skill only",
+   "L5: no channel to hold rooted, but I gave raw-hit figures anyway",
+   "L20: the Poison chance is 100% from 'Hits inflict Poison', so no threshold is needed",
+   "Broke L7 knowingly: there is no unique at all, and the progression has a pre-52 gap that I name rather than patch"
+  ],
+  "playerBar": {
+   "onTheMove": "Partial, and I say so. Blades (about 1,030 DPS) and Poison (about 310) land while walking. Viper Strike's 1,020 hit DPS roots about 0.45 s per stab (no can-move flag), with no penalty number to cut. If the day-one test shows the blades cannot carry it, the build fails this bar.",
+   "buttons": [
+    "Viper Strike",
+    "Blade Vortex"
+   ],
+   "newToPlayer": "Poison and Impale as the fuel, and a detonation (the 1.0 Poisoned-Impale explosion plus Festering Wounds) that the player's builds never touch. There is no Ignite, Remnant, curse or charm loop anywhere in it."
+  },
+  "takeaways": [
+   {
+    "title": "Repulsion at 20% quality: +20% more Wave damage on a Heavy-Stunned boss",
+    "slot": "Repulsion gem quality",
+    "scales": "Repulsion Wave (Physical Attack)",
+    "source": "poe2db Repulsion page quality line; line 1688 (Light Stun is not Immobilised, so Heavy Stun is); the Wave's own 10% more Stun buildup per Fragility × 20 Fragility = +200% more",
+    "detail": "The Wave sets up its own Immobilise. It also fires Remnants of Kalguur's 50% Remnant on Immobilising (line 1007), which feeds Explosive Transmutation.",
+    "test": "Heavy Stun a map boss and compare Wave damage numbers before and during the stun. Count the Remnants that drop on the stun."
+   },
+   {
+    "title": "Elemental Discharge is levelled by its host, not by Intelligence",
+    "slot": "The spell carrying Elemental Discharge, plus helmet or amulet '+# to Level of all Spell Skills'",
+    "scales": "Elemental Discharge Fire hit",
+    "source": "line 1193",
+    "detail": "Intelligence on gear no longer raises Discharge. Every +1 level on the host spell does. Move Discharge onto the highest-level spell that hits.",
+    "test": "Read Discharge's tooltip damage, put on +1 spell level, and read it again."
+   },
+   {
+    "title": "Impale on Repulsion: Flame Breath re-deals every Wave",
+    "slot": "A Repulsion support socket (swap out the weakest utility support)",
+    "scales": "Repulsion Wave Physical, re-dealt by extraction",
+    "source": "Impale support page ('Supports Attacks'; the Wave is tagged Attack); lines 554, 556",
+    "detail": "Waves Impale, and Flame Breath's 800%-speed Hits cannot Impale, so they extract it at once (up to 20 stacks). Cost: Impale's 120% cost multiplier raises the Ward cost per Explosion (line 1008).",
+    "test": "Socket it, then watch for the Impale debuff and a second Physical number after each Wave."
+   },
+   {
+    "title": "Explosive Transmutation at 20% quality: +23% blast area, Ward back for Repulsion",
+    "slot": "Explosive Transmutation gem quality",
+    "scales": "Remnant blasts (1.8 → 2.0 m radius) and Repulsion uptime",
+    "source": "poe2db Explosive Transmutation page quality; line 1008 (Repulsion pays Ward per Explosion)",
+    "detail": "30% increased Runic Ward Cost Efficiency on blasts that cost 7–30 Ward leaves Ward for more Waves.",
+    "test": "Fight a map boss for 30 s at 0% and then at 20% quality. Compare the lowest point of the Ward bar and the number of Waves."
+   }
+  ],
+  "inCharacter": "I read line 1827 twice: 20%, not the 100% of line 555, and I priced the smaller. Each Impale is consumed exactly once. I count it in the explosion and never in the blade it becomes, and I admit plainly that the stab roots. For the heartbeat build the finding I would underline is line 1688: Heavy Stun is Immobilise, so the Wave's own Fragility stun pays for its own quality bonus."
+ },
+ "run": {
+  "secs": 349,
+  "lookups": 18,
+  "cost": 1.5899130000000004,
+  "agent": "claude"
+ }
+}

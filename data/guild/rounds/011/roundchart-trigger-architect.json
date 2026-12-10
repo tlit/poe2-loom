@@ -1,0 +1,557 @@
+{
+ "nodes": [
+  {
+   "id": "into-the-breach",
+   "label": "Into the Breach",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Remnant income: feeds Purple stacks, Transmutation and Power Charges",
+   "detail": [
+    "Acolyte of Chayula, first point",
+    "Reserves Spirit (defences)"
+   ]
+  },
+  {
+   "id": "choice-of-power",
+   "label": "Choice of Power",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "All Flames Purple; Remnants 50% more effect, picked up 50% further away",
+   "detail": [
+    "Cached page",
+    "Takes the point Chayula's Gift had"
+   ]
+  },
+  {
+   "id": "unravelling",
+   "label": "Unravelling",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Chaos also counts towards Ignite Magnitude (line 761), about ×1.6 Ignite",
+   "detail": [
+    "Needs Waking Dream (line 759)",
+    "Shock option (line 762) not taken"
+   ]
+  },
+  {
+   "id": "powertread",
+   "label": "Powertread",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "20% of Remnants become Power Charge Remnants; costs ×0.8 on other pickups",
+   "detail": [
+    "Lines 291–295, released",
+    "Needs a new 1.0 copy",
+    "Needs 0.17 charges/s: about 0.85 Remnants/s on a lone boss (unread)"
+   ]
+  },
+  {
+   "id": "power-charge",
+   "label": "Power Charge",
+   "type": "resource",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "One per breath Empowers Flame Breath; supply rate on a lone boss unread",
+   "detail": [
+    "Pass mark: 8 of 10 breaths Empowered",
+    "Fallback: Power Leylines (rate unread)"
+   ]
+  },
+  {
+   "id": "flame-breath",
+   "label": "Flame Breath",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "The heartbeat: 9.6 ticks/s, 4 s breath on a 6 s cooldown (line 957)",
+   "detail": [
+    "Empowered: gains 50% of damage as Lightning",
+    "Ignites Compound; UsableWhileMoving at −30%",
+    "Mana about 188 per use with the Shock support"
+   ],
+   "supports": [
+    "Knockback",
+    "Searing Flame II",
+    "Magnified Area II",
+    "Stormfire",
+    "Shock"
+   ]
+  },
+  {
+   "id": "quality-second",
+   "label": "Quality: +1 s Rage-free",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: page line 43 gives 5 s of 6 breathing at 20% quality",
+   "detail": [
+    "Found by the Crit Engineer on the same page",
+    "×1.25 uptime left unclaimed"
+   ]
+  },
+  {
+   "id": "shock",
+   "label": "Shock",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Rolled by the Lightning third of each tick; chance vs pinnacle threshold unread",
+   "detail": [
+    "Shock support: 100% more chance to Shock",
+    "Damage taken about 20% (memory)",
+    "Pass: 50% uptime over 30 s"
+   ]
+  },
+  {
+   "id": "ignite",
+   "label": "Ignite",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Fire-only base; Lightning does not feed it. Stormfire adds 25% on Shocked",
+   "detail": [
+    "Cached Ignite page: 20% per second of the Fire Hit",
+    "Stormfire line 1309, released"
+   ]
+  },
+  {
+   "id": "fireflower",
+   "label": "Fireflower",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Ignite self-hit fires the Ruby Charm loop; up to about 210 Life/s drain",
+   "detail": [
+    "100 Fire per Ignite, about 33 after res",
+    "No recovery figure given against it"
+   ]
+  },
+  {
+   "id": "bijouborne",
+   "label": "Bijouborne (belt)",
+   "type": "gear",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: Midnight Braid displaces it, cutting Cast on Charm Use and charm slots",
+   "detail": [
+    "Raised by the Crit Engineer",
+    "Rune of Liberation's extra slot assumed its slots"
+   ]
+  },
+  {
+   "id": "cast-on-charm-use",
+   "label": "Cast on Charm Use",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Ruby Charms spent by Fireflower fire the player's spell",
+   "detail": [
+    "Elemental Discharge sits on Explosive Transmutation, not here"
+   ]
+  },
+  {
+   "id": "explosive-transmutation",
+   "label": "Explosive Transmutation",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Remnant pickup blasts; host of Elemental Discharge on the player's board",
+   "detail": [
+    "Falls to ×0.8 under Powertread"
+   ],
+   "supports": [
+    "Elemental Discharge"
+   ]
+  },
+  {
+   "id": "blasphemy",
+   "label": "Blasphemy",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Repulsion curse inside Blasphemy; breath Hits pop the Waves",
+   "detail": [
+    "Shocked boss takes more from every Wave (upside)"
+   ],
+   "supports": [
+    "Repulsion"
+   ]
+  },
+  {
+   "id": "brass-dome",
+   "label": "The Brass Dome",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Runic Ward kept; −10 Spirit closed by Against the Darkness",
+   "detail": [
+    "Max res −10 to −5% (line 496)",
+    "Enfolding Dawn is an A/B test"
+   ]
+  },
+  {
+   "id": "physical-layer",
+   "label": "Physical mitigation",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: Chayula's Gift dropped, Armour unpriced, 5,200 largest slam",
+   "detail": [
+    "Answer given: walk out in the 2 s gap",
+    "Nothing for a slam mid-breath"
+   ]
+  },
+  {
+   "id": "boss-damage",
+   "label": "Boss damage",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Breath Hit ×1.5 when Empowered; Ignite ×1.25 on Shocked boss (upside)",
+   "detail": [
+    "Module floor: +320% of weapon hit per second",
+    "No full engine DPS given",
+    "Upside ×1.5 applies to Ignite share only, not all payoffs"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "into-the-breach",
+   "to": "choice-of-power",
+   "kind": "enables",
+   "label": "Remnant income"
+  },
+  {
+   "from": "into-the-breach",
+   "to": "powertread",
+   "kind": "enables",
+   "label": "Remnants"
+  },
+  {
+   "from": "powertread",
+   "to": "power-charge",
+   "kind": "converts",
+   "label": "20% of Remnants"
+  },
+  {
+   "from": "powertread",
+   "to": "explosive-transmutation",
+   "kind": "conflicts",
+   "label": "×0.8 pickups"
+  },
+  {
+   "from": "choice-of-power",
+   "to": "power-charge",
+   "kind": "sustains",
+   "label": "50% pickup range"
+  },
+  {
+   "from": "choice-of-power",
+   "to": "unravelling",
+   "kind": "enables",
+   "label": "Purple Chaos"
+  },
+  {
+   "from": "power-charge",
+   "to": "flame-breath",
+   "kind": "enables",
+   "label": "Empower"
+  },
+  {
+   "from": "quality-second",
+   "to": "flame-breath",
+   "kind": "scales",
+   "label": "+1 s breath"
+  },
+  {
+   "from": "flame-breath",
+   "to": "shock",
+   "kind": "enables",
+   "label": "Lightning third"
+  },
+  {
+   "from": "flame-breath",
+   "to": "ignite",
+   "kind": "triggers",
+   "label": "Fire Hits"
+  },
+  {
+   "from": "unravelling",
+   "to": "ignite",
+   "kind": "scales",
+   "label": "Chaos counts"
+  },
+  {
+   "from": "shock",
+   "to": "ignite",
+   "kind": "scales",
+   "label": "Stormfire ×1.25"
+  },
+  {
+   "from": "ignite",
+   "to": "fireflower",
+   "kind": "triggers",
+   "label": "self-hit"
+  },
+  {
+   "from": "fireflower",
+   "to": "cast-on-charm-use",
+   "kind": "triggers",
+   "label": "Ruby Charms"
+  },
+  {
+   "from": "bijouborne",
+   "to": "cast-on-charm-use",
+   "kind": "requires",
+   "label": "grants it"
+  },
+  {
+   "from": "cast-on-charm-use",
+   "to": "explosive-transmutation",
+   "kind": "triggers",
+   "label": "casts spell"
+  },
+  {
+   "from": "flame-breath",
+   "to": "blasphemy",
+   "kind": "triggers",
+   "label": "pops curses"
+  },
+  {
+   "from": "flame-breath",
+   "to": "boss-damage",
+   "kind": "scales",
+   "label": "Empowered Hit"
+  },
+  {
+   "from": "ignite",
+   "to": "boss-damage",
+   "kind": "scales",
+   "label": "burn"
+  },
+  {
+   "from": "explosive-transmutation",
+   "to": "boss-damage",
+   "kind": "scales",
+   "label": "blasts"
+  },
+  {
+   "from": "blasphemy",
+   "to": "boss-damage",
+   "kind": "scales",
+   "label": "Waves"
+  },
+  {
+   "from": "shock",
+   "to": "boss-damage",
+   "kind": "scales",
+   "label": "damage taken"
+  },
+  {
+   "from": "fireflower",
+   "to": "brass-dome",
+   "kind": "conflicts",
+   "label": "210 Life/s drain"
+  }
+ ],
+ "groups": [
+  {
+   "id": "charge-module",
+   "label": "Power Charge module",
+   "note": "",
+   "nodes": [
+    "powertread",
+    "power-charge",
+    "quality-second",
+    "shock"
+   ]
+  },
+  {
+   "id": "chayula",
+   "label": "Chayula ascendancy",
+   "note": "",
+   "nodes": [
+    "into-the-breach",
+    "choice-of-power",
+    "unravelling"
+   ]
+  },
+  {
+   "id": "engine",
+   "label": "Breath and Ignite engine",
+   "note": "",
+   "nodes": [
+    "flame-breath",
+    "ignite",
+    "fireflower",
+    "bijouborne",
+    "cast-on-charm-use",
+    "explosive-transmutation",
+    "blasphemy"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defences",
+   "note": "",
+   "nodes": [
+    "brass-dome",
+    "physical-layer"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Belt swap cuts charm loop",
+   "detail": "Midnight Braid replaces Bijouborne, which grants Cast on Charm Use and the charm slots, so the Fireflower → Ruby → Cast on Charm Use loop breaks. The Crit Engineer raised it; Rune of Liberation's extra slot assumed those slots too.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "bijouborne",
+    "cast-on-charm-use"
+   ]
+  },
+  {
+   "title": "Free quality second missed",
+   "detail": "Flame Breath's page line 43 gives 1 s more Rage-free breath at 20% quality, so 5 of 6 s is reachable and the 4 s cycle leaves ×1.25 on the table. The Pinnacle Racer fact-checked it as wrong, and most critics flagged it.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Pinnacle Racer",
+    "The Attack Savant",
+    "The Off-Meta Alchemist",
+    "The Diablo Convert",
+    "The Minion Conductor",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "quality-second",
+    "flame-breath"
+   ]
+  },
+  {
+   "title": "Shock chance never priced",
+   "detail": "The Lightning third of a tick against a pinnacle threshold is a small chance, and 100% more of small is still small, so the Shock socket is dead until tested. The Ailment Scholar and Resource Alchemist want a stated chance; the Juiced Farmer notes ×1.5 'across the engine' over-applies Stormfire, which touches only Ignite.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Resource Alchemist",
+    "The Pinnacle Racer",
+    "The Juiced Farmer",
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "shock",
+    "ignite",
+    "boss-damage"
+   ]
+  },
+  {
+   "title": "No full damage floor",
+   "detail": "The sheet gives only the module's +320% of weapon hit per second, omitting the gem's 70–109% damage and increases, so it cannot be compared with the twin's 3,926. Searing Flame II's ×0.8 on the same Hit is never netted out.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Defence Auditor",
+    "The League-Start Guide Writer",
+    "The Pinnacle Bosser",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "boss-damage",
+    "flame-breath"
+   ]
+  },
+  {
+   "title": "Remnant rate too hopeful",
+   "detail": "8 of 10 Empowered breaths needs about 0.85 Remnants/s on a lone boss, an unread rate, and Leylines are an unread fallback. The Pinnacle Bosser and Minion Conductor want Leylines as the planned supply.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The Minion Conductor",
+    "The Ailment Scholar",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "power-charge",
+    "powertread"
+   ]
+  },
+  {
+   "title": "Drain and slams unanswered",
+   "detail": "The 210 Life/s Fireflower drain has no recovery figure, only 'the player's loop holds', and with Chayula's Gift dropped and Armour unpriced a 5,200 slam mid-breath kills. The Defence Auditor and Hardcore Survivalist pressed both.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Defence Auditor",
+    "The Hardcore Survivalist",
+    "The Juiced Farmer",
+    "Fresh Exile"
+   ],
+   "nodes": [
+    "fireflower",
+    "physical-layer"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Shock has a real source",
+   "detail": "Nearly every critic liked that the Shock support gives Stormfire an actual primer, which the Crit Engineer's twin lacks, so ×1.25 on Ignite is a plausible upside rather than a hope.",
+   "value": "high",
+   "by": [
+    "The Ailment Scholar",
+    "The Defence Auditor",
+    "The Minion Conductor",
+    "The Diablo Convert",
+    "Fresh Exile"
+   ],
+   "nodes": [
+    "shock",
+    "flame-breath"
+   ]
+  },
+  {
+   "title": "Keeps the whole ascendancy",
+   "detail": "Unravelling's Ignite option and The Brass Dome stay, and Powertread's ×0.8 Remnant cost sits on the same sheet with an A/B pass mark. The League-Start Guide Writer and Pinnacle Bosser called this the fix for last round.",
+   "value": "high",
+   "by": [
+    "The League-Start Guide Writer",
+    "The Pinnacle Bosser",
+    "The Returning Casual",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "unravelling",
+    "powertread",
+    "brass-dome"
+   ]
+  },
+  {
+   "title": "Lightning kept off Ignite",
+   "detail": "The Empower is read correctly: Lightning raises the breath's Hit, not its Fire-based Ignite, so Stormfire is the only route in. The Juiced Farmer and Crit Engineer praised the clean split.",
+   "value": "medium",
+   "by": [
+    "The Juiced Farmer",
+    "The Crit Engineer",
+    "The Attack Savant",
+    "The Pinnacle Racer"
+   ],
+   "nodes": [
+    "ignite",
+    "power-charge"
+   ]
+  }
+ ]
+}

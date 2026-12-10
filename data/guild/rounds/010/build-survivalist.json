@@ -1,0 +1,292 @@
+{
+ "id": "010-survivalist",
+ "round": 10,
+ "persona": "survivalist",
+ "personaName": "The Hardcore Survivalist",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "The Glancing Ledger: Deflect-Fired Charm Wyvern",
+  "pitch": "The player's Flame Breath Wyvern keeps beating exactly as it does now, but a Briskwrap body and a Legacy of Elevore Rune turn every boss hit I deflect into a used charm, so Cast on Charm Use gets a second trigger that runs on what a lone boss does to me, not on packs. The same layer that fires the charms makes the hit smaller, so the more the boss swings, the more it pays for the build and the less it costs me.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Into the Breach, Purple Flames of Chayula, Choice of Power, Harmonic Remnants (memory rank: names from the player's own board, not a released 1.0 tree)",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Into the Breach",
+    "why": "Remnant income the engine already counts on. It reserves Spirit (L15), so it needs a Spirit line: about 30 with no supports (memory rank), and it is shed last."
+   },
+   {
+    "order": 2,
+    "node": "Purple Flames of Chayula",
+    "why": "Purple stacks give extra Chaos damage that Unravelling folds into the Ignite. This is the player's engine: used here, not the pitch."
+   },
+   {
+    "order": 3,
+    "node": "Choice of Power",
+    "why": "Guarantees the Purple Chaos that the Unravelling converter needs (L19). Its roughly 6 stacks are booked as about +60% extra Chaos on the Hit (earlier Guild reading, memory rank) and kept out of the floor (L18)."
+   },
+   {
+    "order": 4,
+    "node": "Harmonic Remnants",
+    "why": "More Remnants per second means more Explosive Transmutation pickups. Provisional: if a released 1.0 defensive node turns up, it takes this slot first (L24)."
+   }
+  ],
+  "engine": "The heartbeat is the player's, unchanged. Flame Breath (cached page: 800% of base attack speed, Ignites from one use Compound, 60% less Ignite Magnitude; 1.0 line 957: 6 s cooldown and a 30% movement penalty while used) ignites on every tick. It pops the Repulsion curses and pulls the pack in with Empire's Grasp, and every new Ignite triggers Fireflower's Fire Hit on me, which uses the Ruby Charms and through them Cast on Charm Use. NEW MODULE: Briskwrap (1.0 line 213) gives Deflection Rating equal to 20–30% of Evasion Rating, and the Legacy of Elevore Rune (1.0 line 1366) says 'Use a Random Charm when you Deflect a Hit'. Each deflected boss hit is a charm use on a different event from Fireflower's fire hit, so under L16 it adds rate rather than overflow. With six charm slots (line 549, up from 3), the random pick lands on Ruby, Thawing, Topaz or Amethyst, and every pick fires Cast on Charm Use. What it adds per second: at about 0.5 boss hits per second and about 35% Deflect chance (memory rank), that is roughly 0.18 extra charm uses per second, or about 10 extra Cast on Charm Use triggers a minute, and the rate rises when the boss swings more. These come from boss attacks, not pack kills, which is the boss multiplier the Guild asked me for.",
+  "skills": [
+   {
+    "name": "Flame Breath",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Ignite III",
+     "Eternal Flame II",
+     "Elemental Penetration",
+     "Knockback"
+    ],
+    "why": "The heartbeat. 30% movement penalty (line 957), exactly at the bar. Elemental Penetration replaces Fire Penetration II, which 1.0 removes (line 1209, L2). Knockback is what Empire's Grasp reverses into the pull."
+   },
+   {
+    "name": "Blasphemy",
+    "role": "aura",
+    "set": 1,
+    "supports": [
+     "Repulsion"
+    ],
+    "why": "The player's Repulsion Wave payoff, carried as is. Spirit is listed under defences."
+   },
+   {
+    "name": "Elemental Discharge",
+    "role": "trigger",
+    "set": 1,
+    "supports": [],
+    "why": "Consumes the Ignite on its own. It has no cost in 1.0 (line 839), so added Mana or Life costs never touch it."
+   },
+   {
+    "name": "Explosive Transmutation",
+    "role": "trigger",
+    "set": 1,
+    "supports": [],
+    "why": "Remnant pickups explode. The player's own piece."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "body",
+    "name": "Briskwrap",
+    "why": "Gain Deflection Rating equal to 20–30% of Evasion Rating, +20–30% Cold Resistance, 40–60% increased Flask Life Recovery rate (cached page; 1.0 line 213). This is the layer that powers the module. Displaces The Brass Dome and its Runic Ward, and drops Brass Dome's 1.0 penalty of −5 to −10% to all maximum Elemental Resistances (line 496).",
+    "required": true
+   },
+   {
+    "slot": "weapon",
+    "name": "Rare Quarterstaff with the Legacy of Elevore Rune (slot is memory rank: confirm where Legacy runes socket on day one)",
+    "why": "Use a Random Charm when you Deflect a Hit (line 1366). Without it the module is worth zero (L20).",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "The Hollow Mask",
+    "why": "Wildwood's Gifts and Ancient Blooms refill the six charms. The player's own piece. It costs 10% of each resistance, which the ledger budgets for.",
+    "required": false
+   },
+   {
+    "slot": "gloves",
+    "name": "Empire's Grasp",
+    "why": "Reverses the knockback into a pull. 1.0 adds Sundered Armour on knockback against Fully Broken Armour (line 397); existing copies keep the old text.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Fireflower",
+    "why": "Every new Ignite triggers a Fire Hit on me, which fires the Ruby Charms.",
+    "required": true
+   },
+   {
+    "slot": "belt",
+    "name": "Bijouborne",
+    "why": "Cast on Charm Use. Every charm the module fires becomes a cast.",
+    "required": true
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: +Maximum Life, two Elemental Resistances (Cold and Lightning first)",
+    "why": "Resistance budget: about 60–70% from the two res mods together. Fire is deliberately left 25 short because the Ruby Charm covers it (see takeaways).",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: +Maximum Life, Lightning Resistance, Chaos Resistance",
+    "why": "Fills the rest of the budget. A Vaal corruption can add 'Recouped as Life'.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Ruby Charm ×2, Thawing Charm, Topaz Charm, Amethyst Charm, Sapphire Charm (six slots, line 549)",
+    "why": "Every one of them fires Cast on Charm Use when the Deflect picks it. Ruby gives +25% Fire Resistance for 4 s and uses 20 of 40 charges (cached page). Thawing is the Freeze answer.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "With Briskwrap's 40–60% increased Flask Life Recovery rate.",
+    "required": false
+   },
+   {
+    "slot": "jewel",
+    "name": "Against the Darkness (Time-Lost Diamond)",
+    "why": "'Notable Passive Skills in Radius also grant +6–8 to Spirit' (line 1473). This is one of its 2 random modifiers (cached page), so it is a roll to chase, not a given.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Deflection Rating",
+    "why": "Each point is more charm uses on a boss. This is the module's rate stat.",
+    "nodes": []
+   },
+   {
+    "keyword": "increased Evasion Rating",
+    "why": "Briskwrap turns 20–30% of Evasion into Deflection Rating, so Evasion scales both layers.",
+    "nodes": []
+   },
+   {
+    "keyword": "Maximum Fire Resistance",
+    "why": "Each +1% cuts Fireflower's self-hit by about 3% of its size near the cap.",
+    "nodes": []
+   },
+   {
+    "keyword": "Charm Effect / Charm Charges",
+    "why": "Six charms on two trigger events. Charges, not slots, become the limit.",
+    "nodes": []
+   },
+   {
+    "keyword": "Spirit",
+    "why": "Blasphemy, Repulsion and Into the Breach all reserve Spirit.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "POOL: about 4,800 Life at level 90 (memory rank: no 1.0 tree imported). Flask Life Recovery rate +50% from Briskwrap.",
+   "PHYSICAL: Evasion about 14,000 on a Briskwrap plus tree setup, and 25% of it, about 3,500, as Deflection Rating. Deflect chance about 35% (memory rank). Deflected hits taken at about 60% (memory rank). Largest raw Physical hit survived: 4,800 if not deflected, about 8,000 if deflected (4,800 ÷ 0.6).",
+   "ELEMENTAL: 75/75/75 after The Hollow Mask's −10% each. Fire runs at 50% from gear plus 25% from the Ruby Charm, which is up whenever Fireflower is firing (cached: 4 s, 20 of 40 charges). Largest Elemental hit at 75%: 4,800 ÷ 0.25 = 19,200 raw, or about 32,000 if also deflected.",
+   "CHAOS: about +30% from a ring and the Amethyst Charm. Chaos hits are the one layer here with no mitigation beyond that.",
+   "RECOVERY ON A LONE BOSS: Life Flask about 1,000 per use with Briskwrap. Ancient Blooms refill flasks and charms. Fireflower costs about 30 Life a hit at about 2 hits a second, so −60 Life/s against flask recovery; with no flask, 4,800 Life lasts about 80 s (L13).",
+   "AILMENTS: Freeze is answered by the Thawing Charm, Ignite by the Ruby Charm (fire res), and Shock by the Topaz Charm (memory rank: lightning version of the Ruby condition). The Deflect also fires a random one of these on a hit.",
+   "SPIRIT: Blasphemy with Repulsion about 60 plus Into the Breach about 30 = 90 against about 100 base (memory rank). Drop order: Repulsion's support cost first, Into the Breach last (L15)."
+  ],
+  "progression": {
+   "levelling": "Self-cast Fire skills to prime Ignites until Flame Breath is available. Any Evasion body. Ruby and Thawing Charms in the first two slots. The module is off until the rune: no Deflection payoff is booked.",
+   "earlyMaps": "Flame Breath with Fireflower and Bijouborne online (the player's own loop). Briskwrap from about level 22. Rings chosen for resistances. Six charm slots filled as drops allow.",
+   "endgame": "Legacy of Elevore Rune runeforged in, Against the Darkness for Spirit, Evasion and Deflection on the tree, and max fire res pushed to 80%."
+  },
+  "playstyle": "Hold Flame Breath and keep walking. The charm bar under the flasks shows six charms; when one flashes while nothing fire-related hit you, that was a Deflect firing it. Flask rule: drink at half Life, never pre-emptively, because Blooms refill it. If Life drops more than 300 a second with no boss attacks, Fireflower is outrunning recovery, so step out of the Ignite pile for a second. One button, plus dodge roll.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "Where the Legacy of Elevore Rune sockets and what runeforging costs are not on a cached page (memory rank). If it goes in a slot this build needs elsewhere, the module moves to that slot or is lost.",
+   "Deflect chance per Deflection Rating and how much a deflected hit avoids are memory rank. The 0.18 charm uses per second is a test-gated upside, not in the floor (L18).",
+   "Briskwrap's 1.0 corpse lines do not apply to existing copies (line 213 context). That does not matter here: the Deflection line is what counts.",
+   "Whether Fireflower's self-hit can be Deflected is unread. If it can, the module also fires on self-hits: more rate, and luck in the self-damage budget.",
+   "Swapping out The Brass Dome loses Runic Ward 750–1,000 and any Ward-based payoff the player counts on."
+  ],
+  "evidence": [
+   {
+    "claim": "Legacy of Elevore Rune: Use a Random Charm when you Deflect a Hit",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 1366",
+    "rank": "released"
+   },
+   {
+    "claim": "Briskwrap: Deflection Rating equal to 20–30% of Evasion Rating, +20–30% Cold Resistance, 40–60% increased Flask Life Recovery rate",
+    "source": "cached poe2db Briskwrap page; 1.0 line 213",
+    "rank": "released"
+   },
+   {
+    "claim": "Up to 6 Charm Slots in 1.0 (previously 3); belt implicit +1–2",
+    "source": "1.0 lines 549, 1492",
+    "rank": "released"
+   },
+   {
+    "claim": "Flame Breath: 6 s cooldown, 30% movement penalty while used (previously 40%)",
+    "source": "1.0 line 957; cached Flame Breath page",
+    "rank": "released"
+   },
+   {
+    "claim": "Ruby Charm: +25% Fire Resistance for 4 s, used when you take Fire damage from a Hit, 20 of 40 charges",
+    "source": "cached poe2db Ruby Charm page (unchanged: not in 1.0 notes)",
+    "rank": "released"
+   },
+   {
+    "claim": "Enfolding Dawn (body): +100 Spirit, +10–20% all Elemental Resistances in 1.0, 50–100% increased Armour and Energy Shield",
+    "source": "cached poe2db Enfolding Dawn page; 1.0 line 398",
+    "rank": "released"
+   },
+   {
+    "claim": "Against the Darkness: Notable Passive Skills in Radius also grant +6–8 Spirit; one of 2 random modifiers; jewel radii cut 30%",
+    "source": "1.0 lines 1472–1473; cached Against the Darkness page",
+    "rank": "released"
+   },
+   {
+    "claim": "The Brass Dome: −10 to −5% to all Maximum Elemental Resistances in 1.0",
+    "source": "1.0 line 496",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L25: the player's Flame Breath engine is kept whole. The new idea is a module bolted on (Deflect → random charm → Cast on Charm Use), with its rate per second stated.",
+   "L16: the Deflect is a different event from Fireflower's fire hit, so it adds charm uses rather than overflow.",
+   "L20: the module's condition is a Deflect, supplied by Briskwrap's Deflection Rating. Without the rune it is booked at zero.",
+   "L24, L5: full ledger, with Physical and Elemental separate, recovery on a lone boss, named ailment answers, and the largest raw hit survived for each.",
+   "L2: Fire Penetration II replaced by Elemental Penetration.",
+   "L13: Fireflower's Life drain is given per second, with how long the pool lasts.",
+   "L15: a Spirit line with a drop order.",
+   "L18: Deflect rate and Choice of Power stacks kept out of the floor as test-gated upside.",
+   "BROKEN ON PURPOSE, L3 and L26: no fresh gem-table DPS sheet. The player's bar says the engine is proven in game and not to be re-judged on paper. The module's value is given as triggers per second instead."
+  ],
+  "playerBar": {
+   "onTheMove": "Flame Breath is UsableWhileMoving (cached tags) with a 30% movement penalty while used (line 957), exactly at the bar. Deflects and charm casts happen while walking with no input.",
+   "buttons": [
+    "Flame Breath"
+   ],
+   "newToPlayer": "Deflection as a trigger: boss attacks fire your charms. Your builds fire charms only from your own Fireflower fire hit. This adds a second, boss-driven event that also makes those hits smaller, and it holds up on a lone pinnacle boss with no packs."
+  },
+  "takeaways": [
+   {
+    "slot": "charm and resistances",
+    "title": "Let the Ruby Charm carry 25% of your Fire Resistance",
+    "detail": "Ruby gives +25% Fire Resistance for 4 s whenever you take a Fire Hit (cached Ruby Charm page), and Fireflower hits you constantly, so it is effectively always up while fighting. Leave gear fire res 25 below cap: the 255% gear target drops to about 230%. Displaces nothing. Test: stand still with no Fireflower Ignite and check the Ruby lapses, which is the only window you are under cap.",
+    "value": "high"
+   },
+   {
+    "slot": "body (vs The Brass Dome)",
+    "title": "Brass Dome costs 5–10% max res; Enfolding Dawn returns it and pays the Spirit",
+    "detail": "The 1.0 Brass Dome has −10 to −5% to all maximum Elemental Resistances (line 496). Enfolding Dawn has +100 Spirit and +10–20% to all Elemental Resistances (line 398, cached page): that fixes the 10 Spirit shortfall about ten times over and gives 30–60% toward the 255%. Each point of max fire res back cuts the Fireflower self-hit: 35 Life at 65% fire res becomes 25 at 75%. Displaces Brass Dome's Runic Ward 750–1,000, so only take it if the Remnant blasts do not depend on Ward.",
+    "value": "high"
+   },
+   {
+    "slot": "jewel",
+    "title": "Against the Darkness closes the 10 Spirit gap",
+    "detail": "Notable Passive Skills in Radius also grant +6–8 Spirit (line 1473), so two notables in its radius give +12–16. Radius is cut 30% (line 1472) and the Spirit line is one of 2 random modifiers (cached page), so socket it where two notables sit inside Small radius. Displaces one rare resistance jewel, about −15% res.",
+    "value": "medium"
+   },
+   {
+    "slot": "charm slots 3–6",
+    "title": "Six charm slots, only Rubies filled",
+    "detail": "1.0 allows up to 6 Charm Slots (line 549). Thawing (Freeze), Topaz (Shock) and Amethyst (Chaos) each answer a lethal ailment and each fires Cast on Charm Use when its own condition is met: that is more events, not overflow (L16). Displaces nothing; it needs belt or rune slots (belt +1–2, line 1492; Rune of Liberation +1 on a weapon, line 1369).",
+    "value": "high"
+   },
+   {
+    "slot": "weapon rune",
+    "title": "Cast on Charm Use fires only on fire self-hits",
+    "detail": "Legacy of Elevore Rune: Use a Random Charm when you Deflect a Hit (line 1366). With any Deflection Rating, boss swings become charm uses, so roughly +10 Cast on Charm Use triggers a minute at about 35% Deflect (memory rank). Displaces whatever rune sits in that socket. Test on day one: where the rune sockets, and how many charm flashes you get with no fire hit.",
+    "value": "medium"
+   }
+  ],
+  "inCharacter": "Count them: 75 Elemental with the Ruby holding the fire line, a Deflect on one boss swing in three, Thawing for Freeze, a flask, and Blooms behind it. Five layers before I press anything. Then the joke: the boss's own attacks reload my charms. I like a build that gets paid for being hit, provided it never has to be hit twice."
+ },
+ "run": {
+  "secs": 199,
+  "lookups": 15,
+  "cost": 1.0561825000000002,
+  "agent": "claude"
+ }
+}

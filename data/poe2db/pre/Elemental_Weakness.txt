@@ -1,7 +1,7 @@
 # poe2db: Elemental_Weakness
 # source: https://poe2db.tw/us/Elemental_Weakness
-# fetched: 2026-12-06T17:25:34.901Z
-# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+# fetched: 2026-12-10T05:10:25.767Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
 
 - Elemental Weakness SkillGemElementalWeakness
 - Supported By /55
@@ -32,6 +32,7 @@ Additional Effects From Quality:
 (0—10)% increased Curse Magnitudes
 (0—50)% faster Curse Activation
 Skills can be managed in the Skills Panel.
+- Elemental Weakness:Now has a Duration of 8.4-9 seconds at Gem levels 7-20 (previously 6.4-7.4).
 Show hidden stats Open Video
 ## Recommended Support Gems /5
 Tier | Gems
@@ -95,14 +96,14 @@ ItemType
 Metadata/Items/Gem/SkillGemElementalWeakness
 ActiveSkillsCode
 elemental_weakness
-## Version history /3
+## Version history /4
 Version | Changes
+1.0.0 | - Elemental Weakness:Now has a Duration of 8.4-9 seconds at Gem levels 7-20 (previously 6.4-7.4).
 0.5.4b | * The Dominus' Providence Passive Skill no longer provides Unaffected by Elemental Weakness, which was not correctly applying. It now provides 30% reduced effect of Curses on you.
 * Fixed a bug where Cursecarver was unable to generate with Vulnerability as its chosen curse (those cases instead picked Elemental Weakness, leading to higher rates of that option). This does not change existing items.
 0.4.0 | - Temporal Chains, Elemental Weakness, Enfeeble, Vulnerability, Despair and Inevitable Agony now have lowered radius scaling for Gem Level 20+, increasing by 0.1 metres every 3 levels (previously every level).
 0.3.0 | - Flammability, Conductivity and Hypothermia have been combined into a single gem: Elemental Weakness. Existing copies of these gems have been updated but will not receive updated item art.
 ## Supported By /55
-- Active Type: Spell, Area, Duration, Trappable, Totemable, Mineable, Multicastable, Triggerable, Cold, Fire, Lightning, Cascadable, AppliesCurse, Unleashable, AreaSpell, UsableWhileMoving
 Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
 Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
 LifetapSupports any Skill, turning its Mana cost into a Life cost. Does not support Skills which reserve Spirit.
@@ -142,7 +143,7 @@ Lightning MasterySupports Lightning skills, granting them an additional level. D
 Spell CascadeSupports Cascadable Spells, causing them to Cascade to either side of the target area, along a randomly chosen axis.
 Cursed GroundSupports Curse Skills. Supported Curse Skills create areas which Curse Enemies so long as they are within them.
 Doedre's UndoingSupports Curse Skills. Supported Skills create an area which Curses Enemies within it, and spawns Witchtoads in that area. Witchtoads leap at enemies that get close, and seek out Cursed enemies with higher aggression. Dark Consequences will be Triggered when they hit enemies with their leap, violently exploding the Witchtoad.
-Burning InscriptionSupports any Skill which creates Runic Inscriptions when Cast, causing those Runic Inscriptions to trigger Burning Inscription when they expire. Burning Inscription is a Spell which creates Ignited Ground based off of your Maximum Mana.
+Burning Inscription
 Potent ExposureSupports Skills which apply Exposure to Enemies, increasing the effect of applied Exposure.
 Considered CastingSupports Spell Skills that Hit Enemies and you cast yourself, boosting Damage at the cost of Cast Speed.
 ExpanseSupports any Skill that you use yourself, granting it significantly higher Area of Effect but causing it to gain a long cooldown. Cannot support Skills which already have a cooldown.

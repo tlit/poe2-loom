@@ -1,10 +1,10 @@
 # poe2db: Verisium_Manifestations
 # source: https://poe2db.tw/us/Verisium_Manifestations
-# fetched: 2026-12-09T00:19:55.789Z
+# fetched: 2026-12-10T05:12:52.720Z
 # stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
 
 - Verisium Manifestations SkillGemVerisiumManifestation
-- Supported By /277
+- Supported By /288
 - Runeshape Combinations /2
 Verisium Manifestations
 Buff
@@ -99,9 +99,7 @@ verisium_manifestation
 Version | Changes
 0.5.0 | * Added 21 Kalguuran Skills that can be crafted from Remnants: Animus Exchange, Animus Splinters, Bitter Dead, Conductive Runes, Detonate Living, Eternal March, Explosive Transmutation, Fragments of the Past, Frostflame Nova, Grim Pillars, Hollow Shell, Leylines, Powered by Verisium, Refutation, Remnants of Kalguur, Repulsion, Runic Reprieve, Skyfall, Triskelion Cascade, Verisium Manifestations, and Voltaic Barrier.
 * Added 21 Kalguuran Skills that can be crafted from Remnants: Animus Exchange, Animus Splinters, Bitter Dead, Conductive Runes, Detonate Living, Eternal March, Explosive Transmutation, Fragments of the Past, Frostflame Nova, Grim Pillars, Hollow Shell, Leylines, Powered by Verisium, Rain of Blades, Refutation, Remnants of Kalguur, Repulsion, Runic Reprieve, Skyfall, Triskelion Cascade, Verisium Manifestations, Voltaic Barrier, and Wardbound Minions.
-## Supported By /277
-- Active Type: UsableWhileMoving, OngoingSkill, HasReservation, Persistent, AttackInPlace, Buff, Minion, CreatesMinion, Duration, UnlimitedTotems
-- Minion Type: Attack, Projectile
+## Supported By /288
 Fire AttunementSupports any skill that deals damage, causing them to Gain Fire Damage but deal less Cold and Lightning Damage.
 Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
 Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
@@ -153,11 +151,23 @@ Fire ExposureSupports any skill that Hits enemies, causing it to inflict Exposur
 Deep Cuts ISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Bleeding.
 Deep Cuts IISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Bleeding.
 Vitality ISupports Persistent Buff Skills, causing you to gain Life Regeneration while the Skill is active.
+Verisium Manifestations
+Manifest Rune
 Vitality IISupports Persistent Buff Skills, causing you to gain Life Regeneration while the Skill is active.
+Verisium Manifestations
+Manifest Rune
 Herbalism ISupports Persistent Buff Skills, causing you to gain increased Life recovery from Flasks while the Skill is active.
+Verisium Manifestations
+Manifest Rune
 Herbalism IISupports Persistent Buff Skills, causing you to gain increased Life recovery from Flasks while the Skill is active.
+Verisium Manifestations
+Manifest Rune
 Cannibalism ISupports Persistent Buff Skills, causing you to recover Life on kill while the Skill is active.
+Verisium Manifestations
+Manifest Rune
 Cannibalism IISupports Persistent Buff Skills, causing you to recover Life on kill while the Skill is active.
+Verisium Manifestations
+Manifest Rune
 RuptureSupports skills that Hit Enemies. Supported skills Aggravate Bleeding on Hitting Heavily Stunned Enemies.
 Armour Break ISupports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt.
 Armour Break IISupports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt. On Fully Breaking Armour with Supported Skills, you have a chance to gain an Endurance Charge.
@@ -175,10 +185,20 @@ Defy IISupports Attack Skills you use yourself. Hit Damage from Supported Skills
 HaemocrystalsSupports Attack Skills you use yourself which can cause Damaging Hits. Supported Skills Consume Bleeding on Hit to create explosive blood-filled crystals, but cannot themselves inflict Bleeding. Cannot Support Skills which already Consume Bleeding.
 DauntlessSupports Skills you use yourself which can cause Damaging Hits. Supported Skills cannot be used unless you have been stationary for a certain duration, but deal increasingly more damage the longer you are stationary. Cannot support Skills which have a cooldown or another usage Condition.
 Thornskin ISupports Persistent Buff Skills, causing you to deal increased Thorns Damage while the Supported Skill is active.
+Verisium Manifestations
+Manifest Rune
 Thornskin IISupports Persistent Buff Skills, causing you to deal increased Thorns Damage while the Supported Skill is active.
+Verisium Manifestations
+Manifest Rune
 Direstrike ISupports Persistent Buff Skills, causing you to deal increased Attack Damage while on Low Life while the Supported Skill is active.
+Verisium Manifestations
+Manifest Rune
 Direstrike IISupports Persistent Buff Skills, causing you to deal increased Attack Damage while on Low Life while the Supported Skill is active.
+Verisium Manifestations
+Manifest Rune
 Cool HeadedSupports Persistent Buff Skills, causing Ignite applied to you to last for a shorter duration while the Supported Skill is active.
+Verisium Manifestations
+Manifest Rune
 IncisionSupports Attack Skills. Supported Skills inflict Incision on Hit, which causes Enemies to be increasingly more likely to be inflicted with Bleeding. All Incision is removed from a target on inflicting it with Bleeding.
 Stoicism ISupports Attack Skills you use yourself. Supported Skills steadily gain more Damage, up to a cap. This Damage bonus is reset if you Dodge Roll or use a Travel Skill.
 Stoicism IISupports Attack Skills you use yourself. Supported Skills steadily gain more Damage, up to a cap. This Damage bonus is reset if you Dodge Roll or use a Travel Skill.
@@ -190,6 +210,8 @@ Uhtred's ExodusSupports Skills which can gain levels, granting them many additio
 Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
 Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
 Amanamu's TitheSupports Persistent Minion Skills, granting a chance when Supported Minions die for you to gain an Abyssal Monster Modifier.
+Verisium Manifestations
+Manifest Rune
 Zerphi's InfamySupports Attacks and Warcries you use yourself. Supported Skills gain a Glory requirement, and build Glory when you spend Life on Skills. Supported Skills deal more damage and have significantly
 increased area of effect.
 Rapid Attacks ISupports Attacks, causing them to Attack faster.
@@ -225,6 +247,15 @@ Lasting ShockSupports any skill that Hits enemies or inflicts Shock, causing its
 MomentumSupports any damaging skill that you use yourself, causing it to deal more damage if you move a sufficient distance while using the skill. Teleportation does not count towards the distance travelled.
 Close Combat ISupports Attacks, causing them to deal more damage to enemies based on how close they are to you.
 Close Combat IISupports Attacks, causing them to deal more damage to enemies based on how close they are to you.
+Second Wind ISupports Skills which have a cooldown, giving them extra uses of that cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+Verisium Manifestations
+Manifest Rune
+Second Wind IISupports Skills which have a cooldown, giving them extra uses of that cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+Verisium Manifestations
+Manifest Rune
+Second Wind IIISupports Skills which have a cooldown, giving them extra uses of that cooldown and causing them to recover your Life when a Skill is used and goes on cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+Verisium Manifestations
+Manifest Rune
 OverchargeSupports any skill that Hits enemies, making its Shocks more effective but reflecting them back to you as well.
 Neural OverloadSupports any skill that Hits enemies. Nearby enemies are marked when they are Primed for Electrocution, and hitting a marked enemy with a supported skill will Electrocute them.
 CorrosionSupports any skill that Hits enemies, causing Poison it applies to also Break enemy Armour. Cannot support skills that Consume Fully Broken Armour.
@@ -252,11 +283,21 @@ Swift Affliction IISupports any skill that deals damage, causing it to deal more
 Swift Affliction IIISupports any skill that deals damage, causing effects with a duration of one second or less to deal more non-Ailment damage over time.
 Slow PotencySupports any skill, causing inflicted Slows to be more powerful.
 Precision ISupports Persistent Buff Skills, causing you to gain increased Accuracy while the Skill is active.
+Verisium Manifestations
+Manifest Rune
 Precision IISupports Persistent Buff Skills, causing you to gain increased Accuracy while the Skill is active.
+Verisium Manifestations
+Manifest Rune
 Culling Strike ISupports Attack Skills, causing them to Cull Rare and Unique Enemies on Hit.
 Culling Strike IISupports Attack Skills, causing them to Cull Rare and Unique Enemies on Hit, and increasing the threshold at which they will Cull Enemies.
 Longshot ISupports Attacks, causing them to deal more damage from farther away.
 Longshot IISupports Attacks, causing them to deal more damage from farther away.
+Cooldown Recovery ISupports skills with Cooldowns, increasing the rate at which those Cooldowns Recover. Cannot modify the skills of minions.
+Verisium Manifestations
+Manifest Rune
+Cooldown Recovery IISupports skills with Cooldowns, increasing the rate at which those Cooldowns Recover. Cannot modify the skills of minions.
+Verisium Manifestations
+Manifest Rune
 Ricochet ISupports any Skill which creates Projectiles, giving those Projectiles a chance to Chain when impacting terrain.
 Ricochet IISupports any Skill which creates Projectiles, giving those Projectiles a chance to Chain when impacting terrain.
 Ricochet IIISupports any Skill which creates Projectiles, causing those Projectiles to Chain when impacting terrain, at the cost of any additional Projectiles, as well as causing them to always Pierce.
@@ -274,6 +315,8 @@ CommiserateSupports Skills you use or Trigger yourself, which can cause Damaging
 BlindsideSupports Skills which can cause Damaging Hits. Supported Skills are more likely to Critically Hit Blinded Enemies, and deal more Damage with Critical Hits against Blinded Enemies, but cannot themselves inflict Blind.
 Hit and RunSupports Attack Skills you use yourself which do not already have some Condition for use. Supported Skills can only be used after you have moved a certain distance, but have massively increased Skill Speed. Cannot support Skills which have a cooldown.
 Warm BloodedSupports Persistent Buff Skills, causing Freeze applied to you to last for a shorter duration while the Supported Skill is active.
+Verisium Manifestations
+Manifest Rune
 Frenzied RiposteSupports Attacks you use or Trigger yourself, causing them to Consume the Parried Debuff on Hit to grant you a Frenzy Charge. Cannot support Skills which already Consume the Parried Debuff.
 ImpaleSupports Attacks, causing them to Impale on Hit but making them unable to Extract Impale themselves.
 DeliberationSupports skills that can be used while moving, causing you to move slower while using them, but granting more damage in exchange.
@@ -284,15 +327,27 @@ Dominus' GraspSupports Projectile skills and any other skills that Chain, causin
 Tul's StillnessSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Contribute to Freeze Buildup.
 Rakiata's FlowSupports Skills that can cause Damaging Hits, causing those Hits to treat Enemy Elemental Resistances as inverted.
 Rigwald's FerocitySupports Attack skills, granting them Attack Speed at the cost of Damage or Damage at the cost of Attack Speed depending on Weapon Set they are used in. Does not modify skills used by Minions.
+Atziri's ImpatienceSupports Skills you use yourself that have Cooldowns, dramatically increasing the rate at which those Cooldowns Recover, but causing you to lose Life, Mana, and Energy Shield when they are used. Cannot Support Meta Skills or Persistent Skills, or modify the Skills of Minions.
+Verisium Manifestations
+Manifest Rune
 Tacati's IreSupports Skills which can cause Damaging Hits. Poison inflicted with Supported Skills deals Damage faster the higher your Rage.
 Garukhan's ResolveSupports Attack Skills you use yourself which do not already have some Condition for use. Supported Skills have a maximum Critical Hit chance, but will Bifurcate Critical Hit Chance.
 Arakaali's LustSupports any Skill that Hits Enemies, causing it to deal increasingly higher damage the more Poisons are on the target.
 Nova Projectiles IISupports Projectile Skills, making them fire extra Projectiles in a circle, at the cost of Damage and gaining a cooldown. Does not Support Skills which rain down Projectiles from above. Cannot Support Skills which already have a cooldown.
 Cold AttunementSupports any skill that deals damage, causing them to Gain Cold Damage but deal less Fire and Lightning Damage.
+Magnified Area ISupports any skill with an area of effect, making it larger.
+Verisium Manifestations
+Manifest Rune
+Magnified Area IISupports any skill with an area of effect, making it larger.
+Verisium Manifestations
+Manifest Rune
 SupercriticalSupports any skill that Hits enemies, causing it to deal more damage with Critical Hits but have less Critical Hit chance.
 Mana LeechSupports Attacks, causing their Physical damage to Leech Mana.
 Oisín's OathSupports Skills which Hit enemies, causing their Mana Leech to recover based on Elemental damage instead of Physical damage.
 Chaos AttunementSupports any skill that deals damage, causing them to Gain Chaos Damage but deal less Damage of other Types.
+Concentrated AreaSupports any skill with an area of effect, causing that area to be smaller but any area damage it deals to be higher.
+Verisium Manifestations
+Manifest Rune
 Cold PenetrationSupports any skill that Hits enemies, making those Hits Penetrate enemy Cold resistance.
 Elemental ArmySupports skills which create Minions, bolstering the Elemental Resistances of those Minions. Cannot support skills which create undamageable Minions.
 Ice Bite ISupports damaging skills and Warcries you use yourself. Freezing an enemy with supported skills infuses your damage with Cold damage for a short time.
@@ -323,18 +378,26 @@ Minion InstabilitySupports skills which create Minions, causing them to violentl
 Minion Pact ISupports damaging skills you use yourself, draining the life from one of your Minions on use in order to boost the skill's damage. Only takes effect if you have a Minion with enough life to drain the full amount.
 Minion Pact IISupports damaging skills you use yourself, draining the life from one of your Minions on use in order to boost the skill's damage. Only takes effect if you have a Minion with enough life to drain the full amount.
 Last GaspSupports Skills that create Persistent Minions, causing those Minions to fight on when they are fatally wounded, dying after a short duration.
+Verisium Manifestations
+Manifest Rune
 Tecrod's RevengeSupports Skills that create Persistent Minions, causing those Minions to fight on when they are fatally wounded, dying after a duration. Minions from Supported Skills gain Soul Eater and a burst of speed on entering this state.
+Verisium Manifestations
+Manifest Rune
 Cold ExposureSupports any skill that Hits enemies, causing it to inflict Exposure when it inflicts Freeze.
 Minion MasterySupports Minion skills, granting them an additional level. Does not support skills which do not have levels.
 Clarity ISupports Persistent Buff Skills, causing you to gain increased Mana Regeneration while the Skill is active.
+Verisium Manifestations
+Manifest Rune
 Clarity IISupports Persistent Buff Skills, causing you to gain increased Mana Regeneration while the Skill is active.
+Verisium Manifestations
+Manifest Rune
 Sacrificial Lamb ISupports Skills which create Minions, causing your Skills which can target Minions to prioritise targeting Minions from the Supported Skill before your other Minions where possible.
 Sacrificial Lamb IISupports Skills which create Minions, causing your Skills which can target Minions to prioritise targeting Minions from the Supported Skill before your other Minions where possible, as well as causing them to always be considered Detonatable.
 Potent ExposureSupports Skills which apply Exposure to Enemies, increasing the effect of applied Exposure.
 Rising TempestSupports Skills which deal Damage, raising Elemental Damage dealt for each Skill used Recently of a different Elemental type. Cannot support Minion Skills.
 ExciseSupports any damaging Skill that you use yourself, granting it significantly higher chance to Critically Hit, but causing it to gain a long cooldown. Cannot support Skills which already have a cooldown.
 ExecrateSupports any damaging Skill that you use yourself, granting it significantly higher chance to inflict Ailments on hit, but causing it to gain a long cooldown. Cannot support Skills which already have a cooldown.
-Bone ShrapnelSupports Skills which Hit Enemies. Supported Skills trigger Bone Shrapnel explosions when killing Pinned Enemies.
+Bone Shrapnel
 DerangeSupports Skills which you use yourself which can deal damage. Supported Skills gain an Energy Shield cost equal to your Intelligence, while also dealing more non-Ailment Damage over time based off of your Intelligence. Cannot support Channelling Skills.
 Profanity ISupports Skills you use yourself. Supported Skills consume a Corpse on use, dealing more Chaos Damage if they do.
 Profanity IISupports Skills you use yourself. Supported Skills consume many Corpses on use, dealing more Chaos Damage per Corpse consumed.
@@ -342,17 +405,33 @@ FreezeforkSupports Skills which can fire Projectiles. Projectiles from Supported
 VerglasSupports Skills you use yourself which can Hit Enemies. Supported Skills Gain a percentage of their Damage as Cold Damage when you destroy Ice Crystals.
 EmbitterSupports Skills which can Damage Enemies with Hits, causing all sources of Damage Gained to instead be treated as Damage Gained as extra Cold for Supported Skills.
 Crazed MinionsSupports Minion Skills which summon Reviving Minions. Supported Minions deal significantly more Damage if they have Revived Recently.
+Verisium Manifestations
+Manifest Rune
 DeathmarchSupports Skills which create Persistent Minions. Supported Minions will restore Life to nearby Allied Minions on death, as well as removing Ailments from those Minions.
+Verisium Manifestations
+Manifest Rune
 AmbrosiaSupports Skills you use yourself which damage enemies with Hits. Supported Skills consume a percentage of your maximum Mana Flask charges, Gaining a percentage of damage as extra Lightning damage per Mana Flask charge consumed.
 Ambrosia IISupports Skills you use yourself which damage enemies with Hits. Supported Skills consume a percentage of your maximum Mana Flask charges, Gaining a percentage of damage as extra Lightning damage per Mana Flask charge consumed.
 VolatilitySupports Skills you use yourself which can cause Damaging Hits. Supported Skills grant Volatility on Critical Hit.
 MusterSupports Skills which summon Minions. Supported Minions deal more Damage the more different kinds of Reviving Minions you have summoned.
 Hulking MinionsSupports Skills which summon Persistent Minions. Supported Minions are larger, have more Life, and deal more Damage, but cost significantly more Spirit.
+Verisium Manifestations
+Manifest Rune
 Mysticism ISupports Persistent Buff Skills, causing you to deal increased Spell Damage while on full Energy Shield while the Supported Skill is active.
+Verisium Manifestations
+Manifest Rune
 Mysticism IISupports Persistent Buff Skills, causing you to deal increased Spell Damage while on full Energy Shield while the Supported Skill is active.
+Verisium Manifestations
+Manifest Rune
 Upwelling ISupports Persistent Buff Skills, causing your Minions to deal increased Damage while you are not on full Mana while the Supported Skill is active.
+Verisium Manifestations
+Manifest Rune
 Upwelling IISupports Persistent Buff Skills, causing your Minions to deal increased Damage while you are not on full Mana while the Supported Skill is active.
+Verisium Manifestations
+Manifest Rune
 Strong HeartedSupports Persistent Buff Skills, causing Shock applied to you to last for a shorter duration while the Supported Skill is active.
+Verisium Manifestations
+Manifest Rune
 CatharsisSupports any Skill you use yourself, causing supported Skill to detonate Volatility that is present on you. Supported Skill can only be used while you have a certain amount of Volatility and cannot support Skills which already have another Condition.
 GambleshotSupports Skills which fire Projectiles that are not ground targeted. Projectiles from Supported Skills randomly Fork, Chain or Pierce.
 Static ShocksSupports Skills which can Hit enemies. Shocking an enemy with Hits from Supported Skills Triggers Static Shocks, causing that enemy to become a source of Lightning damage sending pulses towards nearby enemies.
@@ -369,9 +448,21 @@ Practical Magic ISupports Skills which Hit enemies. Heavy Stunning an enemy with
 Practical Magic IISupports Skills which Hit enemies. Heavy Stunning an enemy with Supported Skills increases your Spell damage for a duration.
 Blazing CriticalSupports Skills you use yourself which Hit enemies. Critical Hits with Supported Skills imbue all of your Attacks with Fire damage for a duration.
 Her DeclarationSupports Persistent Buff Skills, causing enemies that enter your Presence to become Intimidated while the Skill is active.
+Verisium Manifestations
+Manifest Rune
 Prototype SeventeenSupports non-Channelling skill you use yourself that Hits enemies, causing it to gain Critical Hit chance based on Rage, but also remove all Rage upon Critically Hitting.
 Seraph's HeartSupports Persistent Buff Skills, providing a chance for enemies to calculate their Hits as though your Resistances were 90% while the skill is active.
+Verisium Manifestations
+Manifest Rune
+Uhtred's RiteSupports skills with Cooldowns, causing them to grant Overflowing Chalice when used. Supported skills deal more damage during the effect of your Life Flask and have increased Mana Cost Efficiency during the effect of your Mana Flask.
+Verisium Manifestations
+Manifest Rune
 Arbiter's ReachSupports Persistent Buff Skills, causing you periodically grant Guard to allies in your Presence while the Skill is active.
+Verisium Manifestations
+Manifest Rune
+Uhtred's ConstellationSupports non-instant skills which have a cooldown, granting them two additional cooldown uses and more damage per different skill with a cooldown you have used recently.
+Verisium Manifestations
+Manifest Rune
 Mórrigan's InsightSupports any skill that Hits enemies, causing them to deal more damage and trigger Nature's Exchange when consuming Freeze on enemies. Cannot support skills that Consume Freeze.
 Concussive RunesSupports Attacks, causing a Runic Shockwave to erupt under enemies they Heavy Stun. The Shockwave costs Runic Ward, and will not Trigger if you do not have enough Runic Ward.
 Runic InfusionSupports Attacks you use or Trigger yourself, causing them to cost Runic Ward to use but deal additional Physical damage based on their Runic Ward cost. Cannot Support Channelling Skills, Sustained Skills, or Skills without a cost.
@@ -379,6 +470,8 @@ Runeforged BladesSupports Attacks you use yourself, causing them to Consume Full
 Runic ExtractionSupports any Skill that deals damage. Enemies you kill with supported Skills have a chance to drop a Verisium Infusion Remnant.
 Scouring FlameSupports any skill that Hits enemies, causing inflicted Ignites to deal more damage but the skill to gain a Runic Ward cost.
 Healing RunesSupports Persistent Buff Skills, causing you to lose Runic Ward and heal nearby allies based on the Ward lost. Healing done is split between allies who are not on full Life.
+Verisium Manifestations
+Manifest Rune
 Olroth's HubrisSupports Attacks you use or Trigger yourself, causing them to cost Runic Ward to use but deal additional Physical and Cold damage based on their Runic Ward cost, in addition to causing Physical damage to Contribute to Freeze buildup. Cannot Support Channelling Skills, Sustained Skills, or Skills without a cost.
 ## Runeshape Combinations /2
 Verisium Manifestations (Level 20) Lv70+

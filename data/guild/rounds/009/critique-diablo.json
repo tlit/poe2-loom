@@ -1,0 +1,224 @@
+{
+ "round": 9,
+ "persona": "diablo",
+ "personaName": "The Diablo Convert",
+ "kind": "noob",
+ "reviews": [
+  {
+   "build": "009-ailment-scholar",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "The build is honest about its biggest flaw. It says outright that Viper Strike roots you for about 0.45 s on every stab instead of hiding it.",
+    "The idea is new to the player. Poison and Impale build up on the boss, then Blade Vortex pulls them out as explosions, and the player's builds have nothing like it. It also needs no uniques at all, which I like.",
+    "The blades keep spinning after you stop channelling. That is the kind of 'it keeps working while I walk' power I want."
+   ],
+   "criticisms": [
+    "It fails the movement bar on its own numbers. Viper Strike roots you and supplies 1,020 of the 2,360 floor DPS, about 43%. The blades only carrying the rest is a hope for a day-one test, not a pass. Overall is capped at 4.",
+    "Blade Vortex is a channel ('hold Blade Vortex for a second'), and its movement penalty was never read. So the build has a rooted stab and a channel with an unknown penalty. That is the opposite of what the player asked for.",
+    "I could not follow the rhythm: 'press Viper until Impales show about 6–8, hold Blade Vortex, then walk'. In Diablo I watch one cooldown. Here I am meant to read a stack count under the boss's debuff bar that the author has never seen ('memory: unseen').",
+    "A floor of 2,360 DPS is very low for a pinnacle, and the explosion, the build's whole selling point, is kept out of the floor. So what makes it exciting adds nothing to the numbers.",
+    "There is no Viper Strike before level 52, so you level on plain hits for half the campaign. That is a big gap for a newcomer."
+   ],
+   "suggestions": [
+    "Find an Impale primer that can be used while moving. Any spear or bow attack with a 'can perform skill while moving' flag would do, so Viper Strike's root is not on the boss timeline. Rework the floor around it.",
+    "Read Blade Vortex's movement penalty and add the Running Assault maths (penalty × 0.6), as the Storm Lance builds did.",
+    "Give the explosion a number as soon as Impale's stored amount is read. If 20% of the stored damage is small, say plainly that the build is only blades plus Poison."
+   ],
+   "factcheck": [],
+   "comment": "In Diablo the big explosion would be the whole point. Here it is left off the DPS sheet, and you have to stand still to stab. Cool idea, but I'm walking, and this build isn't."
+  },
+  {
+   "build": "009-attack-savant",
+   "scores": {
+    "fun": 5,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "This is the clearest picture in the round. Plant three spears, throw one Explosive Spear, and everything goes off. Counting three spears in the ground is a bank I can see without reading a debuff bar.",
+    "The movement bar passes on released lines alone. Both skills are at 50% (line 972), and Running Assault's 40% less (line 696) gives exactly 30%. No tree is needed.",
+    "It has two buttons and a fuse that sets itself off now and then. That feels like a Diablo ultimate that charges itself.",
+    "The floor sheet is laid out on one 3.7 s timeline that I could actually follow."
+   ],
+   "criticisms": [
+    "The levelling section says 'from level 26 Combat Frenzy makes Overcharged lances detonate themselves', as if that works. But Combat Frenzy only gives a charge on Freeze, Electrocute or Pin, and nothing in this build obviously Electrocutes. The Bosser build marks this exact thing as its first day-one test. Here it is sold as a primer.",
+    "The build depends on Explosive Spear popping all three lances, and that is inferred from a tag. If it does not work, the second button is just an extra throw and the build becomes the Bosser's build with one more key.",
+    "Overabundance I is socketed for a 'may raise the limit' that has a memory rank only. That is a socket earning nothing in the floor, which goes against L9.",
+    "Ailment protection is left as a gap. As a newcomer, I want to be told which charm to buy."
+   ],
+   "suggestions": [
+    "Socket the Electrocute support, or name another Electrocute source, if Combat Frenzy is to fire at all. Line 1191 suggests the support exists and now allows Shock. Otherwise call the Frenzy fuse upside in the levelling section too.",
+    "Swap Overabundance I for something the floor counts, or for Electrocute itself.",
+    "Name a real charm, such as a Thawing Charm, instead of 'boots with Freeze reduction'."
+   ],
+   "factcheck": [
+    {
+     "claim": "Storm Lance and Explosive Spear have a 50% movement penalty in 1.0, cut to 30% by Running Assault",
+     "verdict": "ok",
+     "note": "Line 972 lists both at 50%, and line 696 gives Running Assault 40% less (Pathfinder)."
+    },
+    {
+     "claim": "Combat Frenzy charges from Storm Lance hits on a boss (implied from level 26)",
+     "verdict": "unverified",
+     "note": "No Electrocute source is socketed. Line 1191 shows Electrocute is a support gem, so plain Lightning hits may never Electrocute."
+    }
+   ],
+   "comment": "Three spears, one boom. That's a Diablo ultimate I understand. Just prove the boom happens before you tell me it's free from level 26."
+  },
+  {
+   "build": "009-bosser",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "One damage button, held while walking. This is the most Diablo-friendly build in the round, and the one I would play first.",
+    "The movement maths is clean and comes from released lines: 50% × 0.6 = 30%.",
+    "The author admits '4,800 DPS is weak until tests pass'. I trust a sheet more when it says that.",
+    "It names a Mana Flask with an actual Mana per second figure, which I would never have thought of."
+   ],
+   "criticisms": [
+    "Lightning Spear sits in the skill list but is never pressed. Its only job is a test. That confused me: is it my second button or not? (L11.)",
+    "Two of the three ascendancy picks, Traveller's Wisdom and Sustained Flow, are memory guesses. As a newcomer, I don't know what to click after Running Assault.",
+    "Execute II takes a socket with an unread value and counts nothing in the floor.",
+    "The self-detonation is the exciting part, and it depends on Electrocute or Pin from a build with no Electrocute source. Without it you hold a button and get small zaps, which is not much of an ultimate.",
+    "The defences are thin: 4,500 Life, no Armour and no ailment cover. A Physical slam over 4,500 kills you."
+   ],
+   "suggestions": [
+    "Remove Lightning Spear from the skills list and put the detonator test in the risks section.",
+    "Put the Electrocute support on Storm Lance instead of Execute II, so the Frenzy fuse actually fires.",
+    "Take Sustainable Practices second, as the other Pathfinders do, instead of guessed nodes."
+   ],
+   "factcheck": [
+    {
+     "claim": "Storm Lance alone will Electrocute and feed Combat Frenzy",
+     "verdict": "unverified",
+     "note": "The author flags this too. Line 1191 suggests Electrocute comes from a support, and this build does not socket it."
+    }
+   ],
+   "comment": "Hold one button and walk. Finally, a build that plays like home. Give me the Electrocute gem so the fuse actually lights, and I'll queue for the boss."
+  },
+  {
+   "build": "009-defence-auditor",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 4,
+   "plaudits": [
+    "The defence ledger is the best I have read. It gives the largest Physical hit you survive (5,900), what kills you, and what each dodge-roll costs.",
+    "Grenades plus a detonator shot is a fun minefield fantasy that the player's builds don't have.",
+    "It reads line 851 carefully and builds around it instead of hoping Ignite pops the clouds."
+   ],
+   "criticisms": [
+    "It fails the movement bar. Gas Grenade and Explosive Shot are both at −70% while performing, Witchhunter has no Running Assault, and the author says 'I would fail it myself'. Overall is capped at 4.",
+    "Adhesive Grenades II rewards grenades for sitting still. That is fine for grenades, but it does not suit a walking build, and its value is upside only.",
+    "Too many sockets earn nothing in the floor: Adhesive, Elemental Penetration, Long Fuse II, Rapid Attacks II and Fan The Flames. Five gems with 'value unread' is a shopping list, not a build.",
+    "The Fan The Flames note ('off-limits for the player's own build ideas, but legitimate here') confused me. Why is it here at all?",
+    "Both ascendancy nodes are memory rank. I could not tell what a Witchhunter actually gets."
+   ],
+   "suggestions": [
+    "Move this grenade engine onto a Pathfinder with Running Assault (70% × 0.6 = 42%), plus Mobility on Gas Grenade (×0.75 = 31.5%). That gets near the bar with a short way to go.",
+    "Cut the unread supports down to the one or two that have a test, and leave the rest empty in the list rather than padded.",
+    "Drop Fan The Flames, or explain what it does on Explosive Shot."
+   ],
+   "factcheck": [],
+   "comment": "Best armour sheet in the room, but I'd be crawling at −70% every time I throw. A Diablo Rogue would never put up with that."
+  },
+  {
+   "build": "009-guide-writer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 5,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "It is the easiest build to read. Carpet the floor, tap the Detonator, reload, repeat. The clip counter is a bank I can see on my skill bar.",
+    "No unique is ever needed, it has a clear upgrade order (crossbow Physical, then Life, then resistances), and it levels from Act 1 on Explosive Shot. That is newcomer heaven.",
+    "Dodge-rolling costs nothing because the bolts stay lodged for 10 s. That is a good reason the build suits walking.",
+    "Line 893's 30% more for Detonator pops is used exactly as written."
+   ],
+   "criticisms": [
+    "The movement pass rests on four 0.5-tree notables that are not in any 1.0 tree. Without them, Explosive Shot sits at 42%, over the 30% bar. It is a conditional pass at best, and the fallback (Galvanic Rounds arcs) is a third skill I would have to learn.",
+    "Stormblast Bolts' own penalty and attack speed were never read, only assumed to be 70% and 100%. So the walking maths for the main button is a guess.",
+    "I still don't know whether reloading is a button press. If it is, does that make three things to press?",
+    "'7 of 15 bolts land near a big boss' is a guess, and it drives most of the floor."
+   ],
+   "suggestions": [
+    "Read Stormblast Bolts' page for its penalty and attack speed before the build is shown again.",
+    "Since Mobility can go on only one skill, put it on Explosive Shot: 70 × 0.75 × 0.6 = 31.5%, close to the bar without the tree. Stormblast then needs the tree instead. Say which split is better.",
+    "Say plainly whether reloading is automatic or a key press."
+   ],
+   "factcheck": [
+    {
+     "claim": "Stormblast explosions deal 267–632% and 30% more when detonated by a Detonator",
+     "verdict": "ok",
+     "note": "Line 893 matches, and it also makes Stormblast a Tier 11 skill."
+    }
+   ],
+   "comment": "This is the guide I'd follow on day one: one crossbow, two buttons, no uniques. Just don't make me find a 1.0 tree to walk at full speed."
+  },
+  {
+   "build": "009-resource-alchemist",
+   "scores": {
+    "fun": 2,
+    "power": 1,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 4,
+   "plaudits": [
+    "One button, and it passes the movement bar on released lines: Lightning Spear at 50% × 0.6 = 30%, and 22.5% with Mobility.",
+    "It catches the trap that Living Bomb's quality raises the pop threshold. I would never have known that.",
+    "The Uhtred's Omen takeaway for the player's Elemental Discharge is clear and costs nothing to test."
+   ],
+   "criticisms": [
+    "A boss floor of 1,800 DPS is the lowest of the round, and the author's own pitch says 'the real dividend is the takeaways for the player'. A build that admits it is not the point is not something I'd play.",
+    "It spends 100 Spirit on Cast on Critical to get a crit at least once a second only about 14.5% of the time. So the bomb, the selling point, almost never fires on a boss.",
+    "The Fire Infusions go unspent, with no payoff. Even I can see that is wasted loot.",
+    "'Seed explodes after the enemy takes 200% of its Ailment Threshold': I have no idea how long that takes on a pinnacle, and neither does the sheet.",
+    "The leech gloves are priced at 0, so recovery is one Life Flask with 4,500 Life and no Armour."
+   ],
+   "suggestions": [
+    "Either push crit hard (Critical Hit Chance with Spears, plus a high-crit spear) and show the bomb rate, or drop Cast on Critical and spend the 100 Spirit on something the floor counts.",
+    "Add an Infusion spender so the free Fire Infusions pay out.",
+    "Put the strong takeaways in front of the player, and don't pitch this as a playable build until the bomb rate is timed."
+   ],
+   "factcheck": [],
+   "comment": "A bomb that goes off once a week isn't an ultimate. It's a rumour. I'd keep the tip for the player's build and skip the rest."
+  }
+ ],
+ "run": {
+  "secs": 64,
+  "lookups": 1,
+  "cost": 0.7085360999999999,
+  "agent": "claude"
+ }
+}

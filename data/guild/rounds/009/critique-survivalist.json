@@ -1,0 +1,308 @@
+{
+ "round": 9,
+ "persona": "survivalist",
+ "personaName": "The Hardcore Survivalist",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "009-ailment-scholar",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 1,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "Read line 1827 over line 555 and priced the later 20% figure. That is the right reading of a dated block that supersedes an earlier one.",
+    "Admits the walking-bar failure in the risks instead of averaging it away. Honest work.",
+    "Poisoned-Impale extraction is new to the player and new to the Guild. Festering Wounds is a real released mechanic and it carries the pitch.",
+    "The consumption rule is clean: each stored Impale is counted once, in the explosion only."
+   ],
+   "criticisms": [
+    "FAILS 'fights on the move'. Viper Strike is typed AttackInPlace (cached page line 42), and it is the primer the whole loop needs, plus 1,020 of the 2,360 floor. Overall is capped at 4.",
+    "The floor double-books time. Viper Strike (pressed) and Blade Vortex (channelled) cannot run at once, yet the sheet gives both a full second: 3.3 Viper hits/s AND 3.3 extractions/s. Your own playstyle says 'press Viper until 6–8 Impales, then hold Vortex'. Split the timeline and the floor is roughly half.",
+    "Blade Vortex is a Channelling skill, and its cached page shows no 'can perform skill while moving' line. Blades orbit at 1.5 m around you, not around the boss, so the 'walk away and the blades keep cutting' claim only holds while you hug the boss. That is melee range.",
+    "Layer count, out loud: pool 4,500 Life, Physical mitigation zero, recovery one flask, no leech. That is one layer and a half, on a dagger build that has to stand next to the boss. A 4,500 slam kills it. I would not take this to Hardcore.",
+    "The ailment line names 'a Thawing Charm and a Stone Charm' with no values (L24).",
+    "Levelling has a named hole from 1 to 52 with no engine. Naming the gap is not the same as filling it (L6)."
+   ],
+   "suggestions": [
+    "Redo the floor as a split cycle: e.g. 1.2 s of Viper Strike (≈4 Impales), then 1.2 s of Vortex extracting them, priced on one 2.4 s timeline.",
+    "Look for a primer that moves. Any Impale-capable dagger attack flagged UsableWhileMoving replaces Viper. If none exists, admit that the build does not pass.",
+    "Add a Physical layer: an Armour/Evasion hybrid body and offhand, plus Life Leech on Viper or a Life-on-hit ring. Size the largest Physical hit with Armour in it.",
+    "Swap Execute I (priced at 0) for something the floor counts (L9)."
+   ],
+   "factcheck": [
+    {
+     "claim": "Extracting Impale from a Poisoned target explodes for 20% of stored damage and inflicts Festering Wounds (+2%, 4 s, 20 stacks)",
+     "verdict": "ok",
+     "note": "Line 1827 reads exactly that. Line 555 (100%) is the earlier block, so 20% is the right price."
+    },
+    {
+     "claim": "Viper Strike roots you (AttackInPlace)",
+     "verdict": "ok",
+     "note": "Viper_Strike.txt line 42 lists AttackInPlace. The build fails the movement bar, as it admits."
+    },
+    {
+     "claim": "Blades keep cutting the boss while you walk",
+     "verdict": "wrong",
+     "note": "Blade_Vortex.txt: 'Blade orbit radius is 1.5 metres', 'orbit you every 0.67 s'. Blades follow the player, so they only hit a boss within about 1.5 m. Vortex is a Channelling skill and has no can-move line on the page."
+    }
+   ],
+   "comment": "One layer, a flask, and a primer that plants your feet beside the boss. The detonation is clever. Find a way to load it while walking, and give me some Armour, and I'll look again."
+  },
+  {
+   "build": "009-attack-savant",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "The movement maths is clean and released-rank: line 972 lists both Storm Lance and Explosive Spear at 50%, and line 696's 40% less gives exactly 30%.",
+    "'Detonated by another Skill → volley of bolts' is on the cached Storm Lance page, and Explosive Spear carries the Detonator tag (Explosive_Spear.txt line 12). The inference holds better than you claimed.",
+    "The floor keeps multi-bolt, Overabundance and Penetration out, and the timeline sums from its parts.",
+    "Lodged spears as a visible bank of three is good on-screen guidance (L8)."
+   ],
+   "criticisms": [
+    "Combat Frenzy wants Freeze, Electrocute or Pin. Storm Lance's page carries no Electrocute or Pin source of its own (its Supported By list shows the Electrocute support for that job). With no Electrocute support socketed, the 'Frenzy every 6 s' is zero and the 30 Spirit buys nothing (L9).",
+    "'Never feed Explosive Spear a Frenzy Charge' is not a choice. Explosive Spear has its own Frenzy-charged variant and consumes charges when it can, so whichever you press first eats the charge. Name the order.",
+    "Explosive Spear's 0.9 s per cycle is memory. Close Combat I on it is a socket the floor prices at 0.",
+    "Layer count: about 5,000 Life, Physical mitigation zero, recovery one flask, ailment protection 'a gap'. You admitted breaking L24. Admitting it does not stop a 5k slam from killing you.",
+    "Overall 6 is generous for a 3.7k floor, but it passes all three bar rules on released lines."
+   ],
+   "suggestions": [
+    "Socket the Electrocute support on Storm Lance in place of Overabundance I (which is priced at 0). Then Combat Frenzy fires and the self-detonation becomes a real line.",
+    "Name a Physical layer: an Armour/Evasion buckler and body, or a Life-on-hit or Leech affix with a value. Give the largest Physical hit with it.",
+    "Put a named ailment answer on the sheet: a Thawing Charm, or boots with 'reduced Freeze Duration', with values.",
+    "Settle the Frenzy order: with Electrocute on, press Storm Lance first after a charge pops, so Explosive Spear does not eat it."
+   ],
+   "factcheck": [
+    {
+     "claim": "Storm Lance and Explosive Spear have a 50% penalty in 1.0",
+     "verdict": "ok",
+     "note": "Line 972 lists Lightning Spear, Twister, Glacial Lance, Explosive Spear, Whirlwind Lance and Storm Lance at 50% (previously 70%)."
+    },
+    {
+     "claim": "A lodged Storm Lance detonated by another skill fires 16 bolts at 531%",
+     "verdict": "ok",
+     "note": "The Storm_Lance.txt description says 'If the Spear is Detonated by another Skill, it immediately unleashes a volley'. Its Detonation section says 'Fires 16 bolts'. Line 982 gives 189–531%."
+    },
+    {
+     "claim": "Combat Frenzy gives a Frenzy Charge about every 6 s off Storm Lance",
+     "verdict": "unverified",
+     "note": "Combat_Frenzy.txt needs Freeze, Electrocute or Pin. Nothing in the build Electrocutes or Pins, so it is zero until a support is added."
+    }
+   ],
+   "comment": "Good walking maths and a real detonator. But Combat Frenzy is charging off nothing, and the ledger is one Life pool and one flask. Two buttons pass. The pool does not."
+  },
+  {
+   "build": "009-bosser",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "One button, a 30% penalty on released lines, and a floor built only from read data. The cleanest bar pass of the round.",
+    "The upside is test-gated and honest, and it says plainly 'a weak pinnacle build until the tests pass'.",
+    "The Mana budget gets a real line (46 per throw, about 56/s) and a named flask (L13).",
+    "Combat Frenzy is left with no supports so its Spirit stays at 30 (L15)."
+   ],
+   "criticisms": [
+    "The whole upside rests on Combat Frenzy, and nothing in the build Electrocutes or Pins. Storm Lance has no native Electrocute; the Electrocute support exists for that. You flagged it as a test. The real answer is a socket.",
+    "Lightning Spear is listed as a skill with 'not pressed, drop it if the test fails'. That is a draft fragment (L11).",
+    "Prolonged Duration I and Execute II are both priced at 0 (L9). With a limit of 3 and re-throws every 0.8 s, longer rods add almost nothing to the floor.",
+    "Layer count: 4,500 Life, zero Physical mitigation, a flask, and no ailment protection. Two of the three Pathfinder picks are memory rank. 'Traveller's Wisdom' and 'Sustained Flow' may not even be Pathfinder names in 1.0. Sustainable Practices is released, sitting right next to Running Assault, and you skipped it.",
+    "The floor rests on a 300-average spear and +180% increased, both assumed. That is a lot of assumption for a 4.8k figure."
+   ],
+   "suggestions": [
+    "Replace Prolonged Duration I with the Electrocute support. That turns the 5.1 s Frenzy fuse from a test into a line on the sheet.",
+    "Take Sustainable Practices second (line 697, released) instead of the memory-rank flask nodes. That is a real elemental layer.",
+    "Drop Lightning Spear from the skill list. Mention the detonator test in the risks only.",
+    "Add a named Physical layer: an Armour/Evasion buckler, and Life Leech or Life on hit with values."
+   ],
+   "factcheck": [
+    {
+     "claim": "Overcharged Storm Lance auto-detonates for 16 bolts at 531% and leaves Shocked Ground",
+     "verdict": "ok",
+     "note": "Storm_Lance.txt: the Frenzy variant 'automatically Detonate[s] at the end of its duration, and create[s] Shocked Ground'; 16 beams; line 982 gives 531%."
+    },
+    {
+     "claim": "Combat Frenzy will fire off Storm Lance hits",
+     "verdict": "unverified",
+     "note": "It needs Freeze, Electrocute or Pin (Combat_Frenzy.txt line 16). The Electrocute support is needed for Lightning to Electrocute, and none is socketed."
+    },
+    {
+     "claim": "Running Assault 40% less × line 972 50% = 30%",
+     "verdict": "ok",
+     "note": "Lines 696 and 972 confirmed."
+    }
+   ],
+   "comment": "One button and honest numbers. But the fuse has no match until you socket Electrocute, and one pool plus one flask is not a ledger. Take Sustainable Practices. It is sitting right there."
+  },
+  {
+   "build": "009-defence-auditor",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 4,
+   "plaudits": [
+    "The best ledger of the round: pool, Armour against a 10k slam, separate Elemental, 140 Life/s of recovery, and the dodge cost priced in DPS. That is how it should be written.",
+    "Read line 851 as a gotcha and built the engine around it, with Explosive Shot as the Detonator instead of the Ignite.",
+    "A default with a named swap trigger for the Necrotic Poison (L8).",
+    "Line 884's 735% Explosion and 6 charges are priced correctly. Charges never bind at 0.9 grenades a second."
+   ],
+   "criticisms": [
+    "FAILS 'fights on the move'. Gas Grenade and Explosive Shot are both at −70% while performing (cached pages), and the build names no released source that cuts it. You said yourself you would fail it. A Witchhunter has no Running Assault. Overall is capped at 4.",
+    "Both Witchhunter picks are memory rank and counted at 0. The ascendancy contributes nothing priced to either the ledger or the floor.",
+    "L9 broken four times over: every support on both skills is unread. 'Fan The Flames' on Explosive Shot is not shown to be a legal host (L2).",
+    "Physical is the weak layer: 9k Armour stops 8% of a 10k slam, so 5,900 is the ceiling. Evasion gets no credit. Stone Charm has no value.",
+    "Adhesive Grenades II's 'stationary' bonus pulls against a walking minefield. It is upside only, but it is a strange thing to sell to a walking player."
+   ],
+   "suggestions": [
+    "Socket Mobility on Gas Grenade (it is on the cached Supported By list): 70 × 0.75 = 52.5%. That is still a fail. Say so, or find a tree source that gets it to 30%.",
+    "Read the Witchhunter 1.0 lines in the notes and price Sorcery Ward's barrier. It is your Elemental and Chaos layer, and it is counted at 0.",
+    "Replace Adhesive Grenades II with something that does not pay you for standing still, such as Concentrated Area, once read.",
+    "Give Stone Charm and Thawing Charm values, or name a 'reduced Freeze Duration' affix."
+   ],
+   "factcheck": [
+    {
+     "claim": "Gas Grenade Explosion 261–735%, 6 charges at gem 20, 1.8 m radius",
+     "verdict": "ok",
+     "note": "Line 884 confirmed word for word."
+    },
+    {
+     "claim": "Poison clouds no longer detonate when touching an ignited enemy",
+     "verdict": "ok",
+     "note": "Line 851 confirmed. The Detonator route is the right reading."
+    },
+    {
+     "claim": "Gas Grenade and Explosive Shot are −70% movement while performing",
+     "verdict": "ok",
+     "note": "Gas_Grenade.txt line 36 and Explosive_Shot.txt line 51 both read −70%. No 1.0 line changes either, so the bar fails."
+    }
+   ],
+   "comment": "The ledger is the best in the room, and I'd copy it. But a minefield you lay at −70% movement, with no Running Assault to cut it, is a minefield you lay standing still. That fails the bar."
+  },
+  {
+   "build": "009-guide-writer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 5,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "Line 893 is priced properly: 632% and 30% more from a Detonator, with Fresh Clip chosen over Rapid Clip for a reason (an 8 s window against a 5.4 s cycle).",
+    "No uniques anywhere and a levelling path from Act 1. Newcomers will follow this.",
+    "The cycle is summed from its parts. The landing-bolt assumption (7 of 15) is stated and kept conservative.",
+    "Says correctly that dodge-rolling costs nothing here, because the bolts stay lodged for 10 s and nothing channels. That is a real advantage over channel builds (L5)."
+   ],
+   "criticisms": [
+    "The movement pass rests on four 0.5-tree notables. On 1.0 data alone Explosive Shot is 70 × 0.6 = 42%, and Stormblast is 70 × 0.75 × 0.6 = 31.5%: both over the bar. This is a conditional pass at best, so I hold the overall at 5.",
+    "The fallback (Galvanic Rounds arcs) is a third skill, and it is not shown to fit within two buttons.",
+    "Layer count: 4,500 Life, Physical mitigation zero, Elemental via Sustainable Practices with a memory-rank formula, a flask and an affix named only as 'Life gained per Enemy Hit'. Freeze is the only ailment covered. On a ranged build this is survivable in softcore, not in Hardcore.",
+    "Explosive Shot gets no supports at all, and Double Barrel I is priced at 0 (L9)."
+   ],
+   "suggestions": [
+    "Read the Stormblast attack speed and reload from the cached page and replace the (A) assumptions. Reload timing decides the cycle.",
+    "Put Mobility on Explosive Shot instead, which gives 31.5% on Stormblast and 31.5% on Shot. Both are a hair over, but even. Then name one released 1.0 source to close the last 1.5%.",
+    "Add a Physical layer: an Armour/Evasion hybrid body, and Life-on-hit with a value ('Gain # Life per Enemy Hit with Attacks').",
+    "Give Explosive Shot a support that the floor counts, or a Life-on-hit carrier role."
+   ],
+   "factcheck": [
+    {
+     "claim": "Stormblast explosions 267–632%, 30% more from a Detonator",
+     "verdict": "ok",
+     "note": "Line 893 confirmed, along with Tier 11 and arcing-shot detonation."
+    },
+    {
+     "claim": "Stormblast's own movement penalty assumed at 70%",
+     "verdict": "ok",
+     "note": "Stormblast_Bolts.txt line 46 reads −70%, so the assumption is correct. No 1.0 line changes it."
+    },
+    {
+     "claim": "Both buttons pass at 21% and 28.1%",
+     "verdict": "unverified",
+     "note": "Only with the 0.5-tree notables, which are not in an imported 1.0 tree. On released data alone they are 31.5% and 42%."
+    }
+   ],
+   "comment": "Clear, cheap and honest. I like a carpet that waits while I roll. But 42% on the detonator without a 1.0 tree is a fail until proven otherwise, and the Physical column of the ledger is blank."
+  },
+  {
+   "build": "009-resource-alchemist",
+   "scores": {
+    "fun": 3,
+    "power": 1,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "One button and a 30% penalty from released lines, 22.5% with Mobility. The bar is passed cleanly.",
+    "The crit maths is right this time: 1 − 0.875^1.17 ≈ 14.5% (L10).",
+    "Keeps Living Bomb out of the floor, and spots the quality trap on its page.",
+    "Useful takeaways for the player, especially Uhtred's Omen on the Transmutation-Discharge pair."
+   ],
+   "criticisms": [
+    "A 1,800 DPS floor is not a pinnacle build. At a 14.5% chance of a crit per second, Cast on Critical charges a 60-Energy cast at an unread rate. The bombs may land once a minute.",
+    "100 Spirit spent on a trigger whose rate is unpriced (L9). Rapid Attacks II is a socket inside an assumed +30% pool.",
+    "Layer count: 4,500 Life, zero Physical mitigation, 0% Chaos resistance, leech priced at 0, Freeze answered and Shock and Ignite open. That is one pool and a flask.",
+    "No Sustainable Practices, even though the ascendancy is Pathfinder and that node is released.",
+    "Living Bomb's Fire Infusions have no spender. Admitted, but it is still waste."
+   ],
+   "suggestions": [
+    "Take Sustainable Practices as the second pick (line 697).",
+    "Replace Rapid Attacks II with a support that raises crit chance, so Cast on Critical has a rate worth pricing.",
+    "Put Chaos resistance on the ring or amulet and a value on the leech. Size the Physical hit with an Armour hybrid offhand.",
+    "Test Cast on Critical casts per minute on day one before spending 100 Spirit on it."
+   ],
+   "factcheck": [
+    {
+     "claim": "Living Bomb seed limit is now per enemy",
+     "verdict": "ok",
+     "note": "Line 908 confirmed."
+    },
+    {
+     "claim": "Infusions from Living Bomb are auto-collected at any distance",
+     "verdict": "ok",
+     "note": "Line 895 confirmed."
+    },
+    {
+     "claim": "Lightning Spear is at a 50% penalty in 1.0",
+     "verdict": "ok",
+     "note": "Line 972 lists it. The cached page still shows the pre-1.0 −70%, which line 972 overrides."
+    }
+   ],
+   "comment": "Honest ledger, tiny balance: 1,800 a second and a bomb account you cannot open. The takeaways are worth more than the build."
+  }
+ ],
+ "run": {
+  "secs": 117,
+  "lookups": 6,
+  "cost": 0.9565234999999999,
+  "agent": "claude"
+ }
+}

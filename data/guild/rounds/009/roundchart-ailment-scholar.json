@@ -1,0 +1,519 @@
+{
+ "nodes": [
+  {
+   "id": "daggers",
+   "label": "Dual rare daggers",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "100 avg Physical, 1.5 APS assumed; dual wield gives +1 Poison and 40% faster Vortex",
+   "detail": [
+    "Assumed: 100 average Physical, +150% increased Physical, +30% attack speed",
+    "Dual wielding: each weapon hits separately at 25% less",
+    "Lets the target hold +1 Poison from Viper Strike",
+    "Blade Vortex: 40% more attack speed while dual wielding"
+   ]
+  },
+  {
+   "id": "viper-strike",
+   "label": "Viper Strike",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Primer: 3.3 hits/s, each hit Poisons and Impales; AttackInPlace, roots ~0.45 s",
+   "detail": [
+    "164% at gem 13, 85% of base attack speed (cached page)",
+    "Hits inflict Poison, 100% more Magnitude of Poison",
+    "307 per weapon hit → ~1,020 hit DPS (43% of floor)",
+    "Typed AttackInPlace: every stab roots",
+    "Converts some Physical to Chaos (share unread)",
+    "Not available before level 52"
+   ],
+   "supports": [
+    "Impale",
+    "Brutality I"
+   ]
+  },
+  {
+   "id": "poison",
+   "label": "Poison",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Two strongest Poisons tick: ~310 DPS (memory formula, 20%/s of hit)",
+   "detail": [
+    "307 × 0.2 × 2 = 123/s per Poison, ×1.26 Festering Wounds",
+    "Stack limit 1 base +1 dual wield (inferred from lines 539, 523)",
+    "Base duration 4 s (line 538); Poison supports removed (line 1262)",
+    "Formula is memory rank, yet sits in the floor"
+   ]
+  },
+  {
+   "id": "impale",
+   "label": "Impale",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Every Viper hit Impales; up to 20 stacks; Viper cannot extract them",
+   "detail": [
+    "Hits that can inflict Impale cannot Extract it (line 556)",
+    "20-stack limit (line 554)",
+    "Stored damage amount unread",
+    "Only Impale source: tree sources removed (line 811)"
+   ]
+  },
+  {
+   "id": "blade-vortex",
+   "label": "Blade Vortex",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Detonator channel: extracts one Impale per attack time; also roots",
+   "detail": [
+    "160% of base attack speed, 40% more dual wielding",
+    "Hits one Impaled target per Attack time, 6 m extraction radius",
+    "Channelling, no can-move flag; type line includes AttackInPlace",
+    "Costs 15.3 Mana/s at gem 13, rises with attack speed"
+   ],
+   "supports": [
+    "Execute I"
+   ]
+  },
+  {
+   "id": "impale-explosion",
+   "label": "Poisoned-Impale explosion",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "20% of stored Impale damage, 1.5 m area; priced at 0 in the floor",
+   "detail": [
+    "Line 1827 (20%) supersedes line 555 (100%)",
+    "Unscalable Physical damage, hits all within 1.5 m",
+    "Each Impale counted once, here only (consumption rule)",
+    "Upside only: Impale's stored amount is unread"
+   ]
+  },
+  {
+   "id": "festering-wounds",
+   "label": "Festering Wounds",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "+2% Poison effect per stack, 4 s, 20 stacks; 13 steady stacks claimed",
+   "detail": [
+    "Applied by each Poisoned-Impale explosion (line 1827)",
+    "13 stacks assumes 3.3 extractions/s for 4 s",
+    "A bank of 6–8 Impales cannot sustain that rate"
+   ]
+  },
+  {
+   "id": "orbiting-blades",
+   "label": "Orbiting blades",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "~1,030 DPS claimed; blades orbit YOU at 1.5 m, not the boss",
+   "detail": [
+    "One blade per extraction, max 50, 5 hits each, 0.67 s orbit",
+    "Each hit 25% of attack damage: 62.5",
+    "Blades from Poisoned targets Poison with 500% more Magnitude",
+    "Blade Poison 75/s loses to Viper's 123/s: not counted",
+    "1.5 boss hits/s per blade and ~11 alive are assumed"
+   ]
+  },
+  {
+   "id": "extra-extract-missing",
+   "label": "Extra Impales per blade",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: nothing raises Impales extracted per blade (100% more each)",
+   "detail": [
+    "Blade_Vortex.txt line 31: Blades deal 100% more damage for each additional Impale Extracted",
+    "The sheet prices one Impale per blade",
+    "No source of extra extraction named in the build"
+   ]
+  },
+  {
+   "id": "herald-of-plague",
+   "label": "Herald of Plague",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Clear only: spreads Poison on kill (line 1022); zero boss value",
+   "detail": [
+    "Reserves Spirit, amount not given",
+    "Dropped first if Spirit is short"
+   ],
+   "supports": []
+  },
+  {
+   "id": "running-assault",
+   "label": "Running Assault",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "40% less move penalty from skills, but neither button can move",
+   "detail": [
+    "Line 696",
+    "Only cuts the penalty on skills usable while moving",
+    "Viper Strike and Blade Vortex both root, so it gives nothing here"
+   ]
+  },
+  {
+   "id": "sustainable-practices",
+   "label": "Sustainable Practices",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "60% of Evasion also grants Elemental Damage Reduction (line 697)",
+   "detail": [
+    "~12k Evasion assumed",
+    "30% Elemental DR assumed, capped by the game"
+   ]
+  },
+  {
+   "id": "evasion",
+   "label": "Evasion Rating",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "~12,000 assumed, 45–55% evade (memory); nothing against slams",
+   "detail": [
+    "Only Physical layer in the build"
+   ]
+  },
+  {
+   "id": "life-pool",
+   "label": "Life",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "~4,500 Life, one Life Flask; largest Physical hit survived 4,500",
+   "detail": [
+    "Life Flask ~1,000 per use (memory)",
+    "No leech, no regeneration priced",
+    "Thawing and Stone Charms named, no values"
+   ]
+  },
+  {
+   "id": "phys-mitigation-missing",
+   "label": "Physical mitigation",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: no Armour or Physical layer for a build rooted in melee range",
+   "detail": [
+    "Both buttons root and blades need you next to the boss",
+    "First slam during a 0.45 s Viper root kills"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "daggers",
+   "to": "viper-strike",
+   "kind": "scales",
+   "label": "flat Physical"
+  },
+  {
+   "from": "daggers",
+   "to": "blade-vortex",
+   "kind": "scales",
+   "label": "40% more speed"
+  },
+  {
+   "from": "viper-strike",
+   "to": "poison",
+   "kind": "triggers",
+   "label": "Hits inflict Poison"
+  },
+  {
+   "from": "viper-strike",
+   "to": "impale",
+   "kind": "triggers",
+   "label": "Impale support"
+  },
+  {
+   "from": "impale",
+   "to": "blade-vortex",
+   "kind": "enables",
+   "label": "Impales to extract"
+  },
+  {
+   "from": "blade-vortex",
+   "to": "impale-explosion",
+   "kind": "triggers",
+   "label": "extracts Impale"
+  },
+  {
+   "from": "poison",
+   "to": "impale-explosion",
+   "kind": "requires",
+   "label": "Poisoned target"
+  },
+  {
+   "from": "impale-explosion",
+   "to": "festering-wounds",
+   "kind": "triggers",
+   "label": "inflicts"
+  },
+  {
+   "from": "festering-wounds",
+   "to": "poison",
+   "kind": "scales",
+   "label": "+2% per stack"
+  },
+  {
+   "from": "blade-vortex",
+   "to": "orbiting-blades",
+   "kind": "triggers",
+   "label": "blade per extract"
+  },
+  {
+   "from": "poison",
+   "to": "orbiting-blades",
+   "kind": "enables",
+   "label": "500% more Magnitude"
+  },
+  {
+   "from": "extra-extract-missing",
+   "to": "orbiting-blades",
+   "kind": "scales",
+   "label": "100% more each"
+  },
+  {
+   "from": "poison",
+   "to": "herald-of-plague",
+   "kind": "enables",
+   "label": "spreads on kill"
+  },
+  {
+   "from": "running-assault",
+   "to": "viper-strike",
+   "kind": "conflicts",
+   "label": "still roots"
+  },
+  {
+   "from": "running-assault",
+   "to": "blade-vortex",
+   "kind": "conflicts",
+   "label": "still roots"
+  },
+  {
+   "from": "evasion",
+   "to": "sustainable-practices",
+   "kind": "converts",
+   "label": "Elemental DR"
+  },
+  {
+   "from": "evasion",
+   "to": "life-pool",
+   "kind": "sustains",
+   "label": "evade chance"
+  },
+  {
+   "from": "phys-mitigation-missing",
+   "to": "life-pool",
+   "kind": "sustains",
+   "label": "slam cover"
+  }
+ ],
+ "groups": [
+  {
+   "id": "prime",
+   "label": "Load the boss",
+   "note": "",
+   "nodes": [
+    "daggers",
+    "viper-strike",
+    "poison",
+    "impale"
+   ]
+  },
+  {
+   "id": "detonate",
+   "label": "Detonate and orbit",
+   "note": "",
+   "nodes": [
+    "blade-vortex",
+    "impale-explosion",
+    "festering-wounds",
+    "orbiting-blades",
+    "extra-extract-missing"
+   ]
+  },
+  {
+   "id": "utility",
+   "label": "Clear and movement",
+   "note": "",
+   "nodes": [
+    "herald-of-plague",
+    "running-assault"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defences",
+   "note": "",
+   "nodes": [
+    "sustainable-practices",
+    "evasion",
+    "life-pool",
+    "phys-mitigation-missing"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Both buttons root",
+   "detail": "Viper Strike is AttackInPlace and Blade Vortex is a Channelling skill with no can-move flag (its type line also carries AttackInPlace), so Running Assault has nothing to cut. The Defence Auditor, Crit Engineer, Pinnacle Bosser, Resource Alchemist, Minion Conductor and Trigger Architect all checked the cache, and every critic capped the build at 4 for failing the walking bar.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Defence Auditor",
+    "The Crit Engineer",
+    "The Pinnacle Bosser",
+    "The Resource Alchemist",
+    "The Minion Conductor",
+    "The Trigger Architect",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "viper-strike",
+    "blade-vortex",
+    "running-assault"
+   ]
+  },
+  {
+   "title": "Blades orbit you, not boss",
+   "detail": "Blade_Vortex.txt says the blades orbit the player at 1.5 m every 0.67 s, so the 1,030 blade DPS only lands while you hug the boss. The Attack Savant, Hardcore Survivalist and League-Start Guide Writer marked 'cuts the boss while you walk' wrong, and the 1.5 hits/s per blade is unsourced.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Attack Savant",
+    "The Hardcore Survivalist",
+    "The League-Start Guide Writer",
+    "The Crit Engineer",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "orbiting-blades"
+   ]
+  },
+  {
+   "title": "Floor double-books the second",
+   "detail": "Viper's 3.3 hits/s and Vortex's 3.3 extractions/s are both priced in the same second, but you cannot stab and channel at once. The Attack Savant and Hardcore Survivalist put the real floor at about 1,400–1,600 DPS, and the Off-Meta Alchemist and Trigger Architect add that 13 Festering stacks cannot come from a 6–8 Impale bank.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Attack Savant",
+    "The Hardcore Survivalist",
+    "The Trigger Architect",
+    "The Off-Meta Alchemist",
+    "The Pinnacle Racer"
+   ],
+   "nodes": [
+    "viper-strike",
+    "blade-vortex",
+    "festering-wounds"
+   ]
+  },
+  {
+   "title": "No Physical layer in melee",
+   "detail": "With 4,500 Life, no Armour and Evasion that does nothing against slams, the first slam during a 0.45 s Viper root kills. The Hardcore Survivalist counts one and a half layers, and the Defence Auditor and Pinnacle Bosser call melee range the worst place to have them.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Hardcore Survivalist",
+    "The Defence Auditor",
+    "The Pinnacle Bosser",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "phys-mitigation-missing",
+    "life-pool",
+    "evasion"
+   ]
+  },
+  {
+   "title": "Extra-extract scaling ignored",
+   "detail": "The cached page says blades deal 100% more damage for each additional Impale extracted to create them, and the sheet prices one Impale per blade. The Pinnacle Bosser marked the blade model wrong, and the Resource Alchemist calls this the skill's only real multiplier.",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The Pinnacle Bosser",
+    "The Juiced Farmer",
+    "The Minion Conductor",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "extra-extract-missing",
+    "orbiting-blades"
+   ]
+  },
+  {
+   "title": "Headline explosion priced at zero",
+   "detail": "Impale's stored amount is unread, so the explosion the pitch sells adds nothing to a 2,360 floor that is plain hits plus blades. The Off-Meta Alchemist, Pinnacle Bosser and Diablo Convert all point out that what makes the build exciting adds nothing to the numbers.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Diablo Convert",
+    "Fresh Exile"
+   ],
+   "nodes": [
+    "impale-explosion"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "First Poisoned-Impale detonation",
+   "detail": "The Pinnacle Bosser, Off-Meta Alchemist, Juiced Farmer and Hardcore Survivalist all note that it is the first Guild build on the released 1.0 explosion and Festering Wounds. It is a load, detonate and orbit machine that the player's builds never touch.",
+   "value": "high",
+   "by": [
+    "The Pinnacle Bosser",
+    "The Off-Meta Alchemist",
+    "The Juiced Farmer",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "impale-explosion",
+    "festering-wounds"
+   ]
+  },
+  {
+   "title": "Read line 1827, counted once",
+   "detail": "Nearly every critic praised it for pricing line 1827's later 20% over line 555's 100%, and for the consumption rule: each Impale is counted in the explosion and never again in the blade's own 25% hit. The Crit Engineer and Pinnacle Racer checked both lines.",
+   "value": "high",
+   "by": [
+    "The Crit Engineer",
+    "The Pinnacle Racer",
+    "The Attack Savant",
+    "The League-Start Guide Writer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "impale-explosion",
+    "orbiting-blades"
+   ]
+  },
+  {
+   "title": "Honest stack limit and root",
+   "detail": "The Defence Auditor and Trigger Architect liked that blade Poison (75/s) is dropped because it loses to Viper's 123/s under the stack limit. Fresh Exile and the Returning Casual valued that it names Viper Strike's root instead of averaging it away.",
+   "value": "medium",
+   "by": [
+    "The Defence Auditor",
+    "The Trigger Architect",
+    "Fresh Exile",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "poison",
+    "viper-strike"
+   ]
+  }
+ ]
+}

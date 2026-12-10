@@ -1,0 +1,212 @@
+{
+ "id": "008-pinnacle-racer",
+ "round": 8,
+ "persona": "pinnacle-racer",
+ "personaName": "The Pinnacle Racer",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "Tailwind Tinderbox: Fan-the-Flames Twister Pathfinder",
+  "pitch": "A walking Pathfinder taps Twister nonstop. Every twister that touches an Ignited enemy uses a Fan The Flames II charge to set off a fiery cone that spreads the Ignite through the pack. 1.0 gives that support 10 cooldown charges, regaining one every 0.2 s (line 1207), and Running Assault cuts Twister's movement penalty to exactly 30% (lines 696 and 972), so the twister heartbeat now runs a capped 5 explosions a second at the bar's movement limit.",
+  "class": "Ranger",
+  "ascendancy": "Pathfinder: Brew Concoction → Running Assault → Sustainable Practices",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Brew Concoction",
+    "why": "Grants Explosive Concoction, the Fire flask-bottle that ignites the boss so Fan the Flames has an Ignited target. The node name and the skill come from memory; day-one test 1 checks both."
+   },
+   {
+    "order": 2,
+    "node": "Running Assault",
+    "why": "1.0 line 696: 40% less Movement Speed Penalty from using Skills while moving. Twister's 50% (line 972) × 0.6 = 30%, which meets the bar. Each of the 5% tree notables below (Afterimage, Freedom of Movement) brings it to about 27–28%."
+   },
+   {
+    "order": 3,
+    "node": "Sustainable Practices",
+    "why": "1.0 line 697: 60% of Evasion Rating also counts as Elemental Damage Reduction. This is the main defensive layer for a Dex build."
+   }
+  ],
+  "engine": "Heartbeat: Twister (1.0 line 984: 65–171% attack damage at gem 1–20; it now lasts 20% longer, line 683). Each cast sends erratic twisters ahead that keep hitting while you walk. Payoff: Fan The Flames II, a support for Wind skills (cached page; Twister is on its list). Each Twister Hit against an Ignited enemy triggers a fiery explosion: 163% of base at gem 20, 196–294 base Fire (attack damage not based on weapon), in a 3.5 m cone behind the target, and that explosion spreads the target's Ignite to everything it hits. In 1.0 the support has 10 cooldown charges and gains one every 0.2 s (line 1207), so the sustained cap is 5 explosions a second with a 10-explosion bank on pack entry. Primer: Explosive Concoction (Fire, ignites) on the boss about every 4 s. The explosions themselves Cannot Ignite, so the primer is the only Ignite source on a lone boss. Clear runs on its own: one primed rare, then the cones spread Ignite down the pack, every twister hit on that pack spends a charge, and the 10-charge bank empties into it in about 2 s. Twister cannot be a Fan the Flames source for the player's build: the support only takes Wind skills, and Flame Breath is not one.",
+  "skills": [
+   {
+    "name": "Twister",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Fan The Flames II",
+     "Elemental Conflux",
+     "Overchannel"
+    ],
+    "why": "The heartbeat. Overchannel is listed only as a slot to swap: Twister is not Channelling, so it does nothing here. Its real third socket is Rapid Attacks II (green, attack speed = more twisters a second). Elemental Conflux (line 1192) gives 20% more Elemental Attack damage plus 5% more per Elemental Ailment on the target. Its 'cannot inflict Elemental Ailments' costs nothing, because Twister is not the Ignite source."
+   },
+   {
+    "name": "Explosive Concoction",
+    "role": "single-target",
+    "set": 1,
+    "supports": [
+     "Ignite",
+     "Searing Flame II"
+    ],
+    "why": "The primer. Hit the boss once every 4 s to keep it Ignited. Searing Flame II trades ×0.8 Hit for Ignite magnitude, which is the right trade on a skill whose job is the Ignite (from memory; check its 1.0 value before socketing)."
+   },
+   {
+    "name": "Rapid Attacks II",
+    "role": "utility",
+    "set": 1,
+    "supports": [],
+    "why": "Listed here so it is clear that it goes in Twister's third socket in place of Overchannel."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare spear: added Fire damage, % increased Physical, attack speed",
+    "why": "Twister scales from the weapon. Added Fire also helps Twister hits trigger on bosses that are already Ignited.",
+    "required": true
+   },
+   {
+    "slot": "offhand",
+    "name": "Rare buckler: Evasion, +Life",
+    "why": "Evasion feeds Sustainable Practices. Spear and buckler is the standard pairing.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life flask with charge gain",
+    "why": "The Concoction spends flask charges. Check the cost on day one (memory).",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Ruby Charm",
+    "why": "Fire resistance against pinnacle fire slams.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Evasion body, +Life",
+    "why": "Feeds Sustainable Practices.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "reduced Movement Speed Penalty from using Skills while moving",
+    "why": "Takes the 30% below the bar's limit",
+    "nodes": [
+     "Afterimage",
+     "Freedom of Movement",
+     "Spray and Pray"
+    ]
+   },
+   {
+    "keyword": "Attack Damage while moving",
+    "why": "Spray and Pray's 50% increased Attack Damage while moving is always on in this build",
+    "nodes": [
+     "Spray and Pray"
+    ]
+   },
+   {
+    "keyword": "Cooldown Recovery Rate",
+    "why": "Faster Fan the Flames charge regeneration raises the 5/s cap itself",
+    "nodes": []
+   },
+   {
+    "keyword": "Ignite Duration / Ignite Magnitude",
+    "why": "Fewer Concoction presses needed, and the spread Ignites are bigger",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Evasion around 60% with Sustainable Practices turning 60% of Evasion into Elemental Damage Reduction (line 697)",
+   "Always moving: the 30% penalty applies only during Twister's swing, and the twisters keep working while you walk",
+   "Largest survivable raw hit: about 5,000 Life at 75% resistance survives roughly a 15,000 Fire hit before evasion. Nothing here is rooted, so this is not a channel-interruption number (L5)",
+   "Charm slot set aside for Fire resistance against pinnacle fire slams"
+  ],
+  "progression": {
+   "levelling": "Twister from Act 1, Fan The Flames II once you reach it (tier 4, item level 45). Before Concoction comes online, use any self-cast Fire skill as the stand-in primer (L6).",
+   "earlyMaps": "Running Assault first, so the bar is met from the second ascendancy point. Elemental Conflux goes in when you find it.",
+   "endgame": "Use Cooldown Recovery to raise the 5/s Fan the Flames cap, plus attack speed so there are enough twister hits to spend every charge. No uniques are needed."
+  },
+  "playstyle": "Walk forward and tap Twister. Tap Explosive Concoction on a boss every 4 s (the Ignite flame icon on the boss's health bar is the cue: re-press when it is gone, from memory). Packs take one Concoction, then twisters spread the burn and cones go off behind every enemy. It feels like a wildfire carried on the wind.",
+  "budget": "low",
+  "difficulty": 2,
+  "risks": [
+   "Explosive Concoction and Brew Concoction are named from memory. If they are wrong, the fallback primer is any Fire spell with Ignite. Expected loss about 10% (a slower press on the primer).",
+   "Twister contact rate on a single boss: the twisters move erratically. Floor: about 2.5 Fan the Flames explosions a second, not the cap of 5.",
+   "Elemental Conflux's 'per Elemental Ailment' bonus only counts Ignite here (×1.05). The 20% more applies only to Twister's Fire share."
+  ],
+  "evidence": [
+   {
+    "claim": "Fan The Flames: 10 cooldown charges, one regained every 0.2 s",
+    "source": "Version_1.0.0.txt line 1207",
+    "rank": "released"
+   },
+   {
+    "claim": "Fan The Flames II supports Wind skills including Twister; 163% base at gem 20, cone, spreads Ignite, Cannot Ignite",
+    "source": "poe2db Fan_The_Flames_II cached page",
+    "rank": "released"
+   },
+   {
+    "claim": "Twister 65–171% attack damage at gem 1–20, 50% movement penalty, +20% duration",
+    "source": "lines 984, 972, 683",
+    "rank": "released"
+   },
+   {
+    "claim": "Running Assault: 40% less Movement Speed Penalty from using Skills",
+    "source": "line 696",
+    "rank": "released"
+   },
+   {
+    "claim": "Sustainable Practices: 60% of Evasion as Elemental Damage Reduction",
+    "source": "line 697",
+    "rank": "released"
+   },
+   {
+    "claim": "Overchannel: after 1.5 s channelling, 15% more damage; Flame Breath is Channelling with a 3 s minimum channel",
+    "source": "poe2db Overchannel and Flame_Breath cached pages; line 1093",
+    "rank": "released"
+   },
+   {
+    "claim": "Catalysing Elements: 0.5 s cooldown, 25% more damage; now deals Attack damage when socketed in an Attack",
+    "source": "lines 1162, 1117",
+    "rank": "released"
+   },
+   {
+    "claim": "Elemental Conflux: 20% more Elemental Attack damage, cannot inflict Elemental Ailments, 5% more Attack damage per Elemental Ailment on the target",
+    "source": "line 1192",
+    "rank": "released"
+   },
+   {
+    "claim": "Flame Breath in 1.0: 6 s cooldown, 30% movement penalty",
+    "source": "line 957",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L3: one timeline. Concoction gets 0.6 s of every 4 s (15%) and Twister 85%. Fan the Flames is capped at 5/s by its charges and floored at about 2.5/s by contact.",
+   "L20: Concoction's Ignite chance on a pinnacle is the first day-one test, because every explosion depends on it.",
+   "L2: every gem was searched in the 1.0 notes (Twister, Fan the Flames, Elemental Armament III became Elemental Conflux, Running Assault).",
+   "L12: Fan the Flames sits on the gem that Hits (Twister). It cannot be fed from Flame Breath because Flame Breath is not a Wind skill.",
+   "L4: Elemental Conflux's ailment block is only allowed on a skill that is not the Ignite source.",
+   "L18: the Concoction and its node are kept out of the floor as memory, with a fallback.",
+   "L11: Overchannel and Rapid Attacks II are separated, and Overchannel is marked as a takeaway, not a Twister socket."
+  ],
+  "playerBar": {
+   "onTheMove": "Twister's 50% penalty (line 972) × 0.6 from Running Assault (line 696) = 30%, and one 5% tree notable takes it to 28.5%. The twisters, explosions and Ignite all keep working while you walk.",
+   "buttons": [
+    "Twister",
+    "Explosive Concoction"
+   ],
+   "newToPlayer": "A cooldown-charge proc bank (Fan the Flames' 10 charges) that turns one primed Ignite into cone explosions that spread the Ignite, and a Pathfinder that walks at full pace while attacking. TAKEAWAYS FOR THE PLAYER'S HEARTBEAT: (1) Overchannel in a Flame Breath socket. Flame Breath is Channelling with a 3 s minimum channel, so the 1.5 s threshold is always met. That is ×1.15 on its Fire Hits, and so ×1.15 on every Ignite (Ignite is 20%/s of the final Hit), which feeds Elemental Discharge. Day-one test: does the 'Skills' buff also lift Repulsion Waves? If yes, add ×1.15 Physical. (2) Elemental Conflux on Repulsion. The Wave is Physical Attack damage not based on weapon damage, so the 20% Elemental part is wasted, but it gets 5% more per Elemental Ailment on the target: Ignite always, plus Shock from Living Lightning II, ×1.10 total. 'Cannot inflict Elemental Ailments' costs a Physical wave nothing. It is a different category from Brutality II, so both fit. (3) Catalysing Elements in a Flame Breath socket, test-gated. In 1.0 it fires a Fire discharge every 0.5 s, dealing Attack damage (lines 1162, 1117), and each discharge is a new Fire Hit, so a new Ignite and another Fireflower trigger. Test: is Flame Breath boosted by its own burning ground? If not, the gem does nothing."
+  },
+  "inCharacter": "0:00 tap Concoction, 0:01 the cones start going off, 0:03 the bank is empty and the pack is ash. I never stood still once. Five explosions a second at a 30% penalty is the honest ceiling. On a single boss the floor is about 2.5 a second, and I'd rather post the floor than a number that only exists standing still."
+ },
+ "run": {
+  "secs": 143,
+  "lookups": 9,
+  "cost": 0.8422836,
+  "agent": "claude"
+ }
+}

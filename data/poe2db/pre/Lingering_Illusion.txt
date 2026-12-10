@@ -1,0 +1,250 @@
+# poe2db: Lingering_Illusion
+# source: https://poe2db.tw/us/Lingering_Illusion
+# fetched: 2026-12-10T05:10:24.422Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
+
+- Lingering Illusion SkillGemLingeringIllusion
+- Supported By /51
+- lingering_illusion_reserve buff
+- Lingering Illusion Monster /1
+Lingering Illusion
+Buff
+Persistent, Duration, Remnant
+Tier: 8
+Level: (8—20)
+Reservation: 30 Spirit
+Requires: Level (26—90), (28—86) Dex, (28—86) Int
+While active, creates a short-lived illusory copy of yourself whenever you dodge roll. The copy can be damaged by enemies, and copies that are destroyed by an enemy will drop a Remnant that grants you a Power Charge on pickup.
+Buff
+base deal no damage [1]
+Additional Effects From Quality:
+(0—40)% increased Spirit Reservation Efficiency
+Illusion
+Cost: 10 Mana
+Illusions have 1% of your maximum Life
+Remnants last for 5 seconds
+Illusion duration is 3 seconds
+(28—76)% chance to create an additional Remnant
+base deal no damage [1]
+hide minion frame [1]
+triggered by lingering illusion [1]
+Additional Effects From Quality:
++(0—20)% chance to create an additional Remnant
+Skills can be managed in the Skills Panel.
+Show hidden stats
+## Recommended Support Gems /5
+Tier | Gems
+1 | Prolonged Duration I, Charge Profusion I
+2 | Herbalism I, Direstrike I
+3 | Prolonged Duration II, Strong Hearted
+4 | Precision II, Herbalism II
+5 | Charge Profusion II
+## From /2
+Lament Amulet · Uncut Spirit Gem (Level 8)
+## Level Effect /33
+Level | Requires Level | Int | Dex | {0}% chance to create an additional Remnant
+8 | 26 | 28 | 28 | 28
+9 | 31 | 32 | 32 | 32
+10 | 36 | 37 | 37 | 36
+11 | 41 | 41 | 41 | 40
+12 | 46 | 46 | 46 | 44
+13 | 52 | 51 | 51 | 48
+14 | 58 | 57 | 57 | 52
+15 | 64 | 62 | 62 | 56
+16 | 66 | 64 | 64 | 60
+17 | 72 | 70 | 70 | 64
+18 | 78 | 75 | 75 | 68
+19 | 84 | 80 | 80 | 72
+20 | 90 | 86 | 86 | 76
+21 | | | | 80
+22 | | | | 84
+23 | | | | 88
+24 | | | | 92
+25 | | | | 96
+26 | | | | 100
+27 | | | | 104
+28 | | | | 108
+29 | | | | 112
+30 | | | | 116
+31 | | | | 120
+32 | | | | 124
+33 | | | | 128
+34 | | | | 132
+35 | | | | 136
+36 | | | | 140
+37 | | | | 144
+38 | | | | 148
+39 | | | | 152
+40 | | | | 156
+Acronym
+Life, Remnant
+Id
+LingeringIllusion
+BaseType
+Lingering Illusion
+Class
+Skill Gems
+TargetTypes
+Any
+Type
+HasReservation, OngoingSkill, Persistent, Buff, GeneratesCharges, Duration, GeneratesRemnants
+ItemType
+Metadata/Items/Gems/SkillGemLingeringIllusion
+ActiveSkillsCode
+lingering_illusion
+## Version history /5
+Version | Changes
+0.4.0c | * Fixed a bug where some effects like Lingering Illusion were invisible.
+* Fixed a visual bug with Lingering Illusion while shapeshifted.
+0.4.0 | - Lingering Illusion: Illusions now linger for 3 seconds (previously 1.2). Illusion now have 1% of your maximum Life (previously 15%). Lingering Illusion now causes its Illusions to drop a Remnant that grants a Power Charge on pickup, rather than granting a Power Charge when an Illusion was destroyed, these Remnants last for 5 seconds. Lingering Illusion now requires its Illusions to be destroyed by an enemy to drop its Remnant.
+0.2.0b | * Fixed a bug where Enemies were unable to hit Lingering Illusions.
+0.2.0 | - Fixed a bug that could cause Lingering Illusion to stop functioning when supported by specific support gems if you had very little unreserved spirit.
+0.1.1 | * Fixed a bug where Minion Pact Support was able to drain the Life of Lingering Illusions.
+## Supported By /51
+Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+Lingering Illusion
+Illusion
+Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+Lingering Illusion
+Illusion
+LifetapSupports any Skill, turning its Mana cost into a Life cost. Does not support Skills which reserve Spirit.
+Lingering Illusion
+Illusion
+Atalui's BloodlettingSupports any Skill, turning a portion of its Mana cost into a Life cost. Does not support Skills which reserve Spirit. Supported Skills Gain a portion of their Life cost as extra Physical Damage.
+Lingering Illusion
+Illusion
+Compressed Duration ISupports any skill that has a duration making that duration shorter.
+Compressed Duration IISupports any skill that has a duration making that duration shorter.
+Prolonged Duration ISupports any skill that has a duration, making that duration longer.
+Prolonged Duration IISupports any skill that has a duration, making that duration longer.
+Vitality ISupports Persistent Buff Skills, causing you to gain Life Regeneration while the Skill is active.
+Lingering Illusion
+Illusion
+Vitality IISupports Persistent Buff Skills, causing you to gain Life Regeneration while the Skill is active.
+Lingering Illusion
+Illusion
+Herbalism ISupports Persistent Buff Skills, causing you to gain increased Life recovery from Flasks while the Skill is active.
+Lingering Illusion
+Illusion
+Herbalism IISupports Persistent Buff Skills, causing you to gain increased Life recovery from Flasks while the Skill is active.
+Lingering Illusion
+Illusion
+Cannibalism ISupports Persistent Buff Skills, causing you to recover Life on kill while the Skill is active.
+Lingering Illusion
+Illusion
+Cannibalism IISupports Persistent Buff Skills, causing you to recover Life on kill while the Skill is active.
+Lingering Illusion
+Illusion
+Selfless RemnantsSupports Skills that generate Remnants, causing those Remnants to affect Allies in your Presence when collected instead of you.
+Remnant Potency ISupports Skills which create Remnants, making those Remnants more powerful.
+Remnant Potency IISupports Skills which create Remnants, making those Remnants more powerful, but delaying their effect.
+Remnant Potency IIISupports Skills which create Remnants, making those Remnants more powerful, but delaying their effect.
+Thornskin ISupports Persistent Buff Skills, causing you to deal increased Thorns Damage while the Supported Skill is active.
+Lingering Illusion
+Illusion
+Thornskin IISupports Persistent Buff Skills, causing you to deal increased Thorns Damage while the Supported Skill is active.
+Lingering Illusion
+Illusion
+Direstrike ISupports Persistent Buff Skills, causing you to deal increased Attack Damage while on Low Life while the Supported Skill is active.
+Lingering Illusion
+Illusion
+Direstrike IISupports Persistent Buff Skills, causing you to deal increased Attack Damage while on Low Life while the Supported Skill is active.
+Lingering Illusion
+Illusion
+Cool HeadedSupports Persistent Buff Skills, causing Ignite applied to you to last for a shorter duration while the Supported Skill is active.
+Lingering Illusion
+Illusion
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+Charge Profusion ISupports skills that can generate Charges, giving them a chance to generate an additional Charge when they do so.
+Charge Profusion IISupports skills that can generate Charges, giving them a chance to generate an additional Charge when they do so, as well as a chance to generate an additional Charge of a random type.
+Precision ISupports Persistent Buff Skills, causing you to gain increased Accuracy while the Skill is active.
+Lingering Illusion
+Illusion
+Precision IISupports Persistent Buff Skills, causing you to gain increased Accuracy while the Skill is active.
+Lingering Illusion
+Illusion
+Warm BloodedSupports Persistent Buff Skills, causing Freeze applied to you to last for a shorter duration while the Supported Skill is active.
+Lingering Illusion
+Illusion
+Clarity ISupports Persistent Buff Skills, causing you to gain increased Mana Regeneration while the Skill is active.
+Lingering Illusion
+Illusion
+Clarity IISupports Persistent Buff Skills, causing you to gain increased Mana Regeneration while the Skill is active.
+Lingering Illusion
+Illusion
+Harmonic Remnants ISupports Skills which create Remnants, allowing those Remnants to be collected from further away.
+Harmonic Remnants IISupports Skills which create Remnants, allowing those Remnants to be collected from further away, with a chance to create an additional Remnant.
+Profanity ISupports Skills you use yourself. Supported Skills consume a Corpse on use, dealing more Chaos Damage if they do.
+Lingering Illusion
+Illusion
+Profanity IISupports Skills you use yourself. Supported Skills consume many Corpses on use, dealing more Chaos Damage per Corpse consumed.
+Lingering Illusion
+Illusion
+Mysticism ISupports Persistent Buff Skills, causing you to deal increased Spell Damage while on full Energy Shield while the Supported Skill is active.
+Lingering Illusion
+Illusion
+Mysticism IISupports Persistent Buff Skills, causing you to deal increased Spell Damage while on full Energy Shield while the Supported Skill is active.
+Lingering Illusion
+Illusion
+Upwelling ISupports Persistent Buff Skills, causing your Minions to deal increased Damage while you are not on full Mana while the Supported Skill is active.
+Lingering Illusion
+Illusion
+Upwelling IISupports Persistent Buff Skills, causing your Minions to deal increased Damage while you are not on full Mana while the Supported Skill is active.
+Lingering Illusion
+Illusion
+Strong HeartedSupports Persistent Buff Skills, causing Shock applied to you to last for a shorter duration while the Supported Skill is active.
+Lingering Illusion
+Illusion
+CatharsisSupports any Skill you use yourself, causing supported Skill to detonate Volatility that is present on you. Supported Skill can only be used while you have a certain amount of Volatility and cannot support Skills which already have another Condition.
+Lingering Illusion
+Illusion
+Atziri's CommunionSupports Persistent Skills, making them Reserve Life instead of Spirit. Cannot Support Skills which create Minions.
+Lingering Illusion
+Illusion
+Khatal's RejuvenationSupports Skills that generate Remnants. Picking up Remnants from Supported Skills grants Khatal's Rejuvenation.
+Empowered Sparks ISupports Skills which generate Charges. When generating Power Charge with Supported Skills, Empower some of your Attacks to Trigger Spark Projectiles on use.
+Empowered Sparks IISupports Skills which generate Charges. When generating Power Charge with Supported Skills, Empower some of your Attacks to Trigger Spark Projectiles on use.
+Her DeclarationSupports Persistent Buff Skills, causing enemies that enter your Presence to become Intimidated while the Skill is active.
+Lingering Illusion
+Illusion
+Seraph's HeartSupports Persistent Buff Skills, providing a chance for enemies to calculate their Hits as though your Resistances were 90% while the skill is active.
+Lingering Illusion
+Illusion
+Arbiter's ReachSupports Persistent Buff Skills, causing you periodically grant Guard to allies in your Presence while the Skill is active.
+Lingering Illusion
+Illusion
+Healing RunesSupports Persistent Buff Skills, causing you to lose Runic Ward and heal nearby allies based on the Ward lost. Healing done is split between allies who are not on full Life.
+Lingering Illusion
+Illusion
+Lingering Illusion
+Dodge Rolling will create an illusory copy of you.
+IsSkillBuff
+1
+BuffGroupsID
+31
+IsBuffDefinition
+1
+BuffMergeModesID
+3
+## Lingering Illusion Monster /1
+Name | Damage% | Life% | Spectre
+Doran, the Deft | 175 | 200 |
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

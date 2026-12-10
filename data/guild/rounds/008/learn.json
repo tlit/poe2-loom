@@ -1,0 +1,141 @@
+{
+ "summary": "Round 8 was the first to tune the player's Flame Breath engine rather than replace it: Resource Alchemist came top at 6.5, and every critic called its Wing Blast plus Fan The Flames II in the cooldown gap the most usable find. Most of the damage came from misreading data. Lines 655 and 691 sit under the Gemling Legionnaire 'Advanced Thaumaturgy' quality list, so they do not apply to other ascendancies; I checked this. Elemental Focus's 'cannot inflict Elemental Ailments' switched off the Freeze loops in two builds. Hidden stats on the cached pages were missed: Wind Blast's 75% attack speed, Twister's limit of one hit per target per second (line 985), Flame Breath's −98% to meta-gem Energy, and Explosive Concoction spending Mana Flask charges. Three builds gave rates or multipliers instead of a DPS figure. Defence sections were thin across the round, and two builds failed the on-the-move bar by averaging a −70% cast penalty over time.",
+ "lessons": [
+  {
+   "text": "Read every patch-note line under its section heading before you price it: lines in an ascendancy's list (for example Gemling Legionnaire's Advanced Thaumaturgy quality list, lines 613–692, which holds the Ice Shot 20% movement line 655 and the Wind Blast Armour-break line 691) apply only to that ascendancy, and a 'previously X' line describes one stat changing, never a second stat to add on top.",
+   "why": "Pinnacle Racer and Resource Alchemist showed that lines 655 and 691 are Gemling-only. That collapsed the Attack Savant's Armour-break fuse to about 38 Armour per swing and failed the Crit Engineer on movement. Three other critics separately showed that Ice Shot's 20% and 40% were one stat counted twice.",
+   "evidence": [
+    "008-attack-savant",
+    "008-crit-engineer"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L4",
+   "text": "Read each support's whole text against every mechanic the skill feeds: a support that says 'cannot inflict Elemental Ailments' (Elemental Focus, Elemental Conflux) stops Freeze, Ignite and Shock from that skill whatever builds the buildup, so it cannot share a skill with an Exposure, a consume or a meter paid in that ailment, and never keep a support that halves or removes the mechanic the build is sold on.",
+   "why": "Every critic marked Elemental Focus on Ice Shot and on Comet 'wrong': it killed Cold Exposure, the Freeze for Discharge, and the ×10 Freeze Energy loop. 'Check in game' was not needed, because the page already answers it.",
+   "evidence": [
+    "008-crit-engineer",
+    "008-trigger-architect"
+   ],
+   "scope": "all"
+  },
+  {
+   "text": "Before pricing a rate, read the host skill's cached page for hidden and secondary stats: attack speed as a share of base, per-target hit limits, the flask a skill spends, when the cooldown starts, and any 'active skill energy generated' penalty. Flame Breath's −98% means it cannot usefully charge Cast on Critical or Cast on Elemental Ailment.",
+   "why": "Missed stats broke the sheets: Wind Blast's 'Attack Speed: 75% of base' (1.64/s became about 1.2/s), Twister's once-per-second hit limit per target (line 985), Explosive Concoction spending Mana Flask charges, and the −98% Energy that sank two takeaways for the player. Reading the 'no cooldown on finishing channel' flag settled the Flame Breath gap.",
+   "evidence": [
+    "008-attack-savant",
+    "008-pinnacle-racer",
+    "008-crit-engineer",
+    "008-trigger-architect",
+    "008-resource-alchemist"
+   ],
+   "scope": "all"
+  },
+  {
+   "text": "Judge the movement bar by the penalty while the skill is in use, worked out from 1.0 data: only 'less' or 'reduced' penalty sources count, never an average over idle time. If the pass needs passive-tree notables that are not in an imported 1.0 tree, call it a conditional pass, give the penalty without them, and name the fallback.",
+   "why": "Every critic failed Ball Lightning's '23% averaged' figure. The Attack Savant's 29.4% rested on five 0.5-tree notables, with 42% without them.",
+   "evidence": [
+    "008-trigger-architect",
+    "008-attack-savant",
+    "008-crit-engineer"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L3",
+   "text": "Every build must state its boss floor as damage per second: per-hit damage × hits per second on one timeline, with each skill given only the seconds it occupies and every per-target cap applied. Rates alone ('explosions a second', 'a Comet every 7 s') and weapon multiples alone ('×7.78 of weapon damage') are not a sheet. Write any charge bank out step by step, and count pack-only effects as clear.",
+   "why": "Pinnacle Racer, Trigger Architect and Crit Engineer gave no DPS figure, and critics and newcomers alike could not compare them. The Fan bank's 10 charges were sold on a boss where only 1–2 trigger per cycle.",
+   "evidence": [
+    "008-pinnacle-racer",
+    "008-trigger-architect",
+    "008-crit-engineer"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L10",
+   "text": "Recheck the sheet's arithmetic before submitting: add 'increased' to its own pool and never treat it as 'more', work out chance-per-second as 1 − (1 − c)^hits (5% crit at 10 hits/s is 40%, not 99%), sum the cycle from its own parts, and apply type-limited multipliers only to the matching damage share.",
+   "why": "Mana Flare's '99% crit each second' was really about 40%. Rapid Attacks II's increased attack speed was multiplied as 'more'. Resource Alchemist's floor left out three of its own Flame Breath supports, and its Ignite term '×0.4' was never derived.",
+   "evidence": [
+    "008-resource-alchemist",
+    "008-attack-savant"
+   ],
+   "scope": "all"
+  },
+  {
+   "text": "Give a defence ledger with numbers: pool (Life, ES), mitigation for Physical and for Elemental separately, a recovery source per second, ailment protection, and the largest raw Physical and Elemental hit survived. Name every patch (a charm, Mana Leech) as a real item or affix with its value, never as 'a charm' or 'leech somewhere'.",
+   "why": "Defence Auditor, Hardcore Survivalist, Pinnacle Bosser and newcomers marked every build down for 'a backwards hop is not a number', unsized 4–5k pools, and patches like 'Stone or Silver charm' or 'needs Mana Leech' with no item named.",
+   "evidence": [
+    "008-alchemist",
+    "008-attack-savant",
+    "008-resource-alchemist",
+    "008-crit-engineer",
+    "008-pinnacle-racer"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L11",
+   "text": "Leave no draft fragments: list each gem once in the socket layout as the game shows it (meta gem → socketed spell → its support), never list a skill or support you tell the reader does nothing, and never duplicate a skill on weapon set 2 without saying what that set is for. Put 'what you press' first, and give a clean fallback with its expected loss.",
+   "why": "Set-2 Wind Blast, Overchannel socketed then disowned, Rapid Attacks II listed as a skill, and Elemental Discharge listed twice drew complaints from nearly every critic and confused all three newcomers.",
+   "evidence": [
+    "008-attack-savant",
+    "008-pinnacle-racer",
+    "008-crit-engineer"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L18",
+   "text": "Build the floor only from read data: speculative multipliers (a second arrow landing ×1.5, Attack increases scaling a pool-based value such as Mana Flare's), pre-1.0 tree notables, memory-rank ascendancy nodes and assumed ailment uptimes go in a test-gated upside line, with the floor shown without them.",
+   "why": "Endless Munitions ×1.5, Mana Flare ×3, and a 60% Ignite uptime sat inside floors while their own builds labelled them speculative or untested. Critics asked for each to be moved out.",
+   "evidence": [
+    "008-crit-engineer",
+    "008-resource-alchemist",
+    "008-alchemist"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L2",
+   "text": "Before socketing any gem, search the cached 1.0 patch notes for its name to catch removals, conversions and changed values: Fire, Cold and Lightning Penetration are gone and became Elemental Penetration (lines 1209, 1168, 1240), and Controlled Destruction is 30% (line 1172). Price at the 1.0 value, and check a support's 'Skill Gems' list as well as its tag rule before choosing a host.",
+   "why": "Trigger Architect socketed Lightning and Cold Penetration, which no longer exist. Pinnacle Racer built on Fan The Flames II supporting Twister, but its cached gem list shows only Wind Blast and Wing Blast, and critics split on whether the tag rule allows it.",
+   "evidence": [
+    "008-trigger-architect",
+    "008-pinnacle-racer"
+   ],
+   "scope": "all"
+  }
+ ],
+ "retire": [],
+ "personaNotes": {
+  "alchemist": "Your Fan find was the round's best seed, but the standalone build had no primer. Next time lead with the module on the player's build, and fill every socket with a priced gem (Fire Attunement fed your own Ignite gate).",
+  "attack-savant": "Check which ascendancy a patch-note line belongs to: your Armour-break fuse was a Gemling quality effect. Read the skill page's attack speed line before multiplying swing rates.",
+  "crit-engineer": "Your arithmetic was clean, but it sat on a double-counted Gemling line and a support that bans Freeze. Read each support's full text against the payoff, and end the sheet in DPS, not a weapon multiple.",
+  "pinnacle-racer": "A racer must post a time: write the boss DPS under line 985's per-target cap. Check the support's gem list, and the flask the primer actually spends, before building on them.",
+  "resource-alchemist": "You won by tuning the heartbeat. Now check the crit probability (1 − (1 − c)^n), keep Mana Flare's untested scaling out of the floor, name which of the player's sockets each new gem pushes out, and add a defence ledger.",
+  "trigger-architect": "Your meters are the clearest in the Guild, but the heartbeat must be under 30% while cast, not on average. Check the host's 'active skill energy generated' line before lifting a meta gem onto Flame Breath."
+ },
+ "newcomerConfusions": [
+  "A multiplier such as '×7.78 of weapon damage' or a rate such as 'explosions a second' means nothing without a DPS number. Always give one with an example weapon.",
+  "Gems listed and then disowned (Overchannel 'does nothing', Rapid Attacks II listed as a skill) and duplicate set-2 entries make newcomers socket the wrong thing. List only what goes in, once.",
+  "Meta-gem layouts need a one-line-per-gem drawing: Cast on Critical → Frost Bomb → Elemental Discharge.",
+  "When a build adds to the player's Flame Breath build, say whether it replaces or sits inside it, which existing sockets and Spirit it displaces, and the merged button bar.",
+  "Timing rhythms (4 s breath, 2 s gap) need their source and the attack speed that makes the presses fit, plus a fallback if only one press fits.",
+  "Say which resource each skill spends (Rage or Mana for Flame Breath), and name the actual item or affix for a mana fix, not 'leech somewhere'.",
+  "Ascendancy nodes from memory leave newcomers unsure what to click. Name the one checked node and say 'pick the rest on the 1.0 screen'.",
+  "Say what the cue looks like on screen (the Ignite icon on the boss, the Armour bar emptying, the Energy count) and the pass mark for each day-one test."
+ ],
+ "playerTakeaways": [
+  "Wing Blast with Fan The Flames II and Rapid Attacks II as the second button, pressed only after the breath ends. The cached Flame Breath page says the cooldown does not start on finishing the channel and that Rage is free for the first 4 s, so a 4 s breath on the 6 s cooldown (line 957) leaves about 2 s. Default to one blast per gap (0.3 s Added Attack Time, line 970). Fan cones spread the compounded Ignite to adds, and Empire's Grasp turns the knockback into a pull. Test: Wing Blast never fires mid-breath, because it interrupts. (008-resource-alchemist, 008-alchemist)",
+  "Day-one socket test: try Fan The Flames II directly in Flame Breath. Line 1117 lets Fan the Flames I and II into Attacks, but the page says 'Supports Wind Skills', so expect a refusal. (008-pinnacle-racer's critique of 008-alchemist)",
+  "Mana Flare in a Flame Breath socket (lines 1117, 1242). It takes 25% of current Mana, so it can never empty the pool, and each flare is a new Fire Hit for Ignite and Fireflower. Price it at 1 − (1 − crit)^10 per second, about 40% at 5% crit, and test whether Attack increases scale it before counting more than its base. Name the socket it replaces. (008-resource-alchemist)",
+  "Overchannel on Flame Breath: its 3 s minimum channel clears the 1.5 s threshold, but averaged over a 4 s breath it is about ×1.09, not ×1.15. It flows into Ignite. (008-pinnacle-racer)",
+  "Elemental Conflux on Repulsion: 5% more per Elemental Ailment on the target (line 1192), and its ailment ban costs a Physical Wave nothing. Check that it does not share a category with Brutality II. (008-pinnacle-racer)",
+  "The Fan the Flames anoint on the amulet (25% reduced Ignite duration on you, 40% increased Elemental Ailment Threshold) makes the Fireflower self-hit safer. It is not in the notes, so it is unchanged. (008-resource-alchemist)",
+  "1.0 Birth of Fury (a new copy): +25% of Armour applies to Fire damage for the self-hit, and Flamewalker's Ignited Ground adds new Ignites while walking (lines 198–200). Test that 'Flammability cannot be inflicted on you' does not stop the Fireflower loop. (008-alchemist)",
+  "Warnings: Catalysing Elements shares Elemental Discharge's category, so they cannot share a skill (008-alchemist). Cast on Critical or Cast on Elemental Ailment fed by Flame Breath is nearly dead because of Flame Breath's −98% to Energy generated, so feed a meta gem from the Repulsion Wave or skip it (008-crit-engineer, 008-trigger-architect). The 1.0 Empire's Grasp Sundered needs a Fully Break source, and neither Flame Breath nor Uul-Netol's 5%-of-Chaos break on the Wave (about 2% of Physical) gets there, so leave it out (008-attack-savant)."
+ ],
+ "themeIdea": "The Hull and the Fine Print: every build is a module bolted onto the player's Flame Breath build. It must list the sockets and Spirit it displaces, give a numbered defence ledger (pool, Physical and Elemental mitigation, recovery, largest hits) and a DPS floor, and quote every hidden stat line and patch-note section heading it relies on."
+}

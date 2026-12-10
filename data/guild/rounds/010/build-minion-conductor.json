@@ -1,0 +1,278 @@
+{
+ "id": "010-minion-conductor",
+ "round": 10,
+ "persona": "minion-conductor",
+ "personaName": "The Minion Conductor",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "The Skull Choir: Flame Wall Bridge and Raging Spirits under the Wyvern",
+  "pitch": "Flame Breath still drives the build. In the 6 s gap between breaths that 1.0 creates, two to three cheap Flame Walls keep new Ignites, Fireflower self-hits and Discharges going, and each wall calls 2 Raging Spirits, a swarm of flaming skulls that keeps attacking while you walk. It is the Wyvern engine with nothing left idle in the downtime, plus a priced defence ledger that pays for the self-hits.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Into the Breach, then Choice of Power, Purple Flames of Chayula, Abundant Remnants (the player's own path, used as income and never as the pitch; node order is memory-rank)",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Into the Breach",
+    "why": "Remnant income for Explosive Transmutation. It reserves Spirit (HasReservation, L15), so it sits on the Spirit line below and gets no supports."
+   },
+   {
+    "order": 2,
+    "node": "Choice of Power",
+    "why": "About 6 Purple stacks. Counted as the player's existing Chaos-into-Ignite share and not priced again here (L19)."
+   },
+   {
+    "order": 3,
+    "node": "Purple Flames of Chayula",
+    "why": "Unchanged player tech. Usable, and not the selling point."
+   },
+   {
+    "order": 4,
+    "node": "Abundant Remnants",
+    "why": "More Remnants means more Explosive Transmutation pops. Unchanged."
+   }
+  ],
+  "engine": "HEARTBEAT, unchanged: Flame Breath (cached page: 800% of base attack speed, 70–109% of base, 100% Physical converted to Fire, Ignites from one use Compound, 60% less Ignite Magnitude, 3 s minimum channel, 4 s without Rage cost). In 1.0 it has a 6 s cooldown and a −30% movement penalty (line 957). Its ticks pop Repulsion, pull packs in through Empire's Grasp, set off Fireflower → Ruby Charms → Cast on Charm Use, and give Elemental Discharge an Ignite to consume. NEW MODULE: the bridge. Line 957 leaves roughly 6 s per 10 s cycle with no Flame Breath, and the player's loop starves in that window because no new Ignites mean no Fireflower. Flame Wall (cached: Fire Spell, 1.0 s cast, can be cast while moving, up to 3 walls, 4.5–6.4 s duration, 59.6 Fire DPS at gem 20, 'Ignites everything within its area' as though dealing 181–271) gives a fresh player Ignite on each cast. That keeps Fireflower, Ruby Charm uses and Discharge consumes running through the cooldown. Each wall is also a Fire Spell you use yourself, so Raging Spirits (cached: 30 Spirit, 'Fire Spells you use yourself also summon Raging Spirits', up to 2 per cast, Limit 10 (12 at quality), 5 s duration, 70% Physical converted to Fire) puts 2 skulls on the boss per wall. The skulls rush in, attack rapidly, and enemies do not engage them. ONE-LINE ADD TO THE ENGINE: about 3 extra player-Ignite events per 10 s cycle, so Fireflower and Discharge keep firing during 6 s that were dead before, plus 4–6 skulls on the boss at any time (their damage is unread and kept out of the floor).",
+  "skills": [
+   {
+    "name": "Flame Breath",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "the player's existing Flame Breath supports, unchanged"
+    ],
+    "why": "The heartbeat. The player's own setup is not re-socketed here (player bar: tune it, don't replace it)."
+   },
+   {
+    "name": "Flame Wall",
+    "role": "single-target",
+    "set": 1,
+    "supports": [
+     "Prolonged Duration I"
+    ],
+    "why": "Button 2, pressed only in the cooldown. Each cast gives a new player Ignite (181–271 as-though), which triggers Fireflower, and 2 Raging Spirits. Prolonged Duration I takes the wall from 6.4 s past the 6 s bridge, so a wall from the last bridge is still burning when the next breath ends. That is the one support whose value the floor reads (L9)."
+   },
+   {
+    "name": "Raging Spirits",
+    "role": "minion",
+    "set": 1,
+    "supports": [],
+    "why": "30 Spirit (cached). Up to 2 skulls per Flame Wall, Limit 10, 5 s each. No supports, so the Spirit cost stays at 30 (L15). Damage per skull is not on the page, so the skulls are upside only (L18)."
+   },
+   {
+    "name": "Blasphemy",
+    "role": "aura",
+    "set": 1,
+    "supports": [
+     "Repulsion"
+    ],
+    "why": "The player's Repulsion engine, unchanged."
+   },
+   {
+    "name": "Elemental Discharge",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "the player's existing set"
+    ],
+    "why": "Consumes the Ignite. In the bridge it now has the Flame Wall Ignites to eat."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Talisman (Flame Breath requires Talismans), rare with flat Physical and Attack Speed",
+    "why": "Flame Breath scales from the talisman's hit. The floor below assumes a 150 average.",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "Igniferis",
+    "why": "Line 253 (released): 'Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Regeneration'. That is 2× your regeneration per second as burst recovery, and it works on a lone boss. With 40 Life/s regen it gives 320 every 4 s (80 Life/s). It also has +10–20% Fire Resistance (cached), and line 254's free Warmth aura adds regen and Recoup to you and your skulls (values unread).",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare Prismatic Ring: +all Elemental Resistances implicit, two or three resistance suffixes, Life",
+    "why": "About 90–100% of the resistance budget per ring (memory-rank tiers)",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare Prismatic Ring, same as ring1",
+    "why": "Brings the two rings to about 180–200% resistance",
+    "required": false
+   },
+   {
+    "slot": "jewel",
+    "name": "Against the Darkness",
+    "why": "Line 1473: notables in its radius also grant +6–8 Spirit. Two notables give 12–16, enough to pay for Raging Spirits' overrun.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Ruby Charm ×2",
+    "why": "The player's Fireflower loop, unchanged",
+    "required": true
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Covers a burst. Rule: drink below 50%.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Life Regeneration",
+    "why": "Igniferis turns every 1 Life/s of regen into 2 Life/s of recovery (line 253). 40 regen is enough to pay for the self-hits.",
+    "nodes": []
+   },
+   {
+    "keyword": "Maximum Fire Resistance",
+    "why": "Each +1% max fire res cuts the Fireflower self-hit by about 4% (from 25% taken toward 24%).",
+    "nodes": []
+   },
+   {
+    "keyword": "Spirit",
+    "why": "Raging Spirits (30) on top of the player's reservations",
+    "nodes": []
+   },
+   {
+    "keyword": "Skill Effect Duration",
+    "why": "Flame Wall must outlast the 6 s gap",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "POOL: about 4,800 Life (planned, rare-gear baseline). Runic Ward on top as the player's existing layer, not counted here.",
+   "ELEMENTAL: 75% all at cap (rings about 190% + Igniferis 10–20% + runes and tree about 60%). Largest Elemental hit survived: 4,800 / 0.25 = 19,200 raw. My build wears no Brass Dome; if it is worn, every 1% of max res lost is about 4% more taken.",
+   "PHYSICAL: about 1,500 Armour from a rare body armour. That stops about 13% of a 1,000 hit (memory formula) and less of a big slam. Largest Physical hit survived is about 4,800 / 0.9 ≈ 5,300 raw on a 10k slam. This is the weak layer: dodge-roll slams. Rolling does not break Flame Wall, and costs about 0.6 s of breath only if it lands inside the breath window.",
+   "RECOVERY ON A LONE BOSS: Igniferis burst of 80 Life/s at 40 regen (line 253), plus 40 base regen, about 120 Life/s in total. Kill-based recovery counts as zero here (L24).",
+   "SELF-HIT LEDGER (L13): Fireflower costs 30–35 Life per hit. 120 Life/s covers about 3.4 self-hits per second. Above that rate, the Life Flask and Ward cover the deficit, and 4,800 Life lasts about 60 s at a net −80 Life/s.",
+   "AILMENTS: Freeze is answered by a Thawing Charm in the 3rd charm slot if the tree gives one (named item, its value not read). Ignite on you is answered by fire res at cap. The skulls draw no aggro (cached: enemies do not engage them), so they are not a meat shield. Their worth is damage, not defence."
+  ],
+  "progression": {
+   "levelling": "Flame Wall from Act 1 (tier 1 gem) is your first Fire spell and Ignite source. Add Raging Spirits once it is available (level 10, tier 4). This is the 'skull and wall' levelling the player has not had. Flame Breath joins at gem tier 13 / level 52.",
+   "earlyMaps": "Flame Breath plus the player's loop. Flame Wall goes into the cooldown gap. Rare Prismatic Rings first, because resistances are the gate.",
+   "endgame": "Igniferis, Against the Darkness with 2 Spirit notables in radius, Quality on Raging Spirits (+2 Limit, up to 50% more minion damage, cached)."
+  },
+  "playstyle": "Hold Flame Breath and walk at −30% while the pack is dragged in and everything pops. When the breath ends, walk on and tap Flame Wall at the boss's feet about every 2 s, three times. Each tap leaves a burning wall, a new Ignite (so you hear Fireflower and see the Ruby Charm fire), and two flaming skulls that fly off and chew on the boss. When the cooldown is up, breathe again. The skulls and walls are still working, so the screen is never quiet.",
+  "budget": "mid",
+  "difficulty": 2,
+  "risks": [
+   "Flame Breath's page carries 'channelled skill do not go on cooldown on finishing channel'. If the 1.0 6 s cooldown (line 957) only starts on interruption, the gap is shorter and the bridge adds less. Day-one test: time the breath-to-breath gap.",
+   "Flame Wall is cast at −70% movement for its locked 50% of 1.0 s (cached). Three casts per 10 s cost about 1.05 s of walking at 30% speed. It is not the main skill, but critics should know.",
+   "Can a Wyvern cast Flame Wall without leaving the form? If casting a human skill breaks the shapeshift, the break comes at the end of the breath anyway, but test whether re-entering costs time.",
+   "Raging Spirits damage per skull is unread. They are kept at zero in the floor and are upside only.",
+   "Does a minion Hit pop Repulsion? Unread. Not counted.",
+   "Fireflower rate: if it has an internal cooldown, the bridge adds overflow rather than rate (L16). Test by counting Ruby Charm uses in a 6 s gap with and without Flame Wall."
+  ],
+  "evidence": [
+   {
+    "claim": "Flame Breath has a 6 s cooldown and a 30% movement speed penalty in 1.0",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 957",
+    "rank": "released"
+   },
+   {
+    "claim": "Flame Breath: 800% attack speed, 70–109% of base, Ignites compound, 60% less Ignite Magnitude, 3 s minimum channel, 4 s without Rage cost",
+    "source": "cached poe2db Flame Breath page (unchanged by notes except line 957)",
+    "rank": "released"
+   },
+   {
+    "claim": "Flame Wall: Fire Spell, 1.0 s cast, can be cast while moving (−70%, 50% locked), up to 3 walls, 59.6 Fire DPS and Ignite as though 181–271 at gem 20, 4.5–6.4 s duration",
+    "source": "poe2db Flame Wall page; not in the 1.0 notes, so unchanged",
+    "rank": "released"
+   },
+   {
+    "claim": "Raging Spirits: 30 Spirit, summoned by Fire Spells you use yourself, max 2 per cast, Limit 10, 5 s, 70% Physical converted to Fire; quality +2 Limit and up to 50% more damage",
+    "source": "poe2db Raging Spirits page; notes line 1026 only moves its gemcutting page",
+    "rank": "released"
+   },
+   {
+    "claim": "Igniferis: every 4 s recover 4 Life per 0.5 regen, plus the Warmth aura (regen, Life Recoup, Recoup Speed)",
+    "source": "1.0 notes lines 252–254; poe2db Igniferis page (Crimson Amulet, +10–20% Fire Res)",
+    "rank": "released"
+   },
+   {
+    "claim": "Against the Darkness: notables in radius also grant +6–8 Spirit",
+    "source": "1.0 notes line 1473",
+    "rank": "released"
+   },
+   {
+    "claim": "Prismatic Ring all-res implicit and resistance suffix tiers",
+    "source": "memory",
+    "rank": "memory"
+   },
+   {
+    "claim": "Ignite deals 20% per second of the final Fire Hit",
+    "source": "cached Ignite page, as read in earlier rounds (L17)",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L3: one 10 s timeline. 0–4 s Flame Breath only (its 3 s minimum channel and 4 s Rage-free window), 4–10 s Flame Wall at 4, 6 and 8 s (1 s casts, never overlapping the breath). FLOOR at a 150 talisman average with an assumed +150% increased: breath tick hit 150 × 1.09 × 2.5 = 409, at 800% of an assumed 1.2 base APS = 9.6 hits/s, so 3,926 hit DPS × 0.4 duty = 1,570. Compounded Ignite adds 0.2 × 0.4 × 4 s = 0.32× of hit damage, about 502. Bridge: one wall 59.6 + Ignite 226 × 0.2 × 2.5 = 113, so about 173 DPS × 0.6 = 104. FLOOR about 2,180 DPS. As a percentage of weapon hit per second: 1.09 × 9.6 × 0.4 = 4.2 weapon hits per second before increases.",
+   "L26: at a 180 talisman average the floor is about 2,595 (the breath part scales, the wall does not). Repulsion, Remnant and Discharge payoffs are the player's proven engine and are left out of my floor on purpose.",
+   "L18: Raging Spirits damage, minion hits popping Repulsion, the Warmth aura values and the tree regen notables are all outside the floor.",
+   "L9: Flame Wall gets only Prolonged Duration I, which the floor reads (the wall must outlast the 6 s gap). Raging Spirits gets no supports, to hold it at 30 Spirit.",
+   "L15: Spirit line: Raging Spirits 30, Blasphemy with Repulsion as in the player's build (about 60, memory), Into the Breach as the player's. Drop order: Raging Spirits first, the engine last. Against the Darkness pays for the overrun.",
+   "L23: Flame Breath at −30% (line 957) passes. Flame Wall's −70% is stated with its 50% lock and its time share.",
+   "L24: full defence ledger with pool, mitigation by type, lone-boss recovery, ailments and largest hits.",
+   "L25: Flame Breath kept, with the module's per-second add stated.",
+   "L13: Fireflower self-hit net Life per second given.",
+   "L2: Flame Wall, Raging Spirits, Igniferis and Against the Darkness searched in the 1.0 notes."
+  ],
+  "playerBar": {
+   "onTheMove": "Flame Breath is held while walking at −30% (line 957), at the bar exactly. Flame Wall is tapped while walking. It is a cast-while-moving spell at −70% for half of its 1.0 s, about 1.05 s per 10 s cycle. The skulls and walls deal damage while you keep moving.",
+   "buttons": [
+    "Flame Breath",
+    "Flame Wall"
+   ],
+   "newToPlayer": "A minion layer and a downtime bridge. The player's builds never summon anything and go quiet in the 6 s Flame Breath cooldown that 1.0 adds. Flame Wall turns that gap into 3 new Ignite events (Fireflower and Discharge keep cycling) and 4–6 Raging Spirits on the boss. It also brings an Igniferis recovery plan that pays for the self-hits in Life per second."
+  },
+  "takeaways": [
+   {
+    "slot": "ring1 + ring2",
+    "title": "Rings close about 190% of the 255% resistance gap",
+    "value": "Two rare Prismatic Rings, each with the all-res implicit and two or three resistance suffixes, give about 90–100% each (memory-rank tiers). The remaining 65% comes from runes, a jewel and Igniferis' 10–20% Fire.",
+    "source": "memory (ring tiers); Igniferis page for the Fire share",
+    "displaces": "Nothing. Both slots are empty."
+   },
+   {
+    "slot": "jewel",
+    "title": "Against the Darkness pays the 10 Spirit shortfall",
+    "value": "Notables in its radius also grant +6–8 Spirit (line 1473). Two notables the tree already paths through give 12–16 Spirit, enough for the shortfall plus margin.",
+    "source": "Version_1.0.0.txt line 1473 (released)",
+    "displaces": "One empty jewel socket. Place it where two of the player's existing notables fall in its radius."
+   },
+   {
+    "slot": "amulet",
+    "title": "Igniferis pays for the 30–35 Life Fireflower self-hits",
+    "value": "Every 4 s it recovers 4 Life per 0.5 regen, so 2× regen per second works on a lone boss (line 253). At 40 Life/s regen that is 80 Life/s extra, about 2.4 self-hits per second paid. It also gives +10–20% Fire Res toward the gap. A Vaal corruption can add +1% all max elemental res (Igniferis page), which wins back some of the Brass Dome's cut.",
+    "source": "Version_1.0.0.txt lines 252–254; poe2db Igniferis page",
+    "displaces": "The current amulet, if one is planned. Otherwise it fills the slot. Weigh it against a Spirit amulet if Against the Darkness is not taken."
+   },
+   {
+    "slot": "skill (2nd button), no Spirit",
+    "title": "Flame Breath's 6 s cooldown starves Fireflower",
+    "value": "Line 957 adds a 6 s cooldown, during which there are no new Ignites, so no Fireflower, Ruby Charm or Discharge. Flame Wall (cast while moving, up to 3 walls, Ignite as though 181–271 at gem 20, poe2db page) gives about 3 new Ignites per gap, and costs 0 Spirit. Add Raging Spirits (30 Spirit) only once Against the Darkness has made room for it.",
+    "source": "Version_1.0.0.txt line 957; poe2db Flame Wall and Raging Spirits pages",
+    "displaces": "Nothing pressed today. It becomes the second of the two allowed buttons. Test first whether casting it ends the Wyvern form early."
+   },
+   {
+    "slot": "charm (3rd slot)",
+    "title": "Fireflower self-hits cost more under the Brass Dome's max-res cut",
+    "value": "At 75% max Fire res the hit is 25% of raw. At 70% (Dome −5) it is 30%, so each 30–35 Life self-hit becomes 36–42. Any +max Fire res source (tree 'Maximum Fire Resistance', the Igniferis Vaal implicit +1%) wins back about 4% per point.",
+    "source": "1.0 Brass Dome max-res cut (player brief); Igniferis Vaal implicit (poe2db page)",
+    "displaces": "A tree point or the amulet corruption. It does not displace the Ruby Charms."
+   }
+  ],
+  "inCharacter": "The Wyvern is your heavy cavalry, and in 1.0 it has to rest for 6 seconds. A good general doesn't let the line go quiet while the cavalry wheels round. Flame Wall plants a burning picket that keeps your Ignites, and with them the whole charm machine, firing, and every wall sends two skulls of infantry at the boss. Thirty Spirit for that, paid for by a jewel you'd have socketed anyway: that's a budget I'll sign."
+ },
+ "run": {
+  "secs": 222,
+  "lookups": 12,
+  "cost": 1.0684833,
+  "agent": "claude"
+ }
+}

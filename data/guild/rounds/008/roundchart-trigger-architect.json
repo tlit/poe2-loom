@@ -1,0 +1,473 @@
+{
+ "nodes": [
+  {
+   "id": "ball-lightning",
+   "label": "Ball Lightning",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "The heartbeat: a slow 4 m/s ball that hits everything within 1.8 m every 0.2 s",
+   "detail": [
+    "1.0 s cast; −70% movement while casting (cached page)",
+    "1.0 line 898: 6–119 Lightning at gem 20, 500% more chance to Shock",
+    "About 7 hits per pass through a boss's centre",
+    "1.0 line 618: +10% chance to fire 8 extra projectiles (missed by the build)",
+    "Lightning Penetration is no longer obtainable in 1.0 (line 1240)"
+   ],
+   "supports": [
+    "Lightning Penetration",
+    "Controlled Destruction",
+    "Overabundance III"
+   ]
+  },
+  {
+   "id": "shaper-of-storms",
+   "label": "Shaper of Storms",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "All hit damage adds to Shock chance (from memory, not checked against 1.0)",
+   "detail": [
+    "Stormweaver, first pick",
+    "Rank: memory"
+   ]
+  },
+  {
+   "id": "shock",
+   "label": "Shock",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Each Shock gives 1 × Power × 1.72 Energy: the floor feed",
+   "detail": [
+    "7 Shocks per Comet at Power 20 (UNVERIFIED, test 1)",
+    "Pinnacle Shock chance unread (test 2): 30% assumed, 10% fallback",
+    "'2 balls alive' is overstated: ~0.9 Shocks/s, not 3"
+   ]
+  },
+  {
+   "id": "shaper-of-winter",
+   "label": "Shaper of Winter",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "All damage builds Freeze (from memory): the switch for the ceiling",
+   "detail": [
+    "Stormweaver, second pick",
+    "Rank: memory; the whole Freeze ceiling rests on it"
+   ]
+  },
+  {
+   "id": "freeze",
+   "label": "Freeze",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Worth 10 × Power Energy, so one Freeze refills the meter at Power 14 or more",
+   "detail": [
+    "10 × 14 × 1.72 = 241 ≥ 240",
+    "A Unique's Freeze can be consumed 3 times before immunity (line 557)",
+    "Line 836's Power cap may also apply to the flat ×10, which would collapse the loop"
+   ]
+  },
+  {
+   "id": "cast-on-elemental-ailment",
+   "label": "Cast on Elemental Ailment",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "The meta gem: 100 Spirit, charges from Shock, Freeze and Ignite",
+   "detail": [
+    "57% + 15% increased Energy gained at gem 20/20 = ×1.72",
+    "Max Energy is 10 per 0.1 s of the socketed spells' base cast time",
+    "Comet only, so nothing else raises the cap",
+    "Rank: released (cached page; line 1016)"
+   ],
+   "supports": [
+    "Comet"
+   ]
+  },
+  {
+   "id": "energy",
+   "label": "Energy meter (240)",
+   "type": "resource",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "240 Energy, set by Comet's 2.4 s base cast in 1.0",
+   "detail": [
+    "Line 899: Comet base cast time 2.4 s",
+    "Line 836: Energy per instance from threshold-scaled sources is capped at Monster Power"
+   ]
+  },
+  {
+   "id": "comet",
+   "label": "Comet",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Triggered Comet every 2.3–8 s: costs no cast time and no movement",
+   "detail": [
+    "Elemental Focus: 'cannot inflict Elemental Ailments', so Comet can never Freeze",
+    "Cold Penetration is no longer obtainable in 1.0 (line 1168)",
+    "Cold Exposure triggers on inflicting Freeze (line 1167): dead with Focus",
+    "Damage per hit is never given"
+   ],
+   "supports": [
+    "Cold Penetration",
+    "Cold Exposure",
+    "Elemental Focus"
+   ]
+  },
+  {
+   "id": "boss-dps",
+   "label": "Boss DPS",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "missing: no Comet hit, no Ball Lightning DPS, no kill time",
+   "detail": [
+    "Only rates are given: Comet every 2.3–7 s",
+    "Ball Lightning at 6–119 × 5 hits/s is never multiplied out"
+   ]
+  },
+  {
+   "id": "arctic-armour",
+   "label": "Arctic Armour",
+   "type": "defence",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Burst Chills and Freezes what hits you: a second Freeze source for the meter",
+   "detail": [
+    "Line 1013: 164–246 Cold, 300% more Chill, 200% more Freeze buildup",
+    "Spirit cost not stated next to the 100-Spirit meta gem"
+   ],
+   "supports": []
+  },
+  {
+   "id": "spirit",
+   "label": "Spirit",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "The gate: 100 for the meta gem before supports, plus Arctic Armour",
+   "detail": [
+    "Gearing puts Spirit first",
+    "No drop order given (L15)"
+   ]
+  },
+  {
+   "id": "spirit-amulet",
+   "label": "Rare amulet with + Spirit",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Required: the meta gem's Spirit",
+   "detail": [
+    "Body armour adds Spirit if it rolls"
+   ]
+  },
+  {
+   "id": "es-body",
+   "label": "Energy Shield body",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "About 4–5k ES by early maps (rough); no Life, recovery or largest hit",
+   "detail": [
+    "No resistances stated",
+    "No mitigation layer besides Arctic Armour and Freeze"
+   ]
+  },
+  {
+   "id": "firestorm-takeaway",
+   "label": "Firestorm in Cast on Elemental Ailment",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Takeaway for the Wyvern: Flame Breath's Ignites charge a free Firestorm",
+   "detail": [
+    "Firestorm: 133–200 Fire per bolt at gem 20 (line 903)",
+    "Elemental Discharge on it: separate or shared 1 s cooldown? Count Discharges in 10 s (20 or 10)",
+    "Flame_Breath.txt: 'active skill energy generated +% final [-98]'",
+    "Discharge stops Firestorm Igniting, which contradicts 'lays new Ignites'"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "ball-lightning",
+   "to": "shock",
+   "kind": "triggers",
+   "label": "5 hits/s per ball"
+  },
+  {
+   "from": "shaper-of-storms",
+   "to": "shock",
+   "kind": "scales",
+   "label": "all hits Shock"
+  },
+  {
+   "from": "shaper-of-winter",
+   "to": "freeze",
+   "kind": "enables",
+   "label": "all damage Freezes"
+  },
+  {
+   "from": "arctic-armour",
+   "to": "freeze",
+   "kind": "enables",
+   "label": "burst Freeze"
+  },
+  {
+   "from": "shock",
+   "to": "cast-on-elemental-ailment",
+   "kind": "converts",
+   "label": "Power × 1.72"
+  },
+  {
+   "from": "freeze",
+   "to": "cast-on-elemental-ailment",
+   "kind": "converts",
+   "label": "10 × a Shock"
+  },
+  {
+   "from": "spirit-amulet",
+   "to": "spirit",
+   "kind": "sustains",
+   "label": "+ Spirit"
+  },
+  {
+   "from": "spirit",
+   "to": "cast-on-elemental-ailment",
+   "kind": "requires",
+   "label": "100 Spirit"
+  },
+  {
+   "from": "cast-on-elemental-ailment",
+   "to": "energy",
+   "kind": "enables",
+   "label": "fills meter"
+  },
+  {
+   "from": "energy",
+   "to": "comet",
+   "kind": "triggers",
+   "label": "at 240 Energy"
+  },
+  {
+   "from": "comet",
+   "to": "freeze",
+   "kind": "conflicts",
+   "label": "Focus bans Freeze"
+  },
+  {
+   "from": "comet",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "hit unpriced"
+  },
+  {
+   "from": "ball-lightning",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "6–119 unpriced"
+  },
+  {
+   "from": "cast-on-elemental-ailment",
+   "to": "firestorm-takeaway",
+   "kind": "enables",
+   "label": "lift to Wyvern"
+  }
+ ],
+ "groups": [
+  {
+   "id": "heartbeat",
+   "label": "The heartbeat",
+   "note": "",
+   "nodes": [
+    "ball-lightning",
+    "shaper-of-storms",
+    "shock"
+   ]
+  },
+  {
+   "id": "meter",
+   "label": "The Comet meter",
+   "note": "",
+   "nodes": [
+    "shaper-of-winter",
+    "freeze",
+    "cast-on-elemental-ailment",
+    "energy",
+    "comet"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Spirit and defences",
+   "note": "",
+   "nodes": [
+    "arctic-armour",
+    "spirit",
+    "spirit-amulet",
+    "es-body"
+   ]
+  },
+  {
+   "id": "takeaway",
+   "label": "Wyvern takeaway",
+   "note": "",
+   "nodes": [
+    "firestorm-takeaway"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Elemental Focus kills Freeze",
+   "detail": "Elemental Focus says supported skills cannot inflict Elemental Ailments, so Comet never Freezes whatever Shaper of Winter adds, and the refill loop and Cold Exposure are both dead. Ten of the fourteen critics raised it, including the Ailment Scholar, the Attack Savant and the Defence Auditor.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Ailment Scholar",
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Defence Auditor",
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The Minion Conductor",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "comet",
+    "freeze"
+   ]
+  },
+  {
+   "title": "Fails the on-the-move bar",
+   "detail": "Ball Lightning is −70% movement while casting, and averaging that over a 2.4 s rhythm to 23% does not cut the penalty while the skill is used. Almost every critic capped the build at 4 for it.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Attack Savant",
+    "The Defence Auditor",
+    "The Minion Conductor",
+    "The Hardcore Survivalist",
+    "The Off-Meta Alchemist",
+    "Fresh Exile",
+    "The Pinnacle Bosser",
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "ball-lightning"
+   ]
+  },
+  {
+   "title": "Takeaway charges 98% slower",
+   "detail": "The cached Flame Breath page lists 'active skill energy generated +% final [-98]', so Firestorm in Cast on Elemental Ailment would fill about 50 times slower than priced. The Ailment Scholar adds that Discharge on that Firestorm stops the very Ignites the takeaway counts on.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The League-Start Guide Writer",
+    "The Ailment Scholar"
+   ],
+   "nodes": [
+    "firestorm-takeaway"
+   ]
+  },
+  {
+   "title": "No boss DPS figure",
+   "detail": "Comet's hit, the penetration and exposure multipliers, and Ball Lightning's 6–119 × 5 hits/s are never multiplied out, so there is no floor or kill time. The Pinnacle Bosser, the Crit Engineer, the Pinnacle Racer and the Juiced Farmer all called it half a sheet.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The Crit Engineer",
+    "The Pinnacle Racer",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "boss-dps",
+    "comet"
+   ]
+  },
+  {
+   "title": "Penetration supports are gone",
+   "detail": "Lightning Penetration (line 1240) and Cold Penetration (line 1168) can no longer be obtained in 1.0 and became Elemental Penetration. Two sockets are invalid as written, which is the L2 rule broken twice (the Resource Alchemist).",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "ball-lightning",
+    "comet"
+   ]
+  },
+  {
+   "title": "Shock rate overstated 2×",
+   "detail": "Pressing once every 2.4 s while a ball crosses the boss in about 1.4 s means '2 balls alive' never happens, so the floor is about 0.9 Shocks/s and a Comet every 8 s. The Attack Savant and the Pinnacle Racer raised it; the 30% pinnacle Shock chance is invented too (the Crit Engineer).",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Attack Savant",
+    "The Pinnacle Racer",
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "shock",
+    "ball-lightning"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "The meter is priced properly",
+   "detail": "Nearly every critic praised the arithmetic: 240 Energy from Comet's 2.4 s (line 899), ×1.72 Energy gained, and 7 Shocks per Comet at Power 20. The Off-Meta Alchemist called it the clearest meter in the round, and the Resource Alchemist called it a true resource conversion.",
+   "value": "high",
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Resource Alchemist",
+    "The Crit Engineer",
+    "The Pinnacle Bosser",
+    "The Ailment Scholar"
+   ],
+   "nodes": [
+    "cast-on-elemental-ailment",
+    "energy",
+    "comet"
+   ]
+  },
+  {
+   "title": "Free Firestorm for the Wyvern",
+   "detail": "The Pinnacle Racer, the Resource Alchemist and the Defence Auditor called it the best takeaway of the round: Flame Breath's per-tick Ignites charge a buttonless Firestorm, and line 1016 lets Ignite magnitude raise the Energy. The count-the-Discharges test settles shared or separate cooldowns.",
+   "value": "high",
+   "by": [
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Defence Auditor",
+    "The Diablo Convert",
+    "The Minion Conductor"
+   ],
+   "nodes": [
+    "firestorm-takeaway"
+   ]
+  },
+  {
+   "title": "Honest risks, real day-one tests",
+   "detail": "The critics liked that line 836's possible cap on the ×10 Freeze is flagged up front, and that boss Power and pinnacle Shock chance are day-one tests before any rate is priced. The Returning Casual and the Hardcore Survivalist valued that honesty.",
+   "value": "medium",
+   "by": [
+    "The Returning Casual",
+    "The Hardcore Survivalist",
+    "The League-Start Guide Writer",
+    "The Attack Savant"
+   ],
+   "nodes": [
+    "freeze",
+    "shock",
+    "energy"
+   ]
+  }
+ ]
+}

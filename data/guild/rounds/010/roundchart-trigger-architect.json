@@ -1,0 +1,551 @@
+{
+ "nodes": [
+  {
+   "id": "flame-breath",
+   "label": "Flame Breath",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "The heartbeat, held at −30% movement; about 9.6 ticks/s, each Fire+Chaos",
+   "detail": [
+    "1.0 line 957: 6 s cooldown, 30% movement penalty (released)",
+    "Cached page: 800% base attack speed, 100% Physical to Fire, Ignites Compound, 3 s minimum channel",
+    "Page: 'active skill energy generated +% final [-98]', so Cast on Elemental Ailment was dropped",
+    "Cooldown starts when the channel begins (page 0.4.0c), so the walk gap is about 2 s, not 6 s"
+   ],
+   "supports": [
+    "Stormfire",
+    "Elemental Discharge",
+    "Knockback"
+   ]
+  },
+  {
+   "id": "into-the-breach",
+   "label": "Into the Breach",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Remnant income for Purple Flames, which supply the Purple Chaos input",
+   "detail": [
+    "The player's piece, kept",
+    "Its Spirit cost is paid by Enfolding Dawn (L15)"
+   ]
+  },
+  {
+   "id": "choice-of-power",
+   "label": "Choice of Power",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: the node L19 ties the ~6 Purple stacks to is not on the path",
+   "detail": [
+    "The build books about 6 stacks (+60% extra Chaos) to feed the Shock roll",
+    "The path is Into the Breach → Waking Dream → Unravelling → Chayula's Gift, so the Chaos share is unguaranteed"
+   ]
+  },
+  {
+   "id": "waking-dream",
+   "label": "Waking Dream",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Required before Unravelling in 1.0",
+   "detail": [
+    "Version_1.0.0.txt line 759 (the build cites 758)",
+    "Its own effect is memory rank and not counted"
+   ]
+  },
+  {
+   "id": "unravelling",
+   "label": "Unravelling",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Shock option: Chaos Damage also contributes to Shock Chance",
+   "detail": [
+    "Line 762, released: one of four options",
+    "Replaces the player's Chaos-into-Ignite option (line 761)",
+    "Build's own estimate: ×1.5 (Shock route) against ×1.6 (Ignite option)"
+   ]
+  },
+  {
+   "id": "shock",
+   "label": "Shock",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Rolled from each tick's Chaos share; uptime on a pinnacle boss unread",
+   "detail": [
+    "Uptime maths assumes 10% per tick: 1 − 0.9^9.6 ≈ 64%/s, an invented figure",
+    "Shock chance scales against the boss's Ailment Threshold",
+    "Damage-taken bonus about +20% (memory rank)",
+    "Day-one test: 30 s on a boss; below about 50% uptime, revert to the Ignite option"
+   ]
+  },
+  {
+   "id": "ignite",
+   "label": "Ignite",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Compounding Ignite from every breath tick",
+   "detail": [
+    "Flame Breath: Ignites Compound, 60% less Ignite Magnitude",
+    "Each Ignite also fires Fireflower's 100 Fire self-hit"
+   ]
+  },
+  {
+   "id": "lightning-ignite",
+   "label": "Fire+Lightning Ignite",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Stormfire: Ignite on a Shocked target adds 25% of Fire as Lightning",
+   "detail": [
+    "Stormfire line 1309, released",
+    "×1.25 only while the boss is Shocked; zero if Shock never lands"
+   ]
+  },
+  {
+   "id": "blasphemy",
+   "label": "Blasphemy",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Holds the Repulsion curse aura; the player's piece, unchanged",
+   "detail": [
+    "Repulsion is the curse inside Blasphemy, not a separate button (L11)"
+   ]
+  },
+  {
+   "id": "repulsion",
+   "label": "Repulsion",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Breath hits pop it into waves; Shock's damage-taken bonus applies too",
+   "detail": [
+    "Listed as its own 'trigger' skill in the build; it rides Blasphemy"
+   ]
+  },
+  {
+   "id": "repulsion-waves",
+   "label": "Repulsion Waves",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "The pack-clearing payoff, with Remnants and Discharge alongside",
+   "detail": [
+    "Shock (+20% memory rank) would raise these if uptime holds"
+   ]
+  },
+  {
+   "id": "enfolding-dawn",
+   "label": "Enfolding Dawn",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "+100 Spirit, +10–20% all Elemental Resistances; replaces The Brass Dome",
+   "detail": [
+    "Line 398 (cached page shows the old 5–15%)",
+    "Removes The Brass Dome's −10 to −5% max res (line 496)",
+    "Gain no inherent bonus from Intelligence",
+    "Drops Runic Ward and The Brass Dome's other lines unpriced"
+   ]
+  },
+  {
+   "id": "midnight-braid",
+   "label": "Midnight Braid",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "+10–15% all Elemental Resistances; 50% damage taken Recouped as Mana",
+   "detail": [
+    "Line 445; existing items unchanged (line 443)",
+    "Mana recoup pays Flame Breath's 157 Mana cost, not Life"
+   ]
+  },
+  {
+   "id": "ele-res",
+   "label": "Elemental Resistances",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "75/75/75 from about 220–265% against the roughly 255% needed",
+   "detail": [
+    "Dawn 30–60%, Braid 30–45%, two rings about 140%, jewel about 20%",
+    "Largest raw Elemental hit survived about 21,000"
+   ]
+  },
+  {
+   "id": "fireflower",
+   "label": "Fireflower",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Takes 100 Fire when you Ignite; 25 Life a hit at 75% Fire res",
+   "detail": [
+    "Vaal: +1% all max Elemental Resistances (cached page)",
+    "+10–15 Spirit, +1–4 Fire skill levels"
+   ]
+  },
+  {
+   "id": "self-hit-drain",
+   "label": "Self-hit drain",
+   "type": "resource",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "25–240 Life/s depending on whether compounding Ignites count",
+   "detail": [
+    "Every compounding Ignite counting: 9.6/s × 25 = 240 Life/s, uncovered",
+    "Only new Ignites: 1–2/s, 25–50 Life/s"
+   ]
+  },
+  {
+   "id": "chayulas-gift",
+   "label": "Chayula's Gift",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "20% of Physical Damage taken as Chaos: the only Physical layer",
+   "detail": [
+    "Line 763, released (the build cites 760, the Freeze option)",
+    "At 20% Chaos res: 0.96 of a hit taken; largest Physical hit about 5,500"
+   ]
+  },
+  {
+   "id": "ailment-answer",
+   "label": "Freeze and Shock answer",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: no answer to Freeze, Chill or Shock on you",
+   "detail": [
+    "Thawing Charm would cost a Ruby Charm slot"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "into-the-breach",
+   "to": "flame-breath",
+   "kind": "enables",
+   "label": "Purple Chaos"
+  },
+  {
+   "from": "choice-of-power",
+   "to": "flame-breath",
+   "kind": "scales",
+   "label": "~6 Purple stacks"
+  },
+  {
+   "from": "waking-dream",
+   "to": "unravelling",
+   "kind": "requires",
+   "label": "line 759"
+  },
+  {
+   "from": "flame-breath",
+   "to": "ignite",
+   "kind": "triggers",
+   "label": "every tick"
+  },
+  {
+   "from": "flame-breath",
+   "to": "shock",
+   "kind": "triggers",
+   "label": "Chaos share rolls"
+  },
+  {
+   "from": "unravelling",
+   "to": "shock",
+   "kind": "enables",
+   "label": "Chaos to Shock"
+  },
+  {
+   "from": "ignite",
+   "to": "lightning-ignite",
+   "kind": "converts",
+   "label": "Stormfire 25%"
+  },
+  {
+   "from": "shock",
+   "to": "lightning-ignite",
+   "kind": "enables",
+   "label": "on Shocked targets"
+  },
+  {
+   "from": "flame-breath",
+   "to": "repulsion",
+   "kind": "triggers",
+   "label": "hits pop"
+  },
+  {
+   "from": "blasphemy",
+   "to": "repulsion",
+   "kind": "enables",
+   "label": "holds curse"
+  },
+  {
+   "from": "repulsion",
+   "to": "repulsion-waves",
+   "kind": "triggers",
+   "label": "waves"
+  },
+  {
+   "from": "shock",
+   "to": "repulsion-waves",
+   "kind": "scales",
+   "label": "damage taken"
+  },
+  {
+   "from": "ignite",
+   "to": "fireflower",
+   "kind": "triggers",
+   "label": "100 Fire self-hit"
+  },
+  {
+   "from": "fireflower",
+   "to": "self-hit-drain",
+   "kind": "triggers",
+   "label": "Life cost"
+  },
+  {
+   "from": "ele-res",
+   "to": "self-hit-drain",
+   "kind": "sustains",
+   "label": "cuts each hit"
+  },
+  {
+   "from": "enfolding-dawn",
+   "to": "ele-res",
+   "kind": "scales",
+   "label": "30–60%, no cut"
+  },
+  {
+   "from": "midnight-braid",
+   "to": "ele-res",
+   "kind": "scales",
+   "label": "30–45%"
+  },
+  {
+   "from": "midnight-braid",
+   "to": "flame-breath",
+   "kind": "sustains",
+   "label": "Mana recoup"
+  },
+  {
+   "from": "enfolding-dawn",
+   "to": "into-the-breach",
+   "kind": "sustains",
+   "label": "+100 Spirit"
+  },
+  {
+   "from": "unravelling",
+   "to": "ignite",
+   "kind": "conflicts",
+   "label": "drops Chaos-into-Ignite"
+  }
+ ],
+ "groups": [
+  {
+   "id": "chayula-path",
+   "label": "Chayula path",
+   "note": "",
+   "nodes": [
+    "into-the-breach",
+    "choice-of-power",
+    "waking-dream",
+    "unravelling"
+   ]
+  },
+  {
+   "id": "shock-engine",
+   "label": "Shock-wired breath",
+   "note": "",
+   "nodes": [
+    "flame-breath",
+    "ignite",
+    "shock",
+    "lightning-ignite"
+   ]
+  },
+  {
+   "id": "curse-waves",
+   "label": "Repulsion waves",
+   "note": "",
+   "nodes": [
+    "blasphemy",
+    "repulsion",
+    "repulsion-waves"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defence ledger",
+   "note": "",
+   "nodes": [
+    "enfolding-dawn",
+    "midnight-braid",
+    "ele-res",
+    "fireflower",
+    "self-hit-drain",
+    "chayulas-gift",
+    "ailment-answer"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Discharge can't go there",
+   "detail": "Elemental Discharge's page says it supports Spells that Hit and that supported skills cannot inflict Freeze, Shock or Ignite, so on Flame Breath, an Attack, it does nothing, and if it did fit it would kill the Ignite and Shock the build is sold on. The Ailment Scholar, Off-Meta Alchemist, Defence Auditor, Diablo Convert, Juiced Farmer and Hardcore Survivalist flagged it as wrong, and the Attack Savant called it a skill, not a support (the Pinnacle Bosser and Minion Conductor wrongly passed it).",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Ailment Scholar",
+    "The Off-Meta Alchemist",
+    "The Defence Auditor",
+    "The Diablo Convert",
+    "The Juiced Farmer",
+    "The Hardcore Survivalist",
+    "The Attack Savant"
+   ],
+   "nodes": [
+    "flame-breath"
+   ]
+  },
+  {
+   "title": "Trades Ignite for a sidegrade",
+   "detail": "The Shock option replaces the player's proven Chaos-into-Ignite option, and the build's own maths puts the result at ×1.5 against ×1.6, with Shock's ×1.2 at memory rank. Nearly every critic called it a likely net loss sold as the pitch, including the Pinnacle Bosser, League-Start Guide Writer and Resource Alchemist.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The League-Start Guide Writer",
+    "The Resource Alchemist",
+    "The Crit Engineer",
+    "The Juiced Farmer",
+    "The Pinnacle Racer"
+   ],
+   "nodes": [
+    "unravelling",
+    "ignite"
+   ]
+  },
+  {
+   "title": "10% Shock chance is invented",
+   "detail": "Shock chance from a small Chaos share is scaled against a pinnacle boss's Ailment Threshold, so the 1 − 0.9^9.6 uptime maths is a guess. If Shock does not land, Stormfire's ×1.25 and the damage-taken bonus are both zero, as the Pinnacle Bosser, Crit Engineer and Defence Auditor pointed out.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The Crit Engineer",
+    "The Defence Auditor",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "shock",
+    "lightning-ignite"
+   ]
+  },
+  {
+   "title": "No Choice of Power",
+   "detail": "The Shock roll relies on about 6 Purple stacks, which L19 ties to Choice of Power, but the path skips it. The Ailment Scholar, Crit Engineer, Minion Conductor and Resource Alchemist (who marked the claim wrong) all flagged that the Chaos input is unguaranteed.",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The Ailment Scholar",
+    "The Crit Engineer",
+    "The Minion Conductor",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "choice-of-power",
+    "into-the-breach"
+   ]
+  },
+  {
+   "title": "Ledger left open",
+   "detail": "The Fireflower drain is left at 25–240 Life/s with nothing covering the top end, and Freeze, Chill and Shock on the player have no answer. The Hardcore Survivalist, Defence Auditor and Returning Casual called it a question, not a ledger.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Hardcore Survivalist",
+    "The Defence Auditor",
+    "The Returning Casual",
+    "Fresh Exile",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "self-hit-drain",
+    "ailment-answer"
+   ]
+  },
+  {
+   "title": "Wrong lines, wrong cooldown",
+   "detail": "Chayula's Gift is line 763, not 760 (the Freeze option), and Waking Dream is line 759. The cooldown starts when the channel begins, so the walk gap is about 2 s, not 6 s, as the Crit Engineer, Pinnacle Racer and Resource Alchemist noted.",
+   "severity": "low",
+   "factcheck": true,
+   "by": [
+    "The Attack Savant",
+    "The Pinnacle Racer",
+    "The Hardcore Survivalist",
+    "The Crit Engineer",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "chayulas-gift",
+    "waking-dream",
+    "flame-breath"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Read the −98% Energy line",
+   "detail": "Every critic praised dropping Cast on Elemental Ailment after reading Flame Breath's 'active skill energy generated +% final [-98]'. The Crit Engineer called it the best read of the round, and the Minion Conductor said it saved 100 Spirit.",
+   "value": "high",
+   "by": [
+    "The Crit Engineer",
+    "The Minion Conductor",
+    "The Ailment Scholar",
+    "The Pinnacle Bosser"
+   ],
+   "nodes": [
+    "flame-breath"
+   ]
+  },
+  {
+   "title": "Enfolding Dawn swap",
+   "detail": "+100 Spirit and +10–20% all resistances, with The Brass Dome's max-res cut removed, fixes the Spirit and resistance problems in one item. The Returning Casual and Fresh Exile called it the clearest fix of the round, and the Juiced Farmer called it a strong takeaway.",
+   "value": "high",
+   "by": [
+    "The Returning Casual",
+    "Fresh Exile",
+    "The Juiced Farmer",
+    "The Hardcore Survivalist",
+    "The Defence Auditor"
+   ],
+   "nodes": [
+    "enfolding-dawn",
+    "ele-res"
+   ]
+  },
+  {
+   "title": "Real released Shock chain",
+   "detail": "Unravelling's Shock option (line 762) and Stormfire's 25% (line 1309) are both released, so Shock from Purple Chaos with no Lightning on the weapon is a genuine trick. The Pinnacle Racer confirmed Stormfire lists Flame Breath, and the Defence Auditor credited Chayula's Gift's Physical layer.",
+   "value": "medium",
+   "by": [
+    "The Pinnacle Bosser",
+    "The Off-Meta Alchemist",
+    "The Pinnacle Racer",
+    "The Defence Auditor"
+   ],
+   "nodes": [
+    "unravelling",
+    "lightning-ignite",
+    "chayulas-gift"
+   ]
+  }
+ ]
+}

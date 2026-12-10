@@ -1,7 +1,7 @@
 # poe2db: Spark
 # source: https://poe2db.tw/us/Spark
-# fetched: 2026-12-06T17:26:28.479Z
-# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+# fetched: 2026-12-10T05:22:43.153Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
 
 - Spark SkillGemSpark
 - Supported By /213
@@ -61,6 +61,13 @@ projectiles nova [1]
 projectiles should collide with flying monsters [1]
 spark pathing width bounds [20]
 Skills can be managed in the Skills Panel.
+- Spark: Now has Fires +3 Projectiles (previously +4).
+- Inherently Triggered Skills and Supports which had 0 Mana Cost now have no Cost. Previously this caused sources of added costs (Mana, Life cost, Rage) to apply to these Triggered Skills. The following Skills and Supports are affected by this change: Accelerated Growth, Armour Explosion, Battershout, Blood Explosion, Bone Shrapnel Explosion, Brambleslam, Burning Inscription, Bursting Fen Toads, Caltrops, Catalysing Discharge, Charged Mark Support, Corrupted Cry, Coursing Current, Crash Lightning, Crater, Creeping Chill, Dark Consequences, Deadly Resolve, Decompose, Electromagnetism, Elemental Discharge, Elemental Surge, Embrace The Fall, Empowered Sparks, Fan the Flames, Fiery Death, Fiery Reclamation, Flame Pillar, Fortifying Cry, Fragment Self, Gale Force, Grim Resurrection, Grisly Pyre, Haemocrystals, Hailstorm, Ice Fragments, Iron Ward, Living Lightning, Mana Flare, Meteor, Molten Shower, Plague Bearer, Plague Burst, Poison Spores, Profane Decay, Quill Burst, Righteous Descent, Shattering Spite, Skittering Stone, Soaring Midnight, Starborn Onslaught, Starfall, Static Shocks, Summon Wolf, Tawhoa's Vengeance, Twisted Pact, Valako's Charge, Volcanic Eruption, and Volcanic Steps.
+- Spark:Projectiles fired at the same time can Hit the same target no more than once every 1 second (previously 0.66 seconds).
+- Empowered Sparks I:Has been renamed to Charged Sparks. Generating a Power Charge with Supported Skills now provides a buff that causes your next 3 Spell casts to Trigger Charged Sparks (previously Empowered 3 Attacks). It can no longer consume Cold-Infusions to Infuse Charged Sparks.
+- Empowered Sparks II:Has been renamed to Polar Sparks, and been reworked. Generating a Power Charge with Supported Skills now provides a buff that causes your next 3 Spell casts to Trigger Polar Sparks.
+- The following Boss Fragments no longer scale their drop chance with the increased Waystones found in Area Tablet Modifier, but still scale with Waystone chance found on Waystones themselves: Ancient Crisis Fragment, Faded Crisis Fragment, Weathered Crisis Fragment, Origin Cradle, and Origin Spark.
+- The Spark skill used by Powered Zealots (and a few other monsters) can now hit flying enemies when the monster is summoned as a Spectre.
 Show hidden stats Open Video
 ## Recommended Support Gems /5
 Tier | Gems
@@ -131,12 +138,13 @@ ActiveSkillsCode
 spark
 ## Version history /8
 Version | Changes
-1.0.0 | - Captured castles are worth different amounts and give different rewards, so picking which castle to attack matters. (Game\*Spark, article)
-- The Campaign is done and there is no new Campaign planned for now. New story comes inside the Leagues like before, probably as a bunch of smaller connected stories. (Game\*Spark, article)
-- About 6 years ago they already had the whole Campaign concept up to the end, monsters included, building it just took longer. Sometimes a monster model made early only shows up in the game like 4 years later and by then nobody remembers the original idea. (Game\*Spark, article)
-- Game\*Spark says there will be daily login rewards to get people to play every day, but the GAME Watch interview and his ExileCon talk ("how we keep players coming back", 41:31) both say he deliberately avoids daily login rewards because PoE is season based, so this might be a translation mistake. (Game\*Spark, article)
-- PoE2 doesnt have racing stuff like PoE1 (e.g. who kills a boss fastest) yet. If people want it they would think about adding it. (Game\*Spark, article)
-- Game\*Spark = [interview](https://en.gamespark.jp/article/2026/11/26/2711.html)
+1.0.0 | - Spark: Now has Fires +3 Projectiles (previously +4).
+- Inherently Triggered Skills and Supports which had 0 Mana Cost now have no Cost. Previously this caused sources of added costs (Mana, Life cost, Rage) to apply to these Triggered Skills. The following Skills and Supports are affected by this change: Accelerated Growth, Armour Explosion, Battershout, Blood Explosion, Bone Shrapnel Explosion, Brambleslam, Burning Inscription, Bursting Fen Toads, Caltrops, Catalysing Discharge, Charged Mark Support, Corrupted Cry, Coursing Current, Crash Lightning, Crater, Creeping Chill, Dark Consequences, Deadly Resolve, Decompose, Electromagnetism, Elemental Discharge, Elemental Surge, Embrace The Fall, Empowered Sparks, Fan the Flames, Fiery Death, Fiery Reclamation, Flame Pillar, Fortifying Cry, Fragment Self, Gale Force, Grim Resurrection, Grisly Pyre, Haemocrystals, Hailstorm, Ice Fragments, Iron Ward, Living Lightning, Mana Flare, Meteor, Molten Shower, Plague Bearer, Plague Burst, Poison Spores, Profane Decay, Quill Burst, Righteous Descent, Shattering Spite, Skittering Stone, Soaring Midnight, Starborn Onslaught, Starfall, Static Shocks, Summon Wolf, Tawhoa's Vengeance, Twisted Pact, Valako's Charge, Volcanic Eruption, and Volcanic Steps.
+- Spark:Projectiles fired at the same time can Hit the same target no more than once every 1 second (previously 0.66 seconds).
+- Empowered Sparks I:Has been renamed to Charged Sparks. Generating a Power Charge with Supported Skills now provides a buff that causes your next 3 Spell casts to Trigger Charged Sparks (previously Empowered 3 Attacks). It can no longer consume Cold-Infusions to Infuse Charged Sparks.
+- Empowered Sparks II:Has been renamed to Polar Sparks, and been reworked. Generating a Power Charge with Supported Skills now provides a buff that causes your next 3 Spell casts to Trigger Polar Sparks.
+- The following Boss Fragments no longer scale their drop chance with the increased Waystones found in Area Tablet Modifier, but still scale with Waystone chance found on Waystones themselves: Ancient Crisis Fragment, Faded Crisis Fragment, Weathered Crisis Fragment, Origin Cradle, and Origin Spark.
+- The Spark skill used by Powered Zealots (and a few other monsters) can now hit flying enemies when the monster is summoned as a Spectre.
 0.5.5d | * Fixed a bug where Spark visuals had an incorrect appearance after passing through a Phantasmal Flame Wall.
 0.5.5c | * Fixed a rare issue where some players were unable to complete the Legacy of the Precursors questline after defeating the Arbiter of Divinity. You now have to have been present when the bosses of the Patriarch Halls and Matriarch Halls die in order to pick up the Origin Spark and Origin Cradle.
 0.5.1 | * Fixed an issue where some players were unable to see the Precursor Reactor in The Origin Tower while still having the Origin Spark and Origin Cradle Quest items.
@@ -147,7 +155,6 @@ Version | Changes
 0.1.1 | * The Eternal Spark Unique Focus now provides 40% increased Mana Regeneration Rate while stationary (previously 50%), and now also provides 40% increased Mana Regeneration Rate.
 * Fixed a bug where Spark could fail to cast while standing on the edge of walkable terrain.
 ## Supported By /213
-- Active Type: Spell, Projectile, ProjectilesFromUser, Damage, Duration, Trappable, Totemable, Mineable, Multicastable, Triggerable, Lightning, Unleashable, Invokable, UsableWhileMoving
 Fire AttunementSupports any skill that deals damage, causing them to Gain Fire Damage but deal less Cold and Lightning Damage.
 Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
 Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
@@ -326,7 +333,7 @@ ExciseSupports any damaging Skill that you use yourself, granting it significant
 ExecrateSupports any damaging Skill that you use yourself, granting it significantly higher chance to inflict Ailments on hit, but causing it to gain a long cooldown. Cannot support Skills which already have a cooldown.
 Zenith ISupports Spell Skills. Supported Skills deal more damage while you are above 90% of your Maximum Mana. Does not modify Skills used by Minions.
 Zenith IISupports Spell Skills. Supported Skills have increased Mana cost Efficiency and deal more damage while you are above 90% of your maximum Mana. Does not modify Skills used by Minions.
-Bone ShrapnelSupports Skills which Hit Enemies. Supported Skills trigger Bone Shrapnel explosions when killing Pinned Enemies.
+Bone Shrapnel
 DerangeSupports Skills which you use yourself which can deal damage. Supported Skills gain an Energy Shield cost equal to your Intelligence, while also dealing more non-Ailment Damage over time based off of your Intelligence. Cannot support Channelling Skills.
 Profanity ISupports Skills you use yourself. Supported Skills consume a Corpse on use, dealing more Chaos Damage if they do.
 Profanity IISupports Skills you use yourself. Supported Skills consume many Corpses on use, dealing more Chaos Damage per Corpse consumed.
@@ -412,6 +419,13 @@ projectiles should collide with flying monsters [1]
 spark pathing width bounds [20]
 triggered on killing shocked enemy % with enemy location as origin [100]
 Skills can be managed in the Skills Panel.
+- Spark: Now has Fires +3 Projectiles (previously +4).
+- Inherently Triggered Skills and Supports which had 0 Mana Cost now have no Cost. Previously this caused sources of added costs (Mana, Life cost, Rage) to apply to these Triggered Skills. The following Skills and Supports are affected by this change: Accelerated Growth, Armour Explosion, Battershout, Blood Explosion, Bone Shrapnel Explosion, Brambleslam, Burning Inscription, Bursting Fen Toads, Caltrops, Catalysing Discharge, Charged Mark Support, Corrupted Cry, Coursing Current, Crash Lightning, Crater, Creeping Chill, Dark Consequences, Deadly Resolve, Decompose, Electromagnetism, Elemental Discharge, Elemental Surge, Embrace The Fall, Empowered Sparks, Fan the Flames, Fiery Death, Fiery Reclamation, Flame Pillar, Fortifying Cry, Fragment Self, Gale Force, Grim Resurrection, Grisly Pyre, Haemocrystals, Hailstorm, Ice Fragments, Iron Ward, Living Lightning, Mana Flare, Meteor, Molten Shower, Plague Bearer, Plague Burst, Poison Spores, Profane Decay, Quill Burst, Righteous Descent, Shattering Spite, Skittering Stone, Soaring Midnight, Starborn Onslaught, Starfall, Static Shocks, Summon Wolf, Tawhoa's Vengeance, Twisted Pact, Valako's Charge, Volcanic Eruption, and Volcanic Steps.
+- Spark:Projectiles fired at the same time can Hit the same target no more than once every 1 second (previously 0.66 seconds).
+- Empowered Sparks I:Has been renamed to Charged Sparks. Generating a Power Charge with Supported Skills now provides a buff that causes your next 3 Spell casts to Trigger Charged Sparks (previously Empowered 3 Attacks). It can no longer consume Cold-Infusions to Infuse Charged Sparks.
+- Empowered Sparks II:Has been renamed to Polar Sparks, and been reworked. Generating a Power Charge with Supported Skills now provides a buff that causes your next 3 Spell casts to Trigger Polar Sparks.
+- The following Boss Fragments no longer scale their drop chance with the increased Waystones found in Area Tablet Modifier, but still scale with Waystone chance found on Waystones themselves: Ancient Crisis Fragment, Faded Crisis Fragment, Weathered Crisis Fragment, Origin Cradle, and Origin Spark.
+- The Spark skill used by Powered Zealots (and a few other monsters) can now hit flying enemies when the monster is summoned as a Spectre.
 Show hidden stats
 ## Recommended Support Gems /5
 Tier | Gems
@@ -482,12 +496,13 @@ ActiveSkillsCode
 unique_earthbound_triggered_spark
 ## Version history /8
 Version | Changes
-1.0.0 | - Captured castles are worth different amounts and give different rewards, so picking which castle to attack matters. (Game\*Spark, article)
-- The Campaign is done and there is no new Campaign planned for now. New story comes inside the Leagues like before, probably as a bunch of smaller connected stories. (Game\*Spark, article)
-- About 6 years ago they already had the whole Campaign concept up to the end, monsters included, building it just took longer. Sometimes a monster model made early only shows up in the game like 4 years later and by then nobody remembers the original idea. (Game\*Spark, article)
-- Game\*Spark says there will be daily login rewards to get people to play every day, but the GAME Watch interview and his ExileCon talk ("how we keep players coming back", 41:31) both say he deliberately avoids daily login rewards because PoE is season based, so this might be a translation mistake. (Game\*Spark, article)
-- PoE2 doesnt have racing stuff like PoE1 (e.g. who kills a boss fastest) yet. If people want it they would think about adding it. (Game\*Spark, article)
-- Game\*Spark = [interview](https://en.gamespark.jp/article/2026/11/26/2711.html)
+1.0.0 | - Spark: Now has Fires +3 Projectiles (previously +4).
+- Inherently Triggered Skills and Supports which had 0 Mana Cost now have no Cost. Previously this caused sources of added costs (Mana, Life cost, Rage) to apply to these Triggered Skills. The following Skills and Supports are affected by this change: Accelerated Growth, Armour Explosion, Battershout, Blood Explosion, Bone Shrapnel Explosion, Brambleslam, Burning Inscription, Bursting Fen Toads, Caltrops, Catalysing Discharge, Charged Mark Support, Corrupted Cry, Coursing Current, Crash Lightning, Crater, Creeping Chill, Dark Consequences, Deadly Resolve, Decompose, Electromagnetism, Elemental Discharge, Elemental Surge, Embrace The Fall, Empowered Sparks, Fan the Flames, Fiery Death, Fiery Reclamation, Flame Pillar, Fortifying Cry, Fragment Self, Gale Force, Grim Resurrection, Grisly Pyre, Haemocrystals, Hailstorm, Ice Fragments, Iron Ward, Living Lightning, Mana Flare, Meteor, Molten Shower, Plague Bearer, Plague Burst, Poison Spores, Profane Decay, Quill Burst, Righteous Descent, Shattering Spite, Skittering Stone, Soaring Midnight, Starborn Onslaught, Starfall, Static Shocks, Summon Wolf, Tawhoa's Vengeance, Twisted Pact, Valako's Charge, Volcanic Eruption, and Volcanic Steps.
+- Spark:Projectiles fired at the same time can Hit the same target no more than once every 1 second (previously 0.66 seconds).
+- Empowered Sparks I:Has been renamed to Charged Sparks. Generating a Power Charge with Supported Skills now provides a buff that causes your next 3 Spell casts to Trigger Charged Sparks (previously Empowered 3 Attacks). It can no longer consume Cold-Infusions to Infuse Charged Sparks.
+- Empowered Sparks II:Has been renamed to Polar Sparks, and been reworked. Generating a Power Charge with Supported Skills now provides a buff that causes your next 3 Spell casts to Trigger Polar Sparks.
+- The following Boss Fragments no longer scale their drop chance with the increased Waystones found in Area Tablet Modifier, but still scale with Waystone chance found on Waystones themselves: Ancient Crisis Fragment, Faded Crisis Fragment, Weathered Crisis Fragment, Origin Cradle, and Origin Spark.
+- The Spark skill used by Powered Zealots (and a few other monsters) can now hit flying enemies when the monster is summoned as a Spectre.
 0.5.5d | * Fixed a bug where Spark visuals had an incorrect appearance after passing through a Phantasmal Flame Wall.
 0.5.5c | * Fixed a rare issue where some players were unable to complete the Legacy of the Precursors questline after defeating the Arbiter of Divinity. You now have to have been present when the bosses of the Patriarch Halls and Matriarch Halls die in order to pick up the Origin Spark and Origin Cradle.
 0.5.1 | * Fixed an issue where some players were unable to see the Precursor Reactor in The Origin Tower while still having the Origin Spark and Origin Cradle Quest items.
@@ -498,7 +513,6 @@ Version | Changes
 0.1.1 | * The Eternal Spark Unique Focus now provides 40% increased Mana Regeneration Rate while stationary (previously 50%), and now also provides 40% increased Mana Regeneration Rate.
 * Fixed a bug where Spark could fail to cast while standing on the edge of walkable terrain.
 ## Supported By /179
-- Active Type: Spell, Projectile, ProjectilesFromUser, Damage, Duration, Trappable, Totemable, Mineable, Multicastable, Triggerable, Triggered, InbuiltTrigger, Lightning, Unleashable, Invokable, UsableWhileMoving, Cold
 Fire AttunementSupports any skill that deals damage, causing them to Gain Fire Damage but deal less Cold and Lightning Damage.
 Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
 Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
@@ -658,7 +672,7 @@ Sione's TemperSupports Projectile Spells. Supported Spells have an increasingly 
 Rising TempestSupports Skills which deal Damage, raising Elemental Damage dealt for each Skill used Recently of a different Elemental type. Cannot support Minion Skills.
 Zenith ISupports Spell Skills. Supported Skills deal more damage while you are above 90% of your Maximum Mana. Does not modify Skills used by Minions.
 Zenith IISupports Spell Skills. Supported Skills have increased Mana cost Efficiency and deal more damage while you are above 90% of your maximum Mana. Does not modify Skills used by Minions.
-Bone ShrapnelSupports Skills which Hit Enemies. Supported Skills trigger Bone Shrapnel explosions when killing Pinned Enemies.
+Bone Shrapnel
 FreezeforkSupports Skills which can fire Projectiles. Projectiles from Supported Skills always Fork when the initial Projectile Hits Frozen Enemies, but Supported Skills cannot build up Freeze themselves.
 EmbitterSupports Skills which can Damage Enemies with Hits, causing all sources of Damage Gained to instead be treated as Damage Gained as extra Cold for Supported Skills.
 GambleshotSupports Skills which fire Projectiles that are not ground targeted. Projectiles from Supported Skills randomly Fork, Chain or Pierce.

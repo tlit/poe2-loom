@@ -1,0 +1,88 @@
+# poe2db: Ruzhan's_Brand
+# source: https://poe2db.tw/us/Ruzhan's_Brand
+# fetched: 2026-12-10T06:00:21.667Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
+
+- Ruzhan's Brand Ruzhan's Brand
+- Ruzhan's Brand Monster /1
+Ruzhan's Brand" data-category="ActiveSkills">
+Ruzhan's Brand
+Cast Time: 0.60 sec
+Critical Hit Chance: 7.00%
+Command Ruzhan to place a fiery brand on an enemy. After a delay or when Detonated, the brand explodes, dealing Spell damage to enemies caught in the blast.
+Deals 8 to 12 Fire Damage
+Detonation Time is 3 seconds
+50% more Damage with Hits against Burning Enemies
+Explosion radius is 2 metres
+Limit 3 active Brands
+base skill show average damage instead of dps [1]
+is area damage [1]
+is commandable skill [1]
+skill does not pathfind [1]
+Additional Effects From Quality:
+(0—20)% more Damage with Hits against Burning Enemies
+## Level Effect /1
+BaseType
+Ruzhan's Brand
+TargetTypes
+Enemy, NO_LINE_OF_SIGHT
+Type
+Area, Spell, Fire, DetonatesAfterTime, Limit
+ActiveSkillsCode
+djinn_living_bomb
+## Supported By /34
+- Active Type: Area, Spell, Fire, DetonatesAfterTime, Limit
+Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+LifetapSupports any Skill, turning its Mana cost into a Life cost. Does not support Skills which reserve Spirit.
+Atalui's BloodlettingSupports any Skill, turning a portion of its Mana cost into a Life cost. Does not support Skills which reserve Spirit. Supported Skills Gain a portion of their Life cost as extra Physical Damage.
+Long Fuse ISupports Skills which have a Detonation Time, causing those Skills to have much higher Detonation Time and detonation damage.
+Long Fuse IISupports Skills which have a Detonation Time, causing those Skills to have much higher Detonation Time and detonation damage.
+Short Fuse ISupports Skills which Detonate after some amount of time has elapsed, shortening the time before Detonation.
+Short Fuse IISupports Skills which Detonate after some amount of time has elapsed, massively shortening the time before Detonation at the cost of Damage.
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+Overabundance ISupports Skills which have a Limit, increasing that Limit at the cost of their duration. Only applies to restrictions that use the word "Limit".
+Overabundance IISupports Skills which have a Limit, increasing that Limit at the cost of their duration. Only applies to restrictions that use the word "Limit".
+Overabundance IIISupports Skills which have a Limit, doubling that Limit, but Cursing yourself on Supported Skill use. Only applies to restrictions that use the word "Limit". Cannot support Persistent Skills.
+Slow PotencySupports any skill, causing inflicted Slows to be more powerful.
+InhibitorSupports any Skill you use or Trigger yourself. Supported Skills cannot consume Charges or Infusion by any means. Cannot Support Skills which require Charges or Infusion to be used.
+Magnified Area ISupports any skill with an area of effect, making it larger.
+Magnified Area IISupports any skill with an area of effect, making it larger.
+Oisín's OathSupports Skills which Hit enemies, causing their Mana Leech to recover based on Elemental damage instead of Physical damage.
+Rapid Casting ISupports Spells, causing them to cast faster.
+Rapid Casting IISupports Spells, causing them to cast faster.
+Rapid Casting IIISupports Spells, causing them to cast faster for each different Spell you've cast in the last eight seconds.
+Concentrated AreaSupports any skill with an area of effect, causing that area to be smaller but any area damage it deals to be higher.
+Arcane SurgeSupports Spells you cast yourself, tracking the mana you spend to cast them. Spending enough mana grants a burst of Mana Regeneration and Cast Speed.
+ExpandSupports Spells you cast yourself, Sealing them over time. The Seals are broken when cast, increasing area of effect. Cannot support Channelling Skills or Skills with a Cooldown or which already gain Seals.
+Fire MasterySupports Fire skills, granting them an additional level. Does not support skills which do not have levels.
+Potent ExposureSupports Skills which apply Exposure to Enemies, increasing the effect of applied Exposure.
+Considered CastingSupports Spell Skills that Hit Enemies and you cast yourself, boosting Damage at the cost of Cast Speed.
+ExpanseSupports any Skill that you use yourself, granting it significantly higher Area of Effect but causing it to gain a long cooldown. Cannot support Skills which already have a cooldown.
+Profanity ISupports Skills you use yourself. Supported Skills consume a Corpse on use, dealing more Chaos Damage if they do.
+Profanity IISupports Skills you use yourself. Supported Skills consume many Corpses on use, dealing more Chaos Damage per Corpse consumed.
+CatharsisSupports any Skill you use yourself, causing supported Skill to detonate Volatility that is present on you. Supported Skill can only be used while you have a certain amount of Volatility and cannot support Skills which already have another Condition.
+Atziri's Call[DNT-UNUSED] Supports Spells you use yourself which Hit enemies. On Critical Hit with supported Spells, Trigger Atziri's Storm at the location of the nearest enemy.
+Trickster's ShardSupports non-instant Spells you cast yourself. Supported Spells will Trigger Fragment Self, creating a Fractured Mimic which will cast that Spell if you get enough of them.
+## Ruzhan's Brand Monster /1
+Name | Damage% | Life% | Spectre
+Ruzhan, the Blazing Sword | 140 | 100 |
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

@@ -1,0 +1,228 @@
+{
+ "round": 11,
+ "persona": "returner",
+ "personaName": "The Returning Casual",
+ "kind": "noob",
+ "reviews": [
+  {
+   "build": "011-crit-engineer",
+   "scores": {
+    "fun": 3,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "One button, held while walking at −30%. That is about as controller-friendly as PoE2 gets, and it reminds me of holding RF back in the day.",
+    "The 20% quality trick is the best thing I read all round. One currency item gives ×1.25 on everything the breath already does, with no new socket and no new button. Even I can do that.",
+    "It owns up to last round's Rage mistake and prices Empower's Rage half at ×1.00 instead of hiding it.",
+    "The fallback is plain: with no charge, the breath loses a third of its own hit and nothing else."
+   ],
+   "criticisms": [
+    "The engine paragraph is a wall of maths. I had to read it three times to find out what I actually do differently: put quality on the gem, wear new boots, and walk over blue Leyline things. Put those three lines first.",
+    "Power Charges are new to me in PoE2. I don't know what a Power Leyline looks like or how often one turns up on a boss arena. The build says the rate is 'unread', so I can't tell whether this happens once a fight or every breath.",
+    "Stormfire takes Steadfast II's socket, but this version has no Shock support, so the Shock chance rides on the Lightning share alone. That might be very low on a boss. It looks like a socket bet.",
+    "The Mana line says 157 'per second as I remember'. The cached page says 88–157 Mana per use plus 6 Rage per second, so the +26 Mana/s figure is off.",
+    "It is almost the same build as 011-trigger-architect (Powertread, Empower, Stormfire). Two of six builds in one round pitching the same boots makes the idea feel less special."
+   ],
+   "suggestions": [
+    "Open the playstyle with a 'what changes for you' box: 1) 20% quality on Flame Breath, 2) a new Powertread, 3) Stormfire in place of Steadfast II. Put the maths underneath.",
+    "Describe a Power Leyline on screen (or mark it unseen) and say how often you expect to step on one in a boss fight.",
+    "If Shock uptime fails the 40% test, say which Fire support replaces Stormfire, not only that Steadfast II returns."
+   ],
+   "factcheck": [
+    {
+     "claim": "Quality: Rage cost ignored for an additional 0–1 s",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt line 43 reads 'Rage cost is ignored for an additional (0—1) second'."
+    },
+    {
+     "claim": "Flame Breath's channel Mana cost is per second (about +26 Mana/s for the extra second)",
+     "verdict": "wrong",
+     "note": "Flame_Breath.txt line 14: 'Cost: (88—157) Mana 6 Rage per second'. The Mana is per use and the Rage is per second, so an extra second costs no extra Mana."
+    }
+   ],
+   "comment": "Polish your gem and buy some boots? Now that's my kind of upgrade. I just wish I didn't have to dig through a spreadsheet to find out that's all it is."
+  },
+  {
+   "build": "011-defence-auditor",
+   "scores": {
+    "fun": 2,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 4,
+   "plaudits": [
+    "Honest: it calls Mortar Cannon's −70% deploy a breach instead of dressing it up as a pass.",
+    "It keeps the player's whole engine and bolts the module onto the empty second weapon set, so if it fails you simply stop pressing it.",
+    "The ledger is clear: largest Physical hit about 5,200 and Elemental about 17,300, both stated plainly.",
+    "Day-one test 1 (does the cannon keep firing after you swap back?) is exactly the question I would ask first."
+   ],
+   "criticisms": [
+    "On a controller, swap weapons, tap the cannon, then swap back inside a 2 s gap every 12 s is the dense micro-management I came back to avoid. That is three inputs for 430 DPS.",
+    "430 DPS at a 150 average is small next to a breath sheet in the thousands. I'm not sure the clouds are worth the fuss.",
+    "If the weapon swap ends Wyvern form (day-one test 2), the timing gets worse, and nobody knows yet whether it does.",
+    "Two pressed damage skills is right at the bar's limit. The deploy is still a −70% rooted press, so on the move it passes only with an asterisk.",
+    "Flame Breath's supports are left as 'only Knockback named; the rest are the player's'. As a reader I can't tell what is in the sockets."
+   ],
+   "suggestions": [
+    "Look for a way to place the cannon without a weapon swap, or price the swap time on the timeline once test 2 is done.",
+    "List Flame Breath's full support set so it can be checked against Concentrated Area moving to Gas Grenade.",
+    "Spend some of the effort on the Physical column too: 5,200 with no Armour counted is the weakest layer in the round."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flame Breath costs Rage, not Mana (last round's 157 Mana per breath corrected)",
+     "verdict": "wrong",
+     "note": "Flame_Breath.txt line 14: 'Cost: (88—157) Mana 6 Rage per second'. It costs Mana per use as well as Rage, so the Mana deficit is about 26 Mana/s worse than stated."
+    }
+   ],
+   "comment": "Back in my day totems didn't need a weapon swap and a stopwatch. Clever, but on a pad I'd forget to drop the cannon after the second boss phase."
+  },
+  {
+   "build": "011-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "The easiest pitch to understand all round: same build, one ascendancy click, and pulled packs freeze in the middle. I can picture it.",
+    "No new gear, no new buttons, and you can click back if it fails. That suits a few-hours-a-week player.",
+    "It takes Chayula's Gift for a real Physical layer and names a Thawing Charm for Freeze.",
+    "It is honest that the boss value is ×1.00, so I know it's a mapping build and not a boss killer."
+   ],
+   "criticisms": [
+    "Clicking the Freeze option gives up the player's Chaos-into-Ignite option. Calling Flammability 'about 0' and saying Ignite Magnitude 'scales nothing counted' feels like a hand-wave. The player's Ignite is what Elemental Discharge consumes, so a weaker Ignite means smaller Discharges.",
+    "Whether the Chaos share of a tick can Freeze anything juiced is unknown, so the whole selling point might only work on white packs.",
+    "Juiced maps also have bosses, and here the boss damage is unchanged. 'Power 2' for the new part.",
+    "The ascendancy line lists four new points 'plus the player's path', so I lost count of how many points this needs and what drops to make room."
+   ],
+   "suggestions": [
+    "Add Elemental Discharge damage numbers to the A/B pass mark, not only Fireflower uses per minute.",
+    "Count every ascendancy point on one line so a newcomer can check it fits.",
+    "Name one cheap Freeze Buildup source (a support or a tree keyword with numbers) so the Chaos share isn't the only lever."
+   ],
+   "factcheck": [],
+   "comment": "Now that's the kind of change I like: one click, and if the packs don't go blue I click back. Just don't tell me it's a boss build."
+  },
+  {
+   "build": "011-minion-conductor",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "Flaming skulls are fun, and 'breathe, breathe, wall' is a rhythm I could learn on a controller.",
+    "It admits the 6 s gap premise was wrong and recuts the module instead of defending it.",
+    "The pass mark is clear: kill time at least 8% faster with the skulls, or drop them and get the 30 Spirit back.",
+    "It keeps Fireflower and uses its Fire levels for the skulls, which is a neat bit of reuse."
+   ],
+   "criticisms": [
+    "The skulls deal zero on the sheet (no damage on the page) and the wall costs about 360 DPS of breath time. On paper the build starts out behind.",
+    "Two pressed skills on a boss, one with a −70% cast. It passes the bar, but only just.",
+    "Khatal's Rejuvenation sets the whole 4.3 s cycle, but it isn't on the ascendancy path or in the gear list. I didn't understand where it comes from.",
+    "It isn't clear whether a wall makes one skull or two (radius against length). At one skull the build admits test 2 almost certainly fails.",
+    "Raging Spirits wants 30 more Spirit on top of everything else, and that depends on a jewel with a random modifier."
+   ],
+   "suggestions": [
+    "Say in one line what Khatal's Rejuvenation is (item, node or skill) and where it sits.",
+    "Run the one-skull-or-two check before buying the Spirit jewel, and put it first in the risks.",
+    "If the skulls fail, keep the 'cast a wall to open the fight' habit for its Ignite primer and drop Raging Spirits."
+   ],
+   "factcheck": [],
+   "comment": "I miss my SRS, so skulls got my heart. But a minion layer worth zero until a test says otherwise is a gamble I'd only take on a lazy evening."
+  },
+  {
+   "build": "011-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 4,
+    "clarity": 2,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "The most original idea of the round: charms that sit full and idle on a boss get spent as Cast on Charm Use Energy. I'd never have spotted that.",
+    "Still one button, still walking. The new bit is all automatic.",
+    "It keeps The Brass Dome and prices why (the Ward pays for two engine pieces), and it rejects Briskwrap and The Biting Gale with reasons.",
+    "'What deflect is, in plain words' and 'watch for an Amethyst flash' are exactly the newcomer help I want."
+   ],
+   "criticisms": [
+    "Lots of moving parts: Deflection Rating from Evasion, random charm picks, Energy per charge, Snap's unread damage. I couldn't say what the payload is worth in DPS, only 'a multiplier on a number we don't know'.",
+    "The whole module hinges on The Hollow Mask taking an augment socket, which is memory rank. If it can't, the build is the player's build with a jewel.",
+    "The Dome gives no Evasion, so the Deflect chance on boss swings could be tiny. The +29% assumes 35%, which is memory rank.",
+    "Leaving Fire 25% under cap and trusting the Ruby to cover it scares me. If the loop stalls for one second, you're under-capped against a fire boss.",
+    "It drops the DPS sheet on purpose (L3, L26), so I can't compare it with the others."
+   ],
+   "suggestions": [
+    "Make the augment-socket test the first line of the pitch, and give a fallback home for the rune if the helmet fails.",
+    "Read Snap's page and give one Energy-to-DPS line, even a rough one, so +29% means something.",
+    "Cap Fire on gear and treat the Ruby's +25% as headroom; the small resistance cost is worth the calm."
+   ],
+   "factcheck": [],
+   "comment": "Cracking idea, spending charges that are just sitting there. But I got lost between Deflection Rating and Energy, and I'd want someone to tell me 'it's working' in one line."
+  },
+  {
+   "build": "011-trigger-architect",
+   "scores": {
+    "fun": 3,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "Clear: one button, a new Powertread, and a blue pip to check before each breath. I could play this.",
+    "Last round it gave up an Unravelling option; this version keeps the player's whole ascendancy and still gets Shock.",
+    "Good pass marks: 8 of 10 breaths Empowered, and boss kill time at least 10% faster with Powertread or it goes.",
+    "Elemental Discharge is finally off Flame Breath, with the reason given."
+   ],
+   "criticisms": [
+    "Almost the same pitch as 011-crit-engineer. The difference is a Shock support in place of a quality trick, and I'd rather have both in one build.",
+    "The Shock support costs a socket and a 120% cost multiplier, and its value is upside only. That's a socket spent on a maybe.",
+    "'Searing Flame II and Magnified Area II stand in for the player's own; keep theirs' confused me. Which sockets do Stormfire and Shock actually replace?",
+    "The Fireflower drain of about 210 Life/s worst case is waved off as 'the player runs it today'. That's frightening to read with no flask rule given.",
+    "Choice of Power is said to have 'taken Chayula's Gift's point', so the Physical layer is gone. Largest slam survived is about 5,200, and the answer is 'walk out'."
+   ],
+   "suggestions": [
+    "Merge with crit-engineer's 20% quality line. It's free and stretches the Empowered breath to 5 s.",
+    "Name the two sockets Stormfire and Shock replace by name, from the player's own set.",
+    "Add a flask rule for the Fireflower drain, for example 'Life Flask below 60%'."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flame Breath costs 157 Mana per use, about 188 with the Shock support",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt line 14 gives (88—157) Mana per use plus 6 Rage per second, so the per-use reading is right."
+    }
+   ],
+   "comment": "Blue orb, breathe, things go zappy. That I get. But there are two of you selling the same boots this round, so shake hands and make one build."
+  }
+ ],
+ "run": {
+  "secs": 63,
+  "lookups": 1,
+  "cost": 0.7730066999999999,
+  "agent": "claude"
+ }
+}

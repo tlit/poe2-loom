@@ -1,0 +1,554 @@
+{
+ "nodes": [
+  {
+   "id": "flame-breath",
+   "label": "Flame Breath",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Channelled Talisman breath that ignites on every tick; the one button",
+   "detail": [
+    "6 s cooldown that starts when channelling begins",
+    "30% movement penalty while channelling (line 957)",
+    "Elemental Penetration replaces the removed Fire Penetration (line 1209)"
+   ],
+   "supports": [
+    "Ignite III",
+    "Eternal Flame II",
+    "Elemental Penetration",
+    "Knockback"
+   ]
+  },
+  {
+   "id": "ignite",
+   "label": "Ignite",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Every new Ignite fires Fireflower's self-hit",
+   "detail": [
+    "Chaos also adds to Ignite magnitude through Unravelling (line 761)"
+   ]
+  },
+  {
+   "id": "chayula-path",
+   "label": "Acolyte of Chayula",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Into the Breach, Choice of Power, Waking Dream, Unravelling",
+   "detail": [
+    "Unravelling needs Waking Dream (line 759)",
+    "Chaos adds to Flammability and Ignite magnitudes (line 761)",
+    "Node effects other than Unravelling's are memory rank; no 1.0 tree imported"
+   ]
+  },
+  {
+   "id": "fireflower",
+   "label": "Fireflower",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Each new Ignite deals about 100 Fire to me, which fires the Rubies",
+   "detail": [
+    "About 33 after resistance (board rank)",
+    "Whether this self-damage is a Hit that can be deflected is unread"
+   ]
+  },
+  {
+   "id": "ruby-charms",
+   "label": "Ruby Charm",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Two Rubies (20 of 40 charges each) give about 28 Energy a second",
+   "detail": [
+    "+25% Fire Resistance for 4 s on a Fire Hit (cached page)",
+    "About 0.54 uses a second at about 5.4 charges a second (board rank)"
+   ]
+  },
+  {
+   "id": "hollow-mask",
+   "label": "The Hollow Mask",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Grants Wildwood's Gifts; it is meant to hold the Elevore rune",
+   "detail": [
+    "−10% to each resistance (board rank)",
+    "Augment socket on a unique is unverified"
+   ]
+  },
+  {
+   "id": "wildwoods-gifts",
+   "label": "Wildwood's Gifts",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Granted skill that makes Ancient Blooms",
+   "detail": [
+    "Granted by The Hollow Mask"
+   ],
+   "supports": []
+  },
+  {
+   "id": "ancient-blooms",
+   "label": "Ancient Blooms",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "About 5 charges per 1.4 s into the charms and Life Flask",
+   "detail": [
+    "Board rank. If Blooms feed only one charm, the refill ceiling shrinks"
+   ]
+  },
+  {
+   "id": "elevore-rune",
+   "label": "Legacy of Elevore",
+   "type": "gear",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Use a Random Charm when you Deflect a Hit (line 1366)",
+   "detail": [
+    "Goes in a helmet augment socket; needs level 65",
+    "Replaces the old line: charms gain 1 charge per second, +1 Charm Slot"
+   ]
+  },
+  {
+   "id": "deflect",
+   "label": "Deflection Rating",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing source: 35% Deflect is memory rank on a body with no Evasion",
+   "detail": [
+    "Comes from 'Gain Deflection Rating equal to % of Evasion' tree nodes only (0.5 tree)",
+    "Critics estimate the realistic chance at single digits to about 10%"
+   ]
+  },
+  {
+   "id": "idle-charms",
+   "label": "Thawing + Amethyst",
+   "type": "resource",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "40 and 30 charges sitting full on a lone boss: about 180 idle Energy",
+   "detail": [
+    "Refill ceiling: one Thawing every 7.4 s, one Amethyst every 5.6 s",
+    "A Thawing pick leaves Freeze uncovered for 7.4 s (about 66% cover)"
+   ]
+  },
+  {
+   "id": "bijouborne",
+   "label": "Bijouborne",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Grants Cast on Charm Use; +Charm Charges gained; 3 to 4 charm slots",
+   "detail": [
+    "1–2 Charm Slot implicit in 1.0 (line 1492)",
+    "Rune of Liberation in the Talisman adds a 5th slot (line 1369)"
+   ]
+  },
+  {
+   "id": "cast-on-charm-use",
+   "label": "Cast on Charm Use",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "2 Energy per charge used; casts its spell at maximum Energy",
+   "detail": [
+    "Maximum Energy is 10 per 0.1 s of the spell's base cast time",
+    "Persistent: reserves about 30 Spirit (memory rank)"
+   ],
+   "supports": [
+    "Snap",
+    "Elemental Discharge"
+   ]
+  },
+  {
+   "id": "snap-payload",
+   "label": "Snap",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing numbers: Snap's damage and cast time are unread; module ×1.29 to ×2.0",
+   "detail": [
+    "Consumes Ignite, so it competes with Explosive Transmutation",
+    "No floor DPS (L3 broken on purpose)"
+   ]
+  },
+  {
+   "id": "brass-dome",
+   "label": "The Brass Dome",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Runeforged for 750 to 1,000 Runic Ward; Armour, takes no extra crit damage",
+   "detail": [
+    "−10 to −5% to all maximum elemental resistances (line 496)",
+    "Gives no Evasion, so it adds nothing to Deflect"
+   ]
+  },
+  {
+   "id": "explosive-transmutation",
+   "label": "Explosive Transmutation",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Remnant pickups explode, paid in Runic Ward; now has no supports",
+   "detail": [
+    "Elemental Discharge was moved off it to Cast on Charm Use"
+   ],
+   "supports": []
+  },
+  {
+   "id": "into-the-breach-remnants",
+   "label": "Remnants",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Into the Breach Remnants refill about 500 Ward each (board)",
+   "detail": [
+    "Remnants of Kalguur"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "chayula-path",
+   "to": "ignite",
+   "kind": "scales",
+   "label": "Chaos adds to Ignite"
+  },
+  {
+   "from": "flame-breath",
+   "to": "ignite",
+   "kind": "enables",
+   "label": "ignites every tick"
+  },
+  {
+   "from": "ignite",
+   "to": "fireflower",
+   "kind": "triggers",
+   "label": "new Ignite"
+  },
+  {
+   "from": "fireflower",
+   "to": "ruby-charms",
+   "kind": "triggers",
+   "label": "Fire self-hit"
+  },
+  {
+   "from": "fireflower",
+   "to": "deflect",
+   "kind": "enables",
+   "label": "if self-hits deflect"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "wildwoods-gifts",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "wildwoods-gifts",
+   "to": "ancient-blooms",
+   "kind": "enables",
+   "label": "makes"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "ruby-charms",
+   "kind": "sustains",
+   "label": "charges"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "idle-charms",
+   "kind": "sustains",
+   "label": "refill"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "elevore-rune",
+   "kind": "requires",
+   "label": "augment socket?"
+  },
+  {
+   "from": "deflect",
+   "to": "elevore-rune",
+   "kind": "triggers",
+   "label": "on Deflect"
+  },
+  {
+   "from": "elevore-rune",
+   "to": "idle-charms",
+   "kind": "triggers",
+   "label": "random charm use"
+  },
+  {
+   "from": "bijouborne",
+   "to": "cast-on-charm-use",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "ruby-charms",
+   "to": "cast-on-charm-use",
+   "kind": "converts",
+   "label": "2 Energy/charge"
+  },
+  {
+   "from": "idle-charms",
+   "to": "cast-on-charm-use",
+   "kind": "converts",
+   "label": "78–104 Energy"
+  },
+  {
+   "from": "cast-on-charm-use",
+   "to": "snap-payload",
+   "kind": "triggers",
+   "label": "at max Energy"
+  },
+  {
+   "from": "chayula-path",
+   "to": "into-the-breach-remnants",
+   "kind": "enables",
+   "label": "Into the Breach"
+  },
+  {
+   "from": "into-the-breach-remnants",
+   "to": "brass-dome",
+   "kind": "sustains",
+   "label": "Ward refill"
+  },
+  {
+   "from": "brass-dome",
+   "to": "explosive-transmutation",
+   "kind": "enables",
+   "label": "pays in Ward"
+  },
+  {
+   "from": "into-the-breach-remnants",
+   "to": "explosive-transmutation",
+   "kind": "triggers",
+   "label": "pickup explodes"
+  },
+  {
+   "from": "brass-dome",
+   "to": "deflect",
+   "kind": "conflicts",
+   "label": "no Evasion"
+  },
+  {
+   "from": "snap-payload",
+   "to": "explosive-transmutation",
+   "kind": "conflicts",
+   "label": "share one Ignite"
+  }
+ ],
+ "groups": [
+  {
+   "id": "ignite-loop",
+   "label": "Ignite heartbeat",
+   "note": "",
+   "nodes": [
+    "flame-breath",
+    "ignite",
+    "chayula-path",
+    "fireflower",
+    "ruby-charms"
+   ]
+  },
+  {
+   "id": "deflect-module",
+   "label": "Deflect charm module",
+   "note": "",
+   "nodes": [
+    "hollow-mask",
+    "wildwoods-gifts",
+    "ancient-blooms",
+    "elevore-rune",
+    "deflect",
+    "idle-charms"
+   ]
+  },
+  {
+   "id": "payload",
+   "label": "Charm payload",
+   "note": "",
+   "nodes": [
+    "bijouborne",
+    "cast-on-charm-use",
+    "snap-payload"
+   ]
+  },
+  {
+   "id": "ward-engine",
+   "label": "Ward engine",
+   "note": "",
+   "nodes": [
+    "brass-dome",
+    "into-the-breach-remnants",
+    "explosive-transmutation"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Unique helmet socket unverified",
+   "detail": "The whole module rests on The Hollow Mask taking an augment socket, but its page shows only Unique Runeforging. The Defence Auditor, Crit Engineer, Minion Conductor and most others marked it as the first gate.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Defence Auditor",
+    "The Crit Engineer",
+    "The Minion Conductor",
+    "The Off-Meta Alchemist",
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The Pinnacle Racer"
+   ],
+   "nodes": [
+    "hollow-mask",
+    "elevore-rune"
+   ]
+  },
+  {
+   "title": "No Evasion, so little Deflect",
+   "detail": "The Brass Dome is Armour, so Deflection Rating comes from tree notables alone, and 35% is memory-rank optimism. The Minion Conductor puts the realistic gain at +3–5% and the Crit Engineer at about 0.02 picks a second.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Attack Savant",
+    "The Minion Conductor",
+    "The Crit Engineer",
+    "The Pinnacle Bosser",
+    "The Resource Alchemist",
+    "The Pinnacle Racer"
+   ],
+   "nodes": [
+    "deflect",
+    "brass-dome"
+   ]
+  },
+  {
+   "title": "Fireflower damage is not a Hit",
+   "detail": "'Take 100 Fire Damage' reads as damage taken, not an enemy Hit, and Deflect works only on Hits. The Juiced Farmer, Attack Savant and others say the +100% headline is most likely zero.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Juiced Farmer",
+    "The Attack Savant",
+    "The Pinnacle Bosser",
+    "The Crit Engineer",
+    "The Trigger Architect",
+    "The Minion Conductor"
+   ],
+   "nodes": [
+    "fireflower",
+    "deflect"
+   ]
+  },
+  {
+   "title": "Payload worth is unknown",
+   "detail": "There is no floor DPS: Snap's damage and base cast time are unread, so ×1.29 multiplies an unknown. The Crit Engineer, Off-Meta Alchemist and Pinnacle Racer all asked for Snap's cast time and the casts a second it buys.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Crit Engineer",
+    "The Off-Meta Alchemist",
+    "The Pinnacle Racer",
+    "The Pinnacle Bosser",
+    "The Diablo Convert",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "snap-payload",
+    "cast-on-charm-use"
+   ]
+  },
+  {
+   "title": "Discharge moved off Transmutation",
+   "detail": "Elemental Discharge leaves the player's Explosive Transmutation unsupported, and the cost is never given (L29). The Trigger Architect adds that Snap also consumes Ignite, so it competes with Transmutation for the same boss Ignite.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Resource Alchemist",
+    "The Trigger Architect",
+    "The League-Start Guide Writer"
+   ],
+   "nodes": [
+    "explosive-transmutation",
+    "snap-payload"
+   ]
+  },
+  {
+   "title": "Old charm rune displaced",
+   "detail": "Legacy of Elevore replaces whatever the Mask's augment socket holds now, including the old charge-regeneration and +1 slot rune, and that loss is not costed. The Juiced Farmer raised it, and several critics also noted that random Thawing picks cut Freeze cover to about 66%.",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "The Juiced Farmer",
+    "The Attack Savant",
+    "Fresh Exile"
+   ],
+   "nodes": [
+    "elevore-rune",
+    "idle-charms"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Idle charges become Energy",
+   "detail": "Every critic praised it: Thawing and Amethyst charges sit full on a lone boss, and Cast on Charm Use pays 2 Energy per charge. It is counted in charges, not events, and Ruby picks are booked at zero (L16 done right, said the Trigger Architect and Resource Alchemist).",
+   "value": "high",
+   "by": [
+    "The Trigger Architect",
+    "The Resource Alchemist",
+    "The Off-Meta Alchemist",
+    "The Minion Conductor",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "idle-charms",
+    "cast-on-charm-use",
+    "elevore-rune"
+   ]
+  },
+  {
+   "title": "Brass Dome kept, priced",
+   "detail": "Keeping the Dome because its Ward pays for Explosive Transmutation, and rejecting Briskwrap on that price (L28, L29), was praised by the Defence Auditor, Pinnacle Bosser and League-Start Guide Writer.",
+   "value": "medium",
+   "by": [
+    "The Defence Auditor",
+    "The Pinnacle Bosser",
+    "The League-Start Guide Writer",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "brass-dome",
+    "explosive-transmutation"
+   ]
+  },
+  {
+   "title": "Freeze cost honestly priced",
+   "detail": "The Ailment Scholar, Off-Meta Alchemist and Guide Writer liked that the Thawing trade is costed at about 66% Freeze cover with a swap rule, and that the defence ledger is the round's most complete.",
+   "value": "medium",
+   "by": [
+    "The Ailment Scholar",
+    "The Off-Meta Alchemist",
+    "The League-Start Guide Writer",
+    "Fresh Exile"
+   ],
+   "nodes": [
+    "idle-charms"
+   ]
+  }
+ ]
+}

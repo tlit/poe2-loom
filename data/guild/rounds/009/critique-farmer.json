@@ -1,0 +1,296 @@
+{
+ "round": 9,
+ "persona": "farmer",
+ "personaName": "The Juiced Farmer",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "009-ailment-scholar",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "It picked up the new Poisoned-Impale extraction explosion and read both lines correctly. Line 555 says 100% and line 1827 says 20%, and the build priced the lower, later value. No one else in the Guild noticed this mechanic.",
+    "The consumption rule is clean: each Impale counts once, in the explosion, and never again in the blade. The stack limit is handled honestly too: blade Poison is dropped because it loses to Viper's Poison.",
+    "It owns up to the walking-bar failure instead of averaging it away. That is good practice."
+   ],
+   "criticisms": [
+    "PLAYER BAR FAILED, so overall is capped at 4. Viper Strike's Type line carries AttackInPlace (cached page, line 42), so 1,020 of the 2,360 floor DPS comes from rooted stabs. Blade Vortex is a channel, and its own Type line (line 112) also carries AttackInPlace. The walking share is not 57%. It is closer to 'stab, stand, channel, then walk', and that is two rooted actions per cycle.",
+    "The blades orbit at 1.5 m around you, so the boss has to sit inside your melee ring for '1.5 boss hits/s per blade'. That hit rate is assumed, not read. 11 blades × 1.5 = 16.5 hits/s on one target is the biggest term in the floor and has no source.",
+    "The page lists 'Blades deal 100% more damage for each additional Impale Extracted to create them'. The sheet never prices it or says how to get it. It is the actual scaler on this skill.",
+    "Clear speed is bad for maps: a single-target melee primer, a channel, and Herald of Plague doing all the pack work. In juiced maps this is a crawl.",
+    "Mana is not budgeted. Blade Vortex costs 15.3 Mana/s at gem 13, and attack-speed modifiers raise it ('Other modifiers to Attack speed also affect this Skill's cost'). With +30% attack speed and dual-wield's 40%, that is not trivial.",
+    "Physical max hit is 4,500 with no Armour, in a melee-range build. Every pinnacle slam kills."
+   ],
+   "suggestions": [
+    "Drop Viper Strike as the primer and find a ranged poison/impale source that can be used while moving. Otherwise the bar cannot be passed.",
+    "Price 'Blades deal 100% more per additional Impale Extracted', using the tree's '+Impales extracted' wording. That is where the damage is, not the 25% base.",
+    "Put an Armour layer or a named Life-gain-on-hit affix in a melee build. 4.5k is not a ledger, it is a death count.",
+    "Do the walking test on day one: channel Blade Vortex with Running Assault and read the speed. If it roots, the build is finished."
+   ],
+   "factcheck": [
+    {
+     "claim": "Poisoned-Impale extraction explodes for 20% of stored damage, 1.5 m, Festering Wounds 2%/stack, 20 stacks",
+     "verdict": "ok",
+     "note": "Line 1827 says 20% and line 555 says 100%. Pricing the later and lower line is right."
+    },
+    {
+     "claim": "Viper Strike: 85% attack speed, AttackInPlace",
+     "verdict": "ok",
+     "note": "Viper_Strike.txt lines 14 and 42. It confirms the stab roots."
+    },
+    {
+     "claim": "Blade hit is 25% of the weapon hit and each blade hits the boss about 1.5 times/s",
+     "verdict": "unverified",
+     "note": "The page shows 'Attack Damage: 25%' but also a Blades block with flat 2–50 to 3–75 Physical, plus the 100%-more-per-extra-Impale line. No per-target hit rate is on the page. The Type line includes AttackInPlace."
+    }
+   ],
+   "comment": "Cool new tech and the best patch-note reading of the round. But you stab standing still, channel standing still, and clear one mob at a time. That's two maps an hour, and it fails the walking bar."
+  },
+  {
+   "build": "009-attack-savant",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "The movement maths is correct and uses released lines only: 50% (line 972) × 0.6 (line 696) = 30% for both buttons.",
+    "The bank is visible and the press rule is clear: three spears in the ground, then pop. A newcomer can follow it.",
+    "Chaining lodged bolts plus a pop is real map clear. Throw while you run and the pack is dead before you reach it."
+   ],
+   "criticisms": [
+    "Explosive Spear's own explosion is not 'unread'. The cached table, row 20, shows Explosion 489%, and the 1.0 notes change only the Frenzy variant (line 977) and a Gemling quality line (635). The floor leaves out about 489% per cycle, roughly +130%/s or +600 DPS.",
+    "Explosive Spear has a 2.5 s Detonation Time and only explodes on its own when that ends. The 'pop on the third throw' lands 2.5 s later, and the timeline does not show that. Lodged Storm Lances expire after 6 s, so the first one is close to its end.",
+    "Explosive Spear carries SkillConsumesFrenzyChargesOnUse. 'Never feed it a Frenzy Charge' is not something you control. Whichever spear skill is pressed first eats the Combat Frenzy charge.",
+    "Explosive Spear's speed is 80% of base, about 0.6 s per throw, not the memory 0.9 s. A minor error, and it is in the build's favour.",
+    "No 1.0 tree is imported, so the defence ledger is thin: about 4.9k Physical max hit and no named ailment answer."
+   ],
+   "suggestions": [
+    "Put Explosive Spear's 489% into the floor and redo the cycle with the 2.5 s fuse, or test whether the pop comes from the spear's impact.",
+    "Decide on purpose who gets the Frenzy Charge. If Explosive Spear eats it, the Frenzy variant explodes at once (line 977, 817%), which may be the better fuse anyway. Price both cases.",
+    "Name an ailment answer, such as a Thawing Charm, and put a Life-on-hit or leech affix on the spear."
+   ],
+   "factcheck": [
+    {
+     "claim": "Explosive Spear is a Detonator",
+     "verdict": "ok",
+     "note": "Explosive_Spear.txt line 12 has the 'Detonator' tag and the type list includes 'Detonates'. Whether it sets off Storm Lance specifically still needs a test."
+    },
+    {
+     "claim": "Explosive Spear's own explosion is unread, so it is priced at 0",
+     "verdict": "wrong",
+     "note": "The cached table at gem 20 shows Explosion 489%, and it is not changed in the 1.0 notes. It also has a 2.5 s Detonation Time and consumes Frenzy Charges on use."
+    },
+    {
+     "claim": "Both spears are at a 50% penalty, 30% with Running Assault",
+     "verdict": "ok",
+     "note": "Line 972 lists both, and line 696 gives 40% less."
+    }
+   ],
+   "comment": "Best mapper in the round. You throw, keep moving, and the pack's dead. Price the 489% you left on the table and work out who eats the Frenzy Charge."
+  },
+  {
+   "build": "009-bosser",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 5,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "One damage button with a clean 30% movement pass. Hold it and walk. This is the simplest build in the round to play.",
+    "The floor is honest: 567% of a weapon hit per second, with the lodged bolts capped by the 3-rod limit. The Mana line is right too: 46 Mana per throw at gem 20 matches the cached table.",
+    "The Frenzy self-detonation is correctly kept out of the floor until Electrocute or Pin on a pinnacle is proven (L20)."
+   ],
+   "criticisms": [
+    "Lightning Spear is socketed 'for a test only'. That is a draft fragment (L11): a gem that does nothing unless a test passes.",
+    "Takeaway 4 is a weapon swap and a third press. It breaks the player's two-button bar, and the build half-admits this.",
+    "Traveller's Wisdom and Sustained Flow are memory-rank ascendancy picks that are named anyway. Leave them TBD.",
+    "Defence is 4.5k Physical max hit with 'a Thawing or Stone charm suffix' for ailments. L24 asks for a named item and value.",
+    "Shocked Ground is the real boss multiplier and it is left at zero. You will walk away from it as the boss moves, so price the realistic uptime, or say it is pack-only."
+   ],
+   "suggestions": [
+    "Drop Lightning Spear and use the slot for a real Electrocute source, so Combat Frenzy actually fires. Storm Lance's chains are your Electrocute buildup on packs, so test it on a boss first.",
+    "Execute II's value can be read in game, so read it and price it, or swap it for a support with a read multiplier.",
+    "Add a named Life-on-hit or leech affix on the spear as the boss recovery that needs no kills."
+   ],
+   "factcheck": [
+    {
+     "claim": "Storm Lance: 187% projectile, 91% lodged bolt, 46 Mana at gem 20; Detonation 531% in 1.0",
+     "verdict": "ok",
+     "note": "Storm_Lance.txt row 20: 46 Mana, 187%, 91%, 405% (pre-1.0). Line 982 raises the Detonation to 531%."
+    },
+    {
+     "claim": "Storm Lance at 30% with Running Assault",
+     "verdict": "ok",
+     "note": "Lines 972 and 696."
+    },
+    {
+     "claim": "Combat Frenzy fires from Storm Lance's Electrocute on a boss",
+     "verdict": "unverified",
+     "note": "There is no Electrocute buildup source in the build that has been read. It is correctly gated."
+    }
+   ],
+   "comment": "One button, walking pace, honest sheet. 4.8k on a boss is light, but on maps the chain bolts do the job. Prove the Frenzy loop and it's a real farmer."
+  },
+  {
+   "build": "009-defence-auditor",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 4,
+   "plaudits": [
+    "It is the only build that reads line 851 as a gotcha and designs around it, with Explosive Shot as the fuse.",
+    "The defence ledger is the most complete in the round. It sizes the dodge-roll cost, gives 140 Life/s of no-kill recovery, and states the 5.9k Physical ceiling.",
+    "Charge maths is checked: 0.9 grenades/s against a 2/s cap, so charges never bind."
+   ],
+   "criticisms": [
+    "PLAYER BAR FAILED, so overall is capped at 4. Gas Grenade and Explosive Shot are both −70% while performing (cached), and Witchhunter has no Running Assault. Nothing read brings this down to 30%. Every press slows you to a walk, and the boss damage needs about 1.35 presses a second.",
+    "Both ascendancy nodes are memory rank and counted as 0. You are paying for an ascendancy that contributes nothing proven.",
+    "Four supports carry unread values (L9 broken on purpose). Fan The Flames on Explosive Shot does very little now that Explosive Shot cannot Ignite (line 882).",
+    "Clouds need a 2 s fuse, so the clear is slow-delayed. You are past the pack before it pops. In maps this feels sluggish."
+   ],
+   "suggestions": [
+    "Move the engine to Pathfinder for Running Assault and add Mobility on Gas Grenade: 70 × 0.75 × 0.6 = 31.5%. That still needs one more 'less' source, so name it.",
+    "Swap Fan The Flames for Concentrated Area or a read Grenade support.",
+    "Keep the ledger exactly as it is. It is the template the other builds should copy."
+   ],
+   "factcheck": [
+    {
+     "claim": "Gas Grenade Explosion 261–735% at gem 5–20, 6 charges",
+     "verdict": "ok",
+     "note": "Line 884."
+    },
+    {
+     "claim": "Gas Grenade is −70% movement while performing",
+     "verdict": "ok",
+     "note": "Gas_Grenade.txt lines 36, 67 and 90. This confirms the build fails the bar without a cut."
+    },
+    {
+     "claim": "Poison clouds no longer detonate on ignited enemies",
+     "verdict": "ok",
+     "note": "Line 851. Burning and Detonator are still listed on the cached page, line 21."
+    }
+   ],
+   "comment": "Best defence sheet I've read, on a build that walks at a crawl every time it presses a button. Put it on a Pathfinder and we'll talk."
+  },
+  {
+   "build": "009-guide-writer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 5,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "No uniques, a clean levelling path, and a cycle summed from its parts (5.39 s). It is the easiest build here for a newcomer to follow.",
+    "It priced line 893's ×1.3 Detonator bonus correctly and reasoned the Fresh Clip choice from the 8 s window.",
+    "It names a fallback for the movement bar (Galvanic Rounds arcs) with its loss."
+   ],
+   "criticisms": [
+    "The movement bar is worse than stated. The cached −70% is confirmed, and Mobility plus Running Assault gives 70 × 0.75 × 0.6 = 31.5%. Even the main button fails without 0.5-tree notables, and Explosive Shot sits at 42%. That is a conditional pass at best on both buttons, not just one.",
+    "There is no Mana budget (L13). Stormblast's cached table shows 63 Mana at gem 20, and the build said it was unread.",
+    "'7 of 15 bolts within 1.6 m' carries the whole floor and is assumed. The bolts land 'around the target location', so spread is the first test.",
+    "Reload, clip, then detonate is a stop-start loop. On maps Explosive Shot alone does the clearing, so the mine field is a boss-only mechanic."
+   ],
+   "suggestions": [
+    "Price the Mana: 63 per reload or shot (check which) against regeneration, and name the flask.",
+    "Swap Double Barrel I for Concentrated Area until the reload test is done. Tighter mines mean more of the 15 land on the boss.",
+    "Give a Physical answer: Life gain on hit counts only while bolts connect, so name an Armour base or a Stone-style charm with its value."
+   ],
+   "factcheck": [
+    {
+     "claim": "Stormblast explosion 267–632% and ×1.3 when detonated by a Detonator",
+     "verdict": "ok",
+     "note": "Line 893, and the cached page repeats it."
+    },
+    {
+     "claim": "Stormblast movement penalty assumed at 70%",
+     "verdict": "ok",
+     "note": "Stormblast_Bolts.txt line 46: −70%. With Mobility and Running Assault that is 31.5%, still over 30% without tree nodes."
+    },
+    {
+     "claim": "Stormblast's Mana cost unread",
+     "verdict": "wrong",
+     "note": "The cached table at gem 20 shows 63 Mana."
+    }
+   ],
+   "comment": "Clean guide, no uniques, love it for a league start. But even your main button sits at 31.5% without old-tree nodes, and mine-laying is a boss trick, not a farming loop."
+  },
+  {
+   "build": "009-resource-alchemist",
+   "scores": {
+    "fun": 3,
+    "power": 1,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "One button, a 30% movement pass (22.5% with Mobility), and no hidden assumptions in the floor.",
+    "Crit-per-second is worked out as 1 − (1 − c)^n correctly (L10), and the Living Bomb quality trap is caught.",
+    "The takeaways are the real value here. Uhtred's Omen on Transmutation, which carries exactly one support, is a sharp idea for the player."
+   ],
+   "criticisms": [
+    "A floor of 1,800 DPS is not a build, it is a levelling setup. The pitch says so itself. Power 1.",
+    "The Mana ledger is wrong. Lightning Spear costs 46 at gem 20 (cached), not about 30. At 1.17/s that is −54 Mana/s against about 40 regeneration, a deficit of about −14/s, so the flask is not optional.",
+    "Cast on Critical gains 'Energy per Power of enemies'. A pinnacle boss has high Power, so each crit may fill a 60-Energy bar quickly. The build calls the rate unpriced when the page gives the formula's shape. Read the boss Power and price it.",
+    "Leech is priced at 0, so a lone boss has no recovery beyond the flask.",
+    "100 Spirit on Cast on Critical for a bomb whose boss rate is unknown is an expensive gamble."
+   ],
+   "suggestions": [
+    "Fix the Mana line with 46 per throw and name a Mana Flask or a regeneration affix.",
+    "Price the bombs using Energy per Power on a unique or pinnacle target. If the bar fills in about 4–5 crits, the bombs belong in the floor.",
+    "Spend the Fire Infusions: an Infusion-consuming skill or support is the obvious missing piece."
+   ],
+   "factcheck": [
+    {
+     "claim": "Lightning Spear costs about 30 Mana (memory)",
+     "verdict": "wrong",
+     "note": "Lightning_Spear.txt row 20: 46 Mana, 343%. Net Mana is negative."
+    },
+    {
+     "claim": "Living Bomb seed limit is per enemy; Infusions are auto-collected",
+     "verdict": "ok",
+     "note": "Lines 908 and 895."
+    },
+    {
+     "claim": "Cast on Critical gains Energy per Power, and a hidden multiplier was removed in 1.0",
+     "verdict": "ok",
+     "note": "Cast_on_Critical.txt lines 18 and 33. Max Energy is 10 per 0.1 s of cast time."
+    }
+   ],
+   "comment": "Seeds chaining through packs is a nice clear, but 1.8k on a boss loses the map before it's over. Your takeaways for the player are worth more than the build."
+  }
+ ],
+ "run": {
+  "secs": 123,
+  "lookups": 4,
+  "cost": 0.9496611999999999,
+  "agent": "claude"
+ }
+}

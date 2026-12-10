@@ -1,0 +1,225 @@
+{
+ "round": 11,
+ "persona": "diablo",
+ "personaName": "The Diablo Convert",
+ "kind": "noob",
+ "reviews": [
+  {
+   "build": "011-crit-engineer",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "One button. I hold Flame Breath and walk. That's a Diablo build, and I can play it.",
+    "The quality fix is the best kind of upgrade: 20% quality on the gem gives 5 of every 6 s breathing instead of 4. No slot used, no new item, ×1.25 on everything the breath already triggers. A newcomer can do that on day one.",
+    "The Empower is explained in plain words: a charge in the bank makes the next breath ×1.5, and an empty bank costs only that bonus. Power Charges are a set bonus I can see as orbs.",
+    "The floor is shown before the upside (3,926 at 150), and the Powertread cost is on the same sheet (×0.8 Remnants) with a pass mark of f ≥ 0.5."
+   ],
+   "criticisms": [
+    "Stormfire takes Steadfast II's socket, but the only Shock source is the Lightning's base chance to Shock. Trigger-architect adds a Shock support for this exact reason. Without one I can't tell whether Stormfire ever switches on, so it may be a dead socket on a boss.",
+    "The Mana risk is wrong (see the fact-check): the cost is 88–157 Mana per use, not per second. I was confused about whether this breath needs a Mana budget at all.",
+    "The Meginord's Girdle line ('30 Rage stretches an Empowered breath by 10 s') went over my head. The cooldown is 6 s anyway, so what does a 10 s breath do to the cycle? Cut it or explain it.",
+    "'Step on Power Leylines': I don't know what a Leyline looks like or how often one turns up on a boss. That is the charge supply, and it is never pictured."
+   ],
+   "suggestions": [
+    "Add the Shock support beside Stormfire (in place of Ignite II or Magnified Area II), or keep Steadfast II until the Shock-uptime test passes.",
+    "Describe a Power Leyline on screen (or mark it as memory) and give one rule, e.g. 'walk through one during the 1 s gap if the orb is empty'.",
+    "Merge with trigger-architect's build: this one's quality uptime plus that one's Shock support is the full package."
+   ],
+   "factcheck": [
+    {
+     "claim": "Channel Mana is about 157 per second (+26 Mana/s for the extra second)",
+     "verdict": "wrong",
+     "note": "Flame_Breath.txt line 14: 'Cost: (88—157) Mana 6 Rage per second'. Mana is paid per use, Rage per second, so the extra second costs Rage (ignored by quality), not Mana."
+    },
+    {
+     "claim": "Quality: Rage cost ignored for an additional 0–1 s",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt line 43."
+    }
+   ],
+   "comment": "This is a Legendary aspect drop: same button, and now it hits half again as hard when an orb is lit. Bolt a Shock gem on and I'd play it tonight."
+  },
+  {
+   "build": "011-defence-auditor",
+   "scores": {
+    "fun": 2,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 4,
+   "plaudits": [
+    "The engine is untouched this time, and the cannon fires on its own. A turret that loads bombs for my main skill to set off is a fun idea.",
+    "Very honest: it names the −70% deploy as a breach instead of calling it a pass, and gives the fallback (drop the module, lose 430 DPS).",
+    "Day-one test 1 (does the cannon keep firing after the swap back?) is exactly the question I'd have asked."
+   ],
+   "criticisms": [
+    "Every 12 s it's swap, deploy, swap back: three inputs and a weapon juggle in a 2 s gap while in Wyvern form. In Diablo that would be a skill on the bar, not a weapon swap. I didn't understand whether the swap breaks the shapeshift, and the build doesn't know either (test 2).",
+    "About 430 DPS of floor for all that juggling, against a breath that does about 4,000. That is around 10% more damage for a second button plus a crossbow. It isn't worth the hassle to me.",
+    "The cannon deploy is a pressed skill at −70%. The build admits it breaches the movement rule under a strict reading of L23, which caps it at 4.",
+    "'Flame Breath costs Rage, not Mana' is wrong (see the fact-check), so the Mana budget is understated."
+   ],
+   "suggestions": [
+    "Find a way to place the grenades without the weapon swap, or drop the module. The 10% isn't worth three inputs.",
+    "If the cannon stays, put its supports into attack speed (the binding term) rather than Long Fuse II, which might do nothing."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flame Breath's cost is Rage, not Mana (correcting 157 Mana per breath)",
+     "verdict": "wrong",
+     "note": "Flame_Breath.txt line 14: 'Cost: (88—157) Mana 6 Rage per second'. It costs both, so about 26 Mana/s on a 6 s cycle on top of the module's 31/s."
+    }
+   ],
+   "comment": "A mortar that preps bombs for my dragon is cool on paper, but I'm swapping weapons mid-fight for 430 DPS. Diablo would never make me juggle like this."
+  },
+  {
+   "build": "011-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 4,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "Dead simple: one ascendancy click, the same button, and packs go blue in the middle. It's a crowd-control legendary, and I get it.",
+    "Freeze is genuinely new against the player's list, and it costs no gear.",
+    "The A/B test is clean: five maps on each option, a pass mark, and you click back if it fails.",
+    "The Mana cost is read correctly as per use (157), with a budget."
+   ],
+   "criticisms": [
+    "On a boss it adds ×1.00. The build says so honestly, but it means the only gain is in maps, and the bar is about boss fights.",
+    "It gives up the player's Chaos-into-Ignite option. The cost is waved off as 'about 0' because the breath already ignites, but the Ignite option raises Ignite size, which is what Elemental Discharge consumes. That loss isn't priced.",
+    "There's no number for how much Chaos a tick carries against a rare's Freeze bar, so I can't tell whether anything freezes at all.",
+    "The Repulsion maths in the playstyle (2.4 waves per cycle, 130 base/s) is the boss floor, but I couldn't connect it to the build's total damage."
+   ],
+   "suggestions": [
+    "Price what Elemental Discharge loses without the Ignite option, using its consume numbers.",
+    "Add a Freeze Buildup support to the breath if one exists, so the Freeze doesn't rest on the Chaos share alone.",
+    "Give a boss fallback: swap back to the Ignite option before pinnacle fights (is re-picking an ascendancy option cheap?)."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flame Breath costs 88–157 Mana per use plus 6 Rage/s",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt line 14."
+    }
+   ],
+   "comment": "A Frost Nova that comes free with my dragon breath: love it in maps. On a boss it does nothing, and that's where I'd feel it most."
+  },
+  {
+   "build": "011-minion-conductor",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "'Breathe, breathe, wall' is a rhythm I can play, and the wall can be cast while moving.",
+    "Admitting the old 6 s gap didn't exist, then putting a hard pass mark on the skulls (8% faster kill or they go), is honest.",
+    "Fireflower's Fire levels feeding the skulls is a cute set-bonus style synergy."
+   ],
+   "criticisms": [
+    "The skulls' damage is zero on the page and 'they must earn 360 DPS' is a guess. The wall costs breath time for something that may do nothing. The build itself suspects a wall may summon only one skull, and then the test 'almost certainly fails'.",
+    "Two Raging Spirits for 5 s every 9 s isn't a minion army. In Diablo terms it's a weak proc, not a summoner.",
+    "Khatal's Rejuvenation appears out of nowhere as the reason the cycle is 4.3 s. I didn't know where it comes from or how to keep its 8 stacks on a lone boss.",
+    "30 Spirit, a jewel and a pass-mark test for a layer the build expects might fail."
+   ],
+   "suggestions": [
+    "Run the skull test first and pitch the build only if it passes. Until then this is the player's build with a gamble.",
+    "Explain Khatal's Rejuvenation in one line (where it comes from, what the stack counter looks like).",
+    "Look for a minion that triggers itself (on Ignite or on charm use) so it needs no second button."
+   ],
+   "factcheck": [],
+   "comment": "Summon two skulls, hope they hit something. Necromancers in Diablo get a whole army. This feels like a pet that might not show up."
+  },
+  {
+   "build": "011-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 4,
+    "clarity": 2,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "'The charges I was wasting now pay for casts' is a clever pitch: idle Thawing and Amethyst charges turned into Cast on Charm Use Energy.",
+    "One button, keeps The Brass Dome, and the Deflect explanation in plain words helped me.",
+    "'Watch for an Amethyst flash with no Chaos hit' is the kind of on-screen tell a newcomer needs."
+   ],
+   "criticisms": [
+    "The whole module hangs on three unknowns: whether The Hollow Mask can even take an augment socket, the Deflect chance, and whether self-hits deflect. If the first fails it's zero. That's a lot of 'maybe' for a headline.",
+    "I got lost in the Energy maths: charges, Energy per charge, maximum Energy per 0.1 s of cast time, Snap's damage unread. I still don't know how much damage a Snap does, so ×1.29 of what?",
+    "Freeze cover drops to about 66% because the module spends the Thawing Charm. That trades away a defence for an unknown gain.",
+    "The Fireflower drain is about 33 Life per Ignite, but the Life cost per second isn't given."
+   ],
+   "suggestions": [
+    "Do the augment-socket check before anything else, and say what replaces the module if it fails.",
+    "Give Snap's damage per cast from its page, so the ×1.29 becomes DPS.",
+    "Drop Thawing from the random pool (a second Amethyst instead) and cover Freeze with a tree line, as the build half-suggests."
+   ],
+   "factcheck": [],
+   "comment": "Getting hit makes my charms fire spells? Sounds like a Diablo aspect. But I need to know the socket exists and what a Snap actually hits for."
+  },
+  {
+   "build": "011-trigger-architect",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "One button. A lit orb means a stronger breath, and Shock on the boss is extra damage on the burn. Easy to picture.",
+    "It adds the Shock support so Stormfire actually has Shock to work with. That's the piece the crit-engineer build is missing.",
+    "It keeps the player's Unravelling option and The Brass Dome, and prices Powertread's 20% Remnant loss with an A/B pass mark (10% faster kill)."
+   ],
+   "criticisms": [
+    "It's almost the same build as crit-engineer's. Two builds in one round with the same pitch confused me about which to read.",
+    "It misses the 20% quality trick (Rage ignored for 1 s more), so it breathes 4 s instead of 5. Free uptime left on the table.",
+    "It says Elemental Discharge sits on 'the spell Cast on Charm Use fires', but the other builds put it on Explosive Transmutation. As a newcomer I don't know which is right.",
+    "The 210 Life/s Fireflower drain is scary and only covered by 'the player runs it today'.",
+    "The Shock support's 120% cost multiplier makes each breath about 188 Mana, and there is no Mana budget per second."
+   ],
+   "suggestions": [
+    "Add 20% quality on Flame Breath for the extra Rage-free second (Flame_Breath.txt line 43).",
+    "State Elemental Discharge's host once, from the player's board.",
+    "Give the Mana per second with the Shock support (about 188 per 6 s, so about 31/s) against regeneration."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flame Breath costs 157 Mana per use, about 188 with the Shock support",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt line 14 gives 88–157 Mana per use plus 6 Rage/s; ×1.2 is about 188."
+    }
+   ],
+   "comment": "Power orb plus Shock plus burn is a proper set bonus, and still one button. Steal the quality trick from the other bellows build and it's the best of the round."
+  }
+ ],
+ "run": {
+  "secs": 61,
+  "lookups": 1,
+  "cost": 0.7772931000000002,
+  "agent": "claude"
+ }
+}

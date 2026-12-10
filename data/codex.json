@@ -682,6 +682,86 @@
     }
    }
   },
+  "Blackflame": {
+   "name": "Blackflame",
+   "slug": "Blackflame",
+   "url": "https://poe2db.tw/us/Blackflame",
+   "kind": "unique",
+   "icon": "/codex-icons/Blackflame.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T05:10:22.032Z",
+     "type": "Amethyst Ring",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Rings"
+      },
+      {
+       "c": "prop",
+       "t": "Quality: +20%"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level 20"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "implicit",
+       "t": "{{+(7—13)}}% to Chaos Resistance"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "{{(15—30)}}% increased Mana Regeneration Rate"
+      },
+      {
+       "c": "mod",
+       "t": "Ignite you inflict deals Chaos Damage instead of Fire Damage"
+      },
+      {
+       "c": "mod",
+       "t": "{{(80—100)}}% increased Ignite Magnitude"
+      },
+      {
+       "c": "mod",
+       "t": "{{(60—75)}}% reduced Ignite Duration on Enemies"
+      },
+      {
+       "c": "mod",
+       "t": "Withered you inflict also increases Fire Damage taken"
+      },
+      {
+       "c": "mod",
+       "t": "Withered does not expire on Enemies Ignited by you"
+      },
+      {
+       "c": "mod",
+       "t": "use unique blackflame ignite effect [1]"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "flavour",
+       "t": "Beyond the veil of death, there burns a fire"
+      },
+      {
+       "c": "flavour",
+       "t": "by whose light night is borne."
+      }
+     ]
+    }
+   }
+  },
   "Blackflame_Covenant": {
    "name": "Blackflame Covenant",
    "slug": "Blackflame_Covenant",
@@ -772,6 +852,64 @@
       {
        "c": "quality",
        "t": "Socketed Curses have {{(0—20)}}% increased Magnitudes"
+      }
+     ]
+    }
+   }
+  },
+  "Brutality_II": {
+   "name": "Brutality II",
+   "slug": "Brutality_II",
+   "url": "https://poe2db.tw/us/Brutality_II",
+   "kind": "support",
+   "icon": "/codex-icons/Brutality_II.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T05:18:03.549Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Physical"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Brutality"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 2 (Item Level 16)"
+      },
+      {
+       "c": "prop",
+       "t": "Cost Multiplier: 120%"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Str"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills deal {{30}}% more Physical Damage"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills deal no Chaos Damage"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills deal no Elemental Damage"
       }
      ]
     }
@@ -1144,6 +1282,56 @@
     }
    }
   },
+  "Concentrated_Area": {
+   "name": "Concentrated Area",
+   "slug": "Concentrated_Area",
+   "url": "https://poe2db.tw/us/Concentrated_Area",
+   "kind": "support",
+   "icon": "/codex-icons/Concentrated_Area.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T05:10:30.424Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "AoE"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Concentrated Area"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 1"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Int"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports any skill with an area of effect, causing that area to be smaller but any area damage it deals to be higher."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills deal {{30}}% more Area Damage"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills have {{50}}% less Area of Effect"
+      }
+     ]
+    }
+   }
+  },
   "Coward's_Legacy": {
    "name": "Coward's Legacy",
    "slug": "Coward's_Legacy",
@@ -1415,8 +1603,8 @@
    "icon": "/codex-icons/Despair.webp",
    "eras": {
     "pre": {
-     "version": "0.5.5e",
-     "fetched": "2026-12-07T18:35:12.087Z",
+     "version": "unknown",
+     "fetched": "2026-12-10T05:18:01.883Z",
      "type": "Spell",
      "lines": [
       {
@@ -1627,6 +1815,56 @@
     }
    }
   },
+  "Elemental_Armament_II": {
+   "name": "Elemental Armament II",
+   "slug": "Elemental_Armament_II",
+   "url": "https://poe2db.tw/us/Elemental_Armament_II",
+   "kind": "support",
+   "icon": "/codex-icons/Elemental_Armament_II.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T05:10:27.456Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Attack"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Elemental Armament"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 2 (Item Level 16)"
+      },
+      {
+       "c": "prop",
+       "t": "Cost Multiplier: 120%"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Str"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports Attacks, causing them to deal more Elemental damage."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills deal {{25}}% more Elemental Attack damage"
+      }
+     ]
+    }
+   }
+  },
   "Elemental_Discharge": {
    "name": "Elemental Discharge",
    "slug": "Elemental_Discharge",
@@ -1716,8 +1954,8 @@
    "icon": null,
    "eras": {
     "pre": {
-     "version": "0.5.5e",
-     "fetched": "2026-12-06T22:12:45.805Z",
+     "version": "unknown",
+     "fetched": "2026-12-10T05:10:29.335Z",
      "type": "Support",
      "lines": [
       {
@@ -1870,8 +2108,8 @@
    "icon": "/codex-icons/Elemental_Weakness.webp",
    "eras": {
     "pre": {
-     "version": "0.5.5e",
-     "fetched": "2026-12-06T17:25:34.935Z",
+     "version": "unknown",
+     "fetched": "2026-12-10T05:10:25.804Z",
      "type": "Spell",
      "lines": [
       {
@@ -2119,6 +2357,75 @@
       {
        "c": "flavour",
        "t": "- Emperor Chitus"
+      }
+     ]
+    }
+   }
+  },
+  "Enfolding_Dawn": {
+   "name": "Enfolding Dawn",
+   "slug": "Enfolding_Dawn",
+   "url": "https://poe2db.tw/us/Enfolding_Dawn",
+   "kind": "unique",
+   "icon": "/codex-icons/Enfolding_Dawn.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T06:14:49.690Z",
+     "type": "Pilgrim Vestments",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Body Armours"
+      },
+      {
+       "c": "prop",
+       "t": "Quality: +20%"
+      },
+      {
+       "c": "prop",
+       "t": "Armour: (45-60)"
+      },
+      {
+       "c": "prop",
+       "t": "Energy Shield: (28-38)"
+      },
+      {
+       "c": "prop",
+       "t": "Base Movement Speed: -0.04"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level 1"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "{{(50—100)}}% increased Armour and Energy Shield"
+      },
+      {
+       "c": "mod",
+       "t": "{{+100}} to Spirit"
+      },
+      {
+       "c": "mod",
+       "t": "{{+(5—15)}}% to all Elemental Resistances"
+      },
+      {
+       "c": "mod",
+       "t": "Gain no inherent bonus from Intelligence"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "flavour",
+       "t": "The gleam of the night and howling teeth alike could not abate the rising of the sun."
       }
      ]
     }
@@ -2406,6 +2713,75 @@
     }
    }
   },
+  "Fan_The_Flames_II": {
+   "name": "Fan The Flames II",
+   "slug": "Fan_The_Flames_II",
+   "url": "https://poe2db.tw/us/Fan_The_Flames_II",
+   "kind": "support",
+   "icon": "/codex-icons/Fan_The_Flames_II.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T05:36:01.015Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Attack, AoE, Trigger, Fire"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Fan The Flames"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 4 (Item Level 45)"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Str"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports Wind Skills which Hit enemies. Hits with Supported Skills against Ignited enemies Trigger a fiery explosion, dealing damage to that enemy and enemies in a cone behind them. The explosion Spreads the initial enemy's Ignite to other enemies Hit."
+      },
+      {
+       "c": "mod",
+       "t": "Trigger Fan the Flames when Hitting an Ignited enemy with Supported Skills"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Causes a fiery explosion in a cone behind the target, dealing Attack damage which is not based on your Weapon"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Hitting an enemy with Fan the Flames Spreads that enemy's Ignite to all enemies Hit"
+      },
+      {
+       "c": "mod",
+       "t": "{{(7—196)}} to {{(11—294)}} base Fire Damage"
+      },
+      {
+       "c": "mod",
+       "t": "Explosion radius is {{3.5}} metres"
+      },
+      {
+       "c": "mod",
+       "t": "Cannot Ignite"
+      }
+     ]
+    }
+   }
+  },
   "Fiery_Death": {
    "name": "Fiery Death",
    "slug": "Fiery_Death",
@@ -2483,6 +2859,52 @@
       {
        "c": "desc",
        "t": "Your next Projectile Attack will cause a Fire explosion"
+      }
+     ]
+    }
+   }
+  },
+  "Fire_Mastery": {
+   "name": "Fire Mastery",
+   "slug": "Fire_Mastery",
+   "url": "https://poe2db.tw/us/Fire_Mastery",
+   "kind": "support",
+   "icon": "/codex-icons/Fire_Mastery.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T05:56:06.839Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Fire"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Mastery"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 5 (Item Level 55)"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Int"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports Fire skills, granting them an additional level. Does not support skills which do not have levels."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "{{+1}} to Level of Supported Fire Skills"
       }
      ]
     }
@@ -3189,6 +3611,118 @@
     }
    }
   },
+  "Fury_of_the_King": {
+   "name": "Fury of the King",
+   "slug": "Fury_of_the_King",
+   "url": "https://poe2db.tw/us/Fury_of_the_King",
+   "kind": "unique",
+   "icon": "/codex-icons/Fury_of_the_King.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T05:10:20.920Z",
+     "type": "Ashbark Talisman",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Talismans"
+      },
+      {
+       "c": "prop",
+       "t": "Quality: +20%"
+      },
+      {
+       "c": "prop",
+       "t": "Physical Damage: 50.4-105"
+      },
+      {
+       "c": "prop",
+       "t": "Fire Damage: (524.6-610.6) to (692-758)"
+      },
+      {
+       "c": "prop",
+       "t": "Critical Hit Chance: 8%"
+      },
+      {
+       "c": "prop",
+       "t": "Attacks per Second: (0.96-1.02)"
+      },
+      {
+       "c": "prop",
+       "t": "Weapon Range: 1.2"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level 72, 94 Str, 67 Int"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "implicit",
+       "t": "Grants Skill: Level 17 Molten Crash"
+      },
+      {
+       "c": "implicit",
+       "t": "{{(50—80)}}% increased Flammability Magnitude"
+      },
+      {
+       "c": "implicit",
+       "t": "local weapon implicit hidden % base damage is fire [30]"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Adds {{(503—589)}} to {{(647—713)}} Fire Damage"
+      },
+      {
+       "c": "mod",
+       "t": "{{(15—20)}}% reduced Attack Speed"
+      },
+      {
+       "c": "mod",
+       "t": "{{+(30—40)}} to Strength"
+      },
+      {
+       "c": "mod",
+       "t": "Bear Skills Convert {{80}}% of Physical Damage to Fire Damage"
+      },
+      {
+       "c": "mod",
+       "t": "Skills which require Glory generate {{(2—5)}} Glory every 2 seconds"
+      },
+      {
+       "c": "mod",
+       "t": "Enemies in your Presence have Exposure"
+      },
+      {
+       "c": "mod",
+       "t": "exposure art variation [1]"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "flavour",
+       "t": "Gruthkul was the Mother of Despair..."
+      },
+      {
+       "c": "flavour",
+       "t": "but one day, the Father will return,"
+      },
+      {
+       "c": "flavour",
+       "t": "and discover the fate of his children."
+      }
+     ]
+    }
+   }
+  },
   "Harmonic_Remnants_I": {
    "name": "Harmonic Remnants I",
    "slug": "Harmonic_Remnants_I",
@@ -3560,6 +4094,60 @@
     }
    }
   },
+  "Impale": {
+   "name": "Impale",
+   "slug": "Impale",
+   "url": "https://poe2db.tw/us/Impale",
+   "kind": "support",
+   "icon": "/codex-icons/Impale.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T05:56:05.513Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Attack, Physical"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Impale"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 4 (Item Level 45)"
+      },
+      {
+       "c": "prop",
+       "t": "Cost Multiplier: 120%"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Dex"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports Attacks, causing them to Impale on Hit but making them unable to Extract Impale themselves."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills cannot Extract Impale"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills Impale Enemies on Hit"
+      }
+     ]
+    }
+   }
+  },
   "Infusion": {
    "name": "Infusion",
    "slug": "Infusion",
@@ -3749,8 +4337,8 @@
    "icon": "/codex-icons/Knockback.webp",
    "eras": {
     "pre": {
-     "version": "0.5.5e",
-     "fetched": "2026-12-06T17:26:00.193Z",
+     "version": "unknown",
+     "fetched": "2026-12-10T05:18:05.478Z",
      "type": "Support",
      "lines": [
       {
@@ -3885,6 +4473,80 @@
       {
        "c": "mod",
        "t": "Supported Skills deal {{50}}% less Cold and Fire Damage"
+      }
+     ]
+    }
+   }
+  },
+  "Lingering_Illusion": {
+   "name": "Lingering Illusion",
+   "slug": "Lingering_Illusion",
+   "url": "https://poe2db.tw/us/Lingering_Illusion",
+   "kind": "skill",
+   "icon": "/codex-icons/Lingering_Illusion.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T05:10:24.459Z",
+     "type": "Buff",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Persistent, Duration, Remnant"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 8"
+      },
+      {
+       "c": "prop",
+       "t": "Level: (8—20)"
+      },
+      {
+       "c": "prop",
+       "t": "Reservation: 30 Spirit"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level (26—90), (28—86) Dex, (28—86) Int"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "While active, creates a short-lived illusory copy of yourself whenever you dodge roll. The copy can be damaged by enemies, and copies that are destroyed by an enemy will drop a Remnant that grants you a Power Charge on pickup."
+      },
+      {
+       "c": "qhead",
+       "t": "Additional Effects From Quality:"
+      },
+      {
+       "c": "quality",
+       "t": "{{(0—40)}}% increased Spirit Reservation Efficiency"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Illusions have {{1}}% of your maximum Life"
+      },
+      {
+       "c": "mod",
+       "t": "Remnants last for {{5}} seconds"
+      },
+      {
+       "c": "mod",
+       "t": "Illusion duration is {{3}} seconds"
+      },
+      {
+       "c": "mod",
+       "t": "{{(28—76)}}% chance to create an additional Remnant"
+      },
+      {
+       "c": "quality",
+       "t": "{{+(0—20)}}% chance to create an additional Remnant"
       }
      ]
     }
@@ -4207,8 +4869,8 @@
    "icon": "/codex-icons/Magnified_Area_II.webp",
    "eras": {
     "pre": {
-     "version": "0.5.5e",
-     "fetched": "2026-12-06T17:33:10.757Z",
+     "version": "unknown",
+     "fetched": "2026-12-10T05:18:06.572Z",
      "type": "Support",
      "lines": [
       {
@@ -4874,6 +5536,52 @@
     }
    }
   },
+  "Rapid_Attacks_II": {
+   "name": "Rapid Attacks II",
+   "slug": "Rapid_Attacks_II",
+   "url": "https://poe2db.tw/us/Rapid_Attacks_II",
+   "kind": "support",
+   "icon": "/codex-icons/Rapid_Attacks_II.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T05:18:07.909Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Attack"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Rapid Attacks"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 4 (Item Level 45)"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Dex"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports Attacks, causing them to Attack faster."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills have {{25}}% increased Attack Speed"
+      }
+     ]
+    }
+   }
+  },
   "Remnant_Potency_I": {
    "name": "Remnant Potency I",
    "slug": "Remnant_Potency_I",
@@ -5502,7 +6210,7 @@
    "eras": {
     "pre": {
      "version": "unknown",
-     "fetched": "2026-12-10T02:00:15.399Z",
+     "fetched": "2026-12-10T05:10:33.687Z",
      "type": "Support",
      "lines": [
       {
@@ -6826,6 +7534,67 @@
     }
    }
   },
+  "Uhtred's_Omen": {
+   "name": "Uhtred's Omen",
+   "slug": "Uhtred's_Omen",
+   "url": "https://poe2db.tw/us/Uhtred's_Omen",
+   "kind": "support",
+   "icon": "/codex-icons/Uhtred-s_Omen.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T05:56:04.155Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Lineage"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Uhtred of Kalguur"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level 65"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Str"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "{{+2}} to level of Supported Skills if exactly one other Support is modifying them"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "flavour",
+       "t": "Day and night, his priests followed each of the Kalguuran"
+      },
+      {
+       "c": "flavour",
+       "t": "heroes. When Medved disappeared, Uhtred grew even more"
+      },
+      {
+       "c": "flavour",
+       "t": "paranoid. Now, only two remained... Olroth and Vorana."
+      }
+     ]
+    }
+   }
+  },
   "Uhtred's_Rite": {
    "name": "Uhtred's Rite",
    "slug": "Uhtred's_Rite",
@@ -7177,6 +7946,88 @@
     }
    }
   },
+  "Vulnerability": {
+   "name": "Vulnerability",
+   "slug": "Vulnerability",
+   "url": "https://poe2db.tw/us/Vulnerability",
+   "kind": "skill",
+   "icon": "/codex-icons/Vulnerability.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T05:18:09.237Z",
+     "type": "Spell",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "AoE, Physical, Duration, Curse, Repeatable"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 7"
+      },
+      {
+       "c": "prop",
+       "t": "Level: (7—20)"
+      },
+      {
+       "c": "prop",
+       "t": "Cost: (76—178) Mana"
+      },
+      {
+       "c": "prop",
+       "t": "Cast Time: 0.70 sec"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level (22—90), (41—157) Int"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Curse all targets in an area after a short delay, making Hits against them ignore a portion of their Armour."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Curse applies after {{1.5}} seconds delay"
+      },
+      {
+       "c": "mod",
+       "t": "Curse does not apply to enemies above level {{(0—39)}}"
+      },
+      {
+       "c": "mod",
+       "t": "Curse radius is {{(2—3.1)}} metres"
+      },
+      {
+       "c": "mod",
+       "t": "Curse inflicts -{{(382—19210)}} to Total Armour"
+      },
+      {
+       "c": "mod",
+       "t": "Curse duration is {{(6.4—7.4)}} seconds"
+      },
+      {
+       "c": "qhead",
+       "t": "Additional Effects From Quality:"
+      },
+      {
+       "c": "quality",
+       "t": "{{(0—10)}}% increased Curse Magnitudes"
+      },
+      {
+       "c": "quality",
+       "t": "{{(0—50)}}% reduced Mana Cost"
+      }
+     ]
+    }
+   }
+  },
   "Werewolf_Form": {
    "name": "Werewolf Form",
    "slug": "Werewolf_Form",
@@ -7196,6 +8047,30 @@
       {
        "c": "desc",
        "t": "While in Werewolf form, you drop to all fours after moving for a short time, gaining 30% increased movement speed when not Sprinting."
+      }
+     ]
+    }
+   }
+  },
+  "Whispers_of_Doom": {
+   "name": "Whispers of Doom",
+   "slug": "Whispers_of_Doom",
+   "url": "https://poe2db.tw/us/Whispers_of_Doom",
+   "kind": "mechanic",
+   "icon": null,
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T05:10:32.324Z",
+     "type": "Mechanic",
+     "lines": [
+      {
+       "c": "desc",
+       "t": "You can apply an additional Curse"
+      },
+      {
+       "c": "desc",
+       "t": "Double Activation Delay of Curses"
       }
      ]
     }
@@ -7366,6 +8241,177 @@
       {
        "c": "quality",
        "t": "Ancient Blooms have {{(0—15)}}% increased effect"
+      }
+     ]
+    }
+   }
+  },
+  "Windscream": {
+   "name": "Windscream",
+   "slug": "Windscream",
+   "url": "https://poe2db.tw/us/Windscream",
+   "kind": "unique",
+   "icon": "/codex-icons/Windscream.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T05:10:23.113Z",
+     "type": "Feathered Sandals",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Boots"
+      },
+      {
+       "c": "prop",
+       "t": "Quality: +20%"
+      },
+      {
+       "c": "prop",
+       "t": "Energy Shield: (73-98)"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level 33, 45 Int"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "{{(10—20)}}% increased Movement Speed"
+      },
+      {
+       "c": "mod",
+       "t": "{{(50—100)}}% increased Energy Shield"
+      },
+      {
+       "c": "mod",
+       "t": "{{+(10—20)}} to Intelligence"
+      },
+      {
+       "c": "mod",
+       "t": "Curse Skills have {{(10—20)}}% increased Cast Speed"
+      },
+      {
+       "c": "mod",
+       "t": "Curses have no Activation Delay"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "flavour",
+       "t": "The mocking wind, a shielding spell,"
+      },
+      {
+       "c": "flavour",
+       "t": "The haunting screams, a maddening hell"
+      }
+     ]
+    }
+   }
+  },
+  "Wing_Blast": {
+   "name": "Wing Blast",
+   "slug": "Wing_Blast",
+   "url": "https://poe2db.tw/us/Wing_Blast",
+   "kind": "skill",
+   "icon": "/codex-icons/Wing_Blast.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T05:35:57.024Z",
+     "type": "Attack",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Shapeshift, Wyvern, AoE, Melee, Wind"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 3"
+      },
+      {
+       "c": "prop",
+       "t": "Level: (3—20)"
+      },
+      {
+       "c": "prop",
+       "t": "Cost: (10—55) Mana"
+      },
+      {
+       "c": "prop",
+       "t": "Attack Damage: (103—265)% of base"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level (6—90), (9—86) Str, (9—86) Int"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Talismans"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Shapeshift into a Wyvern and launch yourself backwards with a powerful wingbeat that Knocks Back enemies. Enemies Primed for Heavy Stun will be stunned, release a shockwave, and have a chance to grant you a Power Charge. This skill can be used while using other skills to interrupt them."
+      },
+      {
+       "c": "mod",
+       "t": "{{+0.3}} seconds to Total Attack Time"
+      },
+      {
+       "c": "mod",
+       "t": "Cannot cause Stun buildup"
+      },
+      {
+       "c": "mod",
+       "t": "Knocks Back Enemies"
+      },
+      {
+       "c": "mod",
+       "t": "Blast length is {{6}} metres"
+      },
+      {
+       "c": "mod",
+       "t": "{{15}}% Surpassing chance to grant a Power Charge on"
+      },
+      {
+       "c": "mod",
+       "t": "Heavy Stun, modified by Monster Power"
+      },
+      {
+       "c": "qhead",
+       "t": "Additional Effects From Quality:"
+      },
+      {
+       "c": "quality",
+       "t": "{{+(0—5)}}% Surpassing chance to grant a Power Charge on"
+      },
+      {
+       "c": "quality",
+       "t": "Deals {{(0—20)}}% more Physical damage"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Shockwave radius is {{2}} metres"
+      },
+      {
+       "c": "mod",
+       "t": "{{50}}% more damage with Hits for Shockwaves originating"
+      },
+      {
+       "c": "mod",
+       "t": "from a Unique enemy"
       }
      ]
     }

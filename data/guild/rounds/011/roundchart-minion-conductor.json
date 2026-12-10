@@ -1,0 +1,518 @@
+{
+ "nodes": [
+  {
+   "id": "talisman",
+   "label": "Talisman",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Rare talisman with flat Physical and Attack Speed; floor assumes 150 average",
+   "detail": [
+    "Flame Breath requires a Talisman",
+    "Floor: 150 average hit, 1.2 base APS (memory-rank)"
+   ]
+  },
+  {
+   "id": "flame-breath",
+   "label": "Flame Breath",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Heartbeat channel: 6 s cooldown starts on channel, −30% move, Ignites Compound",
+   "detail": [
+    "Cooldown 6 s in 1.0 (line 957, previously 10 s)",
+    "Cooldown starts when channelling begins (0.4.0c)",
+    "100% Physical converted to Fire; 60% less Ignite Magnitude",
+    "3 s minimum channel"
+   ],
+   "supports": [
+    "Xoph's Pyre",
+    "Momentum",
+    "Ambrosia II",
+    "Vorana's Siege",
+    "Burgeon II"
+   ]
+  },
+  {
+   "id": "khatals",
+   "label": "Khatal's Rejuvenation",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "8 Remnant stacks give 40% cooldown recovery, so the cycle is 4.3 s",
+   "detail": [
+    "5% cooldown recovery per Remnant, 8 stacks",
+    "max(6 ÷ 1.4, 4.0) = 4.3 s breath cycle",
+    "Remnant rate on a lone boss not measured; if the stacks drop, floor falls to 3,530"
+   ]
+  },
+  {
+   "id": "into-the-breach",
+   "label": "Into the Breach",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Remnant income for Khatal's stacks; reserves Spirit",
+   "detail": [
+    "Path: Into the Breach, Choice of Power, Purple Flames of Chayula, Abundant Remnants",
+    "Abundant Remnants kept over Chayula's Gift by default"
+   ]
+  },
+  {
+   "id": "ignite",
+   "label": "Ignite",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Compounded breath Ignite: ×1.32 on hit DPS in the floor",
+   "detail": [
+    "0.2/s × 4 s × 0.4 = 0.32 of each hit",
+    "4 s Ignite duration is memory-rank",
+    "Also consumed by Elemental Discharge, so the floor counts part of it twice"
+   ]
+  },
+  {
+   "id": "explosive-transmutation",
+   "label": "Explosive Transmutation",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Player's group; Elemental Discharge consumes the breath Ignite",
+   "detail": [
+    "Elemental Discharge supports Spells that Hit, so it cannot go on the wall"
+   ],
+   "supports": [
+    "Elemental Discharge",
+    "Lightning Attunement",
+    "Living Lightning II",
+    "Ailith's Chimes",
+    "Culmination II"
+   ]
+  },
+  {
+   "id": "blasphemy",
+   "label": "Blasphemy",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Player's Repulsion group, unchanged",
+   "detail": [
+    "Breath ticks pop Repulsion"
+   ],
+   "supports": [
+    "Repulsion",
+    "Focused Curse",
+    "Stun II",
+    "Efficiency II",
+    "Magnified Area II"
+   ]
+  },
+  {
+   "id": "fireflower",
+   "label": "Fireflower",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "+1–4 Fire skill levels and +10–15 Spirit; 100 Fire self-hit per Ignite",
+   "detail": [
+    "Back in the amulet slot over Igniferis (L29)",
+    "Fire levels lift Flame Wall and Raging Spirits",
+    "Its Spirit is already spent on the player's reservations"
+   ]
+  },
+  {
+   "id": "flame-wall",
+   "label": "Flame Wall",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Button 2: one cast every other breath end; 1.0 s cast at −70%",
+   "detail": [
+    "59.6 Fire DPS, 6.4 s duration: about +41 DPS",
+    "Costs about 0.71 s of breath per 9.3 s, about 360 DPS",
+    "Casting from Wyvern form not tested"
+   ],
+   "supports": []
+  },
+  {
+   "id": "wyvern-shift",
+   "label": "Wyvern form shift",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: cost of a spell cast out of Wyvern form is not on the timeline",
+   "detail": [
+    "Re-entering may cost a start animation of 400% of attack time",
+    "Day-one test 1"
+   ]
+  },
+  {
+   "id": "raging-spirits",
+   "label": "Raging Spirits",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "30 Spirit; up to 2 skulls per Fire Spell you use yourself, 5 s each",
+   "detail": [
+    "'A Spirit per 1.5 metres of radius': a wall has length, maybe 1 skull or none",
+    "No damage values on the page: zero in the floor",
+    "Pass mark: time to kill at least 8% faster or drop it"
+   ],
+   "supports": []
+  },
+  {
+   "id": "spirit-budget",
+   "label": "Spirit",
+   "type": "resource",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: 30 new Spirit; Fireflower's share is already spent",
+   "detail": [
+    "Against the Darkness gives +6–8 per notable in radius",
+    "Tree must cover the rest"
+   ]
+  },
+  {
+   "id": "against-the-darkness",
+   "label": "Against the Darkness",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Jewel: notables in radius give +6–8 Spirit each",
+   "detail": [
+    "Two notables: 12–16 Spirit"
+   ]
+  },
+  {
+   "id": "breath-dps",
+   "label": "Breath floor",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "About 4,500 DPS floor: 4,457 breath + 41 wall",
+   "detail": [
+    "Without the wall: 4,820",
+    "At 160 average: 4,790; at 180: 5,390",
+    "'+150% increased' assumed inside the floor"
+   ]
+  },
+  {
+   "id": "skull-payoff",
+   "label": "Skull pass mark",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Skulls must earn about 360 DPS: 8% faster kill or drop both",
+   "detail": [
+    "1.08 skulls on the boss on average; 0.54 if one skull per wall"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Life and Armour",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "About 4,800 Life, 1,500 Armour; slams over 5,300 must be rolled",
+   "detail": [
+    "Elemental res stated as 75% all",
+    "The Brass Dome is −10 to −5% max res in 1.0 (line 496)",
+    "Thawing Charm for Freeze; Life Flask from Ancient Blooms"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "talisman",
+   "to": "flame-breath",
+   "kind": "requires",
+   "label": "breath needs talisman"
+  },
+  {
+   "from": "into-the-breach",
+   "to": "khatals",
+   "kind": "sustains",
+   "label": "Remnants hold stacks"
+  },
+  {
+   "from": "khatals",
+   "to": "flame-breath",
+   "kind": "scales",
+   "label": "4.3 s cycle"
+  },
+  {
+   "from": "flame-breath",
+   "to": "ignite",
+   "kind": "enables",
+   "label": "compounding Ignite"
+  },
+  {
+   "from": "flame-breath",
+   "to": "blasphemy",
+   "kind": "triggers",
+   "label": "pops Repulsion"
+  },
+  {
+   "from": "ignite",
+   "to": "explosive-transmutation",
+   "kind": "enables",
+   "label": "Discharge consumes"
+  },
+  {
+   "from": "ignite",
+   "to": "breath-dps",
+   "kind": "scales",
+   "label": "×1.32"
+  },
+  {
+   "from": "flame-breath",
+   "to": "breath-dps",
+   "kind": "enables",
+   "label": "duty 0.86"
+  },
+  {
+   "from": "fireflower",
+   "to": "flame-wall",
+   "kind": "scales",
+   "label": "+1–4 Fire levels"
+  },
+  {
+   "from": "fireflower",
+   "to": "raging-spirits",
+   "kind": "scales",
+   "label": "+1–4 Fire levels"
+  },
+  {
+   "from": "wyvern-shift",
+   "to": "flame-wall",
+   "kind": "conflicts",
+   "label": "unpriced shift cost"
+  },
+  {
+   "from": "flame-wall",
+   "to": "raging-spirits",
+   "kind": "triggers",
+   "label": "summons skulls"
+  },
+  {
+   "from": "flame-wall",
+   "to": "breath-dps",
+   "kind": "conflicts",
+   "label": "costs 360 DPS"
+  },
+  {
+   "from": "flame-wall",
+   "to": "ignite",
+   "kind": "conflicts",
+   "label": "weak Ignite"
+  },
+  {
+   "from": "against-the-darkness",
+   "to": "spirit-budget",
+   "kind": "sustains",
+   "label": "+12–16 Spirit"
+  },
+  {
+   "from": "spirit-budget",
+   "to": "raging-spirits",
+   "kind": "requires",
+   "label": "30 Spirit"
+  },
+  {
+   "from": "raging-spirits",
+   "to": "skull-payoff",
+   "kind": "enables",
+   "label": "unread damage"
+  }
+ ],
+ "groups": [
+  {
+   "id": "breath-engine",
+   "label": "Breath engine",
+   "note": "",
+   "nodes": [
+    "talisman",
+    "flame-breath",
+    "khatals",
+    "into-the-breach",
+    "ignite",
+    "explosive-transmutation",
+    "blasphemy",
+    "breath-dps"
+   ]
+  },
+  {
+   "id": "skull-module",
+   "label": "Skull picket",
+   "note": "",
+   "nodes": [
+    "flame-wall",
+    "wyvern-shift",
+    "raging-spirits",
+    "fireflower",
+    "skull-payoff"
+   ]
+  },
+  {
+   "id": "spirit",
+   "label": "Spirit budget",
+   "note": "",
+   "nodes": [
+    "spirit-budget",
+    "against-the-darkness"
+   ]
+  },
+  {
+   "id": "defence",
+   "label": "Defences",
+   "note": "",
+   "nodes": [
+    "defences"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Skulls zero, wall costs 360",
+   "detail": "Skull damage is not on the page and a wall has length, not radius, so it may summon one skull or none, against a firm 360 DPS breath cost. Every critic flagged it, led by the Attack Savant, the Pinnacle Bosser and the Juiced Farmer.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Attack Savant",
+    "The Pinnacle Bosser",
+    "The Juiced Farmer",
+    "The Ailment Scholar",
+    "The Trigger Architect",
+    "Fresh Exile"
+   ],
+   "nodes": [
+    "raging-spirits",
+    "skull-payoff",
+    "flame-wall"
+   ]
+  },
+  {
+   "title": "Wyvern shift cost unpriced",
+   "detail": "Casting Flame Wall may end Wyvern form, and re-entering costs a 400% start animation that the timeline leaves out. The Off-Meta Alchemist, the Pinnacle Racer and the Hardcore Survivalist raised it.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Racer",
+    "The Hardcore Survivalist",
+    "The Trigger Architect",
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "wyvern-shift",
+    "flame-wall"
+   ]
+  },
+  {
+   "title": "Ignite counted twice",
+   "detail": "The ×1.32 books the full 4 s Ignite while Elemental Discharge also consumes it several times a second. The Ailment Scholar asks for the share to be split between DoT and the Discharge payload.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar"
+   ],
+   "nodes": [
+    "ignite",
+    "explosive-transmutation",
+    "breath-dps"
+   ]
+  },
+  {
+   "title": "Brass Dome res is wrong",
+   "detail": "The 1.0 roll is −10 to −5% max res (line 496), not −1 to −5%, so '75% all' and the 19,200 Elemental hit are wrong. The Hardcore Survivalist puts it at about 14,000–16,000.",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "defences"
+   ]
+  },
+  {
+   "title": "Spirit counted twice",
+   "detail": "Fireflower's Spirit is already in the player's reservation budget, so it cannot also pay for the skulls. The Resource Alchemist and the Off-Meta Alchemist put the real new Spirit at the jewel plus the tree.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Resource Alchemist",
+    "The Off-Meta Alchemist"
+   ],
+   "nodes": [
+    "spirit-budget",
+    "fireflower",
+    "raging-spirits"
+   ]
+  },
+  {
+   "title": "Khatal's stacks unmeasured",
+   "detail": "The 4.3 s cycle rests on 8 stacks on a lone boss with no Remnant rate, and newcomers could not tell where it comes from. The Crit Engineer, the Pinnacle Bosser and the Returning Casual raised it.",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "The Crit Engineer",
+    "The Pinnacle Bosser",
+    "The Pinnacle Racer",
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "khatals",
+    "into-the-breach"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Premise withdrawn honestly",
+   "detail": "Every critic praised the retraction: the cycle is rebuilt as max(6 ÷ 1.4, 4.0) = 4.3 s from the cooldown-on-start row and line 957. The Trigger Architect and the League-Start Guide Writer called it the round's most honest revision.",
+   "value": "high",
+   "by": [
+    "The Trigger Architect",
+    "The League-Start Guide Writer",
+    "The Hardcore Survivalist",
+    "The Pinnacle Racer"
+   ],
+   "nodes": [
+    "khatals",
+    "flame-breath"
+   ]
+  },
+  {
+   "title": "Priced pass mark",
+   "detail": "The wall's cost is on the same sheet as the floor (about 360 DPS), and the skulls get an 8% time-to-kill test with a drop rule. The Crit Engineer and the Pinnacle Bosser called it the most complete DPS sheet of the round.",
+   "value": "high",
+   "by": [
+    "The Crit Engineer",
+    "The Pinnacle Bosser",
+    "The Off-Meta Alchemist",
+    "The Defence Auditor"
+   ],
+   "nodes": [
+    "breath-dps",
+    "skull-payoff"
+   ]
+  },
+  {
+   "title": "Fireflower back, feeding skulls",
+   "detail": "Fireflower replaces Igniferis, and its +1–4 Fire levels lift both the wall and the skulls. The Off-Meta Alchemist and Fresh Exile liked the reuse.",
+   "value": "medium",
+   "by": [
+    "The Off-Meta Alchemist",
+    "Fresh Exile",
+    "The Returning Casual",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "fireflower",
+    "raging-spirits"
+   ]
+  }
+ ]
+}

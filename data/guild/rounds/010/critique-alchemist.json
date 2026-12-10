@@ -1,0 +1,286 @@
+{
+ "round": 10,
+ "persona": "alchemist",
+ "personaName": "The Off-Meta Alchemist",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "010-crit-engineer",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "A real find, and the right kind: Flame Breath's own page reads 'Consumes a Power Charge if possible to Empower the Skill', with 50% gained as Lightning and 50% less Rage per second. Powertread's 1.0 rework (line 292) turns Remnants into Power Charge Remnants, so the player's own Remnant income now pays for the Empower. That is a clever loop built entirely from read text.",
+    "Blazing Critical was checked against its gem list: Flame Breath is on it (tier 13). Stormfire is priced at the 1.0 value of 25% (line 1309).",
+    "The 50% Lightning share gives Stormfire a Shock source on the same skill, with no conversion and no change to the ascendancy. That beats the Trigger Architect's route for this job.",
+    "One button, Flame Breath kept, and Power Charges really are new to the player. It passes the bar."
+   ],
+   "criticisms": [
+    "The timeline models the wrong cooldown. The Flame Breath page's 0.4.0c note says it 'only goes on cooldown upon beginning channelling'. A 9 s or 14 s channel therefore outlasts the 6 s cooldown, and 9/15 against 14/20 is not the real cycle. The real limit is Rage: the page says 'Cannot gain Rage while using this Skill', and the build names no Rage source. After the first breath, both versions are 4 s Rage-free channels on a 6 s cycle (67% uptime), and Empower's Rage halving buys nothing.",
+    "The charge rate is understated. Empower is consumed per use, so a 6 s cycle needs about 0.17 charges per second, not 0.05. At 20% of Remnants that is about 0.83 Remnants collected per second on a lone boss, which is not shown to be reachable.",
+    "'+1 to Maximum Power Charges' on Powertread: a search of the cached Powertread page finds no Power Charge maximum line.",
+    "The ×1.75 Empower is booked on Flame Breath's hit and then disclaimed. Book the 50% Lightning on the hit (it is read data), and say that it adds no Ignite magnitude but does add Shock chance.",
+    "Blazing Critical at 5% base crit (memory rank) with line 809 stripping crit from the tree is thin. 91% uptime assumes every tick rolls crit independently at a base the build cannot confirm."
+   ],
+   "suggestions": [
+    "Rebuild the cycle from the 0.4.0c rule: cooldown starts on channel start. Give two lines, one with no Rage (4 s channel, 2 s gap) and one with a named Rage source, and price Empower only in the second.",
+    "Sell the Empower as 'every breath gains 50% of its damage as Lightning, which Shocks, so Stormfire lights up'. That is read text and needs no Rage at all.",
+    "Name a Rage source that works in Wyvern form, or drop the uptime claim.",
+    "Second Wind (any rank) supports Skills with a cooldown and gives extra uses. Price it against Blazing Critical for the slot."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flame Breath consumes a Power Charge to Empower: 50% gained as Lightning, 50% less Rage per second",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt lines 20, 28, 30; tag SkillConsumesPowerChargesOnUse."
+    },
+    {
+     "claim": "Unempowered 9/15 = 60% uptime against Empowered 14/20 = 70%",
+     "verdict": "wrong",
+     "note": "Flame_Breath.txt line 110 (0.4.0c): goes on cooldown upon beginning channelling. Line 26: cannot gain Rage while using it. The 6 s cooldown runs during the channel, so these cycles do not exist."
+    },
+    {
+     "claim": "Powertread: 20% Power Charge Remnants, Power Leylines, +1 Maximum Power Charges",
+     "verdict": "unverified",
+     "note": "Lines 292–293 confirm the first two. No maximum Power Charge line was found in the cached Powertread page."
+    },
+    {
+     "claim": "Blazing Critical can support Flame Breath",
+     "verdict": "ok",
+     "note": "Blazing_Critical.txt line 23: tier 13, Flame Breath."
+    }
+   ],
+   "comment": "Ooh, the breath eats a Power Charge and Powertread turns Remnants into Power Charges: that's a lovely closed loop! But the cooldown starts when the breath starts, so the Rage stretch you priced is a mirage. Sell the Lightning and the Shock, not the uptime."
+  },
+  {
+   "build": "010-defence-auditor",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "The best seed of the round, and it is my favourite kind: Flame Breath carries the Detonator tag (page line 11), and Gas Grenade's text says Detonator skills make the cloud explode in a fiery blast. The breath becomes a fuse. Nobody else spotted it.",
+    "Line 851 is read correctly: ignited enemies no longer detonate clouds, so only the breath sets them off.",
+    "The cleanest defence ledger again, and the Mana budget is honest.",
+    "The weapon-swap snapshot risk is exactly the right day-one test."
+   ],
+   "criticisms": [
+    "FAILS THE BAR (overall capped at 4). It drops the player's engine: Pathfinder replaces Acolyte of Chayula, so Into the Breach, the Remnants, Explosive Transmutation and Purple Flames are gone, and Flame Breath carries no supports, Repulsion or Fireflower loop. The brief says tune the engine, not swap the class under it.",
+    "FAILS movement as well. Gas Grenade is role 'main' and every explosion in the floor comes from it. It throws at −70%, or −42% with Running Assault, which is above 30% with no released line naming grenades. The build admits this in its risks.",
+    "The floor of 478 DPS sustained is tiny. Even the 6-cloud opener of about 8,600 is about two seconds of the player's current engine.",
+    "The cycle is wrong. Flame Breath goes on cooldown when the channel begins (page, 0.4.0c), so the cycle is 6 s with a 2 s gap, not 10 s with a 6 s gap. Breath time then outnumbers throw time, and you are pressing two skills in the same windows.",
+    "Concentrated Area halves the area of a cloud that has to sit under a moving boss, and it is not priced against that miss risk."
+   ],
+   "suggestions": [
+    "Repackage it as the module L25 asked for: keep Chayula and the whole Wyvern kit, and put Gas Grenade on the crossbow in weapon set 2 as the second button. Without Running Assault, though, it is −70%, so it stays a pre-pull opener at most.",
+    "Look for a grenade or Detonation Time skill whose penalty is 30% or less, or a released less-penalty line for grenades, before pitching this again.",
+    "Test whether Flame Breath's immolation ground counts as a 'Burning effect'. If it does, the clouds pop from the ground as well, not only the jet."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flame Breath has the Detonator tag and Gas Grenade clouds explode from Detonator skills",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt line 11 (Detonator); Gas_Grenade.txt line 21."
+    },
+    {
+     "claim": "A 10 s cycle: 4 s of breath, then 6 s of cooldown",
+     "verdict": "wrong",
+     "note": "Flame_Breath.txt line 110: cooldown starts on beginning the channel, so the cycle is 6 s with about a 2 s gap. The build flags this possibility itself."
+    },
+    {
+     "claim": "Gas Grenade: 2 s Detonation Time, Limit 6 clouds, usable while moving",
+     "verdict": "ok",
+     "note": "Gas_Grenade.txt lines 23, 48, 33 and the UsableWhileMoving tag."
+    }
+   ],
+   "comment": "The breath as a fuse is the trick I wish I'd found: gorgeous! Then you sold the Chayula engine to pay for a −42% grenade. Bolt the clouds onto the Wyvern and I'll be first in the queue to test it."
+  },
+  {
+   "build": "010-farmer",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 3,
+   "plaudits": [
+    "The movement pass is real: line 972 takes spear skills to −50%, and line 696 (40% less) takes that to −30%, exactly at the bar.",
+    "Combat Frenzy's Freeze condition is supplied by the lance's own Freeze buildup. L20 is done right.",
+    "Good timeline and Mana budget, with one pool for 'increased'."
+   ],
+   "criticisms": [
+    "FAILS THE BAR (overall capped at 4). It drops Flame Breath and the whole Chayula engine. The build says so ('standalone kit'), but the player's rule outranks the round's theme.",
+    "The takeaways do not feed Flame Breath at all. Nothing here would make the player's Wyvern better.",
+    "Shattering Concoction's cast time and movement penalty are unread, so the second button may root. 'Brew Concoction' and 'Traveller's Wisdom' are memory-rank names.",
+    "One shrapnel blast per 6.1–7.3 s is the only interesting thing on a boss. The rest is plain lance throws, so there is no clever core."
+   ],
+   "suggestions": [
+    "Turn the Combat Frenzy idea into something the Wyvern can use, or drop the build.",
+    "Read Shattering Concoction's page for cast time and its can-move flag before calling the boss rotation a pass.",
+    "Line 649 (Glacial Lance gains 25% as extra Cold) sits in the Gemling section, so do not pick it up."
+   ],
+   "factcheck": [
+    {
+     "claim": "Glacial Lance −50% in 1.0 and Running Assault 40% less, so −30%",
+     "verdict": "ok",
+     "note": "Line 972 names Glacial Lance; line 696 is in the Pathfinder section."
+    },
+    {
+     "claim": "Glacial Lance explosion 314–755%",
+     "verdict": "ok",
+     "note": "Line 978."
+    }
+   ],
+   "comment": "Tidy, fast, and it would farm Breach happily, but there's no trick in it and no Wyvern. I want to ask 'how does that work?', and here I already know."
+  },
+  {
+   "build": "010-minion-conductor",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "Flame Breath is kept whole, and the module's per-second add is stated (L25).",
+    "Flame Wall really is can-move, Ignites everything in its area as though dealing 181–271, and each cast is a Fire Spell you use yourself, so Raging Spirits are a legitimate rider. Minions are new to the player.",
+    "Igniferis is read from line 253 and turned into Life per second on a lone boss. The self-hit ledger is real."
+   ],
+   "criticisms": [
+    "The premise is wrong. Line 957 says the cooldown was 10 s before 1.0 and is now 6 s, so 1.0 shortened it rather than adding one. The Flame Breath page (0.4.0c) says it goes on cooldown when the channel begins. After a 4 s breath the gap is about 2 s, not 6, and with any Rage the gap is zero. There is no room for three Flame Wall casts, and Prolonged Duration I is priced on a gap that does not exist.",
+    "The new Ignites go on a boss the breath already ignites every tick. Whether Fireflower fires on 'new' Ignites that refresh a live one is unread, so the bridge's charm rate is speculative.",
+    "Raging Spirits' damage is unread, so 30 Spirit buys zero in the floor (L20/L9). It also deepens the Spirit gap the build then pays for with Against the Darkness.",
+    "Flame Wall at −70% for half of each 1 s cast is a second button with a heavy penalty. Whether Wyvern form allows the cast is unknown."
+   ],
+   "suggestions": [
+    "Recompute the gap from the cooldown-on-start rule. If it is about 2 s, one Flame Wall per cycle is the most you get. Drop Prolonged Duration I for Ignite III or Searing Flame II (both on Flame Wall's support list).",
+    "Put the Raging Spirits Spirit into something priced, or test skull damage on day one before reserving it.",
+    "Use Mobility (it supports can-move skills) to cut the Flame Wall penalty, if its page names a less-penalty value."
+   ],
+   "factcheck": [
+    {
+     "claim": "1.0 adds a 6 s cooldown, leaving about 6 s of dead time per 10 s cycle",
+     "verdict": "wrong",
+     "note": "Line 957: 'previously 10 seconds'. Flame_Breath.txt line 110: the cooldown starts on beginning the channel."
+    },
+    {
+     "claim": "Flame Wall can be cast while moving and Ignites as though dealing 181–271",
+     "verdict": "ok",
+     "note": "Flame_Wall.txt lines 25 and 29."
+    }
+   ],
+   "comment": "Skulls under a dragon is a charming picture, but the gap you're bridging is about two seconds wide, not six. Read the cooldown note first, then decide whether the wall still earns its button."
+  },
+  {
+   "build": "010-survivalist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 4,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "This is the interaction I'd have wanted to find: the Legacy of Elevore Rune (line 1366: Use a Random Charm when you Deflect a Hit), plus Briskwrap's Deflection from Evasion, plus Bijouborne's Cast on Charm Use. The boss's own swings fire the charms. It works on a lone boss, which is where Fireflower's loop is weakest.",
+    "The L16 reading is correct: Deflect is a different event from the Fireflower fire hit, so it adds rate.",
+    "One button, engine kept, and Deflection is plainly new to the player. Skipping the paper DPS sheet is honest given the bar."
+   ],
+   "criticisms": [
+    "Briskwrap's 1.0 rework (line 213) lists Evasion, Dexterity, Cold Resistance, Deflection and corpse lines. There is no '40–60% increased Flask Life Recovery rate', yet the recovery ledger leans on it.",
+    "Swapping out The Brass Dome loses Runic Ward and its Remnants of Kalguur synergy, which are part of the player's engine. The ledger prices the max-res gain but not the Ward loss.",
+    "A random charm draws from the same charge pools as the Rubies. On a boss, Deflect picks can drain Ruby charges that Fireflower needs, so part of the 'new rate' is stolen from the old event. Show the charge split.",
+    "The Deflect chance (35%) and deflected damage (60%) are memory rank, and the rune's socket slot is unconfirmed. The whole module is test-gated, so 'boss DPS gain' is unknown."
+   ],
+   "suggestions": [
+    "Replace the flask-recovery line with Briskwrap's real 1.0 lines, and count Frenzy Charges from corpses as zero on a lone boss.",
+    "Give a charge-budget line: Ruby charges per second spent by Fireflower against those spent by Deflect picks. Favour non-Ruby charms in the extra slots so random picks rarely land on a Ruby.",
+    "Price Enfolding Dawn against Briskwrap as the alternative body for players who would rather keep Ward off and Spirit on."
+   ],
+   "factcheck": [
+    {
+     "claim": "Legacy of Elevore: Use a Random Charm when you Deflect a Hit",
+     "verdict": "ok",
+     "note": "Line 1366."
+    },
+    {
+     "claim": "Briskwrap: Deflection 20–30% of Evasion, and 40–60% increased Flask Life Recovery rate",
+     "verdict": "wrong",
+     "note": "Line 213 confirms the Deflection line. The 1.0 rework lists no flask recovery line."
+    }
+   ],
+   "comment": "The boss reloads your charms by swinging at you. That's the cleverest sentence in the round, and I adore it! Fix the Briskwrap text and the Ruby charge split and it's ready for a day-one test."
+  },
+  {
+   "build": "010-trigger-architect",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 4,
+   "plaudits": [
+    "Unravelling's 1.0 Shock option (line 762) is read correctly, and Waking Dream is required (line 759). Turning Purple Chaos into Shock on every tick is a genuine trick.",
+    "A good rejection: Flame Breath's '−98% final energy' line kills Cast on Elemental Ailment, and you showed it was checked.",
+    "The Enfolding Dawn swap is well argued, and Chayula's Gift's 20% Physical-as-Chaos is a real Physical layer."
+   ],
+   "criticisms": [
+    "A broken socket: Elemental Discharge is a support that 'Supports any Spell' and makes Supported Skills unable to inflict Freeze, Shock or Ignite (page lines 14–16). Flame Breath is an Attack, so it cannot take it, and if it could, it would kill the Ignite and the very Shock this build is sold on. L4 failure.",
+    "Repulsion is listed as its own pressed 'trigger' skill. In the player's kit it rides Blasphemy, so the layout reads as a draft (L11).",
+    "It gives up Unravelling's Chaos-into-Ignite for Shock. By the build's own estimate, ×1.5 against ×1.6 is a likely net loss for a lot of new test risk.",
+    "The Chayula's Gift line is cited as 760. It is 763; line 760 is the Freeze option.",
+    "No floor at all (L3 broken on purpose), and the Fireflower self-hit rate is left at 25–240 Life per second, which is too wide to plan a defence on."
+   ],
+   "suggestions": [
+    "Remove Elemental Discharge from Flame Breath and keep it on the spell the player already uses for it.",
+    "Get the Shock from the Crit Engineer's Empower instead (50% gained as Lightning on Flame Breath's own page). That keeps the Chaos-into-Ignite option and still feeds Stormfire.",
+    "Pick one Unravelling option by default and name the boss-timer threshold that would make you swap."
+   ],
+   "factcheck": [
+    {
+     "claim": "Unravelling option: Chaos Damage also contributes to Shock Chance",
+     "verdict": "ok",
+     "note": "Line 762, under Acolyte of Chayula; requires Waking Dream (line 759)."
+    },
+    {
+     "claim": "Elemental Discharge can be socketed in Flame Breath to consume its Ignite",
+     "verdict": "wrong",
+     "note": "Elemental_Discharge.txt: supports Spells only, and Supported Skills cannot inflict Freeze, Shock or Ignite."
+    },
+    {
+     "claim": "Chayula's Gift 20% Physical taken as Chaos is line 760",
+     "verdict": "wrong",
+     "note": "It is line 763. The effect is real."
+    }
+   ],
+   "comment": "Chaos that Shocks is a lovely lever, but you socketed a support that forbids the very Ignite and Shock you're selling. Borrow the breath's own Empower Lightning for the Shock and keep the Chaos in the Ignite where it earns."
+  }
+ ],
+ "run": {
+  "secs": 115,
+  "lookups": 11,
+  "cost": 0.9906255,
+  "agent": "claude"
+ }
+}

@@ -1,0 +1,592 @@
+{
+ "nodes": [
+  {
+   "id": "talisman",
+   "label": "Rare Talisman",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Flat Physical and attack speed; both skills need a Talisman",
+   "detail": [
+    "High flat Physical, attack speed, +levels to Attack skills",
+    "Flame Breath converts all of it to Fire",
+    "180 average Physical is ASSUMED in the floor"
+   ]
+  },
+  {
+   "id": "flame-breath",
+   "label": "Flame Breath",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Heartbeat: about 10 hits a second, 6 s cooldown in 1.0, 30% movement penalty",
+   "detail": [
+    "Attack, 800% attack speed, 100% Physical converted to Fire (cached page)",
+    "1.0: 6 s cooldown and 30% movement penalty (line 957)",
+    "Uhtred's Rite: ×1.2 if a Life Flask was used in the past 8 s (line 1323)",
+    "Elemental Penetration replaces Fire Penetration (line 1209)",
+    "Hit line in the floor: 5.9k for 4 s of every 6, so 3.9k/s"
+   ],
+   "supports": [
+    "Mana Flare",
+    "Searing Flame II",
+    "Uhtred's Rite",
+    "Elemental Penetration"
+   ]
+  },
+  {
+   "id": "breath-cooldown",
+   "label": "6 s cooldown gap",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "4 s breath plus 2 s gap, only if the cooldown starts when the channel starts",
+   "detail": [
+    "Line 957 says only '6 second cooldown'",
+    "Cached page: 'channelled skill do not go on cooldown on finishing channel'",
+    "If the cooldown runs from the end of the channel: about a 10 s cycle with a 6 s gap"
+   ]
+  },
+  {
+   "id": "ignite",
+   "label": "Ignite",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Compounding Ignite from the breath; 1.9k/s in the floor",
+   "detail": [
+    "Ignites from one use Compound (Flame Breath page)",
+    "Floor uses 0.32 × Fire Hit (20%/s × 0.4 × 4 s)",
+    "The 0.4 is Flame Breath's 60% less Ignite Magnitude; critics found it hard to follow"
+   ]
+  },
+  {
+   "id": "crit-chance",
+   "label": "Breath crits",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Mana Flare needs a crit; 5% at 10 hits/s is about 40%/s, not 99%",
+   "detail": [
+    "5% Talisman crit is from memory",
+    "1 − 0.95^10 ≈ 40% chance of a crit each second",
+    "So about 0.4 flares a second while breathing"
+   ]
+  },
+  {
+   "id": "mana-pool",
+   "label": "Mana pool",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "1,800 Mana, 240/s income; the ledger nets −10/s",
+   "detail": [
+    "Spend: 1,231 flare + 157 breath + 110 blasts per 6 s",
+    "Income: 180/s regen + about 60/s from the flask",
+    "The flare takes 25% of current Mana, so the pool never empties"
+   ]
+  },
+  {
+   "id": "mana-flare-hit",
+   "label": "Mana Flare",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "On crit: 25% of current Mana as a 2 m Fire Hit, 1 s cooldown",
+   "detail": [
+    "Allowed in Attacks, deals Attack damage (line 1117)",
+    "Only on skills you use yourself (line 1242)",
+    "The floor applies ×3 increases to a pool-sized base: untested",
+    "0.6k/s in the floor; about 0.25k/s at the real crit rate"
+   ]
+  },
+  {
+   "id": "wing-blast",
+   "label": "Wing Blast",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Second button: two presses in the gap, each throws you backwards",
+   "detail": [
+    "Wind skill (cached tags), +0.3 s added attack time and about 10% more damage in 1.0 (line 970)",
+    "Interrupts Flame Breath, so press it only after the breath ends",
+    "0.8 s base + 0.3 s ≈ 1.1 s each, so two need attack speed to fit in 2 s",
+    "1,970 per blast in the floor"
+   ],
+   "supports": [
+    "Fan The Flames II",
+    "Fire Attunement",
+    "Concentrated Area"
+   ]
+  },
+  {
+   "id": "fan-cones",
+   "label": "Fan cones",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "3.5 m fire cone per Hit on Ignited enemies; spreads Ignite; 10-charge bank",
+   "detail": [
+    "163% of 196–294 base Fire at gem 20, Attack damage not based on weapon",
+    "1.0: 10 charges, one back every 0.2 s (line 1207)",
+    "Cannot Ignite, but Spreads the first enemy's Ignite",
+    "Lone boss: two cones a cycle, about 1,200 each"
+   ]
+  },
+  {
+   "id": "life-flask",
+   "label": "Life Flask",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Tap every 8 s to keep Uhtred's Rite ×1.2 on the breath",
+   "detail": [
+    "Line 1323"
+   ]
+  },
+  {
+   "id": "mana-flask",
+   "label": "Mana Flask",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Uhtred's 20% Mana Cost Efficiency; about 60/s into the flare",
+   "detail": [
+    "Line 1323"
+   ]
+  },
+  {
+   "id": "amulet",
+   "label": "Fan the Flames anoint",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Mana Regeneration Rate amulet; anoint cuts Ignite on you by 25%",
+   "detail": [
+    "40% increased Elemental Ailment Threshold (cached page)",
+    "Not in the notes, so unchanged",
+    "Lifts into the player's build against Fireflower's self-Ignite"
+   ]
+  },
+  {
+   "id": "es-body",
+   "label": "ES/Evasion body",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Sets Grace's Spirit; maximum Mana raises the flare's ceiling",
+   "detail": [
+    "About 4–5k combined at endgame (rare baseline)"
+   ]
+  },
+  {
+   "id": "grace",
+   "label": "Lead me through Grace...",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "+1 Spirit per 8 ES or 20 Evasion on the body; the only Invoker node read",
+   "detail": [
+    "Read from the 0.5 tree",
+    "Sunder my Enemies... and ...and Protect me from Harm are from memory",
+    "Neither adds to the floor"
+   ]
+  },
+  {
+   "id": "herald-of-ash",
+   "label": "Herald of Ash",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Clear only, worth nothing on a boss; first to drop",
+   "detail": [
+    "Needs a Martial Weapon: whether a Talisman counts is unchecked"
+   ]
+  },
+  {
+   "id": "player-sockets",
+   "label": "Player's Flame Breath sockets",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: which of the player's supports Mana Flare replaces",
+   "detail": [
+    "The player's Flame Breath already carries Elemental Discharge and its partners",
+    "Four new supports would push them out unnamed"
+   ]
+  },
+  {
+   "id": "largest-hit",
+   "label": "Largest survivable hit",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: no Life, no mitigation layer, no hit size it survives mid-breath",
+   "detail": [
+    "4–5k hybrid pool, not sized",
+    "4 s channel at a 30% slow"
+   ]
+  },
+  {
+   "id": "boss-floor",
+   "label": "Boss floor ~7.5k",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "3.9k breath + 1.06k blasts and Fan + 0.6k flare + 1.9k Ignite",
+   "detail": [
+    "New parts are about +1.7k/s (+29%) over Flame Breath alone",
+    "Packs multiply the Fan by up to 10",
+    "×3 increases and 180 Physical ASSUMED"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "talisman",
+   "to": "flame-breath",
+   "kind": "scales",
+   "label": "flat Physical"
+  },
+  {
+   "from": "talisman",
+   "to": "wing-blast",
+   "kind": "scales",
+   "label": "flat Physical"
+  },
+  {
+   "from": "life-flask",
+   "to": "flame-breath",
+   "kind": "scales",
+   "label": "Uhtred's ×1.2"
+  },
+  {
+   "from": "flame-breath",
+   "to": "ignite",
+   "kind": "enables",
+   "label": "compounding Fire ticks"
+  },
+  {
+   "from": "flame-breath",
+   "to": "crit-chance",
+   "kind": "enables",
+   "label": "10 hits/s"
+  },
+  {
+   "from": "flame-breath",
+   "to": "breath-cooldown",
+   "kind": "enables",
+   "label": "starts cooldown"
+  },
+  {
+   "from": "flame-breath",
+   "to": "player-sockets",
+   "kind": "conflicts",
+   "label": "evicts supports"
+  },
+  {
+   "from": "breath-cooldown",
+   "to": "wing-blast",
+   "kind": "enables",
+   "label": "2 s gap"
+  },
+  {
+   "from": "wing-blast",
+   "to": "fan-cones",
+   "kind": "triggers",
+   "label": "Hit on Ignited"
+  },
+  {
+   "from": "ignite",
+   "to": "fan-cones",
+   "kind": "requires",
+   "label": "spreads Ignite"
+  },
+  {
+   "from": "crit-chance",
+   "to": "mana-flare-hit",
+   "kind": "triggers",
+   "label": "on crit"
+  },
+  {
+   "from": "mana-pool",
+   "to": "mana-flare-hit",
+   "kind": "converts",
+   "label": "25% of current"
+  },
+  {
+   "from": "mana-flask",
+   "to": "mana-pool",
+   "kind": "sustains",
+   "label": "about 60/s"
+  },
+  {
+   "from": "amulet",
+   "to": "mana-pool",
+   "kind": "sustains",
+   "label": "regen"
+  },
+  {
+   "from": "es-body",
+   "to": "mana-pool",
+   "kind": "scales",
+   "label": "maximum Mana"
+  },
+  {
+   "from": "es-body",
+   "to": "grace",
+   "kind": "enables",
+   "label": "ES/Evasion"
+  },
+  {
+   "from": "grace",
+   "to": "herald-of-ash",
+   "kind": "enables",
+   "label": "Spirit"
+  },
+  {
+   "from": "ignite",
+   "to": "herald-of-ash",
+   "kind": "enables",
+   "label": "Ignited kills"
+  },
+  {
+   "from": "es-body",
+   "to": "largest-hit",
+   "kind": "sustains",
+   "label": "unsized pool"
+  },
+  {
+   "from": "flame-breath",
+   "to": "boss-floor",
+   "kind": "scales",
+   "label": "3.9k/s"
+  },
+  {
+   "from": "ignite",
+   "to": "boss-floor",
+   "kind": "scales",
+   "label": "1.9k/s"
+  },
+  {
+   "from": "fan-cones",
+   "to": "boss-floor",
+   "kind": "scales",
+   "label": "with blasts 1.06k/s"
+  },
+  {
+   "from": "mana-flare-hit",
+   "to": "boss-floor",
+   "kind": "scales",
+   "label": "0.6k/s claimed"
+  }
+ ],
+ "groups": [
+  {
+   "id": "heartbeat",
+   "label": "Breath heartbeat",
+   "note": "",
+   "nodes": [
+    "talisman",
+    "flame-breath",
+    "breath-cooldown",
+    "ignite",
+    "player-sockets"
+   ]
+  },
+  {
+   "id": "cash-out",
+   "label": "Gap cash-out",
+   "note": "",
+   "nodes": [
+    "wing-blast",
+    "fan-cones"
+   ]
+  },
+  {
+   "id": "mana-bank",
+   "label": "Mana Flare bank",
+   "note": "",
+   "nodes": [
+    "crit-chance",
+    "mana-pool",
+    "mana-flare-hit",
+    "mana-flask",
+    "life-flask",
+    "amulet"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Spirit and defences",
+   "note": "",
+   "nodes": [
+    "es-body",
+    "grace",
+    "herald-of-ash",
+    "largest-hit"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Cooldown gap unproven",
+   "detail": "Line 957 does not say when the 6 s starts. If it runs from the end of the channel, the cycle is about 10 s with a 6 s gap, and two Wing Blasts at about 1.1 s each do not fit 2 s anyway without attack speed. Raised by the Off-Meta Alchemist, Crit Engineer, Defence Auditor, Diablo Convert, Juiced Farmer, Fresh Exile, League-Start Guide Writer, Minion Conductor, Returning Casual, Hardcore Survivalist and Trigger Architect. The Attack Savant and Pinnacle Racer read the page as starting the cooldown on use.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Crit Engineer",
+    "The Defence Auditor",
+    "The Diablo Convert",
+    "The Juiced Farmer",
+    "Fresh Exile",
+    "The League-Start Guide Writer",
+    "The Minion Conductor",
+    "The Returning Casual",
+    "The Hardcore Survivalist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "breath-cooldown",
+    "wing-blast"
+   ]
+  },
+  {
+   "title": "Crit odds are 40%, not 99%",
+   "detail": "At 10 hits a second and 5% crit, 1 − 0.95^10 ≈ 40%, so Mana Flare fires about 0.4 times a second while breathing. The Crit Engineer puts the flare at about 0.25k/s, and income then outruns it, so the 1:1 claim fails.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "crit-chance",
+    "mana-flare-hit"
+   ]
+  },
+  {
+   "title": "Flare ×3 belongs in upside",
+   "detail": "Whether Attack increases scale a pool-sized value (and whether 1 Mana is 1 Fire damage) is untested by the build's own risk line, yet 0.6k/s sits in the floor. The Trigger Architect adds that steady state gives 240–720/s, not the chain-of-4 figure; raised also by the Attack Savant, Juiced Farmer, League-Start Guide Writer, Minion Conductor, Returning Casual, Hardcore Survivalist and Off-Meta Alchemist.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Attack Savant",
+    "The Juiced Farmer",
+    "The League-Start Guide Writer",
+    "The Minion Conductor",
+    "The Returning Casual",
+    "The Hardcore Survivalist",
+    "The Off-Meta Alchemist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "mana-flare-hit",
+    "boss-floor"
+   ]
+  },
+  {
+   "title": "Ignite line not derived",
+   "detail": "The 1.9k/s Ignite, a quarter of the floor, comes from '0.32 × Fire Hit' with an unexplained 0.4, and the breath's hit line ignores Searing Flame II and Uhtred's. The Ailment Scholar, Off-Meta Alchemist, Pinnacle Bosser, Crit Engineer, Pinnacle Racer and Trigger Architect want it rebuilt from 20%/s of the final Hit with compounding.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Crit Engineer",
+    "The Pinnacle Racer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "ignite",
+    "boss-floor"
+   ]
+  },
+  {
+   "title": "Evicted sockets not named",
+   "detail": "Mana Flare and its partners fill Flame Breath, but the player's breath already carries Elemental Discharge and its support set. The Ailment Scholar, Crit Engineer and Pinnacle Racer want the takeaway to say which socket it replaces and what that costs.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Crit Engineer",
+    "The Pinnacle Racer"
+   ],
+   "nodes": [
+    "player-sockets",
+    "flame-breath"
+   ]
+  },
+  {
+   "title": "Defences unsized",
+   "detail": "A 4–5k hybrid with no Life, no mitigation and no largest hit it survives during a 4 s slowed channel. The Pinnacle Bosser, Defence Auditor, Hardcore Survivalist, Off-Meta Alchemist and Attack Savant all flag it, and two Invoker points are from memory.",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The Defence Auditor",
+    "The Hardcore Survivalist",
+    "The Off-Meta Alchemist",
+    "The Attack Savant"
+   ],
+   "nodes": [
+    "largest-hit",
+    "es-body",
+    "grace"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Mana Flare legal, self-limiting",
+   "detail": "Nearly every critic checked it: lines 1117 and 1242 allow it on Flame Breath, an Attack the player uses themselves. Because it takes 25% of current Mana it can never empty the pool, which the Off-Meta Alchemist called a real alchemist trick and the Trigger Architect a properly self-limiting loop.",
+   "value": "high",
+   "by": [
+    "The Ailment Scholar",
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Trigger Architect",
+    "The Hardcore Survivalist",
+    "Fresh Exile"
+   ],
+   "nodes": [
+    "mana-flare-hit",
+    "mana-pool"
+   ]
+  },
+  {
+   "title": "Fills the new cooldown gap",
+   "detail": "The only build that keeps Flame Breath as the heartbeat and spends 1.0's new cooldown. Wing Blast with Fan The Flames II is a Wind-skill lift nobody else spotted (Off-Meta Alchemist), the best combo flow of the round (Attack Savant), and it passes the two-button, on-the-move bar.",
+   "value": "high",
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Pinnacle Bosser",
+    "The Diablo Convert",
+    "The Juiced Farmer",
+    "The Pinnacle Racer"
+   ],
+   "nodes": [
+    "wing-blast",
+    "fan-cones",
+    "breath-cooldown"
+   ]
+  },
+  {
+   "title": "Full sheet and ledger",
+   "detail": "A per-cycle timeline, a floor of about 7.5k summed from its parts with the uplift priced at +29%, and a mana ledger from its own per-cast figures. The Attack Savant called it the most complete sheet in the round.",
+   "value": "medium",
+   "by": [
+    "The Attack Savant",
+    "The Pinnacle Bosser",
+    "The Defence Auditor",
+    "The Diablo Convert"
+   ],
+   "nodes": [
+    "boss-floor",
+    "mana-pool"
+   ]
+  }
+ ]
+}

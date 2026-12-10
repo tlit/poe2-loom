@@ -1,0 +1,559 @@
+{
+ "nodes": [
+  {
+   "id": "flame-breath",
+   "label": "Flame Breath",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "The heartbeat: held while walking at −30% movement, Ignites on every tick",
+   "detail": [
+    "800% of base attack speed; Ignites from one use Compound; 60% less Ignite Magnitude (cached page)",
+    "1.0 line 957: 6 s cooldown, 30% movement penalty while used (was 40%)",
+    "Requires Talismans (Flame_Breath.txt)",
+    "Elemental Penetration replaces the removed Fire Penetration II (line 1209)"
+   ],
+   "supports": [
+    "Ignite III",
+    "Eternal Flame II",
+    "Elemental Penetration",
+    "Knockback"
+   ]
+  },
+  {
+   "id": "fireflower",
+   "label": "Fireflower",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Every new Ignite triggers a Fire Hit on you, costing about 30 Life each",
+   "detail": [
+    "Amulet. About 2 self-hits a second, so about −60 Life/s",
+    "With no flask, 4,800 Life lasts about 80 s (L13)"
+   ]
+  },
+  {
+   "id": "ruby-charm",
+   "label": "Ruby Charm",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Used on a Fire Hit: +25% Fire Resistance for 4 s, 20 of 40 charges",
+   "detail": [
+    "Cached poe2db page; not in the 1.0 notes, so unchanged",
+    "Two of the six charm slots",
+    "Carries 25 of the Fire Resistance while Fireflower is firing"
+   ]
+  },
+  {
+   "id": "bijouborne",
+   "label": "Bijouborne",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Cast on Charm Use: every charm used becomes a cast",
+   "detail": [
+    "Belt. Belt implicit +1–2 charm slots (line 1492)",
+    "Up to 6 charm slots in 1.0 (line 549)"
+   ]
+  },
+  {
+   "id": "blasphemy",
+   "label": "Blasphemy",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Repulsion curses that the Ignite ticks pop into Repulsion Waves",
+   "detail": [
+    "The player's own payoff, carried as is",
+    "With Repulsion about 60 Spirit (memory rank); Repulsion is dropped first if Spirit runs short"
+   ],
+   "supports": [
+    "Repulsion"
+   ]
+  },
+  {
+   "id": "ignite-consume",
+   "label": "Elemental Discharge",
+   "type": "support",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing socket: a support (line 1193), not in Flame Breath's four",
+   "detail": [
+    "Listed as a separate skill, but it is a support gem",
+    "Costless in 1.0 (line 839)",
+    "No socket for it, so the Ignite consume has nowhere to go"
+   ]
+  },
+  {
+   "id": "into-the-breach",
+   "label": "Into the Breach",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Remnant income; reserves about 30 Spirit and is shed last",
+   "detail": [
+    "Name from the player's board, not a released 1.0 tree (memory rank)",
+    "Spirit: 60 + 30 = 90 of about 100 base"
+   ]
+  },
+  {
+   "id": "unravelling",
+   "label": "Unravelling",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: folds Purple Chaos into the Ignite but needs Waking Dream (line 759)",
+   "detail": [
+    "The path takes Purple Flames and Choice of Power but neither Waking Dream nor Unravelling",
+    "Choice of Power's ~6 stacks (about +60% extra Chaos) are kept out of the floor (L18)"
+   ]
+  },
+  {
+   "id": "heartbeat",
+   "label": "Ignite heartbeat",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Repulsion Waves, Remnant blasts and Discharges on the move",
+   "detail": [
+    "Engine proven in game: no paper DPS sheet (L3 and L26 broken on purpose)"
+   ]
+  },
+  {
+   "id": "briskwrap",
+   "label": "Briskwrap",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Body: Deflection Rating equal to 20–30% of Evasion Rating",
+   "detail": [
+    "1.0 rework (line 213): 60–100% increased Evasion, Dexterity, +20–30% Cold Resistance, Deflection line, corpse lines",
+    "No Flask Life Recovery rate line on 1.0 copies",
+    "Line 214: 'Existing Items are not affected', so you need a new 1.0 copy",
+    "Evasion about 14,000, so about 3,500 Deflection (memory rank)"
+   ]
+  },
+  {
+   "id": "deflect",
+   "label": "Deflect",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "About 35% of hits deflected, taken at about 60% (both memory rank)",
+   "detail": [
+    "About 0.5 boss hits a second × 35% = about 0.18 Deflects a second",
+    "Honest largest Physical hit is 4,800; the 8,000 'if deflected' is test-gated"
+   ]
+  },
+  {
+   "id": "elevore-rune",
+   "label": "Legacy of Elevore Rune",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "'Use a Random Charm when you Deflect a Hit' (line 1366)",
+   "detail": [
+    "Released 1.0 text",
+    "Socket slot is memory rank; the weapon must be a Talisman, not a Quarterstaff",
+    "Shares the weapon rune socket with Rune of Liberation's +1 charm slot (line 1369)"
+   ]
+  },
+  {
+   "id": "random-charm",
+   "label": "Random charm use",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Each Deflect uses one of six charms: a second event beside Fireflower",
+   "detail": [
+    "Ruby ×2, Thawing, Topaz, Amethyst, Sapphire",
+    "Booked as about 10 Cast on Charm Use fires a minute; nearer 6–7 once Ruby picks are removed",
+    "An empty charm fires nothing"
+   ]
+  },
+  {
+   "id": "charm-charges",
+   "label": "Charm charge pool",
+   "type": "resource",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing charge budget: Deflect picks and Fireflower draw on the same charges",
+   "detail": [
+    "Ruby uses 20 of 40 charges",
+    "Charges, not events or slots, may cap the loop",
+    "No charges-per-second line in the build"
+   ]
+  },
+  {
+   "id": "hollow-mask",
+   "label": "The Hollow Mask",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Helmet that grants Wildwood's Gifts; costs 10% of each resistance",
+   "detail": [
+    "The player's own piece",
+    "−10% each resistance is from memory and not marked as such in the ledger"
+   ]
+  },
+  {
+   "id": "wildwoods-gifts",
+   "label": "Wildwood's Gifts",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Grants Ancient Blooms, which refill the flasks and six charms",
+   "detail": [
+    "Skill granted by The Hollow Mask"
+   ],
+   "supports": []
+  },
+  {
+   "id": "runic-ward-lost",
+   "label": "Runic Ward (lost)",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: Brass Dome's 750–1,000 Ward and its Remnants of Kalguur link",
+   "detail": [
+    "Lost when Briskwrap takes the body slot",
+    "Upside: drops Brass Dome's −5 to −10% to all max Elemental Resistances (line 496)",
+    "Not priced against the module's gain"
+   ]
+  },
+  {
+   "id": "boss-casts",
+   "label": "Boss-fed charm casts",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Boss swings fire Cast on Charm Use, on a lone boss with no packs",
+   "detail": [
+    "About 0.18 charm uses a second at best, memory-rank Deflect",
+    "Damage per extra cast is never priced"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "unravelling",
+   "to": "flame-breath",
+   "kind": "converts",
+   "label": "Chaos into Ignite"
+  },
+  {
+   "from": "flame-breath",
+   "to": "fireflower",
+   "kind": "triggers",
+   "label": "new Ignite"
+  },
+  {
+   "from": "fireflower",
+   "to": "ruby-charm",
+   "kind": "triggers",
+   "label": "Fire self-hit"
+  },
+  {
+   "from": "ruby-charm",
+   "to": "bijouborne",
+   "kind": "triggers",
+   "label": "charm use"
+  },
+  {
+   "from": "flame-breath",
+   "to": "blasphemy",
+   "kind": "triggers",
+   "label": "pops Repulsion"
+  },
+  {
+   "from": "flame-breath",
+   "to": "ignite-consume",
+   "kind": "enables",
+   "label": "Ignite to consume"
+  },
+  {
+   "from": "blasphemy",
+   "to": "heartbeat",
+   "kind": "scales",
+   "label": "Repulsion Waves"
+  },
+  {
+   "from": "ignite-consume",
+   "to": "heartbeat",
+   "kind": "scales",
+   "label": "Discharges"
+  },
+  {
+   "from": "into-the-breach",
+   "to": "heartbeat",
+   "kind": "scales",
+   "label": "Remnant blasts"
+  },
+  {
+   "from": "bijouborne",
+   "to": "heartbeat",
+   "kind": "scales",
+   "label": "Cast on Charm Use"
+  },
+  {
+   "from": "briskwrap",
+   "to": "deflect",
+   "kind": "enables",
+   "label": "Evasion to Deflection"
+  },
+  {
+   "from": "deflect",
+   "to": "random-charm",
+   "kind": "triggers",
+   "label": "deflected boss hit"
+  },
+  {
+   "from": "elevore-rune",
+   "to": "random-charm",
+   "kind": "enables",
+   "label": "Deflect uses charm"
+  },
+  {
+   "from": "random-charm",
+   "to": "bijouborne",
+   "kind": "triggers",
+   "label": "random charm use"
+  },
+  {
+   "from": "bijouborne",
+   "to": "boss-casts",
+   "kind": "triggers",
+   "label": "extra casts"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "wildwoods-gifts",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "wildwoods-gifts",
+   "to": "charm-charges",
+   "kind": "sustains",
+   "label": "Blooms refill"
+  },
+  {
+   "from": "charm-charges",
+   "to": "ruby-charm",
+   "kind": "sustains",
+   "label": "20 of 40"
+  },
+  {
+   "from": "charm-charges",
+   "to": "random-charm",
+   "kind": "sustains",
+   "label": "same pool"
+  },
+  {
+   "from": "random-charm",
+   "to": "ruby-charm",
+   "kind": "conflicts",
+   "label": "steals Ruby charges"
+  },
+  {
+   "from": "briskwrap",
+   "to": "runic-ward-lost",
+   "kind": "conflicts",
+   "label": "replaces Brass Dome"
+  }
+ ],
+ "groups": [
+  {
+   "id": "heartbeat-engine",
+   "label": "The heartbeat",
+   "note": "",
+   "nodes": [
+    "flame-breath",
+    "fireflower",
+    "ruby-charm",
+    "bijouborne",
+    "blasphemy",
+    "ignite-consume",
+    "into-the-breach",
+    "unravelling",
+    "heartbeat"
+   ]
+  },
+  {
+   "id": "deflect-module",
+   "label": "Deflect module",
+   "note": "",
+   "nodes": [
+    "briskwrap",
+    "deflect",
+    "elevore-rune",
+    "random-charm",
+    "boss-casts",
+    "runic-ward-lost"
+   ]
+  },
+  {
+   "id": "charge-supply",
+   "label": "Charge supply",
+   "note": "",
+   "nodes": [
+    "hollow-mask",
+    "wildwoods-gifts",
+    "charm-charges"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Briskwrap's flask line is gone",
+   "detail": "The 1.0 rework (line 213) has Evasion, Dexterity, Cold Resistance and Deflection but no Flask Life Recovery rate, so the ~1,000 per flask lone-boss recovery has nothing under it. The Ailment Scholar, Off-Meta Alchemist, Pinnacle Bosser, League-Start Guide Writer and Trigger Architect all flagged it, and the Defence Auditor adds that line 214 means a new 1.0 copy is needed.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Ailment Scholar",
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The League-Start Guide Writer",
+    "The Trigger Architect",
+    "The Defence Auditor"
+   ],
+   "nodes": [
+    "briskwrap"
+   ]
+  },
+  {
+   "title": "Runic Ward loss never priced",
+   "detail": "Briskwrap takes the body slot from The Brass Dome, losing 750–1,000 Runic Ward and its Remnants of Kalguur link, and the build only lists it as a risk. Nearly every critic raised it, and the Pinnacle Bosser calls it a bad trade for about 10 casts a minute.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The Defence Auditor",
+    "The Attack Savant",
+    "The Off-Meta Alchemist",
+    "The Minion Conductor",
+    "The Diablo Convert"
+   ],
+   "nodes": [
+    "runic-ward-lost",
+    "briskwrap"
+   ]
+  },
+  {
+   "title": "Random picks share charges",
+   "detail": "A Deflect that picks a Ruby spends the same 20-of-40 charges Fireflower needs, so that pick is overflow, and an empty charm fires nothing. The Resource Alchemist, Crit Engineer and Trigger Architect want a charges-per-second line, and the Defence Auditor puts the real added rate at about 4/6 of 0.18/s at best.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Resource Alchemist",
+    "The Crit Engineer",
+    "The Trigger Architect",
+    "The Defence Auditor",
+    "The Minion Conductor",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "charm-charges",
+    "random-charm",
+    "ruby-charm"
+   ]
+  },
+  {
+   "title": "Weapon must be a Talisman",
+   "detail": "Flame Breath requires Talismans, so the 'Rare Quarterstaff' cannot carry the one button, and where Legacy runes socket is still unknown. The Juiced Farmer caught it, the Returning Casual echoed it, and the League-Start Guide Writer notes the rune socket also cannot hold Rune of Liberation's charm slot.",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The Juiced Farmer",
+    "The Returning Casual",
+    "The League-Start Guide Writer",
+    "The Diablo Convert"
+   ],
+   "nodes": [
+    "elevore-rune"
+   ]
+  },
+  {
+   "title": "Deflect numbers from memory",
+   "detail": "The 35% Deflect chance, the 60% taken and 0.5 boss swings a second are all memory rank, yet they carry the module and the 8,000 Physical figure. The Defence Auditor says the honest largest Physical hit is 4,800, and several critics note the damage per extra cast is never stated.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Defence Auditor",
+    "The Minion Conductor",
+    "The Trigger Architect",
+    "The Pinnacle Racer",
+    "Fresh Exile"
+   ],
+   "nodes": [
+    "deflect",
+    "boss-casts"
+   ]
+  },
+  {
+   "title": "Two engine pieces unsocketed",
+   "detail": "Unravelling needs Waking Dream in 1.0 (line 759), and neither is on the path. Elemental Discharge is a support (line 1193) with no socket. The Crit Engineer raised the first, and the Pinnacle Bosser and Minion Conductor the second.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Crit Engineer",
+    "The Pinnacle Bosser",
+    "The Minion Conductor"
+   ],
+   "nodes": [
+    "unravelling",
+    "ignite-consume"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "The boss reloads your charms",
+   "detail": "Every critic named Legacy of Elevore's 'Use a Random Charm when you Deflect a Hit' as the round's freshest idea. It is a boss-driven event, separate from Fireflower's fire hit, so it adds rate under L16 on exactly the lone-boss fight where packs dry up (Trigger Architect, Off-Meta Alchemist, Defence Auditor).",
+   "value": "high",
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Trigger Architect",
+    "The Defence Auditor",
+    "The Ailment Scholar",
+    "Fresh Exile"
+   ],
+   "nodes": [
+    "elevore-rune",
+    "deflect",
+    "random-charm"
+   ]
+  },
+  {
+   "title": "Engine kept, one button",
+   "detail": "Flame Breath stays whole at −30%, with nothing pressed for the module, and Elemental Penetration correctly replaces the removed Fire Penetration II. The Pinnacle Racer, Minion Conductor and League-Start Guide Writer all credited it.",
+   "value": "medium",
+   "by": [
+    "The Pinnacle Racer",
+    "The Minion Conductor",
+    "The League-Start Guide Writer",
+    "The Diablo Convert"
+   ],
+   "nodes": [
+    "flame-breath",
+    "heartbeat"
+   ]
+  },
+  {
+   "title": "Ruby carries 25% Fire",
+   "detail": "Letting the always-on Ruby Charm hold 25 of the Fire Resistance cuts the gear target from 255% to about 230%, and it comes with a stated test. The Ailment Scholar, Resource Alchemist and Fresh Exile called it a cheap, clean takeaway.",
+   "value": "high",
+   "by": [
+    "The Ailment Scholar",
+    "The Resource Alchemist",
+    "Fresh Exile",
+    "The Diablo Convert"
+   ],
+   "nodes": [
+    "ruby-charm",
+    "fireflower"
+   ]
+  }
+ ]
+}

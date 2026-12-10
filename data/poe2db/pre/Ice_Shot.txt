@@ -1,0 +1,392 @@
+# poe2db: Ice_Shot
+# source: https://poe2db.tw/us/Ice_Shot
+# fetched: 2026-12-10T05:19:41.010Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
+
+- Ice Shot SkillGemIceShot
+- Supported By /236
+- Microtransactions /2
+Ice Shot
+Attack
+Projectile, Cold, Repeatable
+Tier: 9
+Level: (9—20)
+Cost: (15—40) Mana
+Attack Speed: 90% of base
+Attack Damage: (178—344)% of base
+Projectile Speed: 32.6 metres per Second
+Requires: Level (31—90), (57—157) Dex
+Requires: Bows
+Fire an icy arrow that sprays a cone of ice shards when it hits a target.
+Arrow
+Converts 80% of Physical damage to Cold damage
+50% more Magnitude of Chill inflicted
+25% more Freeze Buildup
+base is projectile [1]
+can perform skill while moving [1]
+check for targets between initiator and projectile source [1]
+disable visual hit effect [1]
+has modular projectiles enabled [1]
+movement speed +% final while performing action [-70]
+movement speed acceleration +% per second while performing action [160]
+movement speed while performing action locked duration % [50]
+precise cursor targeting uses contact point height offset [1]
+projectile uses contact direction [1]
+projectile uses contact position [1]
+should use additive aiming animation [1]
+Additional Effects From Quality:
+(0—30)% more Magnitude of Chill inflicted
+(0—40)% reduced Movement Speed Penalty while moving
+Shards
+Converts 100% of Physical damage to Cold damage
+Fires (9—11) Projectiles
+active skill projectile speed +% variation final [50]
+base is projectile [1]
+can perform skill while moving [1]
+check for targets between initiator and projectile source [1]
+display statset hide usage stats [1]
+movement speed +% final while performing action [-70]
+movement speed acceleration +% per second while performing action [160]
+movement speed while performing action locked duration % [50]
+precise cursor targeting uses contact point height offset [1]
+projectile spread radius [45]
+should use additive aiming animation [1]
+total projectile spread angle override [300]
+Skills can be managed in the Skills Panel.
+- Ice Shot: Now has 20% Reduced Movement Speed Penalty (previously 40%).
+- Ice Shot:Now offered as a Tier 5 Skill Gem. The Shards Projectile count is no longer able to be modified. Shards now fire 7 Projectiles at all levels (previously 8-11 at gem levels 9-20).
+Show hidden stats Open Video
+## Recommended Support Gems /5
+Tier | Gems
+1 | Cold Attunement, Chain I, Ice Bite I
+2 | Longshot I, Elemental Armament II, Frozen Spite
+3 | Pierce II, Salvo, Deliberation
+4 | Projectile Acceleration II, Spectral Volley, Nova Projectiles II
+5 | Pierce III, Alignment III
+## From /1
+Uncut Skill Gem (Level 9)
+## Level Effect /32
+Level | Requires Level | Dex | Mana | Base Damage | Arrow | Fires 8 Arrows
+9 | 31 | 57 | 15 | 178% | 178% | 9, 1
+10 | 36 | 65 | 17 | 188% | 188% | 9, 1
+11 | 41 | 74 | 19 | 199% | 199% | 10, 1
+12 | 46 | 82 | 20 | 210% | 210% | 10, 1
+13 | 52 | 92 | 22 | 223% | 223% | 10, 1
+14 | 58 | 103 | 24 | 237% | 237% | 10, 1
+15 | 64 | 113 | 27 | 251% | 251% | 10, 1
+16 | 66 | 116 | 29 | 267% | 267% | 11, 1
+17 | 72 | 126 | 31 | 284% | 284% | 11, 1
+18 | 78 | 137 | 34 | 303% | 303% | 11, 1
+19 | 84 | 147 | 37 | 323% | 323% | 11, 1
+20 | 90 | 157 | 40 | 344% | 344% | 11, 1
+21 | | | 43 | 367% | 367% | 12, 1
+22 | | | 47 | 391% | 391% | 12, 1
+23 | | | 50 | 418% | 418% | 12, 1
+24 | | | 54 | 445% | 445% | 12, 1
+25 | | | 58 | 475% | 475% | 12, 1
+26 | | | 62 | 507% | 507% | 13, 1
+27 | | | 67 | 540% | 540% | 13, 1
+28 | | | 72 | 576% | 576% | 13, 1
+29 | | | 77 | 615% | 615% | 13, 1
+30 | | | 82 | 656% | 656% | 13, 1
+31 | | | 88 | 699% | 699% | 14, 1
+32 | | | 94 | 746% | 746% | 14, 1
+33 | | | 101 | 796% | 796% | 14, 1
+34 | | | 107 | 849% | 849% | 14, 1
+35 | | | 115 | 905% | 905% | 14, 1
+36 | | | 122 | 966% | 966% | 15, 1
+37 | | | 130 | 1030% | 1030% | 15, 1
+38 | | | 139 | 1099% | 1099% | 15, 1
+39 | | | 148 | 1172% | 1172% | 15, 1
+40 | | | 157 | 1250% | 1250% | 15, 1
+Acronym
+Physical damage, Cold damage, Chill, Freeze, Magnitude
+Id
+IceShot
+BaseType
+Ice Shot
+Class
+Skill Gems
+TargetTypes
+Ground, Enemy
+Type
+Attack, RangedAttack, Projectile, ProjectilesFromUser, Cold, Triggerable, MirageArcherCanUse, Totemable, Trappable, Mineable, UsableWhileMoving, Barrageable, Bow
+ItemType
+Metadata/Items/Gem/SkillGemIceShot
+ActiveSkillsCode
+ice_shot
+## Version history /4
+Version | Changes
+1.0.0 | - Ice Shot: Now has 20% Reduced Movement Speed Penalty (previously 40%).
+- Ice Shot:Now offered as a Tier 5 Skill Gem. The Shards Projectile count is no longer able to be modified. Shards now fire 7 Projectiles at all levels (previously 8-11 at gem levels 9-20).
+0.5.0 | * Ice Shot: Ice Shards no longer have 25% more Freeze Buildup.
+0.4.0 | - Ice Shot: Now converts 80% of Physical damage to Cold damage (previously 70%). Cone Angle increased by approximately 50%. Now has 25% more Freeze buildup. Now deals 178-344% of Attack Damage at Gem levels 9-20 (previously 173-296%). Quality now grants 0-30% more Magnitude of Chill inflicted (previously 0-20% more Attack Damage). Shards now has fires 9-11 Projectiles (previously 6-8). Shards now deals 178-344% of Attack Damage at Gem levels 9-20 (previously 137-234%).
+0.1.0e | * Ice Shot Shards (Secondary) now gains additional Projectiles as it Levels up
+* Ice Shot Shards now targets within 90 Degree Cone
+* Ice Shot Shards now travel further base (200ms, from 100ms), to be tested & iterated.
+* Ice Shot Arrow & Projectiles are now smaller and are the same size as other arrows.
+* Fixed a bug where Ice Shot was unable to cause Freeze buildup.
+## Supported By /236
+Fire AttunementSupports any skill that deals damage, causing them to Gain Fire Damage but deal less Cold and Lightning Damage.
+Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+KnockbackSupports any skill that Hits enemies, causing it to Knock Back enemies.
+Life Leech ISupports Attacks, causing their Physical damage to Leech Life.
+Life Leech IISupports Attacks, causing their Physical damage to Leech Life.
+Life Leech IIISupports Attacks, causing their Physical damage to Leech Life and preventing Leech gained this way from being removed at full Life.
+Fire Penetration ISupports any skill that Hits enemies, making those Hits Penetrate enemy Fire resistance.
+Fire Penetration IISupports any skill that Hits enemies, making those Hits ignore enemy Fire resistance.
+Bleed ISupports any skill that Hits enemies, giving it a chance to inflict Bleeding.
+Bleed IISupports any skill that Hits enemies, giving it a chance to inflict Bleeding.
+Bleed IIISupports any skill that Hits enemies, causing it to inflict Bleeding.
+Bleed IVSupports any skill that Hits enemies, causing it to deal more Melee Physical Damage to Bleeding Enemies, but be unable to inflict Bleeding itself. Supported Skills also inflict Incision on Hit.
+ImmolateSupports Attacks, granting them extra Fire damage against Ignited enemies but making them unable to Ignite enemies themselves.
+Brutality ISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types.
+Brutality IISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types.
+Brutality IIISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types, as well as giving Hits from that skill a chance to ignore Physical Damage reduction.
+LifetapSupports any Skill, turning its Mana cost into a Life cost. Does not support Skills which reserve Spirit.
+Atalui's BloodlettingSupports any Skill, turning a portion of its Mana cost into a Life cost. Does not support Skills which reserve Spirit. Supported Skills Gain a portion of their Life cost as extra Physical Damage.
+Execute ISupports any skill that Hits enemies, causing it to deal more damage against enemies on Low Life.
+Execute IISupports any skill that Hits enemies, causing it to deal more damage against enemies on Low Life.
+Execute IIISupports any skill that Hits enemies, causing it to deal more damage against enemies on Low Life, as well as dealing more damage while you are on Low Life.
+Ignite ISupports any skill that Hits enemies, making it more likely to Ignite.
+Ignite IISupports any skill that Hits enemies, making it more likely to Ignite.
+Ignite IIISupports any skill that Hits enemies, making it more likely to Ignite and causing inflicted Ignites to deal their damage more quickly.
+Searing Flame ISupports any skill that Hits enemies, causing inflicted Ignites to deal more damage but its Hits to deal less damage.
+Searing Flame IISupports any skill that Hits enemies, causing inflicted Ignites to deal more damage but its Hits to deal less damage.
+Eternal Flame ISupports any skill that Hits enemies, causing its Ignites to be inflicted less often but last longer.
+Eternal Flame IISupports any skill that Hits enemies, causing its Ignites to last longer.
+Eternal Flame IIISupports any skill that Hits enemies, causing it to refresh Ignites on Critical Hit.
+Exploit WeaknessSupports any skill that Hits enemies, causing them to deal more Damage against enemies with Broken Armour but preventing them from Breaking Armour themselves. Cannot support skills that Consume Broken Armour.
+Stun ISupports any skill that Hits Enemies, causing it to build up Stun more quickly.
+Stun IISupports any skill that Hits Enemies, causing it to build up Stun more quickly.
+Stun IIISupports any skill that Hits Enemies, causing it to build up Stun significantly more quickly, at the cost of Damage.
+Rageforged ISupports any damaging skill that you use or Trigger yourself, causing it to spend Rage to deal more damage. If you don't have enough Rage to spend, the damage bonus will not apply.
+Rageforged IISupports any damaging skill that you use or Trigger yourself, causing it to spend Rage to deal more damage, with a chance to skip spending Rage while still benefitting as though it had. If you don't have enough Rage to spend, the damage bonus will not apply.
+Armour ExplosionSupports Attacks and Warcries, causing them to trigger a Fiery explosion when they Fully Break an enemy's Armour.
+Fire ExposureSupports any skill that Hits enemies, causing it to inflict Exposure when Igniting.
+Deep Cuts ISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Bleeding.
+Deep Cuts IISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Bleeding.
+RuptureSupports skills that Hit Enemies. Supported skills Aggravate Bleeding on Hitting Heavily Stunned Enemies.
+Armour Break ISupports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt.
+Armour Break IISupports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt. On Fully Breaking Armour with Supported Skills, you have a chance to gain an Endurance Charge.
+Armour Break IIISupports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt. On Fully Breaking Armour with Supported Skills, you have a chance to gain an Endurance Charge.
+Elemental Armament ISupports Attacks, causing them to deal more Elemental damage.
+Elemental Armament IISupports Attacks, causing them to deal more Elemental damage.
+Elemental Armament IIISupports Attacks, causing them to deal more Damage for each Elemental Ailment on Enemies they Hit. Supported Skills cannot themselves inflict Elemental Ailments.
+HeftSupports Skills which deal Damage, increasing the maximum Physical Damage of their Hits.
+FlamepierceSupports Skills which can fire Projectiles. Initial Projectile created by Supported Skills will always Pierce Ignited Enemies, but Supported Skills cannot inflict Ignite themselves.
+Rusted SpikesSupports Skills which deal Damage with Hits. When Supported Skills Pin an Enemy, they also Aggravate Bleeding on that Enemy.
+Concoct ISupports Skills you use yourself which Damage enemies with Hits. Supported Skills consume a percentage of your maximum Life Flask charges, inflicting more powerful Bleeding based on Life Flask charges consumed.
+Concoct IISupports Skills you use yourself which Damage enemies with Hits. Supported Skills consume a percentage of your maximum Life Flask charges, inflicting more powerful Bleeding based on Life Flask charges consumed.
+Defy ISupports Attack Skills you use yourself. Hit Damage from Supported Skills is Lucky if you are Surrounded.
+Defy IISupports Attack Skills you use yourself. Hit Damage from Supported Skills is Lucky and Insufficient Mana doesn't prevent Supported Skills from being used if you are Surrounded.
+HaemocrystalsSupports Attack Skills you use yourself which can cause Damaging Hits. Supported Skills Consume Bleeding on Hit to create explosive blood-filled crystals, but cannot themselves inflict Bleeding. Cannot Support Skills which already Consume Bleeding.
+DauntlessSupports Skills you use yourself which can cause Damaging Hits. Supported Skills cannot be used unless you have been stationary for a certain duration, but deal increasingly more damage the longer you are stationary. Cannot support Skills which have a cooldown or another usage Condition.
+IncisionSupports Attack Skills. Supported Skills inflict Incision on Hit, which causes Enemies to be increasingly more likely to be inflicted with Bleeding. All Incision is removed from a target on inflicting it with Bleeding.
+Stoicism ISupports Attack Skills you use yourself. Supported Skills steadily gain more Damage, up to a cap. This Damage bonus is reset if you Dodge Roll or use a Travel Skill.
+Stoicism IISupports Attack Skills you use yourself. Supported Skills steadily gain more Damage, up to a cap. This Damage bonus is reset if you Dodge Roll or use a Travel Skill.
+Enduring Impact ISupports any skill that Hits enemies, giving it a chance to gain an Endurance Charge when causing a Heavy Stun.
+Enduring Impact IISupports any skill that Hits enemies, giving it a chance to gain an Endurance Charge when causing a Heavy Stun.
+Xoph's PyreSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Contribute to Ignites.
+Uul-Netol's EmbraceSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Break Armour.
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+Zerphi's InfamySupports Attacks and Warcries you use yourself. Supported Skills gain a Glory requirement, and build Glory when you spend Life on Skills. Supported Skills deal more damage and have significantly
+increased area of effect.
+Rapid Attacks ISupports Attacks, causing them to Attack faster.
+Rapid Attacks IISupports Attacks, causing them to Attack faster.
+Rapid Attacks IIISupports Attacks, causing them to Attack faster at the cost of Damage.
+Multishot ISupports Projectile skills, making them fire extra Projectiles. Also lowers Attack and Cast speed of supported skills, as well as lessening their damage.
+Multishot IISupports Projectile skills, making them fire extra Projectiles. Also lowers Attack and Cast speed of supported skills, as well as lessening their damage.
+Nova Projectiles ISupports Projectile Skills, making them fire Projectiles in a circle. Does not Support Skills which rain down Projectiles from above.
+Projectile Acceleration ISupports Projectile skills, making those Projectiles travel faster.
+Projectile Acceleration IISupports Projectile skills, making those Projectiles travel faster, and granting them a chance to Pierce Enemies.
+Projectile Acceleration IIISupports Projectile skills, making those Projectiles travel faster, and causing increases and reductions to Projectile speed to also apply to Damage.
+Heightened Accuracy ISupports Attacks, causing them to gain Accuracy.
+Heightened Accuracy IISupports Attacks, causing them to gain Accuracy, and never miss against Enemies on full Life.
+Lightning AttunementSupports any skill that deals damage, causing them to Gain Lightning Damage but deal less Cold and Fire Damage.
+Pierce ISupports Projectile skills, making their Projectiles Pierce an enemy but deal less damage after doing so.
+Pierce IISupports Projectile skills, making their Projectiles Pierce an enemy.
+Pierce IIISupports Projectile skills, making their Projectiles Pierce an unlimited number of enemies, losing damage as they do so.
+Blind ISupports any skill that Hits enemies, causing them to Blind on Hit.
+Blind IISupports any skill that Hits enemies, causing them to Blind on Hit with increased effect.
+Lightning PenetrationSupports any skill that Hits enemies, making those Hits Penetrate enemy Lightning resistance.
+Chain ISupports Projectile skills and any other skills that Chain, causing them to Chain additional times.
+Chain IISupports Projectile skills and any other skills that Chain, causing them to Chain additional times.
+Chain IIISupports Projectile skills and any other skills that Chain, causing them to Chain additional times.
+ForkSupports Projectile skills, making their Projectiles Fork.
+Projectile Deceleration ISupports Projectile skills, making those Projectiles travel more slowly.
+Projectile Deceleration IISupports Projectile skills, making those Projectiles travel more slowly.
+ShockSupports any skill that Hits enemies, making it more likely to Shock.
+Poison ISupports any skill that Hits enemies, giving it a chance to Poison enemies.
+Poison IISupports any skill that Hits enemies, giving it a chance to Poison enemies.
+Poison IIISupports any skill that Hits enemies, giving it a chance to Poison enemies and causing it to inflict more powerful Poisons against Bleeding Enemies.
+MaimSupports Attacks, causing them to Maim enemies.
+Lasting ShockSupports any skill that Hits enemies or inflicts Shock, causing its Shocks to be inflicted less often but last longer.
+MomentumSupports any damaging skill that you use yourself, causing it to deal more damage if you move a sufficient distance while using the skill. Teleportation does not count towards the distance travelled.
+Close Combat ISupports Attacks, causing them to deal more damage to enemies based on how close they are to you.
+Close Combat IISupports Attacks, causing them to deal more damage to enemies based on how close they are to you.
+OverchargeSupports any skill that Hits enemies, making its Shocks more effective but reflecting them back to you as well.
+Neural OverloadSupports any skill that Hits enemies. Nearby enemies are marked when they are Primed for Electrocution, and hitting a marked enemy with a supported skill will Electrocute them.
+CorrosionSupports any skill that Hits enemies, causing Poison it applies to also Break enemy Armour. Cannot support skills that Consume Fully Broken Armour.
+Bursting PlagueSupports skills that can Poison enemies, causing Poisoned enemies to gain Plague over time and explode in a Plague Burst on death. Cannot support the skills of Minions.
+ElectrocuteSupports any Skill which can deal Damage. Lightning Damage from Supported Skills can inflict Electrocute, but Supported Skills cannot inflict Shock.
+Eonyr's ThunderSupports any Skill which can deal damage. Lightning damage from Supported Skills can inflict Electrocute, but Supported Skills cannot inflict Shock. Enemies slain while Electrocuted by Supported Skills explode, dealing a percentage of their maximum Life as Lightning damage.
+LockdownSupports any skill that Hits enemies, causing any Pin buildup it inflicts to be stronger the closer the enemy is to you.
+MobilitySupports skills that can be used while moving, allowing you to move faster while using them.
+Pin ISupports any skill that Hits enemies, allowing its Physical damage to Pin enemies but making it unable to Stun.
+Pin IISupports any skill that Hits enemies, allowing its Physical damage to Pin enemies but making it unable to Stun, as well as granting Critial Hit Chance against Immobilised enemies.
+Pin IIISupports any skill that Hits enemies, allowing its Physical damage to Pin enemies but making it unable to Stun. Pin buildup caused by Supported Skill is lessened, but Pin duration is significantly longer.
+Bounty ISupports any Skill that Hits Enemies, causing Enemies it kills to grant more Flask and Charm charges.
+Bounty IISupports any Skill that Hits Enemies, causing Enemies it kills to grant more Flask and Charm charges.
+Mana BountySupports any skill that Hits enemies, causing enemies it kills to grant more Mana Flask charges.
+Life BountySupports any skill that Hits enemies, causing enemies it kills to grant more Life Flask charges.
+Life DrainSupports any skill that Hits enemies, causing you to recover Life when it Culls an enemy.
+Soul DrainSupports any skill that Hits enemies, causing you to recover Mana when it Culls an enemy.
+InnervateSupports damaging skills you use yourself. Killing a Shocked enemy with supported skills imbues your damage with Lightning damage for a short time.
+Escalating PoisonSupports any skill that Hits enemies, allowing it to inflict an extra Poison on enemies but shortening the duration of those Poisons.
+Lightning ExposureSupports any skill that Hits enemies, causing it to inflict Exposure when inflicting Shock.
+Deadly Poison ISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Poison.
+Deadly Poison IISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Poison.
+Swift Affliction ISupports any skill that deals damage, causing it to deal more non-Ailment damage over time but have a shorter duration.
+Swift Affliction IISupports any skill that deals damage, causing it to deal more non-Ailment damage over time but have a shorter duration.
+Swift Affliction IIISupports any skill that deals damage, causing effects with a duration of one second or less to deal more non-Ailment damage over time.
+Slow PotencySupports any skill, causing inflicted Slows to be more powerful.
+Culling Strike ISupports Attack Skills, causing them to Cull Rare and Unique Enemies on Hit.
+Culling Strike IISupports Attack Skills, causing them to Cull Rare and Unique Enemies on Hit, and increasing the threshold at which they will Cull Enemies.
+Longshot ISupports Attacks, causing them to deal more damage from farther away.
+Longshot IISupports Attacks, causing them to deal more damage from farther away.
+Ricochet ISupports any Skill which creates Projectiles, giving those Projectiles a chance to Chain when impacting terrain.
+Ricochet IISupports any Skill which creates Projectiles, giving those Projectiles a chance to Chain when impacting terrain.
+Ricochet IIISupports any Skill which creates Projectiles, causing those Projectiles to Chain when impacting terrain, at the cost of any additional Projectiles, as well as causing them to always Pierce.
+FerocitySupports Skills that you use yourself. Supported Skills will consume a Frenzy Charge on use if possible, and will gain significant Skill Speed if they do, but cannot generate Frenzy Charges. Cannot Support Skills which consume Frenzy Charges.
+SalvoSupports Attack Skills you use yourself which fire Projectiles, Sealing them over time. The Seals are broken when used, causing additional Projectiles to be fired. Projectiles from Supported Skills are fired in random directions. Cannot Support Skills which require Combo, have a Cooldown or which already gain Seals.
+CadenceSupports Attacks you use yourself. Supported Skills gain more Attack speed each time you use them, but will become unusable if used too frequently in a short time frame. Sustained Skills will instead gain Attack speed periodically while being used.
+VoltSupports Projectile Attack Skills you use yourself. Supported Skills gain Voltaic Charge as you move, up to a maximum. When used, Supported Skills expend that Charge to gain extra Lightning Damage.
+Alignment ISupports Bow Attacks. Supported Skills indicate one of four directions, changing indicated direction when an Attack with Supported Skill matches that direction. Attacks from Supported Skills which match the indicated direction deal much more Damage. Cannot Support Channelled Skills.
+Alignment IISupports Bow Attacks. Supported Skills indicate one of four directions, changing indicated direction when an Attack with Supported Skill matches that direction. Attacks from Supported Skills which match the indicated direction deal much more Damage. Cannot Support Channelled Skills.
+Alignment IIISupports Bow Attacks. Supported Skills indicate one of four directions, changing indicated direction when an Attack with Supported Skill matches that direction. Attacks from Supported Skills which match the indicated direction fire additional Projectiles. Cannot Support Channelled Skills.
+Charged Shots ISupports Bow Attacks. Every third shot with Supported Skills restores a portion of its Mana cost and Gains Damage as extra Lightning Damage.
+Charged Shots IISupports Bow Attacks. Every third shot with Supported Skills Gains Damage as extra Lightning Damage.
+StormchainSupports Projectile Skills and Skills which can Chain. Supported Skills always Chain when initially Hitting a Shocked Enemy, but cannot themselves inflict Shock. Does not support Skills which cannot Chain.
+Spectral VolleySupports Bow or Spear Projectile Attacks you use yourself. Supported Skills deal lower damage initially, but generate Spectral Projectiles, which deal more damage when they fire. Spectral Projectiles linger and will fire a short duration after no new Spectral Projectiles have been created. Cannot support Channelling Skills, Leaping skills, or skills which rain Projectiles from above.
+MaladySupports Skills which can cause Damaging Hits, causing base chance to inflict Bleeding with Supported Skills to instead apply to base chance to Poison, and causing base chance to Poison to instead apply to Bleeding.
+OverextendSupports Attack Skills you use yourself. Supported Skills deal more Damage with Critical Hits, but Critically Hitting an Enemy with them will Daze you for a short time.
+Retreat ISupports Skills which create Projectiles. Supported Skills deal more damage with Projectiles if you have struck with a Melee Hit in the last eight seconds, but cannot themselves deal Melee Damage.
+Retreat IISupports Skills which create Projectiles. Supported Skills deal more damage with Projectiles if you have struck with a Melee Hit in the last eight seconds, but cannot themselves deal Melee Damage.
+Retreat IIISupports Skills which create Projectiles. Supported Skills deal more damage with Projectiles if you have struck with a Melee Hit in the last two seconds, but cannot themselves deal Melee Damage.
+CommiserateSupports Skills you use or Trigger yourself, which can cause Damaging Hits. Supported Skills inflict more powerful Ailments if you are afflicted with those Ailments when you inflict them, while also removing from you any Ailment that they inflict.
+BlindsideSupports Skills which can cause Damaging Hits. Supported Skills are more likely to Critically Hit Blinded Enemies, and deal more Damage with Critical Hits against Blinded Enemies, but cannot themselves inflict Blind.
+Hit and RunSupports Attack Skills you use yourself which do not already have some Condition for use. Supported Skills can only be used after you have moved a certain distance, but have massively increased Skill Speed. Cannot support Skills which have a cooldown.
+Frenzied RiposteSupports Attacks you use or Trigger yourself, causing them to Consume the Parried Debuff on Hit to grant you a Frenzy Charge. Cannot support Skills which already Consume the Parried Debuff.
+ImpaleSupports Attacks, causing them to Impale on Hit but making them unable to Extract Impale themselves.
+DeliberationSupports skills that can be used while moving, causing you to move slower while using them, but granting more damage in exchange.
+AdmixtureSupports Skills which can cause Damaging Hits. Bleeding inflicted by those Hits is more effective against Poisoned Enemies, and Poison inflicted by Supported Skills is more effective against Bleeding Enemies.
+InhibitorSupports any Skill you use or Trigger yourself. Supported Skills cannot consume Charges or Infusion by any means. Cannot Support Skills which require Charges or Infusion to be used.
+Frozen SpiteSupports Skills that Hit enemies, causing them to create Ice Fragments on killing Frozen Enemies. Cannot Support Totem Skills and does not modify Skills used by Minions.
+Dominus' GraspSupports Projectile skills and any other skills that Chain, causing them to Chain more times.
+Tul's StillnessSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Contribute to Freeze Buildup.
+Rakiata's FlowSupports Skills that can cause Damaging Hits, causing those Hits to treat Enemy Elemental Resistances as inverted.
+Rigwald's FerocitySupports Attack skills, granting them Attack Speed at the cost of Damage or Damage at the cost of Attack Speed depending on Weapon Set they are used in. Does not modify skills used by Minions.
+Tacati's IreSupports Skills which can cause Damaging Hits. Poison inflicted with Supported Skills deals Damage faster the higher your Rage.
+Garukhan's ResolveSupports Attack Skills you use yourself which do not already have some Condition for use. Supported Skills have a maximum Critical Hit chance, but will Bifurcate Critical Hit Chance.
+Arakaali's LustSupports any Skill that Hits Enemies, causing it to deal increasingly higher damage the more Poisons are on the target.
+Nova Projectiles IISupports Projectile Skills, making them fire extra Projectiles in a circle, at the cost of Damage and gaining a cooldown. Does not Support Skills which rain down Projectiles from above. Cannot Support Skills which already have a cooldown.
+Cold AttunementSupports any skill that deals damage, causing them to Gain Cold Damage but deal less Fire and Lightning Damage.
+SupercriticalSupports any skill that Hits enemies, causing it to deal more damage with Critical Hits but have less Critical Hit chance.
+Mana LeechSupports Attacks, causing their Physical damage to Leech Mana.
+Oisín's OathSupports Skills which Hit enemies, causing their Mana Leech to recover based on Elemental damage instead of Physical damage.
+Chaos AttunementSupports any skill that deals damage, causing them to Gain Chaos Damage but deal less Damage of other Types.
+Cold PenetrationSupports any skill that Hits enemies, making those Hits Penetrate enemy Cold resistance.
+Ice Bite ISupports damaging skills and Warcries you use yourself. Freezing an enemy with supported skills infuses your damage with Cold damage for a short time.
+Ice Bite IISupports damaging skills and Warcries you use yourself. Freezing an enemy with supported skills infuses your damage with Cold damage for a short time.
+Bhatair's VengeanceSupports Attacks and Warcries you use yourself. Freezing an enemy with Supported Skills infuses you and your allies with Cold damage for a short time.
+FreezeSupports any skill that Hits enemies, making it more effective at Freezing enemies.
+Elemental FocusSupports any skill that Hits enemies, causing it to deal more Elemental Damage but be unable to inflict Elemental Ailments.
+WildfireSupports any skill that Hits enemies, Spreading Ignites it inflicts to nearby enemies after a delay.
+Withering TouchSupports any skill that Hits enemies, giving it a chance to Wither enemies on Hit.
+Inexorable Critical ISupports any skill you use yourself that Hits enemies, causing it to accumulate Critical Hit chance over time.
+Inexorable Critical IISupports any skill you use yourself that Hits enemies, causing it to accumulate Critical Hit chance over time, but also reduce your Critical Damage Bonus.
+Frost NexusSupports any skill that Hits enemies, causing it to create patches of Chilled Ground around Frozen enemies.
+Shock SiphonSupports any skill that Hits enemies, causing you to recover Energy Shield when it kills a Shocked enemy.
+Shock ConductionSupports any skill that Hits enemies, giving it a chance to also Shock nearby enemies when you Shock an enemy.
+Shock Conduction IISupports any skill that Hits enemies, giving it a chance to also Shock nearby enemies when you Shock an enemy. Always Shocks enemies which are Drenched.
+Deep FreezeSupports any skill that Hits enemies, causing Freeze it inflicts to last longer.
+Pinpoint CriticalSupports any skill that Hits Enemies, causing it to Critically Hit more often but deal less damage with Critical Hits.
+FrostfireSupports any skill that Hits enemies, causing it to Consume Freeze on Igniting a Frozen enemy to boost the effect of the Ignite. Cannot support skills that Consume Freeze or Ignite.
+StormfireSupports any skill that Hits enemies. Enemies Shocked by Supported Skills take a percentage of damage from Ignite as Lightning damage as well as Fire damage.
+Biting Frost ISupports any skill that Hits enemies, causing them to deal more damage to Frozen enemies but consume their Freeze. Cannot support skills that Consume Freeze.
+Biting Frost IISupports any skill that Hits enemies, causing them to deal more damage to Frozen enemies but consume their Freeze, leaving them Chilled. Cannot support skills that Consume Freeze.
+HourglassSupports any damaging skill that you use yourself, causing it to deal significantly more damage but gain a long cooldown. Cannot support Skills which already have a cooldown.
+Fiery DeathSupports any skill that Hits enemies, causing enemies it Ignites to have a chance to explode on death.
+AmbushSupports any skill that Hits enemies, making it more likely to Critically Hit enemies on full life.
+Minion Pact ISupports damaging skills you use yourself, draining the life from one of your Minions on use in order to boost the skill's damage. Only takes effect if you have a Minion with enough life to drain the full amount.
+Minion Pact IISupports damaging skills you use yourself, draining the life from one of your Minions on use in order to boost the skill's damage. Only takes effect if you have a Minion with enough life to drain the full amount.
+Cold ExposureSupports any skill that Hits enemies, causing it to inflict Exposure when it inflicts Freeze.
+Cold MasterySupports Cold skills, granting them an additional level. Does not support skills which do not have levels.
+Potent ExposureSupports Skills which apply Exposure to Enemies, increasing the effect of applied Exposure.
+Rising TempestSupports Skills which deal Damage, raising Elemental Damage dealt for each Skill used Recently of a different Elemental type. Cannot support Minion Skills.
+ExciseSupports any damaging Skill that you use yourself, granting it significantly higher chance to Critically Hit, but causing it to gain a long cooldown. Cannot support Skills which already have a cooldown.
+ExecrateSupports any damaging Skill that you use yourself, granting it significantly higher chance to inflict Ailments on hit, but causing it to gain a long cooldown. Cannot support Skills which already have a cooldown.
+Bone Shrapnel
+DerangeSupports Skills which you use yourself which can deal damage. Supported Skills gain an Energy Shield cost equal to your Intelligence, while also dealing more non-Ailment Damage over time based off of your Intelligence. Cannot support Channelling Skills.
+Profanity ISupports Skills you use yourself. Supported Skills consume a Corpse on use, dealing more Chaos Damage if they do.
+Profanity IISupports Skills you use yourself. Supported Skills consume many Corpses on use, dealing more Chaos Damage per Corpse consumed.
+FreezeforkSupports Skills which can fire Projectiles. Projectiles from Supported Skills always Fork when the initial Projectile Hits Frozen Enemies, but Supported Skills cannot build up Freeze themselves.
+VerglasSupports Skills you use yourself which can Hit Enemies. Supported Skills Gain a percentage of their Damage as Cold Damage when you destroy Ice Crystals.
+EmbitterSupports Skills which can Damage Enemies with Hits, causing all sources of Damage Gained to instead be treated as Damage Gained as extra Cold for Supported Skills.
+AmbrosiaSupports Skills you use yourself which damage enemies with Hits. Supported Skills consume a percentage of your maximum Mana Flask charges, Gaining a percentage of damage as extra Lightning damage per Mana Flask charge consumed.
+Ambrosia IISupports Skills you use yourself which damage enemies with Hits. Supported Skills consume a percentage of your maximum Mana Flask charges, Gaining a percentage of damage as extra Lightning damage per Mana Flask charge consumed.
+VolatilitySupports Skills you use yourself which can cause Damaging Hits. Supported Skills grant Volatility on Critical Hit.
+CatharsisSupports any Skill you use yourself, causing supported Skill to detonate Volatility that is present on you. Supported Skill can only be used while you have a certain amount of Volatility and cannot support Skills which already have another Condition.
+GambleshotSupports Skills which fire Projectiles that are not ground targeted. Projectiles from Supported Skills randomly Fork, Chain or Pierce.
+Static ShocksSupports Skills which can Hit enemies. Shocking an enemy with Hits from Supported Skills Triggers Static Shocks, causing that enemy to become a source of Lightning damage sending pulses towards nearby enemies.
+Living LightningSupports Skills which cause Damaging Hits. Living Lightning Minions are created when dealing Lightning damage with Supported Skills - bundles of living electricity that target nearby enemies with Chaining Attacks. Enemies will not directly engage these Minions, and can pass through them. Does not modify skills used by Minions.
+Living Lightning IISupports Skills which cause Damaging Hits. Living Lightning Minions are created when dealing Lightning damage with Supported Skills - bundles of living electricity that target nearby enemies with Chaining Attacks. Enemies will not directly engage these Minions, and can pass through them. Does not modify skills used by Minions.
+ElectromagnetismSupports Skills that Hit enemies. When Supported Skills Shock an enemy that is nearby other Shocked enemies, trigger Electromagnetism, sucking in nearby enemies, Hindering them, and dealing Lightning damage at an interval.
+Esh's RadianceSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Contribute to Shock.
+Varashta's BlessingSupports any Skill that can deal damage, causing it to deal more damage for each different Command Skill you have used in the past few seconds. Cannot modify the Skills of Minions.
+Thrill of the KillSupports Skills you use yourself which Hit enemies. Culling a Shocked enemy with Supported Skills infuses all of your Attacks with Lightning damage for a short time.
+Thrill of the Kill IISupports Skills you use yourself which Hit enemies. Culling a Shocked enemy with Supported Skills infuses all of your Attacks with Lightning damage and grants an increased chance to Shock for a short time.
+Coursing CurrentSupports Skills which Hit enemies. Shocking an enemy with Supported Skills Triggers Coursing Current, which sends Chaining Lightning Projectiles to nearby Drenched enemies.
+Brittle ArmourSupports Skills which can Hit enemies. Hits with Supported Skills which Freeze enemies cause Physical damage against them to Break their Armour while they remain Frozen.
+Practical Magic ISupports Skills which Hit enemies. Heavy Stunning an enemy with Supported Skills increases your Spell damage for a duration.
+Practical Magic IISupports Skills which Hit enemies. Heavy Stunning an enemy with Supported Skills increases your Spell damage for a duration.
+Blazing CriticalSupports Skills you use yourself which Hit enemies. Critical Hits with Supported Skills imbue all of your Attacks with Fire damage for a duration.
+Prototype SeventeenSupports non-Channelling skill you use yourself that Hits enemies, causing it to gain Critical Hit chance based on Rage, but also remove all Rage upon Critically Hitting.
+Breachlord's AmalgamSupports Lightning or Cold skills you use yourself which fire Projectiles and do not already have cooldowns, adding a cooldown and making the Projectiles return, piercing through targets as they do so.
+Mórrigan's InsightSupports any skill that Hits enemies, causing them to deal more damage and trigger Nature's Exchange when consuming Freeze on enemies. Cannot support skills that Consume Freeze.
+Concussive RunesSupports Attacks, causing a Runic Shockwave to erupt under enemies they Heavy Stun. The Shockwave costs Runic Ward, and will not Trigger if you do not have enough Runic Ward.
+Runic InfusionSupports Attacks you use or Trigger yourself, causing them to cost Runic Ward to use but deal additional Physical damage based on their Runic Ward cost. Cannot Support Channelling Skills, Sustained Skills, or Skills without a cost.
+Runeforged BladesSupports Attacks you use yourself, causing them to Consume Fully Broken Armour on enemies to fire a nova of runic Projectiles at the cost of Runic Ward. The Projectiles cannot Hit the enemy from which they originated. Cannot support skills that Consume Broken Armour.
+Runic ExtractionSupports any Skill that deals damage. Enemies you kill with supported Skills have a chance to drop a Verisium Infusion Remnant.
+Scouring FlameSupports any skill that Hits enemies, causing inflicted Ignites to deal more damage but the skill to gain a Runic Ward cost.
+Olroth's HubrisSupports Attacks you use or Trigger yourself, causing them to cost Runic Ward to use but deal additional Physical and Cold damage based on their Runic Ward cost, in addition to causing Physical damage to Contribute to Freeze buildup. Cannot Support Channelling Skills, Sustained Skills, or Skills without a cost.
+## Microtransactions /2
+Aurora Ice Shot Effect
+Ice Shot Skin, Aurora
+Cost: 90
+Your Ice Shot becomes an Aurora Effect.
+Delirium Ice Shot Effect
+Ice Shot Skin, Delirium
+Cost: 90
+Your Ice Shot become a Delirium Effect.
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

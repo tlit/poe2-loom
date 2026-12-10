@@ -1,0 +1,207 @@
+{
+ "id": "008-resource-alchemist",
+ "round": 8,
+ "persona": "resource-alchemist",
+ "personaName": "The Resource Alchemist",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "The Bellows Exchange: Fan-Banked Wing Blast Invoker",
+  "pitch": "Flame Breath only lights the fuse. The damage is a 10-charge Fan the Flames bank that Wing Blast cashes in between breaths, and a Mana Flare that turns mana income into Fire Hits at a steady 1:1. It is built to fill the dead 2 seconds that 1.0's new 6-second cooldown puts into every Flame Breath cycle, and both parts lift straight into the player's build.",
+  "class": "Monk",
+  "ascendancy": "Invoker: Lead me through Grace..., then two Invoker notables taken from memory (the 1.0 tree is not imported). I am the Thunder... is left out on purpose.",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Lead me through Grace...",
+    "why": "+1 Spirit per 8 Item Energy Shield or per 20 Evasion on the body armour (0.5 tree, imported). An ES/Evasion body gives about 60–90 Spirit for the aura line. It is the only Invoker node read from data."
+   },
+   {
+    "order": 2,
+    "node": "Sunder my Enemies...",
+    "why": "MEMORY, not checked against an imported tree. Taken for its crit and armour-break payoff on the Wing Blast hits. If the 1.0 node differs, take whichever Invoker node gives Hit damage. It adds nothing to the floor."
+   },
+   {
+    "order": 3,
+    "node": "...and Protect me from Harm",
+    "why": "MEMORY. The defensive pick against self-hits and boss slams. It adds nothing to the floor."
+   }
+  ],
+  "engine": "Three bank accounts, one heartbeat. HEARTBEAT: Flame Breath (cached page: Attack, 800% attack speed, converts 100% Physical to Fire, Ignites from one use Compound). In 1.0 it has a 6 s cooldown and a 30% movement penalty (line 957), and the first 4 s of the channel cost no Rage. It lights every enemy and the boss for 4 s, and its rapid ticks guarantee at least one crit a second. ACCOUNT 1, Mana Flare in Flame Breath. On a crit it consumes 25% of current Mana as a 2 m Fire Hit, with a 1 s cooldown (cached page). In 1.0 it fits into Attacks and deals Attack damage (line 1117), but only on skills you use yourself (line 1242), which Flame Breath is. It takes a fraction of the pool, not a fixed amount, so it can never empty you. At steady state the flare equals your mana income per second, so every point of regen, flask or Remnant mana becomes Fire damage 1:1. ACCOUNT 2, Fan The Flames II in Wing Blast. Wing Blast is a Wind skill (cached tags: Shapeshift, Wyvern, AoE, Melee, Wind), and Fan The Flames II supports only Wind skills. Each Wing Blast Hit on an Ignited enemy triggers a 3.5 m fiery cone: 163% of 196–294 base Fire at gem 20, Attack damage not based on weapon, which Spreads the first enemy's Ignite to everything it hits. In 1.0 the bank is 10 charges, with one back every 0.2 s (line 1207): a full pack's worth spent at once and refilled in exactly 2 s. ACCOUNT 3, the cooldown gap. Flame Breath now spends 2 s of every 6 s on cooldown. Wing Blast (+0.3 s added attack time and about 10% more damage, line 970; it can interrupt other skills, cached page) spends that gap, and the 2 s refill of the Fan bank matches it. So the breath fills the Ignite ledger, the blast cashes it out and spreads it, and the flare converts the mana surplus.",
+  "skills": [
+   {
+    "name": "Flame Breath",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Mana Flare",
+     "Searing Flame II",
+     "Uhtred's Rite",
+     "Elemental Penetration"
+    ],
+    "why": "The heartbeat: 4 s of channel in every 6 s cycle, with Ignite compounding on every tick. Mana Flare is the new socket. Uhtred's Rite gives ×1.2 if a Life Flask was used in the past 8 s, and 20% increased Mana Cost Efficiency after a Mana Flask (line 1323). Elemental Penetration replaces the old Fire Penetration (line 1209), and there is no Fire Resistance curse to double up on it."
+   },
+   {
+    "name": "Wing Blast",
+    "role": "single-target",
+    "set": 1,
+    "supports": [
+     "Fan The Flames II",
+     "Fire Attunement",
+     "Concentrated Area"
+    ],
+    "why": "Pressed twice in the 2 s cooldown gap. Fan The Flames II is the payoff. Fire Attunement (gain 25% of damage as extra Fire, cached page) makes the blast itself a Fire Hit that can refresh Ignite. Concentrated Area tightens the cone onto the boss. Each support is used on one skill only."
+   },
+   {
+    "name": "Herald of Ash",
+    "role": "aura",
+    "set": 1,
+    "supports": [],
+    "why": "SPIRIT LINE: the only Persistent skill, and it reserves Spirit per its page. The Grace Spirit covers it with room to spare. It is clear-only overflow from Ignited kills, priced at zero on a boss. Drop it first if Spirit runs short."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Talisman: high flat Physical, attack speed, +levels to Attack skills",
+    "why": "Flame Breath and Wing Blast both require Talismans (cached pages). Flat Physical feeds both, because Flame Breath converts it all to Fire.",
+    "required": true
+   },
+   {
+    "slot": "body",
+    "name": "Rare ES/Evasion body: high item ES or Evasion, maximum Mana",
+    "why": "It sets the Spirit from Lead me through Grace..., and maximum Mana raises the flare's ceiling.",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet with Mana Regeneration Rate, anointed with Fan the Flames",
+    "why": "Regen is Mana Flare's income, and it converts 1:1. The anoint gives 25% reduced Ignite Duration on you and 40% increased Elemental Ailment Threshold (cached page). The notes leave it unchanged.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Tapped every 8 s to keep Uhtred's Rite's ×1.2 on Flame Breath.",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Keeps Uhtred's 20% Mana Cost Efficiency up, and its mana goes into the flare.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Mana Regeneration Rate",
+    "why": "Mana Flare's steady-state damage per second equals your mana income.",
+    "nodes": []
+   },
+   {
+    "keyword": "maximum Mana",
+    "why": "A bigger first flare after every refill.",
+    "nodes": []
+   },
+   {
+    "keyword": "Ignite Magnitude",
+    "why": "Fan the Flames spreads the compounded Ignite, so magnitude multiplies across the pack.",
+    "nodes": []
+   },
+   {
+    "keyword": "Attack Speed",
+    "why": "Shortens Wing Blast's 0.8 s base so two blasts fit the 2 s gap.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Evasion/ES hybrid body, roughly 4–5k combined at endgame (rare baseline)",
+   "Wing Blast launches you backwards (cached page), so every cash-out is also a reposition away from a slam",
+   "Fan the Flames anoint: 25% reduced Ignite Duration on you, 40% increased Elemental Ailment Threshold",
+   "Mana Flare never empties the pool (it takes 25% of what is there), so Flame Breath is never left unpaid"
+  ],
+  "progression": {
+   "levelling": "Wing Blast from level 6 with a talisman, Fire Attunement for the Fire share, and a self-cast fire spell as a stand-in Ignite primer until Fan The Flames II (gem tier 4, item level 45) and Flame Breath (level 52).",
+   "earlyMaps": "Flame Breath at 52 joins as the primer. Fan The Flames II goes on Wing Blast. Mana Flare (tier 2) goes in Flame Breath as soon as it drops.",
+   "endgame": "Stack Mana Regeneration Rate and maximum Mana for the flare, and attack speed so two Wing Blasts fit the gap. Uhtred's Rite and the anoint come last."
+  },
+  "playstyle": "Breathe for 4 s while walking (30% slower). When the cooldown starts, press Wing Blast twice: each blast throws you back, and a fan of fire rolls through the burning pack spreading the Ignite. Breathe again. Mana Flare and the Fan cones fire on their own. Tap the Life Flask every 8 s.",
+  "budget": "low",
+  "difficulty": 3,
+  "risks": [
+   "Floor, lone boss, per 6 s cycle (180 average talisman Physical and ×3 total increases ASSUMED). Flame Breath hits: 180 × 1.09 × 10 hits/s × 3 = 5.9k for 4 s of 6, so 3.9k. Wing Blast: 180 × 2.65 × 1.10 × 1.25 × 3 = 1,970 per blast. Fan: 245 × 1.63 × 3 = 1,200 per trigger. Two of each per cycle = 6,340, so 1.06k/s. Mana Flare: the 1,800-Mana chain over 4 flares (450 + 338 + 253 + 190 = 1,231) × 3 = 3.7k per cycle, so 0.6k/s. Ignite on top is 0.32 × the Fire Hit damage (20%/s × 0.4 × 4 s), about 1.9k/s. Floor ≈ 7.5k on a lone boss. The new parts add about 1.7k/s (+29%) over Flame Breath alone; packs multiply the Fan by up to 10.",
+   "MANA LEDGER, lone boss, per 6 s cycle: spend 1,231 (flare) + 157 (one Flame Breath use) + 110 (two Wing Blasts at 55) = 1,498, which is 250/s. Income: 4%/s of 1,800 with +150% regen = 180/s, plus about 60/s from the Mana Flask = 240/s. Net −10/s. The flare self-limits, so the deficit only shrinks the flares (about −4%), and Flame Breath is always paid.",
+   "Mana Flare's damage in an Attack: line 1117 says it deals Attack damage matching the skill, but whether attack modifiers scale a pool-based value is untested. Day-one test: flare damage with and without an Attack-damage ring.",
+   "Mana Flare needs a crit. At 800% speed with about 5% talisman crit, the chance of at least one crit a second is about 99% (memory crit base; check on day one).",
+   "Wing Blast interrupts Flame Breath (cached page). Pressing it early ends the free 4 s; use it only after the breath ends.",
+   "Whether Fan The Flames II's Spread counts as a new Ignite (for anything that triggers on Ignite) is untested."
+  ],
+  "evidence": [
+   {
+    "claim": "Flame Breath: 6 s cooldown, 30% movement penalty in 1.0",
+    "source": "Version_1.0.0.txt line 957",
+    "rank": "released"
+   },
+   {
+    "claim": "Fan The Flames: 10 cooldown charges, one every 0.2 s",
+    "source": "Version_1.0.0.txt line 1207",
+    "rank": "released"
+   },
+   {
+    "claim": "Fan The Flames II supports Wind skills; 163% of 196–294 base Fire at gem 20, 3.5 m, Spreads Ignite, cannot Ignite",
+    "source": "poe2db Fan_The_Flames_II (cached, unchanged otherwise)",
+    "rank": "released"
+   },
+   {
+    "claim": "Wing Blast is a Wind skill, +0.3 s added attack time, about 10% more damage, can interrupt other skills",
+    "source": "poe2db Wing_Blast tags; Version_1.0.0.txt line 970",
+    "rank": "released"
+   },
+   {
+    "claim": "Mana Flare: on crit, consumes 25% of current Mana as Fire, 2 m, 1 s cooldown; in 1.0 can go in Attacks (Attack damage) but only on skills you use yourself",
+    "source": "poe2db Mana_Flare; Version_1.0.0.txt lines 1117, 1242",
+    "rank": "released"
+   },
+   {
+    "claim": "Uhtred's Rite: 20% more damage if a Life Flask was used in the past 8 s; 20% increased Mana Cost Efficiency after a Mana Flask",
+    "source": "Version_1.0.0.txt line 1323",
+    "rank": "released"
+   },
+   {
+    "claim": "Fan the Flames anoint: 25% reduced Ignite Duration on you, 40% increased Elemental Ailment Threshold (not in the notes, so unchanged)",
+    "source": "poe2db Fan_the_Flames (cached)",
+    "rank": "released"
+   },
+   {
+    "claim": "Empire's Grasp now gives Sundered Armour on knocking back fully Armour-Broken enemies; existing items unchanged",
+    "source": "Version_1.0.0.txt lines 394–396",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L3: one 6 s timeline (4 s breath, 2 s blasts). The Fan bank is written out: 10 charges spent, refilled in 2 s, never granted while full.",
+   "L13: mana ledger from the build's own per-cast figures, net −10/s, and the flare's 25%-of-current drain means no deficit can empty the pool.",
+   "L2: every socketed gem was searched in the notes (Elemental Penetration replaces Fire Penetration, line 1209).",
+   "L9: no socket feeds a loop priced at zero. Herald of Ash is marked as clear-only and first to drop.",
+   "L15: Herald of Ash has a Spirit line and a drop order.",
+   "L18: the Invoker notables from memory and the crit chance are kept out of the floor.",
+   "L12: Fan The Flames II sits on Wing Blast, the gem that actually Hits as a Wind skill. Mana Flare sits on Flame Breath, the skill the player uses themselves (line 1242).",
+   "Personal feedback: kept Uhtred's Rite, and spent sockets on damage and penetration, not pickup range."
+  ],
+  "playerBar": {
+   "onTheMove": "Flame Breath is cast while walking at a 30% movement penalty (line 957), which meets the bar. Wing Blast launches you backwards and has no movement penalty on its page. Mana Flare and Fan the Flames trigger themselves.",
+   "buttons": [
+    "Flame Breath",
+    "Wing Blast"
+   ],
+   "newToPlayer": "The two takeaways. (1) Wing Blast in the empty second button slot, with Fan The Flames II in its socket, spends the 2 s of every 6 s that 1.0's new Flame Breath cooldown leaves dead. Each blast on burning enemies fires up to 10 Fan cones (163% of 196–294 base Fire Attack damage, 3.5 m), refilled every 2 s, exactly the gap. Each cone is a Fire Hit, so on cursed enemies it pops Repulsion (the Physical Attack Wave, 0.5 s cooldown, 5 uses) and spreads the compounded Ignite for Elemental Discharge to consume. Wing Blast's knockback is reversed by Empire's Grasp, like the breath, so it pulls instead of scattering. (2) Mana Flare in a Flame Breath socket (line 1117: Attacks can take it; line 1242: player-used skills only): once a second it turns 25% of current Mana into a 2 m Fire Hit at the pull point. At steady state that converts the Mana Remnant and regen income 1:1 into Fire, and it is one more Hit a second on the curse. Bonus (3): the Fan the Flames anoint on the amulet cuts the Ignite Fireflower puts on the player by 25%, with no line in the notes changing it."
+  },
+  "inCharacter": "Flame Breath sits on cooldown for 2 seconds in every 6 now, and I won't leave money on the table. Wing Blast cashes the Fan bank in that gap, and the bank refills in exactly 2 seconds. Meanwhile Mana Flare taxes a quarter of the mana pool every second and pays it back as Fire: the pool never empties, and none of the regen goes unspent."
+ },
+ "run": {
+  "secs": 224,
+  "lookups": 18,
+  "cost": 1.1363147999999998,
+  "agent": "claude"
+ }
+}

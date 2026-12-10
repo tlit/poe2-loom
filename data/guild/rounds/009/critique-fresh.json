@@ -1,0 +1,219 @@
+{
+ "round": 9,
+ "persona": "fresh",
+ "personaName": "Fresh Exile",
+ "kind": "noob",
+ "reviews": [
+  {
+   "build": "009-ailment-scholar",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 2,
+    "originality": 5,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "Poisoned stabs that blow up and turn into spinning blades is a really cool picture. I want to see that.",
+    "It's honest. It says straight out that Viper Strike makes you stand still and could fail the walking rule, instead of hiding it.",
+    "It's completely new compared with the player's builds: no Ignite, no Remnants, no curses, no charms.",
+    "No uniques at all, so I could build it from whatever drops."
+   ],
+   "criticisms": [
+    "FAILS the walking rule, by its own risk note. Viper Strike roots you for about 0.45 s on every stab, and that's 1,020 of the 2,360 DPS, so about 43% of the damage is dealt standing still. 'Press Viper until 6–8 Impales, hold Blade Vortex for a second, then walk' is stopping to load, which is exactly what the player hates. Overall capped at 4.",
+    "Blade Vortex is a 'hold' skill and its movement penalty was never read, so the second button might root me too.",
+    "The 'explosion' is the cool part, but it's left out of the damage number because Impale's stored damage hasn't been read. What's left is about 2,400 DPS from plain stabs and blades. Is that good? It sounds small next to the other builds.",
+    "Lines 555 and 1827 disagree (100% vs 20%). I got lost on which one is real. Was it changed twice?",
+    "There's no main skill until level 52, and before that I just 'level on plain hits'. As a newbie, that's scary.",
+    "'Only the two strongest Poisons tick' took me three reads. I still don't really know what a Poison stack limit is.",
+    "About 4,500 Life with no Armour means one big boss slam kills me."
+   ],
+   "suggestions": [
+    "Find a way to prime Impale while moving, such as a Poison attack that can be used while moving, so the stabbing part isn't rooted. Otherwise this can't pass.",
+    "Read Impale's stored-damage number and put the explosion into the floor. That's the whole selling point, and right now it's worth zero.",
+    "Give a levelling skill for levels 1–52 that already uses Poison or Impale, so the build feels like itself early on."
+   ],
+   "factcheck": [],
+   "comment": "Poison blades orbiting a boss sounds awesome! But you said yourself I have to stand still and stab first, and the player hates that. Plus the explosion I got excited about is worth zero on the sheet. I'm confused and a bit sad."
+  },
+  {
+   "build": "009-attack-savant",
+   "scores": {
+    "fun": 5,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "'Three spears in the dirt, one throw to light the fuse' is the clearest picture in the round. I can count three spears and press the other button. Easy!",
+    "The walking rule passes on released lines: 50% (line 972) × 0.6 (Running Assault, line 696) = 30%, with no tree notables needed.",
+    "Two buttons, both used while moving, and the spears keep zapping on their own.",
+    "Brand new for the player: planted Lightning spears you set off yourself, not Ignite, curses or Remnants.",
+    "It shows where the floor number comes from (3,064% per 3.7 s ≈ 3,700 DPS), and I could actually follow it."
+   ],
+   "criticisms": [
+    "The whole fuse rests on a guess: nothing actually says Explosive Spear sets off Storm Lances. If it doesn't, the build is just 'throw spears', and the risk line admits that.",
+    "Only 1 of the 16 detonation bolts is counted on a boss, so the explosion part is small on paper (531% per spear). The '48 bolts, arena goes white' moment might really be 3 bolts on the boss.",
+    "Defence is thin: about 5,000 Life, no Armour, and nothing against Freeze or Shock (named as a gap, but not fixed).",
+    "Overabundance I and Elemental Penetration take up sockets but add nothing to the number. Two of three supports are 'maybe'.",
+    "How long Explosive Spear takes to throw is memory (0.9 s). Fine, but it's the part I'd press every cycle."
+   ],
+   "suggestions": [
+    "Make the first day-one test 'does Explosive Spear pop a lodged Storm Lance', and give a backup detonator if it doesn't.",
+    "Fill the ailment gap with an actual item: a Thawing Charm, or boots with a named Freeze-duration mod.",
+    "Swap Overabundance I for a support that's priced (more Projectile or Lightning damage), so every socket earns something."
+   ],
+   "factcheck": [],
+   "comment": "Plant three spears, throw one more, boom. I get it right away and I can do it while walking! I just really hope Explosive Spear actually pops them, otherwise I'm only throwing sticks."
+  },
+  {
+   "build": "009-bosser",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "ONE damage button, held while walking, and the big boom goes off by itself. That's my dream setup.",
+    "The walking rule passes exactly: 50% × 0.6 = 30%.",
+    "Honest about power: it admits 'a weak pinnacle build until the tests pass'. I like that it doesn't pretend.",
+    "It tells me what to look for on screen (the Frenzy pip) and where to throw the fuse."
+   ],
+   "criticisms": [
+    "The Frenzy fuse is the whole fun part, but nothing shows Storm Lance alone can Electrocute or Pin a boss. Without that, it's 4,800 DPS of zapping rods and nothing goes boom.",
+    "Lightning Spear is listed as a skill but 'not pressed for damage'. Why is it in my layout? That confused me (L11).",
+    "Two ascendancy nodes are memory guesses (Traveller's Wisdom, Sustained Flow) that the floor doesn't even use. That's padding.",
+    "It's almost the same build as the Attack Savant (Storm Lance Pathfinder, Running Assault, Combat Frenzy). It's less original inside the Guild.",
+    "Weak defences: about 4,500 Life, 0 Armour, no ailment answer.",
+    "It assumes a 300-average spear while the Savant assumes 180. Which one is a normal rare? The numbers aren't comparable."
+   ],
+   "suggestions": [
+    "Add a sure Electrocute or Pin source (a support or weapon mod that builds Electrocute) so Combat Frenzy actually fires on bosses.",
+    "Drop Lightning Spear from the skill list and put the 'does it detonate?' question only in the tests.",
+    "Replace the memory-rank Pathfinder picks with Sustainable Practices (line 697), which is read and gives an Elemental layer."
+   ],
+   "factcheck": [],
+   "comment": "One button and it explodes on its own? Yes please! But if the boss never gets Electrocuted, my fuse never lights, and that feels like the first thing to prove."
+  },
+  {
+   "build": "009-defence-auditor",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 4,
+   "plaudits": [
+    "'Lay a minefield and light it' sounds fun, and 735% clouds are big numbers.",
+    "It finally tells me what kills me: a 10k slam, with 5,900 as the ceiling. Plain and useful.",
+    "It even prices what a dodge-roll costs (about 0.6 s).",
+    "It read line 851 and built around it instead of ignoring it."
+   ],
+   "criticisms": [
+    "FAILS the walking rule: both buttons are at −70% movement while pressed, and the build admits no read 1.0 source cuts that to 30%. Overall capped at 4.",
+    "The rotation is 'Grenade, Grenade, Shot'. Two buttons, but it's a 3-press pattern, and I'd mess up the count.",
+    "Both Witchhunter nodes are memory and counted as zero. So why Witchhunter? The ascendancy does nothing on the sheet.",
+    "All three Gas Grenade supports are 'unread, upside'. Lots of sockets that might do nothing.",
+    "'Fan The Flames: off-limits for the player's own build ideas, but legitimate here.' I don't understand what that sentence means.",
+    "It says 'the fiery blasts are what Ignite the boss', but its own evidence says Explosive Shot can no longer Ignite (line 882), and I couldn't tell whether the clouds Ignite either."
+   ],
+   "suggestions": [
+    "Move to a class or ascendancy with a read movement-penalty cut (Pathfinder's Running Assault takes 70% to 42%), and add Mobility to get nearer 30%.",
+    "Read the Witchhunter nodes before choosing them, or pick an ascendancy whose nodes count on the sheet.",
+    "Explain the Ignite plainly: what Ignites the boss, so Explosive Shot's extra explosion has something to work with?"
+   ],
+   "factcheck": [
+    {
+     "claim": "The fiery blasts Ignite the boss, which feeds Explosive Shot's Ignite explosion",
+     "verdict": "unverified",
+     "note": "The build's own evidence (line 882) says Explosive Shot can no longer Ignite, and nothing shows that the cloud Explosion Ignites. It's kept out of the floor, so the floor isn't affected."
+    }
+   ],
+   "comment": "I love the minefield idea and finally someone told me how big a hit kills me! But walking at −70% every time I press a button is the exact thing the player said no to."
+  },
+  {
+   "build": "009-guide-writer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 5,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "The easiest to read in the round: one crossbow, two buttons, lay bolts, tap the Detonator. The flask rule is spelled out.",
+    "No uniques ever, and a clear upgrade order (crossbow damage first). I could actually follow it.",
+    "It tells me where to look (the clip counter) and when to press (clip empty).",
+    "Bolts stay in the ground for 10 s, so dodging doesn't waste anything. That's nice for a newbie who panics."
+   ],
+   "criticisms": [
+    "The walking pass leans on four 0.5-tree notables that may not exist in 1.0. Without them Explosive Shot is at 42%, which is over the 30% bar. It's honest about it, but it's a big 'maybe'.",
+    "Stormblast's own movement penalty and attack speed were never read, only assumed to be 70% and 100%. The key button is a guess.",
+    "It assumes only 7 of 15 bolts land near a boss. Is that a lot or a little? I don't know how spread out they are.",
+    "About 4,500 Life with no Armour, so slams kill me, and only Freeze is covered.",
+    "Reload, 5 shots, then Explosive Shot (which has its own reload): it's two buttons, but the reload timing confused me."
+   ],
+   "suggestions": [
+    "Read Stormblast Bolts' penalty first. If it's 50% like the spears, the walking maths gets much easier.",
+    "Give the plain fallback if the 1.0 tree lacks those notables (the Galvanic Rounds arcs) and its DPS number, up front where I'll see it.",
+    "Add a Stone Charm or Armour-type gear so a slam isn't instant death."
+   ],
+   "factcheck": [],
+   "comment": "This is the one I'd actually try first, because I understood every step! I just hope the tree still has those walking notables, or my Detonator shot gets slow."
+  },
+  {
+   "build": "009-resource-alchemist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "One button, held while walking, at 22.5% penalty with Mobility. Passes the walking rule easily.",
+    "Bombs that plant and pop themselves sound cool, and they chain through packs.",
+    "Honest money talk: 1,800 DPS it can prove, and the bombs left out until they're timed.",
+    "It even has a Mana ledger, so I know whether I'll run out."
+   ],
+   "criticisms": [
+    "1,800 DPS is the lowest floor in the round. On a boss it's basically 'throw a spear'.",
+    "The whole bomb idea depends on crits (about 14.5% a second) and on a boss Ailment Threshold nobody has read, so the bombs might pop rarely on bosses.",
+    "Cast on Critical costs 100 Spirit, which is a lot for something that hasn't been priced.",
+    "The Fire Infusions just float away unused. It says so, but it feels like a wasted part.",
+    "The layout lists Living Bomb as its own skill, not inside Cast on Critical the way the game shows it. That confused me for a second.",
+    "'Energy per Power of enemies' — I have no idea what that means.",
+    "The pitch says the real value is the takeaways for the player, which makes the build itself feel like an afterthought."
+   ],
+   "suggestions": [
+    "Add crit chance on the weapon and the tree with numbers, so the bomb rate is something I can see.",
+    "Give a spender for the Fire Infusions, or say plainly which skill should eat them.",
+    "Draw the gems as Cast on Critical → Living Bomb, like the game shows them."
+   ],
+   "factcheck": [],
+   "comment": "Seeds that blow up when I hit stuff is a fun idea and I only press one button! But 1,800 damage sounds tiny, and I don't get why I'm keeping orbs I never use."
+  }
+ ],
+ "run": {
+  "secs": 61,
+  "lookups": 0,
+  "cost": 0.6560782000000001,
+  "agent": "claude"
+ }
+}

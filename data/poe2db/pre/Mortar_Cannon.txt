@@ -1,0 +1,409 @@
+# poe2db: Mortar_Cannon
+# source: https://poe2db.tw/us/Mortar_Cannon
+# fetched: 2026-12-10T06:18:13.487Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
+
+- Mortar Cannon SkillGemMortarCannon
+- Supported By /35
+- Microtransactions /2
+- Mortar Cannon GrenadeTotem
+- Mortar Cannon GrenadeTotemVampiric
+- Mortar Cannon GrenadeTotemVerisium
+Mortar Cannon
+Totem
+Grenade, Duration, Meta
+Tier: 11
+Level: (11—20)
+Cost: (57—121) Mana
+Requires: Level (41—90), (41—86) Str, (41—86) Dex
+Requires: Crossbows
+Raise a cannon Ballista Totem which uses socketed Grenade Skills, with significantly improved Cooldown Recovery Rate.
+Mortar Cannon
+Totem duration is 8 seconds
+Limit 1 Totems
+Totem gains +(0—75)% to all Elemental Resistances
+Totem gains +(0—35)% to Chaos Resistance
+base skill summons totems [1]
+base totem range [120]
+can perform skill while moving [1]
+display statset no hit damage [1]
+is ranged attack totem [1]
+is totem [1]
+movement speed +% final while performing action [-70]
+movement speed acceleration +% per second while performing action [160]
+movement speed while performing action locked duration % [50]
+skill is deploy skill [1]
+totem targets ignoring action distance [1]
+Additional Effects From Quality:
+(0—20)% increased Area of Effect for Skills used by Totems
+Limit (0—1) Totems
+Support
+Supported Grenade Skills have 100% increased Cooldown Recovery Rate
+Supported Skills have 50% less Attack speed
+Supported Grenade Skills deal 50% less Damage
+base skill is ballistified [1]
+base skill is totemified [1]
+ignore muzzle flash animation name override [1]
+muzzle flash animation index [1]
+skill disabled unless cloned [2]
+Place one or more Skill Gems into this Meta Gem's sockets in the Skills Panel. The socketed Skills will be incorporated into the Meta Gem's effect.
+- Mortar Cannon:Now has a Cooldown equal to the Cooldown of the socketed Grenade Skill. Now has a duration of 12 seconds (previously 8), and now has 35% less Life. Now costs 50% less to place, and has 50% less Mana Cost of Supported Grenade Skills. Fixed an issue where Mortar Cannon has a limit of 2 by default, despite stating it was limited to 1.
+- Fixed a bug where Mortar Cannon's increased cooldown recovery rate for socketed skills stat did not function.
+Show hidden stats Open Video
+## Recommended Support Gems /2
+Tier | Gems
+2 | Font of Blood, Urgent Totems I, Adhesive Grenades I
+4 | Payload
+## From /1
+Uncut Skill Gem (Level 11)
+## Level Effect /30
+Level | Requires Level | Str | Dex | Mana | Totem gains {0:+d}% to all Elemental Resistances | Totem gains +{0}% to Chaos Resistance
+11 | 41 | 41 | 41 | 57 | 0 |
+12 | 46 | 46 | 46 | 62 | 0 |
+13 | 52 | 51 | 51 | 68 | 5 |
+14 | 58 | 57 | 57 | 74 | 15 | 5
+15 | 64 | 62 | 62 | 81 | 25 | 10
+16 | 66 | 64 | 64 | 88 | 35 | 15
+17 | 72 | 70 | 70 | 95 | 45 | 20
+18 | 78 | 75 | 75 | 103 | 55 | 25
+19 | 84 | 80 | 80 | 112 | 65 | 30
+20 | 90 | 86 | 86 | 121 | 75 | 35
+21 | | | | 131 | 75 | 35
+22 | | | | 141 | 75 | 35
+23 | | | | 152 | 75 | 35
+24 | | | | 163 | 75 | 35
+25 | | | | 175 | 75 | 35
+26 | | | | 188 | 75 | 35
+27 | | | | 202 | 75 | 35
+28 | | | | 217 | 75 | 35
+29 | | | | 232 | 75 | 35
+30 | | | | 248 | 75 | 35
+31 | | | | 265 | 75 | 35
+32 | | | | 284 | 75 | 35
+33 | | | | 303 | 75 | 35
+34 | | | | 323 | 75 | 35
+35 | | | | 345 | 75 | 35
+36 | | | | 368 | 75 | 35
+37 | | | | 392 | 75 | 35
+38 | | | | 418 | 75 | 35
+39 | | | | 445 | 75 | 35
+40 | | | | 473 | 75 | 35
+Acronym
+Cooldown, Attack speed, Totem, Recovery, Resistance, Limit, Grenade
+Id
+MortarCannon
+BaseType
+Mortar Cannon
+Class
+Meta Skill Gem
+TargetTypes
+Ground
+Type
+SummonsTotem, SummonsAttackTotem, Duration, Trappable, Mineable, Meta, Limit, Grenade, TotemsAreBallistae, SummonsAttackTotem, UsableWhileMoving
+ItemType
+Metadata/Items/Gem/SkillGemMortarCannon
+ActiveSkillsCode
+mortar_cannon
+## Version history /4
+Version | Changes
+1.0.0 | - Mortar Cannon:Now has a Cooldown equal to the Cooldown of the socketed Grenade Skill. Now has a duration of 12 seconds (previously 8), and now has 35% less Life. Now costs 50% less to place, and has 50% less Mana Cost of Supported Grenade Skills. Fixed an issue where Mortar Cannon has a limit of 2 by default, despite stating it was limited to 1.
+- Fixed a bug where Mortar Cannon's increased cooldown recovery rate for socketed skills stat did not function.
+0.5.5d | * Fixed a bug where Vampiric Mortar Cannon, Artillery Ballista, Siege Ballista could not be applied to skills through the cosmetics UI.
+0.4.0 | - Mortar Cannon now grants 25% of Damage Gained as extra Fire, from 15%.
+- Mortar Cannon adjusted attack animation to begin later after summoning the cannon.
+0.3.0 | - Added a new Strength/Dexterity Persistent Buff Gem — Mortar Cannon: Raises a cannon Totem which uses socketed Grenaded Skills, with significantly improved Cooldown Recovery Rate.
+- Mortar Cannon grants 15% of Damage Gained as extra Fire.
+## Supported By /35
+Efficiency ITier: 1
+Supports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+Efficiency IITier: 4 (Item Level 45)
+Supports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+LifetapTier: 2 (Item Level 16)
+Supports any Skill, turning its Mana cost into a Life cost. Does not support Skills which reserve Spirit.
+Atalui's BloodlettingSupports any Skill, turning a portion of its Mana cost into a Life cost. Does not support Skills which reserve Spirit. Supported Skills Gain a portion of their Life cost as extra Physical Damage.
+Compressed Duration ITier: 1
+Supports any skill that has a duration making that duration shorter.
+Compressed Duration IITier: 3 (Item Level 33)
+Supports any skill that has a duration making that duration shorter.
+Prolonged Duration ITier: 1
+Supports any skill that has a duration, making that duration longer.
+Prolonged Duration IITier: 3 (Item Level 33)
+Supports any skill that has a duration, making that duration longer.
+Font of BloodTier: 2 (Item Level 16)
+Supports Skills which create Totems. Totems created by supported Skills generate a Font of Blood which will Leech Life to Allies within it.
+Urgent Totems ITier: 2 (Item Level 16)
+Supports Skills which create Totems, causing those Skills to place Totems much more quickly.
+Urgent Totems IITier: 3 (Item Level 33)
+Supports Skills which create Totems, causing those Skills to place Totems much more quickly.
+Urgent Totems IIITier: 4 (Item Level 45)
+Supports Skills which create Totems, causing those Skills to place Totems much more quickly. Totems created by Supported Skills have increased Attack and Cast Speed.
+Reinforced Totems ITier: 3 (Item Level 33)
+Supports Skills which create Totems. Totems created by Supported Skills have additional Elemental Resistances.
+Reinforced Totems IITier: 5 (Item Level 55)
+Supports Skills which create Totems. Totems created by Supported Skills have additional Elemental Resistances.
+Cirel's CultivationSupports Skills which create Totems, preventing you from having more than one of that Totem but granting significant benefits for Supported Totems based how many allied Totems are near them. Does not Support Skills used by Minions.
+Splinter Totem ITier: 3 (Item Level 33)
+Supports Skills which create Totems, preventing having more than one active Totem but causing that Totem to splinter into smaller versions of itself after it uses an Attack or Spell, with each Totem becoming less effective. Each splintered Totem can further splinter, up to a maximum. Does not Support Skills used by Minions. Only one Totem can be splintering at a time.
+Splinter Totem IITier: 5 (Item Level 55)
+Supports Skills which create Totems, preventing having more than one active Totem but causing that Totem to splinter into smaller versions of itself after it uses an Attack or Spell, with each Totem becoming less effective. Each splintered Totem can further splinter, up to a maximum. Does not Support Skills used by Minions. Only one Totem can be splintering at a time.
+Hardy Totems ITier: 2 (Item Level 16)
+Supports Skills which create Totems, causing those Totems to have more Life.
+Hardy Totems IITier: 4 (Item Level 45)
+Supports Skills which create Totems, causing those Totems to have more Life.
+Tawhoa's TendingSupports Skills which create Totems, causing those Totems to have more Life. Totems created by Supported Skills explode on death, dealing Physical damage based on their Life.
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+Overabundance ITier: 1
+Supports Skills which have a Limit, increasing that Limit at the cost of their duration. Only applies to restrictions that use the word "Limit".
+Overabundance IITier: 4 (Item Level 45)
+Supports Skills which have a Limit, increasing that Limit at the cost of their duration. Only applies to restrictions that use the word "Limit".
+Overabundance IIISupports Skills which have a Limit, doubling that Limit, but Cursing yourself on Supported Skill use. Only applies to restrictions that use the word "Limit". Cannot support Persistent Skills.
+MobilityTier: 3 (Item Level 33)
+Supports skills that can be used while moving, allowing you to move faster while using them.
+PayloadTier: 4 (Item Level 45)
+Supports Skills which fire Grenades, giving fired Grenades a chance to activate again, but lengthening their cooldowns.
+Adhesive Grenades ITier: 2 (Item Level 16)
+Supports Grenade Skills. Grenades from Supported Skills do not bounce, instead halting movement where they intially land, but doing lower damage when they detonate.
+Adhesive Grenades IITier: 3 (Item Level 33)
+Supports Grenade Skills. Grenades from Supported Skills do not bounce, instead halting movement where they intially land.
+DeliberationTier: 3 (Item Level 33)
+Supports skills that can be used while moving, causing you to move slower while using them, but granting more damage in exchange.
+Font of ManaTier: 2 (Item Level 16)
+Supports Skills which create Totems. Totems created by supported Skills generate a Font of Mana which will Leech Mana to Allies within it.
+Profanity ITier: 1
+Supports Skills you use yourself. Supported Skills consume a Corpse on use, dealing more Chaos Damage if they do.
+Profanity IITier: 5 (Item Level 55)
+Supports Skills you use yourself. Supported Skills consume many Corpses on use, dealing more Chaos Damage per Corpse consumed.
+CatharsisTier: 2 (Item Level 16)
+Supports any Skill you use yourself, causing supported Skill to detonate Volatility that is present on you. Supported Skill can only be used while you have a certain amount of Volatility and cannot support Skills which already have another Condition.
+## Microtransactions /2
+Vampiric Mortar Cannon Effect
+Mortar Cannon Skin, Vampiric
+Cost: 85
+Your Mortar Cannon becomes a Vampiric Effect.
+Verisium Mortar Cannon Effect
+Mortar Cannon Skin
+Cost: 80
+Your Mortar Cannon becomes a Verisium Effect.
+Mortar Cannon
+Construct
+GrenadeTotem" data-category="MonsterVarieties">SpectreTagsconstruct, immobile, not_dex, not_int, small_height, stone_armour, Unarmed_onhit_audio
+Life
+100%
+Armour
++100%
+Resistance
+0%
+Damage
+100%
+Accuracy
+100%
+Critical Hits Chance
+5%
+Critical Damage Bonus
++30%
+Attack Distance
+6 ~ 6
+Attack Time
+1 Second
+Damage Spread
+±0%
+Experience
+100%
+Model Size
+100%
+Type
+GrenadeTotem
+Metadata
+GrenadeTotem
+IsSummoned
+Y
+Reservation
+50
+Resistance
+0%
+Reservation
+30%
+Resistance
+0%
+Show AI Script
+## Object Type
+version 2
+abstract
+extends "Metadata/Monsters/Totems/Totem"
+Actor
+{
+slow_animations_go_to_idle = false
+}
+Show Path of Building Spectre.lua -- src\Data\Spectres.lua
+minions["Metadata/Monsters/Totems/GrenadeTotem"] = {
+fireResist = 0,
+coldResist = 0,
+lightningResist = 0,
+chaosResist = 0,
+name = "Mortar Cannon",
+life = 1,
+damage = 1,
+damageSpread = 0,
+attackTime = 1,
+attackRange = 6,
+accuracy = 1,
+skillList = {
+},
+modList = {
+},
+}
+Mortar Cannon
+Construct
+GrenadeTotemVampiric" data-category="MonsterVarieties">SpectreTagsconstruct, immobile, not_dex, not_int, small_height, stone_armour, Unarmed_onhit_audio
+Life
+100%
+Armour
++100%
+Resistance
+0%
+Damage
+100%
+Accuracy
+100%
+Critical Hits Chance
+5%
+Critical Damage Bonus
++30%
+Attack Distance
+6 ~ 6
+Attack Time
+1 Second
+Damage Spread
+±0%
+Experience
+100%
+Model Size
+100%
+Type
+GrenadeTotem
+Metadata
+GrenadeTotemVampiric
+IsSummoned
+Y
+Reservation
+50
+Resistance
+0%
+Reservation
+30%
+Resistance
+0%
+Show AI Script
+## Object Type
+version 2
+abstract
+extends "Metadata/Monsters/Totems/Totem"
+Actor
+{
+slow_animations_go_to_idle = false
+}
+Show Path of Building Spectre.lua -- src\Data\Spectres.lua
+minions["Metadata/Monsters/Totems/GrenadeTotemVampiric"] = {
+fireResist = 0,
+coldResist = 0,
+lightningResist = 0,
+chaosResist = 0,
+name = "Mortar Cannon",
+life = 1,
+damage = 1,
+damageSpread = 0,
+attackTime = 1,
+attackRange = 6,
+accuracy = 1,
+skillList = {
+},
+modList = {
+},
+}
+Mortar Cannon
+Construct
+GrenadeTotemVerisium" data-category="MonsterVarieties">SpectreTagsconstruct, immobile, not_dex, not_int, small_height, stone_armour, Unarmed_onhit_audio
+Life
+100%
+Armour
++100%
+Resistance
+0%
+Damage
+100%
+Accuracy
+100%
+Critical Hits Chance
+5%
+Critical Damage Bonus
++30%
+Attack Distance
+6 ~ 6
+Attack Time
+1 Second
+Damage Spread
+±0%
+Experience
+100%
+Model Size
+100%
+Type
+GrenadeTotem
+Metadata
+GrenadeTotemVerisium
+IsSummoned
+Y
+Reservation
+50
+Resistance
+0%
+Reservation
+30%
+Resistance
+0%
+Show AI Script
+## Object Type
+version 2
+abstract
+extends "Metadata/Monsters/Totems/Totem"
+Actor
+{
+slow_animations_go_to_idle = false
+}
+Show Path of Building Spectre.lua -- src\Data\Spectres.lua
+minions["Metadata/Monsters/Totems/GrenadeTotemVerisium"] = {
+fireResist = 0,
+coldResist = 0,
+lightningResist = 0,
+chaosResist = 0,
+name = "Mortar Cannon",
+life = 1,
+damage = 1,
+damageSpread = 0,
+attackTime = 1,
+attackRange = 6,
+accuracy = 1,
+skillList = {
+},
+modList = {
+},
+}
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

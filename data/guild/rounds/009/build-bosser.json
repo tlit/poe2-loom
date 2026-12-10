@@ -1,0 +1,235 @@
+{
+ "id": "009-bosser",
+ "round": 9,
+ "persona": "bosser",
+ "personaName": "The Pinnacle Bosser",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "Three Rods and a Fuse: Auto-Detonating Storm Lance Pathfinder",
+  "pitch": "A spear Pathfinder who keeps three electrified Storm Lances lodged around the boss while walking. Every Frenzy Charge turns the next throw into a fuse: 1.5 s of bolts every 0.2 s, then a 16-bolt detonation at 531% that fires by itself and lays Shocked Ground. It is the only build in the Guild ledger that passes the movement bar exactly through Running Assault (50% × 0.6 = 30%), with one damage button.",
+  "class": "Ranger",
+  "ascendancy": "Pathfinder: Running Assault first; the remaining notables are memory-rank picks (flask and evasion nodes) that I have not verified in 1.0 data",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Running Assault",
+    "why": "40% less movement speed penalty from using skills while moving (1.0 line 696, released). Storm Lance's 1.0 penalty is 50% (line 972), so 50 × 0.6 = 30% while throwing. Without it the build fails the bar."
+   },
+   {
+    "order": 2,
+    "node": "Traveller's Wisdom",
+    "why": "MEMORY RANK, not verified: flask sustain for the defence ledger. Swap it for any verified Pathfinder flask or evasion notable on day one. The floor does not count it."
+   },
+   {
+    "order": 3,
+    "node": "Sustained Flow",
+    "why": "MEMORY RANK, not verified: flask effect and uptime. The floor does not count it."
+   }
+  ],
+  "engine": "Storm Lance (cached poe2db page: Attack, 60% of base attack speed, 85–187% at gem 20, can be used while moving) throws a spear that lodges and fires a bolt every 0.8 s for 6 s (91%, 100% Lightning, chains 4–6, limit 3 lodged). On a boss that is a steady 3.75 bolts a second from three rods. When you hold a Frenzy Charge, the throw consumes it: that spear fires a bolt every 0.2 s for 1.5 s (102% at gem 20, line 982) and then detonates on its own, firing 16 bolts at 531% Attack Damage (line 982, up from 405%) within 3 m and creating Shocked Ground for 8 s. No other skill is needed to set it off. Combat Frenzy (30 Spirit) grants the Frenzy Charge when you Electrocute or Pin, at most once every 6.1 s, or 5.1 s at 20% quality (cached page). DPS sheet (L3), one timeline, in % of an average weapon hit, with a 300-average endgame rare spear assumed. Throw hit: 187% × 1.21 throws/s (1.55 base APS assumed × 0.6 × 1.30 from +30% increased attack speed) = 226%/s. Lodged bolts: 3 rods × 1.25/s × 91% = 341%/s; spare throws add nothing because of the limit of 3. FLOOR = 567%/s × 300 × 2.8 (an assumed +180% increased Lightning/Projectile/Attack pool, added as increased) ≈ 4,760 DPS. UPSIDE, gated on tests (L18/L20): the Frenzy cycle every 5.1 s gives 7.5 bolts × 102% + 1 detonation bolt × 531% = 1,296% per 5.1 s, so +254%/s, total ≈ 6,900 DPS. If 4 of the 16 detonation bolts can hit one boss, add 3 × 531 / 5.1 = 312%/s, total ≈ 9,500 DPS. Shocked Ground's increased damage taken is not priced, because the boss has to stand on it.",
+  "skills": [
+   {
+    "name": "Storm Lance",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Elemental Penetration",
+     "Prolonged Duration I",
+     "Execute II"
+    ],
+    "why": "The only damage button. Elemental Penetration (line 1209) replaces the removed Lightning Penetration. Prolonged Duration I lengthens both the 6 s rods and the Shocked Ground, so the 3-rod cap stays full while you reposition. Execute II pays off in the boss's last phase; its value is unread, so the floor does not count it."
+   },
+   {
+    "name": "Combat Frenzy",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "30 Spirit, no supports, so the cost stays at 30 (L15). It is the only Frenzy source, and Frenzy is what turns a throw into a detonation."
+   },
+   {
+    "name": "Lightning Spear",
+    "role": "utility",
+    "set": 1,
+    "supports": [],
+    "why": "Not pressed for damage. Day-one test only: does its burst count as 'Detonated by another Skill' for a plain lodged Storm Lance? If it does, it becomes button 2 and each rod pops for 16 bolts at 531%. If it does not, drop it."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare spear: high Physical damage, added Lightning, increased attack speed, +level of Projectile skills",
+    "why": "Every figure in the sheet is a % of this weapon's hit. The sheet assumes a 300-average hit.",
+    "required": true
+   },
+   {
+    "slot": "offhand",
+    "name": "Rare buckler or quiver-free off-hand with Evasion and Life",
+    "why": "Evasion layer",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Evasion body armour: +Life, resistances",
+    "why": "Pool and Evasion",
+    "required": true
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask (rare, instant-recovery prefix)",
+    "why": "Recovery while walking",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Storm Lance costs 46 Mana per throw at 1.21 throws/s, about 56 Mana/s",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Lightning Damage",
+    "why": "Bolts and the detonation are 100% Lightning",
+    "nodes": []
+   },
+   {
+    "keyword": "Projectile Damage",
+    "why": "Every hit is a projectile",
+    "nodes": []
+   },
+   {
+    "keyword": "Skill Effect Duration",
+    "why": "Longer rods and Shocked Ground",
+    "nodes": []
+   },
+   {
+    "keyword": "Frenzy Charge",
+    "why": "More detonation cycles than Combat Frenzy's 5.1 s cap",
+    "nodes": []
+   },
+   {
+    "keyword": "Evasion Rating",
+    "why": "Main mitigation layer",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Pool: about 4,500 Life (rare gear plus tree, assumed). No Energy Shield.",
+   "Physical mitigation: Evasion about 15,000 on a rare set; the chance to evade a pinnacle hit is not computed, since accuracy is unknown. Armour 0, so the largest raw Physical hit survived is about 4,500.",
+   "Elemental mitigation: 75% resistances, so the largest raw Elemental hit survived is about 18,000 (4,500 ÷ 0.25).",
+   "Recovery: Life Flask, plus Pathfinder flask nodes (memory rank, not counted).",
+   "Ailment protection: none priced. Add a Thawing or Stone charm suffix as the day-one pick."
+  ],
+  "progression": {
+   "levelling": "Lightning Spear from level 6 as the damage. Storm Lance takes over at 14. Running Assault is the first ascendancy pick.",
+   "earlyMaps": "Storm Lance with Combat Frenzy. Expect about 4,000 to 5,000 DPS on the floor alone.",
+   "endgame": "A 300+ average spear and duration on the tree. Run the detonator and multi-bolt tests to unlock the 9,500 DPS upside."
+  },
+  "playstyle": "Hold Storm Lance and walk. Rods pile up around the boss and keep zapping. When the Frenzy Charge icon (memory: an orange charge pip by the buff bar) lights up, the next throw is the fuse: aim it at the boss's feet, keep walking, and it detonates by itself 1.5 s later.",
+  "budget": "low",
+  "difficulty": 2,
+  "risks": [
+   "Combat Frenzy needs Electrocute or Pin. It is not shown that Storm Lance alone causes either on a pinnacle boss, so the Frenzy cycle is the first day-one test (L20) and is outside the floor.",
+   "How many of the 16 detonation bolts can hit one target is unread. The floor counts 1.",
+   "The floor is only about 4,800 DPS. Honestly, it is a weak pinnacle build until the tests pass.",
+   "Every Pathfinder notable after Running Assault is memory rank."
+  ],
+  "evidence": [
+   {
+    "claim": "Storm Lance detonation deals 189–531% Attack Damage; the Frenzy variant deals 36–102%",
+    "source": "Version_1.0.0.txt line 982",
+    "rank": "released"
+   },
+   {
+    "claim": "Storm Lance has a 50% movement penalty in 1.0",
+    "source": "Version_1.0.0.txt line 972",
+    "rank": "released"
+   },
+   {
+    "claim": "Running Assault gives 40% less movement speed penalty",
+    "source": "Version_1.0.0.txt line 696 (Pathfinder section)",
+    "rank": "released"
+   },
+   {
+    "claim": "Frenzy Storm Lance: a bolt every 0.2 s for 1.5 s, auto-detonates with 16 bolts and leaves Shocked Ground for 8 s; lodged spear: a bolt every 0.8 s, limit 3, 6 s duration",
+    "source": "node tools/poe2db.mjs page \"Storm Lance\"",
+    "rank": "released"
+   },
+   {
+    "claim": "Combat Frenzy: 30 Spirit, a Frenzy Charge on Freeze, Electrocute or Pin, at most once every 6.1–7.3 s, minus up to 1 s from quality",
+    "source": "poe2db page Combat Frenzy",
+    "rank": "released"
+   },
+   {
+    "claim": "Lightning Spear is not in Running Assault's section and has a 50% penalty (line 972); its page carries a 100% more chance to Shock",
+    "source": "poe2db page Lightning Spear; line 972",
+    "rank": "released"
+   },
+   {
+    "claim": "Brutality III lets Hits from the supported skill ignore Physical Damage Reduction some of the time; Execute I–III deal more damage to Low Life enemies",
+    "source": "Supported By list on the Storm Lance poe2db page (support text only, magnitudes unread)",
+    "rank": "released"
+   },
+   {
+    "claim": "Armour Explosion's Skill Gems list shows only Armour Breaker, at 75–365% in 1.0",
+    "source": "data/poe2db/pre/Armour_Explosion.txt",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L3: one timeline, with the floor in % of weapon hit and in DPS",
+   "L18/L20: the Frenzy cycle and multi-bolt detonation sit in the upside, not the floor",
+   "L23: the penalty is worked out from line 972 × line 696 'less', not averaged",
+   "L15: a Spirit line for Combat Frenzy with no supports",
+   "L1: each support on one skill only",
+   "L24: a defence ledger with the largest hits",
+   "L2: Elemental Penetration, not the removed Lightning Penetration",
+   "BROKE L7 in part: I give no unique-free tier because the build has no uniques. I also left some Pathfinder nodes at memory rank (flagged) because I had run out of lookups."
+  ],
+  "playerBar": {
+   "onTheMove": "Storm Lance can be used while moving. Its 50% penalty (line 972) × 0.6 from Running Assault (line 696) = 30%, exactly at the limit. Detonations fire by themselves while you walk.",
+   "buttons": [
+    "Storm Lance"
+   ],
+   "newToPlayer": "Lodged-spear detonations on a Frenzy fuse: a Lightning payoff that sets itself off, with no Remnants, no Ignite, no curse and no charm loop."
+  },
+  "takeaways": [
+   {
+    "title": "Repulsion Waves lose damage to boss Armour: Brutality III ignores it",
+    "socket": "Repulsion: replace Brutality II with Brutality III (same category, so not both)",
+    "scales": "Every Repulsion Wave, which is a Physical Attack",
+    "source": "Brutality III text in poe2db's Supported By list: 'chance to ignore Physical Damage reduction' (magnitude unread)",
+    "test": "On a pinnacle-tier armoured boss, compare Repulsion Wave numbers with Brutality II and then III over 30 s. Keep III if the waves are ≥10% higher."
+   },
+   {
+    "title": "Elemental Discharge loses damage to Fire Resistance",
+    "socket": "Elemental Discharge: Elemental Penetration (the old Fire Penetration was removed and merged into it)",
+    "scales": "Each Discharge consuming the Ignite, and each Remnant Fire blast if socketed there instead",
+    "source": "Version_1.0.0.txt line 1209 (Fire Penetration → Elemental Penetration)",
+    "test": "Discharge hit on a fire-resistant map boss with and without it. Keep it if the gain beats your current third support."
+   },
+   {
+    "title": "The last 35% of a boss's Life gets no bonus",
+    "socket": "Elemental Discharge or the Explosive Transmutation host: Execute II (one skill only)",
+    "scales": "Discharge or Remnant blasts against Low Life bosses",
+    "source": "Execute I–III text in poe2db's Supported By list (magnitude unread)",
+    "test": "Read the gem's 'more damage vs Low Life' value in game. Keep it if value × 35% of the fight beats your weakest support's multiplier."
+   },
+   {
+    "title": "Shocked Ground under the boss would raise every hit, wave and blast",
+    "socket": "Weapon set 2 or a spare skill slot: Storm Lance with a Frenzy Charge (Frenzy from Wing Blast is not counted, as it is already yours)",
+    "scales": "All damage the boss takes while it stands on Shocked Ground (8 s from one detonation)",
+    "source": "poe2db page Storm Lance (Frenzy detonation creates Shocked Ground, 8 s); line 982",
+    "test": "Check whether a weapon swap to a spear for one throw costs Flame Breath uptime. It only earns a place if Shocked Ground is up on the boss ≥60% of the time. It is a third press, so it only fits if it replaces a pressed button."
+   }
+  ],
+  "inCharacter": "Floor: 567% of weapon hit per second, about 4,800 DPS. I will not pretend otherwise, and nothing speculative goes in it. The detonation is the multiplier I want: 531% on a self-firing fuse, and if one boss eats four of the 16 bolts the sheet doubles. Prove Electrocute → Frenzy on day one, or this is a mapper with a nice gimmick."
+ },
+ "run": {
+  "secs": 199,
+  "lookups": 17,
+  "cost": 1.1437036000000003,
+  "agent": "claude"
+ }
+}

@@ -1,0 +1,543 @@
+{
+ "nodes": [
+  {
+   "id": "flame-breath-quality",
+   "label": "20% gem quality",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Rage cost ignored 1 s longer: breath runs 5 of 6 s (×1.25 uptime)",
+   "detail": [
+    "Flame_Breath.txt line 43: 'Rage cost is ignored for an additional (0—1) second'",
+    "Also (0—20)% more Area of Effect (line 44), not counted on the sheet",
+    "Assumes the breath ends when its Rage-free window ends: timing test needed"
+   ]
+  },
+  {
+   "id": "powertread",
+   "label": "Powertread",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "New 1.0 copy: 20% Power Charge Remnants instead, plus Power Leylines",
+   "detail": [
+    "Version_1.0.0.txt lines 291–295; old copies unaffected",
+    "Costs about 70% boot resistance",
+    "Pass mark: at least half of breaths Empowered (f ≥ 0.5)"
+   ]
+  },
+  {
+   "id": "into-the-breach",
+   "label": "Into the Breach",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Remnant income for payoffs and, through Powertread, for Power Charges",
+   "detail": [
+    "Path: Into the Breach → Waking Dream → Unravelling → Choice of Power"
+   ]
+  },
+  {
+   "id": "chayula-remnants",
+   "label": "Remnants",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Picked-up Remnants; 20% become Power Charge Remnants (×0.8 on the rest)",
+   "detail": [
+    "Line 292 'instead': Purple Flames stacks and Into the Breach blasts run at ×0.8",
+    "Untested: whether Power Charge Remnants still set off Explosive Transmutation"
+   ]
+  },
+  {
+   "id": "power-charges",
+   "label": "Power Charges",
+   "type": "resource",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Spend 0.167/s (1 per breath); needs 0.83 Remnant pickups/s on a boss",
+   "detail": [
+    "Supply: Powertread Remnants plus Power Leylines (rate unread)",
+    "Day-one test: Empowered breaths out of 10 on a boss"
+   ]
+  },
+  {
+   "id": "flame-breath",
+   "label": "Flame Breath",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "The one button: held while walking at −30%, 6 s cooldown from channel start",
+   "detail": [
+    "Cycle 4 on / 2 off without Rage; 5 / 1 at 20% quality",
+    "Floor: 409 × 11.52 × 0.833 = 3,926 hit DPS at a 150 average",
+    "Empowered: 3,926 × (1 + 0.5f); 5,889 if every breath is Empowered"
+   ],
+   "supports": [
+    "Knockback",
+    "Magnified Area II",
+    "Ignite II",
+    "Rapid Attacks II",
+    "Stormfire"
+   ]
+  },
+  {
+   "id": "empower",
+   "label": "Empower",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Uses one charge per breath: gains 50% of damage as Lightning (×1.5 on Hits)",
+   "detail": [
+    "Flame_Breath.txt lines 20, 28–29; tag SkillConsumesPowerChargesOnUse",
+    "Lightning adds no Ignite magnitude and nothing to Fireflower",
+    "Fire-only increases do not scale the Lightning, so ×1.3–1.4 is nearer"
+   ]
+  },
+  {
+   "id": "shock",
+   "label": "Shock",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing a Shock-chance source: only the Lightning share can Shock a boss",
+   "detail": [
+    "Only Empowered breaths deal Lightning",
+    "No Shock support socketed; pinnacle Ailment Threshold unmeasured"
+   ]
+  },
+  {
+   "id": "ignite",
+   "label": "Ignite",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Every breath tick ignites; Stormfire adds 25% as Lightning while Shocked",
+   "detail": [
+    "Stormfire: line 1309, ×1.25 on Ignite times Shock uptime (upside)"
+   ]
+  },
+  {
+   "id": "fireflower",
+   "label": "Fireflower",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Self-ignite loop; drain is 30 Life per new Ignite (30 × R Life/s)",
+   "detail": [
+    "R = 2/s assumed: 60 to 75 Life/s with the quality gain",
+    "No flask rate is set against it"
+   ]
+  },
+  {
+   "id": "blasphemy",
+   "label": "Blasphemy",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Repulsion, Wither and Mana Remnants set; pops per breath tick",
+   "detail": [
+    "On a boss Repulsion is capped at about one pop per 2.5 s per target, so quality's gain there is near ×1.00"
+   ],
+   "supports": []
+  },
+  {
+   "id": "explosive-transmutation",
+   "label": "Explosive Transmutation",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Ignite consumer: ×1.25 from uptime, ×0.8 from the Remnant split",
+   "detail": [
+    "Elemental Discharge is levelled by its host (line 1193)"
+   ],
+   "supports": [
+    "Elemental Discharge"
+   ]
+  },
+  {
+   "id": "unravelling",
+   "label": "Unravelling",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Wrong option named: Chaos into Ignite is line 761, not 'previous benefits'",
+   "detail": [
+    "Requires Waking Dream (line 759)",
+    "Line 759 'previous benefits' is a separate option from line 761"
+   ]
+  },
+  {
+   "id": "steadfast-gap",
+   "label": "Stun guard",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: Steadfast II traded out; a stun costs up to 3 s of a 5 s window",
+   "detail": [
+    "Physical weak column: largest slam about 5,100 raw",
+    "Chayula's Gift (line 763) and Hollow Mask's 15% Physical reduction left off"
+   ]
+  },
+  {
+   "id": "resist-rings",
+   "label": "Triple-resistance rings",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Two rings plus Midnight Braid buy back Powertread's lost resistance",
+   "detail": [
+    "About 210% from rings, 30–45% from the belt",
+    "Ring2 adds Chaos Resistance towards 30%"
+   ]
+  },
+  {
+   "id": "boss-payoff",
+   "label": "Boss damage",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Breath Hits plus Ignite, Remnant blasts, Discharge and Fireflower",
+   "detail": [
+    "Floor 3,926 hit DPS; trigger layer outside the floor",
+    "Net of ×1.5 on Hits against ×0.8 on Remnant payoffs never given"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "flame-breath-quality",
+   "to": "flame-breath",
+   "kind": "scales",
+   "label": "5 of 6 s"
+  },
+  {
+   "from": "into-the-breach",
+   "to": "chayula-remnants",
+   "kind": "enables",
+   "label": "Remnant income"
+  },
+  {
+   "from": "powertread",
+   "to": "chayula-remnants",
+   "kind": "converts",
+   "label": "20% become charges"
+  },
+  {
+   "from": "chayula-remnants",
+   "to": "power-charges",
+   "kind": "converts",
+   "label": "charge Remnants"
+  },
+  {
+   "from": "powertread",
+   "to": "power-charges",
+   "kind": "enables",
+   "label": "Power Leylines"
+  },
+  {
+   "from": "power-charges",
+   "to": "empower",
+   "kind": "enables",
+   "label": "one per breath"
+  },
+  {
+   "from": "empower",
+   "to": "flame-breath",
+   "kind": "scales",
+   "label": "×1.5 Hits"
+  },
+  {
+   "from": "empower",
+   "to": "shock",
+   "kind": "enables",
+   "label": "Lightning share"
+  },
+  {
+   "from": "flame-breath",
+   "to": "ignite",
+   "kind": "triggers",
+   "label": "every tick"
+  },
+  {
+   "from": "shock",
+   "to": "ignite",
+   "kind": "scales",
+   "label": "Stormfire ×1.25"
+  },
+  {
+   "from": "flame-breath",
+   "to": "blasphemy",
+   "kind": "triggers",
+   "label": "pops Repulsion"
+  },
+  {
+   "from": "ignite",
+   "to": "explosive-transmutation",
+   "kind": "triggers",
+   "label": "consumed"
+  },
+  {
+   "from": "ignite",
+   "to": "fireflower",
+   "kind": "triggers",
+   "label": "self-ignite"
+  },
+  {
+   "from": "unravelling",
+   "to": "ignite",
+   "kind": "scales",
+   "label": "Chaos into Ignite"
+  },
+  {
+   "from": "chayula-remnants",
+   "to": "boss-payoff",
+   "kind": "scales",
+   "label": "blasts ×0.8"
+  },
+  {
+   "from": "flame-breath",
+   "to": "boss-payoff",
+   "kind": "enables",
+   "label": "breath Hits"
+  },
+  {
+   "from": "explosive-transmutation",
+   "to": "boss-payoff",
+   "kind": "enables",
+   "label": "Discharge"
+  },
+  {
+   "from": "blasphemy",
+   "to": "boss-payoff",
+   "kind": "enables",
+   "label": "Repulsion Waves"
+  },
+  {
+   "from": "fireflower",
+   "to": "boss-payoff",
+   "kind": "enables",
+   "label": "Ruby loop"
+  },
+  {
+   "from": "steadfast-gap",
+   "to": "flame-breath",
+   "kind": "conflicts",
+   "label": "stuns cut breath"
+  },
+  {
+   "from": "resist-rings",
+   "to": "powertread",
+   "kind": "sustains",
+   "label": "replace boot res"
+  }
+ ],
+ "groups": [
+  {
+   "id": "charge-supply",
+   "label": "Charge supply",
+   "note": "",
+   "nodes": [
+    "powertread",
+    "into-the-breach",
+    "chayula-remnants",
+    "power-charges"
+   ]
+  },
+  {
+   "id": "breath-engine",
+   "label": "Breath engine",
+   "note": "",
+   "nodes": [
+    "flame-breath-quality",
+    "flame-breath",
+    "empower",
+    "shock",
+    "ignite",
+    "unravelling"
+   ]
+  },
+  {
+   "id": "payoffs",
+   "label": "Payoff layer",
+   "note": "",
+   "nodes": [
+    "blasphemy",
+    "explosive-transmutation",
+    "fireflower",
+    "boss-payoff"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defences",
+   "note": "",
+   "nodes": [
+    "steadfast-gap",
+    "resist-rings"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Stormfire has no Shock",
+   "detail": "Nothing raises Shock chance, so a Lightning third of an Empowered tick against a pinnacle Ailment Threshold may almost never Shock, and Stormfire takes Steadfast II's socket for close to ×1.00. Raised by every critic, including the Ailment Scholar, Defence Auditor, Pinnacle Bosser and Trigger Architect.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Pinnacle Bosser",
+    "The Defence Auditor",
+    "The Diablo Convert",
+    "The Juiced Farmer",
+    "Fresh Exile",
+    "The League-Start Guide Writer",
+    "The Minion Conductor",
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Returning Casual",
+    "The Hardcore Survivalist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "shock",
+    "empower"
+   ]
+  },
+  {
+   "title": "×1.5 on Hits, ×0.8 payoffs",
+   "detail": "Empower scales only the breath's own Hits, while Powertread's 'instead' takes 20% off the Remnant blasts and Purple stacks that actually kill, and the sheet never nets the two. The Pinnacle Bosser and Pinnacle Racer say net boss DPS may fall unless breath Hits are over about 40% of the total.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The Pinnacle Racer",
+    "The League-Start Guide Writer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "chayula-remnants",
+    "boss-payoff",
+    "empower"
+   ]
+  },
+  {
+   "title": "Charge supply unmeasured",
+   "detail": "One charge per breath needs 0.83 Remnant pickups per second on a lone boss, and the Leyline rate is unread. The Pinnacle Racer and Resource Alchemist put f nearer 0.3, which makes the module worth about ×1.15.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Juiced Farmer",
+    "The Pinnacle Bosser",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "power-charges",
+    "powertread"
+   ]
+  },
+  {
+   "title": "Mana is per use",
+   "detail": "The page reads 'Cost: (88—157) Mana 6 Rage per second', so the Mana is paid once per breath and the extra second costs no Mana, not +26 Mana/s. Fact-checked wrong by the Ailment Scholar, Attack Savant, Juiced Farmer and others.",
+   "severity": "low",
+   "factcheck": true,
+   "by": [
+    "The Ailment Scholar",
+    "The Attack Savant",
+    "The Diablo Convert",
+    "The Juiced Farmer",
+    "The League-Start Guide Writer",
+    "The Resource Alchemist",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "flame-breath"
+   ]
+  },
+  {
+   "title": "Wrong Unravelling option",
+   "detail": "Line 759's 'previous benefits' is a different option from Chaos into Flammability and Ignite Magnitudes (line 761), the player's plan. The Defence Auditor and Hardcore Survivalist fact-checked it wrong: pick the wrong one and the Ignite fold is lost.",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The Defence Auditor",
+    "The Hardcore Survivalist",
+    "The Ailment Scholar",
+    "The Minion Conductor"
+   ],
+   "nodes": [
+    "unravelling"
+   ]
+  },
+  {
+   "title": "Physical and stun left open",
+   "detail": "The largest slam is about 5,100 raw, yet Chayula's Gift and the Hollow Mask's 15% Physical reduction are left off and Steadfast II is traded away. The Defence Auditor and Hardcore Survivalist count only three layers, one of them a flask.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Defence Auditor",
+    "The Hardcore Survivalist",
+    "Fresh Exile",
+    "The Off-Meta Alchemist"
+   ],
+   "nodes": [
+    "steadfast-gap"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Free 5-of-6 uptime",
+   "detail": "Every critic called the quality line the round's best find: 'Rage cost is ignored for an additional (0—1) second' turns 4/6 into 5/6, ×1.25 on per-tick triggers for one Gemcutter's Prism, with no slot, Spirit or button (Off-Meta Alchemist, Juiced Farmer, Trigger Architect).",
+   "value": "high",
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Pinnacle Bosser",
+    "The Juiced Farmer",
+    "The Trigger Architect",
+    "The Minion Conductor"
+   ],
+   "nodes": [
+    "flame-breath-quality",
+    "flame-breath"
+   ]
+  },
+  {
+   "title": "Cycle read honestly",
+   "detail": "The cooldown starting at channel start (0.4.0c row) is rebuilt correctly, and Empower's Rage half is booked at ×1.00 because nothing supplies Rage. The Pinnacle Racer and Ailment Scholar trusted the self-audit.",
+   "value": "medium",
+   "by": [
+    "The Ailment Scholar",
+    "The Pinnacle Racer",
+    "The Hardcore Survivalist",
+    "The Defence Auditor"
+   ],
+   "nodes": [
+    "flame-breath",
+    "empower"
+   ]
+  },
+  {
+   "title": "Floor first, f-gated upside",
+   "detail": "A 3,926 DPS floor at 150/160/180, Empower as 3,926 × (1 + 0.5f) and Powertread's ×0.8 on the same sheet with a pass mark of f ≥ 0.5. The Pinnacle Bosser called it the right way to show a test-gated multiplier.",
+   "value": "medium",
+   "by": [
+    "The Pinnacle Bosser",
+    "The Pinnacle Racer",
+    "Fresh Exile",
+    "The Diablo Convert"
+   ],
+   "nodes": [
+    "empower",
+    "powertread",
+    "power-charges"
+   ]
+  }
+ ]
+}

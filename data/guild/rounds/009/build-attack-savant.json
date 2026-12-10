@@ -1,0 +1,232 @@
+{
+ "id": "009-attack-savant",
+ "round": 9,
+ "persona": "attack-savant",
+ "personaName": "The Attack Savant",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "Lightning Rod Garden: Plant-and-Pop Storm Lance Pathfinder",
+  "pitch": "You walk a boss arena throwing Storm Lances that lodge in the ground and zap. Then one Explosive Spear detonates all three at once, and each lance unloads a 16-bolt volley at 531% Attack Damage (line 982). It is a planted-charge spear build that fires both buttons at a 30% movement penalty, so you never stop walking to load the fuse.",
+  "class": "Ranger",
+  "ascendancy": "Pathfinder: Running Assault, Sustainable Practices, then concoction nodes (memory rank, not in the floor)",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Running Assault",
+    "why": "40% less Movement Speed Penalty from using Skills while moving (line 696, under the Pathfinder heading). Storm Lance and Explosive Spear are both at a 50% penalty (line 972), and 50% × 0.6 = 30%, which passes the bar exactly."
+   },
+   {
+    "order": 2,
+    "node": "Sustainable Practices",
+    "why": "60% of Evasion Rating also grants Elemental Damage Reduction (line 697, Pathfinder). This is the main elemental defence layer."
+   }
+  ],
+  "engine": "Storm Lance (Spear Attack; cached page: 60% of base attack speed, 85–187% projectile, can perform skill while moving) is the fast hitter. Each throw lodges a spear for 6 s (Limit 3), and each spear fires a chaining bolt every 0.8 s at 91% Attack Damage, all of it converted to Lightning. The page says: 'If the Spear is Detonated by another Skill, it immediately unleashes a volley of bolts and expires.' That Detonation is 16 bolts within 3 m at 531% Attack Damage at gem 20 in 1.0 (line 982, up from 405%). Explosive Spear carries the Detonator tag (inferred: it is the only spear skill on the cached support lists with that tag), so one Explosive Spear thrown into the garden pops every lodged lance together. Combat Frenzy (30 Spirit, cached) gives a Frenzy Charge on an Electrocute at most once per 6.1–7.3 s. The next Storm Lance consumes it and becomes Overcharged: a bolt every 0.2 s for 1.5 s, then it detonates itself and leaves Shocked Ground for 8 s (cached). That free fourth detonation comes about every 6 s. None of this uses Remnants, Ignite, curses, charms or Wyvern form.",
+  "skills": [
+   {
+    "name": "Storm Lance",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Elemental Penetration",
+     "Overabundance I"
+    ],
+    "why": "Plants the charges. Each bolt and Detonation converts 100% to Lightning. Overabundance I may raise the 3-spear Limit (memory rank, test-gated, not in the floor). Elemental Penetration replaces the removed Lightning Penetration (line 1209). It is not in the floor because boss Lightning Resistance is unread."
+   },
+   {
+    "name": "Explosive Spear",
+    "role": "single-target",
+    "set": 1,
+    "supports": [
+     "Close Combat I"
+    ],
+    "why": "The detonator: one throw per cycle into the planted lances. Its own explosion is unread for the non-Frenzy version, so the floor gives it 0%. Never feed it a Frenzy Charge: Storm Lance takes those."
+   },
+   {
+    "name": "Combat Frenzy",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "30 Spirit (cached). A Frenzy Charge on Electrocute, once per ~6.1 s at gem 20, which turns the next Storm Lance into a self-detonating Overcharged lance."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Spear: % increased Physical Damage, adds Physical Damage, % increased Attack Speed. Aim for about 180 average Physical per hit after local mods.",
+    "why": "Every bolt and Detonation scales off this weapon, because all of Storm Lance's damage is Attack Damage converted from Physical",
+    "required": true
+   },
+   {
+    "slot": "offhand",
+    "name": "Rare Buckler: Evasion, Life",
+    "why": "Evasion feeds Sustainable Practices' Elemental Damage Reduction",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Evasion body armour: Life, Evasion, +1 to Level of all Spear Skills if it rolls",
+    "why": "Pool, and the Evasion that becomes Elemental reduction",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare boots: 30% increased Movement Speed, Life, resistances",
+    "why": "The detonation cycle is a walk loop",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Ultimate Life Flask",
+    "why": "Recovery while walking the garden",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Spear damage / Attack Damage",
+    "why": "The bolts and Detonation are Attack hits, so these increases go straight into the floor",
+    "nodes": []
+   },
+   {
+    "keyword": "Lightning Damage",
+    "why": "Every damaging part is 100% Lightning after conversion",
+    "nodes": []
+   },
+   {
+    "keyword": "Skill Effect Duration",
+    "why": "Lodged spears last longer between detonations, which is extra headroom when the boss moves",
+    "nodes": []
+   },
+   {
+    "keyword": "Electrocute",
+    "why": "Combat Frenzy gives its Frenzy Charge on Electrocute",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Pool: about 5,000 Life on rare gear (assumed). No 1.0 tree is imported, so the pool is not sized from data.",
+   "Physical: Evasion about 20,000. Evade chance against pinnacle accuracy is memory rank (about 50–60%). No Physical reduction, so the largest raw Physical hit survived is about 4,900 at full Life.",
+   "Elemental: 75% resistances plus Sustainable Practices (60% of Evasion as Elemental Damage Reduction, line 697). The conversion of Evasion to DR% is unread, so the largest raw Elemental hit is about 19,600 (5,000 ÷ 0.25) before that layer.",
+   "Recovery: Life Flask only. No leech is socketed. Life Leech I fits on Storm Lance if a test shows a deficit.",
+   "Ailments: no dedicated protection. This is a gap: rare boots with Freeze or Shock duration reduction are the patch."
+  ],
+  "progression": {
+   "levelling": "Storm Lance from its gem level (14). Before Explosive Spear, the lodged bolts alone clear. From level 26, Combat Frenzy makes Overcharged lances detonate themselves, so the payoff is primed from Act 2 (L6).",
+   "earlyMaps": "Rare spear, Running Assault first (the movement bar), then Sustainable Practices. The garden is three throws into the pack, then one Explosive Spear.",
+   "endgame": "Attack-speed spear, +Spear gem levels (the gem 21+ values are extrapolated, not in the floor), and test whether the 16 bolts shotgun a single boss."
+  },
+  "playstyle": "Walk a circle around the boss, throwing Storm Lance three times as you go (1.08 throws per second). Each lance thuds into the ground and starts zapping. On the third, throw Explosive Spear into the middle and all three burst at once in a crackle of 48 bolts. On screen, the lodged spears are the bank: count them, three is full, then pop. About every 6 s a spear glows with a Frenzy Charge and goes off by itself.",
+  "budget": "low",
+  "difficulty": 3,
+  "risks": [
+   "Explosive Spear as the detonator is inferred from its Detonator tag, not read as 'detonates Storm Lance'. Day-one test: does one Explosive Spear pop all three lodged lances? If not, the Frenzy self-detonation is the only payoff and the floor drops to the bolt and lodging share.",
+   "Whether more than one of the 16 Detonation bolts can hit one boss is unread. The floor counts 1, and every extra bolt is upside.",
+   "Spear base attack speed of 1.5 and a weapon average of 180 are assumptions (memory rank). No 1.0 tree is imported, so +150% increased damage is assumed too.",
+   "Line 681 (Thunderous Leap's Aftershock) is a Gemling quality line, so it is not used here (L21)."
+  ],
+  "evidence": [
+   {
+    "claim": "Storm Lance Detonation deals 189–531% Attack Damage at gem 5–20; the Frenzy variant deals 36–102%",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 982",
+    "rank": "released"
+   },
+   {
+    "claim": "Storm Lance and Explosive Spear have a 50% movement speed penalty during use (previously 70%)",
+    "source": "Version_1.0.0.txt line 972",
+    "rank": "released"
+   },
+   {
+    "claim": "Running Assault grants 40% less Movement Speed Penalty from using Skills while moving",
+    "source": "Version_1.0.0.txt line 696, under ## Pathfinder",
+    "rank": "released"
+   },
+   {
+    "claim": "Storm Lance: 60% of base attack speed, Limit 3 lodged spears, bolt every 0.8 s at 91%, 6 s duration; detonated by another skill it fires 16 bolts and expires; Overcharged lances detonate themselves after 1.5 s",
+    "source": "node tools/poe2db.mjs page \"Storm Lance\" (cached, unchanged except line 982)",
+    "rank": "released"
+   },
+   {
+    "claim": "Combat Frenzy: 30 Spirit, Frenzy Charge on Freeze/Electrocute/Pin no more than once every 6.1–7.3 s",
+    "source": "poe2db page Combat Frenzy (cached, not in the notes)",
+    "rank": "released"
+   },
+   {
+    "claim": "Unravelling is now a 4-option choice; one option is 'Your Chaos Damage also contributes to Shock Chance'",
+    "source": "Version_1.0.0.txt lines 759–762, under ## Acolyte of Chayula",
+    "rank": "released"
+   },
+   {
+    "claim": "Order of the Keepers grants a Keeper of the Flame; Shared Teachings: your or your Keepers' Melee Hits grant the other Flame Training, Extra Chaos damage with Attacks per stack, plus Dreamer's Path, which explodes the body you left behind",
+    "source": "Version_1.0.0.txt lines 757–758",
+    "rank": "released"
+   },
+   {
+    "claim": "Tempest Bell's 'destroyed after +5 Hits' line is Gemling-only",
+    "source": "Version_1.0.0.txt line 680, inside the Advanced Thaumaturgy list (613–692)",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L3: floor on one 3.7 s timeline. Three throws at 1.08/s (2.78 s) plus about 0.9 s for Explosive Spear (memory). Lodging hits 3 × 187% = 561%. Lodged bolts: the spears live about 3.6 + 2.7 + 1.8 = 8.1 spear-seconds ÷ 0.8 = 10 bolts × 91% = 910%. Detonations 3 × 531% × 1 bolt = 1,593%. Total 3,064% per 3.7 s = 828% per second. One 100% hit = 180 weapon average × 2.5 (+150% increased, added in one pool) = 450, so the floor is about 3,700 DPS. Upside (test-gated): 4 bolts per Detonation would add 4,779% for about 9,500 DPS, and the Frenzy self-detonation every 6.1 s adds about 87%/s.",
+   "L18: Explosive Spear's own hit, Overabundance's limit, Elemental Penetration, multi-bolt shotgunning and gem 21+ values are all kept out of the floor.",
+   "L21: checked the section heading of every line. 696/697 are Pathfinder, 759–762 Chayula, and 680/681 are Gemling-only, so they are not used.",
+   "L22: read Storm Lance's 60% attack speed, Limit 3 and 0.8 s bolt period before pricing the rate.",
+   "L23: the penalty while in use is 50% × 0.6 = 30% from released lines, with no tree notables needed.",
+   "L2: Elemental Penetration, not the removed Lightning Penetration (line 1209).",
+   "L8: the bank is the lodged spears you can see. Press Explosive Spear on the third.",
+   "L15: Combat Frenzy priced at 30 Spirit. Persistent and alone.",
+   "L24: partly broken. The Evasion→DR conversion is unread, so the Elemental hit is given before that layer, and ailment protection is named as a gap."
+  ],
+  "playerBar": {
+   "onTheMove": "Storm Lance and Explosive Spear are both 'can perform skill while moving' at a 50% penalty (line 972). Running Assault's 40% less (line 696) brings that to 30%, a pass. Lodged spears and Overcharged self-detonations deal damage with no input at all.",
+   "buttons": [
+    "Storm Lance",
+    "Explosive Spear"
+   ],
+   "newToPlayer": "Planted charges that you detonate on demand: a visible bank of three spears in the ground, cashed in by a second skill. Their build's payoffs come from Ignite, curses and Remnants; this one comes from placed objects and a Detonator, all Lightning, all off weapon damage."
+  },
+  "takeaways": [
+   {
+    "title": "Shock option on Unravelling vs Chaos-into-Ignite",
+    "slot": "Ascendancy: Unravelling (4-option choice, lines 759–762)",
+    "scales": "Every Hit on a Shocked boss: each Repulsion Wave, each Explosive Transmutation Remnant blast, each Elemental Discharge. Purple Flames' Chaos then rolls Shock chance on every Flame Breath tick.",
+    "source": "Version_1.0.0.txt line 762",
+    "test": "Day one, on a training dummy: record Repulsion Wave and Discharge hits with each Unravelling option. Shock's magnitude is unread (memory: about 20% increased damage taken). Keep Shock only if those three hits gain more than the Ignite loses from dropping the Chaos share.",
+    "value": "high"
+   },
+   {
+    "title": "Flame Training adds Chaos to every Repulsion Wave",
+    "slot": "Ascendancy: Order of the Keepers + Shared Teachings (lines 757–758)",
+    "scales": "Repulsion Wave is a Physical Attack, so 'Extra Chaos damage with Attacks per stack' lands on each Wave. The Keeper's Melee Hits feed the stacks while you breathe.",
+    "source": "Version_1.0.0.txt line 758",
+    "test": "Check that the Keeper's Melee Hits stack Flame Training on you while you are in Wyvern form, then compare Repulsion Wave damage with and without it. It costs 2 ascendancy points, so name which node it replaces before trying it.",
+    "value": "medium"
+   },
+   {
+    "title": "Dreamer's Path leaves a free detonation",
+    "slot": "Movement: Dreamer's Path (from Shared Teachings)",
+    "scales": "An extra explosion where you stood, on a movement key. It does not count as a damage button.",
+    "source": "Version_1.0.0.txt line 758",
+    "test": "Use Dreamer's Path next to the boss: does the body explosion hit, does it count as a Hit for Fireflower or Repulsion, and what is its damage? Its numbers are unread.",
+    "value": "low"
+   },
+   {
+    "title": "Combat Frenzy never fires off fire-only hits",
+    "slot": "Spirit: Combat Frenzy, 30 Spirit (cached page)",
+    "scales": "Frenzy Charges for skill speed, which means more Flame Breath ticks. It only triggers on Freeze, Electrocute or Pin, though, and Repulsion Wave is Physical.",
+    "source": "poe2db page Combat Frenzy",
+    "test": "Does Repulsion Wave or Living Lightning II build Pin or Electrocute on a boss? If no charge appears within 10 s, drop it.",
+    "value": "low"
+   }
+  ],
+  "inCharacter": "Three spears in the dirt, one throw to light the fuse, and the whole arena goes white. That's the breakpoint I care about: 1.08 throws a second means the garden is full every 2.8 s, and you never plant your feet to fill it. Floor's honest at about 3.7k. Every extra bolt that finds the boss doubles the payoff share, and that's the first thing I'm testing on day one."
+ },
+ "run": {
+  "secs": 242,
+  "lookups": 12,
+  "cost": 1.1643161,
+  "agent": "claude"
+ }
+}

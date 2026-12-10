@@ -1,0 +1,224 @@
+{
+ "id": "010-trigger-architect",
+ "round": 10,
+ "persona": "trigger-architect",
+ "personaName": "The Trigger Architect",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "The Voltage Bellows: Shock-Wired Flame Breath Chayula",
+  "pitch": "The player's Flame Breath heartbeat stays as it is, but its Purple Chaos is rewired into Shock through Unravelling's 1.0 Shock option, and Stormfire turns every Ignite on a Shocked boss into Fire plus 25% Lightning. Enfolding Dawn replaces The Brass Dome. It pays the Spirit, covers 30–60% of the resistances and removes the max-res cut, so the self-hit gets cheaper and the build has a real defence ledger.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Into the Breach → Waking Dream → Unravelling (Shock option) → Chayula's Gift",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Into the Breach",
+    "why": "Remnant income for Purple Flames. Purple Chaos is the input to the Shock option. This is the player's piece, used here and not the pitch. Spirit is listed under defences (L15)."
+   },
+   {
+    "order": 2,
+    "node": "Waking Dream",
+    "why": "Required for Unravelling in 1.0 (line 758, released). Its own effect is memory rank, so the floor does not count it."
+   },
+   {
+    "order": 3,
+    "node": "Unravelling",
+    "why": "Take the option 'Your Chaos Damage also contributes to Shock Chance' (line 762, released). Flame Breath's Purple Chaos (about 6 stacks, about +60% extra Chaos per L19) then rolls Shock on every tick, with no Lightning on the weapon. Cost: this replaces the player's Chaos-into-Ignite option."
+   },
+   {
+    "order": 4,
+    "node": "Chayula's Gift",
+    "why": "In 1.0 it also grants 20% of Physical Damage taken as Chaos Damage (line 760, released). This is the build's only Physical layer. The rest of the node is memory rank and is not counted."
+   }
+  ],
+  "engine": "Heartbeat (unchanged): Flame Breath (cached: 800% of base attack speed, 70–109% damage, 100% Physical to Fire, Ignites Compound, 60% less Ignite Magnitude, 2 m immolation, 3 s minimum channel; 1.0 line 957: 6 s cooldown, 30% movement penalty). It ignites, pops Repulsion and drags the pack in with Empire's Grasp. NEW MODULE: Unravelling's Shock option makes the Chaos share of each tick roll Shock. Stormfire on Flame Breath (line 1309, released: 'Ignite on Targets Shocked by Supported Skills deals 25% of Fire Damage as Additional Lightning Damage') then turns every compounding Ignite on a Shocked boss into a Fire+Lightning Ignite at ×1.25. Shock also raises damage taken for every payoff (Repulsion Waves, Explosive Transmutation, Elemental Discharge): about +20% (memory rank). REJECTED ON READ: Cast on Elemental Ailment (100 Spirit, 1 Energy per Power per Shock). Flame Breath's cached page carries 'active skill energy generated +% final [-98]', so a meta gem fed by the breath fills at 2% speed. The meta gem stays out. Module rate: about 9.6 ticks/s (talisman about 1.2 APS, memory × 8). Each tick is a Shock roll, so Shock uptime runs near 100% once one in ten ticks Shocks (1 − 0.9^9.6 ≈ 64% per second at a 10% per-tick chance; Shock lasts seconds, so uptime is higher still).",
+  "skills": [
+   {
+    "name": "Flame Breath",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Stormfire",
+     "Elemental Discharge",
+     "Knockback"
+    ],
+    "why": "The player's heartbeat. Stormfire is the only new socket. It displaces the weakest priced support on the player's breath, which the player chooses. Elemental Discharge and Knockback stay for the Ignite consume and the Empire's Grasp pull."
+   },
+   {
+    "name": "Blasphemy",
+    "role": "aura",
+    "set": 1,
+    "supports": [],
+    "why": "Holds Repulsion. Flame Breath hits pop it. This is the player's piece, unchanged."
+   },
+   {
+    "name": "Repulsion",
+    "role": "trigger",
+    "set": 1,
+    "supports": [],
+    "why": "Waves are the damage. Shock's damage-taken bonus applies to them too."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "body",
+    "name": "Enfolding Dawn",
+    "why": "+100 Spirit and +10–20% to all Elemental Resistances in 1.0 (line 398; cached page shows the old 5–15%), plus 50–100% increased Armour and Energy Shield. It displaces The Brass Dome and that item's −10 to −5% all max res (line 496). Downside: 'Gain no inherent bonus from Intelligence'.",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "Fireflower",
+    "why": "Takes 100 Fire Damage when you Ignite, which fires the Ruby Charm loop. +10–15 Spirit, +1–4 Fire skill levels. The Vaal corruption '+1% to all Maximum Elemental Resistances' is on its cached page.",
+    "required": true
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: two Elemental Resistances plus Life",
+    "why": "About +70% res (memory-rank tiers).",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: two Elemental Resistances plus Chaos Resistance",
+    "why": "About +70% res plus chaos, which feeds Chayula's Gift's 20% Physical-as-Chaos.",
+    "required": false
+   },
+   {
+    "slot": "belt",
+    "name": "Midnight Braid",
+    "why": "+10–15% to all Elemental Resistances (line 445) and 50% of Damage taken Recouped as Mana (cached), which pays Flame Breath's 157 Mana cost. It holds charm slots. It is now a Linen Belt with Arcane Surge on Mana Flask; existing items are unchanged (line 443).",
+    "required": false
+   },
+   {
+    "slot": "jewel",
+    "name": "Rare jewel: Fire/Cold/Lightning Resistance",
+    "why": "Spirit is already covered by Enfolding Dawn, so this socket goes to resistances.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Shock Chance",
+    "why": "Raises per-tick Shock odds from the Chaos share (Shock option).",
+    "nodes": []
+   },
+   {
+    "keyword": "Maximum Fire Resistance",
+    "why": "Every +1% cuts each Fireflower self-hit by 1 Life.",
+    "nodes": []
+   },
+   {
+    "keyword": "Ignite Magnitude",
+    "why": "Stormfire's Lightning is 25% of the Ignite's Fire, so it scales with it.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "POOL: about 5,200 Life plus about 150 ES from Enfolding Dawn (estimate: rare-gear baseline, memory rank).",
+   "ELEMENTAL: 75/75/75 capped. Enfolding Dawn gives 30–60% total, Midnight Braid 30–45%, two rings about 140%, a jewel about 20%. Sum about 220–265% against the roughly 255% the player needs, with no max-res cut because The Brass Dome is out. Largest raw Elemental hit survived: 5,350 ÷ 0.25 ≈ 21,000.",
+   "PHYSICAL: Chayula's Gift sends 20% of Physical taken to Chaos (line 760) at about 20% Chaos res, so 0.8 + 0.2 × 0.8 = 0.96 of the hit is taken. Armour about 400 does almost nothing against a 5k slam. Largest raw Physical hit survived: about 5,500. This is the weak side; the answer is dodge roll, and Flame Breath channels for at least 3 s, so a roll ends the channel early and can cost uptime.",
+   "CHAOS: about 20% from ring2. Recoup: 50% of damage taken Recouped as Mana (Midnight Braid) refills Mana and does nothing for Life.",
+   "RECOVERY ON A LONE BOSS: Life Flask plus the player's Ancient Bloom flask refills. Net: each Fireflower self-hit costs 25 Life at 75% Fire res. The self-hits per second are unread: if every compounding Ignite counts, that is about 9.6/s × 25 = 240 Life/s, which no Life recovery source in this kit covers. If only new Ignites count, it is closer to 1–2/s, or 25–50 Life/s. The player's in-game experience settles which it is.",
+   "AILMENTS: Freeze and Chill are not answered (Thawing Charm would cost a Ruby slot). Ignite on you is answered by capped Fire res. Shock is not answered."
+  ],
+  "progression": {
+   "levelling": "The player's levelling as before. Stormfire joins Flame Breath once Flame Breath is available. Unravelling's Shock option comes when the ascendancy reaches it.",
+   "earlyMaps": "Enfolding Dawn as soon as it is found (a level 1 item). Rare resistance rings. Fireflower once a Fire-res cap makes the self-hits cheap.",
+   "endgame": "Midnight Braid, a Vaal Fireflower with +1% max res, and a Rune of Liberation for a sixth charm slot."
+  },
+  "playstyle": "Hold Flame Breath while walking at −30% (line 957), release, and walk for the 6 s cooldown while Repulsion, Remnants and Discharge go off. Watch for the Shock icon on the boss's debuff bar; Stormfire's Ignite then shows Lightning sparks in the burn (memory, unseen). Nothing else is pressed.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "Per-tick Shock chance from a Chaos share on a pinnacle boss threshold is unread. Day-one test: 30 s on a boss, counting Shock uptime. Below about 50%, go back to Unravelling's Ignite option and keep Stormfire off.",
+   "This swaps the player's Unravelling Chaos-into-Ignite option for the Shock option. Ignite ×1.25 (Stormfire) × about 1.2 (Shock, memory) ≈ ×1.5 against roughly ×1.6 from Chaos in Ignite. The two are close; the boss-timer test decides.",
+   "Leaving The Brass Dome out gives up whatever it does for the player's engine. Only the max-res line was priced here.",
+   "Fireflower self-hit rate on compounding Ignites is unread (see defences)."
+  ],
+  "evidence": [
+   {
+    "claim": "Flame Breath in 1.0: 6 s cooldown, 30% movement speed penalty",
+    "source": "Version_1.0.0.txt line 957",
+    "rank": "released"
+   },
+   {
+    "claim": "Flame Breath generates 98% less meta-gem Energy",
+    "source": "poe2db Flame Breath page: active skill energy generated +% final [-98]",
+    "rank": "released"
+   },
+   {
+    "claim": "Unravelling option: Chaos Damage also contributes to Shock Chance; requires Waking Dream",
+    "source": "Version_1.0.0.txt lines 758–762",
+    "rank": "released"
+   },
+   {
+    "claim": "Chayula's Gift grants 20% of Physical Damage taken as Chaos",
+    "source": "Version_1.0.0.txt line 760",
+    "rank": "released"
+   },
+   {
+    "claim": "Stormfire: Ignite on Shocked targets deals 25% of Fire as additional Lightning",
+    "source": "Version_1.0.0.txt line 1309",
+    "rank": "released"
+   },
+   {
+    "claim": "Enfolding Dawn +100 Spirit, +10–20% all ele res in 1.0",
+    "source": "poe2db page and line 398",
+    "rank": "released"
+   },
+   {
+    "claim": "The Brass Dome −10 to −5% to all Maximum Elemental Resistances",
+    "source": "Version_1.0.0.txt lines 495–496",
+    "rank": "released"
+   },
+   {
+    "claim": "Fireflower: Take 100 Fire Damage when you Ignite an Enemy; Vaal +1% all max ele res",
+    "source": "poe2db Fireflower page",
+    "rank": "released"
+   },
+   {
+    "claim": "Against the Darkness: notables in radius +6–8 Spirit (a random mod); jewel radius −30%",
+    "source": "Version_1.0.0.txt lines 1471, 1473; poe2db page",
+    "rank": "released"
+   },
+   {
+    "claim": "Rune of Liberation +1 Charm Slot in a weapon; Legacy of Elevore uses a random Charm on Deflect",
+    "source": "Version_1.0.0.txt lines 1366, 1369",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "Personal feedback: checked the host's energy line before lifting a meta gem. Flame Breath's −98% final Energy kills Cast on Elemental Ailment on it, so the meta gem was dropped.",
+   "L2/L21: Flame Breath, Stormfire, Unravelling and The Brass Dome were each read under their own patch-note headings.",
+   "L18: Shock's damage-taken bonus and Stormfire's ×1.25 depend on an unread Shock uptime, so they are an upside, not the floor.",
+   "L24: defence ledger with largest Elemental (≈21,000) and Physical (≈5,500) hits.",
+   "L16: the extra charm slot goes to a different event (Deflect), not a second Ruby.",
+   "L15: Into the Breach's Spirit is paid by Enfolding Dawn's +100.",
+   "L25: Flame Breath is kept; the module adds Shock to it.",
+   "Broke L3 on purpose: no full DPS floor is given, because this round's deliverable is takeaways for the player's proven engine and its ticks-per-Ignite rate is unread."
+  ],
+  "playerBar": {
+   "onTheMove": "Flame Breath at −30% movement while channelled (line 957, released; the cached pre-1.0 page shows −40%). Walking between breaths during the 6 s cooldown.",
+   "buttons": [
+    "Flame Breath"
+   ],
+   "newToPlayer": "Shock. The player's builds never Shock: this uses Unravelling's Chaos-to-Shock option and Stormfire's Lightning-on-Ignite, and swaps the body from The Brass Dome to Enfolding Dawn to pay the Spirit."
+  },
+  "takeaways": [
+   "SPIRIT (−10): a jewel socket gets Against the Darkness (Time-Lost Diamond, Limited 1). 'Notable Passive Skills in Radius also grant +6–8 to Spirit' (line 1473) is one of its two random mods, so buy one that shows it. Place it where two notables sit inside the now 30% smaller radius (line 1471): +12–16 Spirit closes the gap. It displaces a rare resistance jewel of about 20% res (memory).",
+   "BODY SWAP, if The Brass Dome's other lines are not essential: Enfolding Dawn gives +100 Spirit (closes the Spirit gap tenfold), +10–20% all Elemental Resistances (line 398, so 30–60% of the 255%), and removes The Brass Dome's −10 to −5% max res (line 496). That makes each Fireflower self-hit 5–10 Life cheaper. It displaces The Brass Dome; check what else The Brass Dome gives the engine before swapping.",
+   "RESISTANCES: the belt gets Midnight Braid, with +10–15% all Elemental Resistances (line 445; existing items can be Divined up), 50% of damage taken Recouped as Mana for Flame Breath's 157 Mana cost, and charm slots. The two empty rings each get two Elemental Resistance mods (about +70% each, memory tiers). Rings give up the new 35–40% increased Fire Damage mod (line 1494) to do it. Together that is about 170–185% of the 255%.",
+   "FIREFLOWER SELF-HIT (30–35 Life): the hit is 100 Fire × (1 − Fire res) (Fireflower page). It costs 30–35 because Fire res is at 65–70%, below the 75% cap. Capping Fire at 75% makes it 25, and each further +1% max Fire res takes off 1 more. A Vaal Fireflower with '+1% to all Maximum Elemental Resistances' (cached page) gives that and also offsets The Brass Dome's cut. It costs a Vaal Orb's risk to the amulet.",
+   "CHARM SLOT: a weapon rune gets Rune of Liberation, +1 Charm Slot in a Weapon (line 1369). Fill it with a charm on a different event from Ruby's Fire hit, because a second Ruby only adds overflow (L16). It displaces whatever rune that socket held."
+  ],
+  "inCharacter": "Input: one breath, about 9.6 ticks/s. Before this, those ticks made Fire and Chaos; now the Chaos rolls Shock and Stormfire adds Lightning to every Ignite on a Shocked boss, for one extra socket. I did look at hanging Cast on Elemental Ailment off the breath. The page says −98% Energy, which at the breath's rates comes to about one trigger a minute, so it stays out."
+ },
+ "run": {
+  "secs": 216,
+  "lookups": 14,
+  "cost": 1.1727001000000001,
+  "agent": "claude"
+ }
+}

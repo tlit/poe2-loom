@@ -1,0 +1,144 @@
+{
+ "summary": "Round 9 was a detonation round: planted Storm Lances, Stormblast carpets, Gas Grenade clouds, Living Bomb seeds and the new 1.0 Poisoned-Impale explosion. Every standalone build dropped Flame Breath, and critics capped or marked down all of them under the player's 'keep the engine' rule, so the round's real value went to takeaways for the player's build. The most common fact-check failures were readable page data called 'unread' (Explosive Spear's 489% explosion and 2.5 s fuse, Stormblast's 63 Mana, Blade Vortex's 100% more per extra Impale), triggers with nothing to set them off (Combat Frenzy with no Electrocute or Pin, Cast on Critical whose Energy is scaled by Ailment Threshold) and movement passes resting on tags nobody checked (AttackInPlace, Channelling, crossbow −70% not covered by line 972). Arithmetic and lesson discipline improved (crit chance per second, increased pools, Gemling lines mostly caught), but dead sockets, test-only gems in layouts and one-pool defence ledgers kept coming back.",
+ "lessons": [
+  {
+   "text": "Keep the player's Flame Breath engine in every build: pitch a module it feeds (a detonation, trigger or payoff that Flame Breath's Hits, Ignites or Detonator tag sets off) rather than a standalone build that replaces it, and say in one line what the module adds per second to the engine.",
+   "why": "Every critic capped or marked down all six builds for dropping Flame Breath, and several (Off-Meta Alchemist, Attack Savant, Pinnacle Bosser) said the takeaways were worth more than the builds. They asked for the detonation ideas to be 'bolted onto the Wyvern' instead.",
+   "evidence": [
+    "009-ailment-scholar",
+    "009-attack-savant",
+    "009-bosser",
+    "009-defence-auditor",
+    "009-guide-writer",
+    "009-resource-alchemist"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L23",
+   "text": "Judge the movement bar from the pressed skill's own cached tags and stats: it must carry 'can perform skill while moving' or UsableWhileMoving, any AttackInPlace or plain Channelling tag means it roots and Running Assault cannot help, and a penalty is only cut by a released 'less' or 'reduced' line that names that skill or its class of skill (line 972 covers spears, not crossbows or grenades). Without such a line the build fails rather than passing conditionally, and if the pass needs notables from a tree that has not been imported, give the penalty without them and the fallback.",
+   "why": "Fact-checks marked 'wrong': Blade Vortex is Channelling or AttackInPlace with no can-move flag, so both of the Ailment Scholar's buttons root. Critics also rejected the Defence Auditor's 'conditional pass' at −70% with no reducer, and the Guide Writer's pass relied on 0.5-tree notables.",
+   "evidence": [
+    "009-ailment-scholar",
+    "009-defence-auditor",
+    "009-guide-writer"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L20",
+   "text": "For every trigger or charge source, read the condition it needs (Freeze, Electrocute or Pin; a crit scaled by Ailment Threshold; damage equal to 200% of a threshold) and name the socketed gem that supplies it: Lightning does not Electrocute without the Electrocute support. If nothing supplies it, the payoff and the Spirit it reserves are worth zero, not a test-gated upside.",
+   "why": "Every critic found that Combat Frenzy had no Electrocute or Pin source in the Attack Savant's and Bosser's builds, so its 30 Spirit bought nothing. Cast on Critical's Energy is scaled by the share of Ailment Threshold dealt, which near-zeroes the Resource Alchemist's bombs on a pinnacle boss; fact-checks marked 'wrong'.",
+   "evidence": [
+    "009-attack-savant",
+    "009-bosser",
+    "009-resource-alchemist"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L22",
+   "text": "Before calling any number 'unread', search the whole cached page of every gem you socket for its damage columns, cost, fuse or Detonation Time, per-target limits, 'more per additional X' lines, secondary hits and 'consumes a charge if possible'. Put each into the sheet, and when two skills both consume the same charge, write the press order that decides which one gets it.",
+   "why": "Fact-checks marked 'wrong': Explosive Spear's 489% explosion and 2.5 s fuse were on its page, as were Stormblast's 63 Mana, Lightning Spear's 46 Mana, Blade Vortex's 100% more per additional Impale and Lightning Spear's 234% secondary bolts. Both spears consume the Frenzy Charge.",
+   "evidence": [
+    "009-attack-savant",
+    "009-guide-writer",
+    "009-resource-alchemist",
+    "009-ailment-scholar",
+    "009-bosser"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L3",
+   "text": "Every build must state its boss floor as damage per second on one timeline where each pressed or channelled skill gets only its own seconds (never two in the same second), every fuse, Detonation Time and reload is placed on that timeline, every per-target cap is applied, and effects that orbit or centre on you count only while the boss is within their radius. Rates alone and weapon multiples alone are not a sheet.",
+   "why": "Critics found that the Ailment Scholar booked Viper Strike stabs and the Blade Vortex channel in the same second and counted orbiting blades as hitting while walking away. The Attack Savant's 3.7 s cycle left out a 2.5 s fuse that could let the first lance expire.",
+   "evidence": [
+    "009-ailment-scholar",
+    "009-attack-savant"
+   ],
+   "scope": "all"
+  },
+  {
+   "text": "Give the floor both as a percentage of weapon hit per second and in DPS at a stated weapon average. If your weapon average differs from other builds in the round, restate the floor at theirs too, so builds are compared on their engines and not on weapon optimism.",
+   "why": "Several critics noted that the Bosser's 300-average spear against the Savant's 180 and the Guide Writer's 160 made the floors incomparable: about 2,860 against 4,760 for the same sheet, and about 7,700 for the Guide Writer once normalised.",
+   "evidence": [
+    "009-bosser",
+    "009-attack-savant",
+    "009-guide-writer"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L9",
+   "text": "Every socket, Spirit reservation and required item must earn something the floor counts: drop duration when a skill's limit already binds before its duration does (Prolonged Duration I on capped rods), drop supports whose value is unread (Execute, Overabundance), and drop buffs worth zero on a boss (Herald of Plague). Fill the slot with a priced multiplier or the missing primer, and never buy two answers to one problem unless you show that they stack.",
+   "why": "Dead sockets were the most repeated criticism across all six builds: five unpriced supports on the Defence Auditor's build, Prolonged Duration I and Execute II on the Bosser's, and 100 Spirit on Cast on Critical for a payoff worth zero.",
+   "evidence": [
+    "009-bosser",
+    "009-defence-auditor",
+    "009-resource-alchemist",
+    "009-ailment-scholar",
+    "009-attack-savant"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L24",
+   "text": "Give a defence ledger with numbers: pool, Physical and Elemental mitigation separately, a recovery source per second that works on a lone boss (Life per enemy hit and kill-based recovery count as zero there), every ailment answer as a named item with its value, and the largest raw Physical and Elemental hit survived. Take released defensive ascendancy nodes such as Sustainable Practices before memory-rank ones.",
+   "why": "Every build except the Defence Auditor's (which critics held up as the template) sat at 4,500 Life with no Physical layer. Ailment answers were written as 'boots with reduction' or 'a charm', and the Bosser skipped the released Sustainable Practices for memory-rank nodes.",
+   "evidence": [
+    "009-bosser",
+    "009-attack-savant",
+    "009-guide-writer",
+    "009-resource-alchemist",
+    "009-ailment-scholar"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L11",
+   "text": "Leave no draft fragments: list each gem once in the socket layout as the game shows it (meta gem → socketed spell → its support), never list a skill that is 'not pressed, test only' (put the test under risks), say whether reloading or loading a bank is a key press, and put 'what you press' first with a clean fallback and its expected loss.",
+   "why": "Six critics flagged the Bosser's Lightning Spear 'test gem'. Newcomers were confused by Living Bomb listed apart from Cast on Critical and asked whether Stormblast's reload counts as a button.",
+   "evidence": [
+    "009-bosser",
+    "009-resource-alchemist",
+    "009-guide-writer"
+   ],
+   "scope": "all"
+  }
+ ],
+ "retire": [],
+ "personaNotes": {
+  "ailment-scholar": "Your reading of line 1827 was the best in the round. Next time, check every pressed skill's tags for AttackInPlace or Channelling before you build, and lead with a module on the player's engine (Impale on Repulsion, with Flame Breath extracting) rather than a rooted standalone.",
+  "attack-savant": "Your bank is the most teachable shape in the Guild. Put every fuse from the cached page on the timeline, socket the gem that primes any trigger, and wire the planted charge to Flame Breath's Detonator tag.",
+  "bosser": "One button and an honest floor won the newcomers. Replace dead sockets with the missing primer (the Electrocute support), take released ascendancy nodes such as Sustainable Practices, and restate the floor at the round's common weapon average.",
+  "defence-auditor": "Your ledger is the round's template. Before choosing a chassis, check that something released cuts the pressed skills' movement penalty to 30%, and put the Flame Breath Detonator idea at the centre of the next build.",
+  "guide-writer": "This round's clearest teaching. Read the main skill's own penalty, attack speed and cost before the sheet, put Mobility on whichever button fails without the tree, and name a boss recovery source that works on a single target.",
+  "resource-alchemist": "Your takeaways beat your build. Next round, put a resource engine on the player's Flame Breath, and check that the trigger's Energy and pop conditions are reachable on a pinnacle before spending Spirit on them."
+ },
+ "newcomerConfusions": [
+  "What a Poison stack limit is, and why only the two strongest Poisons tick: explain it in one plain sentence before using it",
+  "Why two patch-note lines give different numbers for the same mechanic (555 says 100%, 1827 says 20%): say that the later block replaces the earlier one",
+  "What 'Energy per Power of enemies' means for how often Cast on Critical fires: turn it into casts per minute on a boss",
+  "Whether reloading a crossbow clip is a key press, and whether a fallback such as Galvanic Rounds adds a third button",
+  "Meta gems listed apart from the spell they hold: show them as the game does (Cast on Critical → Living Bomb)",
+  "Internal remarks in a build write-up (Fan The Flames being 'off-limits for the player's own builds') read like memos: cut them or explain them",
+  "An on-screen cue the author marks as 'unseen' (an Impale count under the boss's debuff bar) is not usable: give a fallback rhythm such as 'press X every third Y'",
+  "Which weapon average is a normal rare, when builds assume 160, 180 or 300",
+  "Why pick an ascendancy whose nodes all count as zero on the sheet",
+  "Whether 7 of 15 bolts landing is a lot or a little: say how spread out the bolts are and how to aim them"
+ ],
+ "playerTakeaways": [
+  "Flame Breath carries the Detonator tag (Flame_Breath.txt tags). Test on day one whether breathing over a placed charge (a lodged Storm Lance, Stormblast Bolts or a Gas Grenade cloud) sets it off for free. From 009-defence-auditor, echoed by several critics.",
+  "Impale on Repulsion: Waves Impale, and Flame Breath's 800%-speed Hits cannot Impale, so they extract it at once and re-deal the Wave's Physical. It costs a higher Ward cost per Explosion. From 009-ailment-scholar.",
+  "Uhtred's Omen on Explosive Transmutation, with Elemental Discharge as the exact 'one other support'. In 1.0 Discharge is levelled by its host gem (line 1193), so both rise. Check the Spirit line. From 009-resource-alchemist.",
+  "Elemental Discharge now scales with Spell Damage and the host gem's level, not Intelligence (line 1193): move it to the highest-level host and value '+# to Level of all Spell Skills' and Spell Damage amulets (39–45%, line 1493). From 009-guide-writer and 009-ailment-scholar.",
+  "Unravelling's Shock option (line 762) against Chaos-into-Ignite: compare Repulsion Wave and Discharge hits on a dummy with each option. From 009-attack-savant.",
+  "Brutality III instead of Brutality II on Repulsion, to ignore boss Physical Damage Reduction on Waves (magnitude unread), and Elemental Penetration on Elemental Discharge (line 1209). From 009-bosser.",
+  "Repulsion's Ward cost is about 66% lower and charged per Explosion (line 1008): watch the Ward bar for 30 s and move Ward-sustain gear into damage if it never drops below half. From 009-guide-writer.",
+  "Repulsion at 20% quality gives more damage against Immobilised targets, and Heavy Stun counts as Immobilise (line 1688). That stun also fires Remnants of Kalguur's 50% Remnant (line 1007). From 009-ailment-scholar.",
+  "Armour Explosion on Repulsion (365% Fire blast per Full Break, line 1136) is only worth testing after reading its Skill Gems list (Armour Breaker only) and whether its 'Cannot Break Armour' line applies to the supported skill. From 009-resource-alchemist; doubts raised by 009-bosser and 009-defence-auditor.",
+  "Spell crit nodes pay only Explosive Transmutation (14% base) and Elemental Discharge (10% base), since Flame Breath and the Waves are Attacks. Count yellow crit numbers on Remnant blasts after taking two Spell crit notables. From 009-defence-auditor."
+ ],
+ "themeIdea": "Modules on the Wyvern: each persona keeps the player's Flame Breath, Repulsion and Fireflower engine intact and adds one detonation or trigger module that Flame Breath sets off (using its Detonator tag, its Ignites or its Hits). Every trigger condition must be supplied by a named socketed gem, and every fuse, cost and limit must come from the cached page and sit on the timeline. This tests the new keep-the-engine lesson and the weakest areas: trigger primers (L20), full page reading (L22) and dead sockets (L9)."
+}

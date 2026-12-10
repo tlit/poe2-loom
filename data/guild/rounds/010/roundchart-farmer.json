@@ -1,0 +1,527 @@
+{
+ "nodes": [
+  {
+   "id": "running-assault",
+   "label": "Running Assault",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "40% less movement penalty from skills (line 696)",
+   "detail": [
+    "Pathfinder point 1",
+    "Line 696: 40% less movement speed penalty from using skills (was 30%)",
+    "Turns Glacial Lance's −50% into −30%"
+   ]
+  },
+  {
+   "id": "glacial-lance",
+   "label": "Glacial Lance",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Piercing spear lance at −30% while moving; leaves chilling fragments",
+   "detail": [
+    "Spear Attack, 405% at gem 20, 60% of base attack speed",
+    "80% Physical converted to Cold, pierces all",
+    "Movement penalty −70% → −50% for spears (line 972)",
+    "1.08 throws/s with Rapid Attacks II (line 1278: 20% increased)",
+    "Mana 55 per throw: 59.4/s against about 28/s regeneration"
+   ],
+   "supports": [
+    "Rapid Attacks II",
+    "Concentrated Area",
+    "Hypothermia"
+   ]
+  },
+  {
+   "id": "icy-fragments",
+   "label": "Icy fragments",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Fragments Chill within 1.2 m for 6 s, 118–157% more Freeze buildup",
+   "detail": [
+    "Left by each lance for 6 s",
+    "They build Freeze, which is the primer for Combat Frenzy (L20)",
+    "Fragment count per boss is unread, so the sheet books one hit"
+   ]
+  },
+  {
+   "id": "freeze",
+   "label": "Freeze",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Shatters packs; the charge clock for Combat Frenzy",
+   "detail": [
+    "In packs: Freeze and shatter clear",
+    "On a pinnacle boss: Freeze threshold and buildup per second are unread",
+    "Line 557 (Unique Freeze consumed three times) is unused here"
+   ]
+  },
+  {
+   "id": "combat-frenzy",
+   "label": "Combat Frenzy",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "30 Spirit: 1 Frenzy Charge per Freeze, once every 6.1–7.3 s",
+   "detail": [
+    "Cached page, not mentioned in the 1.0 notes",
+    "Page timer falls with gem level (8 s early, 6.1–7.3 s later)",
+    "In maps, Frenzy Charges also come from kills"
+   ],
+   "supports": []
+  },
+  {
+   "id": "frenzy-charge",
+   "label": "Frenzy Charge",
+   "type": "resource",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Spent by the next lance to arm its fragments",
+   "detail": [
+    "Glacial Lance consumes one if available",
+    "Boss: one per Combat Frenzy cycle",
+    "Maps: from kills"
+   ]
+  },
+  {
+   "id": "shrapnel-blast",
+   "label": "Shrapnel explosion",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Charged fragments explode after 1 s for 755% (gem 20), 100% Cold",
+   "detail": [
+    "Line 978: 314–755% at gem 7–20, 2.6 m explosion",
+    "Boss: 7.55W per 6.1 s cycle, about 25% of boss damage",
+    "Needs the boss still on the fragments when the 1 s fuse ends"
+   ]
+  },
+  {
+   "id": "shattering-concoction",
+   "label": "Shattering Concoction",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Boss button 2: applies −30% Cold Exposure, paid in flask charges",
+   "detail": [
+    "Granted by Brew Concoction (memory-rank name)",
+    "Lines 698–701: 90–281% effectiveness, 12% crit, quality gives Exposure effect",
+    "Line 547: Exposure −30% 'if not otherwise specified'",
+    "Cast time and movement penalty unread"
+   ],
+   "supports": []
+  },
+  {
+   "id": "cold-exposure",
+   "label": "Cold Exposure",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "×1.30 on every Cold hit, if it really lands at −30% on the boss",
+   "detail": [
+    "Line 547: Exposure is −30% in 1.0",
+    "Concoction's own Exposure value and duration not read"
+   ]
+  },
+  {
+   "id": "boss-dps",
+   "label": "Boss DPS",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "5.04W/s: about 2,950 at W=180, 4,910 at W=300",
+   "detail": [
+    "6.1 s cycle: 23.2W from lances + 7.55W explosion",
+    "Assumes +150% increased from the tree (×2.5), which is not read",
+    "Without the tree pool: about 1,180 at W=180",
+    "Without Concoction: about 2,270 at W=180"
+   ]
+  },
+  {
+   "id": "rare-spear",
+   "label": "Rare Spear",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Every number scales from weapon hit W; Rune of Liberation +1 charm slot",
+   "detail": [
+    "High flat Physical, attack speed, +1 Projectile Skills",
+    "Rune of Liberation: +1 Charm Slot in a weapon (line 1369)"
+   ]
+  },
+  {
+   "id": "sustainable-practices",
+   "label": "Sustainable Practices",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "60% of Evasion also reduces elemental hit damage (line 697)",
+   "detail": [
+    "8,000 Evasion → 4,800 elemental 'armour'",
+    "Largest Elemental hit survived about 18,600"
+   ]
+  },
+  {
+   "id": "evasion-life",
+   "label": "Evasion and Life",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "8,000 Evasion, about 4,200 Life, no Armour or ES",
+   "detail": [
+    "Evade about 45–50% against bosses (memory)",
+    "Largest Physical hit survived = 4,200",
+    "Life total is a memory-rank estimate"
+   ]
+  },
+  {
+   "id": "lone-boss-recovery",
+   "label": "Lone-boss recovery",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "About 150 Life/s from Leech and regen, both assumed tree values",
+   "detail": [
+    "3% Life Leech of 2,950 DPS ≈ 90/s (memory-rank)",
+    "1.5% regeneration ≈ 63/s (memory-rank)",
+    "Life Flask on top; Pathfinder flask charges memory-rank"
+   ]
+  },
+  {
+   "id": "ailment-charms",
+   "label": "Ailment charms",
+   "type": "gear",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Thawing, Staunching, Dousing: memory-rank wording, no values",
+   "detail": [
+    "5 charm slots: base + belt +2 (line 1492) + Rune of Liberation (line 1369); cap 6 (line 549)",
+    "Chill and Shock left to 75% resistances"
+   ]
+  },
+  {
+   "id": "physical-layer",
+   "label": "Physical layer",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: no Armour, so a Physical hit over 4,200 kills",
+   "detail": [
+    "Raised by most critics",
+    "Juiced Delirium and Breach slams exceed the pool"
+   ]
+  },
+  {
+   "id": "flame-breath-takeaways",
+   "label": "Flame Breath takeaways",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: no takeaways for the player's Flame Breath build",
+   "detail": [
+    "The brief's main deliverable: at least three takeaways for resistances, Spirit, Fireflower self-hit, empty slots",
+    "lessonsApplied says 'served through the takeaways', but there is no takeaways field"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "running-assault",
+   "to": "glacial-lance",
+   "kind": "enables",
+   "label": "−50% to −30%"
+  },
+  {
+   "from": "rare-spear",
+   "to": "glacial-lance",
+   "kind": "scales",
+   "label": "weapon hit W"
+  },
+  {
+   "from": "glacial-lance",
+   "to": "icy-fragments",
+   "kind": "triggers",
+   "label": "leaves fragments"
+  },
+  {
+   "from": "icy-fragments",
+   "to": "freeze",
+   "kind": "enables",
+   "label": "Freeze buildup"
+  },
+  {
+   "from": "freeze",
+   "to": "combat-frenzy",
+   "kind": "triggers",
+   "label": "Freeze grants charge"
+  },
+  {
+   "from": "combat-frenzy",
+   "to": "frenzy-charge",
+   "kind": "enables",
+   "label": "once per 6.1 s"
+  },
+  {
+   "from": "frenzy-charge",
+   "to": "glacial-lance",
+   "kind": "enables",
+   "label": "consumed on throw"
+  },
+  {
+   "from": "icy-fragments",
+   "to": "shrapnel-blast",
+   "kind": "triggers",
+   "label": "explode after 1 s"
+  },
+  {
+   "from": "shattering-concoction",
+   "to": "cold-exposure",
+   "kind": "triggers",
+   "label": "applies Exposure"
+  },
+  {
+   "from": "cold-exposure",
+   "to": "shrapnel-blast",
+   "kind": "scales",
+   "label": "×1.30 Cold"
+  },
+  {
+   "from": "cold-exposure",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "×1.30 Cold"
+  },
+  {
+   "from": "glacial-lance",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "23.2W per cycle"
+  },
+  {
+   "from": "shrapnel-blast",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "7.55W per cycle"
+  },
+  {
+   "from": "evasion-life",
+   "to": "sustainable-practices",
+   "kind": "converts",
+   "label": "60% to elemental"
+  },
+  {
+   "from": "glacial-lance",
+   "to": "lone-boss-recovery",
+   "kind": "sustains",
+   "label": "Leech on hit"
+  },
+  {
+   "from": "physical-layer",
+   "to": "evasion-life",
+   "kind": "requires",
+   "label": "missing Armour"
+  }
+ ],
+ "groups": [
+  {
+   "id": "engine",
+   "label": "Lance engine",
+   "note": "",
+   "nodes": [
+    "running-assault",
+    "rare-spear",
+    "glacial-lance",
+    "icy-fragments",
+    "freeze",
+    "combat-frenzy",
+    "frenzy-charge"
+   ]
+  },
+  {
+   "id": "boss-payoff",
+   "label": "Boss payoff",
+   "note": "",
+   "nodes": [
+    "shattering-concoction",
+    "cold-exposure",
+    "shrapnel-blast",
+    "boss-dps"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defence ledger",
+   "note": "",
+   "nodes": [
+    "sustainable-practices",
+    "evasion-life",
+    "lone-boss-recovery",
+    "ailment-charms",
+    "physical-layer"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "No Flame Breath, no takeaways",
+   "detail": "It replaces the player's engine instead of tuning it, and promises takeaways for the Flame Breath build but delivers none, so nothing reaches the player's resistances, Spirit or empty slots. Every critic capped it at 4 for this; The Resource Alchemist, The Hardcore Survivalist and Fresh Exile noted that the takeaways field is missing entirely.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Pinnacle Bosser",
+    "The Crit Engineer",
+    "The Defence Auditor",
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The League-Start Guide Writer",
+    "The Minion Conductor",
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Returning Casual",
+    "The Hardcore Survivalist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "flame-breath-takeaways"
+   ]
+  },
+  {
+   "title": "Boss Freeze is unpriced",
+   "detail": "Combat Frenzy needs a Freeze on a pinnacle boss every 6.1 s, but the boss's Freeze threshold and the lance's buildup per second are unread. The Trigger Architect pointed out that one Freeze per 20 s cuts the blast term by two thirds; The Minion Conductor and The Resource Alchemist raised the same point.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Crit Engineer",
+    "The Minion Conductor",
+    "The Resource Alchemist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "freeze",
+    "combat-frenzy"
+   ]
+  },
+  {
+   "title": "Floor assumes +150% tree",
+   "detail": "The 2,950 DPS includes an assumed ×2.5 increased pool and a ×1.30 Exposure that has not been shown to apply to the boss at −30%. The Crit Engineer puts the read-only floor at about 1,180 at W = 180 (L18), and The Defence Auditor wants the boss blast moved to the upside.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Crit Engineer",
+    "The Defence Auditor"
+   ],
+   "nodes": [
+    "boss-dps",
+    "cold-exposure"
+   ]
+  },
+  {
+   "title": "No Physical layer",
+   "detail": "About 4,200 Life with no Armour, so the largest Physical hit survived is the pool itself, and lone-boss recovery rests on memory-rank 3% Leech and 1.5% regen. The Defence Auditor, The Hardcore Survivalist and The Resource Alchemist call it a one-shot profile for juiced Delirium.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Defence Auditor",
+    "The Hardcore Survivalist",
+    "The Resource Alchemist",
+    "The Trigger Architect",
+    "The League-Start Guide Writer"
+   ],
+   "nodes": [
+    "physical-layer",
+    "evasion-life",
+    "lone-boss-recovery"
+   ]
+  },
+  {
+   "title": "Concoction may root",
+   "detail": "Shattering Concoction is the second boss button, but its cast time, movement penalty and flask-charge cost are unread, so either bar rule could fail on it. The Pinnacle Racer, The Pinnacle Bosser and The League-Start Guide Writer flagged it, and its granting node is a memory-rank name.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The Pinnacle Racer",
+    "The League-Start Guide Writer",
+    "The Off-Meta Alchemist",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "shattering-concoction"
+   ]
+  },
+  {
+   "title": "Two dead sockets",
+   "detail": "Hypothermia (a memory-rank name) and Concentrated Area are socketed with no value on the sheet (L9). The Diablo Convert adds that Concentrated Area also shrinks the fragments' Chill area, which hurts map clear.",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "The Diablo Convert",
+    "The Defence Auditor",
+    "The Attack Savant",
+    "Fresh Exile",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "glacial-lance",
+    "icy-fragments"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Clean −30% movement maths",
+   "detail": "Every critic checked it: line 972 puts spears at −50%, line 696's Running Assault gives 40% less, and the page carries 'can perform skill while moving', so the lance lands exactly on −30%. The Defence Auditor called it the cleanest pass in the round.",
+   "value": "high",
+   "by": [
+    "The Defence Auditor",
+    "The Pinnacle Bosser",
+    "The Attack Savant",
+    "Fresh Exile",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "running-assault",
+    "glacial-lance"
+   ]
+  },
+  {
+   "title": "Lance primes its own Freeze",
+   "detail": "Combat Frenzy's Freeze condition is supplied by the lance's own fragment buildup from the first throw, which is L20 done right, as The Minion Conductor, The Ailment Scholar and The Returning Casual noted. That also means no gap while levelling.",
+   "value": "high",
+   "by": [
+    "The Ailment Scholar",
+    "The Minion Conductor",
+    "The Returning Casual",
+    "The Diablo Convert",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "icy-fragments",
+    "freeze",
+    "combat-frenzy"
+   ]
+  },
+  {
+   "title": "Cheap and audited",
+   "detail": "It is all rare gear with no uniques, and it gives a numbered Mana budget (31.4/s deficit, pool lasts about 22 s) on one 6.1 s timeline. The League-Start Guide Writer and The Pinnacle Bosser rated it the round's best starter.",
+   "value": "medium",
+   "by": [
+    "The League-Start Guide Writer",
+    "The Pinnacle Bosser",
+    "The Defence Auditor",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "rare-spear",
+    "boss-dps"
+   ]
+  }
+ ]
+}

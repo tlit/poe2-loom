@@ -1,0 +1,248 @@
+{
+ "round": 10,
+ "persona": "minion-conductor",
+ "personaName": "The Minion Conductor",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "010-crit-engineer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "It found a real hook on Flame Breath's own page. 'Consumes a Power Charge if possible to Empower the Skill' is there, as are the 50% gained as Lightning and the 50% less Rage per second. It also tagged the skill SkillConsumesPowerChargesOnUse. Powertread's Power Charge Remnants (line 292) take the player's Chayula Remnant income and turn it into a new resource. That is a clean module that feeds the engine.",
+    "The pitch is honest about where the gain lands. It says the gain is ×1.17 on trigger rate for Repulsion, Remnants and Discharge, and that the Empower adds nothing to Ignite magnitude because Lightning does not ignite. Most crit pitches would have claimed the ×1.5 as engine damage.",
+    "Shock, Stormfire and Blazing Critical are correctly kept out of the floor (L18). The L10 crit-chance arithmetic (1 − 0.95^48) is done right. The floor is restated at 160 and 180 (L26).",
+    "It keeps one button and −30% (line 957). The engine is untouched, and Power Charges are genuinely new to the player."
+   ],
+   "criticisms": [
+    "The whole ×1.17 rests on Rage, and the build names no Rage source. The cached Flame Breath page says 'Cannot gain Rage while using this Skill'. Nothing in the kit (no Rage support, no Rage node, no Rage item) fills the bar between breaths. With 0 Rage both versions are 4 s on, 6 s off, and the module's headline is worth zero. This is an L20 failure written up as a risk. It should be the first thing priced.",
+    "The cycle maths assumes the 6 s cooldown starts when the channel ends. The page carries ManualCooldownConsumption, which suggests the timing is not settled. If the cooldown runs during the channel, 9/15 and 14/20 both become different numbers. Place it on the timeline or test it.",
+    "Elemental Discharge appears as a 'trigger' skill with no supports. It is a support gem in 1.0: line 1193 says it scales with 'the level of the gem it supports'. This is a draft fragment (L11). Show which gem it is socketed in.",
+    "Powertread's '+1 Maximum Power Charges' is read from the pre-rework page. Line 295 says existing items are not affected, so new copies may not have the line. Do not lean on it for the 'bank of several charges'.",
+    "The Empowered 50% Lightning only exists while a charge is spent. Shock seeding for Stormfire is therefore tied to Empowered breaths, not 'every tick' as the pitch says.",
+    "Spirit: as the conductor, I see a 10-Spirit gap closed by 'drop the cheapest support' without naming the support or the skill. It also adds no Spirit line for anything it touches."
+   ],
+   "suggestions": [
+    "Name a Rage source before anything else. Candidates are a Rage-on-hit support on a set-2 skill, Rage notables (search the 1.0 tree once it is imported) or a Rage item. Then price the stretch at the Rage actually banked per 6 s cooldown, not at a memory-rank cap of 30.",
+    "Move Elemental Discharge into Flame Breath's socket list, or say which gem hosts it, and drop Ignite III or Knockback to make room. Price the trade.",
+    "Conductor's add-on: Chayula's new Order of the Keepers (line 757) grants a Keeper of the Flame companion that uses socketed Quarterstaff Attacks. That is off-screen damage that keeps hitting while you breathe and walk. Price its Spirit before taking it, but it is a better use of a point than Waking Dream or Choice of Power filler for a Chayula Wyvern.",
+    "Day-one test, in this order: Rage before the breath, then breath length unempowered against Empowered, then the charge count across one breath."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flame Breath consumes a Power Charge to Empower: 50% gained as Lightning, 50% less Rage per second, Rage ignored for the first 4 s",
+     "verdict": "ok",
+     "note": "The cached Flame_Breath page has lines 20, 25, 28 and 30, and the SkillConsumesPowerChargesOnUse tag."
+    },
+    {
+     "claim": "The breath stretches to 14 s using 30 Rage",
+     "verdict": "unverified",
+     "note": "The same page says 'Cannot gain Rage while using this Skill', and the build has no Rage source. Without one the stretch is zero. Max Rage 30 is memory rank."
+    },
+    {
+     "claim": "Powertread: 20% Power Charge Remnants, Power Leylines, +1 Maximum Power Charges",
+     "verdict": "unverified",
+     "note": "Lines 292–293 confirm the first two. Line 295 says existing items are not affected, so the +1 maximum read from the old page may not be on reworked copies."
+    }
+   ],
+   "comment": "A good find: your Remnants become ammunition for the breath. But a unit with no supply line does not march. Show me where the Rage comes from and I will sign off on the ×1.17."
+  },
+  {
+   "build": "010-defence-auditor",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 3,
+   "plaudits": [
+    "The Detonator interaction is read correctly. Gas Grenade's page says 'Burning effects or Detonator skills will cause the cloud to explode in a fiery blast', and Flame Breath carries the Detonator tag. Line 851 rules out ignited enemies setting the clouds off. This is the best idea of the round for the player: banking charges while the breath is on cooldown.",
+    "The timeline is clean. It places the 2 s Detonation Time, the Limit of 6, the 6 s cloud life and the charge refill (L3/L22). The defence ledger is again the template, with a 5,200 Physical ceiling stated rather than hidden.",
+    "The player takeaways are strong and priced. The Ruby Charm covering 25% Fire Resistance, the −5 Brass Dome roll and the Fireflower divine are each worth doing.",
+    "It states the −42% breach plainly instead of calling it a pass."
+   ],
+   "criticisms": [
+    "It fails the player's bar on keeping the engine. This is a Pathfinder with no Chayula, Blasphemy/Repulsion, Fireflower, Ruby loop or Remnants. Flame Breath is kept only as a fuse. That replaces the player's engine rather than feeding it, so overall is capped at 4.",
+    "It fails the movement bar. Gas Grenade is −70% on its page and −42% after Running Assault. No released line cuts grenades to 30% (L23). The build admits it, and admitting it does not pass it.",
+    "A 478 DPS floor (573 at 180) is far too small to be the boss answer. The opener of 8,600 is a one-off.",
+    "The weapon-swap snapshot question decides the whole floor and is left to day one. Cross-set casting also adds a set-swap per throw that is not counted in the timeline.",
+    "Recovery on a lone boss is a floor of 8 Life/s, which the build itself calls its weakest column, and Shock has no answer."
+   ],
+   "suggestions": [
+    "Recast it as the module the takeaway describes. Bolt Gas Grenade onto the player's Chayula Wyvern on weapon set 2 and price it per second against the engine. Accept that it is a second button at −70% for about 0.4 s per throw, and say whether that breaks the bar for the player.",
+    "Give the throw a speed source. Faster attack speed on the crossbow shortens the locked part of the throw, so price how much −70% time remains per 10 s.",
+    "Look at Persistent Ground or Cooldown Recovery (both on Gas Grenade's page support list). Cooldown Recovery adds directly to the floor's rate term, where Concentrated Area only adds per explosion."
+   ],
+   "factcheck": [
+    {
+     "claim": "Detonator skills explode Gas Grenade clouds; 2 s Detonation Time; Limit 6 clouds; 86 Mana",
+     "verdict": "ok",
+     "note": "The cached Gas_Grenade page has lines 14, 21, 23 and 48. Flame Breath's tags include Detonator."
+    },
+    {
+     "claim": "Explosion 261–735%, 6 cooldown charges at gem 20",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt line 884."
+    },
+    {
+     "claim": "Poison clouds no longer detonate on ignited enemies",
+     "verdict": "ok",
+     "note": "Line 851."
+    }
+   ],
+   "comment": "Planting charges for the breath to set off is a fine bit of tactics. But you have dismissed the player's whole army to do it. Bring the clouds to the Chayula Wyvern and I will deploy them."
+  },
+  {
+   "build": "010-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 3,
+   "plaudits": [
+    "The movement maths is exactly right and fully released. Line 972 puts Glacial Lance at −50%, and line 696 gives Running Assault 40% less, so −30%. The 'can perform skill while moving' flag is checked (L23).",
+    "Combat Frenzy's condition is met by a socketed gem, the lance's own Freeze buildup (L20). The 30 Spirit is spent on something that does work, which is the right kind of Spirit spend.",
+    "It is a cheap, all-rare kit. The Mana budget gives a deficit and how long the pool lasts (L13)."
+   ],
+   "criticisms": [
+    "It fails the player's bar on keeping the engine: there is no Flame Breath at all. 'Served through the takeaways' does not meet the rule, and the build gives no player takeaways. Overall is capped at 4.",
+    "The boss blast assumes you Freeze a pinnacle boss every 6.1 s. That Freeze uptime on a pinnacle threshold is unread. If the lance cannot Freeze the boss every cycle, Combat Frenzy's 30 Spirit and the 755% blast drop to zero on the target that matters.",
+    "Combat Frenzy's page shows the timer falling with level (8 s in the early table, 6.1–7.3 s later). The build does not say which gem level gives 6.1.",
+    "Line 649 (Glacial Lance: 25% gained as extra Cold) sits in a Gemling ascendancy list. The build rightly does not take it, but it should say so (L21).",
+    "Life Leech at 3% and regeneration at 1.5% are memory rank but sit inside a recovery figure presented as 150 Life/s. Hypothermia and Concentrated Area are two unpriced supports in a three-socket skill (L9)."
+   ],
+   "suggestions": [
+    "Show the Freeze buildup per throw against a pinnacle threshold, or add a set-2 cold primer, before booking the shrapnel blast on bosses.",
+    "Replace Hypothermia with a priced multiplier, or drop it.",
+    "Pull the Flame Breath angle out as a takeaway. The −50% spear line and Running Assault say nothing to a Chayula player, so offer something that does."
+   ],
+   "factcheck": [
+    {
+     "claim": "Glacial Lance −50% movement penalty in 1.0; Running Assault 40% less",
+     "verdict": "ok",
+     "note": "Lines 972 and 696."
+    },
+    {
+     "claim": "Glacial Lance explosion 314–755% at gem 7–20",
+     "verdict": "ok",
+     "note": "Line 978."
+    },
+    {
+     "claim": "Combat Frenzy: 30 Spirit, Frenzy Charge on Freeze, once every 6.1–7.3 s",
+     "verdict": "ok",
+     "note": "The cached Combat_Frenzy page has lines 14 and 17. The low-level table row shows 8 s."
+    }
+   ],
+   "comment": "A tidy unit that clears ground quickly. But it is the wrong army: the player asked me to reinforce the Wyvern, not to replace it with a lancer."
+  },
+  {
+   "build": "010-survivalist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 4,
+    "clarity": 3,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "This is the most original trigger of the round. Legacy of Elevore (line 1366, 'Use a Random Charm when you Deflect a Hit') is a different event from Fireflower's fire hit, so under L16 it adds rate, not overflow. And it scales with the boss swinging, which is exactly the lone-boss input the engine lacks.",
+    "It keeps the engine whole, with one button at −30%. The Spirit line has a drop order (L15). Elemental Penetration is correctly swapped in for the removed Fire Penetration (L2).",
+    "The Ruby Charm resistance takeaway and the Enfolding Dawn comparison are well priced."
+   ],
+   "criticisms": [
+    "'Random Charm' means random. A Deflect can spend a Thawing or Amethyst charge when no Freeze or Chaos is coming, and can spend Ruby charges that Fireflower needs. The 0.18 uses per second also ignore charge supply: Ruby uses 20 of 40, and each charm can only fire when it has charges. Rate is limited by charges, not slots.",
+    "The Briskwrap swap for The Brass Dome is a bigger change than priced. It moves a Monk from Armour to 14,000 Evasion, a tree rebuild no imported tree confirms. It also drops Runic Ward, which is in the player's own kit.",
+    "Deflect chance (35%) and the deflected-hit factor (60%) are memory rank. They sit inside the 8,000 Physical survival figure presented in the ledger, not in an upside line.",
+    "It deliberately breaks L3/L26, so there is no floor. That is defensible for the engine. But the module's value in damage (what the extra Cast on Charm Use casts actually deal) is never stated, only the trigger count.",
+    "Elemental Discharge is listed as a skill. It is a support (line 1193)."
+   ],
+   "suggestions": [
+    "Fill the charm bar so a random pick is never wasted: two Rubies and the Cast on Charm Use host charm first, ailment charms only where they also earn a cast. Give charges per minute against Deflects per minute.",
+    "Keep The Brass Dome and get Deflection Rating from the tree or jewels instead of Briskwrap, so Ward stays. Price both options.",
+    "Give one line on what the extra Cast on Charm Use casts deal per second. That is the module's DPS, and it is what L25 asks for."
+   ],
+   "factcheck": [
+    {
+     "claim": "Legacy of Elevore Rune: Use a Random Charm when you Deflect a Hit",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt line 1366. Where the rune sockets is not on any cached page."
+    },
+    {
+     "claim": "Deflect at about 35%, deflected hits taken at about 60%",
+     "verdict": "unverified",
+     "note": "Memory rank. Nothing cached gives the Deflection formula."
+    }
+   ],
+   "comment": "Getting the boss to reload your charms is clever generalship. Make sure the random draw doesn't spend the Ruby ammunition you need for the next push."
+  },
+  {
+   "build": "010-trigger-architect",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "It rejects Cast on Elemental Ailment because of Flame Breath's 'active skill energy generated +% final [-98]'. I confirmed that line on the page. This is exactly the host check that saves 100 Spirit, and it is the best Spirit decision of the round.",
+    "Unravelling's Shock option is real: line 762, one of 4 options that need Waking Dream (line 759). Stormfire at 25% (line 1309) gives it a priced payoff. Elemental Discharge is correctly placed as a support on Flame Breath.",
+    "Enfolding Dawn's +100 Spirit pays every reservation with room left. A conductor's dream, and the ledger notes it."
+   ],
+   "criticisms": [
+    "This breaks L19. The ascendancy path is Into the Breach → Waking Dream → Unravelling → Chayula's Gift, with no Choice of Power and no Purple Flames of Chayula. Yet the module runs on 'about 6 Purple stacks'. Without the node that guarantees Purple Chaos, the Shock option has no guaranteed Chaos to roll with.",
+    "It swaps the player's Chaos-into-Ignite option for Shock, a change to the engine's own wiring. It then admits the two are about ×1.5 against ×1.6 'close', so the module may be a net loss.",
+    "Line references are off by one: Waking Dream is line 759 and Chayula's Gift line 763, not 758 and 760.",
+    "Repulsion is listed as a separate pressed 'trigger' skill while Blasphemy has no supports, which is a draft fragment (L11). The Fireflower self-hit rate is left at 25–240 Life/s, a tenfold range on the build's main drain.",
+    "Freeze and Shock on the player are both unanswered."
+   ],
+   "suggestions": [
+    "Put Choice of Power (and Purple Flames of Chayula) back in the path in place of Chayula's Gift, or show that the Chaos share exists without them.",
+    "Give the Shock test a pass mark against the Ignite option, measured in boss-timer seconds, and make the Ignite option the default until it passes.",
+    "Spend the spare Spirit from Enfolding Dawn on an off-screen unit. Order of the Keepers' Keeper of the Flame companion (line 757) uses socketed Quarterstaff Attacks, and with Spirit to spare it is the natural use."
+   ],
+   "factcheck": [
+    {
+     "claim": "Unravelling option: Chaos Damage also contributes to Shock Chance; requires Waking Dream",
+     "verdict": "ok",
+     "note": "Lines 759 and 762 (the build cites 758)."
+    },
+    {
+     "claim": "Flame Breath generates 98% less meta-gem Energy",
+     "verdict": "ok",
+     "note": "Line 32 of the cached Flame_Breath page."
+    },
+    {
+     "claim": "Chayula's Gift grants 20% of Physical taken as Chaos",
+     "verdict": "ok",
+     "note": "Line 763, not line 760 as cited."
+    }
+   ],
+   "comment": "Good logistics: you read the −98% before committing a 100-Spirit unit. But you sent the Shock order to a battalion you never raised. Choice of Power has to be on the path."
+  }
+ ],
+ "run": {
+  "secs": 111,
+  "lookups": 7,
+  "cost": 0.8672352000000001,
+  "agent": "claude"
+ }
+}

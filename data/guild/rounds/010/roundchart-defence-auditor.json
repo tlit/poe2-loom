@@ -1,0 +1,472 @@
+{
+ "nodes": [
+  {
+   "id": "talisman",
+   "label": "Rare Talisman",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Required for Flame Breath; only job is the fuse, roll life and resists",
+   "detail": [
+    "Weapon set 1",
+    "Flame Breath requires a Talisman (cached page)"
+   ]
+  },
+  {
+   "id": "flame-breath",
+   "label": "Flame Breath",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Detonator-tagged breath; sets off every cloud it touches",
+   "detail": [
+    "Detonator tag, Rage cost ignored for first 4 s (cached page)",
+    "6 s cooldown, 30% movement penalty (line 957)",
+    "−18% movement after Running Assault",
+    "Sockets left empty on purpose (L9)"
+   ],
+   "supports": []
+  },
+  {
+   "id": "crossbow",
+   "label": "Rare Crossbow",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Damage item: explosion is 735% of its hit; floor assumes 150 average",
+   "detail": [
+    "Weapon set 2",
+    "% increased Physical, flat Physical, attack speed",
+    "150 average is a memory-rank estimate"
+   ]
+  },
+  {
+   "id": "gas-grenade",
+   "label": "Gas Grenade",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "6 charges, 1 per 3 s; clouds wait for a Detonator to explode",
+   "detail": [
+    "Explosion 261–735%, cloud 232–779% (line 884)",
+    "2 s Detonation Time, Limit 6, 6 s cloud, 86 Mana (cached page)",
+    "−70% movement while throwing, −42% after Running Assault",
+    "Ignited enemies no longer pop clouds (line 851)"
+   ],
+   "supports": [
+    "Concentrated Area",
+    "Fire Mastery"
+   ]
+  },
+  {
+   "id": "poison-clouds",
+   "label": "Poison clouds",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Up to 6 clouds bank under the boss while the breath cools",
+   "detail": [
+    "Each cloud forms 2 s after the throw and lasts 6 s",
+    "Poisons while waiting (unread, upside only)",
+    "Stand-in damage before level 52"
+   ]
+  },
+  {
+   "id": "weapon-swap",
+   "label": "Weapon swap",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "missing: swap time and snapshot weapon unread; may decide the floor",
+   "detail": [
+    "Every throw: Talisman → crossbow → Talisman",
+    "Does the cloud keep crossbow damage after swapping back? Untested",
+    "Does a swap end Wyvern form? Unread"
+   ]
+  },
+  {
+   "id": "running-assault",
+   "label": "Running Assault",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "40% less movement penalty: breath −18%, throw −42%",
+   "detail": [
+    "Line 696",
+    "Pathfinder, first point"
+   ]
+  },
+  {
+   "id": "fiery-blast",
+   "label": "Fiery blast",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "955.5% of crossbow hit per explosion; ~478 DPS sustained at 150",
+   "detail": [
+    "735% × 1.30 Concentrated Area",
+    "1,433 per explosion at 150 avg, 1,720 at 180",
+    "Opening dump of 6 ≈ 8,600",
+    "Upside: +150% tree → ~1,195 DPS (test-gated)"
+   ]
+  },
+  {
+   "id": "sustainable-practices",
+   "label": "Sustainable Practices",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "60% of Evasion counts as Elemental Damage Reduction",
+   "detail": [
+    "Line 697",
+    "~9,000 Evasion → ~5,400 rating",
+    "~−8.9% on a 6,000 post-resist hit (memory-rank formula)"
+   ]
+  },
+  {
+   "id": "evasion-gear",
+   "label": "Evasion gear",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Evasion body and boots with Life and resistances",
+   "detail": [
+    "Feeds evasion and Sustainable Practices",
+    "Boots carry movement speed"
+   ]
+  },
+  {
+   "id": "elemental-layer",
+   "label": "Elemental defence",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "75% resists plus Evasion-based reduction; ~22,000 raw hit survived",
+   "detail": [
+    "~5,200 Life (memory rank)",
+    "22,000 × 0.25 = 5,500, less 8.9% = 5,010"
+   ]
+  },
+  {
+   "id": "physical-gap",
+   "label": "Physical layer",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "missing: no Armour; slams over 5,200 kill, only dodge roll answers",
+   "detail": [
+    "Evasion ~55–60% vs pinnacle accuracy (memory rank)",
+    "Chaos resistance from 0%; Shock has no answer"
+   ]
+  },
+  {
+   "id": "igniferis",
+   "label": "Igniferis",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Fire res and doubled regeneration in 4 s bursts; grants Warmth",
+   "detail": [
+    "Lines 253–254",
+    "Recovery floor 8 Life/s on a lone boss",
+    "~156/s if tree regeneration lands (test-gated)"
+   ]
+  },
+  {
+   "id": "mana-budget",
+   "label": "Mana budget",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "~44 Mana/s spent vs ~24/s regen; 600 pool empties in ~30 s",
+   "detail": [
+    "86 per throw, 157 per breath",
+    "Covered by Mana Flask and Igniferis Mana Regeneration"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "talisman",
+   "to": "flame-breath",
+   "kind": "requires",
+   "label": "needs Talisman"
+  },
+  {
+   "from": "crossbow",
+   "to": "gas-grenade",
+   "kind": "scales",
+   "label": "weapon hit"
+  },
+  {
+   "from": "running-assault",
+   "to": "flame-breath",
+   "kind": "enables",
+   "label": "−18% movement"
+  },
+  {
+   "from": "running-assault",
+   "to": "gas-grenade",
+   "kind": "enables",
+   "label": "−42% throw"
+  },
+  {
+   "from": "weapon-swap",
+   "to": "gas-grenade",
+   "kind": "requires",
+   "label": "swap to throw"
+  },
+  {
+   "from": "gas-grenade",
+   "to": "poison-clouds",
+   "kind": "enables",
+   "label": "plants clouds"
+  },
+  {
+   "from": "flame-breath",
+   "to": "poison-clouds",
+   "kind": "triggers",
+   "label": "Detonator tag"
+  },
+  {
+   "from": "poison-clouds",
+   "to": "fiery-blast",
+   "kind": "converts",
+   "label": "explode"
+  },
+  {
+   "from": "mana-budget",
+   "to": "gas-grenade",
+   "kind": "sustains",
+   "label": "86 per throw"
+  },
+  {
+   "from": "igniferis",
+   "to": "mana-budget",
+   "kind": "sustains",
+   "label": "Mana regen"
+  },
+  {
+   "from": "evasion-gear",
+   "to": "sustainable-practices",
+   "kind": "enables",
+   "label": "Evasion rating"
+  },
+  {
+   "from": "sustainable-practices",
+   "to": "elemental-layer",
+   "kind": "converts",
+   "label": "60% to reduction"
+  },
+  {
+   "from": "igniferis",
+   "to": "elemental-layer",
+   "kind": "sustains",
+   "label": "regen bursts"
+  },
+  {
+   "from": "evasion-gear",
+   "to": "physical-gap",
+   "kind": "enables",
+   "label": "dodge only"
+  }
+ ],
+ "groups": [
+  {
+   "id": "the-fuse",
+   "label": "The fuse",
+   "note": "",
+   "nodes": [
+    "talisman",
+    "flame-breath",
+    "running-assault"
+   ]
+  },
+  {
+   "id": "the-charge",
+   "label": "The charge",
+   "note": "",
+   "nodes": [
+    "crossbow",
+    "gas-grenade",
+    "poison-clouds",
+    "weapon-swap",
+    "fiery-blast"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defence ledger",
+   "note": "",
+   "nodes": [
+    "sustainable-practices",
+    "evasion-gear",
+    "elemental-layer",
+    "physical-gap",
+    "igniferis",
+    "mana-budget"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Player's engine dropped",
+   "detail": "Pathfinder removes Chayula Remnants, Repulsion, Fireflower, Ruby Charms and Discharge, leaving Flame Breath as a socketless fuse. Every critic capped it at 4, including the Ailment Scholar, the Crit Engineer and the Minion Conductor.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Pinnacle Bosser",
+    "The Crit Engineer",
+    "The Diablo Convert",
+    "The Juiced Farmer",
+    "Fresh Exile",
+    "The League-Start Guide Writer",
+    "The Minion Conductor",
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Returning Casual",
+    "The Hardcore Survivalist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "flame-breath",
+    "running-assault"
+   ]
+  },
+  {
+   "title": "Grenade throw at −42%",
+   "detail": "The damage skill throws at −70%, or −42% after Running Assault, and no released line cuts it to 30%. The Trigger Architect and the Attack Savant ruled it a fail under L23, not a footnote.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Trigger Architect",
+    "The Attack Savant",
+    "The Pinnacle Bosser",
+    "Fresh Exile",
+    "The League-Start Guide Writer"
+   ],
+   "nodes": [
+    "gas-grenade",
+    "running-assault"
+   ]
+  },
+  {
+   "title": "Cycle is 6 s, not 10",
+   "detail": "Flame Breath's cooldown starts when the channel begins (page, 0.4.0c), so the cycle is 4 s on and 2 s off. The floor survives because charges cap it, but the opener and cloud-wait timing need redoing (the Ailment Scholar, the Crit Engineer and others).",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The Ailment Scholar",
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Juiced Farmer",
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "flame-breath",
+    "poison-clouds"
+   ]
+  },
+  {
+   "title": "Weapon swap unpriced",
+   "detail": "Every throw needs a swap to set 2 and back, and nobody knows whose damage the explosion uses or whether Wyvern form survives. The Pinnacle Bosser and the Trigger Architect say this one question can zero the floor.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The Trigger Architect",
+    "The Diablo Convert",
+    "The Juiced Farmer",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "weapon-swap",
+    "crossbow"
+   ]
+  },
+  {
+   "title": "478 DPS is too small",
+   "detail": "318% of crossbow hit per second is 478 DPS at 150, about 1,200 even with the tree. The Pinnacle Racer and the Resource Alchemist put it an order of magnitude below the player's breath.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Pinnacle Bosser",
+    "The Off-Meta Alchemist"
+   ],
+   "nodes": [
+    "fiery-blast"
+   ]
+  },
+  {
+   "title": "Physical slams kill outright",
+   "detail": "No Armour: a Physical hit over 5,200 kills, recovery is 8 Life/s, chaos starts at 0% and Shock has no answer. The Hardcore Survivalist and the Minion Conductor flagged it.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Hardcore Survivalist",
+    "The Minion Conductor",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "physical-gap",
+    "igniferis"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Breath is the fuse",
+   "detail": "Flame Breath's Detonator tag sets off Gas Grenade's clouds, and line 851 makes it the only fuse. The Off-Meta Alchemist and the Attack Savant called it the best seed of the round, and the Ailment Scholar named its weapon-set-2 takeaway the most useful idea for the player.",
+   "value": "high",
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Ailment Scholar",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "flame-breath",
+    "poison-clouds",
+    "fiery-blast"
+   ]
+  },
+  {
+   "title": "Best defence ledger",
+   "detail": "Physical and Elemental given separately, largest hits survived (22,000 and 5,200), and a lone-boss recovery floor with the weak column named. The Hardcore Survivalist and the Pinnacle Bosser held it up as the template.",
+   "value": "high",
+   "by": [
+    "The Hardcore Survivalist",
+    "The Pinnacle Bosser",
+    "The Ailment Scholar",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "elemental-layer",
+    "physical-gap",
+    "sustainable-practices"
+   ]
+  },
+  {
+   "title": "Every number read",
+   "detail": "Fuse, Limit, charges, cost and the charge-capped floor all come from cached pages. The Crit Engineer called it the best-sourced sheet of the round, and the honest Mana budget won praise too.",
+   "value": "medium",
+   "by": [
+    "The Crit Engineer",
+    "The League-Start Guide Writer",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "gas-grenade",
+    "mana-budget"
+   ]
+  }
+ ]
+}

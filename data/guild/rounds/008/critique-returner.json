@@ -1,0 +1,219 @@
+{
+ "round": 8,
+ "persona": "returner",
+ "personaName": "The Returning Casual",
+ "kind": "noob",
+ "reviews": [
+  {
+   "build": "008-alchemist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "One button, and it hops you backwards. On a controller that is about as comfortable as it gets, and it clearly meets the 'fight on the move' rule.",
+    "The build owns up to being a weak boss build (about 2.3k floor) instead of dressing it up. I trust a sheet that admits that.",
+    "Leaving the third socket empty rather than filling it with something unpriced is refreshing. In PoE1 I'd have stuffed any old gem in there.",
+    "The takeaways for the Wyvern build are the useful part: Wing Blast plus Fan The Flames II to fill Flame Breath's new 6 s cooldown, and the warning that Catalysing Elements can't sit next to Elemental Discharge."
+   ],
+   "criticisms": [
+    "Three of the four ascendancy notables are 'from memory, unchecked'. As a returner I can't tell which one to take, and the build can't either.",
+    "On a boss, Fan fires once per wingbeat and needs an Ignite the build may not have (about 60% uptime, test 1). The whole boss plan rests on a primer that is still 'maybe'.",
+    "As a standalone build it drops Flame Breath, the player's engine. The real value is in the takeaways, so the build sheet should say outright that it is a donor for them, not a replacement.",
+    "Flamewalker is a Persistent skill whose Spirit cost is 'assume it reserves'. I don't know if I can afford it next to Blasphemy."
+   ],
+   "suggestions": [
+    "Make the takeaway (Wing Blast + Fan The Flames II as the second button on the Flame Breath build) the headline, and keep the standalone as the levelling path.",
+    "Give one plain Spirit sum: Blasphemy + Flammability + Flamewalker against a typical Monk Spirit total.",
+    "If the Invoker notables can't be read, say 'take ...and Scatter Them to the Winds, the rest are defence' and stop there."
+   ],
+   "factcheck": [],
+   "comment": "Back in my day you'd six-link one skill and press it. This is that, with a hop backwards. Grand for an evening, but the boss takes a while, and the real gift is the second button it hands the Wyvern."
+  },
+  {
+   "build": "008-attack-savant",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "'Hold Wind Blast and walk' is the clearest thing I read all round. Watching the Armour bar empty is a cue I can actually see on screen.",
+    "Packs popping one by one as their Armour breaks sounds properly fun, like the old exploding-corpse builds.",
+    "It gives a floor without Sundered and without Spray and Pray (4.2k), so I know the worst case.",
+    "Spotting that Brutality II would halve Armour Explosion's Fire, on this build and on the player's Repulsion, is a good catch."
+   ],
+   "criticisms": [
+    "The on-the-move pass hangs on five 0.5-tree notables. Without them it's −42% and the build fails the bar. That is the build's own top risk, and it should be louder than a footnote.",
+    "The second Wind Blast on 'set 2' confused me completely. Is it a second staff, the same gem, or optional? I'd cut it.",
+    "−73 Mana a second on a boss without Leech means I'm out of mana in about 14 s. For a controller player that's either a mana flask on cooldown or a dead button.",
+    "There's no Armour, about 5k Life and only an evasion chance against physical slams. The largest-hit number is honest, but it's low.",
+    "Line 691 reads as a base change ('now Break Armour equal to 20%, previously 40%'), not something quality grants. If quality isn't involved, the levelling step 'before quality there is no Armour break' is wrong."
+   ],
+   "suggestions": [
+    "Put Mana Leech (or Mana on Hit) on the staff as required, not 'flag', and give the flask rule: tap the mana flask when the globe is half empty.",
+    "Drop the set-2 entry and list one Wind Blast.",
+    "Add a Stone or Silver Charm explicitly to the gear list instead of just mentioning it in defences."
+   ],
+   "factcheck": [
+    {
+     "claim": "Wind Blast breaks Armour equal to 20% of Physical only at 20% quality",
+     "verdict": "unverified",
+     "note": "Line 691 says 'Now has Break Armour Equal to 20% of Physical Damage Dealt (previously 40%)' with no mention of quality. It may be a base stat, which would also make the levelling claim about 'no break before quality' wrong."
+    }
+   ],
+   "comment": "Now this I could play on the sofa: walk, hold, watch things pop. But I'd want the mana fixed and the walking speed promised by a 1.0 tree, not last season's."
+  },
+  {
+   "build": "008-crit-engineer",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 2,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "One button, a bow, kiting at range. That feels like home to an old Tornado Shot player.",
+    "Cutting Supercritical because it's only ×1.035 is the kind of no-nonsense call I like.",
+    "The warning not to chase crit on the player's Repulsion Wave is a useful 'don't', not just another 'do'."
+   ],
+   "criticisms": [
+    "The floor is '×7.78 of weapon damage' with no DPS figure. I've no idea if that's 3k or 10k, so I can't tell whether it kills bosses.",
+    "Cast on Critical's supports list both Frost Bomb and Elemental Discharge, then Frost Bomb is listed again with Elemental Discharge. Do I socket Discharge once or twice? It reads like a draft fragment.",
+    "The bar only passes with 20% quality on Ice Shot and an inferred additive 'reduced'. At 0% quality it's −56%, so the levelling and early maps fail the walking rule.",
+    "The payoff (the Frost Bomb Discharge) has no rate at all, so on a boss the build may simply be Ice Shot. That's honest, but it leaves the 'clock' pitch hollow.",
+    "Ice Shot from gem level 31 means levelling on something else for a long while, which is relearning twice."
+   ],
+   "suggestions": [
+    "Turn the floor into a DPS number with an assumed bow (say 250 average) so a newcomer can compare it with the others.",
+    "List Cast on Critical's sockets once: 'Frost Bomb (with Elemental Discharge on it)'.",
+    "Name the levelling bow skill that already meets the movement bar, so the build is on the move from Act 1."
+   ],
+   "factcheck": [],
+   "comment": "I like a bow and one button, but I read it twice and still couldn't tell you how hard it hits or how often the bomb falls. Feels like a spreadsheet I'm meant to finish myself."
+  },
+  {
+   "build": "008-pinnacle-racer",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 2,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "Cheap: no uniques needed, which suits a few hours a week.",
+    "Two buttons with a clear cue (re-press Concoction when the burn icon goes), and Twister at exactly 30% thanks to the spear changes in line 972 and Running Assault.",
+    "'A wildfire carried on the wind' sells it. Packs melting from one primed rare sounds lovely."
+   ],
+   "criticisms": [
+    "Overchannel is listed in Twister's sockets and then you're told it does nothing, and Rapid Attacks II is listed as a 'skill'. That's exactly the draft clutter that loses me: just list the three gems I socket.",
+    "There's no boss DPS number at all, only explosions per second. I can't tell if this kills a pinnacle.",
+    "The primer (Explosive Concoction and Brew Concoction) is from memory, and it's the only Ignite source on a boss. If that's wrong, the boss plan is gone.",
+    "Exactly 30% leaves no margin. One tree notable has to land, and that's from the 0.5 tree.",
+    "Line 985: twisters fired together hit the same target at most once a second. That makes the 2.5 explosions a second on a lone boss look optimistic."
+   ],
+   "suggestions": [
+    "Clean the skill list: Twister (Fan The Flames II, Elemental Conflux, Rapid Attacks II), Explosive Concoction (Ignite, Searing Flame II). Move Overchannel to the takeaways only.",
+    "Add a boss floor in DPS, recounting Twister hits per target under line 985's 1-second rule.",
+    "Name the fallback Fire primer gem outright instead of 'any Fire spell'."
+   ],
+   "factcheck": [
+    {
+     "claim": "Floor of about 2.5 Fan the Flames explosions a second on a single boss from twister contact",
+     "verdict": "unverified",
+     "note": "Line 985: twisters fired at the same time can hit the same target no more than once every 1 s. The per-target contact rate is capped by casts per second and is not derived on the sheet."
+    }
+   ],
+   "comment": "Feels like the old wind builds, and I'd enjoy a pack going up in a gust. But I'd like to know it kills a boss, and I'd like the gem list without the bits I'm told to ignore."
+  },
+  {
+   "build": "008-resource-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "The only build that keeps Flame Breath as the heartbeat and tunes it: Wing Blast fills the cooldown gap. It respects the player's engine.",
+    "Two buttons, a simple rhythm (breathe, then blast twice), and a plain flask rule (Life Flask every 8 s). I could play that on a pad.",
+    "The floor is a real number (about 7.5k on a lone boss) with the parts summed, and the mana ledger shows the flare can never empty you.",
+    "It warns that Wing Blast interrupts Flame Breath, and when to press it. That's the kind of 'what you actually do' I need."
+   ],
+   "criticisms": [
+    "The 2 s gap assumes the 6 s cooldown starts when the breath starts. Line 957 only says 'a 6 second cooldown'. If it starts when the channel ends, the gap is 6 s and the whole timeline changes. That needs to be test 1.",
+    "The three Invoker notables are mostly 'MEMORY', and two add nothing to the floor. As a returner I don't know what to click.",
+    "The build sheet itself leaves out the player's Repulsion, Blasphemy and Remnant pieces, so I can't see how many Spirit and socket slots are left once those come back in.",
+    "Mana Flare as Attack damage scaling from a pool is untested (its own risk line), yet it carries 0.6k of the floor."
+   ],
+   "suggestions": [
+    "Make the first day-one test: time the gap between Flame Breath ending and becoming usable again, then size the Wing Blast presses to fit.",
+    "Show the merged loadout: the player's full skill bar with Wing Blast and Mana Flare added, and the Spirit sum.",
+    "Keep the Fan the Flames anoint. Cutting the Fireflower self-ignite on you by 25% is a cheap comfort win."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flame Breath spends 2 s of every 6 s on cooldown (4 s channel + 2 s gap)",
+     "verdict": "unverified",
+     "note": "Line 957 gives only '6 second cooldown (previously 10)'. It does not say whether the cooldown starts at use or at the end of the channel."
+    }
+   ],
+   "comment": "Finally, one that keeps the dragon breathing and just gives my other thumb a job between breaths. Check that cooldown timing before I relearn anything, mind."
+  },
+  {
+   "build": "008-trigger-architect",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "Comets falling from the sky while I just lob a ball and walk is the dream of every old Cast-when-Damage-Taken player.",
+    "The on-screen cue (the Energy count resets, so a Comet is coming) and the aiming tip (roll the ball through the boss's centre) are practical.",
+    "The risk about line 836 maybe capping the Freeze ×10 is the honest kind of 'this could collapse' I want up front.",
+    "The Firestorm-in-Cast on Elemental Ailment takeaway for the Wyvern build is clever, and it comes with a test that settles it (count Discharges in 10 s)."
+   ],
+   "criticisms": [
+    "The walking-rule pass leans on time-averaging: −70% while casting, 0.8 s out of every 2.4 s. While you're casting, you're crawling. I'm not sure 'about 23% on average' is what the player means by fighting on the move.",
+    "There's no boss DPS figure, only Comet intervals that swing from 2.3 s to 7 s on two untested numbers (boss Power and Shock chance).",
+    "Both Stormweaver notables are from memory, and the build's upside (Shaper of Winter) is one of them.",
+    "Overabundance III is 'memory rank; drop it if it doesn't help'. That's a socket I can't judge."
+   ],
+   "suggestions": [
+    "Give a DPS floor: Ball Lightning alone, plus Comet at the 10% Shock rate.",
+    "Swap Overabundance III for a read multiplier, or name what replaces it.",
+    "Spell out the bar honestly: 'during each cast you move at 30% speed'. Then the player can judge it."
+   ],
+   "factcheck": [],
+   "comment": "I do love a free Comet, but half the numbers are 'test on day one', and I'm not sure lobbing a ball at a crawl counts as walking."
+  }
+ ],
+ "run": {
+  "secs": 66,
+  "lookups": 1,
+  "cost": 0.7031604999999999,
+  "agent": "claude"
+ }
+}

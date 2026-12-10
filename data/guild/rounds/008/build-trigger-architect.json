@@ -1,0 +1,208 @@
+{
+ "id": "008-trigger-architect",
+ "round": 8,
+ "persona": "trigger-architect",
+ "personaName": "The Trigger Architect",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "The Pacemaker: Ball Lightning into Cast on Elemental Ailment Comet Stormweaver",
+  "pitch": "One slow ball of lightning hits everything near it every 0.2 s while you walk. Every Shock it lands charges a meta gem that drops a 2.4 s Comet for you, so you never cast it yourself. Comet's cold hit builds Freeze, a Freeze is worth 10 times the Energy of a Shock, and if that loop holds one Freeze refills the meter completely: one cheap input, big triggered output, and nothing in it is borrowed from Flame Breath.",
+  "class": "Sorceress",
+  "ascendancy": "Stormweaver: Shaper of Storms, then Shaper of Winter, then the remaining picks for Spirit and cast speed (notable names are from memory and must be checked against the 1.0 ascendancy screen)",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Shaper of Storms",
+    "why": "Memory rank: all damage from hits contributes to Shock chance. Ball Lightning's bolts and Comet's cold both build Shock, and every Shock is 1 × Power × 1.72 Energy (gem 20 with 20% quality: 57% + 15% increased Energy gained, cached Cast on Elemental Ailment page)."
+   },
+   {
+    "order": 2,
+    "node": "Shaper of Winter",
+    "why": "Memory rank: all damage contributes to Freeze buildup. This is the upside switch: Freeze pays 10 Energy per Power, 10 times a Shock, so one Freeze from Ball Lightning or Comet refills the 240-Energy meter at Power 14 or more (10 × 14 × 1.72 = 241). Test-gated and kept out of the floor."
+   },
+   {
+    "order": 3,
+    "node": "(third and fourth picks for Spirit or cast speed, chosen on the 1.0 screen)",
+    "why": "Cast on Elemental Ailment reserves 100 Spirit before supports (cached page), so Spirit comes before damage."
+   }
+  ],
+  "engine": "THE HEARTBEAT: Ball Lightning (cached page: 1.0 s cast, a projectile moving at 4 m/s that hits every enemy within 1.8 m every 0.2 s; 1.0 line 898: 6–119 Lightning at gem 20 and 500% more chance to Shock). One ball crosses a boss-sized target in about 1.4 s ((1.8 + 1.8 + ~2 m) ÷ 4 m/s), which is about 7 hits per ball. It is the fast, wide, cheap hitter. THE METER: Cast on Elemental Ailment (cached page: 100 Spirit; 1 Energy per Power per Shock, 10 per Power per Freeze, 1 per Power per Ignite scaled by the Ignite's share of the Ailment Threshold; 57% increased Energy gained at gem 20 plus 15% from quality, so ×1.72; maximum Energy is 10 per 0.1 s of the socketed spell's base cast time). THE PAYOFF: Comet, socketed alone, has a 2.4 s base cast time in 1.0 (line 899), so the meter holds 240 Energy. The triggered Comet costs no walking time. THE LOOP: Comet's cold hit plus Shaper of Winter builds Freeze, and one Freeze returns 17.2 × Power Energy. At Power 14 or more that refills the meter, so on a Freeze Comet re-triggers at once. In 1.0 a Unique can have its Freeze consumed three times before it becomes immune (line 557). The Comet rate on a boss is therefore Shock-limited at the floor and Freeze-limited at the ceiling. Rates at Power 20 (UNVERIFIED, day-one test 1): 240 ÷ (20 × 1.72) = 7 Shocks per Comet. With 2 balls alive and Shock landing on 30% of hits (UNVERIFIED, test 2): 2 × 5 × 0.3 = 3 Shocks/s, so one Comet every 2.3 s. At 10% Shock, one Comet every 7 s. Comet takes no cast time from Ball Lightning, so the two rates do add on one timeline: they occupy different actors.",
+  "skills": [
+   {
+    "name": "Ball Lightning",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Lightning Penetration",
+     "Controlled Destruction",
+     "Overabundance III"
+    ],
+    "why": "The heartbeat: 5 hits/s per ball and ×6 Shock chance. Controlled Destruction is 30% in 1.0 (line 1172). Overabundance III is there for more balls alive at once (memory rank; drop it first if it does not raise the limit)."
+   },
+   {
+    "name": "Cast on Elemental Ailment",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Comet"
+    ],
+    "why": "The meter: 100 Spirit, 240 Energy with Comet alone. Socket nothing else, because each extra spell raises the maximum Energy (the cap is the total of all socketed spells)."
+   },
+   {
+    "name": "Comet",
+    "role": "single-target",
+    "set": 1,
+    "supports": [
+     "Cold Penetration",
+     "Cold Exposure",
+     "Elemental Focus"
+    ],
+    "why": "The payoff, triggered by the meter. Cold Exposure applies Exposure for 8 s on inflicting Freeze in 1.0 (line 1167), so the Freeze that refills the meter also lowers Cold Resistance for the next Comet. Elemental Focus is safe because the whole sheet is elemental, and Comet's Freeze is bought from Shaper of Winter, not from Comet's own chance (L4 checked)."
+   },
+   {
+    "name": "Arctic Armour",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Defence. 1.0 line 1013: 164–246 Cold, 300% more Chill and 200% more Freeze buildup on its burst. That burst is also a second Freeze source for the meter when something hits you."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare wand or staff: + levels to Lightning Spell Skills, Spell damage, cast speed",
+    "why": "Ball Lightning damage and cast time (the movement budget).",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet with + Spirit",
+    "why": "Cast on Elemental Ailment is 100 Spirit before supports. Spirit is the gate of the whole build.",
+    "required": true
+   },
+   {
+    "slot": "body",
+    "name": "Rare Energy Shield body armour with + Spirit if it rolls",
+    "why": "Spirit, then Energy Shield.",
+    "required": false
+   },
+   {
+    "slot": "gloves",
+    "name": "Rare: increased Freeze Buildup or increased Shock chance",
+    "why": "Every point here feeds the meter directly.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Energy gained",
+    "why": "Generic meta-gem Energy multiplies every trigger rate one for one.",
+    "nodes": []
+   },
+   {
+    "keyword": "chance to Shock",
+    "why": "The floor rate is Shocks per second.",
+    "nodes": []
+   },
+   {
+    "keyword": "Freeze Buildup",
+    "why": "The ceiling: Freeze is 10× the Energy of a Shock.",
+    "nodes": []
+   },
+   {
+    "keyword": "Spirit",
+    "why": "Cast on Elemental Ailment at 100 Spirit, Arctic Armour on top.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Energy Shield body, about 4–5k ES by early maps (rough)",
+   "Arctic Armour: Chill (300% more magnitude) and Freeze on what hits you",
+   "Bosses spend Comet windows Frozen, up to three consumptions on a Unique (line 557)",
+   "Never rooted: one 0.8 s cast every 2.4 s, so dodge-roll costs at most one ball and no stages (L5)"
+  ],
+  "progression": {
+   "levelling": "Spark, then Ball Lightning when the gem drops. Comet is self-cast until Cast on Elemental Ailment (gem level 14, requires level 58) arrives. The primer is Ball Lightning's Shock from the start (L6).",
+   "earlyMaps": "Cast on Elemental Ailment with Comet alone, Spirit from the amulet. Floor: Comet every 5–7 s, priced at 10% Shock until tests 1 and 2 land.",
+   "endgame": "Shaper of Winter and Freeze-buildup gloves move the loop onto Freeze refills; Shock gloves raise the floor."
+  },
+  "playstyle": "Press Ball Lightning about every 2.4 s in the direction you are walking, and keep walking. Comets fall by themselves. ON SCREEN: the Cast on Elemental Ailment buff shows an Energy count; when it resets, a Comet is on its way (memory, check day one). On a boss, aim the ball so it rolls through the boss's centre: 7 hits per pass, not 3.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "Boss Monster Power is unread. The whole rate table scales with it. Day-one test 1: pop the meter on a pinnacle and count Shocks per Comet (expected 7 at Power 20).",
+   "Shock chance against a pinnacle's threshold is unread (L20). Test 2: count Shocks in 10 Ball Lightning hits on a pinnacle. Below 10%, Comet falls to about one every 7 s and the build leans on Freeze.",
+   "Line 836 caps Energy per instance at Monster Power for threshold-scaled gains. Whether that cap also applies to the flat ×10 Freeze gain is unclear; if it does, a Freeze pays 1 × Power and the Freeze loop collapses to a Shock-rate build.",
+   "Stormweaver notable names and effects are from memory (rank: memory)."
+  ],
+  "evidence": [
+   {
+    "claim": "Cast on Elemental Ailment: 100 Spirit; 10 Energy per Power on Freeze, 1 on Shock, Ignite scaled by its share of the Ailment Threshold; 57% + 15% (quality) increased Energy gained; max Energy 10 per 0.1 s of socketed base cast time; 1.0 fixes the Ignite scaling",
+    "source": "node tools/poe2db.mjs page \"Cast on Elemental Ailment\"; Version_1.0.0.txt line 1016",
+    "rank": "released"
+   },
+   {
+    "claim": "Energy per instance from threshold-scaled sources is capped at 100%, so at most the target's Monster Power",
+    "source": "Version_1.0.0.txt line 836",
+    "rank": "released"
+   },
+   {
+    "claim": "Comet has a 2.4 s base cast time in 1.0, so 240 maximum Energy",
+    "source": "Version_1.0.0.txt line 899",
+    "rank": "released"
+   },
+   {
+    "claim": "Ball Lightning: 1.0 s cast, hits every 0.2 s within 1.8 m, 4 m/s, −70% movement while performing; 1.0: 6–119 Lightning at gem 20, 500% more Shock chance",
+    "source": "poe2db page \"Ball Lightning\"; Version_1.0.0.txt line 898",
+    "rank": "released"
+   },
+   {
+    "claim": "Freeze can be consumed three times on a Unique before immunity",
+    "source": "Version_1.0.0.txt line 557",
+    "rank": "released"
+   },
+   {
+    "claim": "Firestorm: 133–200 Fire per bolt at gem 20 in 1.0; Elemental Discharge now scales with the supported gem's level; Discharge has a 1 s cooldown and 'cannot inflict Ignite' on the supported skill",
+    "source": "Version_1.0.0.txt lines 903, 1193; cached Elemental_Discharge page",
+    "rank": "released"
+   },
+   {
+    "claim": "Repulsion Wave: 0.5 s cooldown with 5 uses, Physical Attack damage not based on weapon; Repulsion is a Spell with a 0.5 s cast",
+    "source": "cached Repulsion page",
+    "rank": "released"
+   },
+   {
+    "claim": "The Sentry (ignites 10% faster per Ignite inflicted recently, up to 200%) is a Gothic Quarterstaff, and Flame Breath requires Talismans, so it cannot be lifted into the player's build",
+    "source": "poe2db page \"The Sentry\"; line 502; Flame_Breath.txt 'Requires: Talismans'",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L20: the Shock chance against a pinnacle and the boss's Power are day-one tests 1 and 2, before any Comet rate is priced",
+   "L3: Ball Lightning and the triggered Comet are on one timeline; Comet occupies no cast time, so no full-time rates are double-counted",
+   "L16: one meter fed by two different events (Shock, Freeze), each priced separately",
+   "L18: the floor is Shock-only; Shaper of Winter and the Freeze refill are an upside line",
+   "L2: Controlled Destruction priced at 30% (line 1172); Comet at 2.4 s (line 899)",
+   "L4: Elemental Focus checked against the payoff: Freeze comes from the ascendancy, not from Comet's own chance",
+   "L15: Cast on Elemental Ailment's Spirit line given; Spirit comes first in gearing",
+   "L8: the meter's on-screen cue and when to press are given (cue marked as memory)",
+   "L1: no support appears on two skills",
+   "Takeaways for the player's build: see playerBar.newToPlayer. Both use 'unchanged unless the notes say so' and are priced from cached pages"
+  ],
+  "playerBar": {
+   "onTheMove": "Ball Lightning has −70% movement while casting (cached page), but it is pressed about once every 2.4 s, not held. With about 20% cast speed the cast is 0.8 s, so the time-averaged loss is 0.8 × 70% ÷ 2.4 ≈ 23%, under the 30% bar. If the 'locked duration 50%' line means the slow covers only half the cast, it is about 12%. Comet is triggered and costs no movement.",
+   "buttons": [
+    "Ball Lightning"
+   ],
+   "newToPlayer": "An Energy meter fed by Shocks and Freezes that drops a heavy spell for you. None of the player's builds use a meta gem that charges from ailments, and none run Freeze as an Energy multiplier. TAKEAWAYS FOR THE FLAME BREATH BUILD: (1) Cast on Elemental Ailment holding Firestorm. Slot: one Spirit reservation (100 Spirit before supports, so Wither or another utility reservation may have to go). It charges from Flame Breath's per-tick Ignites. Since the 1.0 fix (line 1016), the player's Ignite magnitude and duration raise the Energy per Ignite, capped at 1 × Power per Ignite (line 836). The meter holds 140 Energy (Firestorm's 1.4 s), about 82 Ignite-Power at ×1.72, which takes well under a second on a full pack. Damage source: Firestorm's Spell Fire Hits, 133–200 per bolt at gem 20 (line 903), every 0.2 s for 6 s. Each bolt lays new Ignites into Compounding Ignite and starts more Fireflower self-hits, so the Ruby Charms fire more often, all with no button. (2) Elemental Discharge on that triggered Firestorm. Slot: Firestorm's support socket inside the meta gem. It consumes the Ignite Flame Breath keeps reapplying every tick and fires a second, independent Elemental Discharge stream (1 s cooldown, Fire damage scaled by Firestorm's gem level, line 1193). If the cooldown is per gem and not shared with the player's existing Discharge, that doubles Discharges to up to 2/s. Day-one test: hit a dummy with both sources and count Discharges in 10 s (expect 20 if separate, 10 if shared). If it is shared, swap this socket for Ignite III (30% faster Ignites, line 1231). Firestorm's own Ignites are lost under Discharge, which costs nothing because Flame Breath reapplies them on every tick."
+  },
+  "inCharacter": "One input, one meter, and the rates are written down: 5 hits/s per ball, 7 Shocks per Comet at Power 20, and one Freeze worth ten Shocks. Pressing Comet yourself costs 2.4 s of standing still; pressing Ball Lightning costs 0.8 s, and the meter turns it into Comets. For the Wyvern, the same meter costs 100 Spirit and turns Ignites the player already applies every tick into a free Firestorm."
+ },
+ "run": {
+  "secs": 219,
+  "lookups": 16,
+  "cost": 1.2656874999999999,
+  "agent": "claude"
+ }
+}

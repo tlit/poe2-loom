@@ -1,0 +1,220 @@
+{
+ "id": "009-resource-alchemist",
+ "round": 9,
+ "persona": "resource-alchemist",
+ "personaName": "The Resource Alchemist",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "The Seed Exchange: Crit-Planted Living Bomb Lightning Spear Pathfinder",
+  "pitch": "You hold Lightning Spear while you walk. Its crits feed Cast on Critical, which keeps planting a Living Bomb seed in each enemy (in 1.0 the limit is one per enemy, line 908), and the spear's own hits set the seeds off: a 481–721 Fire detonation that hands you a Fire Infusion wherever it lands (line 895). On paper it is a small, honest ledger: about 1,800 boss DPS from the spear that nobody can argue with, plus a detonation account whose interest rate one day-one test settles. The real dividend of this round is the three takeaways for the player's heartbeat, under 'takeaways'.",
+  "class": "Ranger",
+  "ascendancy": "Pathfinder: Running Assault first (the only node priced); the later nodes are TBD from the 1.0 tree, so I sell none of them",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Running Assault",
+    "why": "40% less Movement Speed Penalty from using skills while moving (line 696, released). Lightning Spear's 1.0 penalty of 50% (line 972) becomes 50% × 0.6 = 30%, which passes the bar exactly."
+   }
+  ],
+  "engine": "DEPOSIT: Lightning Spear (cached: 343% Attack Damage at gem 20, Attack Speed 60% of base; 1.0 movement penalty 50%, line 972; the notes name no damage change, so the cached numbers stand) hits the boss at 1.17 attacks per second. Each Critical Hit adds Energy to Cast on Critical (cached: 100 Spirit, max Energy 10 per 0.1 s of the socketed spell's cast time, so 60 for Living Bomb's 0.6 s; 1.0 removed a hidden Energy multiplier). WITHDRAWAL: at 60 Energy it casts Living Bomb, which plants a seed (cached: 481–721 Fire at gem 20, 2.5 m, 15 s seed). The seed explodes once the enemy has taken damage equal to 200% of its Ailment Threshold, and the spear's own hits are what pay that off. INTEREST: each explosion is a Fire Hit, so it also Ignites (20% per second of the Hit, per the cached Ignite page), and it leaves a Fire Infusion that is collected automatically however far away it lands (line 895). The Infusion has no spender in this build, which I dislike: that overflow is what Remnant and Infusion builds such as the player's should take (takeaway 2). In packs the 1-per-enemy seed limit (line 908) means one seed in every body, so kills set off chain detonations, which counts as clear.",
+  "skills": [
+   {
+    "name": "Lightning Spear",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Mobility",
+     "Rapid Attacks II"
+    ],
+    "why": "The fast hitter and the only button. Mobility (cached: 25% less movement penalty) takes the penalty from 30% to 22.5%, which leaves room for a heavier-penalty fallback. Rapid Attacks II's 20% increased Attack Speed is already inside the sheet's +30% increased pool, not multiplied."
+   },
+   {
+    "name": "Cast on Critical",
+    "role": "trigger",
+    "set": 1,
+    "supports": [],
+    "why": "Meta gem, 100 Spirit. Holds Living Bomb, so the detonations cost no button. 1.0: its buff is 10% increased crit (was 20%), and a hidden Energy multiplier was removed (cached version history)."
+   },
+   {
+    "name": "Living Bomb",
+    "role": "trigger",
+    "set": 1,
+    "supports": [],
+    "why": "Socketed in Cast on Critical. Keep it at 0% quality: quality raises the pop requirement by up to +200% of Ailment Threshold (cached), which slows every withdrawal."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare spear: high Physical damage (about 150 average per hit after local mods, assumed), +% Attack Speed, Critical Hit Chance",
+    "why": "Every Lightning Spear term scales with weapon damage. Crit chance sets the Cast on Critical rate.",
+    "required": true
+   },
+   {
+    "slot": "offhand",
+    "name": "Rare buckler or quiver-free shield slot: Evasion, Life",
+    "why": "Pool.",
+    "required": false
+   },
+   {
+    "slot": "gloves",
+    "name": "Rare gloves: 'Leeches 6% of Physical Attack Damage as Life', Attack Speed",
+    "why": "The named recovery patch (L24).",
+    "required": false
+   },
+   {
+    "slot": "belt",
+    "name": "Rare belt: Life, Mana Regeneration, flask charges",
+    "why": "Covers the Mana ledger below.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm",
+    "why": "Freeze answer (cached page).",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Critical Hit Chance with Spears",
+    "why": "Raises the Cast on Critical deposit rate. At 12.5% crit and 1.17 attacks per second, the chance of at least one crit in a second is 1 − 0.875^1.17 ≈ 14.5%.",
+    "nodes": []
+   },
+   {
+    "keyword": "increased Attack Speed",
+    "why": "Every spear term in the floor scales with it.",
+    "nodes": []
+   },
+   {
+    "keyword": "increased Elemental Damage",
+    "why": "One pool that applies to both the Lightning spear and the Fire bomb.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Pool: about 4,500 Life (rough, Ranger tree), no ES.",
+   "Physical mitigation: none (0 Armour). Evasion of about 15k is avoidance, not mitigation, so the largest raw Physical hit survived is about 4,500.",
+   "Elemental: 75% capped resistances, so the largest raw Elemental hit survived is 4,500 ÷ 0.25 ≈ 18,000. Chaos resistance 0%: the largest Chaos hit is 4,500.",
+   "Recovery: 6% Physical Attack Leech on the gloves. Lightning Spear's Physical share is unread, so I price the leech at 0 for the floor and rely on a Life Flask.",
+   "Ailments: Thawing Charm against Freeze. Nothing named against Shock or Ignite yet (a gap).",
+   "Mana ledger: Lightning Spear's gem-20 cost is unread (memory, about 30). At 1.17 attacks per second that is about −35 Mana/s, against about 40/s of regeneration on 800 Mana with 4% base and +25% increased (memory). Net is about +5/s. If the cost is higher, a Mana Flask covers about 20 s per use."
+  ],
+  "progression": {
+   "levelling": "Lightning Spear from its tier. Cast on Critical needs 100 Spirit, so until then press Living Bomb yourself on rares (0.6 s at a 70% penalty while casting). That is a levelling-only second button.",
+   "earlyMaps": "Once Running Assault is taken, Cast on Critical with Living Bomb. In packs the seeds sit one per enemy and chain on kills.",
+   "endgame": "A high-Physical, high-crit rare spear. Gem levels for Living Bomb. Crit nodes to feed the Energy deposit rate."
+  },
+  "playstyle": "Hold Lightning Spear and keep walking. Seeds plant themselves on crits and pop under your own hits. On screen (memory): Cast on Critical's buff icon shows its Energy, and a seed is a glowing ember inside the target. You never press for a bomb; if a boss has no ember, your crit rate is the problem.",
+  "budget": "low",
+  "difficulty": 2,
+  "risks": [
+   "The boss floor is the spear, not the detonations. How often a seed pops on a pinnacle depends on its Ailment Threshold, which I have not read (L20). Test 1: on a map boss, time the seconds between seed explosions.",
+   "Cast on Critical's Energy per crit is 'per Power of enemies', and 1.0 removed a hidden multiplier. The trigger rate is unpriced. Test 2: count casts per minute on a dummy.",
+   "The Fire Infusions overflow unused. Accepted for now; the Remnant-build takeaway below is where they pay.",
+   "The ascendancy nodes after Running Assault are TBD from the 1.0 tree."
+  ],
+  "evidence": [
+   {
+    "claim": "Lightning Spear, Storm Lance, Twister and other spear skills have a 50% movement penalty in use",
+    "source": "Version_1.0.0.txt line 972",
+    "rank": "released"
+   },
+   {
+    "claim": "Running Assault grants 40% less Movement Speed Penalty from using skills while moving",
+    "source": "Version_1.0.0.txt line 696 (Pathfinder section, header line 695)",
+    "rank": "released"
+   },
+   {
+    "claim": "Living Bomb's limit of 1 active seed is now per enemy",
+    "source": "Version_1.0.0.txt line 908",
+    "rank": "released"
+   },
+   {
+    "claim": "Infusions from Living Bomb, Frost Bomb and Orb of Storms are collected automatically at any distance",
+    "source": "Version_1.0.0.txt line 895",
+    "rank": "released"
+   },
+   {
+    "claim": "Living Bomb: 481–721 Fire at gem 20, 0.6 s cast, pops at 200% of Ailment Threshold, quality raises that by up to 200%, leaves a Fire Infusion Remnant",
+    "source": "data/poe2db/pre/Living_Bomb.txt (not changed by the 1.0 notes beyond line 908)",
+    "rank": "released"
+   },
+   {
+    "claim": "Armour Explosion deals 75–365% Attack Damage at levels 1–20, copying the parent gem's level, radius 1.6 m, converts 100% Physical to Fire, supports Attacks",
+    "source": "Version_1.0.0.txt line 1136; data/poe2db/pre/Armour_Explosion.txt",
+    "rank": "released"
+   },
+   {
+    "claim": "Repulsion Wave is an Attack dealing Physical damage not based on weapon damage, base 128–192 at gem 20",
+    "source": "data/poe2db/pre/Repulsion.txt",
+    "rank": "released"
+   },
+   {
+    "claim": "Elemental Discharge's damage comes from the level of the gem it supports, not Intelligence; in the player's 1.0 variant it is socketed on Explosive Transmutation alone",
+    "source": "Version_1.0.0.txt line 1193; data/variants/repulsion-chayula-1-0/analysis.json",
+    "rank": "released"
+   },
+   {
+    "claim": "Uhtred's Omen grants additional levels if exactly one other support is used with the skill",
+    "source": "poe2db Supported By text cached in data/poe2db/pre/Cast_on_Ignite.txt (the number of levels is unread)",
+    "rank": "released"
+   },
+   {
+    "claim": "Flame Breath has a 30% movement penalty in 1.0 and a 6 s cooldown",
+    "source": "Version_1.0.0.txt line 957",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L3: boss floor = 150 × 3.43 × 3.0 = 1,544 per spear hit × 1.17/s = about 1,806 DPS. Bombs are excluded because their rate is unread. Pack chains are counted as clear.",
+   "L10: crit per second is 1 − 0.875^1.17 ≈ 14.5%, not 12.5% × 1.17. Rapid Attacks II's 20% sits inside the +30% increased pool.",
+   "L18/L20: Living Bomb pops, Cast on Critical rate and Uhtred's Omen levels are all in test-gated upside, never in the floor.",
+   "L22: read Cast on Critical's 1.0 Energy change and Living Bomb's quality trap before pricing.",
+   "L23: 50% (line 972) × 0.6 (line 696) = 30% from 1.0 data, not averaged; Mobility takes it to 22.5%.",
+   "L24: defence ledger with pools, mitigation by type, named leech and charm, and the largest hit for each type.",
+   "L13: Mana ledger given, with the cost marked as memory.",
+   "L15: Cast on Critical carries its 100 Spirit.",
+   "L9 broken on purpose: the Fire Infusions are an unspent resource. I say so rather than adding a spender I cannot price.",
+   "Feedback to me: crit uses 1 − (1 − c)^n, Mana Flare is gone, each takeaway names the socket it takes, and the defence ledger is included."
+  ],
+  "playerBar": {
+   "onTheMove": "Lightning Spear is thrown while walking: 50% penalty (line 972) × 0.6 from Running Assault (line 696) = 30%, and 22.5% with Mobility. The bombs are triggered and add no penalty.",
+   "buttons": [
+    "Lightning Spear"
+   ],
+   "newToPlayer": "Crit-driven planted detonations: a seed in every enemy, popped by your own hits, with a Lightning spear thrower as the trigger. It has no Remnants, no curse, no charm loop and no shapeshift."
+  },
+  "takeaways": [
+   {
+    "title": "Elemental Discharge is levelled by Transmutation: Uhtred's Omen adds levels to both",
+    "socket": "Explosive Transmutation's second socket: Uhtred's Omen. It pushes out nothing: Transmutation carries only Elemental Discharge, which is exactly the 'one other support' Omen requires.",
+    "scales": "Every Explosive Transmutation Remnant blast (its base rises by level, 4–149 to 7–223 across the cached table) and every Elemental Discharge hit, which in 1.0 takes its Spell damage from the supported gem's level (line 1193)",
+    "source": "Version_1.0.0.txt line 1193; Uhtred's Omen text (poe2db Supported By list); the number of levels is unread",
+    "test": "Day one: read Transmutation's and Discharge's tooltip damage before and after socketing Omen. Check the Spirit line too, because Persistent reservation can rise with level (L15). Keep Omen if both numbers rise and Spirit still fits; drop it first if Spirit is short."
+   },
+   {
+    "title": "Flame Breath's ticks could be popping a Living Bomb seed: a free Fire detonation and an extra Remnant",
+    "socket": "Second damage button: Living Bomb, no supports, 0% quality (quality raises the pop threshold by up to 200%). It takes a button, not a socket. Cast it once, then breathe.",
+    "scales": "A 481–721 Fire Hit at gem 20 per pop. It also makes a fresh compounding Ignite, so it fires Fireflower and gives Elemental Discharge something to consume. Its Fire Infusion Remnant is collected automatically at any range (line 895). If that collection counts as a Remnant pickup, every pop is one more Explosive Transmutation blast plus Chayula Remnant income.",
+    "source": "Living Bomb cached page; Version_1.0.0.txt lines 908 (1 seed per enemy) and 895 (auto-collect)",
+    "test": "On a map boss, time the seconds between pops. Watch whether the auto-collected Infusion sets off a Transmutation blast. If pops come slower than one every 4 s, or no blast appears, drop it."
+   },
+   {
+    "title": "Repulsion Waves break Armour for nothing: Armour Explosion turns each Full Break into a 365% Fire blast",
+    "socket": "Repulsion: Armour Explosion. It conflicts with Brutality II, if Loom's suggestion was added: Brutality's 50% less Elemental may halve the converted Fire explosion. Keep one, and default to Armour Explosion until the test says otherwise.",
+    "scales": "Repulsion Wave (cached: an Attack, Physical, base 128–192 at gem 20, not weapon-based). Each Full Break triggers an explosion at 365% Attack Damage, copying Repulsion's level (line 1136), 1.6 m, 100% converted to Fire. That Fire Hit can Ignite, feeds Discharge and Fireflower, and lands in the middle of the pack Flame Breath has pulled in.",
+    "source": "Version_1.0.0.txt line 1136; Armour_Explosion and Repulsion cached pages",
+    "test": "First check that Repulsion's gem panel lists an Explosion after socketing it. Then on an armoured rare pack, watch for fiery bursts when the Armour bar empties. If none appear, the Waves are not breaking Armour (they need the build's Physical-hit Armour Break source), so swap it back."
+   }
+  ],
+  "inCharacter": "Every seed is a deposit and every spear hit is the interest. When the bomb pays out you are already walking to the next one. My own book is modest: 1,800 a second I can prove, and a bomb account I will not book until I have timed it. The player's book is richer. Elemental Discharge has been drawing its pay from Transmutation's level all along, so Uhtred's Omen is a raise for both, and their Waves keep breaking Armour without collecting the Fire blast that comes with it."
+ },
+ "run": {
+  "secs": 425,
+  "lookups": 30,
+  "cost": 2.2568776000000006,
+  "agent": "claude"
+ }
+}

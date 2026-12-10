@@ -1,0 +1,553 @@
+{
+ "nodes": [
+  {
+   "id": "talisman",
+   "label": "Rare Talisman",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Wing Blast needs a Talisman; its added Fire is the build's own Ignite source",
+   "detail": [
+    "Wants high Physical, Adds Fire, Attack Speed, crit, Mana Leech or Mana on Hit",
+    "Fire share is about 28% of the hit",
+    "Fan's explosion ignores weapon damage, so weapon-local mods feed only Wing Blast"
+   ]
+  },
+  {
+   "id": "wing-blast",
+   "label": "Wing Blast",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "The one damage button: 6 m Wyvern Wind blast that launches you backwards",
+   "detail": [
+    "Attack; Shapeshift, Wyvern, AoE, Melee, Wind",
+    "103–265% of base; 1.0 adds about 10% and 0.3 s Added Attack Time (line 970)",
+    "Cannot cause Stun buildup, so its shockwave counts as zero",
+    "About 1.2 presses/s, 55 Mana each at gem 20"
+   ],
+   "supports": [
+    "Fan The Flames II",
+    "Rapid Attacks II"
+   ]
+  },
+  {
+   "id": "fan-charges",
+   "label": "Fan cooldown bank",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "1.0: 10 charges, one back every 0.2 s (was 5 every 0.5 s)",
+   "detail": [
+    "Version 1.0.0 line 1207, released",
+    "Line names 'Fan The Flames'; read as covering II too (day-one test)",
+    "Only pays out on packs; on a boss Fan is held to the wingbeat rate"
+   ]
+  },
+  {
+   "id": "fan-explosion",
+   "label": "Fan explosion",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Hit on an Ignited enemy triggers a 3.5 m fire cone; about 400 base at gem 20",
+   "detail": [
+    "163% of 196–294 base Fire, Attack damage not based on weapon",
+    "Attack is not melee: melee increases do not apply",
+    "Cannot Ignite; only fires on enemies already Ignited",
+    "Spreads the first enemy's Ignite to others hit"
+   ]
+  },
+  {
+   "id": "ignite",
+   "label": "Ignited enemies",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "The gate on every Fan explosion; 60% boss uptime is assumed",
+   "detail": [
+    "Sources: Wing Blast's Fire share, Flamewalker's ground, Fan's spread (packs only)",
+    "Day-one test 1: Ignite uptime on a pinnacle"
+   ]
+  },
+  {
+   "id": "boss-primer-missing",
+   "label": "Boss Ignite primer",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: no Ignite chance shown against a pinnacle's Ailment Threshold",
+   "detail": [
+    "Fan cannot Ignite; Wing Blast is mostly Physical",
+    "Without it the boss floor is Wing Blast alone, about 1.56k"
+   ]
+  },
+  {
+   "id": "blasphemy",
+   "label": "Blasphemy",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Aura holding Flammability as the boss primer",
+   "detail": [
+    "Flammability's cached page sells lower Fire Resistance, not Ignite chance",
+    "Spirit cost not totalled next to Flamewalker"
+   ],
+   "supports": [
+    "Flammability"
+   ]
+  },
+  {
+   "id": "birth-of-fury",
+   "label": "Birth of Fury",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "1.0 boots: grants Flamewalker, +25% of Armour applies to Fire damage",
+   "detail": [
+    "Version 1.0.0 lines 198–200, released",
+    "Flammability cannot be inflicted on you",
+    "Existing copies unaffected: needs a new 1.0 copy"
+   ]
+  },
+  {
+   "id": "flamewalker",
+   "label": "Flamewalker",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Granted skill: Ignited Ground on every step, Ignites can Spread",
+   "detail": [
+    "Persistent: Spirit reservation assumed, no figure",
+    "1.0 Ignite magnitude unread",
+    "Wing Blast throws you away from the trail you just laid"
+   ],
+   "supports": []
+  },
+  {
+   "id": "ignited-ground",
+   "label": "Ignited Ground",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Flamewalker's trail that primes packs and bosses for Fan",
+   "detail": [
+    "Unread whether its Ignites count as 'Ignited' for Fan",
+    "Only primes what stands on it"
+   ]
+  },
+  {
+   "id": "pack-chain",
+   "label": "Burn walks pack to pack",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Up to ten cones per wingbeat, each carrying the Ignite onward",
+   "detail": [
+    "Clear payoff only; no pack-clear number given",
+    "Day-one test: count explosions from one wingbeat into a 10-pack"
+   ]
+  },
+  {
+   "id": "boss-dps",
+   "label": "Boss floor ~2.3k",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Wing Blast ~1.56k plus Fan ~0.69k at an assumed 60% Ignite uptime",
+   "detail": [
+    "Before resistances, one timeline at 1.2 wingbeats/s",
+    "Upside 3.5–4k with full uptime and Elemental Expression, gated on tests",
+    "Rapid Attacks II worth about ×1.1, not ×1.2, against 0.3 s Added Attack Time"
+   ]
+  },
+  {
+   "id": "scatter-winds",
+   "label": "...and Scatter Them to the Winds",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Invoker node that grants Elemental Expression; the only one checked",
+   "detail": [
+    "Other three notables (Sunder my Enemies..., ...and Protect me from Harm, Lead me through Grace...) are from memory"
+   ]
+  },
+  {
+   "id": "elemental-expression",
+   "label": "Elemental Expression",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Melee crit triggers Fiery Explosion; 0.25 s cooldown, about 0.25/s here",
+   "detail": [
+    "1.0: an Attack; Fiery Explosion 100% Fire, 95–296% base (line 780)",
+    "No crit sheet given; upside only"
+   ],
+   "supports": []
+  },
+  {
+   "id": "backwards-hop",
+   "label": "Backwards hop",
+   "type": "defence",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Every press launches you out of melee range; positional, not a number",
+   "detail": [
+    "No movement penalty on Wing Blast's page",
+    "Still in range for the 0.3 s Added Attack Time"
+   ]
+  },
+  {
+   "id": "es-pool",
+   "label": "ES on Evasion",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "About 2,000 ES over 3,500 Life; rests on a from-memory notable",
+   "detail": [
+    "Comes from ...and Protect me from Harm, unchecked against 1.0",
+    "Both pool figures are estimates"
+   ]
+  },
+  {
+   "id": "mana-ledger",
+   "label": "Mana ledger −26/s",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "66 Mana/s spent vs ~40/s regen; pool empties in about 38 s",
+   "detail": [
+    "Cover: Mana Leech or Mana on Hit on the talisman, else a Mana flask every ~30 s",
+    "4% base regen is memory rank"
+   ]
+  },
+  {
+   "id": "hit-check-missing",
+   "label": "Largest hit check",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: no largest survivable hit, no Physical mitigation, no Life recovery",
+   "detail": [
+    "One verifiable layer (the hop); the rest are estimates or unread"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "talisman",
+   "to": "wing-blast",
+   "kind": "enables",
+   "label": "Talisman required"
+  },
+  {
+   "from": "talisman",
+   "to": "mana-ledger",
+   "kind": "sustains",
+   "label": "Leech or on-hit"
+  },
+  {
+   "from": "mana-ledger",
+   "to": "wing-blast",
+   "kind": "sustains",
+   "label": "55 Mana a press"
+  },
+  {
+   "from": "wing-blast",
+   "to": "ignite",
+   "kind": "enables",
+   "label": "Fire share ignites"
+  },
+  {
+   "from": "blasphemy",
+   "to": "ignite",
+   "kind": "enables",
+   "label": "Flammability"
+  },
+  {
+   "from": "birth-of-fury",
+   "to": "flamewalker",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "flamewalker",
+   "to": "ignited-ground",
+   "kind": "enables",
+   "label": "lays trail"
+  },
+  {
+   "from": "ignited-ground",
+   "to": "ignite",
+   "kind": "enables",
+   "label": "primes the ground"
+  },
+  {
+   "from": "boss-primer-missing",
+   "to": "ignite",
+   "kind": "requires",
+   "label": "pinnacle threshold"
+  },
+  {
+   "from": "ignite",
+   "to": "fan-explosion",
+   "kind": "enables",
+   "label": "only on Ignited"
+  },
+  {
+   "from": "wing-blast",
+   "to": "fan-explosion",
+   "kind": "triggers",
+   "label": "each hit"
+  },
+  {
+   "from": "fan-charges",
+   "to": "fan-explosion",
+   "kind": "scales",
+   "label": "10 charges, 0.2 s"
+  },
+  {
+   "from": "fan-explosion",
+   "to": "pack-chain",
+   "kind": "triggers",
+   "label": "spreads Ignite"
+  },
+  {
+   "from": "fan-explosion",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "~0.69k at 60%"
+  },
+  {
+   "from": "wing-blast",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "~1.56k hits"
+  },
+  {
+   "from": "scatter-winds",
+   "to": "elemental-expression",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "wing-blast",
+   "to": "elemental-expression",
+   "kind": "triggers",
+   "label": "melee crit"
+  },
+  {
+   "from": "elemental-expression",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "upside only"
+  },
+  {
+   "from": "wing-blast",
+   "to": "backwards-hop",
+   "kind": "enables",
+   "label": "launches you back"
+  },
+  {
+   "from": "es-pool",
+   "to": "hit-check-missing",
+   "kind": "requires",
+   "label": "pool unverified"
+  }
+ ],
+ "groups": [
+  {
+   "id": "heartbeat",
+   "label": "Wingbeat and detonator",
+   "note": "",
+   "nodes": [
+    "talisman",
+    "wing-blast",
+    "fan-charges",
+    "fan-explosion",
+    "pack-chain",
+    "boss-dps"
+   ]
+  },
+  {
+   "id": "primer",
+   "label": "Ignite primer",
+   "note": "",
+   "nodes": [
+    "ignite",
+    "boss-primer-missing",
+    "blasphemy",
+    "birth-of-fury",
+    "flamewalker",
+    "ignited-ground"
+   ]
+  },
+  {
+   "id": "ascendancy",
+   "label": "Invoker upside",
+   "note": "",
+   "nodes": [
+    "scatter-winds",
+    "elemental-expression"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defences and Mana",
+   "note": "",
+   "nodes": [
+    "backwards-hop",
+    "es-pool",
+    "mana-ledger",
+    "hit-check-missing"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Boss Ignite uptime is guessed",
+   "detail": "Fan cannot Ignite and Wing Blast's Fire share is about 28%, so the 60% pinnacle uptime in the floor is asserted, not derived; below ~40% the build is Wing Blast alone at ~1.56k. Raised by The Ailment Scholar, The Trigger Architect, The Crit Engineer, The Defence Auditor and most others.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Trigger Architect",
+    "The Crit Engineer",
+    "The Defence Auditor",
+    "The Pinnacle Bosser",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "boss-primer-missing",
+    "ignite",
+    "fan-explosion"
+   ]
+  },
+  {
+   "title": "Flammability is not Ignite",
+   "detail": "The cached Flammability page is a curse that lowers Fire Resistance, so Blasphemy with it is not a proven source of Ignite chance. The Attack Savant fact-checked this as wrong; The Juiced Farmer suggests Fire Attunement on Wing Blast instead.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Attack Savant",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "blasphemy",
+    "ignite"
+   ]
+  },
+  {
+   "title": "Three ascendancy nodes unchecked",
+   "detail": "Only ...and Scatter Them to the Winds is read against 1.0 data; the other three Invoker notables are from memory. The ES-on-Evasion pool rests on one of them, said nearly every critic, led by The Defence Auditor and The Pinnacle Racer.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Defence Auditor",
+    "The Pinnacle Racer",
+    "The Ailment Scholar",
+    "The League-Start Guide Writer",
+    "Fresh Exile"
+   ],
+   "nodes": [
+    "scatter-winds",
+    "es-pool"
+   ]
+  },
+  {
+   "title": "2.3k boss floor too low",
+   "detail": "A pinnacle kill at 2.3k before resistances takes minutes, and Fan's 10-charge bank is idle on a lone target. The Pinnacle Bosser, The Pinnacle Racer and The League-Start Guide Writer call it a donor for takeaways, not a standalone build.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The Pinnacle Racer",
+    "The League-Start Guide Writer",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "boss-dps",
+    "fan-charges"
+   ]
+  },
+  {
+   "title": "No largest survivable hit",
+   "detail": "The defence sheet is estimated Life plus ES and a backwards hop, with no Physical mitigation, Life recovery or ailment cover. The Defence Auditor and The Hardcore Survivalist count one verifiable layer out of four.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Defence Auditor",
+    "The Hardcore Survivalist",
+    "The Pinnacle Bosser"
+   ],
+   "nodes": [
+    "hit-check-missing",
+    "es-pool",
+    "backwards-hop"
+   ]
+  },
+  {
+   "title": "Spirit line never totalled",
+   "detail": "Blasphemy, Flammability and Flamewalker's assumed reservation have no Spirit sum, and the drop order sheds the only boss primer. Raised by The Minion Conductor, The Resource Alchemist and The Returning Casual.",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "The Minion Conductor",
+    "The Resource Alchemist",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "flamewalker",
+    "blasphemy"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Real 1.0 Fan find",
+   "detail": "Line 1207 (10 charges, one per 0.2 s) checks out, and Fan The Flames II lists only Wind Blast and Wing Blast, so the Wyvern has a Fan host in its own form. The Attack Savant, The Pinnacle Racer and The Minion Conductor all confirmed it.",
+   "value": "high",
+   "by": [
+    "The Attack Savant",
+    "The Pinnacle Racer",
+    "The Minion Conductor",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "fan-charges",
+    "wing-blast",
+    "fan-explosion"
+   ]
+  },
+  {
+   "title": "Honest one-timeline boss sheet",
+   "detail": "Fan is held to the wingbeat rate on a boss and the 5/s cap is never added, with the weak 2.3k floor stated plainly. Every critic, from The Crit Engineer to Fresh Exile, trusted the sheet more for it.",
+   "value": "high",
+   "by": [
+    "The Crit Engineer",
+    "The Pinnacle Bosser",
+    "Fresh Exile",
+    "The Ailment Scholar"
+   ],
+   "nodes": [
+    "boss-dps",
+    "fan-explosion"
+   ]
+  },
+  {
+   "title": "Takeaways fit Flame Breath",
+   "detail": "Wing Blast with Fan The Flames II fills Flame Breath's new 6 s cooldown on the same Talisman, Birth of Fury helps the Fireflower self-hit, and the Catalysing Elements category clash saves a socket. The Pinnacle Bosser and The Ailment Scholar called them the round's most useful.",
+   "value": "high",
+   "by": [
+    "The Pinnacle Bosser",
+    "The Ailment Scholar",
+    "The Resource Alchemist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "wing-blast",
+    "birth-of-fury"
+   ]
+  }
+ ]
+}

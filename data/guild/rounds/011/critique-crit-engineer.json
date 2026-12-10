@@ -1,0 +1,257 @@
+{
+ "round": 11,
+ "persona": "crit-engineer",
+ "personaName": "The Crit Engineer",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "011-defence-auditor",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "The best timeline in the round. The 6 s cycle starts when the channel begins (0.4.0c row), there is one deploy per 12 s, and the rate is min(charge clock 0.667/s, fire rate 0.6/s), so it correctly says Cooldown Recovery would be a dead socket.",
+    "Every multiplier on the sheet is one I found on the cached pages: 735% (line 884), Mortar's 50% less damage, 50% less attack speed and 100% increased CDR, and the 100% Physical to Fire conversion on the explosion. It also read line 851, which says an Ignited boss no longer sets clouds off. That is the right fuse to rule out.",
+    "The engine is untouched and the module only uses weapon set 2. It is the cleanest L29 in the round: nothing is displaced, and the one Concentrated Area clash has a priced substitute.",
+    "It states the −70% deploy as a breach and does not call it a pass. That is honest."
+   ],
+   "criticisms": [
+    "Wrong cost line: 'Flame Breath costs Rage, not Mana' is false. The cached page reads 'Cost: (88—157) Mana 6 Rage per second'. At 157 every 6 s that is 26.2 Mana/s on top of the module's 30.8/s, so the real deficit is about 33/s, not 7/s. A 600 pool lasts about 18 s, not 85 s. The L13 ledger fails as written.",
+    "Long Fuse II's page also says 'Grenades from Supported Skills cannot explode before the end of their Detonation Time', and it pushes the fuse to 3.4 s. Grenades fired late in the breath then form clouds in or after the 2 s gap. That fits the timeline, but the 'set off early since line 1241' point is moot inside the Mortar, and the support's lock-out text is never read.",
+    "Weak power. 430 DPS at a 150 average is roughly 8–10% of an engine floor near 4,500 (the minion conductor's sheet). Three inputs every 12 s (swap, deploy, swap) for under a tenth more damage is poor value per press. Power is 2.",
+    "The whole module rests on day-one test 1: does the totem keep firing, and on whose weapon, after you swap back? The answer is not even memory-rank. If it fails, the build is the player's own.",
+    "The 1.6 aps crossbow is memory-rank, and it is the binding term. The floor should lead with the 1.4 aps case (376 DPS) and treat 1.6 as upside.",
+    "There is no total-build DPS line. The module's +430 sits on an unstated engine floor, so L3's 'boss floor on one timeline' is only half met."
+   ],
+   "suggestions": [
+    "Redo the Mana line with Flame Breath's 157. Then either drop Concentrated Area for Efficiency II on Gas Grenade (Gas Grenade's support list includes it) or plan on 1–2 Mana Flask drinks per minute. State which.",
+    "Try Fire Exposure on Gas Grenade (it is on its support list) instead of Long Fuse II. If the blast Ignites, Exposure lowers Fire resistance for the whole engine, which is worth far more than ×1.35 on a 430 DPS module.",
+    "Price the deploy as its own button press in the playstyle, and give one boss-phase kill-time A/B with and without the module. Pass mark: at least 8% faster.",
+    "Look for 'Totem attack speed' and 'Grenade Cooldown' keywords once a 1.0 tree is imported. Until then, give the floor at 1.4 aps."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flame Breath costs Rage, not Mana",
+     "verdict": "wrong",
+     "note": "Flame_Breath.txt line 14: 'Cost: (88—157) Mana 6 Rage per second'. Rage is ignored for the first 4 s, but the Mana is paid on every use."
+    },
+    {
+     "claim": "Mortar Cannon: 12 s duration, 50% less cost to place, 50% less grenade Mana Cost; 100% increased grenade CDR, 50% less attack speed, 50% less damage",
+     "verdict": "ok",
+     "note": "Line 888 and the cached Mortar_Cannon page support lines. The page still shows the old 8 s duration, which line 888 supersedes. Requires Crossbows, −70% for its locked 50%."
+    },
+    {
+     "claim": "Gas Grenade explosion 735% at gem 20; Detonator or burning sets off the cloud; 100% Physical converted to Fire",
+     "verdict": "ok",
+     "note": "Line 884 and Gas_Grenade.txt lines 21 and 76. Flame Breath carries the Detonator tag (Flame_Breath.txt line 99)."
+    }
+   ],
+   "comment": "Clean sheet, wrong cost line: the breath bills 157 Mana, so the deficit is 33/s, not 7. Three inputs every 12 s for about 9% more damage is a correctly priced small number."
+  },
+  {
+   "build": "011-farmer",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "One button, Flame Breath, UsableWhileMoving at −30%: it passes the bar cleanly.",
+    "Unravelling lines 759–763 are cited correctly, including Waking Dream as the prerequisite, and the swap is offered as an A/B with a pass mark (L29 in form).",
+    "Repulsion's per-target loop (1 s block plus 1.5 s delay, so 0.4 pops/s per target) is read from the cached page and correctly separated from the 10/s pack cap. A good L22 read.",
+    "It correctly uses Flame Breath's 157 Mana cost, which other builds missed."
+   ],
+   "criticisms": [
+    "The L29 price is argued away, not priced. 'Ignite Magnitude scales nothing counted' ignores that the Ignite deals its own damage (20% per second of the Fire Hit) and that Elemental Discharge consumes it. With Chaos stacks at the player's reported 180% extra Chaos, the line 761 option feeds a large share of the Ignite. The cost is a real share of boss DPS, never 0.",
+    "Boss value ×1.00 and map value unread make the headline speculative from end to end. Power is capped at 2: on the sheet it trades a read damage option for an unread crowd-control effect.",
+    "No total floor DPS. The 130 base Physical/s from Repulsion is a fragment, not a timeline (L3, L26).",
+    "Rage: the build names 6 Rage/s with 'no Rage source named' and says the channel is Rage-limited, but never says the first 4 s are free (cached line 25). Without that, the reader cannot see the channel length.",
+    "The ledger leans on '4,500 pool, memory' and 75% resistances, while The Brass Dome's −5 to −10% max res (line 496) makes 75% impossible. The Elemental cap is 65–70%."
+   ],
+   "suggestions": [
+    "Price the Ignite option. Take the Chaos share of each Fire-plus-Chaos Hit from the player's Purple stacks and show Ignite DPS with and without line 761. That number is the pass mark for maps, not Fireflower uses per minute.",
+    "Give the build a mapping-only switch: Freeze option for juiced Breach and Delirium, Ignite option for bosses. Say whether the ascendancy respec cost allows that.",
+    "Fix the resistance line to the Dome's 65–70% cap and restate the largest Elemental hit.",
+    "For the Freeze dial, take Chaos 'gained as extra' from the tree instead of Freeze Buildup keywords. It also feeds the Ignite if the player switches back."
+   ],
+   "factcheck": [
+    {
+     "claim": "Unravelling multi-choice; Freeze option line 760; Ignite option 761; Chayula's Gift line 763",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt lines 759–763 read as stated. 'Multi-choice with 4 options' supports the one-option inference, but it is still not explicit."
+    },
+    {
+     "claim": "Flame Breath costs 88–157 Mana and 6 Rage/s, UsableWhileMoving",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt lines 14 and 99."
+    },
+    {
+     "claim": "Giving up line 761 costs about 0 because Ignite Magnitude scales nothing counted",
+     "verdict": "wrong",
+     "note": "The cached Ignite base is 20%/s of the Fire Hit, and the player's engine consumes the Ignite with Elemental Discharge. Folding Chaos into the Magnitude raises both, so the cost is a real share of DPS."
+    }
+   ],
+   "comment": "Trading a read multiplier for an unread hold, and calling the price zero, is not an A/B. Price the Ignite option first, then we can talk Freeze."
+  },
+  {
+   "build": "011-minion-conductor",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "The only build in the round with a whole-engine floor: hit × ticks × (1 + 0.32 Ignite) × duty = about 4,500, restated at 160 and 180 (L3 and L26). Ignite is applied once, with the 60% less, per L17.",
+    "It honestly withdraws last round's premise. Khatal's at 8 stacks makes the cycle max(4.3, 4.0), so there is no gap to bridge, and the wall's price is put on the same sheet (−360 DPS) as the pass mark.",
+    "It reads Raging Spirits' 'Fire Spells you use yourself', its 30 Spirit and its 'no damage values', and puts skull damage at zero in the floor (L18). Fireflower's +1–4 Fire levels apply, because Raging Spirits carries the Fire tag on its page.",
+    "The player's full PoB groups are kept, and Elemental Discharge stays on its Spell host. Socket hygiene is clean."
+   ],
+   "criticisms": [
+    "The floor's '+150% increased assumed' is an unread multiplier inside the floor (an L18 breach). State the base or mark it.",
+    "The skulls' share is unknowable on paper, so the whole pitch is a time-to-kill test. 1.08 skulls on a boss against a −360 DPS cost is a weak prior, and if the wall gives one skull (length, not radius), test 2 'almost certainly fails' by the build's own words.",
+    "Khatal's 8 stacks on a lone boss (0.8 Remnant pickups/s for 10 s) is booked without a Remnant rate. The 4.3 s cycle and the sheet's shape both depend on it.",
+    "A second button for at most 0.54–1.08 skulls is poor value per press. A Wyvern shift for the wall cast is unpriced until test 1."
+   ],
+   "suggestions": [
+    "Remove the +150% from the floor or label it, and show the floor at +0% so builds can be compared.",
+    "Cast the wall only when Khatal's stacks fall (the 6 s branch), where it costs nothing. Make that the default and the every-other-cycle cast the upside.",
+    "Quality Raging Spirits for +2 Limit only after the test passes. Until then, those 30 Spirit fit Into the Breach supports better.",
+    "Name a Remnant-rate test for Khatal's: count stacks on the buff bar over 60 s on a pinnacle boss."
+   ],
+   "factcheck": [
+    {
+     "claim": "Raging Spirits: 30 Spirit, triggered by Fire Spells you use yourself, Fire-tagged",
+     "verdict": "ok",
+     "note": "Raging_Spirits.txt lines 13–18: tags Minion, Persistent, Fire, Duration; 'Fire Spells you use yourself'. Line 1026 only moves its gemcutting page."
+    },
+    {
+     "claim": "Flame Breath cooldown 6 s (previously 10 s), starts when the channel begins",
+     "verdict": "ok",
+     "note": "Line 957 and the Flame_Breath.txt 0.4.0c row (line 110)."
+    },
+    {
+     "claim": "Khatal's Rejuvenation unchanged in 1.0",
+     "verdict": "ok",
+     "note": "No mention of Khatal in Version_1.0.0.txt. The cached page is a Lineage support: 'Picking up Remnants grants Khatal's Rejuvenation'. The 5% per stack is the player's figure."
+    }
+   ],
+   "comment": "Best sheet in the round: 4,500 floor, 360 DPS price, 8% pass mark. Strip the assumed +150% and it is a proper DPS sheet."
+  },
+  {
+   "build": "011-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 4,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "A sharp L16 insight: count the charges, not the events. Thawing and Amethyst overflow on a boss, Ruby picks are counted at zero, and the refill ceilings are 7.4 s and 5.6 s.",
+    "The rune's slot is read correctly: the Legacy of Elevore page says Helmets, augment socket, and line 1366 is the new text.",
+    "The Brass Dome is kept and Briskwrap is rejected with a priced reason (L28, L29). Elemental Discharge is moved to its Spell host inside Cast on Charm Use (L4).",
+    "Freeze cover is priced at about 66%, with a swap condition."
+   ],
+   "criticisms": [
+    "L3 is broken on purpose: no floor DPS. The module is '×1.29 to ×2.0 of the payload', but Snap's damage is unread and Cast on Charm Use's maximum Energy depends on Snap's base cast time (10 per 0.1 s). Without that, Energy per second never becomes casts per second, and ×1.29 of an unknown number has no value on the sheet.",
+    "The rate term is near zero on this chassis. The Brass Dome is Armour, with no Evasion, and Deflection Rating is a share of Evasion. A 35% Deflect chance on an Armour body is optimistic memory-rank. With few Evasion sources, realistic picks are about 0.02/s.",
+    "Whether a unique helmet takes an augment socket is the entire module, and it is unverified. The Hollow Mask page lists Unique Runeforging but no augment socket.",
+    "Is Fireflower's 'Take 100 Fire Damage' a Hit that can be deflected? 'Take X damage' wording usually is not an enemy Hit. The +100% branch is most likely zero."
+   ],
+   "suggestions": [
+    "Read Snap's cached page (Snap.txt exists), take its base cast time and damage, and turn Energy/s into casts/s and DPS. That converts ×1.29 into a number.",
+    "If the Mask cannot take the rune, test the 'Use a Random Charm' text on a helmet you can socket, and price what replacing The Hollow Mask costs (Wildwood's Gifts, Blooms) before giving up.",
+    "Add Evasion: gloves and boots with an Evasion base, plus 'Deflection Rating equal to % of Evasion' notables. Give the Deflection Rating as a number, not a chance."
+   ],
+   "factcheck": [
+    {
+     "claim": "Legacy of Elevore: Use a Random Charm when you Deflect a Hit; Helmet augment socket",
+     "verdict": "ok",
+     "note": "Line 1366. Legacy_of_Elevore.txt line 18: 'Place into an empty Augment Socket in a Helmet'."
+    },
+    {
+     "claim": "Cast on Charm Use gains 2 Energy per Charge used; max Energy 10 per 0.1 s of base cast time; Persistent",
+     "verdict": "ok",
+     "note": "Cast_on_Charm_Use.txt lines 16, 25 and 89 (HasReservation, Persistent). Note it also carries AttackInPlace, which matters only if it is pressed."
+    },
+    {
+     "claim": "The Hollow Mask can take an augment socket",
+     "verdict": "unverified",
+     "note": "The_Hollow_Mask.txt shows a Unique Runeforging entry but no augment socket. The module's existence hangs on this."
+    }
+   ],
+   "comment": "Spending overflowing charges is the right instinct. But ×1.29 of an unread Snap, at an unread Deflect chance, on an Armour chest, is a multiplier of nothing until someone opens Snap.txt."
+  },
+  {
+   "build": "011-trigger-architect",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "A real read: Flame Breath's own page says it consumes a Power Charge to Empower and 'Gains 50% of damage as Lightning damage'. The player's builds never feed that line, and its 'costs 50% less Rage per second' is a free bonus on top. Originality is 5.",
+    "Lightning is correctly kept out of the Ignite base (L17), so the floor is a clean ×1.5 on breath Hit DPS, and Stormfire and Shock sit in upside (L18).",
+    "Powertread is booked only from its rework block (L28), and the 20% Remnant loss is on the same sheet (L29). The Power Charge need is 0.17/s, with a pass mark (L20).",
+    "It keeps the player's Unravelling option and gets Shock from Lightning instead of line 762."
+   ],
+   "criticisms": [
+    "An unpriced displacement: Midnight Braid in the belt removes Bijouborne, which grants Cast on Charm Use and the charm slots. That cuts the player's Fireflower → Ruby → Cast on Charm Use loop, an L29 and bar failure in the gear list. Rune of Liberation's 'extra slot' for Thawing also assumed Bijouborne's slots.",
+    "The floor lacks a total. '+320% of weapon hit per second' with the gem 'at about 100% damage' is not read (base damage is on the cached table at 70–109%), so it should be ×1.09 at gem 20. No engine DPS sits under the +512.",
+    "'Up to 4 s × 9.6 = 38 ticks' assumes 1.2 aps (memory) and an 8× multiplier from 800% of base. Fine, but the Empower also halves Rage spend, which could extend the channel past 4 s. That is unpriced upside, and possibly more uptime.",
+    "The Shock support (120% cost multiplier) is still taking a socket from the player's Fire supports on an upside-only payoff. Under L9 it is a dead socket until the Shock test passes.",
+    "The 'Fireflower drain 210 Life/s worst case' is stated and then waved off as 'the player's loop holds'. Accepted per the bar, but the 67.5% cap shown contradicts the 65–70% elsewhere."
+   ],
+   "suggestions": [
+    "Keep Bijouborne in the belt. Get the resistances from rings instead, and pay for the Shock support's extra Mana with a Mana Flask rule or Efficiency on another skill.",
+    "Start without the Shock support: Stormfire only, and log Shock uptime from the Lightning third alone. Add Shock only if uptime is below 50% and the cost is covered.",
+    "Price the Empower's 50% less Rage per second: if the channel extends to about 5 s, duty goes from 4/6 to 5/6, ×1.25 on breath Hits, test-gated.",
+    "Give the total: engine breath Hit DPS × 1.5 at a gem-20 base of 109%, at W 160 and 180."
+   ],
+   "factcheck": [
+    {
+     "claim": "Empowered Flame Breath consumes a Power Charge and gains 50% of damage as Lightning",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt lines 20, 28–30; also 50% less Rage per second when Empowered; SkillConsumesPowerChargesOnUse tag."
+    },
+    {
+     "claim": "Powertread 1.0: 20% Remnants become Power Charge remnants, Power Leylines, existing items not affected",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt lines 291–295 as stated."
+    },
+    {
+     "claim": "Stormfire: 25% of Fire as additional Lightning on Ignites against Shocked targets",
+     "verdict": "ok",
+     "note": "Line 1309, previously 20%."
+    }
+   ],
+   "comment": "The Empower line is the best read of the round: ×1.5 on breath Hits for 0.17 charges/s. Put Bijouborne back in the belt before the sheet costs you the charm loop."
+  }
+ ],
+ "run": {
+  "secs": 115,
+  "lookups": 8,
+  "cost": 1.0486382,
+  "agent": "claude"
+ }
+}

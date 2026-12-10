@@ -1,0 +1,248 @@
+{
+ "round": 8,
+ "persona": "crit-engineer",
+ "personaName": "The Crit Engineer",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "008-alchemist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "Honest boss sheet. Wing Blast ~1.56k plus Fan ~0.69k gives a ~2.3k floor, and the build says plainly that it is a weak boss build. The 5/s Fan cap is never added on a single target (L3 done right).",
+    "Fan The Flames II's explosion is read correctly as 'attack is not melee' and not weapon-based (cached page), so melee and weapon-local increases are kept off it. That separates the two hits properly.",
+    "Mana ledger is built from the build's own figures: 55 × 1.2 = 66/s against ~40/s regen, so −26/s, about 38 s to empty, and a named cover.",
+    "The Wing Blast interrupt is flagged as a test for the Flame Breath takeaway. The cached page confirms 'can be used while using other skills to interrupt them'."
+   ],
+   "criticisms": [
+    "Ignite uptime of 60% on a pinnacle is asserted. The only boss primer is Wing Blast's ~28% Fire share plus Flammability, and Fan 'Cannot Ignite'. Below ~40% uptime the Fan line falls under ~450 DPS, leaving a ~2k build (L20 is named, but the 60% is still in the floor).",
+    "Three of four Invoker notables are from memory, so the defence column (ES on Evasion, 'about 2,000 ES') rests on unread text. No largest survivable hit is given.",
+    "Rapid Attacks II's 20% increased attack speed is applied against a fixed 0.3 s added attack time. On a ~1.2/s wingbeat that is about ×1.12, not ×1.2, and the sheet never shows the effective figure.",
+    "Elemental Expression at ~21% crit is a 0.25/s upside with no crit chance or crit multiplier line. For a crit-triggered ascendancy node there is no crit sheet at all.",
+    "The Wyvern form and Wing Blast's knockback-pull with Empire's Grasp sit right next to the player's own engine. The new part is only Fan The Flames II."
+   ],
+   "suggestions": [
+    "Put a Fire Hit primer with real Ignite chance in the floor (Fire Attunement on Wing Blast for 25% extra Fire), then recompute uptime against a pinnacle threshold.",
+    "Write a crit line: talisman base, increased crit, resulting chance and the Elemental Expression procs/s. Otherwise drop the node from the path.",
+    "Fill the empty third socket with Fire Attunement (cached, priced) instead of leaving it empty. It feeds both Ignite chance and the Fan explosion's Ignite to Spread."
+   ],
+   "factcheck": [
+    {
+     "claim": "Fan The Flames: 10 cooldown charges, one every 0.2 s in 1.0",
+     "verdict": "ok",
+     "note": "Line 1207 confirmed. The cached Fan The Flames II page still shows 0.50 s (5 Times) pre-1.0, and the line names the triggered skill generically, so applying it to II is a reasonable reading."
+    },
+    {
+     "claim": "Wing Blast has +0.3 s attack time, 55 Mana at gem 20, Wind/Melee tags, interrupts other skills",
+     "verdict": "ok",
+     "note": "Cached page: tags Shapeshift, Wyvern, AoE, Melee, Wind; Cost 10–55; 'can be used while using other skills to interrupt them'. Line 970 changes Total to Added Attack Time and adds ~10% damage."
+    }
+   ],
+   "comment": "Sheet's honest: 1.56k + 0.69k = 2.3k, and that 0.69k hangs on an Ignite uptime nobody measured. Good detonator, missing fuse."
+  },
+  {
+   "build": "008-attack-savant",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "Real multiplier chain with each term named. Fully Broken +25% and Sundered +25% are summed as increased damage taken (×1.5), not stacked as more, and are applied to the Physical share only, leaving Uul-Netol's Chaos out. That is correct.",
+    "Armour as a fuse is new to the player. The break rate is quantified (0.22 × 1,877 = 413 per hit) and gated on boss Armour as a test.",
+    "Floors are shown with and without Sundered and Spray and Pray (5.1k and 4.2k).",
+    "The takeaway catching Brutality II's 50% less Elemental hitting Armour Explosion's Fire is a sharp L4 check."
+   ],
+   "criticisms": [
+    "Attack-rate error. Wind Blast has 'Attack Speed: 75% of base' (cached page), and the sheet ignores it: 1.05 × 0.75 = 0.79 base, not 1.05. Rapid Attacks II's 20% increased also adds to the tree's 30% increased (×1.5), not ×1.3 × 1.2. That is 0.79 × 1.5 ≈ 1.18/s, not 1.64: every DPS line drops ~28% (5.85k → ~4.2k, floor 4.2k → ~3.0k).",
+    "This is additive dressed as more, the exact L10 sin. Rapid Attacks II is 'increased', so it joins the tree's pool.",
+    "The on-the-move bar rests on 0.5-tree notables (tree-search shows Unhindered 6% plus Afterimage, Freedom of Movement, Spray and Pray and Run and Gun at 5% each). It burns five notables just to reach 29.4%. L18 says tree notables do not go in the floor, so the bar pass itself is test-gated.",
+    "Mana ledger: at the corrected 1.18/s the deficit is −44/s, not −73/s. Better, but still recomputed from the wrong rate.",
+    "Defences are thin: ~5k raw Physical hit survived, no Armour, no ES. Survivability 2.",
+    "Set 2 duplicating the full Wind Blast loadout is a draft fragment (L11)."
+   ],
+   "suggestions": [
+    "Recompute the sheet with 0.75 × staff base and one increased-attack-speed pool. Quote 4.2k ceiling / 3.0k floor until a staff is rolled.",
+    "Replace Magnified Area II with Concentrated Area or a damage multiplier on bosses. The area is clear-only and L9 asks for a priced socket.",
+    "Add a Physical layer: a Stone or Silver charm priced against a named slam, or Ghost Dance-style ES via the tree. Give the largest Physical hit survived after it."
+   ],
+   "factcheck": [
+    {
+     "claim": "Running Assault 40% less penalty; Wind Blast −70% to 29.4% with ~30% reduced from tree",
+     "verdict": "ok",
+     "note": "Line 696 confirmed (40%, was 30%). Tree-search on the 0.5 tree lists those notables at 5–6% each. The maths 70 × 0.7 × 0.6 = 29.4 holds, but only on the 0.5 tree."
+    },
+    {
+     "claim": "Attack rate 1.05 base × 1.3 tree × 1.2 Rapid Attacks II = 1.64/s",
+     "verdict": "wrong",
+     "note": "The cached Wind Blast page says 'Attack Speed: 75% of base', which is omitted. Rapid Attacks II is increased (20%, per the alchemist's check), so it is additive with the tree. Correct is ~1.18/s."
+    },
+    {
+     "claim": "Wind Blast breaks Armour equal to 20% of Physical; 10% more damage",
+     "verdict": "ok",
+     "note": "Lines 691 and 1002 confirmed. Line 691 reads as the base value (was 40%), not explicitly tied to 20% quality, so the levelling note 'before quality there is no Armour break' is unverified."
+    }
+   ],
+   "comment": "Best concept of the round. Then Wind Blast's 75% attack speed vanished and an 'increased' got promoted to 'more'. 5.85k is really ~4.2k: still respectable, and the fuse idea stands."
+  },
+  {
+   "build": "008-pinnacle-racer",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 2,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "Twister's penalty maths is exact and cited: 50% (line 972) × 0.6 (line 696) = 30%, plus one notable for margin.",
+    "Spotting that Elemental Conflux's 'cannot inflict Elemental Ailments' costs nothing on a non-Ignite source is a clean L4 read.",
+    "The Overchannel takeaway for Flame Breath (3 s minimum channel, 1.5 s threshold, so ×1.15 through to Ignite) is a real priced multiplier for the player."
+   ],
+   "criticisms": [
+    "There is no boss DPS sheet at all: only an explosion rate. 'Pinnacle racer' with no number is not a pitch.",
+    "Line 985: twisters from one cast hit the same target at most once per 1 s (was 0.66 s). The 2.5 explosions/s floor on a lone boss is asserted without counting casts in flight × 1/s. At 80% base attack speed it needs ~2.5 overlapping casts, each touching the boss.",
+    "Draft fragments break L11: Overchannel is listed as a Twister support and then called useless, and Rapid Attacks II is listed as a 'skill'.",
+    "Elemental Conflux's 20% more is 'Elemental Attack damage'. On a Physical spear Twister it applies only to the added-Fire share, unquantified (L10). Its value to the Fan explosion (a separate triggered skill) is untested (L12).",
+    "Explosive Concoction priming is from memory, with Ignite chance on a pinnacle unread (L20), and every explosion depends on it. Searing Flame II is 'from memory' too, which breaks L2.",
+    "Defences are one paragraph: no Armour, no ES, ~5k Life."
+   ],
+   "suggestions": [
+    "Write the sheet: Twister hit × hits/s on a boss (cap per line 985) + Fan 163% × (196–294) × increases × min(5, hits/s) + Ignite.",
+    "Put Rapid Attacks II in Twister's third socket in the build itself and delete the Overchannel line.",
+    "Check Searing Flame II and Ignite in the 1.0 notes before socketing them on the primer."
+   ],
+   "factcheck": [
+    {
+     "claim": "Twister 50% movement penalty in 1.0, ×0.6 Running Assault = 30%",
+     "verdict": "ok",
+     "note": "Line 972 lists Twister at 50% (was 70%); line 696 gives 40% less."
+    },
+    {
+     "claim": "Floor about 2.5 Fan explosions/s on a single boss",
+     "verdict": "unverified",
+     "note": "Line 985 limits twisters from the same cast to one hit per target per 1 s. The cached Twister page shows 80% base attack speed and 3 s duration (+20% in 1.0). The rate depends on overlapping casts and is not derived."
+    },
+    {
+     "claim": "Fan The Flames II supports Twister",
+     "verdict": "ok",
+     "note": "Twister carries the Wind tag (cached page), and the support reads 'Supports Wind Skills which Hit enemies'."
+    }
+   ],
+   "comment": "Thirty percent penalty, computed to the decimal. Damage, not computed at all. Racers post times; post a DPS."
+  },
+  {
+   "build": "008-resource-alchemist",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "Most directly usable for the player. It keeps Flame Breath as the heartbeat and spends the new cooldown gap (line 957) with Wing Blast + Fan The Flames II: two buttons, both on the move.",
+    "Mana Flare's legality is cited both ways: line 1117 lets it into Attacks, and line 1242 limits it to self-used skills, which Flame Breath is.",
+    "Uhtred's Rite is a priced ×1.2 with a flask rule, and Fire Penetration is correctly replaced by Elemental Penetration (L2)."
+   ],
+   "criticisms": [
+    "The crit maths is wrong. 'About 99% chance of a crit each second' at 10 hits/s and 5% crit is 1 − 0.95^10 = 40%. Mana Flare's rate is therefore ~0.4/s while breathing, not 1/s: ~1.6 flares a cycle, not 4. The 0.6k/s flare line falls to ~0.25k/s, and the 'converts income 1:1' claim fails because income outruns the flare.",
+    "The 6 s cycle assumes Flame Breath's cooldown starts on use (4 s channel + 2 s gap). Line 957 says only '6 second cooldown'. If it runs from channel end, the gap is 6 s and the whole Wing Blast timing changes. This is the first test, and it is not listed.",
+    "The Ignite line '0.32 × Fire Hit (20%/s × 0.4 × 4 s)' has an unexplained 0.4 term (L10). The 1.9k/s Ignite is the biggest single term and its derivation is unreadable.",
+    "The ×3 increases on Mana Flare assume attack modifiers scale a pool-sized value. That is unproven and should sit in upside (L18), not the floor.",
+    "Four new Flame Breath supports would evict the player's existing sockets (Elemental Discharge and its partners) without saying which. Defences have no largest-hit figure."
+   ],
+   "suggestions": [
+    "Price Mana Flare at 1 − (1 − c)^hits per second, with c from the talisman. To reach 1/s you need ~25% crit at 10 hits/s, so add a crit-chance keyword and a crit line or drop the gem.",
+    "Make test 1: 'time from Flame Breath release to ready'. Default to Wing Blast in the gap only if the cooldown runs from use.",
+    "Name which of the player's current Flame Breath supports Mana Flare replaces, and give the trade in multipliers."
+   ],
+   "factcheck": [
+    {
+     "claim": "At 800% speed with ~5% crit, ~99% chance of at least one crit a second",
+     "verdict": "wrong",
+     "note": "With the build's own 10 hits/s: 1 − 0.95^10 ≈ 40%. 99% needs ~90 hits/s or ~37% crit."
+    },
+    {
+     "claim": "Mana Flare consumes 25% of current Mana as Fire, 1 s cooldown; Attacks allowed; self-used only",
+     "verdict": "ok",
+     "note": "The cached Mana Flare page shows 25% of current Mana, 1.00 s cooldown, 7% crit. Lines 1117 and 1242 confirm the 1.0 changes."
+    },
+    {
+     "claim": "Flame Breath 6 s cooldown, 30% movement penalty",
+     "verdict": "ok",
+     "note": "Line 957 confirmed. It does not say when the cooldown starts, so the 4 + 2 cycle is an assumption."
+    }
+   ],
+   "comment": "Right shape: the breath lights it, the wingbeat cashes it in. But 1 − 0.95^10 is 40%, not 99%. Fix the flare rate and it is a solid +1k/s takeaway, not +1.7k."
+  },
+  {
+   "build": "008-trigger-architect",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 4,
+   "plaudits": [
+    "The meter maths is clean and cited: Comet 2.4 s (line 899) gives 240 Energy, ×1.72 Energy gained, and 7 Shocks per Comet at Power 20.",
+    "Line 836's cap on threshold-scaled Energy is flagged as the risk that could collapse the Freeze loop. That is the right question.",
+    "The Cast on Elemental Ailment + Firestorm takeaway for the player uses the line 1016 Ignite fix. It is genuinely new tech for the Flame Breath engine, with a test that counts Discharges to settle shared against separate cooldowns."
+   ],
+   "criticisms": [
+    "Fails the player's bar on movement. Ball Lightning is −70% while casting (cached page), and nothing cuts it. Averaging it over 2.4 s to '23%' is not a reduction: the bar caps the penalty while used. Overall capped at 4.",
+    "There is no damage figure anywhere. Comet's hit, Ball Lightning's 6–119 × 5 hits/s and the increases are never multiplied out. Rates without a DPS sheet are half a build.",
+    "The 30% Shock chance on a pinnacle is invented. At the 10% fallback, Comet comes every 7 s, and with no damage per Comet the floor is unknowable (L20).",
+    "Stormweaver notables are from memory, and the 'upside switch' (Shaper of Winter) carries the whole headline.",
+    "Line 618 (Ball Lightning: +10% chance for 8 extra projectiles) is unmentioned. It is a free upside for both hit rate and Shocks."
+   ],
+   "suggestions": [
+    "Cut the penalty below 30%: Running Assault is not on this class, so stack the 0.5-tree 'reduced Movement Speed Penalty' notables (≈26% from five) and cast speed. Or swap to a lower-penalty Lightning spell as the heartbeat.",
+    "Write the sheet: Comet damage × Comets/s plus Ball Lightning damage × hits/s, at 10% and 30% Shock.",
+    "Price line 618 as an upside line: 10% × 8 projectiles in a ring raises hits per cast near a boss."
+   ],
+   "factcheck": [
+    {
+     "claim": "Comet 2.4 s base cast time in 1.0",
+     "verdict": "ok",
+     "note": "Line 899 confirmed (was 1 s plus 1 s)."
+    },
+    {
+     "claim": "Energy per instance capped at Monster Power for threshold-scaled gains",
+     "verdict": "ok",
+     "note": "Line 836 confirmed. It applies to Energy 'modified by the percentage of the enemy's Ailment Threshold'. Whether the flat ×10 Freeze gain is threshold-scaled is still unread."
+    },
+    {
+     "claim": "Ball Lightning 6–119 at gem 20, 500% more Shock chance",
+     "verdict": "ok",
+     "note": "Line 898 confirmed. Line 618 also adds a 10% chance of 8 extra projectiles, which the build omits."
+    }
+   ],
+   "comment": "Seven Shocks per Comet is a fine number. Now tell me what one Comet deals, and stop calling a 70% slow 23%."
+  }
+ ],
+ "run": {
+  "secs": 130,
+  "lookups": 7,
+  "cost": 0.9132561000000001,
+  "agent": "claude"
+ }
+}

@@ -1,0 +1,233 @@
+{
+ "round": 10,
+ "persona": "crit-engineer",
+ "personaName": "The Crit Engineer",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "010-defence-auditor",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "The best-sourced sheet this round. Detonation Time 2 s, Limit 6, 6 s clouds, 3 s per charge, 86 Mana and the Detonator tag are all on the cached Gas Grenade and Flame Breath pages, exactly as cited.",
+    "Using Flame Breath's own Detonator tag as the fuse is a real synergy, and it is new to the player. Line 851 (Ignite no longer pops clouds) was read and priced correctly: only the breath detonates.",
+    "The defence ledger is honest. It states the 5,200 Physical ceiling plainly instead of calling Evasion 'fine'.",
+    "The weapon-swap snapshot question (crossbow damage or Talisman damage at detonation) is the right day-one test."
+   ],
+   "criticisms": [
+    "PLAYER BAR, engine: this is a Pathfinder Ranger. It keeps the Flame Breath button but drops everything the breath sets off: Chayula Remnants, Blasphemy with Repulsion, Fireflower, Ruby Charms, Cast on Charm Use and Elemental Discharge. That replaces the engine instead of tuning it. Capped at 4.",
+    "PLAYER BAR, movement: the throw is −42% after Running Assault, and no released line cuts it to 30%. You said so yourself, but under L23 that is a fail, not a footnote.",
+    "Wrong cycle. Flame Breath's cached history (0.4.0c) says it 'only goes on cooldown upon beginning channelling'. A 6 s cooldown from t = 0 with a 4 s Rage-free channel gives a 6 s cycle with a 2 s gap, not a 10 s cycle. The floor is charge-capped, so 478 DPS stands, but the timeline is wrong and clouds wait less than claimed.",
+    "Power: 318% of crossbow hit per second is 478 DPS at 150. As a module that is small next to what it displaces, so the sheet argues against the swap.",
+    "Concentrated Area halves area, so the cloud's radius goes from 1.8 m to about 1.27 m (×0.707). The breath's 2 m immolation still reaches it, but the boss walking out of a 1.27 m cloud before detonation is unpriced."
+   ],
+   "suggestions": [
+    "Run it as the takeaway you wrote: Gas Grenade on the Chayula Wyvern's empty set 2, with Flame Breath as the fuse, and keep the whole engine. Price it at the true 6 s cycle.",
+    "Swap Concentrated Area for a cooldown-recovery support. The rate term is the bottleneck: +X% recovery is +X% explosions, while ×1.30 on a few blasts does little."
+   ],
+   "factcheck": [
+    {
+     "claim": "Gas Grenade: explosion 261–735%, 6 cooldown charges at gem 20, Detonator skills explode clouds",
+     "verdict": "ok",
+     "note": "Line 884, and the cached page reads 'Burning effects or Detonator skills will cause the cloud to explode'. Flame Breath's tags include Detonator."
+    },
+    {
+     "claim": "The cycle is 10 s: 4 s of breath, then a 6 s cooldown",
+     "verdict": "wrong",
+     "note": "Flame Breath page history 0.4.0c: the cooldown starts when channelling begins, and the page has 'channelled skill do not go on cooldown on finishing channel'. The cycle is about 6 s."
+    },
+    {
+     "claim": "Running Assault gives 40% less penalty, so the throw is −42%",
+     "verdict": "ok",
+     "note": "Line 696, and the page shows −70% with 50% locked duration. −42% is still above the 30% bar."
+    }
+   ],
+   "comment": "Clean ledger and real data, but 478 DPS is no reason to tear out an engine the player has proven. Bolt the grenade onto the Wyvern on set 2 and I'll sign it."
+  },
+  {
+   "build": "010-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 5
+   },
+   "overall": 3,
+   "plaudits": [
+    "The movement maths is right: line 972 names Glacial Lance at −50%, and with line 696's 40% less that is exactly −30%.",
+    "The Combat Frenzy condition is supplied by a socketed gem (the lance's own Freeze buildup), which meets L20.",
+    "Rapid Attacks II's attack speed is correctly treated as increased, not more."
+   ],
+   "criticisms": [
+    "PLAYER BAR: Flame Breath is gone. 'The round's theme' does not override the standing rule to keep and tune the engine. Capped at 4.",
+    "The floor breaks L18. '+150% increased' is an assumed tree pool (×2.5) sitting inside the 2,950 DPS. Without it the floor is about 1,180 at W = 180.",
+    "The ×1.30 Exposure is not shown to be on the boss. Line 547 is −30% 'if not otherwise specified'. Shattering Concoction's own Exposure value and duration are not read, and its flask-charge cost on a lone boss is not budgeted.",
+    "Combat Frenzy needs a Freeze on a pinnacle boss every 6.1 s. The lance's Freeze buildup against a boss Freeze threshold is unread, yet the boss blast is booked every cycle.",
+    "Three charm slots go to answers that are memory rank, and the Physical ceiling is 4,200 with no Armour."
+   ],
+   "suggestions": [
+    "Restate the floor without the assumed increased pool, and with Exposure only once the Concoction page is read.",
+    "If this is a takeaway for the player, the transferable part is Sustainable Practices-style Evasion into Elemental Damage Reduction. The lance itself does not transfer."
+   ],
+   "factcheck": [
+    {
+     "claim": "Glacial Lance −50% (line 972) × Running Assault 40% less = −30%",
+     "verdict": "ok",
+     "note": "Line 972 lists Glacial Lance by name, and line 696 is in the Pathfinder section."
+    },
+    {
+     "claim": "Combat Frenzy: Frenzy Charge on Freeze, once every 6.1–7.3 s, 30 Spirit",
+     "verdict": "ok",
+     "note": "Cached page lines 14 and 17. Freezing a pinnacle boss on that clock is not shown."
+    },
+    {
+     "claim": "Exposure is ×1.30 on every Cold hit",
+     "verdict": "unverified",
+     "note": "Line 547 sets the default at −30%. Line 701 shows the Concoction's quality scales Exposure effect, but its base Exposure and duration are not read."
+    }
+   ],
+   "comment": "Good farmer and wrong brief. Take out the 2.5 you assumed and the boss sheet halves, and the Wyvern is still missing."
+  },
+  {
+   "build": "010-minion-conductor",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "It keeps the engine whole, uses two buttons, and adds a module. That is the brief done right.",
+    "Flame Wall is a sound Ignite source with no Spirit cost: it can be cast while moving, and its page Ignites as though dealing 181–271.",
+    "Raging Spirits damage and the minion Repulsion pops are correctly kept out of the floor."
+   ],
+   "criticisms": [
+    "The premise is wrong. The 1.0 notes cut Flame Breath's cooldown from 10 s to 6 s (line 957), so 1.0 shrinks the gap rather than creating it. The cached page (0.4.0c) starts the cooldown when channelling begins, so with a 4 s channel the gap is about 2 s, not 6 s. That fits one wall per cycle, not three.",
+    "Prolonged Duration I is therefore a dead socket (L9). A 2 s gap needs no wall lasting over 6.4 s.",
+    "The floor's 0.4 breath duty should be about 4/6 = 0.67. That raises the breath part to about 2,600 hit DPS, which makes the bridge a smaller share still.",
+    "Whether casting a human spell ends Wyvern form is the build's real risk, and it should be priced as breath seconds lost per wall."
+   ],
+   "suggestions": [
+    "Re-time it: one Flame Wall per 2 s gap, and drop Prolonged Duration I for a priced Fire multiplier on the wall's Ignite.",
+    "Pitch Raging Spirits as the actual new layer, but only after a 30 s skull-damage test. Until then, the sheet says the module adds about 1 Ignite event per 6 s."
+   ],
+   "factcheck": [
+    {
+     "claim": "1.0 creates a 6 s gap with no Flame Breath",
+     "verdict": "wrong",
+     "note": "Line 957 says the cooldown was 10 s before. The page history says it goes on cooldown when channelling begins, so a 4 s channel leaves about 2 s."
+    },
+    {
+     "claim": "Flame Wall can be cast while moving, at −70% with 50% locked, and Ignites as though 181–271",
+     "verdict": "ok",
+     "note": "Cached Flame Wall page, lines 25, 29, 33 and 35."
+    }
+   ],
+   "comment": "Right shape, wrong clock. The bridge spans 2 seconds, not 6, so the sheet is one wall and an unpriced duration support."
+  },
+  {
+   "build": "010-survivalist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 4,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "It keeps the engine, uses one button, and the hook is new: boss swings fire Cast on Charm Use through Legacy of Elevore (line 1366).",
+    "Briskwrap's Deflection is 20–30% of Evasion on the cached page, as cited, and it scales both layers.",
+    "The Fire Penetration II to Elemental Penetration swap follows L2."
+   ],
+   "criticisms": [
+    "The rate is tiny: 0.18 charm uses per second rests on a memory-rank 35% Deflect chance. You moved it out of the floor, but then there is no floor at all (L3 broken on purpose).",
+    "A Deflect does not add charges. A random charm used on a Deflect spends the same Bloom-fed charge pool as Fireflower's Rubies, so under L16 it can steal Ruby uses instead of adding them. That needs a charges-per-second line.",
+    "The ascendancy path has no Waking Dream or Unravelling, yet the engine text relies on Unravelling folding Chaos into the Ignite. In 1.0, Unravelling requires Waking Dream (line 759).",
+    "Briskwrap displaces The Brass Dome and its Runic Ward, which is part of the player's Remnants of Kalguur engine. That cost is named but not priced."
+   ],
+   "suggestions": [
+    "Add a charge ledger: Bloom charges per second against Ruby spends plus Deflect spends.",
+    "Fix the path: Into the Breach → Choice of Power → Waking Dream → Unravelling (Ignite option), or stop citing Unravelling."
+   ],
+   "factcheck": [
+    {
+     "claim": "Legacy of Elevore Rune: Use a Random Charm when you Deflect a Hit",
+     "verdict": "ok",
+     "note": "Line 1366."
+    },
+    {
+     "claim": "Briskwrap gives Deflection Rating equal to 20–30% of Evasion Rating",
+     "verdict": "ok",
+     "note": "Cached Briskwrap page, line 21, and the 1.0 rework line."
+    }
+   ],
+   "comment": "A clever event and an honest ledger, but there is no charge budget and no number. 0.18 a second needs to be shown not to be eating the Rubies' charges."
+  },
+  {
+   "build": "010-trigger-architect",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "Rejecting Cast on Elemental Ailment on the page's 'active skill energy generated +% final [-98]' is the best read of the round.",
+    "Unravelling's Shock option (line 762) and Stormfire's 25% (line 1309) are both real and released. Stormfire's 'any skill that Hits' fits Flame Breath.",
+    "One button, and the engine is kept."
+   ],
+   "criticisms": [
+    "The path is Into the Breach → Waking Dream → Unravelling → Chayula's Gift, with no Choice of Power, yet the Shock input is 'about 6 stacks' from Choice of Power (L19). Without it, the Purple Chaos feeding Shock is not guaranteed.",
+    "The Shock uptime maths runs on an invented 10% per-tick chance. On a pinnacle boss, Shock chance scales from the Chaos share against the boss's Ailment Threshold, which is unread. Without that, ×1.25 and the ×1.2 Shock are both zero.",
+    "It trades the player's Ignite option (×1.6 by your own figure) for an untested ×1.5. That is a likely downgrade until tested.",
+    "Chayula's Gift is cited as line 760, but 760 is Unravelling's Freeze option. The Physical-as-Chaos line is 763.",
+    "The playstyle says 'walk for the 6 s cooldown'. The cooldown starts when channelling begins (page 0.4.0c), so the gap is about 2 s."
+   ],
+   "suggestions": [
+    "Add Choice of Power, or drop Chayula's Gift and keep the Ignite option. Stormfire then needs some other Shock source.",
+    "Make the takeaway conditional: only switch to the Shock option if the 30 s boss test shows at least 50% Shock uptime."
+   ],
+   "factcheck": [
+    {
+     "claim": "Unravelling has a 'Chaos Damage also contributes to Shock Chance' option and requires Waking Dream",
+     "verdict": "ok",
+     "note": "Lines 759–762."
+    },
+    {
+     "claim": "Chayula's Gift: 20% of Physical taken as Chaos (line 760)",
+     "verdict": "ok",
+     "note": "The effect is right, but it is line 763. Line 760 is the Freeze option."
+    },
+    {
+     "claim": "Stormfire: Ignite on Shocked targets deals 25% of Fire as additional Lightning",
+     "verdict": "ok",
+     "note": "Line 1309, and the cached page supports any skill that Hits."
+    }
+   ],
+   "comment": "Smart reading of the −98% Energy line. The rest is a ×1.5 built on Purple stacks the path never buys, and a Shock chance nobody has read."
+  }
+ ],
+ "run": {
+  "secs": 112,
+  "lookups": 7,
+  "cost": 0.9550576000000002,
+  "agent": "claude"
+ }
+}

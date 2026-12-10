@@ -1,0 +1,235 @@
+{
+ "round": 11,
+ "persona": "defence-auditor",
+ "personaName": "The Defence Auditor",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "011-crit-engineer",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "The cycle is rebuilt from the page. 'Channelled skill do not go on cooldown on finishing channel', the 0.4.0c row and 'Rage cost is ignored for first 4 seconds' give 4 s of breath in every 6 s. Dropping the Empower Rage saving to ×1.00 because there is no Rage income is honest arithmetic.",
+    "The quality line is a real find. Flame_Breath.txt line 43 reads 'Rage cost is ignored for an additional (0—1) second'. Taking it as 5/6 against 4/6 is ×1.25 on every per-tick trigger, for no socket and no Spirit.",
+    "The floor is shown at 150, 160 and 180 weapon averages. The Empower is f-gated, and Powertread's ×0.8 Remnant cost sits on the same sheet with a pass mark of f ≥ 0.5."
+   ],
+   "criticisms": [
+    "What kills you: a slam above about 5,100 raw. The ledger says Physical is the weak column and then fixes nothing. There is no Chayula's Gift (line 763), and the Hollow Mask's '15% additional Physical Damage Reduction' (cached page) is not counted although the player wears it. A 3,000-Armour baseline on 4,800 Life does not survive a pinnacle slam.",
+    "The path says Unravelling keeps 'the option that carries the old Unravelling benefits' and calls it Chaos-into-Ignite. Line 759 says one of the 4 options carries the previous benefits and line 761 is a separate Chaos into Flammability and Ignite Magnitudes option. Name which one you take.",
+    "Stormfire with no Shock source except the Lightning share of Empowered breaths means the Shock chance against a pinnacle threshold is close to zero, and the build has no Shock support. It takes Steadfast II's socket for an upside line that may be worth nothing. That is the L9 dead-socket pattern.",
+    "Fireflower drain is booked at R = 2/s, with no reason given. The trigger-architect's worst case of 6.4/s is about 210 Life/s. The flask-only recovery line cannot cover that spread, and the build has no number for it.",
+    "This is almost the same build as 011-trigger-architect (Powertread, Empower, Stormfire). Originality inside the round is shared."
+   ],
+   "suggestions": [
+    "Take Chayula's Gift in place of Choice of Power, or name the point it costs. 20% of Physical as Chaos at 30% Chaos resistance lifts the largest slam from about 5,100 to about 5,700, and the Hollow Mask's 15% PDR takes it to about 6,700.",
+    "If Stormfire stays, put the Shock support in the Magnified Area II socket. Otherwise drop Stormfire and keep Steadfast II until the Shock-icon test passes.",
+    "Flame Breath's tag line (line 99) includes Detonator. Read what that tag gates before the next revision: it may be a free payoff hook for the Remnant blasts."
+   ],
+   "factcheck": [
+    {
+     "claim": "Quality: Rage cost ignored for an additional (0—1) second",
+     "verdict": "ok",
+     "note": "Flame_Breath.txt line 43, word for word. Linear to 1 s at 20% is still a test."
+    },
+    {
+     "claim": "Cooldown starts on beginning channelling; cannot gain Rage while using; Empower consumes a Power Charge (SkillConsumesPowerChargesOnUse)",
+     "verdict": "ok",
+     "note": "Lines 25–26, 35, 40, 99 and 110 (0.4.0c) all match. Line 957 confirms the 6 s cooldown and the −30% penalty."
+    },
+    {
+     "claim": "Unravelling's 'old benefits' option is the Chaos-into-Ignite one",
+     "verdict": "wrong",
+     "note": "Line 759: one option grants the previous benefits, and the other three are Freeze (760), Flammability and Ignite Magnitudes (761) and Shock (762). Chaos-into-Ignite is its own option."
+    }
+   ],
+   "comment": "Clean sheet, honest gates, and a free 25% from a quality line nobody else read. Then a 5,100 slam walks straight through the Physical column the build itself called weak."
+  },
+  {
+   "build": "011-trigger-architect",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "This is the one Empower build that actually supplies Shock. The Shock support ('100% more chance to Shock', 120% Cost Multiplier, cached) sits next to Stormfire, and the Mana rise (157 to about 188) is priced with Midnight Braid's Recoup to pay for it.",
+    "Every L29 swap is kept as the default with an A/B: The Brass Dome against Enfolding Dawn, Powertread against the player's boots (pass: 10% faster), and the Unravelling Ignite option kept.",
+    "It states the Fireflower worst case outright (6.4 Ignites/s × 33 ≈ 210 Life/s) instead of hiding it."
+   ],
+   "criticisms": [
+    "The 210 Life/s drain is then waved off as 'the player's loop holds'. On a lone boss the recovery named is a Life Flask, Blooms and Ward, with no per-second figure. Give it a refill per second or the pool lifetime (L13).",
+    "What kills you: Physical above 5,200, with no Armour number at all ('unpriced'). Chayula's Gift is gone, the Hollow Mask's 15% PDR is not counted, and the advice is 'walk out during the 2 s gap'. That answers nothing a boss swings in the 4 s window.",
+    "The floor of '6.4 × W = 640% of weapon hit per second' leaves out the gem's 109% and every increase, so it cannot be compared with the crit-engineer's 3,926 at the same average (L26).",
+    "Searing Flame II and Magnified Area II 'stand in for the player's own sockets; keep theirs'. That is a draft fragment (L11). Name the five sockets as they will be."
+   ],
+   "suggestions": [
+    "Add the crit-engineer's 20% quality to the breath: 5 of 6 s with no Rage. That raises Empowered ticks per cycle by 25% and costs nothing.",
+    "Count the Hollow Mask's 15% additional Physical Damage Reduction and give an Armour figure. With Brass Dome Armour the largest slam should come out near 6,500, not 'unpriced'.",
+    "Price the Shock support's socket against what it replaces as a ×-number with a pass mark: Shock uptime of at least 50%, as you have it, but give the floor without it too."
+   ],
+   "factcheck": [
+    {
+     "claim": "Powertread 1.0: 20% of Remnants become Power Charge Remnants instead, Power Leylines, existing items not affected",
+     "verdict": "ok",
+     "note": "Lines 291–295 match. The old Critical Damage line is removed."
+    },
+    {
+     "claim": "Stormfire supports Flame Breath; 25% of Fire as Lightning on Ignites against Shocked targets",
+     "verdict": "ok",
+     "note": "Stormfire.txt Skill Gems shows '13 | Flame Breath'. Line 1309 says 25%, previously 20%."
+    },
+    {
+     "claim": "Shock support: 100% more chance to Shock, 120% Cost Multiplier",
+     "verdict": "ok",
+     "note": "Shock.txt lines 15 and 18. Not in the 1.0 notes, so unchanged."
+    }
+   ],
+   "comment": "The only Stormfire build that brought its own Shock. Now tell me what a 9,000 slam does to 5,200 Life with an Armour value of 'unpriced'."
+  },
+  {
+   "build": "011-farmer",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "It is the cheapest module of the round: one ascendancy click, an A/B over five maps and a revert path. The engine is the player's, whole, on a Talisman (L25 fixed).",
+    "The Repulsion per-target loop (1,000 ms block plus 1.5 s delay, so 0.4 pops/s on a lone boss) is read and applied honestly. The Freeze option is booked at ×1.00 on a boss.",
+    "Chayula's Gift (line 763) is taken as a real Physical layer. It is the only build in the round that does."
+   ],
+   "criticisms": [
+    "The defence ledger is mostly 'the player's, not restated'. Pool, Armour and resistances are not numbered, so the largest-hit lines are formulas, not figures. L24 asks for the numbers.",
+    "Its own sheet says the module is worth ×1.00 on a boss. As a selling point that is a maps-only crowd-control layer, and Freeze buildup from only the Chaos share of a tick against juiced rares is unread. Power stays low.",
+    "The Unravelling price is waved off as 'Ignite Magnitude scales nothing counted'. Elemental Discharge on Explosive Transmutation consumes the Ignite, and its damage scales with Ignite magnitude. That loss is real and unpriced (L29).",
+    "The Thawing Charm 'wording is memory-rank', but the page is cached: 'Grants Immunity to Freeze', 40 charges. Read it."
+   ],
+   "suggestions": [
+    "Price line 761 against line 760 on Elemental Discharge: give Discharge's damage per consume with the Ignite option and without it, and make the A/B pass mark include it.",
+    "Write the ledger in numbers: about 4,800 Life, Brass Dome Armour, the Hollow Mask's 15% additional PDR, Chayula's Gift at 20%, and the largest slam as one figure.",
+    "If boss Freeze ever reads, it is a defence before it is damage: a Frozen pinnacle does not slam. Put that test first."
+   ],
+   "factcheck": [
+    {
+     "claim": "Unravelling requires Waking Dream and is multi-choice, with a Freeze-buildup option",
+     "verdict": "ok",
+     "note": "Lines 759–760. Line 759 says there are 4 options, so 'only one can be held' is still an inference."
+    },
+    {
+     "claim": "Chayula's Gift also grants 20% of Physical Damage taken as Chaos",
+     "verdict": "ok",
+     "note": "Line 763, word for word."
+    }
+   ],
+   "comment": "A cheap hold for maps, honestly priced at nothing on a boss. Number the ledger and price what Discharge loses, and I will believe the click is free."
+  },
+  {
+   "build": "011-minion-conductor",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "It withdrew its own premise. The cycle is rebuilt as max(6 ÷ 1.4, 4.0) = 4.3 s, and the wall's cost is priced at about 360 DPS of breath time, which then becomes the skulls' pass mark. That is the right way to treat an unread payoff.",
+    "Fireflower is back in the amulet slot, and its +1–4 Fire levels and Spirit are priced into the module. The Igniferis cut to the engine is undone (L29).",
+    "It caught the 'radius versus length' risk on Raging Spirits ('a Spirit per 1.5 metres of radius'), which could halve the skulls."
+   ],
+   "criticisms": [
+    "The module's damage is read as zero ('base deal no damage', no monster table) and is the whole pitch. Until test 2 passes, the build is the player's build minus 360 DPS.",
+    "What kills you: a slam above 5,300 at 1,500 Armour, answered with 'roll it'. Chayula's Gift is offered only as an A/B behind Abundant Remnants, and the Hollow Mask's 15% PDR is not counted.",
+    "Flame Wall at −70% for the locked half-second is a second damage press taken nearly standing. It passes the bar, but only because the skulls do the damage afterwards. Say so plainly."
+   ],
+   "suggestions": [
+    "Run the skull test while levelling (walls every 2–3 s, as you note) and write the result into the sheet before spending endgame Spirit.",
+    "Count the Hollow Mask's 15% PDR before deciding Abundant Remnants against Chayula's Gift. Together they move the largest slam from about 5,300 toward 7,000.",
+    "If the skulls fail, the 30 Spirit is better spent on a priced aura than returned unspent."
+   ],
+   "factcheck": [
+    {
+     "claim": "Raging Spirits: Fire Spells you use yourself; up to 2 per cast; a Spirit per 1.5 m of radius; 5 s; 30 Spirit; no damage values on the page",
+     "verdict": "ok",
+     "note": "Raging_Spirits.txt lines 16–25 match, including 'base deal no damage'."
+    },
+    {
+     "claim": "Flame Breath 6 s cooldown, previously 10 s, starts on channel start",
+     "verdict": "ok",
+     "note": "Line 957 and the page's 0.4.0c row (line 110)."
+    }
+   ],
+   "comment": "An honest general with an untested army. Write the skulls' DPS into the sheet on day one, or send them home."
+  },
+  {
+   "build": "011-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "The idle-charge observation is sharp and counted the right way. Thawing (40) and Amethyst (30) charges overflow on a lone boss, Cast on Charm Use pays '2 Energy per Charge used', and a Ruby pick is counted as overflow worth zero (L16).",
+    "The Brass Dome is kept by default, and Briskwrap is priced and rejected for losing the Ward that pays for two engine pieces (L29, L28).",
+    "Freeze cover lost to the module is priced at about 66%, with a swap rule. That is the Thawing Charm's honest cost."
+   ],
+   "criticisms": [
+    "The whole module rests on The Hollow Mask holding an Augment Socket. The Legacy of Elevore page says 'Place into an empty Augment Socket in a Helmet'. The Hollow Mask page shows only Unique Runeforging (a Runemastered Hewn Mask with Runic Ward), not a socket. If it has none, the build is the player's build.",
+    "Deflect is the trigger, and this chassis has no Evasion: The Brass Dome gives none. The '35% Deflect chance' is memory-rank, and the Deflection Rating behind it is never stated. +29% is a guess.",
+    "Deflecting Fireflower's self-damage is the +100% case. The amulet says 'Take 100 Fire Damage', and whether that is a Hit that can be deflected is unread, so the ceiling is speculative.",
+    "L3 is broken on purpose: there is no floor DPS, and Snap's damage is unread. A ×1.29 to ×2.0 on an unread number is still unread.",
+    "Physical is about 5,100 with the Hollow Mask's 15% additional PDR left out. You wear it: count it."
+   ],
+   "suggestions": [
+    "Make test one 'does The Hollow Mask accept an Augment item', and name the fallback helmet slot. If the answer is no, an Elevore on a rare Evasion helmet loses the Blooms, so price that.",
+    "Give the Deflection Rating as a number: tree Evasion × 8–12% per notable, against a stated boss accuracy, or leave the module at zero.",
+    "Read Snap's page and give one payload's damage, so the multiplier has something to multiply."
+   ],
+   "factcheck": [
+    {
+     "claim": "Legacy of Elevore: Use a Random Charm when you Deflect a Hit; Helmet augment",
+     "verdict": "ok",
+     "note": "Line 1366. The cached page says 'Place into an empty Augment Socket in a Helmet'."
+    },
+    {
+     "claim": "The Hollow Mask can hold the rune",
+     "verdict": "unverified",
+     "note": "The Hollow Mask's cached page lists only Unique Runeforging (Runemastered Hewn Mask, 54 Runic Ward) and no Augment Socket. The module is unconfirmed until the day-one test."
+    },
+    {
+     "claim": "Cast on Charm Use gains 2 Energy per Charge used",
+     "verdict": "ok",
+     "note": "Cast_on_Charm_Use.txt line 16, plus (0—57)% increased Energy gained at line 17."
+    }
+   ],
+   "comment": "The right ledger and the right currency (charges, not events). But the whole module hangs on whether a unique helmet takes an augment, and the 15% Physical reduction already on that helmet went uncounted."
+  }
+ ],
+ "run": {
+  "secs": 101,
+  "lookups": 5,
+  "cost": 0.9000144000000001,
+  "agent": "claude"
+ }
+}

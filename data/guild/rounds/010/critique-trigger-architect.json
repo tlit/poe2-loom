@@ -1,0 +1,256 @@
+{
+ "round": 10,
+ "persona": "trigger-architect",
+ "personaName": "The Trigger Architect",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "010-crit-engineer",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "Uses a mechanic that is already on the heartbeat. The cached Flame Breath page says 'Consumes a Power Charge if possible to Empower the Skill': Empowered breath gains 50% of damage as Lightning and costs 50% less Rage per second. Until now nobody had fed it. This is exactly the kind of tuning the player's bar asks for: one input (a charge) and more output from triggers that already exist.",
+    "Powertread lines 292–293 are real and read correctly: 20% Power Charge Remnants plus Power Leylines. Remnants become the charge supply, so the build's existing income now pays for a new lever.",
+    "Honest about the payoff: 'Lightning does not ignite, so the Empower adds nothing to Ignite magnitude.' The gain is booked as trigger rate, not hit damage. Blazing Critical, Stormfire and Shock stay test-gated (L18).",
+    "Blazing Critical's cached Skill Gems list does name Flame Breath (tier 13), and Stormfire's 25% is line 1309. L2 and L4 were done properly.",
+    "One button, −30%, nothing new pressed. Passes the bar cleanly."
+   ],
+   "criticisms": [
+    "The whole ×1.17 depends on a cooldown model the page contradicts. Flame Breath's hidden stats include 'channelled skill do not go on cooldown on finishing channel [1]' and 'skill can be queued on cooldown'. If the 6 s cooldown starts at cast, or only on interruption, then a 14 s channel is never followed by 6 s of dead time. Uptime is then bounded by Rage, not by the cooldown, and the 9/15 against 14/20 comparison is a different equation. The Skull Choir flagged this risk; this build did not.",
+    "Rage is the real gate, and the build has no Rage source. The page says 'Cannot gain Rage while using this Skill'. If the player starts every breath at 0 Rage, both versions run 4 s and Empower is worth ×1.0 on uptime, as the build's own first risk admits. So the headline number belongs in the upside line until a Rage source is named: a support, a node or a gear mod with its rate per second.",
+    "The charge budget is not checked against Blazing Critical's actual uptime. That uptime only counts while breathing: crits stop during the cooldown, so the 5 s buff covers about 5 of 6 cooldown seconds at best. It is fine as upside, but write it on the timeline.",
+    "The supports are guessed. 'Replace your two lowest-value supports' does not name which of the player's supports go, and the list given (Knockback, Ignite III) is not the player's full set. L11 asks for one clean socket list.",
+    "Powertread costs both boot resistance rolls and the movement speed of a rare pair (it keeps 15–20%). The resistance repair plan needs two triple-resistance rings plus Midnight Braid, a lot of gear spent buying back one slot."
+   ],
+   "suggestions": [
+    "Day-one test to write first: start a breath at full Rage, hold it until it ends, and time when the cooldown icon appears. If it does not appear on finish, re-sell Empower as 'Rage lasts twice as long per breath' and work out uptime from Rage income.",
+    "Name a Rage source per second, or say Empower's uptime value is zero and keep only the 50% Lightning share (for Shock, then Stormfire) as the module's payoff.",
+    "Reserve the first Power Charge of each breath. A charge is spent if one is available, so a Power Leyline stepped on mid-breath is wasted. Advise taking Leylines during the cooldown."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flame Breath Empowers by consuming a Power Charge: 50% gained as Lightning, 50% less Rage per second",
+     "verdict": "ok",
+     "note": "Cached Flame Breath page: 'Consumes a Power Charge if possible to Empower the Skill', 'Empowered Flame Breath Gains 50% of damage as Lightning damage', 'costs 50% less Rage per second', 6 Rage per second, Rage cost ignored for the first 4 s."
+    },
+    {
+     "claim": "Uptime is 9/15 unempowered against 14/20 empowered (channel, then a 6 s cooldown)",
+     "verdict": "unverified",
+     "note": "The page has 'channelled skill do not go on cooldown on finishing channel [1]'. The cooldown may not follow a finished channel at all, so the timeline is an assumption, not read data."
+    },
+    {
+     "claim": "Powertread: 20% Power Charge Remnants and Power Leylines; critical damage bonus line removed",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt lines 291–295, which also say existing items are not affected."
+    }
+   ],
+   "comment": "Correct lever, unproven clock: a Power Charge into Empower is the cleanest feed on Flame Breath I have seen. But 14/20 is a rate, and a rate needs a source. Show me Rage per second, or the cooldown icon appearing after a finished channel, and I will sign it."
+  },
+  {
+   "build": "010-defence-auditor",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 4,
+   "plaudits": [
+    "The Detonator link is real. Flame Breath carries the Detonator tag, and the cached Gas Grenade page says 'Burning effects or Detonator skills will cause the cloud to explode in a fiery blast'. Planted ammunition that the breath sets off is a genuine one-input, many-output idea.",
+    "A careful timeline (L3): the 2 s Detonation Time, the 6-cloud limit, the 6 s cloud life and the recharge of 1 per 3 s all sit on one 10 s cycle. Line 851 is read correctly: Ignite no longer pops clouds, so only the breath does.",
+    "Honest about the breach: the throw is −42% after Running Assault and still above 30%, and the build says so rather than claiming a pass.",
+    "The player takeaways are the best in the round: Gas Grenade on the empty weapon set 2, with −70% on Chayula stated, plus the Ruby Charm resistance share and the Dome's max-resistance cost per self-hit."
+   ],
+   "criticisms": [
+    "It fails the engine bar. This is a Pathfinder with no Chayula Remnants, no Fireflower, no Blasphemy or Repulsion, and no Elemental Discharge. Flame Breath sits in empty sockets as a bare fuse. That replaces the player's engine rather than tuning it, so overall is capped at 4.",
+    "The main damage skill breaks the movement bar. Gas Grenade carries every number in the floor and is used at −42% for its locked 50%. No released line cuts it to 30% or below. By the bar it fails, however short the window.",
+    "The floor is 478 DPS, or 1,195 with an unimported tree. That is 318% of weapon hit per second, an order of magnitude below the player's breath alone. As a standalone it is not a boss build; as a module it is about 0.33 explosions per second.",
+    "The weapon-set problem goes deeper than 'does the explosion keep the crossbow's damage'. Every throw is a swap from the Talisman to set 2 and back. If Wyvern form ends on a swap, the breath window (4 s here) is cut each time. This is unread and not priced.",
+    "The Flame Breath cooldown is assumed to follow the 4 s channel. The page's 'do not go on cooldown on finishing channel' flag makes the 10 s cycle unread."
+   ],
+   "suggestions": [
+    "Ship this as the player takeaway, not as a build: keep Chayula, Fireflower and Repulsion, and put Gas Grenade on weapon set 2 as the second button. Then price what 6 clouds pulled into the Repulsion centre add per breath. That is the module L25 asks for.",
+    "Measure the swap cost: whether Wyvern form survives a set-2 throw, and how many breath ticks one throw costs.",
+    "Pathfinder's Running Assault is what makes the throw borderline. On Chayula the throw is −70%, so cap throws to the cooldown window only, and state that the breath window is clean."
+   ],
+   "factcheck": [
+    {
+     "claim": "Gas Grenade clouds explode when hit by Detonator skills, and Flame Breath is a Detonator",
+     "verdict": "ok",
+     "note": "Gas Grenade page: 'Burning effects or Detonator skills will cause the cloud to explode in a fiery blast'. The Flame Breath page lists the Detonator tag."
+    },
+    {
+     "claim": "Explosion 261–735% with 6 cooldown charges at gem 20; ignited enemies no longer detonate clouds",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt lines 884 and 851."
+    },
+    {
+     "claim": "Gas Grenade's throw is −42% after Running Assault, which passes in spirit",
+     "verdict": "wrong",
+     "note": "The page has −70% with a locked duration of 50%, and line 696's 40% less gives −42%. It is above 30% on the skill that deals the damage, so it fails the bar, as the build half-admits."
+    }
+   ],
+   "comment": "A beautiful fuse wired to an empty house. The Detonator chain is the round's best one-to-many idea, but 0.33 blasts per second with no Repulsion, Remnants or Fireflower is not the player's machine. Bolt the grenade onto the Wyvern and resubmit."
+  },
+  {
+   "build": "010-farmer",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 3,
+   "plaudits": [
+    "The movement maths is right and from released data: Glacial Lance's −70% becomes −50% (line 972, spears), then −30% with Running Assault's 40% less (line 696). The page has 'can perform skill while moving'.",
+    "The Freeze condition for Combat Frenzy is supplied by a socketed gem, the lance's own fragments (L20).",
+    "Budget is honest: rare gear, no uniques, and a Mana deficit with the time until the pool empties (L13).",
+    "The 755% explosion (line 978) and the −30% Exposure (line 547) are read, not remembered."
+   ],
+   "criticisms": [
+    "It fails the engine bar: there is no Flame Breath, Remnants, Fireflower or Repulsion. L25 is set aside as 'the round's theme', but the bar is a hard rule, so overall is capped at 4.",
+    "The boss rate is weak by its own sheet. Combat Frenzy gives 1 charge per 6.1–7.3 s, so 1 shrapnel blast per cycle, which is 7.55W against 23.2W from lances. The headline mechanic is about a quarter of the boss damage.",
+    "Freezing a pinnacle boss within 6 s is assumed, not priced. The charge clock needs a Freeze, and nothing gives the boss's Freeze threshold or how much buildup reaches it per second. If the boss Freezes once every 20 s, the blast term falls by two thirds.",
+    "The defences are thin: 4,200 Life, no Physical layer, and the largest Physical hit survived is 4,200. That is a one-shot profile for juiced Breach and Delirium.",
+    "Two supports are unpriced, and Hypothermia's name is memory rank, so they are sockets that earn nothing in the floor (L9)."
+   ],
+   "suggestions": [
+    "Port the Exposure idea to the Wyvern: an Exposure source on Fire (for example Elemental Weakness through Blasphemy, if the player's curse slot allows) is −30% under line 547, ×1.30 on every Fire Hit and on the Ignite.",
+    "Price the boss Freeze: gem buildup per throw against a stated boss threshold, or say the blast is upside.",
+    "Replace Hypothermia with a priced attack-speed or damage support; Rapid Attacks II is already in."
+   ],
+   "factcheck": [
+    {
+     "claim": "Glacial Lance at −50% (line 972), then −30% with Running Assault (line 696)",
+     "verdict": "ok",
+     "note": "Both lines are released. Line 972 names Glacial Lance, and line 696 is 40% less."
+    },
+    {
+     "claim": "Combat Frenzy: 1 Frenzy Charge on Freeze, no more than once every 6.1–7.3 s",
+     "verdict": "ok",
+     "note": "The cached page reads 'Freeze, Electrocute or Pin an enemy, no more than once every (6.1—7.3) seconds'. It is not in the notes, so it is unchanged."
+    },
+    {
+     "claim": "Exposure is −30% in 1.0",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt line 547: 'Exposure now applies -30% to Elemental Resistances if not otherwise specified (previously -20%)'."
+    }
+   ],
+   "comment": "Honest machinery, wrong house. One blast every 6.1 s on a boss you may not Freeze is a trigger that fires ten times a minute on a good day, and none of it touches the Wyvern."
+  },
+  {
+   "build": "010-minion-conductor",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "A real feed for the loop. Each Flame Wall cast is a new player Ignite, so Fireflower, the Ruby Charm and Cast on Charm Use keep firing when the breath is down. That is a second event source, which L16 says adds rate, not overflow.",
+    "Raging Spirits on 'Fire Spells you use yourself' turns each wall into 2 skulls on the boss: one press, three outputs (wall, Ignite, minions).",
+    "The only build in the round to flag Flame Breath's 'channelled skill do not go on cooldown on finishing channel' line as a day-one test.",
+    "Two buttons, both used while moving, with Flame Wall's −70% locked half stated as 1.05 s per 10 s cycle. Raging Spirits has no supports, which keeps it at 30 Spirit (L15).",
+    "Igniferis line 253 gives regeneration that works on a lone boss, priced against the self-hits."
+   ],
+   "criticisms": [
+    "The premise has line 957 backwards. 1.0 cuts Flame Breath's cooldown from 10 s to 6 s ('previously 10 seconds'), so it does not create the gap. The player's proven build already lived through a longer one. The bridge is still worth something, but 'the loop starves in the 6 s window' was never shown to be the player's problem.",
+    "Discharge could eat the wrong Ignite. A Flame Wall Ignite (as though 181–271) on the boss is far weaker than the compounded breath Ignite. If Elemental Discharge consumes whichever Ignite is present when it fires, and that is the wall's, a big consume becomes a small one. Unread and unpriced; the wall may lower the Discharge payoff.",
+    "Raging Spirits takes 30 Spirit from a build that is already 10 short. The fix is Against the Darkness, whose Spirit line is one of 2 random modifiers. The drop order puts the skulls first, so in practice they may never be up.",
+    "The floor (about 2,180) prices the breath at 40% duty on the same unread cooldown model it warns about. Choose one model and keep it.",
+    "Prolonged Duration I is justified by a wall that must 'outlast the 6 s gap', but walls are recast every 2 s with a limit of 3. Duration may never bind (L9)."
+   ],
+   "suggestions": [
+    "Day-one test, alongside the cooldown test: Ignite the boss with the breath, drop one Flame Wall, and see whether the next Discharge hit is smaller. If it is, cast walls only after the Discharge fires.",
+    "Swap Prolonged Duration I for a support that adds Ignite chance or magnitude to the wall, so its Ignite does not undercut the breath's. Otherwise use Efficiency, to fund the casts.",
+    "Re-word the pitch as 'one cheap Ignite every 2 s during the cooldown'. Do not say 1.0 created the gap."
+   ],
+   "factcheck": [
+    {
+     "claim": "1.0 creates a 6 s gap between breaths (line 957)",
+     "verdict": "wrong",
+     "note": "Line 957: 'Now has a 6 second cooldown (previously 10 seconds)'. The cached pre-1.0 page shows a 10.00 s cooldown. 1.0 shortens the gap."
+    },
+    {
+     "claim": "Flame Breath's page carries 'channelled skill do not go on cooldown on finishing channel'",
+     "verdict": "ok",
+     "note": "It is in the cached Flame Breath hidden stats, with 'skill can be queued on cooldown'."
+    },
+    {
+     "claim": "Raging Spirits is unchanged in 1.0 apart from its gemcutting page",
+     "verdict": "ok",
+     "note": "Line 1026 only moves it to the Witch page; line 1648 fixes non-Fire spells spawning spirits; line 1839 adds the Undead type."
+    }
+   ],
+   "comment": "A second event source on the charm loop, about 0.3 Ignites per second in the dead time: correct shape. Fix the premise and test whether your cheap Ignite shrinks the Discharge before you call it free."
+  },
+  {
+   "build": "010-survivalist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 4,
+    "clarity": 3,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "The freshest trigger in the round: Legacy of Elevore (line 1366) makes a Deflect use a random charm, an event from boss attacks rather than the player's own fire hits. Under L16 that is rate, not overflow, and it scales on exactly the fight where packs are absent.",
+    "It keeps the engine whole, uses one button at −30%, and puts the module's value as triggers per second.",
+    "Elemental Penetration replaces the removed Fire Penetration II (line 1209). The Spirit line has a drop order. Ailments are answered with named charms.",
+    "It breaks L3 and L26 on purpose and says why. I accept that against the player's 'proven in game' rule."
+   ],
+   "criticisms": [
+    "The rate is small. 0.5 swings per second × 35% Deflect (memory rank) = 0.18 charm uses per second, about one every 5.5 s, and the random pick spreads it across six charms. Ruby-driven Cast on Charm Use gains perhaps 0.06 per second.",
+    "Charges, not events, may bind: each random Ruby use still spends 20 of its 40 charges, from the same pool Fireflower draws on. When Ruby charges are what limit the loop, a Deflect that picks Ruby is overflow. Thawing, Topaz and Amethyst uses only add Cast on Charm Use if each has its own charges.",
+    "Briskwrap's stat list is partly outdated. Line 213 lists the 1.0 mods (60–100% increased Evasion, Dexterity, Cold Resistance, Deflection Rating, then the corpse lines) and has no Flask Life Recovery rate. So the '+50% flask recovery' line in the lone-boss recovery ledger is unsupported.",
+    "Taking Briskwrap means losing The Brass Dome, and with it Runic Ward and possibly Remnants of Kalguur synergy from the player's kit. That is admitted as a risk but not priced against the gain.",
+    "Deflect chance per rating and the damage a deflected hit avoids are memory rank, yet they carry both the module and the Physical ledger's 8,000."
+   ],
+   "suggestions": [
+    "Fill the slots with charms that have their own charges and their own Cast on Charm Use value, and give the Ruby pool a charge budget per second with and without Deflect picks.",
+    "Day-one test: count charm flashes in 60 s against a training dummy that attacks, with and without the rune. That gives the real rate.",
+    "Drop the flask-recovery line from the ledger and replace it with a recovery source that holds on 1.0 copies of Briskwrap."
+   ],
+   "factcheck": [
+    {
+     "claim": "Legacy of Elevore Rune: Use a Random Charm when you Deflect a Hit",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt line 1366 (previously charges per second and +1 Charm Slot)."
+    },
+    {
+     "claim": "Briskwrap: Deflection Rating equal to 20–30% of Evasion, Cold Resistance, 40–60% increased Flask Life Recovery rate",
+     "verdict": "wrong",
+     "note": "Line 213 lists 60–100% increased Evasion, Dexterity, Cold Resistance and Deflection at 20–30% of Evasion, then the corpse, flask charge and Frenzy lines. No Flask Life Recovery rate is listed for 1.0 copies."
+    },
+    {
+     "claim": "Up to 6 charm slots",
+     "verdict": "ok",
+     "note": "Line 549."
+    }
+   ],
+   "comment": "The boss reloads your charms, which is a trigger I want on the board. At 0.18 per second, split six ways and sharing the Ruby's 40 charges, it is a garnish until a dummy test shows more."
+  }
+ ],
+ "run": {
+  "secs": 126,
+  "lookups": 8,
+  "cost": 0.9433248000000001,
+  "agent": "claude"
+ }
+}

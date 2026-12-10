@@ -1,7 +1,7 @@
 # poe2db: Flame_Breath
 # source: https://poe2db.tw/us/Flame_Breath
-# fetched: 2026-12-06T17:25:42.450Z
-# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+# fetched: 2026-12-10T05:04:14.917Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
 
 - Flame Breath SkillGemWyvernFlameBreath
 - Supported By /222
@@ -43,6 +43,8 @@ Additional Effects From Quality:
 Rage cost is ignored for an additional (0—1) second
 (0—20)% more Area of Effect
 Skills can be managed in the Skills Panel.
+- Flame Breath: Now has a 6 second cooldown (previously 10 seconds). Now has 30% movement speed penalty during use (previously 40%).
+- Fixed a bug where Flame Breath and Charged Staff scaled with modifiers to melee damage, despite not being melee attacks.
 Show hidden stats Open Video
 ## Recommended Support Gems /5
 Tier | Gems
@@ -99,14 +101,15 @@ ItemType
 Metadata/Items/Gem/SkillGemWyvernFlameBreath
 ActiveSkillsCode
 wyvern_flame_breath
-## Version history /3
+## Version history /4
 Version | Changes
+1.0.0 | - Flame Breath: Now has a 6 second cooldown (previously 10 seconds). Now has 30% movement speed penalty during use (previously 40%).
+- Fixed a bug where Flame Breath and Charged Staff scaled with modifiers to melee damage, despite not being melee attacks.
 0.5.0 | * Flame Breath: Now has an Energy Gain penalty similar to Incinerate.
 * For players using click to move, clicking to move while channelling a skill that can be used while moving will no longer interrupt channelling. This should significantly improve the usability of skills such as Flame Breath and Incinerate on click to move.
 0.4.0c | * Flame Breath no longer goes on cooldown upon finishing channelling. It now only goes on cooldown upon beginning channelling.
 0.2.0e | * Uxmal, the Beastlord can no longer recharge Energy Shield while they are in the air, uses his Flame Breath less often, and has had the number of times they can change locations through the fight reduced.
 ## Supported By /222
-- Active Type: Damage, Shapeshift, Attack, Fire, Area, Duration, CreatesGroundEffect, UsableWhileMoving, Sustained, ConsumesRage, Shapeshift, Wyvern, Channel, Cooldown, ManualCooldownConsumption, SkillConsumesPowerChargesOnUse, ConsumesCharges, Detonator
 Fire AttunementSupports any skill that deals damage, causing them to Gain Fire Damage but deal less Cold and Lightning Damage.
 Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
 Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
@@ -295,7 +298,7 @@ Cold ExposureSupports any skill that Hits enemies, causing it to inflict Exposur
 Fire MasterySupports Fire skills, granting them an additional level. Does not support skills which do not have levels.
 Potent ExposureSupports Skills which apply Exposure to Enemies, increasing the effect of applied Exposure.
 Rising TempestSupports Skills which deal Damage, raising Elemental Damage dealt for each Skill used Recently of a different Elemental type. Cannot support Minion Skills.
-Bone ShrapnelSupports Skills which Hit Enemies. Supported Skills trigger Bone Shrapnel explosions when killing Pinned Enemies.
+Bone Shrapnel
 Profanity ISupports Skills you use yourself. Supported Skills consume a Corpse on use, dealing more Chaos Damage if they do.
 Profanity IISupports Skills you use yourself. Supported Skills consume many Corpses on use, dealing more Chaos Damage per Corpse consumed.
 Burgeon ISupports Channelling Skills you use yourself, causing them to deal more damage the longer they have been Channelled.

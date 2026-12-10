@@ -1,0 +1,265 @@
+{
+ "id": "011-minion-conductor",
+ "round": 11,
+ "persona": "minion-conductor",
+ "personaName": "The Minion Conductor",
+ "kind": "streamer",
+ "revisedFrom": "The Skull Choir: Flame Wall Bridge and Raging Spirits under the Wyvern",
+ "build": {
+  "title": "The Skull Picket: one Flame Wall per breath, Raging Spirits on a pass mark",
+  "pitch": "Flame Breath stays the heartbeat. Once per breath cycle you drop a single Flame Wall under the boss, and it calls two Raging Spirits, flaming skulls that keep attacking while you walk, with Fireflower's +1–4 Fire skill levels feeding them. This revision is honest about the price: the wall costs breath time, so the skulls have to earn back a stated number of DPS on day one or they are cut.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Into the Breach, Choice of Power, Purple Flames of Chayula, Abundant Remnants. This is the player's own path, used as income and never as the pitch. The node order is memory-rank.",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Into the Breach",
+    "why": "Remnant income, which keeps Khatal's Rejuvenation at 8 stacks (40% cooldown recovery, the player's own figure), and that sets this build's 4.3 s breath cycle. It reserves Spirit (HasReservation, L15) and gets no new supports."
+   },
+   {
+    "order": 2,
+    "node": "Choice of Power",
+    "why": "Guarantees the Purple stacks the player's Chaos-into-Ignite share needs (L19). It is the player's tech and is not priced again here."
+   },
+   {
+    "order": 3,
+    "node": "Purple Flames of Chayula",
+    "why": "The player's own tech, unchanged."
+   },
+   {
+    "order": 4,
+    "node": "Abundant Remnants",
+    "why": "More Remnants means Khatal's stacks hold on a lone boss and more Explosive Transmutation pops. Swapping it for Chayula's Gift (line 763: 20% of Physical taken as Chaos) is offered under risks as an A/B, not taken (L29)."
+   }
+  ],
+  "engine": "HEARTBEAT, unchanged: Flame Breath with the player's Xoph's Pyre, Momentum, Ambrosia II, Vorana's Siege and Burgeon II. Cached page: 800% of base attack speed, 70–109% of base, 100% Physical converted to Fire, Ignites from one use Compound, 60% less Ignite Magnitude, 3 s minimum channel, Rage ignored for the first 4 s, 'Cannot gain Rage while using this Skill'. Its ticks pop Repulsion, pull the pack in through Empire's Grasp, fire Fireflower into the Ruby Charms and Cast on Charm Use, and give the Elemental Discharge on Explosive Transmutation an Ignite to consume. THE CYCLE, corrected: the cooldown starts when the channel begins (page line 110, 0.4.0c), it is 6 s in 1.0 (line 957, previously 10 s), and Khatal's Rejuvenation's 40% cooldown recovery cuts it to about 4.3 s. Breath-to-breath is max(4.3, 4.0) = 4.3 s, so there is no dead window to bridge. Last round's premise was wrong, and every critic was right about it. THE MODULE, recut: one Flame Wall (Fire Spell, AoE, 1.0 s cast, can be cast while moving, 59.6 Fire DPS, 6.4 s duration) every other cycle, cast as the breath ends. Being a Fire Spell you use yourself, it summons up to 2 Raging Spirits (Limit 10, 5 s each, 70% Physical converted to Fire). Fireflower's +1–4 to Level of all Fire Skills raises both the wall and the Raging Spirits gem, so the skulls' minion level goes up too (40 at gem 20, +2 per extra gem level on the page's table). PER SECOND: the wall's own damage is +41 DPS; the skulls average 1.08 on the boss (2 × 5 s ÷ 9.3 s); the wall adds no Fireflower uses that count, because Ruby Charm uses are charge-limited during the breath (L16). The skulls are the whole pitch, and they must earn about 360 DPS to pay for the breath time the wall costs.",
+  "skills": [
+   {
+    "name": "Flame Breath",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Xoph's Pyre",
+     "Momentum",
+     "Ambrosia II",
+     "Vorana's Siege",
+     "Burgeon II"
+    ],
+    "why": "The heartbeat, with the player's PoB group exactly as on the board. Nothing re-socketed."
+   },
+   {
+    "name": "Flame Wall",
+    "role": "single-target",
+    "set": 1,
+    "supports": [],
+    "why": "Button 2. One cast every other cycle, right after the breath ends. Its job is to be a Fire Area Spell that you use yourself, so it summons skulls. No supports: Prolonged Duration I is gone (a 6.4 s wall already outlasts the 9.3 s double cycle's need, L9), and Ignite supports would raise an Ignite that the breath's compounded one already outweighs. Elemental Discharge cannot go here: the wall deals damage over time, not Hits, and Discharge 'Supports any Spell that Hits'."
+   },
+   {
+    "name": "Raging Spirits",
+    "role": "minion",
+    "set": 1,
+    "supports": [],
+    "why": "30 Spirit (cached), no supports, so it stays at 30 (L15). Up to 2 skulls per wall cast, 5 s each, minion level raised by Fireflower's Fire levels. Damage per skull is not on the page ('base deal no damage', no monster table), so it is zero in the floor and has a pass mark under risks. It is the first thing dropped if Spirit runs short."
+   },
+   {
+    "name": "Blasphemy",
+    "role": "aura",
+    "set": 1,
+    "supports": [
+     "Repulsion",
+     "Focused Curse",
+     "Stun II",
+     "Efficiency II",
+     "Magnified Area II"
+    ],
+    "why": "The player's Repulsion group, unchanged."
+   },
+   {
+    "name": "Explosive Transmutation",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Elemental Discharge",
+     "Lightning Attunement",
+     "Living Lightning II",
+     "Ailith's Chimes",
+     "Culmination II"
+    ],
+    "why": "The player's group, unchanged. This is where Elemental Discharge actually sits and consumes the Ignite."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Talisman, rare with flat Physical damage and Attack Speed",
+    "why": "Flame Breath requires Talismans and scales from the talisman's hit. The floor assumes a 150 average and 1.2 base attack speed (memory-rank).",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "Fireflower",
+    "why": "The player's amulet, kept. Its +1–4 to Level of all Fire Skills raises Flame Wall and Raging Spirits (both Fire-tagged), and its +10–15 Spirit pays a third to half of the skulls' 30. Last round's Igniferis took this slot, which silently cut the player's engine (L29). Dropped.",
+    "required": true
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare Prismatic Ring: all-res implicit, two or three resistance suffixes, Life",
+    "why": "About 90–100% of the resistance gap per ring (memory-rank tiers).",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare Prismatic Ring, same as ring1",
+    "why": "Together, about 190% of the 255% gap.",
+    "required": false
+   },
+   {
+    "slot": "jewel",
+    "name": "Against the Darkness",
+    "why": "Notables in its radius also grant +6–8 Spirit (line 1473, checked last round). Two notables give 12–16, which covers the rest of the skulls' 30 after Fireflower's 10–15.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Ruby Charm ×2",
+    "why": "The player's Fireflower loop, unchanged.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm",
+    "why": "A named Freeze answer for the third charm slot, if the belt has one (charm value memory-rank). It is not a Ruby, so it does not take Fireflower's charges (L16).",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Refilled by the player's Ancient Blooms. Rule: drink below 50% Life, or right after any slam you could not roll.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Spirit",
+    "why": "Raging Spirits needs 30 on top of the player's reservations. Fireflower and Against the Darkness cover it if the tree adds about 5.",
+    "nodes": []
+   },
+   {
+    "keyword": "Minion Damage",
+    "why": "Only matters once the skull test passes. Until then, take no points here.",
+    "nodes": []
+   },
+   {
+    "keyword": "Armour",
+    "why": "The thin layer: 1,500 Armour leaves the largest Physical hit survived at about 5,300.",
+    "nodes": []
+   },
+   {
+    "keyword": "Cast Speed",
+    "why": "Every 10% off Flame Wall's 1.0 s cast gives about 0.1 s of breath back per double cycle, roughly 40 DPS on the floor.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "POOL: about 4,800 Life (planned, rare-gear baseline), plus the player's Runic Ward from The Brass Dome and Remnants of Kalguur, not counted here.",
+   "ELEMENTAL: 75% all (rings about 190% plus runes and tree about 65%). Largest Elemental hit survived: 4,800 ÷ 0.25 = 19,200 raw. The Brass Dome's −1 to −5% max res makes each Fireflower self-hit 25–30 Life instead of 25.",
+   "PHYSICAL: about 1,500 Armour (memory formula: about 13% off a 1,000 hit, far less off a slam). Largest Physical hit survived is about 5,300 raw, so a 10k slam kills you: roll it. A roll in the breath costs about 0.6 s of channel. Rolling does not break Flame Wall, and the skulls keep attacking.",
+   "RECOVERY ON A LONE BOSS: Life Flask uses paid by the player's Ancient Blooms (about 0.9 Blooms/s × 5 flask charges, the player's figure), plus Ruby Charm recovery, which the player reports out-heals Fireflower. Per-use flask recovery is memory-rank. Kill-based recovery counts as zero (L24).",
+   "SELF-HIT LEDGER (L13): Fireflower deals 100 Fire per Ignite (page), 25 Life at 75% res. The breath's self-hits are the player's proven loop and are not re-priced. The wall adds Ignites only in the 1 s after a breath, when the boss already carries the breath Ignite: at most about 4 events, 100 Life per 9.3 s, about 11 Life/s. That is negligible.",
+   "AILMENTS: Freeze is answered by a Thawing Charm (named, value memory-rank). Ignite on you: Fire res at cap. The skulls draw no aggro ('Enemies will not directly engage these Minions'), so they give no defence."
+  ],
+  "progression": {
+   "levelling": "Flame Wall from Act 1 (tier 1) as your Ignite source and first damage. Raging Spirits at level 10 (tier 4): here, with walls cast every 2–3 s, the skulls are your main damage and can be measured early. Flame Breath joins at level 52, and Fireflower (level 52) at the same time.",
+   "earlyMaps": "Flame Breath plus the player's loop. One Flame Wall per breath end. Rare Prismatic Rings first, because resistances are the gate. Run the skull test here, before buying Spirit.",
+   "endgame": "Against the Darkness with two notables in radius. Quality on Raging Spirits (+2 Limit, up to 50% more minion damage) only if the test passes. A higher Fireflower Fire-level roll lifts both the skulls and the wall."
+  },
+  "playstyle": "Hold Flame Breath and walk at −30% while the pack is dragged in and everything pops. When the breath ends, on every other breath, tap Flame Wall once at the boss's feet as you walk (half a second at −70%). Two flaming skulls fly off it and chew on the boss for 5 s, and the cooldown is back before the cast finishes, so you breathe again at once. The rhythm is breathe, breathe, wall, breathe, breathe, wall.",
+  "budget": "mid",
+  "difficulty": 2,
+  "risks": [
+   "DAY-ONE TEST 1, which decides button 2: in Wyvern form at the end of a breath, press Flame Wall. Does it cast at once, and does the next Flame Breath start without an extra shift delay beyond its own start animation (400% of attack time, cached)? Fallback if casting costs more than 0.5 s extra: cast the wall only when you open a fight, before the first breath.",
+   "DAY-ONE TEST 2, the skull pass mark: the wall costs about 0.71 s of breath per 9.3 s, about 360 DPS of floor at a 150 average. Fight the same boss phase three times with and three times without Raging Spirits and compare time to kill. Keep the skulls and the wall only if time to kill drops by at least 8%. Otherwise drop both, return the 30 Spirit to the player's reservations, and the build is the player's own.",
+   "Does a Flame Wall summon 2 skulls? The page says 'Fire Area Spells summon a Spirit per 1.5 metres of radius' and a wall has a length (5–6.9 m), not a radius. If it gives 1 skull, the average halves to 0.54 and test 2 almost certainly fails.",
+   "Khatal's Rejuvenation stacks on a lone boss: if Remnant pickups drop below 8 stacks in 10 s, the cooldown goes back toward 6 s. That opens a 2 s gap in which the wall is free (floor 3,530, below). Either way the wall is cast once every other cycle.",
+   "Elemental Discharge may consume the wall's weak Ignite (as though 181–271) instead of the breath's compounded one. Test: read Discharge's damage numbers on a boss with and without a wall down. If they drop, cast the wall only straight after a Discharge fires.",
+   "Raging Spirits via Cast on Charm Use is ruled out: the skulls need Fire Spells 'you use yourself', and line 1142 treats 'use or Trigger yourself' as a separate, wider rule, so triggered spells do not count (inferred, speculative). Line 1648 is a bug fix about Comet and Ball Lightning, not triggers.",
+   "A/B for defence: Chayula's Gift (line 763: 20% of Physical taken as Chaos) in place of Abundant Remnants raises the largest slam survived from about 5,300 toward about 6,100 if Chaos res is at least 0%, but it costs Remnants, which feed Khatal's stacks and Explosive Transmutation. Default: keep Abundant Remnants. Swap only if slams are what kill you."
+  ],
+  "evidence": [
+   {
+    "claim": "Flame Breath's cooldown is 6 s in 1.0 (previously 10 s), with a 30% movement penalty",
+    "source": "Version_1.0.0.txt line 957",
+    "rank": "released"
+   },
+   {
+    "claim": "Flame Breath goes on cooldown when channelling begins, not when it ends; 3 s minimum channel; Rage ignored for the first 4 s; cannot gain Rage while using it; UsableWhileMoving",
+    "source": "data/poe2db/pre/Flame_Breath.txt lines 25, 26, 34, 35, 99, 110 (0.4.0c row); unchanged by the notes apart from line 957",
+    "rank": "released"
+   },
+   {
+    "claim": "Khatal's Rejuvenation: 5% increased cooldown recovery per Remnant, 8 stacks, 40% in total",
+    "source": "the player's analysis.json node (card reading); not mentioned in the 1.0 notes, so unchanged",
+    "rank": "released"
+   },
+   {
+    "claim": "Raging Spirits: 30 Spirit, Fire Spells you use yourself, max 2 per cast, a Spirit per 1.5 m of radius for Area spells, Limit 10, 5 s, minion level 40 at gem 20, quality +2 Limit and up to 50% more damage; no damage values on the page",
+    "source": "node tools/poe2db.mjs page \"Raging Spirits\"; notes line 1026 only moves its gemcutting page",
+    "rank": "released"
+   },
+   {
+    "claim": "Flame Wall: Spell, AoE, Fire, 1.0 s cast, can be cast while moving at −70% with 50% locked, 3 walls, 59.6 Fire DPS, 6.4 s duration, Ignites as though 181–271",
+    "source": "node tools/poe2db.mjs page \"Flame Wall\"; not in the 1.0 notes",
+    "rank": "released"
+   },
+   {
+    "claim": "Fireflower is an amulet: +10–15 Spirit, +1–4 to Level of all Fire Skills, Take 100 Fire Damage when you Ignite an Enemy",
+    "source": "node tools/poe2db.mjs page \"Fireflower\"; not in the 1.0 notes",
+    "rank": "released"
+   },
+   {
+    "claim": "Chayula's Gift now also grants 20% of Physical Damage taken as Chaos Damage",
+    "source": "Version_1.0.0.txt line 763",
+    "rank": "released"
+   },
+   {
+    "claim": "Triggered spells do not count as 'used yourself' for Raging Spirits",
+    "source": "inferred from line 1142's 'use or Trigger yourself' wording",
+    "rank": "memory"
+   },
+   {
+    "claim": "Ignite lasts 4 s at base; talisman base attack speed about 1.2",
+    "source": "memory",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "L27: the cycle is rebuilt from the cooldown-on-start row (page line 110) and line 957's 'previously 10 seconds'. 1.0 shortens the gap, and with Khatal's 40% the cycle is max(6 ÷ 1.4 = 4.29, 4.0) = 4.3 s, so the bridge premise is withdrawn.",
+   "L3 and L17 FLOOR (150 average, 1.2 base APS, +150% increased assumed): hit 150 × 1.09 × 2.5 = 409, at 9.6 hits/s = 3,926 hit DPS. The compounded Ignite totals 0.2/s × 4 s × 0.4 (60% less, applied once) = 0.32 of each hit, so breathing DPS is 3,926 × 1.32 = 5,182. The timeline per 9.3 s double cycle is breath 0–4, wall 4–5, breath 5–9 (cooldown ready at 4.3 and 9.3) = 8 s of breath, duty 0.86, so 4,457. The wall adds 59.6 × 6.4 ÷ 9.3 = 41. FLOOR about 4,500 DPS. Without the wall (duty 0.93) it would be 4,820, so the module costs about 360 DPS, and that is the skulls' pass mark. If Khatal's stacks drop: 6 s cycle, duty 0.67, the wall is free in the gap, floor about 3,530.",
+   "L26: as a share of weapon hit, 1.09 × 9.6 × 1.32 × 0.86 = 11.9 weapon hits per second before increases. At a 180 average the floor is about 5,390; at 160 it is about 4,790.",
+   "L9: Prolonged Duration I removed (the gap it covered does not exist). Flame Wall gets no supports because nothing on it is read by the floor. Raging Spirits' 30 Spirit is now behind an explicit pass mark with a drop rule.",
+   "L29: Igniferis was in the amulet slot, which is Fireflower's, the player's engine. Dropped and replaced by the player's own Fireflower, priced on the same sheet (Fire levels and Spirit to the skulls).",
+   "L16: the wall's extra Fireflower events are booked at zero Ruby uses. During the breath, uses are charge-limited, and charges banked in the 1 s cast are spent at the next breath anyway.",
+   "L11 and L22: socket layouts listed in full from the player's PoB groups. Elemental Discharge is named on its real host (Explosive Transmutation), with the reason it cannot go on Flame Wall (it supports Spells that Hit, and the wall is damage over time).",
+   "L18 and L20: skull damage, minion Hits popping Repulsion and Minion Damage keywords are all outside the floor and test-gated.",
+   "L23: Flame Breath −30% (line 957) passes at the bar. Flame Wall is −70% for 0.5 s per 9.3 s, and it is the second button, not the main skill.",
+   "L24 and L13: the ledger is redone without Igniferis, with a named Freeze answer (Thawing Charm), the largest Physical hit stated plainly (about 5,300, so roll 10k slams), and the wall's extra self-hits priced at about 11 Life/s.",
+   "L8: one rule for when to press: a wall every other breath end. Default: keep Abundant Remnants over Chayula's Gift, and swap only if slams are the cause of death.",
+   "L2: Flame Wall, Raging Spirits, Fireflower, Flame Breath and Chayula's Gift were searched in the 1.0 notes."
+  ],
+  "playerBar": {
+   "onTheMove": "Flame Breath is held while walking at −30% (line 957), at the 30% limit, so it passes. Flame Wall can be cast while moving, at −70% for its locked 0.5 s, once per 9.3 s: about 5% of the fight at that speed. The skulls attack the boss while you keep walking.",
+   "buttons": [
+    "Flame Breath",
+    "Flame Wall"
+   ],
+   "newToPlayer": "A minion layer. The player's builds never summon anything they direct with a spell press. Here one wall every other breath sends two Raging Spirits onto the boss, boosted by the Fire levels on the player's own Fireflower. It comes with a day-one pass mark (time to kill at least 8% faster) that settles whether the skulls are worth their 30 Spirit."
+  },
+  "inCharacter": "The critics were right: there was no 6-second hole in the line, and I'd been drilling infantry for a battle that never happened. So the picket shrinks to one wall every other breath, two skulls at a time, and they have to earn back 360 DPS of breath time or they go home. Fireflower already gives them its Fire levels, so I like their chances, but a general who won't test his own troops isn't one."
+ },
+ "run": {
+  "secs": 184,
+  "lookups": 10,
+  "cost": 1.0079726,
+  "agent": "claude"
+ }
+}

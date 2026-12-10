@@ -1,0 +1,597 @@
+{
+ "nodes": [
+  {
+   "id": "flame-breath",
+   "label": "Flame Breath",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "The heartbeat: channelled Wyvern breath, 6 s cooldown and −30% movement in 1.0 (line 957)",
+   "detail": [
+    "800% of base attack speed, 70–109% of base damage",
+    "100% Physical converted to Fire; Ignites from one use Compound",
+    "60% less Ignite Magnitude; 3 s minimum channel; 4 s without Rage cost",
+    "1.0 line 957: 6 s cooldown (previously 10 s)",
+    "Page: cooldown starts when channelling begins (0.4.0c)"
+   ],
+   "supports": []
+  },
+  {
+   "id": "talisman",
+   "label": "Talisman",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Rare with flat Physical and Attack Speed; floor assumes a 150 average hit",
+   "detail": [
+    "Flame Breath requires a Talisman",
+    "Floor about 2,180 DPS at 150, about 2,595 at 180"
+   ],
+   "supports": []
+  },
+  {
+   "id": "cooldown-gap",
+   "label": "Breath cooldown gap",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Pitched as 6 s dead per 10 s; critics read about 2 s per 6 s",
+   "detail": [
+    "Build: 0–4 s breath, 4–10 s bridge",
+    "Critics: cooldown starts on channel start, so a 4 s breath leaves about 2 s",
+    "With Rage the breath can outlast the cooldown: no gap"
+   ],
+   "supports": []
+  },
+  {
+   "id": "flame-wall",
+   "label": "Flame Wall",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Button 2: cast-while-moving Fire Spell, Ignites everything in its area",
+   "detail": [
+    "1.0 s cast, −70% movement for its locked 50%",
+    "Up to 3 walls, 4.5–6.4 s duration",
+    "59.6 Fire DPS; Ignites as though 181–271 at gem 20",
+    "Bridge floor about 104 DPS"
+   ],
+   "supports": [
+    "Prolonged Duration I"
+   ]
+  },
+  {
+   "id": "player-ignite",
+   "label": "Ignite",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Each new player Ignite feeds Fireflower and gives Discharge something to consume",
+   "detail": [
+    "Breath Ignites Compound; wall Ignites are far smaller",
+    "Whether a weaker Ignite counts as a new 'you Ignite' event is unread"
+   ],
+   "supports": []
+  },
+  {
+   "id": "raging-spirits",
+   "label": "Raging Spirits",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "30 Spirit; 2 skulls per Fire Spell you cast, Limit 10, 5 s each",
+   "detail": [
+    "70% Physical converted to Fire",
+    "Enemies do not engage them: no defence value",
+    "Damage per skull unread: zero in the floor",
+    "Quality: +2 Limit, up to 50% more damage"
+   ],
+   "supports": []
+  },
+  {
+   "id": "fireflower",
+   "label": "Fireflower",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Fires on your Ignite: self-hit of 30–35 Life, sets off the Ruby Charms",
+   "detail": [
+    "Internal cooldown unread (L16)",
+    "Self-hit grows to 36–42 under a −5 max res Brass Dome"
+   ],
+   "supports": []
+  },
+  {
+   "id": "ruby-charm",
+   "label": "Ruby Charm",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "×2, the player's charm loop into Cast on Charm Use, unchanged",
+   "detail": [
+    "Charm uses fire Cast on Charm Use"
+   ],
+   "supports": []
+  },
+  {
+   "id": "elemental-discharge",
+   "label": "Elemental Discharge",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Consumes the Ignite; may eat a small wall Ignite instead of the breath's",
+   "detail": [
+    "Support for Spells (cached page): host gem not named",
+    "Wall Ignite as though 181–271 is far below the breath's"
+   ],
+   "supports": []
+  },
+  {
+   "id": "blasphemy",
+   "label": "Blasphemy",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "The player's Repulsion engine, unchanged; about 60 Spirit",
+   "detail": [
+    "Whether minion Hits pop Repulsion is unread"
+   ],
+   "supports": [
+    "Repulsion"
+   ]
+  },
+  {
+   "id": "chayula",
+   "label": "Acolyte of Chayula",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Into the Breach, Choice of Power, Purple Flames, Abundant Remnants: income",
+   "detail": [
+    "Into the Breach reserves Spirit",
+    "Remnants feed Explosive Transmutation pops"
+   ],
+   "supports": []
+  },
+  {
+   "id": "spirit",
+   "label": "Spirit",
+   "type": "resource",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Already 10 short; skulls add 30 more, a 40-Spirit hole",
+   "detail": [
+    "Raging Spirits 30, Blasphemy with Repulsion about 60, Into the Breach",
+    "Drop order: Raging Spirits first"
+   ],
+   "supports": []
+  },
+  {
+   "id": "against-the-darkness",
+   "label": "Against the Darkness",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Jewel: notables in radius grant +6–8 Spirit (line 1473)",
+   "detail": [
+    "Two notables give 12–16 Spirit",
+    "Critic: the Spirit line is one of two random modifiers"
+   ],
+   "supports": []
+  },
+  {
+   "id": "igniferis",
+   "label": "Igniferis",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Every 4 s recover 4 Life per 0.5 regen: 2× regen on a lone boss (line 253)",
+   "detail": [
+    "At 40 Life/s regen: +80 Life/s, about 120 Life/s total",
+    "+10–20% Fire Resistance",
+    "Line 254: Warmth aura (values unread)"
+   ],
+   "supports": []
+  },
+  {
+   "id": "prismatic-rings",
+   "label": "Prismatic Ring ×2",
+   "type": "gear",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "About 90–100% resistance each, closing about 190% of the 255% gap",
+   "detail": [
+    "Memory-rank tiers",
+    "Rest from runes, a jewel and Igniferis"
+   ],
+   "supports": []
+  },
+  {
+   "id": "defence-ledger",
+   "label": "Defence ledger",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "4,800 Life, 75% elemental res, 1,500 Armour; largest slam survived about 5,300",
+   "detail": [
+    "Elemental: 19,200 raw survived",
+    "Physical is the weak layer: dodge-roll slams",
+    "Freeze: Thawing Charm 'if the tree gives one', not a named answer"
+   ],
+   "supports": []
+  },
+  {
+   "id": "wyvern-cast",
+   "label": "Wyvern spell cast",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: whether casting Flame Wall ends Wyvern form is untested",
+   "detail": [
+    "Decides whether button 2 exists",
+    "Re-shift time is not in the timeline"
+   ],
+   "supports": []
+  },
+  {
+   "id": "boss-damage",
+   "label": "Boss damage",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Floor about 2,180 DPS; the skulls and engine payoffs are kept out",
+   "detail": [
+    "Breath 1,570 hit + 502 Ignite at 0.4 duty",
+    "Bridge about 104 DPS",
+    "Critics: duty is about 0.67; Ignite term misses 60% less"
+   ],
+   "supports": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "talisman",
+   "to": "flame-breath",
+   "kind": "scales",
+   "label": "weapon hit"
+  },
+  {
+   "from": "flame-breath",
+   "to": "player-ignite",
+   "kind": "triggers",
+   "label": "compounding Ignites"
+  },
+  {
+   "from": "flame-breath",
+   "to": "cooldown-gap",
+   "kind": "requires",
+   "label": "6 s cooldown"
+  },
+  {
+   "from": "cooldown-gap",
+   "to": "flame-wall",
+   "kind": "enables",
+   "label": "bridge window"
+  },
+  {
+   "from": "wyvern-cast",
+   "to": "flame-wall",
+   "kind": "requires",
+   "label": "cast in form?"
+  },
+  {
+   "from": "flame-wall",
+   "to": "player-ignite",
+   "kind": "triggers",
+   "label": "Ignites its area"
+  },
+  {
+   "from": "flame-wall",
+   "to": "raging-spirits",
+   "kind": "triggers",
+   "label": "2 skulls per cast"
+  },
+  {
+   "from": "player-ignite",
+   "to": "fireflower",
+   "kind": "triggers",
+   "label": "on Ignite"
+  },
+  {
+   "from": "fireflower",
+   "to": "ruby-charm",
+   "kind": "triggers",
+   "label": "charm use"
+  },
+  {
+   "from": "player-ignite",
+   "to": "elemental-discharge",
+   "kind": "enables",
+   "label": "consumed"
+  },
+  {
+   "from": "flame-breath",
+   "to": "blasphemy",
+   "kind": "triggers",
+   "label": "pops Repulsion"
+  },
+  {
+   "from": "chayula",
+   "to": "elemental-discharge",
+   "kind": "enables",
+   "label": "Remnant income"
+  },
+  {
+   "from": "against-the-darkness",
+   "to": "spirit",
+   "kind": "sustains",
+   "label": "+12–16 Spirit"
+  },
+  {
+   "from": "spirit",
+   "to": "raging-spirits",
+   "kind": "enables",
+   "label": "30 Spirit"
+  },
+  {
+   "from": "spirit",
+   "to": "blasphemy",
+   "kind": "enables",
+   "label": "reservation"
+  },
+  {
+   "from": "igniferis",
+   "to": "defence-ledger",
+   "kind": "sustains",
+   "label": "80 Life/s burst"
+  },
+  {
+   "from": "prismatic-rings",
+   "to": "defence-ledger",
+   "kind": "sustains",
+   "label": "resistances"
+  },
+  {
+   "from": "fireflower",
+   "to": "defence-ledger",
+   "kind": "conflicts",
+   "label": "30–35 Life self-hit"
+  },
+  {
+   "from": "flame-breath",
+   "to": "boss-damage",
+   "kind": "scales",
+   "label": "hit + Ignite"
+  },
+  {
+   "from": "flame-wall",
+   "to": "boss-damage",
+   "kind": "scales",
+   "label": "about 104 DPS"
+  },
+  {
+   "from": "raging-spirits",
+   "to": "boss-damage",
+   "kind": "scales",
+   "label": "unread"
+  },
+  {
+   "from": "elemental-discharge",
+   "to": "boss-damage",
+   "kind": "scales",
+   "label": "consume payoff"
+  },
+  {
+   "from": "ruby-charm",
+   "to": "boss-damage",
+   "kind": "scales",
+   "label": "Cast on Charm Use"
+  }
+ ],
+ "groups": [
+  {
+   "id": "heartbeat",
+   "label": "Wyvern heartbeat",
+   "note": "",
+   "nodes": [
+    "talisman",
+    "flame-breath",
+    "blasphemy",
+    "chayula",
+    "elemental-discharge"
+   ]
+  },
+  {
+   "id": "bridge",
+   "label": "Wall and skull bridge",
+   "note": "",
+   "nodes": [
+    "cooldown-gap",
+    "wyvern-cast",
+    "flame-wall",
+    "raging-spirits",
+    "player-ignite"
+   ]
+  },
+  {
+   "id": "charm-loop",
+   "label": "Charm loop",
+   "note": "",
+   "nodes": [
+    "fireflower",
+    "ruby-charm"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defences and Spirit",
+   "note": "",
+   "nodes": [
+    "igniferis",
+    "prismatic-rings",
+    "defence-ledger",
+    "against-the-darkness",
+    "spirit"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "The gap is 2 s",
+   "detail": "Flame Breath's page (0.4.0c) starts the cooldown when channelling begins, so a 4 s breath on a 6 s cooldown leaves about 2 s, room for one wall, not three; line 957 also cut it from 10 s, so 1.0 shrinks the gap. Raised by nearly every critic: the Ailment Scholar, Off-Meta Alchemist, Attack Savant, Crit Engineer, Defence Auditor, Juiced Farmer, League-Start Guide Writer, Pinnacle Racer, Resource Alchemist, Hardcore Survivalist and Trigger Architect.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Ailment Scholar",
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Defence Auditor",
+    "The Juiced Farmer",
+    "The League-Start Guide Writer",
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Hardcore Survivalist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "cooldown-gap",
+    "flame-breath"
+   ]
+  },
+  {
+   "title": "Can a Wyvern cast it?",
+   "detail": "Whether casting Flame Wall ends Wyvern form, and costs a re-shift, decides whether button 2 exists, yet it sits in the risks with no fallback. The Ailment Scholar, Pinnacle Bosser, Pinnacle Racer, Returning Casual and Crit Engineer all want it tested first and priced as breath seconds lost.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Pinnacle Bosser",
+    "The Pinnacle Racer",
+    "The Returning Casual",
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "wyvern-cast",
+    "flame-wall"
+   ]
+  },
+  {
+   "title": "Weak Ignite may not count",
+   "detail": "The wall's Ignite (as though 181–271) lands on a boss already carrying a bigger compounded breath Ignite, so whether it counts as a new Ignite for Fireflower is unread. The Pinnacle Bosser and Off-Meta Alchemist say the module adds nothing if it does not, and the Trigger Architect warns Discharge may consume the small Ignite instead of the big one.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The Off-Meta Alchemist",
+    "The Trigger Architect",
+    "The Ailment Scholar"
+   ],
+   "nodes": [
+    "player-ignite",
+    "elemental-discharge",
+    "fireflower"
+   ]
+  },
+  {
+   "title": "Floor maths is off",
+   "detail": "The breath duty should be about 0.67 (4 of 6 s), not 0.4, and the Ignite term skips Flame Breath's 60% less Ignite Magnitude, overstating it by about 2.5×. Raised by the Crit Engineer, Juiced Farmer, Hardcore Survivalist and Pinnacle Bosser (who fact-checked the Ignite term).",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The Pinnacle Bosser",
+    "The Crit Engineer",
+    "The Juiced Farmer",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "boss-damage",
+    "flame-breath"
+   ]
+  },
+  {
+   "title": "Skulls cost 30, buy zero",
+   "detail": "Raging Spirits' damage is unread and they draw no aggro, so 30 Spirit buys nothing on the sheet while the build is already 10 short. The Resource Alchemist and Trigger Architect add that Against the Darkness's Spirit line is one of two random modifiers, so the skulls may never be up.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Defence Auditor",
+    "The Juiced Farmer",
+    "The Resource Alchemist",
+    "The Trigger Architect",
+    "The Diablo Convert"
+   ],
+   "nodes": [
+    "raging-spirits",
+    "spirit",
+    "against-the-darkness"
+   ]
+  },
+  {
+   "title": "Prolonged Duration I is dead",
+   "detail": "A 4.5–6.4 s wall already covers a 2 s gap, and walls recast every 2 s already reach past the next breath. Nearly every critic calls it a dead socket under L9; the Defence Auditor and Pinnacle Bosser want an Ignite multiplier there instead.",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "The Defence Auditor",
+    "The Pinnacle Bosser",
+    "The Crit Engineer",
+    "The Diablo Convert",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "flame-wall"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Igniferis pays the self-hits",
+   "detail": "Almost every critic praised reading line 253 correctly: 4 Life per 0.5 regen every 4 s is 2× regen that works on a lone boss, about 120 Life/s weighed against the 30–35 Life Fireflower self-hits. The Defence Auditor called it the only build pricing recovery per second without kills.",
+   "value": "high",
+   "by": [
+    "The Defence Auditor",
+    "The Ailment Scholar",
+    "The Hardcore Survivalist",
+    "The Juiced Farmer",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "igniferis",
+    "defence-ledger",
+    "fireflower"
+   ]
+  },
+  {
+   "title": "Engine kept, module added",
+   "detail": "Flame Breath stays whole, there are two buttons both used on the move, and Flame Wall is a real cast-while-moving Ignite source costing no Spirit. The Crit Engineer called it the brief done right; the Trigger Architect liked one press giving wall, Ignite and skulls.",
+   "value": "high",
+   "by": [
+    "The Crit Engineer",
+    "The Off-Meta Alchemist",
+    "The Trigger Architect",
+    "The Pinnacle Bosser",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "flame-breath",
+    "flame-wall",
+    "player-ignite"
+   ]
+  },
+  {
+   "title": "Skulls are new and fun",
+   "detail": "Fresh Exile, the Returning Casual and the Diablo Convert loved the flaming skulls and the playstyle paragraph: a minion layer the player has never had, written clearly enough to play from.",
+   "value": "medium",
+   "by": [
+    "Fresh Exile",
+    "The Returning Casual",
+    "The Diablo Convert"
+   ],
+   "nodes": [
+    "raging-spirits",
+    "flame-wall"
+   ]
+  }
+ ]
+}
