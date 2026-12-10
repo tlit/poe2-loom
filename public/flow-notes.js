@@ -21,6 +21,7 @@ export function looseNote(kind, i, x) {
   const base = { id: `${kind}:${i}`, kind, title: x.title, status: x.status };
   if (kind === 'gotcha') return { ...base, severity: x.severity, rows: [['Why', x.why], ['Confirm', forPlayer(x.confirm)], ['If it goes wrong', forPlayer(x.workaround)], ['Knock-on', x.knockOn], ...found(x)].filter(([, t]) => t) };
   if (kind === 'untapped') return { ...base, severity: x.value, rows: [['', x.detail], ...(Array.isArray(x.ideas) ? x.ideas : []).slice(0, 4).map((t, k) => [k ? '' : 'Ways to spend it', t]), ...found(x)].filter(([, t]) => t) };
+  if (kind === 'suggestion') return { ...base, severity: x.value, rows: [['', x.detail], ...found(x)].filter(([, t]) => t) };
   return { ...base, severity: x.severity, status: undefined, rows: [['', x.detail], ...found(x)].filter(([, t]) => t) };
 }
 
@@ -661,7 +662,7 @@ export function drawNotes(layer, notes, graph, obstacles, handlers) {
 // The full analysis behind a note, in item-tooltip style, beside it on screen.
 let tip, pinned = null;
 const CARD_MAX = 620; // a card's pop-up is never taller than this; its body scrolls
-const LOOSE = /^(gotcha|gap|untapped):(\d+)$/;
+const LOOSE = /^(gotcha|gap|untapped|suggestion):(\d+)$/;
 // The note whose tip is pinned open (clicked), or null. While one is pinned, hovering other notes leaves it be.
 export const pinnedNote = () => pinned?.note || null;
 export function showNoteTip(note, el, avoid = []) {
@@ -684,7 +685,7 @@ export function showNoteTip(note, el, avoid = []) {
     return placeTip(note, el, avoid);
   }
   tip.className = `fnote-tip no-codex kind-${note.kind}${LOOSE.test(note.id) ? ' pinnable' : ''}`;
-  const chips = [{ gotcha: '1.0 gotcha', untapped: 'Untapped' }[note.kind] || 'Gap', note.kind === 'untapped' && note.severity ? `${note.severity} value` : note.severity, note.status].filter(Boolean);
+  const chips = [{ gotcha: '1.0 gotcha', untapped: 'Untapped', suggestion: 'Suggestion' }[note.kind] || 'Gap', (note.kind === 'untapped' || note.kind === 'suggestion') && note.severity ? `${note.severity} value` : note.severity, note.status].filter(Boolean);
   tip.innerHTML = `<div class="fnote-tip-head"><b>${esc(note.title)}</b><div>${chips.map((c) => `<span>${esc(c)}</span>`).join('')}</div></div>` +
     note.rows.map(([k, t]) => `<div class="fnote-tip-row">${k ? `<em>${esc(k)}</em>` : ''}${esc(t)}</div>`).join('') +
     (LOOSE.test(note.id) ? '<div class="fnote-tip-hint">Click to pin and ask Counsel</div>' : '');

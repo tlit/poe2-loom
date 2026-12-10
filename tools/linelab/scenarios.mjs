@@ -1,5 +1,6 @@
 // Line lab scenarios: small analyses built to stress one thing each about how Flow draws its lines, plus the
 // real builds (main and every variant), which run.mjs adds itself. Each scenario is { name, why, analysis }.
+import fs from 'node:fs';
 const node = (id, type = 'mechanic', label) => ({ id, label: label || id.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()), type, era: 'one', summary: `${type} card for the line lab` });
 const edge = (from, to, kind = 'enables', label) => ({ from, to, kind, ...(label ? { label } : {}) });
 const make = (name, why, nodes, edges, groups = []) => ({ name, why, analysis: { title: `Line lab: ${name}`, verdict: why, nodes, edges, groups } });
@@ -71,4 +72,13 @@ export const SCENARIOS = [
   edges.push(edge('n20', 'n3', 'conflicts', 'clashes'));
   const groups = [{ id: 'g1', label: 'Engine', note: 'lab', nodes: ['n0', 'n1', 'n2', 'n4'] }, { id: 'g2', label: 'Sustain', note: 'lab', nodes: ['n6', 'n7', 'n9'] }, { id: 'g3', label: 'Defence', note: 'lab', nodes: ['n11', 'n12', 'n14', 'n15'] }];
   SCENARIOS.push(make('dense', 'A busy random build (seeded): the overall look under load.', nodes, edges, groups));
+}
+
+// Frozen copies of real charts that once showed a fault, so the case stays in the lab after the build changes.
+// port-run (2026-12-09, Repulsion variant, top down): a port nudged onto the lane of its second stretch left the
+// first stretch behind, so manifestations>withered stepped 7px off its lane and back ('needless jog').
+{
+  const fixture = (file) => JSON.parse(fs.readFileSync(new URL(`./fixtures/${file}`, import.meta.url), 'utf8'));
+  const a = fixture('port-run.json');
+  SCENARIOS.push(make('port-run', 'A real chart where a nudged port left its straight run behind: every link should keep one lane where it can.', a.nodes, a.edges, a.groups));
 }

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guild library · Loom</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* The Guild library: every build the Guild's personas have made, in Loom's dark stone and bronze. */
+:root{--bg:#0b0a09;--panel:#13110e;--panel-2:#191612;--raise:#201c16;--line:#2e261b;--line-2:#43371f;--gold:#c8a86a;--gold-hi:#ecd9a6;--gold-dim:#8a7448;--text:#ddd4c4;--muted:#8f8676;--faint:#5f584c;--mod:#8f9bff;--bad:#d9503f;--good:#7fbf8a;--unique:#d2782f;--serif:"Cormorant SC","Cormorant Garamond",Georgia,serif;--prose:"Cormorant Garamond",Georgia,serif;--ui:Inter,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+.card{scroll-margin-top:80px}
+body{margin:0;background:radial-gradient(1200px 700px at 30% -10%,#1a1510 0%,var(--bg) 60%) fixed;color:var(--text);font:14px/1.55 var(--ui)}
+a{color:var(--gold)}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 22px;background:linear-gradient(#15120e,#100e0b);border-bottom:1px solid var(--line-2)}
+header h1{margin:0;font:700 24px/1 var(--serif);color:var(--gold-hi);letter-spacing:.02em}
+header .sub{color:var(--muted);font-size:12.5px}
+header .grow{flex:1}
+.btn{background:var(--raise);color:var(--gold);border:1px solid var(--line-2);padding:6px 12px;font:500 12.5px var(--ui);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--gold-dim);color:var(--gold-hi)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn.primary{background:#2a2012;border-color:var(--gold-dim)}
+input[type=search],select{background:var(--panel);color:var(--text);border:1px solid var(--line-2);padding:6px 10px;font:13px var(--ui)}
+main{max-width:1280px;margin:0 auto;padding:18px 22px 60px}
+.round{margin-top:26px}
+.rhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line-2);padding-bottom:6px}
+.rhead h2{margin:0;font:700 22px/1.1 var(--serif);color:var(--gold)}
+.rhead .meta{color:var(--muted);font-size:12.5px}
+.theme{color:var(--muted);font:italic 15px/1.45 var(--prose);margin:8px 0 0;max-width:110ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px;margin-top:14px}
+.card{background:linear-gradient(#100e0b,#0c0a08);border:1px solid var(--line-2);box-shadow:inset 0 0 0 1px #000}
+.card.open{grid-column:1/-1}
+.ch{display:block;width:100%;text-align:left;background:linear-gradient(90deg,transparent,#2d1d0e 20%,#3a2510 50%,#2d1d0e 80%,transparent);border:0;border-bottom:1px solid var(--line-2);padding:10px 14px;cursor:pointer;color:inherit;font:inherit}
+.ch:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.ch .t{font:700 18px/1.15 var(--serif);color:var(--unique)}
+.ch .p{display:flex;justify-content:space-between;gap:10px;margin-top:3px;color:var(--muted);font-size:12.5px}
+.ch .s{font:700 18px/1 var(--serif);color:var(--gold-hi);white-space:nowrap}
+.ch .s small{font-size:.65em;color:var(--muted)}
+.pitch{padding:10px 14px 12px;font:16px/1.45 var(--prose);color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;padding:0 14px 12px}
+.chip{font-size:11.5px;padding:1px 7px;border:1px solid var(--line-2);color:var(--muted);white-space:nowrap}
+.chip.mvp{color:var(--gold-hi);border-color:var(--gold-dim)}
+.chip.noob{color:#7fb3bd;border-color:#2b4a50}
+.chip.var{color:var(--good);border-color:#2e4a33}
+.body{display:none;padding:4px 14px 16px;border-top:1px solid var(--line)}
+.card.open .body{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:22px}
+.body h3{font:700 15px/1.2 var(--serif);color:var(--gold);margin:16px 0 6px;letter-spacing:.03em}
+.body p{margin:4px 0}
+.body ul,.body ol{margin:4px 0;padding-left:1.2em}
+.body li{margin:3px 0}
+.mod{color:var(--mod)}
+.dim{color:var(--muted)}
+.sk{margin:6px 0;padding:6px 8px;background:var(--panel);border:1px solid var(--line)}
+.sk b{color:var(--gold-hi);font-weight:600}
+.sk .sup{color:var(--mod);font-size:12.5px}
+.sk .why{color:var(--muted);font-size:12.5px;margin-top:2px}
+.asc li b{color:var(--gold-hi);font-weight:600}
+.rv{margin:8px 0;padding:8px 10px;background:var(--panel);border-left:2px solid var(--line-2)}
+.rv .who{display:flex;justify-content:space-between;color:var(--gold);font-weight:600}
+.rv .pl li{color:var(--good)}
+.rv .cr li{color:#e7a197}
+.rv .sg li{color:var(--text)}
+.rv .wr{color:var(--bad);font-size:12.5px;margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ev{font-size:12.5px}
+.ev .rank{font-size:11px;padding:0 5px;border:1px solid var(--line-2);margin-right:5px;color:var(--muted)}
+.empty{color:var(--muted);padding:40px 0;text-align:center}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1e170e;border:1px solid var(--gold-dim);color:var(--gold-hi);padding:8px 14px;display:none}
+@media(max-width:900px){.card.open .body{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <a class="btn" href="/" title="Back to the build">‹ Loom</a>
+  <div><h1>Guild library</h1><div class="sub" id="count">Every build the Guild's personas have made</div></div>
+  <div class="grow"></div>
+  <input type="search" id="q" placeholder="Search skills, uniques, personas…" aria-label="Search builds" size="30">
+  <select id="sort" aria-label="Sort builds"><option value="round">By round</option><option value="score">Best scored first</option></select>
+  <button class="btn" id="dl" title="Save every build, with its critiques, as one JSON file">Download all</button>
+</header>
+<main id="main"><p class="empty">Loading the Guild's builds…</p></main>
+<div class="toast" id="toast" role="status"></div>
+<script src="guild.js"></script>
+</body>
+</html>

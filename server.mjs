@@ -10,7 +10,8 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { normaliseTree, parseTreeText, fetchText, pobTreeUrl, listPobVersions, summariseAllocation, slug } from './lib/tree.mjs';
 import { analysisPrompt, chatPrompt, pasteChatPrompt, aboutCard } from './lib/prompts.mjs';
-import { KINDS, itemOf, resolveDisplay, resolvePrompt, parseProposal, applyProposal } from './lib/loose-ends.mjs';
+import { KINDS, itemOf, resolveDisplay, resolvePrompt, parseProposal, applyProposal, applySuggestion } from './lib/loose-ends.mjs';
+import { promoteBuild } from './lib/guild.mjs';
 import { AGENTS, available, resolveAgent, runAgent, stopChild, signInStatus, openSignIn } from './lib/agents.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -44,6 +45,9 @@ const F = {
 };
 const CODEX_ICONS = path.join(DATA, 'codex-icons');
 const DEFAULT_BOARD = { name: 'Untitled build', cards: [], trees: {}, activeTree: null };
+// The Guild's lessons (tools/guild.mjs rewrites this after every round), read fresh for each run so a new round's
+// lessons reach Analyse and Counsel with no restart.
+const readLessons = () => readJson(path.join(DATA, 'guild', 'lessons.json'), null);
 
 const ANALYSE_TOOLS = ['Read', 'Glob', 'Grep', 'WebSearch', 'WebFetch', 'Bash(node tools/tree-search.mjs:*)', 'Bash(node tools/poe2db.mjs:*)', 'Bash(node tools/poeninja.mjs:*)'];
 // a resolve run researches and proposes; the player applies, so it gets no Edit or Write
@@ -221,8 +225,8 @@ function cleanAnalysis(a) {
   const ids = new Set(a.nodes.map((n) => n.id));
   a.edges = (Array.isArray(a.edges) ? a.edges : []).filter((e) => e && typeof e === 'object' && ids.has(String(e.from)) && ids.has(String(e.to)))
     .map((e) => ({ ...e, from: String(e.from), to: String(e.to) }));
-  for (const k of ['groups', 'keywords', 'avoid', 'gaps', 'changes', 'gotchas', 'untapped', 'next', 'questions', 'readings']) if (k in a && !Array.isArray(a[k])) delete a[k];
-  for (const k of ['groups', 'gaps', 'gotchas', 'untapped', 'keywords']) if (a[k]) a[k] = a[k].filter((x) => x && (typeof x === 'object' || typeof x === 'string'));
+  for (const k of ['groups', 'keywords', 'avoid', 'gaps', 'changes', 'gotchas', 'untapped', 'suggestions', 'next', 'questions', 'readings']) if (k in a && !Array.isArray(a[k])) delete a[k];
+  for (const k of ['groups', 'gaps', 'gotchas', 'untapped', 'suggestions', 'keywords']) if (a[k]) a[k] = a[k].filter((x) => x && (typeof x === 'object' || typeof x === 'string'));
   return a;
 }
 
@@ -292,8 +296,8 @@ function pastePrompt(kind, message) {
   const known = JSON.stringify([board.cards.map((c) => `${c.label || ''} ${c.text || ''}`), readings, analysis?.nodes?.map((n) => n.label), message || '', chatTail(chat)]);
   const reference = codexFor(known);
   const prompt = kind === 'analyse'
-    ? analysisPrompt({ board, readings, imagesDir: IMAGES, treeSummaries: treeSummariesFor(board), chatTail: chatTail(chat), agent: 'paste', reference })
-    : pasteChatPrompt({ message, board, readings, analysis, chatTail: chatTail(chat), reference });
+    ? analysisPrompt({ board, readings, imagesDir: IMAGES, treeSummaries: treeSummariesFor(board), chatTail: chatTail(chat), agent: 'paste', reference, lessons: readLessons() })
+    : pasteChatPrompt({ message, board, readings, analysis, chatTail: chatTail(chat), reference, lessons: readLessons() });
   return { prompt, images };
 }
 
@@ -305,7 +309,7 @@ async function doAnalyse() {
     const readings = readJson(F.readings, {});
     const treeSummaries = treeSummariesFor(board);
     const agent = run.agent;
-    const prompt = analysisPrompt({ board, readings, imagesDir: IMAGES, treeSummaries, chatTail: chatTail(readJson(F.chat, { messages: [] })), agent });
+    const prompt = analysisPrompt({ board, readings, imagesDir: IMAGES, treeSummaries, chatTail: chatTail(readJson(F.chat, { messages: [] })), agent, lessons: readLessons() });
     const before = agent === 'codex' ? appFingerprint() : null;
     const r = await agentRun({ kind, agent, prompt, tools: ANALYSE_TOOLS, images: agent === 'codex' ? boardImages(board, readings) : [] });
     if (before && before !== appFingerprint()) runEvent(kind, { type: 'text', text: 'Warning: app files changed during this Analyse run. Check git status before trusting them.' });
@@ -344,6 +348,7 @@ function resolveRequest(b, paste) {
 const aboutTag = (a) => ({ id: a.id, label: a.label, type: a.type });
 
 const RESOLUTION_PREV = () => F.analysis.replace(/analysis\.json$/, 'resolution.prev.json');
+const SUGGESTION_PREV = () => F.analysis.replace(/analysis\.json$/, 'suggestion.prev.json');
 
 // opts.about: the Flow card or Gear item the message was written under (aboutCard): the agent is told which, the thread tags it.
 // opts.resolve: { kind, index, title, prompt } for a resolve request: the thread shows the short message, the agent
@@ -357,7 +362,11 @@ async function doChat(message, opts = {}) {
   runEvent(kind, { type: 'start', text: message });
   try {
     const variant = activeVariant();
-    const prompt = chatPrompt({ message: rs ? rs.prompt : about ? `${about.text}\n\n${message}` : message, board: readJson(F.board, DEFAULT_BOARD), analysis: readAnalysis(), trees: listTrees(), dataDir: path.relative(ROOT, variantDir(variant)) || 'data', variant, sharedDir: path.relative(ROOT, DATA) || 'data' });
+    // Guild lessons go with a session's first message, every resolve request, and the first message after a new round
+    const store = readLessons();
+    const sendLessons = !!(store?.lessons?.length || store?.takeaways?.length) && (!chat.sessionId || !!rs || chat.lessonsAt !== store.updatedAt);
+    if (sendLessons) { chat.lessonsAt = store.updatedAt; writeJson(F.chat, chat); }
+    const prompt = chatPrompt({ lessons: sendLessons ? store : null, message: rs ? rs.prompt : about ? `${about.text}\n\n${message}` : message, board: readJson(F.board, DEFAULT_BOARD), analysis: readAnalysis(), trees: listTrees(), dataDir: path.relative(ROOT, variantDir(variant)) || 'data', variant, sharedDir: path.relative(ROOT, DATA) || 'data' });
     const agent = run.agent;
     const tools = rs ? RESOLVE_TOOLS : CHAT_TOOLS;
     // Codex has no tool allowlist: note the build's files, so a resolve run that edits them anyway is caught
@@ -403,6 +412,29 @@ function serveFile(res, base, rel) {
 }
 
 const isOurs = (host) => host === `localhost:${PORT}` || host === `127.0.0.1:${PORT}`;
+
+// ---------- the Guild library (public/guild.html): every round's builds, what the critics said, and its report ----------
+const GUILD = path.join(DATA, 'guild');
+function guildLibrary() {
+  const roundsDir = path.join(GUILD, 'rounds');
+  const people = Object.fromEntries((readJson(path.join(GUILD, 'personas.json'), { personas: [] }).personas || []).map((p) => [p.id, p]));
+  const dirs = fs.existsSync(roundsDir) ? fs.readdirSync(roundsDir).filter((d) => /^\d{3}$/.test(d)).sort().reverse() : [];
+  return { rounds: dirs.map((d) => {
+    const dir = path.join(roundsDir, d), files = fs.readdirSync(dir), n = Number(d);
+    const meta = readJson(path.join(dir, 'round.json'), {}), learned = readJson(path.join(dir, 'learn.json'), null);
+    const critiques = files.filter((f) => /^critique-.+\.json$/.test(f)).map((f) => readJson(path.join(dir, f), null)).filter((c) => c?.reviews);
+    const builds = files.filter((f) => /^build-.+\.json$/.test(f)).map((f) => readJson(path.join(dir, f), null)).filter((b) => b?.build).map((b) => {
+      const reviews = critiques.flatMap((c) => c.reviews.filter((r) => r.build === b.id).map((r) => ({ critic: c.personaName, kind: c.kind, overall: r.overall, scores: r.scores || {}, plaudits: r.plaudits || [], criticisms: r.criticisms || [], suggestions: r.suggestions || [], wrong: (r.factcheck || []).filter((x) => x.verdict === 'wrong'), comment: r.comment || '' })));
+      const sc = reviews.map((r) => r.overall).filter(Number.isFinite);
+      const vid = `guild-r${n}-${b.persona}`;
+      return { id: b.id, round: n, persona: b.persona, personaName: b.personaName, kind: b.kind, group: people[b.persona]?.group || '', revisedFrom: b.revisedFrom || null,
+        score: sc.length ? Math.round((sc.reduce((a, c) => a + c, 0) / sc.length) * 10) / 10 : null, build: b.build, reviews,
+        variant: fs.existsSync(path.join(VARIANTS, vid, 'board.json')) ? vid : null };
+    }).sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
+    return { n, theme: meta.theme || '', seed: meta.seed || null, revise: !!meta.revise, startedAt: meta.startedAt || null, summary: learned?.summary || '', takeaways: learned?.playerTakeaways || [],
+      report: fs.existsSync(path.join(dir, 'site', 'index.html')) ? `/guild-report/${d}/index.html` : null, builds };
+  }) };
+}
 
 async function route(req, res) {
   const url = new URL(req.url, `http://${req.headers.host}`);
@@ -609,6 +641,38 @@ async function route(req, res) {
     fs.unlinkSync(RESOLUTION_PREV());
     return send(res, 200, { ok: true });
   }
+  // a suggestion from the reading: add it to the build, set it aside (Not now) or bring it back, or take the last added one back
+  if (p === '/api/suggestion' && m === 'POST') {
+    const b = await jsonBody(req);
+    if (run?.kind === 'analyse') return send(res, 409, { error: 'Wait for the analysis to finish.' });
+    const analysis = readAnalysis(), board = readJson(F.board, DEFAULT_BOARD);
+    const i = Number(b.index), x = analysis?.suggestions?.[i];
+    if (!x || String(x.title || '') !== String(b.title || '')) return send(res, 409, { error: 'That suggestion has changed. Look again.' });
+    if (b.action === 'decline' || b.action === 'reopen') {
+      if (x.status === 'added') return send(res, 409, { error: 'It is already added: use Undo.' });
+      x.status = b.action === 'decline' ? 'declined' : 'open';
+      writeJson(F.analysis, analysis);
+      return send(res, 200, { ok: true });
+    }
+    if (b.action !== 'add') return send(res, 400, { error: 'Unknown action.' });
+    if (x.status === 'added') return send(res, 409, { error: 'Already added.' });
+    let out; try { out = applySuggestion(analysis, board, i); } catch (e) { return send(res, 400, { error: e.message }); }
+    writeJson(SUGGESTION_PREV(), { analysis, board, title: x.title });
+    writeJson(F.analysis, out.analysis);
+    if (JSON.stringify(out.board.gear || []) !== JSON.stringify(board.gear || [])) { const text = writeJson(F.board, out.board); lastBoardHash = sha(text); broadcast({ type: 'board' }); }
+    return send(res, 200, { ok: true, lines: out.lines });
+  }
+  if (p === '/api/suggestion/undo' && m === 'POST') {
+    if (run?.kind === 'analyse') return send(res, 409, { error: 'Wait for the analysis to finish.' });
+    const prev = readJson(SUGGESTION_PREV(), null);
+    if (!prev?.analysis) return send(res, 404, { error: 'There is no added suggestion to take back.' });
+    if (prev.analysis.at !== readAnalysis()?.at) { fs.unlinkSync(SUGGESTION_PREV()); return send(res, 409, { error: 'The build has been analysed again since, so Undo would lose that reading.' }); }
+    writeJson(F.analysis, prev.analysis);
+    const board = readJson(F.board, DEFAULT_BOARD);
+    if (JSON.stringify(prev.board?.gear || []) !== JSON.stringify(board.gear || [])) { const text = writeJson(F.board, { ...board, gear: prev.board.gear }); lastBoardHash = sha(text); broadcast({ type: 'board' }); }
+    fs.unlinkSync(SUGGESTION_PREV());
+    return send(res, 200, { ok: true, title: prev.title });
+  }
   if (p === '/api/chat/reset' && m === 'POST') {
     if (run?.kind === 'chat') return send(res, 409, { error: 'Wait for the reply, or stop it first.' });
     writeJson(F.chat, { sessionId: null, messages: [] });
@@ -619,6 +683,14 @@ async function route(req, res) {
     return send(res, 200, { ok: true });
   }
 
+  if (p === '/api/guild' && m === 'GET') return send(res, 200, guildLibrary());
+  if (p === '/api/guild/promote' && m === 'POST') {
+    const { round, persona } = await jsonBody(req);
+    try { const id = promoteBuild({ dataDir: DATA, round, persona }); return send(res, 200, { id, variants: listVariants() }); }
+    catch (e) { return send(res, 400, { error: e.message }); }
+  }
+  const gr = p.match(/^\/guild-report\/(\d{3})\/(.+)$/);
+  if (gr && m === 'GET') return serveFile(res, path.join(GUILD, 'rounds', gr[1], 'site'), decodeURIComponent(gr[2]));
   if (p === '/api/trees' && m === 'GET') return send(res, 200, { trees: listTrees() });
   if (p === '/api/trees/pob-versions' && m === 'GET') return send(res, 200, { versions: await listPobVersions() });
   if (p === '/api/trees/import' && m === 'POST') {

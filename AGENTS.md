@@ -16,6 +16,7 @@ Claude. Everything in it applies to you. Where it names Claude Code tools, use y
 - `.claude/skills/grok-tree/SKILL.md`: import a passive tree, especially the 1.0 tree.
 - `.claude/skills/ninja-meta/SKILL.md`: what other strong players run, from poe.ninja.
 - `.claude/skills/codex-snapshot/SKILL.md`: snapshot the build's skills, supports and uniques from poe2db.
+- `.claude/skills/guild/SKILL.md`: run the Guild, persona agents that invent and critique builds and learn from the feedback.
 
 ## Same limits
 poe.ninja's build search is protected by bot verification: never try to get round it. Do not commit.

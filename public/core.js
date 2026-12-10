@@ -69,7 +69,7 @@ window.addEventListener('pagehide', () => {
 // Words meant for the player: an agent's tool commands ("node tools/poe2db.mjs page …") become a plain offer.
 // A loose end (gotcha, gap or untapped resource) whose status says it needs no more attention. lib/loose-ends.mjs
 // keeps the same rule for the server.
-export const settled = (status) => /^\s*(safe|clear(ed)?|fixed|resolved|fine|ok|not an issue|non-issue|used|spent|accepted|dropped|closed)\b/i.test(String(status || ''));
+export const settled = (status) => /^\s*(safe|clear(ed)?|fixed|resolved|fine|ok|not an issue|non-issue|used|spent|accepted|dropped|closed|added|declined)\b/i.test(String(status || ''));
 
 export const forPlayer = (t) => String(t ?? '')
   .replace(/\b(run|use|try)\s+(?=`?node\s+tools\/)/gi, '')

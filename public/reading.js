@@ -4,8 +4,10 @@
 //   Gotchas   analysis.gotchas[]   unconfirmed 1.0 changes that would hurt the build, with workarounds
 //   Gaps      analysis.gaps[]      missing pieces in the build as planned
 //   Untapped  analysis.untapped[]  resources or mechanics the build has but never spends
+//   Suggestions analysis.suggestions[]  what Loom would add to an empty slot or socket. Nothing goes in until
+//             the player presses Add; Not now sets one aside, Undo takes the last one added back out.
 // Each loose end can be handed to Counsel to research and resolve; the player may add what they know first.
-import { state, on, emit, h, $, $$, settled } from './core.js';
+import { state, on, emit, h, $, $$, settled, api, toast } from './core.js';
 import { askCounsel } from './chat.js';
 import { looseNote, pinNoteTip, pinnedNote } from './flow-notes.js';
 
@@ -19,7 +21,34 @@ const TABS = {
   gotchas: { kind: 'gotcha', label: 'Gotchas', one: 'Gotcha', sev: 'severity', empty: 'No gotchas recorded yet. Ask Counsel for the 1.0 unknowns that would break this build.' },
   gaps: { kind: 'gap', label: 'Gaps', one: 'Gap', sev: 'severity', empty: 'No gaps: the reading found nothing missing.' },
   untapped: { kind: 'untapped', label: 'Untapped', one: 'Untapped', sev: 'value', empty: 'Nothing untapped yet. Analyse again, or ask Counsel what the build makes and never spends (flask charges, Power Charges, spare Spirit).' },
+  suggestions: { kind: 'suggestion', label: 'Suggestions', one: 'Suggestion', sev: 'value', empty: 'No suggestions: every slot the plan needs is filled. Analyse again after changing the board, or ask Counsel what it would add.' },
 };
+const GLYPH = { gotcha: '⚠', gap: '⚠', untapped: '◆', suggestion: '✚' };
+
+// What Add would put in, in plain words, from the suggestion's "add" block.
+function addsOf(x) {
+  const a = x.add && typeof x.add === 'object' ? x.add : {};
+  const list = (v) => (Array.isArray(v) ? v : []);
+  const label = (id) => (state.analysis?.nodes || []).find((n) => n.id === id)?.label || list(a.nodes?.add ?? a.nodes).find((n) => n?.id === id)?.label || id;
+  return [
+    ...list(a.nodes?.add ?? a.nodes).filter((n) => n?.label).map((n) => `${n.label} on the chart${n.summary ? `: ${n.summary}` : ''}`),
+    ...list(a.supports).filter((s) => s?.name).map((s) => `${s.name} socketed in ${label(s.node)}`),
+    ...list(a.gear).filter((g) => g?.name).map((g) => `${g.name} in the ${g.slot} slot${g.note ? ` (${g.note})` : ''}`),
+    ...list(a.edges?.add ?? a.edges).filter((e) => e?.from && e?.to).map((e) => `link ${label(e.from)} → ${label(e.to)}${e.kind ? ` (${e.kind})` : ''}`),
+  ];
+}
+
+async function suggestionDo(x, i, action) {
+  try {
+    if (action === 'undo') {
+      await api('/api/suggestion/undo', { method: 'POST', body: {} });
+      toast(`Took "${x.title}" back out.`);
+      return;
+    }
+    const r = await api('/api/suggestion', { method: 'POST', body: { index: i, title: x.title, action } });
+    if (action === 'add') toast(`Added: ${(r.lines || []).join(' ') || x.title}`, '', { label: 'Undo', run: () => suggestionDo(x, i, 'undo') });
+  } catch (e) { toast(e.message || String(e), 'bad'); }
+}
 let tab = localStorage.getItem('loom.reading.tab') || 'build';
 let open = false; // the drop-down starts folded: the bar's badges carry the warnings
 
@@ -43,6 +72,7 @@ function rowsOf(kind, x) {
     [/^\s*(changed|confirmed|hit)\b/i.test(String(x.status || '')) ? 'What changed' : 'Why unconfirmed', x.why],
     ['Confirm with', x.confirm, true], ['Workaround', x.workaround], ['Knock-on', x.knockOn]];
   if (kind === 'untapped') return [['What goes unspent', x.detail], ...ideas.map((t, i) => [i ? '' : 'Ways to spend it', t])];
+  if (kind === 'suggestion') return [['Why', x.detail], ...addsOf(x).map((t, k) => [k ? '' : (x.status === 'added' ? 'Added' : 'Add puts in'), t])];
   return [['Detail', x.detail]];
 }
 
@@ -61,12 +91,18 @@ function itemEl(kind, x, i, sevKey) {
     const btn = e.currentTarget;
     pinNoteTip(looseNote(kind, i, x), btn, [btn.closest('summary')?.getBoundingClientRect()].filter(Boolean), askCounsel);
   } }, done ? 'Ask again' : 'Ask Counsel');
+  const act = (label, action, tip, cls = '') => h('button', { type: 'button', class: `btn-mini ${cls}`, title: tip, onclick: (e) => { e.preventDefault(); e.stopPropagation(); suggestionDo(x, i, action); } }, label);
+  const acts = kind !== 'suggestion' ? []
+    : x.status === 'added' ? [act('Undo', 'undo', 'Take the last added suggestion back out of the build')]
+    : x.status === 'declined' ? [act('Bring back', 'reopen', 'Put this suggestion back on the list')]
+    : [act('Add', 'add', 'Put this into the build: the chart, sockets and Gear panel', 'suggest-add'), act('Not now', 'decline', 'Set this suggestion aside')];
   return h('details', { class: `gotcha loose-${kind} sev-${sev}${done ? ' settled' : ''}`, onmouseenter: () => lit(true), onmouseleave: () => lit(false), onfocusin: () => lit(true), onfocusout: () => lit(false) },
     h('summary', {},
       h('span', { class: 'gotcha-n' }, String(i + 1)),
-      h('span', { class: 'gotcha-sev', title: SEV_HELP[sev] || '' }, kind === 'untapped' && SEV[sev] ? `${SEV[sev]} value` : SEV[sev] || sev),
+      h('span', { class: 'gotcha-sev', title: SEV_HELP[sev] || '' }, (kind === 'untapped' || kind === 'suggestion') && SEV[sev] ? `${SEV[sev]} value` : SEV[sev] || sev),
       h('span', { class: 'gotcha-title' }, x.title || ''),
-      h('span', { class: 'gotcha-status' }, x.status || (kind === 'gotcha' ? 'unfilled' : 'open')),
+      h('span', { class: 'gotcha-status' }, x.status === 'declined' ? 'not now' : x.status || (kind === 'gotcha' ? 'unfilled' : 'open')),
+      ...acts,
       ask),
     ...rowsOf(kind, x).map(row),
     res);
@@ -88,7 +124,7 @@ function render() {
     // the worst open item sets how loud the badge is
     const worst = Math.min(9, ...live.map((x) => RANK[String(x[t.sev] || '').toLowerCase()] ?? 3));
     b.className = `warn-badge kind-${t.kind}${left ? '' : ' none'}${left && worst === 0 ? ' hot' : ''}${b.dataset.tab === tab && open ? ' on' : ''}`;
-    b.replaceChildren(h('span', { class: 'wb-glyph', 'aria-hidden': 'true' }, t.kind === 'untapped' ? '◆' : '⚠'), h('b', {}, String(left)), ` ${left === 1 ? t.one : t.label}`);
+    b.replaceChildren(h('span', { class: 'wb-glyph', 'aria-hidden': 'true' }, GLYPH[t.kind] || '⚠'), h('b', {}, String(left)), ` ${left === 1 ? t.one : t.label}`);
     b.title = list.length ? `${left} open of ${list.length}${left && worst === 0 ? `, including ${t.kind === 'gotcha' ? 'a wreck' : 'a high one'}` : ''}. Click to read them` : `No ${t.label.toLowerCase()}`;
   });
   $('#reading-toggle').textContent = open ? '▴' : '▾';

@@ -1205,3 +1205,14 @@ body.gated { overflow: hidden; }
 .cx-body .cx-step:first-child { margin-top: 0; }
 .cx-code code { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: visible; }
 @media (max-width: 900px) { .cx-route { grid-row: auto; grid-template-rows: auto; } }
+
+/* ---------- suggestions: what Loom would add to an empty slot; the player presses Add ---------- */
+.warn-badge.kind-suggestion { --w: #5ec8ff; }
+.gotcha.loose-suggestion { border-left-color: #3f8fb8; }
+.gotcha.loose-suggestion.sev-high { border-left-color: #5ec8ff; }
+.loose-suggestion.sev-high .gotcha-sev { color: #5ec8ff; }
+.btn-mini.suggest-add { color: #9fdcff; border-color: #2f6a8a; }
+.btn-mini.suggest-add:hover { color: #d8f1ff; border-color: #5ec8ff; }
+.fnote-tip.kind-suggestion .fnote-tip-head b { color: #7fd4ff; }
+.fnote-tip.kind-suggestion .fnote-tip-head span { color: #a8d8f0; border-color: #24506a; }
+.side-item.suggestion-item { border-left: 2px solid #3f8fb8; }

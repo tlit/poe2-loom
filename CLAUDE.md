@@ -12,6 +12,13 @@ interactively in the editor: the rules are the same.
   on the board, or check the web (official patch notes, poe2db, the PoB2 repo, builder sites) and say where
   it came from. Mark anything inferred as speculative.
 - Give direct build advice: what the engine is, what scales it, what is missing, what to drop. Numbers over adjectives.
+- **Nothing is owned yet (the player's standing rule).** Gear, gem levels, item mods and supports are all TBD: the
+  build is a plan to design, not an inventory. Never ask the player what they use or to paste sockets, gear or
+  levels. For every empty slot or socket, offer your best pick as a **suggestion** (`suggestions[]`, below), not
+  written into the build: the player presses Add. Bold redesigns are welcome; nothing on the board is sacred.
+- **Loose ends are brief and specific.** A gap, gotcha or untapped title states the problem ("Cast on Charm Use
+  casts nothing"), not the topic ("Cast on Charm Use spell"). The detail: what is wrong, with a number, then the
+  named fix or the one test that settles it.
 - **Tree keywords.** The player does not want to hand-plan a full tree. Tell them which keywords to aim for:
   the stat wording to search for on the passive tree, and the notables or keystones worth pathing to. Ground
   this in real data with `node tools/tree-search.mjs "keyword" ...` (`--era one` for a 1.0 tree, `--list` to
@@ -27,6 +34,10 @@ Every claim you make belongs to one era. Keep them apart, and say which one you 
 - **1.0:** cards with `zone: 'one'` (each with a provenance tag), `node tools/poe2db.mjs v1` (before
   launch this is a summary of developer interviews: statements of intent, not shipped numbers), trees
   imported with `--era one`, and poe.ninja leagues stamped 1.0 ERA.
+- **Unchanged unless the notes say so (the player's standing rule).** The 1.0 patch notes are released. Anything
+  they do not mention is unchanged in 1.0: today's poe2db numbers stand for it, at the released rank, with no
+  hedging (if the notes do not say The Hollow Mask changed, it has not). A gotcha needs a line in the notes, or a
+  real ambiguity in how a changed line reads; "it might have changed" is never enough.
 - Rank 1.0 evidence: released patch notes and live data, then confirmed developer statements, then leaks
   and datamining, then rumour. Say which rank a claim has.
 - poe2db "Version history" rows are matched by keyword and some are unrelated to the page.
@@ -84,6 +95,12 @@ chat, the Flow view and its panels, into a link to the poe2db page with the card
   exploits). It is drawn in gold crayon. A settled `status` ("resolved", "used", "accepted", "safe",
   "cleared: …") keeps an item listed but takes it off the chart; keep items and their `resolution` across
   analyses.
+- **Suggestions.** `suggestions[]` is what Loom would add to an empty slot or socket, and has its own tab:
+  `{ title, detail, value, status: open|added|declined, nodes, add: { nodes[], edges[], supports: [{ node, name }],
+  gear[] } }`. Additions only for now (changes and removals go in `next`). Nothing in `add` goes into the chart or
+  the Gear panel until the player presses Add (`/api/suggestion`, `applySuggestion()` in `lib/loose-ends.mjs`);
+  Not now marks it declined, Undo takes the last one added back out. Never offer a declined one again unchanged,
+  and do not write a pick straight into the build unless the player asks.
 - **Resolve requests.** Each loose end has an Ask Counsel button; the player may add a note. That run gets no
   Edit or Write, and must end its reply with one ```` ```loom-change ```` JSON block (format in
   `lib/loose-ends.mjs`). Loom shows the proposal with Apply, Not now and Undo; Apply edits `analysis.json`
@@ -123,11 +140,28 @@ Zero-dependency Node server plus a no-build page.
   or labels, run the line lab: `node tools/linelab/run.mjs` (`--only name,...`, `--no-shots`). It runs its own
   sandbox on port 4790 over a copy of `data/`, tries stress scenarios and every real build in both layouts, and
   writes a report with a close-up of each issue. Its hard rules: no sharp corners, no lines on top of each
-  other or behind cards, no link leaving its own group, arrowheads straight on their lines, no label clashes.
-  Add a scenario to `tools/linelab/scenarios.mjs` for any new kind of line problem.
+  other or behind cards, no link leaving its own group, arrowheads straight on their lines, no label clashes,
+  no needless jogs (a link stepping off its lane and back over open lane). `--dump a>b` prints one link's
+  lanes and what is near them. Add a scenario to `tools/linelab/scenarios.mjs` for any new kind of line
+  problem; a real chart that showed a fault can be frozen in `tools/linelab/fixtures/`.
 - Keep it dependency-free and keep the look: dark stone, bronze and gold trim, serif small caps for headings,
   item-tooltip styling for details. British spelling in UI text.
 - Do not commit unless asked.
+
+## The Guild
+`node tools/guild.mjs` runs persona agents (streamer-inspired archetypes and newcomers, in
+`data/guild/personas.json`) that invent 1.0 builds, critique each other's, and distil the feedback into
+lessons (`data/guild/lessons.md`) that later rounds read. Rounds live in `data/guild/rounds/NNN/`;
+`promote N/persona` turns a build into a variant.
+- **The Guild library** (`public/guild.html`, `guild.js`; the header's Guild link) lists every round's builds for
+  the player: full build, ascendancy path, critiques, a link to each round's illustrated report
+  (`/guild-report/NNN/`), copy as text, download all, and Make it a variant (`/api/guild`, `/api/guild/promote`,
+  both on `promoteBuild()` in `lib/guild.mjs`). Use the `guild` skill (`.claude/skills/guild/SKILL.md`).
+- **The lessons are wired into Loom, and must stay wired after every Guild session** (the player's standing
+  order). `server.mjs` reads `data/guild/lessons.json` on every run and `guildLessons()` in `lib/prompts.mjs`
+  adds them to Analyse, Counsel and copy-and-paste prompts, together with the last three rounds' player takeaways
+  (`takeaways` in lessons.json: ideas aimed at the player's own builds, which Analyse weighs for "next" and
+  "untapped"). After a round, check they came through and offer to re-run Analyse. Any new prompt path gets them too.
 
 ## The passive tree
 Use the `grok-tree` skill (`.claude/skills/grok-tree/SKILL.md`) when asked to pull in a tree, especially the

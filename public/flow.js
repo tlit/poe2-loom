@@ -605,7 +605,13 @@ function settleRoutes(routes) {
     const k = `${q.id}|${q.side}`; (sides.get(k) || sides.set(k, []).get(k)).push({ r, end });
   }
   const at = (o) => (o.end === 'S' ? o.r.S.c : o.r.E.c);
-  const put = (r, end, to) => { if (end === 'S') { r.S.c = to; r.legs[0].c = to; } else { r.E.c = to; r.legs[r.legs.length - 1].c = to; } };
+  // a port moves with the whole straight run out of it: every leg still on its lane goes too, or the run left
+  // behind becomes a jog off the lane and back (seen 2026-12-09: three bends for 7px)
+  const put = (r, end, to) => {
+    const L = end === 'S' ? r.legs : [...r.legs].reverse(), from = L[0].c;
+    for (const l of L) { if (Math.abs(l.c - from) > 0.5) break; l.c = to; }
+    if (end === 'S') r.S.c = to; else r.E.c = to;
+  };
   const nudge = (r, end, to) => {
     const q = end === 'S' ? r.sp : r.ep, list = portsOn(q);
     if (to < q.lo + PORT_EDGE || to > q.hi - PORT_EDGE) return false;
@@ -1478,6 +1484,7 @@ const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', '
     sec('Skip these', an.avoid, (k) => `<div class="side-item avoid"><b>${esc(k.keyword)}</b><p>${esc(k.why || '')}</p></div>`) +
     // a loose end opens in the Reading strip, where Counsel can be asked about it
     sec('Gaps', an.gaps, (g) => `<div class="side-item sev-${esc(g.severity || 'medium')}${settled(g.status) ? ' settled' : ''}" data-loose="gaps" title="Open in the Reading strip"><b>${esc(g.title)}</b>${g.status && g.status !== 'open' ? ` <span class="impact">${esc(g.status)}</span>` : ''}<p>${esc(g.detail || '')}</p></div>`) +
+    sec('Suggestions', an.suggestions, (u) => `<div class="side-item suggestion-item${settled(u.status) ? ' settled' : ''}" data-loose="suggestions" title="Open in the Reading strip to add it or not"><b>${esc(u.title)}</b>${u.value ? ` <span class="impact">${esc(u.value)} value</span>` : ''}${u.status && u.status !== 'open' ? ` <span class="impact">${esc(u.status === 'declined' ? 'not now' : u.status)}</span>` : ''}<p>${esc(u.detail || '')}</p></div>`) +
     sec('Untapped', an.untapped, (u) => `<div class="side-item untapped-item${settled(u.status) ? ' settled' : ''}" data-loose="untapped" title="Open in the Reading strip"><b>${esc(u.title)}</b>${u.value ? ` <span class="impact">${esc(u.value)} value</span>` : ''}${u.status && u.status !== 'open' ? ` <span class="impact">${esc(u.status)}</span>` : ''}<p>${esc(u.detail || '')}</p></div>`) +
     sec('What 1.0 changes', an.changes, (c) => `<div class="side-item"><b>${esc(c.title)}</b> <span class="impact impact-${esc(c.impact || 'unknown')}">${esc(c.impact || 'unknown')}</span>${c.confidence && c.confidence !== 'solid' ? ` <span class="impact">${esc(c.confidence)}</span>` : ''}<p>${esc(c.detail || '')}</p></div>`) +
     sec('Next steps', an.next, (s, i) => `<div class="side-item step"><span>${i + 1}</span><p>${esc(s)}</p></div>`) +

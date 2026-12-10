@@ -11,6 +11,7 @@
     crayonMin: 28, // a crayon head this far from any other head on its side
     ringNear: 16, // running this close outside a group it does not belong to is hugging its rim
     head: 15, // the last stretch into an arrowhead, which should be straight and square to the side
+    jogClear: 12, // a link that steps off its lane and back is a needless jog unless a card or group border lies this near its lane in between
   };
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await wait(50);
@@ -42,7 +43,7 @@
 
   const issues = [];
   const add = (kind, link, p, note = '') => issues.push({ kind, link, x: Math.round(p.x), y: Math.round(p.y), note });
-  const m = { links: links.length, sharp: 0, slanted: 0, crowded: 0, shared: 0, crossings: 0, behind: 0, trespass: 0, ringHug: 0, leavesGroup: 0, headBent: 0, portCrowd: 0, crayonCrowd: 0, labelClash: 0, length: 0 };
+  const m = { links: links.length, sharp: 0, slanted: 0, crowded: 0, shared: 0, crossings: 0, behind: 0, trespass: 0, ringHug: 0, leavesGroup: 0, headBent: 0, jog: 0, portCrowd: 0, crayonCrowd: 0, labelClash: 0, length: 0 };
   const deg = (a) => (a * 180) / Math.PI;
   const offAxis = (dx, dy) => { const a = Math.abs(deg(Math.atan2(dy, dx))) % 90; return Math.min(a, 90 - a); };
 
@@ -78,6 +79,29 @@
         }
         s = i;
       }
+    }
+    // needless jogs: the link steps off its lane and comes back to it, though the lane is open all the way
+    // (short runs count here: a port's stub is only ~10px)
+    const own = [];
+    for (let i = 1, s0 = 0; i <= P.length; i++) {
+      const ok = i < P.length && offAxis(P[i].x - P[i - 1].x, P[i].y - P[i - 1].y) < 0.6 && (Math.abs(P[i].x - P[s0].x) < 0.8 || Math.abs(P[i].y - P[s0].y) < 0.8);
+      if (!ok) {
+        if (i - 1 - s0 >= 4) { const v = Math.abs(P[i - 1].x - P[s0].x) < 0.8; own.push({ axis: v ? 'v' : 'h', c: v ? P[s0].x : P[s0].y, from: v ? P[s0].y : P[s0].x, to: v ? P[i - 1].y : P[i - 1].x }); }
+        s0 = i;
+      }
+    }
+    jogs: for (let i = 0; i < own.length; i++) for (let j = i + 2; j < own.length; j++) {
+      const a = own[i], b = own[j], mid = own.slice(i + 1, j).filter((r) => r.axis === a.axis);
+      if (b.axis !== a.axis || Math.abs(a.c - b.c) > 2 || !mid.length || mid.some((r) => Math.abs(r.c - a.c) <= 2)) continue;
+      // the straight way from a's end to b's start along a's lane: is a card or a group border in it?
+      const lo = Math.min(a.to, b.from), hi = Math.max(a.to, b.from), v = a.axis === 'v', cl = RULES.jogClear;
+      const blockedBy = boxes.find((bx) => (v ? bx.x0 - cl < a.c && bx.x1 + cl > a.c && bx.y0 < hi && bx.y1 > lo : bx.y0 - cl < a.c && bx.y1 + cl > a.c && bx.x0 < hi && bx.x1 > lo));
+      const border = rings.find((r) => (v ? [r.x0, r.x1].some((x) => Math.abs(x - a.c) < cl) && r.y0 < hi && r.y1 > lo : [r.y0, r.y1].some((y) => Math.abs(y - a.c) < cl) && r.x0 < hi && r.x1 > lo));
+      if (blockedBy || border) continue;
+      const step = Math.max(...mid.map((r) => Math.abs(r.c - a.c)));
+      m.jog++;
+      add('needless jog', k.id, v ? { x: a.c, y: a.to } : { x: a.to, y: a.c }, `steps ${step.toFixed(0)}px off its lane and back over ${Math.round(hi - lo)}px of open lane`);
+      break jogs;
     }
     // behind cards that are not its ends; through or along groups it does not belong to; out of its own group
     const ends = new Set([k.from, k.to]);

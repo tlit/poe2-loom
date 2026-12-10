@@ -5,6 +5,7 @@
 //   node tools/linelab/run.mjs                 everything
 //   node tools/linelab/run.mjs --only fan-in,build:main
 //   node tools/linelab/run.mjs --no-shots      numbers only (faster)
+//   node tools/linelab/run.mjs --dump a>b      also print that link's plan (its lanes) and the lanes near it
 //   node tools/linelab/run.mjs --out <dir>     where the report goes (default: the OS temp folder, loom-linelab)
 //
 // It runs its own sandbox Loom on port 4790 over a copy of data/ in the output folder, drives headless Chrome,
@@ -24,13 +25,14 @@ const opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : nu
 const OUT = path.resolve(opt('--out') || path.join(os.tmpdir(), 'loom-linelab'));
 const ONLY = opt('--only')?.split(',').map((s) => s.trim()).filter(Boolean);
 const SHOTS = !args.includes('--no-shots');
+const DUMP = opt('--dump');
 const PORT = 4790, CDP = 9355;
 const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome'].find((p) => fs.existsSync(p));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 // hard rules fail the run; the rest are scored
-const HARD = ['behind', 'shared', 'leavesGroup', 'headBent', 'labelClash', 'sharp'];
-const SHOW = ['sharp', 'slanted', 'shared', 'crowded', 'behind', 'trespass', 'ringHug', 'leavesGroup', 'headBent', 'portCrowd', 'crayonCrowd', 'labelClash', 'crossings'];
-const ORDER = ['behind a card', 'lines on top of each other', 'leaves its own group', 'sharp corner', 'head off its line', 'through a group', 'almost straight', 'lines crowding', 'ports crowded', 'crayon head crowded', 'hugging a group', 'label over a card', 'labels overlap'];
+const HARD = ['behind', 'shared', 'leavesGroup', 'headBent', 'labelClash', 'sharp', 'jog'];
+const SHOW = ['sharp', 'slanted', 'jog', 'shared', 'crowded', 'behind', 'trespass', 'ringHug', 'leavesGroup', 'headBent', 'portCrowd', 'crayonCrowd', 'labelClash', 'crossings'];
+const ORDER = ['behind a card', 'lines on top of each other', 'leaves its own group', 'sharp corner', 'head off its line', 'through a group', 'needless jog', 'almost straight', 'lines crowding', 'ports crowded', 'crayon head crowded', 'hugging a group', 'label over a card', 'labels overlap'];
 
 // ---------- the sandbox data ----------
 const DATA = path.join(OUT, 'data');
@@ -96,7 +98,14 @@ try {
     fs.writeFileSync(path.join(DATA, 'analysis.json'), JSON.stringify({ ...c.analysis, title }));
     let ok = false;
     for (let i = 0; i < 120 && !ok; i++) { await wait(200); ok = await ev(`document.querySelector('#flow-title')?.textContent === ${JSON.stringify(title)}`); }
-    if (!ok) { console.log(`${c.name}: the page did not pick up the analysis`); failed++; continue; }
+    // the page sometimes misses the live update (seen 2026-12-09): reload it once and look again
+    if (!ok) {
+      await send('Page.reload');
+      await wait(2500);
+      await ev(`document.querySelector('.tab[data-view=flow]')?.click()`);
+      for (let i = 0; i < 60 && !ok; i++) { await wait(200); ok = await ev(`document.querySelector('#flow-title')?.textContent === ${JSON.stringify(title)}`); }
+    }
+    if (!ok) { console.log(`${c.name}: the page did not pick up the analysis${errors.length ? ` (page errors: ${errors.slice(-3).join(' / ')})` : ''}`); failed++; continue; }
     await wait(900);
     for (const dir of ['lr', 'tb']) {
       const now = await ev(`localStorage.getItem('loom.flow.dir') || 'lr'`);
@@ -104,6 +113,22 @@ try {
       const errsBefore = errors.length;
       const r = await ev(probe);
       r.metrics.pageErrors = errors.length - errsBefore;
+      if (DUMP) console.log(`dump ${dir}:`, await ev(`(() => {
+        const plans = window.__loomRoutes; if (!plans) return 'no plans';
+        const all = [...plans].map(([e, r]) => ({ k: e.from + '>' + e.to, r })).filter((x) => x.r && x.r.legs);
+        const me = all.find((x) => x.k === ${JSON.stringify(DUMP)}); if (!me) return 'no such link';
+        const leg = (r, l) => ({ c: +l.c.toFixed(1), a0: Math.round(Math.min(l.p0 * r.dir, l.p1 * r.dir)), a1: Math.round(Math.max(l.p0 * r.dir, l.p1 * r.dir)) });
+        const mine = me.r.legs.map((l) => leg(me.r, l));
+        const lo = Math.min(...mine.map((l) => l.a0)), hi = Math.max(...mine.map((l) => l.a1)), cs = mine.map((l) => l.c);
+        const near = all.filter((x) => x !== me).flatMap((x) => x.r.legs.map((l) => ({ k: x.k, ...leg(x.r, l) }))).filter((l) => l.a1 > lo && l.a0 < hi && cs.some((c) => Math.abs(l.c - c) < 30));
+        // cards and group borders within 40px of its lanes, across the flow (c) and along it (a)
+        const V = me.r.V, fr = (x, y, w, h) => (V ? { a0: y, a1: y + h, c0: x, c1: x + w } : { a0: x, a1: x + w, c0: y, c1: y + h });
+        const byC = (b) => b.a1 > lo && b.a0 < hi && cs.some((c) => c > b.c0 - 40 && c < b.c1 + 40);
+        const cards = [...document.querySelectorAll('.fnode:not(.is-sub)')].map((n) => ({ id: n.dataset.id, ...fr(n.offsetLeft, n.offsetTop, n.offsetWidth, n.offsetHeight) })).filter(byC);
+        const rings = [...document.querySelectorAll('g.ring')].map((g) => { const b = g.querySelector('.ring-line').getBBox(); return { id: g.dataset.group, ...fr(b.x, b.y, b.width, b.height) }; }).filter((b) => b.a1 > lo && b.a0 < hi && cs.some((c) => Math.abs(c - b.c0) < 40 || Math.abs(c - b.c1) < 40));
+        const side = all.filter((x) => x !== me && [x.r.sp, x.r.ep].some((q) => q && [me.r.sp, me.r.ep].some((m) => m && m.id === q.id && m.side === q.side))).map((x) => ({ k: x.k, S: x.r.S.c, E: x.r.E.c, sp: x.r.sp.id + x.r.sp.side, ep: x.r.ep.id + x.r.ep.side }));
+        return JSON.stringify({ S: me.r.S, E: me.r.E, sp: me.r.sp, ep: me.r.ep, dir: me.r.dir, legs: mine, cards, rings, sharingSides: side, turns: (me.r.turns || []).map((t) => ({ i: t.i, A: t.A, B: t.B, q: Math.round(t.q) })), near }, null, 1);
+      })()`));
       const tag = `${c.name.replace(/[^\w-]+/g, '_')}-${dir}`;
       const res = { name: c.name, why: c.why, dir, ...r, shots: [] };
       if (SHOTS) {

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guild Revision Report</title>
+<meta name="claude:search" content="A dark, ornate report on a Path of Exile 2 build workshop: AI personas built characters, critiqued each other, then revised. Each build is shown as an item tooltip with a step-through of chart screenshots and close-ups of every flaw the critics found, marked fixed, partly fixed or still there. Resembles an in-game item tooltip and a patch-notes ledger.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<style>
+/* VOICE work report with an in-game world: sober ledger, ornate trim
+   IDEA every build is a unique item tooltip; critics' bugs are corrupted mods, fixes are crafted mods
+   PICTURE the score dumbbells (round 1 to round 2) per build, then a step-through of Flow screenshots per build
+   COLOUR obsidian ground, bronze trim, unique orange titles, corrupted red bugs, crafted blue fixes, gem teal for new
+   TYPE Cinzel for item names and headings, Alegreya Sans for text
+   LAYOUT first screen: title + four figures left of the dumbbell chart; stacks on a phone (title, chart, figures) */
+:root{color-scheme:dark;--bg:#0c0a08;--panel:#14110d;--edge:#4a3b28;--trim:#8a6d43;--gold:#c8aa6e;--ink:#d9cfbd;--dim:#9a8d78;--unique:#d2782f;--rare:#f2e46a;--bad:#e0473a;--fix:#8fc3ff;--new:#2fb7a9;--part:#e0a43a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#2a1d11 0,transparent 60%),var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold);line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,50px)}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:14px}
+h3{font-size:20px}
+p{margin:.4em 0}
+img{max-width:100%;display:block}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:start}
+.lede{color:var(--dim);margin-top:12px;max-width:52ch}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.fig{background:var(--panel);border:1px solid var(--edge);padding:12px 14px}
+.fig b{display:block;font:700 clamp(28px,3vw,38px)/1 Cinzel,serif;color:var(--rare);white-space:nowrap}
+.fig span{font-size:14px;color:var(--dim)}
+.fig b small{font-size:.5em;color:var(--dim)}
+.tip{background:linear-gradient(#0d0b09,#080706);border:1px solid var(--trim);box-shadow:0 0 0 1px #000,inset 0 0 0 1px #2b2116}
+.tiphead{position:relative;text-align:center;padding:10px 46px;background:linear-gradient(90deg,transparent,#3a2410 18%,#4a2e12 50%,#3a2410 82%,transparent);border-bottom:1px solid var(--trim)}
+.tiphead::before,.tiphead::after{content:"";position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;border:1px solid var(--trim);transform:rotate(45deg);background:#1b130b}
+.tiphead::before{left:10px}.tiphead::after{right:10px}
+.tiphead h3{color:var(--unique);font-size:clamp(18px,2vw,22px)}
+.tiphead .sub{font-size:14px;color:var(--dim)}
+.sep{height:1px;margin:10px 18px;background:linear-gradient(90deg,transparent,var(--trim),transparent)}
+.chart{padding:14px 18px 18px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #1f1912;font-size:15px}
+.row:last-child{border:0}
+.row a{color:var(--ink);text-decoration:none}
+.row a:hover{color:var(--unique)}
+.row .who{color:var(--dim);font-size:13px;display:block;line-height:1.2}
+.track{position:relative;height:22px}
+.track .axis{position:absolute;left:0;right:0;top:10px;height:2px;background:#251d14}
+.track .bar{position:absolute;top:8px;height:6px;border-radius:3px}
+.track .dot{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid #000}
+.d1{background:var(--dim)}.d2{background:var(--rare)}
+.delta{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:#9be07a}.down{color:var(--bad)}
+.ticks{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:10px;font-size:13px;color:var(--dim)}
+.ticks div:nth-child(2){display:flex;justify-content:space-between}
+.legend{font-size:13px;color:var(--dim);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 10px;vertical-align:-1px}
+.lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.les{padding:10px 0;border-top:1px solid #2a2117}
+.les b{font-family:Cinzel,serif;color:var(--gold);margin-right:6px}
+.les .w{float:right;font-size:13px;color:var(--dim);white-space:nowrap}
+.les em{display:block;font-size:14px;color:var(--dim);font-style:normal;margin-top:3px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:26px}
+ul.plain{margin:0;padding-left:1.1em}
+ul.plain li{margin:4px 0}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-block:1px solid #241c13;background:#0a0807}
+nav.scroll a{flex:none;color:var(--gold);text-decoration:none;font-size:14px;padding:6px 10px;border:1px solid #2c2318}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--trim);outline:none}
+.build{margin-top:clamp(36px,5vw,64px)}
+.bhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-bottom:12px}
+.bhead .per{color:var(--dim);font-size:15px}
+.score{font:700 clamp(26px,3vw,34px)/1 Cinzel,serif;color:var(--rare);white-space:nowrap;text-align:right}
+.score small{font-size:.5em;color:var(--dim)}
+.mods{padding:0 18px 14px;font-size:15px}
+.mods p{margin:6px 0}
+.mods .mod{color:#8888ff}
+.mods .flav{color:#b0763c;font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 18px 0}
+.chip{font-size:13px;padding:2px 8px;border:1px solid #2f261b;white-space:nowrap}
+.chip.fixed{color:var(--fix);border-color:#2b4561}.chip.partly{color:var(--part);border-color:#5a4220}.chip.still{color:var(--bad);border-color:#5a221d}.chip.new{color:var(--new);border-color:#1d4a45}
+.steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:16px 18px 8px;scrollbar-color:var(--trim) transparent}
+.step{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:18px;align-items:start}
+.step.one{grid-template-columns:minmax(0,1fr)}
+.shots{display:grid;gap:10px}
+.shots.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.shot{position:relative;background:#000;border:1px solid #2c2318;cursor:zoom-in;padding:0}
+.shot img{width:100%;height:auto;max-height:620px;object-fit:contain}
+.shot figcaption{position:absolute;left:8px;top:6px;font-size:12px;padding:1px 7px;background:rgba(0,0,0,.75);border:1px solid #3a2e20;color:var(--gold)}
+.shot.missing{min-height:180px;display:grid;place-items:center;color:var(--dim);font-size:14px;cursor:default}
+.note{font-size:16px}
+.note .lbl{font:700 13px/1 Cinzel,serif;color:var(--dim);margin-bottom:6px}
+.note h4{margin:0 0 6px;font:700 20px/1.2 Cinzel,serif;color:var(--bad)}
+.note.ok h4{color:var(--fix)}.note.pt h4{color:var(--part)}.note.nw h4{color:var(--new)}
+.note .by{color:var(--dim);font-size:14px;margin-top:8px}
+.note .fixline{margin-top:10px;padding-top:10px;border-top:1px solid #2a2117;color:var(--fix)}
+.note.st .fixline{color:var(--bad)}.note.pt .fixline{color:var(--part)}
+.badge{display:inline-block;font-size:12px;padding:1px 7px;margin-right:6px;border:1px solid currentColor;white-space:nowrap}
+.ctl{display:flex;align-items:center;gap:10px;padding:4px 18px 16px}
+.ctl button{min-width:44px;min-height:44px;background:#1a140e;color:var(--gold);border:1px solid var(--trim);font:700 18px Cinzel,serif;cursor:pointer}
+.ctl button:hover{background:#2a1f13}.ctl button:focus-visible{outline:2px solid var(--rare);outline-offset:2px}
+.ctl .pos{color:var(--dim);font-size:14px;flex:1}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dots button{min-width:14px;min-height:14px;width:14px;height:14px;padding:0;border-radius:50%;border:1px solid var(--trim);background:transparent}
+.dots button.on{background:var(--gold)}
+.dots button.b{border-color:var(--bad)}.dots button.b.on{background:var(--bad)}
+dialog{max-width:96vw;max-height:94vh;padding:0;background:#000;border:1px solid var(--trim)}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{max-width:96vw;max-height:94vh;width:auto}
+footer{color:var(--dim);font-size:14px}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr)}.lessons,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row,.ticks{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.2em}.shots.pair{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.bhead{grid-template-columns:minmax(0,1fr)}.score{text-align:left}}
+@media(prefers-reduced-motion:no-preference){.steps{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div>
+    <h1 id="headline">The Guild's revision round</h1>
+    <p class="lede" id="lede">Eight personas built Path of Exile 2 characters for 1.0, tore into each other's work, and rebuilt from the feedback.</p>
+    <div class="figs" id="figs"></div>
+  </div>
+  <div class="tip" id="board">
+    <div class="tiphead"><h3>Standing before and after</h3><div class="sub">Mean critic score out of 10</div></div>
+    <div class="chart" id="dumbbells"></div>
+  </div>
+</div></header>
+<nav class="scroll" id="nav"><a href="#lessons">Lessons</a></nav>
+<main class="band"><div class="wrap">
+  <section id="lessons"></section>
+  <section id="builds"></section>
+</div></main>
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+<dialog id="zoom"><img alt=""></dialog>
+<script>
+{
+const D = /*DATA*/null;
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const $ = (s) => document.querySelector(s);
+const num = (x) => (typeof x === 'number' ? x.toFixed(1) : '–');
+const mean = (xs) => { const v = xs.filter((x) => typeof x === 'number'); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+const B = D.builds;
+const m1 = mean(B.map((b) => b.before.score)), m2 = mean(B.map((b) => b.after.score));
+const all = B.flatMap((b) => b.bugs);
+const count = (s) => all.filter((x) => x.status === s).length;
+const fresh = B.reduce((n, b) => n + b.newBugs.length, 0);
+const wrong = all.filter((x) => x.factcheck).length;
+const dir = m2 > m1 ? 'lifted' : m2 < m1 ? 'dropped' : 'held';
+$('#headline').textContent = `Feedback ${dir} the Guild from ${num(m1)} to ${num(m2)}`;
+$('#lede').textContent = `Eight personas built Path of Exile 2 characters for 1.0, critiqued each other's work, and rebuilt from the feedback. The critics found ${all.length} main bugs in round ${D.from}; round ${D.to} fixed ${count('fixed')} outright and ${count('partly')} in part.`;
+$('#figs').innerHTML = [
+  [`${num(m1)} <small>to</small> ${num(m2)}`, 'mean score, round ' + D.from + ' to ' + D.to],
+  [`${count('fixed')}<small>/${all.length}</small>`, `bugs fixed (${count('partly')} partly)`],
+  [`${wrong}`, 'fact-checks that proved a claim wrong'],
+  [`${fresh}`, 'new bugs the critics found in the revisions'],
+].map(([b, s]) => `<div class="fig"><b>${b}</b><span>${esc(s)}</span></div>`).join('');
+
+// dumbbells: 0-10 scaled to the scores' range
+const lo = Math.max(0, Math.floor(Math.min(...B.flatMap((b) => [b.before.score, b.after.score]).filter((x) => x != null)) - 1));
+const hi = Math.min(10, Math.ceil(Math.max(...B.flatMap((b) => [b.before.score, b.after.score]).filter((x) => x != null)) + 0.5));
+const at = (v) => `${((v - lo) / (hi - lo)) * 100}%`;
+$('#dumbbells').innerHTML = `<div class="ticks"><div></div><div>${Array.from({ length: hi - lo + 1 }, (_, i) => `<span>${lo + i}</span>`).join('')}</div><div style="text-align:right">change</div></div>` +
+  B.map((b) => {
+    const a = b.before.score, z = b.after.score, d = z != null && a != null ? z - a : null;
+    const l = Math.min(a ?? z, z ?? a), r = Math.max(a ?? z, z ?? a);
+    return `<div class="row"><a href="#b-${esc(b.id)}">${esc(b.after.title.split(':')[0])}<span class="who">${esc(b.persona)}</span></a>
+      <div class="track"><div class="axis"></div><div class="bar" style="left:${at(l)};width:calc(${at(r)} - ${at(l)});background:${d >= 0 ? '#5d7f3c' : '#7a2c24'}"></div>
+      ${a != null ? `<div class="dot d1" style="left:${at(a)}" title="Round ${D.from}: ${num(a)}"></div>` : ''}${z != null ? `<div class="dot d2" style="left:${at(z)}" title="Round ${D.to}: ${num(z)}"></div>` : ''}</div>
+      <div class="delta ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${d == null ? '–' : `${d > 0 ? '+' : ''}${d.toFixed(1)}`}</div></div>`;
+  }).join('') + `<div class="legend"><i class="d1"></i>round ${D.from}<i class="d2"></i>round ${D.to}</div>`;
+
+// lessons
+const L = [...(D.lessons || [])].sort((a, b) => (b.weight || 1) - (a.weight || 1));
+const learned = D.learnedB || {};
+$('#lessons').innerHTML = `<h2>What the feedback taught</h2>
+  <p class="lede" style="max-width:70ch">${esc(learned.summary || '')}</p>
+  <div class="lessons" style="margin-top:16px">${L.map((l) => `<div class="les"><span class="w">weight ${l.weight || 1}${l.scope && l.scope !== 'all' ? ` · ${esc(l.scope)}` : ''}</span><b>${esc(l.id)}</b>${esc(l.text)}${l.why ? `<em>${esc(l.why)}</em>` : ''}</div>`).join('')}</div>
+  <div class="cols">
+    <div><h3>Worth trying in your own build</h3><ul class="plain">${(learned.playerTakeaways || D.learnedA?.playerTakeaways || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
+    <div><h3>What still confuses newcomers</h3><ul class="plain">${(D.confusions || []).slice(0, 8).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
+  </div>`;
+
+// builds
+const shot = (src, cap) => (src ? `<figure class="shot" tabindex="0" data-src="${esc(src)}"><img loading="lazy" src="${esc(src)}" alt="${esc(cap)}"><figcaption>${esc(cap)}</figcaption></figure>` : `<figure class="shot missing">No picture: the note had no card to point at</figure>`);
+const ST = { fixed: ['ok', 'Fixed'], partly: ['pt', 'Partly fixed'], still: ['st', 'Still there'] };
+$('#nav').innerHTML += B.map((b) => `<a href="#b-${esc(b.id)}">${esc(b.persona.replace(/^The /, ''))}</a>`).join('');
+$('#builds').innerHTML = B.map((b) => {
+  const steps = [];
+  steps.push({ kind: 'chart', html: `<div class="step one">${shot(b.before.shot, `Round ${D.from}: ${b.before.title}`)}</div>` });
+  b.bugs.forEach((x, i) => {
+    const [cls, word] = ST[x.status] || ST.still;
+    steps.push({ kind: 'bug', html: `<div class="step"><div class="shots ${x.fixShot ? 'pair' : ''}">${shot(x.shot, `Round ${D.from}`)}${x.fixShot ? shot(x.fixShot, `Round ${D.to}`) : ''}</div>
+      <div class="note ${cls}"><div class="lbl">Bug ${i + 1} of ${b.bugs.length}</div><h4>${esc(x.title)}</h4>
+      <div><span class="badge" style="color:${x.severity === 'high' ? 'var(--bad)' : x.severity === 'medium' ? 'var(--part)' : 'var(--dim)'}">${esc(x.severity)}</span>${x.factcheck ? '<span class="badge" style="color:var(--rare)">fact-check: wrong</span>' : ''}</div>
+      <p>${esc(x.detail)}</p><div class="by">Raised by ${esc((x.critics || []).join(', '))}</div>
+      <div class="fixline"><b>${word}.</b> ${esc(x.fix)}</div></div></div>` });
+  });
+  b.newBugs.forEach((x, i) => steps.push({ kind: 'bug', html: `<div class="step"><div class="shots">${shot(x.shot, `Round ${D.to}`)}</div>
+    <div class="note nw"><div class="lbl">New in round ${D.to}, ${i + 1} of ${b.newBugs.length}</div><h4>${esc(x.title)}</h4><p>${esc(x.detail)}</p><div class="by">Raised by ${esc((x.critics || []).join(', '))}</div></div></div>` }));
+  steps.push({ kind: 'chart', html: `<div class="step one">${shot(b.after.shot, `Round ${D.to}: ${b.after.title}`)}</div>` });
+  const chips = b.bugs.map((x) => `<span class="chip ${esc(x.status)}">${esc(x.title)}</span>`).join('') + b.newBugs.map((x) => `<span class="chip new">${esc(x.title)}</span>`).join('');
+  const a = b.after;
+  return `<article class="build" id="b-${esc(b.id)}">
+    <div class="bhead"><div><h2>${esc(a.title)}</h2><div class="per">${esc(b.persona)} · ${b.kind === 'noob' ? 'newcomer' : 'inspired by ' + esc(b.inspiredBy.split(' (')[0])}${a.title !== b.before.title ? ` · was “${esc(b.before.title)}”` : ''}</div></div>
+    <div class="score">${num(b.before.score)} <small>to</small> ${num(a.score)}</div></div>
+    <div class="tip">
+      <div class="tiphead"><h3>${esc(a.title.split(':')[0])}</h3><div class="sub">${esc(a.cls)}</div></div>
+      <div class="mods"><p>${esc(a.pitch)}</p>
+        ${a.skills.slice(0, 6).map((s) => `<p class="mod">${esc(s.name)}${s.supports.length ? ` <span style="color:var(--dim)">with ${esc(s.supports.join(', '))}</span>` : ''}</p>`).join('')}
+        ${a.inCharacter ? `<div class="sep" style="margin-inline:0"></div><p class="flav">${esc(a.inCharacter)}</p>` : ''}</div>
+      <div class="sep"></div>
+      <div class="chips">${chips}</div>
+      <div class="steps" data-build="${esc(b.id)}">${steps.map((s) => s.html).join('')}</div>
+      <div class="ctl"><button type="button" class="prev" aria-label="Previous step">‹</button><button type="button" class="next" aria-label="Next step">›</button>
+        <span class="pos"></span><span class="dots">${steps.map((s, i) => `<button type="button" class="${s.kind === 'bug' ? 'b' : ''}" aria-label="Step ${i + 1}" data-i="${i}"></button>`).join('')}</span></div>
+    </div></article>`;
+}).join('');
+$('#foot').textContent = `Generated ${D.generated} by tools/guild-report.mjs. Personas inspired by streamers are archetypes drawn from public reputation, not the people themselves. Charts are Loom's Flow view; scores are the other personas' critiques, not play-testing.`;
+
+// step-through controls
+for (const art of document.querySelectorAll('.build')) {
+  const rail = art.querySelector('.steps'), steps = [...rail.children], dots = [...art.querySelectorAll('.dots button')], pos = art.querySelector('.pos');
+  const cur = () => Math.round(rail.scrollLeft / Math.max(1, rail.clientWidth));
+  const go = (i) => { const k = Math.max(0, Math.min(steps.length - 1, i)); rail.scrollTo({ left: steps[k].offsetLeft - rail.offsetLeft - 18 }); };
+  const mark = () => { const i = cur(); dots.forEach((d, k) => d.classList.toggle('on', k === i)); pos.textContent = `Step ${i + 1} of ${steps.length}${i === 0 ? ': the first build' : i === steps.length - 1 ? ': the revision' : ''}`; };
+  art.querySelector('.prev').onclick = () => go(cur() - 1);
+  art.querySelector('.next').onclick = () => go(cur() + 1);
+  dots.forEach((d) => { d.onclick = () => go(Number(d.dataset.i)); });
+  rail.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+  rail.tabIndex = 0;
+  rail.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); } });
+  mark();
+}
+const zoom = $('#zoom');
+document.addEventListener('click', (e) => { const f = e.target.closest('.shot[data-src]'); if (f) { zoom.querySelector('img').src = f.dataset.src; zoom.showModal(); } else if (e.target === zoom || e.target.closest('#zoom')) zoom.close(); });
+document.addEventListener('keydown', (e) => { const f = e.target.closest?.('.shot[data-src]'); if (f && e.key === 'Enter') { zoom.querySelector('img').src = f.dataset.src; zoom.showModal(); } });
+}
+</script>
+</body>
+</html>
