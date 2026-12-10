@@ -1,0 +1,401 @@
+{
+ "summary": "Every persona rebuilt the core correctly: Hollow Form with Whirling Assault socketed, Killing Palm with the guide's exact four supports, Way of the Stonefist with a runeforged Lochtonial Caress looking for an 8% roll, Well of Power on the amulet, and Evasion/Energy Shield first. All eight also found the two released 1.0 changes that matter most: Hollow Form can no longer gain Power Charges while channelling (line 769), and Blindside can no longer be obtained (line 1149). That makes 'fill, then spend' the right 1.0 rhythm. Several builds found something the guide lacks: the reworked Powertread's Power Leylines as a boss charge source (lines 291–295), Stone Runes for Stun Threshold while channelling, and a Body Rune for leech. Every build missed the guide's whole boss kit: Rend's +50% Lightning buff, Hollow Focus (whose Ghost Bells the guide uses to pre-stack charges, which is exactly the answer to line 769), Pounce with Predator's Mark, Charge Regulation, and the split across two weapon sets. Most also put the Runic Meridians or Way of the Mountain node where the guide has Hollow Focus Technique.",
+ "results": [
+  {
+   "build": "003-alchemist",
+   "alignment": 6,
+   "potential": "promising",
+   "why": "The bank-and-burst engine is a sound response to line 769. Powertread's Power Leylines are a released 1.0 way to refill charges on a boss with no adds. Its damage still depends on Hollow Form copies carrying Heavy Swing and Brutality I, which line 1118 suggests they do.",
+   "matched": [
+    "Hollow Form with Whirling Assault, Heavy Swing, Heightened Charges, Magnified Area II",
+    "Killing Palm with Rapid Attacks II, Charge Profusion II, Rage III, Ancestral Call II",
+    "Hollow Form Technique first, Way of the Stonefist second",
+    "Lochtonial Caress Stone-Fist, runeforged, 8%+ Power Charge roll",
+    "Well of Power amulet",
+    "Ghost Dance",
+    "Evasion/ES hybrid with Life secondary",
+    "Area of Effect and crit keywords"
+   ],
+   "diverged": [
+    {
+     "what": "Blindside socket",
+     "guide": "Blindside",
+     "build": "Brutality I",
+     "verdict": "1.0-justified",
+     "note": "Blindside is gone (line 1149). Brutality I's 50% less Elemental is free only because the build drops Rend, whose payoff is extra Lightning damage."
+    },
+    {
+     "what": "Third ascendancy pick",
+     "guide": "Hollow Focus Technique (third), Runic Meridians (fourth)",
+     "build": "Runic Meridians third, unnamed defensive fourth",
+     "verdict": "worse",
+     "note": "Gives up Hollow Focus, the guide's pre-boss charge stacker."
+    },
+    {
+     "what": "Boss charge source",
+     "guide": "Killing Palm on Hollow Focus's Ghost Bells",
+     "build": "Powertread leylines",
+     "verdict": "fine",
+     "note": "A released 1.0 rework, but only on copies that drop after launch."
+    }
+   ],
+   "missed": [
+    "Rend (Power Charge for a 50% more Lightning buff)",
+    "Hollow Focus",
+    "Pounce with Mark for Death II and Predator's Mark",
+    "Wind Dancer",
+    "Charge Regulation",
+    "Two weapon sets (quarterstaff skills on set 2)"
+   ],
+   "beyond": [
+    "Powertread Power Leylines as a boss refill between Hollow Form channels",
+    "Timing 20 s of boss cycles with and without Powertread before committing to it"
+   ]
+  },
+  {
+   "build": "003-bosser",
+   "alignment": 6,
+   "potential": "promising",
+   "why": "This has the most careful boss model of the eight (about 24k at mid gear), and it carries both Wind Dancer and Ghost Dance as the guide does. Way of the Mountain and Martial Master cost it Hollow Focus and Runic Meridians, both stronger picks.",
+   "matched": [
+    "Hollow Form socket set (except Blindside)",
+    "Killing Palm socket set",
+    "Hollow Form Technique, then Way of the Stonefist",
+    "Lochtonial Caress 8%+ roll",
+    "Well of Power",
+    "Wind Dancer and Ghost Dance",
+    "Evasion/ES hybrid",
+    "Crit-focused quarterstaff"
+   ],
+   "diverged": [
+    {
+     "what": "Blindside socket",
+     "guide": "Blindside",
+     "build": "Brutality I",
+     "verdict": "1.0-justified",
+     "note": "Line 1157 confirms the new Brutality I wording."
+    },
+    {
+     "what": "Ascendancy picks 3 and 4",
+     "guide": "Hollow Focus Technique, Runic Meridians",
+     "build": "Way of the Mountain, Martial Master",
+     "verdict": "worse",
+     "note": "The build makes little Immobilise or Combo, so both nodes pay out weakly."
+    },
+    {
+     "what": "Weapon base",
+     "guide": "Phys+ele DPS then crit, avoid Dreaming",
+     "build": "Gothic / Runemastered Gothic for 13% base crit",
+     "verdict": "fine",
+     "note": "1.0 quarterstaff base changes (lines 1409–1417)."
+    }
+   ],
+   "missed": [
+    "Rend",
+    "Hollow Focus and its Ghost Bells",
+    "Pounce and Predator's Mark",
+    "Charge Regulation",
+    "Runic Meridians",
+    "Weapon-set split"
+   ],
+   "beyond": [
+    "Day-one test: does the Lochtonial ally roll ever raise your own charge count?"
+   ]
+  },
+  {
+   "build": "003-diablo",
+   "alignment": 5,
+   "potential": "promising",
+   "why": "The engine and rhythm are correct, and a Body Rune for leech is a real 1.0 recovery upgrade (line 1371). Supercritical in place of Blindside fits the guide's crit leaning. The third and fourth ascendancy picks are guesses.",
+   "matched": [
+    "Hollow Form and Killing Palm socket sets",
+    "Hollow Form Technique, then Way of the Stonefist",
+    "Lochtonial Caress roll",
+    "Well of Power",
+    "Wind Dancer",
+    "Evasion/ES hybrid"
+   ],
+   "diverged": [
+    {
+     "what": "Blindside socket",
+     "guide": "Blindside",
+     "build": "Supercritical",
+     "verdict": "1.0-justified",
+     "note": "It keeps the crit identity and does not halve Lightning, so it would also work with Rend. 75% per line 1313."
+    },
+    {
+     "what": "Ascendancy picks 3 and 4",
+     "guide": "Hollow Focus Technique, Runic Meridians",
+     "build": "Martial Master, Way of the Mountain",
+     "verdict": "worse",
+     "note": "Taken from a wiki snippet without reading the nodes."
+    },
+    {
+     "what": "Recovery",
+     "guide": "Ghost Dance, Life Leech III on Hollow Focus",
+     "build": "Body Rune leech on the quarterstaff",
+     "verdict": "fine",
+     "note": "Whether hits from the images leech is untested."
+    }
+   ],
+   "missed": [
+    "Rend",
+    "Hollow Focus",
+    "Pounce",
+    "Ghost Dance",
+    "Charge Regulation",
+    "Runic Meridians",
+    "Weapon-set split"
+   ],
+   "beyond": [
+    "Body Rune (5–8% Physical leeched as Life in 1.0) as recovery while channelling, once image leech is confirmed"
+   ]
+  },
+  {
+   "build": "003-farmer",
+   "alignment": 5,
+   "potential": "promising",
+   "why": "The core is right, and a pulse build for mapping is a fair reading of 1.0. Herald of Ice conflicts with Brutality I, which the build admits, and Way of the Mountain adds little.",
+   "matched": [
+    "Hollow Form and Killing Palm socket sets",
+    "Hollow Form Technique, then Way of the Stonefist",
+    "Lochtonial Caress roll",
+    "Well of Power",
+    "Wind Dancer",
+    "Evasion/ES hybrid"
+   ],
+   "diverged": [
+    {
+     "what": "Blindside socket",
+     "guide": "Blindside",
+     "build": "Brutality I",
+     "verdict": "1.0-justified",
+     "note": "Line 1149."
+    },
+    {
+     "what": "Extra skills",
+     "guide": "Rend, Pounce, Hollow Focus, Refutation",
+     "build": "Blink, Herald of Ice",
+     "verdict": "worse",
+     "note": "Herald of Ice needs Freeze, and Brutality I halves Elemental damage."
+    },
+    {
+     "what": "Ascendancy pick 3",
+     "guide": "Hollow Focus Technique",
+     "build": "Way of the Mountain",
+     "verdict": "worse",
+     "note": ""
+    }
+   ],
+   "missed": [
+    "Rend",
+    "Hollow Focus",
+    "Pounce",
+    "Ghost Dance",
+    "Charge Regulation",
+    "Runic Meridians",
+    "Weapon-set split"
+   ],
+   "beyond": [
+    "Stun Threshold as a keyword so the Hollow Form channel holds"
+   ]
+  },
+  {
+   "build": "003-fresh",
+   "alignment": 5,
+   "potential": "promising",
+   "why": "The loop is right and the DPS is honest (about 14k). Writing the supports onto Whirling Assault with Hollow Form left empty misreads the guide's socket layout, and line 1118 places them in Hollow Form's sockets.",
+   "matched": [
+    "Same support gems on the Hollow Form package",
+    "Killing Palm socket set",
+    "Hollow Form Technique, then Way of the Stonefist",
+    "Runic Meridians",
+    "Lochtonial Caress roll",
+    "Well of Power",
+    "Wind Dancer",
+    "Evasion/ES hybrid"
+   ],
+   "diverged": [
+    {
+     "what": "Socket layout",
+     "guide": "Supports socketed into Hollow Form alongside Whirling Assault",
+     "build": "Hollow Form empty, supports on Whirling Assault",
+     "verdict": "worse",
+     "note": "Line 1118 describes supports socketed into Hollow Form still supporting the skill socketed there."
+    },
+    {
+     "what": "Blindside socket",
+     "guide": "Blindside",
+     "build": "Brutality I",
+     "verdict": "1.0-justified",
+     "note": ""
+    },
+    {
+     "what": "Ascendancy pick 3",
+     "guide": "Hollow Focus Technique",
+     "build": "Runic Meridians (third), unknown fourth",
+     "verdict": "fine",
+     "note": "The guide takes both, in the other order."
+    }
+   ],
+   "missed": [
+    "Rend",
+    "Hollow Focus",
+    "Pounce",
+    "Ghost Dance",
+    "Charge Regulation",
+    "Weapon-set split"
+   ],
+   "beyond": []
+  },
+  {
+   "build": "003-guide-writer",
+   "alignment": 7,
+   "potential": "strong",
+   "why": "This is the most complete build. It carries both Ghost Dance and Wind Dancer as the guide does, takes Runic Meridians, uses Powertread as a staged 1.0 boss refill and Stone Runes for Stun Threshold while channelling, and runs day-one tests that include whether Heightened Charges still works on Hollow Form. Its one slip: it flags Lochtonial Caress as required while saying the build works without it.",
+   "matched": [
+    "Hollow Form and Killing Palm socket sets",
+    "Hollow Form Technique, then Way of the Stonefist, then Runic Meridians",
+    "Lochtonial Caress 8–10% roll",
+    "Well of Power",
+    "Ghost Dance and Wind Dancer",
+    "Evasion/ES hybrid",
+    "Area and crit keywords"
+   ],
+   "diverged": [
+    {
+     "what": "Blindside socket",
+     "guide": "Blindside",
+     "build": "Brutality I",
+     "verdict": "1.0-justified",
+     "note": "Would cut Rend's Lightning buff by half if Rend were added back."
+    },
+    {
+     "what": "Boss charges",
+     "guide": "Hollow Focus Ghost Bells, then Killing Palm",
+     "build": "Killing Palm plus later Powertread",
+     "verdict": "fine",
+     "note": ""
+    },
+    {
+     "what": "Rune choices",
+     "guide": "Greater Robust and Glacial early",
+     "build": "Mind Rune in the weapon, Stone Runes in armour",
+     "verdict": "better",
+     "note": "1.0 Stone Runes add 140 Stun and Ailment Threshold each (line 1377), which protects the channel."
+    }
+   ],
+   "missed": [
+    "Rend",
+    "Hollow Focus",
+    "Pounce",
+    "Charge Regulation",
+    "Weapon-set split"
+   ],
+   "beyond": [
+    "Stone Runes for Stun Threshold so the channel is not interrupted",
+    "Powertread leylines on bosses with no adds",
+    "Culling Strike threshold as a charge-rate keyword"
+   ]
+  },
+  {
+   "build": "003-returner",
+   "alignment": 7,
+   "potential": "promising",
+   "why": "It read the real 0.5 tree and reproduced the guide's ascendancy small nodes exactly (Additional Power Charge chance, Evasion and Energy Shield, Attributes), plus Martial Artistry and Dizzying Sweep from the guide's own tree path. Supercritical keeps the crit identity. Way of the Mountain in place of Hollow Focus is the main loss.",
+   "matched": [
+    "Hollow Form and Killing Palm socket sets",
+    "Ascendancy: Hollow Form Technique via Additional Power Charge chance, Way of the Stonefist via Evasion and Energy Shield, Runic Meridians via Attributes",
+    "Lochtonial Caress roll",
+    "Well of Power",
+    "Wind Dancer",
+    "Martial Artistry and Dizzying Sweep keywords",
+    "Evasion/ES hybrid"
+   ],
+   "diverged": [
+    {
+     "what": "Blindside socket",
+     "guide": "Blindside",
+     "build": "Supercritical",
+     "verdict": "1.0-justified",
+     "note": "Fits Well of Power's crit bonus and does not hurt Lightning."
+    },
+    {
+     "what": "Fourth ascendancy pick",
+     "guide": "Hollow Focus Technique",
+     "build": "Way of the Mountain (provisional)",
+     "verdict": "worse",
+     "note": ""
+    }
+   ],
+   "missed": [
+    "Rend",
+    "Hollow Focus",
+    "Pounce",
+    "Ghost Dance",
+    "Charge Regulation",
+    "Weapon-set split"
+   ],
+   "beyond": [
+    "Named max-Power-Charge notables (Lust for Power, The Power Within) as tree targets, now +1 each in 1.0"
+   ]
+  },
+  {
+   "build": "003-survivalist",
+   "alignment": 5,
+   "potential": "promising",
+   "why": "It has the best defensive layering (Deflection, Staunching Charm, Stun Threshold) and Brutality II is a sound swap. It assumes 2 images per use, which makes the DPS look very low (4.5–15k), and it lists the supports on Whirling Assault with Hollow Form empty.",
+   "matched": [
+    "Same support gems on the Hollow Form package",
+    "Killing Palm socket set",
+    "Hollow Form Technique, then Way of the Stonefist, then Runic Meridians",
+    "Lochtonial Caress roll",
+    "Well of Power",
+    "Wind Dancer",
+    "Evasion/ES hybrid"
+   ],
+   "diverged": [
+    {
+     "what": "Blindside socket",
+     "guide": "Blindside",
+     "build": "Brutality II",
+     "verdict": "1.0-justified",
+     "note": "30% extra Physical (line 1158)."
+    },
+    {
+     "what": "Socket layout",
+     "guide": "Supports in Hollow Form",
+     "build": "Hollow Form empty, supports on Whirling Assault",
+     "verdict": "worse",
+     "note": "Same misreading as fresh."
+    }
+   ],
+   "missed": [
+    "Rend",
+    "Hollow Focus",
+    "Pounce",
+    "Ghost Dance",
+    "Charge Regulation",
+    "Weapon-set split"
+   ],
+   "beyond": [
+    "Deflection on the tree as a layer under Evasion for a build that stands still to channel"
+   ]
+  }
+ ],
+ "best": "003-guide-writer. It is closest to the guide (Ghost Dance plus Wind Dancer, Runic Meridians), handles line 769 with a staged refill plan (Killing Palm, then Powertread), adds Stone Runes so the channel resists stun, and tests the riskiest assumption first: whether Heightened Charges still works on Hollow Form after line 1118. The next step is to add back the guide's Hollow Focus and Rend.",
+ "guideGaps": [
+  "Hollow Form 'cannot gain Power Charges while using this Skill' (line 769). The guide's self-sustaining loop, in which the images trigger the Lochtonial Caress Power Charge roll, stops during the channel. Charges must be banked first, so Hollow Focus Ghost Bells and Killing Palm pre-stacking become the core of the rotation, not just boss prep.",
+  "Blindside can no longer be obtained (line 1149). If the replacement is Brutality I or II, its 50% less Elemental damage (lines 1157–1158) undercuts Rend's extra Lightning buff. Supercritical (75%, line 1313) or another crit support avoids that conflict.",
+  "Refutation can no longer be obtained (line 1006), so the guide's block and parry button and its Prolonged Duration II and Cooldown Recovery II supports need a new home.",
+  "Wind Dancer's Gale Force no longer deals melee damage (line 1028), and its damage per Stage fell to 40% (line 692). Heavy Swing (Melee Physical) and possibly Rage III on Wind Dancer likely do nothing now.",
+  "Mark for Death II now gives 40% increased Armour Break rather than breaking Armour from Physical damage dealt (line 1244), so Pounce needs another Armour Break source, such as Armour Break III on Hollow Focus. Pounce also has 0.35 s of added attack time (line 962).",
+  "Charge Regulation now gives 27–30% increased Critical Hit Chance with a Power Charge, down from about 25% more (line 1017).",
+  "Whirling Assault has 1.5 s of added attack time, quality now gives Stun Buildup, and it no longer gains Area per level (line 1001). Each image deals less damage, and Area has to come from supports and the tree.",
+  "Killing Palm is capped at 2–4 extra dashes (line 995), which slows map clear and charge gain.",
+  "The Way of the Stone (Fist of Stone) glove mods are cut: +2% crit, 22% Attack Area, 33% faster ES recharge start, and per-level stats now per 2 levels (lines 770–774). Tree max-charge notables fall from +2 to +1 (line 806).",
+  "Legacy Runes can no longer go in the Runic Meridian Tattoos (line 1356).",
+  "Supports that need a hit no longer support Hollow Form itself (line 1118). Heightened Charges acts on Hollow Form's own charge use, so check on day one whether it still applies.",
+  "The reworked Powertread (lines 291–295, new drops only) grants Power Leylines, a new boss charge source the guide could not plan for."
+ ]
+}

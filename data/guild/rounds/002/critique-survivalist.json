@@ -1,0 +1,351 @@
+{
+ "round": 2,
+ "persona": "survivalist",
+ "personaName": "The Hardcore Survivalist",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "002-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "The most honest maths in the round. The pinnacle gain is costed down to about 1.2x, and the 7x is called a peak, not an average.",
+    "It stays playable without the amulet: Stage 2 is a real cold caster, so a missing drop does not kill the character.",
+    "The Pandemonius Blind is read off the whole line (289) and used as a defence. That is lesson L2 done properly.",
+    "Moving Snap to set 2 so the Puppets stop eating Freeze is a sharp fix."
+   ],
+   "criticisms": [
+    "Let me count the layers. Energy Shield is a guess of 4–5k, with no calculation. Force of Will fights the Full Mana bonus on Idle Hands: every hit you take drains the mana the gloves want full. The Blind has no 1.0 number and only exists in Stage 3. That is one real layer and two conditional ones. In Hardcore that is a funeral.",
+    "There is no armour, evasion or block at all, so physical hits land at full strength on an Energy Shield pool. One slam from a map boss tests all 4k of it.",
+    "The Stage 1 levelling Sorceress has no Blind and no Force of Will yet: just Energy Shield and a Thawing Charm.",
+    "The inversion-then-penetration order is a guess. The whole Stage 3 avoid list rests on it.",
+    "Puppet hits counting as your Hits is unconfirmed. If they do not count, much of the Freeze buildup case falls apart."
+   ],
+   "suggestions": [
+    "Take Indomitable Will (1.0 keystone, line 801: a share of maximum Mana or Energy Shield added to Stun and Ailment Threshold). It suits a Mana-stacking Stormweaver and gives you a threshold layer that does not depend on charges.",
+    "Put Armour or Evasion on the focus and robe, as an Energy Shield hybrid, so physical hits meet something other than Energy Shield.",
+    "Write down a calculated Energy Shield and Mana total before Stage 3. Without Life as a buffer, set a floor of 6k effective pool for red maps.",
+    "Test the penetration order on day one against a target dummy with a spare Elemental Penetration gem, then cut the avoid list down to what is proven."
+   ],
+   "factcheck": [
+    {
+     "claim": "The Pandemonius grants Heart of Ice, inverted Elemental Resistances against Frozen enemies, Blind on Chilled enemies on Hit, and 50–100% Cold Resistance; existing items not affected",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt lines 288–290 say this word for word."
+    },
+    {
+     "claim": "Snap: 0.75 s cast, consumes Freeze multiple times on Rare and Unique enemies, loses 50% more against Uniques; cooldown removed",
+     "verdict": "ok",
+     "note": "Lines 910 and 896. Line 673 also replaces its cooldown recovery with 20% more Area of Effect."
+    },
+    {
+     "claim": "Idle Hands Puppets cast only damaging, non-Channelling, non-Buff Spells with no cooldown, from your first valid Weapon Set",
+     "verdict": "ok",
+     "note": "Line 250 confirms this, so the set-2 Snap trick holds as written. Automatic weapon swap on pressing a set-2 skill is still unchecked."
+    }
+   ],
+   "comment": "Layers: one guessed Energy Shield pool, one mana buffer that fights your own gloves, and one Blind with no number. Clever build, and it would sit in my graveyard until it has a second real pool."
+  },
+  {
+   "build": "002-bosser",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "The stage maths is right this time: one 2.6x multiplier, not a compounding one. Crushing Impacts is averaged with an uptime figure, and the nerf on line 679 is carried over.",
+    "Rare Two Hand Mace first, Mysterious Lineage by default, and a dummy test before spending orbs. That is how you play Hardcore.",
+    "The channel has a named Freeze answer in three parts: Steadfast II, Stone Runes and the Thawing Charm.",
+    "The rare is preferred over the one-hand Aftershock bases for a stated reason (Supercharged Slam needs a Two Hand Mace)."
+   ],
+   "criticisms": [
+    "It is a channelled melee boss skill. You stand still inside the telegraph while charging. Charging while moving (line 931) helps, but you still lose movement control.",
+    "Recovery while channelling is a Life Flask and about 0.5% regeneration. Leech only comes on release. That is thin on a pinnacle.",
+    "The Endurance Charge layer only appears after Boneshatter Heavy Stuns a Unique. In maps it is often zero. Counted honestly, it is a conditional layer.",
+    "The 15–20k Armour figure is a guess with no calculation behind it.",
+    "Five supports on Supercharged Slam assumes five sockets on the gem. Check this in 1.0.",
+    "Five buttons plus a flask is too many for a controller."
+   ],
+   "suggestions": [
+    "Take Stone Skin in place of Ancestral Empowerment (unmeasured in 1.0) until Life and Armour are proven. A counted 50% more body Armour beats a speculative damage node.",
+    "Add a Life Regeneration or 'Life Recovery while Channelling' keyword to the tree list, so the channel has recovery apart from the flask.",
+    "Drop Infernal Cry for bosses unless an Empowered-Slam stat is actually on the tree. That brings the count to four and fits a controller.",
+    "Add a second flask with life recovery rate in place of the Mana Flask once the Mind Rune sustain is proven."
+   ],
+   "factcheck": [
+    {
+     "claim": "All sources of Slam Aftershock chance are Surpassing, and more of the stat is available",
+     "verdict": "ok",
+     "note": "Line 808, read whole."
+    },
+    {
+     "claim": "Supercharged Slam's quality stun buildup was cut to 100% more, and it can be charged while moving",
+     "verdict": "ok",
+     "note": "Lines 679 and 931. Poe2db also confirms the gem is Channelling with 40% more per stage, so the 2.6x figure stands."
+    },
+    {
+     "claim": "Steadfast II supports Supercharged Slam (100% more Ailment Threshold and 50% more Stun Threshold while channelling)",
+     "verdict": "unverified",
+     "note": "The wording is correct on poe2db (pre-1.0). Its skill-gem list shows Shield Charge, Snipe, Incinerate and a few others, not Supercharged Slam. Since Supercharged Slam is Channelling it probably fits, but check in game. Your Freeze answer leans on it."
+    }
+   ],
+   "comment": "Life, Armour and thresholds while channelling: two and a half solid layers. The Endurance Charges only turn up for Uniques. Prove the channel thresholds on day one and this survives Hardcore."
+  },
+  {
+   "build": "002-diablo",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "A primer from level 1 (Rolling Slam with Stun I) and Boneshatter labelled as the pop button. That fixes the core error from last round.",
+    "Four buttons, no channel, a cheap rare mace. That is genuinely playable on a controller and in SSF.",
+    "The patch lines are read whole: Hammer of the Gods' 20% Glory, the unscalable fall, the 0.65 s Leap Slam and the lost Armour Break on Rolling Slam.",
+    "Stone Runes for Stun and Ailment Threshold, plus a Thawing Charm, give it a real ailment answer."
+   ],
+   "criticisms": [
+    "Recovery is a Life Flask and 'some' regeneration, and the Hymn's life on kill is gone once you swap the mace. In a boss fight that is one flask.",
+    "The Hammer plan assumes a Heavy Stun lasts long enough to cover the 2.5 s Hammerfall. If the stun is shorter, the boss walks out of your ultimate.",
+    "The boss damage figure stands on an 8 s prime time for pinnacles that nobody has measured. Below that, the loop stalls.",
+    "The Armour (10k) and Life (4.5–5k) figures are both guesses. The Endurance Charges depend on Heavy Stuns landing.",
+    "Hulking Form is only a placeholder. Mysterious Lineage (15% more Life) is the Hardcore pick and is not even mentioned."
+   ],
+   "suggestions": [
+    "Take Mysterious Lineage in place of Hulking Form. Counted Life beats a 50% boost to small passives that you never quantified.",
+    "Add a Life Leech source (a Body Rune in the mace: 8% of Physical as Life at top tier, line 1371) so boss fights have recovery that is not a flask.",
+    "Fire Hammer of the Gods at the start of the stun, or skip it when the boss is moving, and say so in the playstyle.",
+    "Add a Life Flask recovery-rate keyword and a belt with flask charges."
+   ],
+   "factcheck": [
+    {
+     "claim": "Hammer of the Gods: 20% chance to not consume Glory; Hammerfall duration unscalable",
+     "verdict": "ok",
+     "note": "Lines 651 and 922. Poe2db shows a 2.5 s Hammerfall, 20 Glory, 100% of Monster Power as Glory on Heavy Stun."
+    },
+    {
+     "claim": "Hammer of the Gods deals Physical damage, so Brutality II does not cut it",
+     "verdict": "unverified",
+     "note": "The poe2db tags are Attack, AoE, Melee, Slam, with no element tag, and the damage is 'based on your weapon'. Physical is likely on a physical mace, but the page does not say so."
+    }
+   ],
+   "comment": "Armour, Life and some Endurance Charges, with one flask for recovery. Cheap and clear, but I want a leech rune and Mysterious Lineage before I take it past red maps in Hardcore."
+  },
+  {
+   "build": "002-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "Going all-physical fixed the Brutality I conflict properly. That is lesson L4 applied.",
+    "Tailwind and clear speed are explicitly not counted as defence. Good.",
+    "The Mark pop maths is given by crit chance, and the charge income is quantified with and without Briskwrap.",
+    "A recovery source that needs no corpses, from the Body Rune, is a real thought."
+   ],
+   "criticisms": [
+    "Lightning Penetration can no longer be obtained in 1.0 (line 1240). It was converted into Elemental Penetration. The support you level with does not exist as named.",
+    "Without Briskwrap the layers are Evasion (an estimate) and Life. Deflection is zero, and leech barely works while mapping because most of Lightning Arrow's damage is lightning. That is one and a half layers on the rare baseline.",
+    "Evasion with no Armour means a slam that gets through lands at full strength on 5k Life. Evasion builds die to bad rolls, not average ones.",
+    "The ailment answer covers Freeze. Stun Threshold is a keyword with no number.",
+    "Five buttons including a flask, plus two auras, is a lot for a 'hold one button' farmer."
+   ],
+   "suggestions": [
+    "Swap Lightning Penetration for Elemental Penetration (line 1240).",
+    "Add a second layer that does not depend on Briskwrap: an Evasion/Armour hybrid body, or the Wind Dancer/Deflection nodes on the tree. Give a number for each.",
+    "Put a Body Rune in the helmet or body for Life (+90 Life in armour items, line 1371) as well as the leech in the bow.",
+    "Give a Stun Threshold target. Juiced breach packs will stun-lock a 5k-Life archer."
+   ],
+   "factcheck": [
+    {
+     "claim": "Spiral Volley: 60% more damage and 2 chains per Frenzy Charge consumed; +0.4 s is now Added Attack Time",
+     "verdict": "ok",
+     "note": "Line 867, read whole. Line 676 cuts the charge-doubling chance to 10%, and the build carries that over."
+    },
+    {
+     "claim": "Lightning Penetration support: 30% Lightning Resistance penetration",
+     "verdict": "wrong",
+     "note": "Line 1240: Lightning Penetration can no longer be obtained, and existing gems are converted into the new Elemental Penetration support (line 1068). Its numbers are not published."
+    },
+    {
+     "claim": "Body Runes in martial weapons leech 5–8% of Physical Damage as Life",
+     "verdict": "ok",
+     "note": "Line 1371."
+    }
+   ],
+   "comment": "Layers on the rare baseline: Evasion and hope. Add Armour, a Stun Threshold number and the right penetration gem, and it farms. Until then it is a softcore build."
+  },
+  {
+   "build": "002-fresh",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "Caught that the Fire-Infused Comet deals Fire damage and swapped Cold Penetration for Elemental Penetration. That is good reading.",
+    "The crit-killing supports are rejected for the right reason: the storms come from crits.",
+    "No uniques from level 1 to the endgame, with a Thawing Charm and capped resistances. The basics are now in place.",
+    "The cast-time maths is worked out step by step and marked speculative."
+   ],
+   "criticisms": [
+    "Defences: 3,000 Energy Shield by early maps is a guess, and Force of Will draws on the same Mana that pays for Comet. That is one thin pool and one shared buffer. Chill and Freeze on enemies are not layers.",
+    "You stand still casting for about 1.9 s to drop the rocks, in a boss's face, on 3k Energy Shield. In Hardcore, that is where you die.",
+    "Life is never mentioned. With an Energy Shield robe the Life pool is base only, and the Life Flask has little to refill.",
+    "Indomitable Will is spotted but left as a question. It is exactly the threshold layer you need."
+   ],
+   "suggestions": [
+    "Take Indomitable Will (line 801). It turns your Mana or Energy Shield into Stun and Ailment Threshold, so you are not knocked out of a 2.4 s cast.",
+    "Set a floor of 5k Energy Shield before red maps, and add Life on the belt and rings so there are two pools.",
+    "Cast Comet from range, and only when the boss's Freeze bar or Chill is up. Say in the playstyle when not to cast it.",
+    "Add Energy Shield Recharge and faster-start keywords with a number, so the recovery is counted."
+   ],
+   "factcheck": [
+    {
+     "claim": "Comet has a 2.4 s base cast time and no longer has +1 s to Total Cast Time",
+     "verdict": "ok",
+     "note": "Line 899."
+    },
+    {
+     "claim": "Cold Penetration is converted into the new Elemental Penetration support",
+     "verdict": "ok",
+     "note": "Lines 1068 and 1168. Fire and Lightning Penetration are converted too (1209, 1240). Its numbers are not published."
+    },
+    {
+     "claim": "The Fire-Infused Comet deals Fire damage",
+     "verdict": "unverified",
+     "note": "This is pre-1.0 poe2db text. Line 1648 says Comet is not a Fire spell even when it consumes a Fire Infusion. That is about the spell's tag, not its damage type, but check the damage in game."
+    }
+   ],
+   "comment": "Layers: 3k Energy Shield and a mana bar your rocks are also drinking. Take Indomitable Will and a second pool, and then the giant rock can be good."
+  },
+  {
+   "build": "002-guide-writer",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 4,
+    "clarity": 5,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "Mysterious Lineage moved to second, three counted layers, and the slow listed as a bonus, not a layer. That is lesson L5 done properly.",
+    "Patch stacking is the real 1.0 gain and is costed honestly, with the multiplier chain written out as a floor.",
+    "The handedness question is closed with evidence: the Plated and Crown Maces are one-handers, so the build stays two-handed.",
+    "A primer from Act 1 for every payoff, no uniques, and an upgrade order. This is what you hand a Hardcore SSF newcomer."
+   ],
+   "criticisms": [
+    "Stone Skin only comes 'later' and Stone Runes are not mentioned. The Armour figure of 8–12k is a guess.",
+    "Recovery is a single Life Flask plus about 0.5% regeneration, and you stand still in your own cracks on bosses.",
+    "The Endurance Charges in layer 3 depend on Heavy Stuns, so they are near zero until Earthquake with Stun I has primed the target.",
+    "The boss script has three steps (Armour Breaker until full, three or four Earthquakes, then Boneshatter). Slow damage means long exposure to the boss."
+   ],
+   "suggestions": [
+    "Socket Stone Runes in the body, helmet and boots (+140 Stun and Ailment Threshold each, line 1377) and give that a number as a fourth layer.",
+    "Socket a Body Rune in the mace (leeches up to 8% of Physical as Life, line 1371) for recovery while you stand in the cracks.",
+    "Bring Stone Skin forward to endgame step one. The Armour is worth more in Hardcore than the 25% more from Crushing Impacts.",
+    "Add a second flask: another Life Flask or a recovery-rate flask."
+   ],
+   "factcheck": [
+    {
+     "claim": "Earthquake can lay Jagged Ground on an existing patch, its eruption is now a detonation time, and it attacks at 100% of base plus 0.2 s Added Attack Time",
+     "verdict": "ok",
+     "note": "Line 919, read whole. The lost 100% increased Jagged Ground magnitude is carried over."
+    },
+    {
+     "claim": "Jagged Ground I: 8 s base duration",
+     "verdict": "ok",
+     "note": "Line 1238."
+    },
+    {
+     "claim": "Break Endurance re-enabled with a 10% Surpassing chance per Power on Full Armour Break",
+     "verdict": "ok",
+     "note": "Line 1154. Line 1133 also shows the Armour Break supports were removed, so Armour Breaker is the right source."
+    }
+   ],
+   "comment": "Armour, Life with Mysterious Lineage and Endurance Charges: three layers, honestly counted. Add Stone Runes and a leech rune and this is the one I would hand a Hardcore newcomer."
+  },
+  {
+   "build": "002-returner",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "Brutality II and Feeding Frenzy II were cut for the right reasons: one halved the payoff and the other weakened the wall.",
+    "The Spirit table by stage is exactly what a minion build needs.",
+    "The levelling gap with no Roar primer is admitted openly, not hidden.",
+    "Minions as a layer, with Meat Shield I and Bone Offering's 1.0 numbers, is a real way to be defended."
+   ],
+   "criticisms": [
+    "Personal layers: 4–4.5k Life and 1.5k Armour, both guesses, and a few hundred Energy Shield the Covenant drains. If anything reaches the summoner, very little is left.",
+    "The signature combo (Ice Armour 'treated as Frozen' plus a Roar that consumes Freeze on allies) is two released lines that have never been tested together. Its 'no Frost Mage' fallback trails off mid-sentence.",
+    "Consuming the armour may strip it each Roar, so the 3 s re-armour cadence has to keep up with a 2.3 s Roar. The uptime maths does not include this.",
+    "Recovery is one Life Flask. Chaos resistance of 25% from a ring and a helmet is a hope, not a plan.",
+    "Five buttons on a controller, two of them recast on timers."
+   ],
+   "suggestions": [
+    "Write the fallback properly: two Brutes with Bidding II and Minion Mastery, the Frost Mage's Spirit moved into Warriors, and the expected loss as a number.",
+    "Add a personal layer that does not depend on minions: Armour/Energy Shield hybrid pieces with Stone Runes, or minion-tank nodes ('Minions take damage for you'-type keywords) once the 1.0 tree is in.",
+    "Add Life Regeneration or a second Life Flask. A summoner who is hit once has to recover without attacking.",
+    "Test the Ice Armour plus Roar combo on day one, before levelling the Frost Mages."
+   ],
+   "factcheck": [
+    {
+     "claim": "Ice Armour now makes affected targets treated as Frozen for other effects",
+     "verdict": "ok",
+     "note": "Line 1662 (a bug fix). Whether Shattering Roar consumes that 'Frozen' on allies is untested."
+    },
+    {
+     "claim": "Skeletal Brute: 20% more damage, Roar 326–489 Cold at gem level 20, 3 s cooldown",
+     "verdict": "ok",
+     "note": "Line 950, read whole. Line 751 (Immobilisation, not Stun) is also carried over."
+    },
+    {
+     "claim": "Ice Armour: 6 s cooldown, 4 s duration",
+     "verdict": "ok",
+     "note": "Line 951. With Commandment's 100% faster Command cooldown recovery that becomes 3 s, as claimed."
+    }
+   ],
+   "comment": "The wall is a real layer, and I respect that. Behind it is a 4k-Life Witch in a cloth hat. Give the summoner a layer of their own before Hardcore."
+  }
+ ],
+ "run": {
+  "secs": 110,
+  "lookups": 6,
+  "cost": 0.9726526,
+  "agent": "claude"
+ }
+}

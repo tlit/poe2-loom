@@ -131,6 +131,98 @@
     }
    }
   },
+  "Ako's_Answer": {
+   "name": "Ako's Answer",
+   "slug": "Ako's_Answer",
+   "url": "https://poe2db.tw/us/Ako's_Answer",
+   "kind": "unique",
+   "icon": "/codex-icons/Ako-s_Answer.png",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T03:59:21.046Z",
+     "type": "Barrier Quarterstaff",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Quarterstaff"
+      },
+      {
+       "c": "prop",
+       "t": "Physical Damage: 92-154"
+      },
+      {
+       "c": "prop",
+       "t": "Critical Hit Chance: 10.00%"
+      },
+      {
+       "c": "prop",
+       "t": "Attacks per Second: 1.30"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level 37, 52 Dex, 22 Int"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "implicit",
+       "t": "+15% to Block chance"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "149% increased Physical Damage"
+      },
+      {
+       "c": "mod",
+       "t": "+1 to Level of all Melee Skills"
+      },
+      {
+       "c": "mod",
+       "t": "50% increased Stun Buildup"
+      },
+      {
+       "c": "mod",
+       "t": "Strike skills which create Bells are Ancestrally Boosted"
+      },
+      {
+       "c": "mod",
+       "t": "Skills which create Bells have +2 to Limit"
+      },
+      {
+       "c": "mod",
+       "t": "Bells you create are Immune to Elemental Ailments"
+      },
+      {
+       "c": "mod",
+       "t": "Hits with this weapon do not count towards the number of Hits Bells take to destroy"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "flavour",
+       "t": "At Atziri's behest, Ako created his singular instrument"
+      },
+      {
+       "c": "flavour",
+       "t": "of war. A cascade of tuned bells, capable of carrying the"
+      },
+      {
+       "c": "flavour",
+       "t": "sound of command farther than sense would deem possible."
+      }
+     ]
+    }
+   }
+  },
   "Ambrosia_II": {
    "name": "Ambrosia II",
    "slug": "Ambrosia_II",
@@ -172,6 +264,52 @@
       {
        "c": "mod",
        "t": "Supported Skills Gain {{1}}% of Damage as extra Lightning Damage per Mana Flask charge consumed"
+      }
+     ]
+    }
+   }
+  },
+  "Amethyst_Charm": {
+   "name": "Amethyst Charm",
+   "slug": "Amethyst_Charm",
+   "url": "https://poe2db.tw/us/Amethyst_Charm",
+   "kind": "item",
+   "icon": "/codex-icons/Amethyst_Charm.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T02:00:17.857Z",
+     "type": "",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Charms"
+      },
+      {
+       "c": "prop",
+       "t": "Lasts 4 Second"
+      },
+      {
+       "c": "prop",
+       "t": "Consumes 30 of 40 Charges on use"
+      },
+      {
+       "c": "prop",
+       "t": "Currently has 40 Charges"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level 40"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "implicit",
+       "t": "Used when you take Chaos damage from a Hit"
       }
      ]
     }
@@ -539,6 +677,34 @@
       {
        "c": "flavour",
        "t": "Trifle not with the trinket mage."
+      }
+     ]
+    }
+   }
+  },
+  "Blackflame_Covenant": {
+   "name": "Blackflame Covenant",
+   "slug": "Blackflame_Covenant",
+   "url": "https://poe2db.tw/us/Blackflame_Covenant",
+   "kind": "mechanic",
+   "icon": null,
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T02:00:20.840Z",
+     "type": "Mechanic",
+     "lines": [
+      {
+       "c": "desc",
+       "t": "Fire Spells Convert 100% of Fire Damage to Chaos Damage"
+      },
+      {
+       "c": "desc",
+       "t": "Chaos Damage from Fire Spells Contributes to Flammability and Ignite Magnitudes"
+      },
+      {
+       "c": "desc",
+       "t": "Ignite inflicted with Fire Spells deals Chaos Damage instead of Fire Damage"
       }
      ]
     }
@@ -1427,8 +1593,8 @@
    "icon": "/codex-icons/Efficiency_II.webp",
    "eras": {
     "pre": {
-     "version": "0.5.5e",
-     "fetched": "2026-12-06T17:25:30.589Z",
+     "version": "unknown",
+     "fetched": "2026-12-10T02:00:16.780Z",
      "type": "Support",
      "lines": [
       {
@@ -2139,6 +2305,102 @@
       {
        "c": "mod",
        "t": "Deals {{(4—139)}} to {{(8—259)}} Chaos Damage"
+      }
+     ]
+    }
+   }
+  },
+  "Fairgraves'_Curse": {
+   "name": "Fairgraves' Curse",
+   "slug": "Fairgraves'_Curse",
+   "url": "https://poe2db.tw/us/Fairgraves'_Curse",
+   "kind": "unique",
+   "icon": "/codex-icons/Fairgraves-_Curse.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T03:59:17.893Z",
+     "type": "Artillery Bow",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Bows"
+      },
+      {
+       "c": "prop",
+       "t": "Quality: +20%"
+      },
+      {
+       "c": "prop",
+       "t": "Physical Damage: 39-72"
+      },
+      {
+       "c": "prop",
+       "t": "Critical Hit Chance: 5%"
+      },
+      {
+       "c": "prop",
+       "t": "Attacks per Second: 1.1"
+      },
+      {
+       "c": "prop",
+       "t": "Fire Damage: (76-98) to (126-193)"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level 45, 80 Dex"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "implicit",
+       "t": "Grants Skill: Level 11 Phantasmal Arrow"
+      },
+      {
+       "c": "implicit",
+       "t": "{{50}}% reduced Projectile Range"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Adds {{(76—98)}} to {{(126—193)}} Fire Damage"
+      },
+      {
+       "c": "mod",
+       "t": "{{(30—50)}}% increased Flammability Magnitude"
+      },
+      {
+       "c": "mod",
+       "t": "{{(10—20)}}% increased Ignite Magnitude"
+      },
+      {
+       "c": "mod",
+       "t": "{{30}}% reduced Life Recovery rate"
+      },
+      {
+       "c": "mod",
+       "t": "{{-30}} Physical Damage taken from Hits"
+      },
+      {
+       "c": "mod",
+       "t": "Attack Hits inflict Spectral Fire for {{8}} seconds"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "flavour",
+       "t": "The power of the Allflame rends"
+      },
+      {
+       "c": "flavour",
+       "t": "souls just as easily as flesh."
       }
      ]
     }
@@ -3194,6 +3456,110 @@
     }
    }
   },
+  "Ignite_II": {
+   "name": "Ignite II",
+   "slug": "Ignite_II",
+   "url": "https://poe2db.tw/us/Ignite_II",
+   "kind": "support",
+   "icon": "/codex-icons/Ignite_II.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T01:46:29.054Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Fire"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Ignite"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 3 (Item Level 33)"
+      },
+      {
+       "c": "prop",
+       "t": "Cost Multiplier: 120%"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Str"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports any skill that Hits enemies, making it more likely to Ignite."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills have {{150}}% more Flammability Magnitude"
+      }
+     ]
+    }
+   }
+  },
+  "Ignite_III": {
+   "name": "Ignite III",
+   "slug": "Ignite_III",
+   "url": "https://poe2db.tw/us/Ignite_III",
+   "kind": "support",
+   "icon": "/codex-icons/Ignite_III.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T02:00:14.025Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Fire"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Ignite"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 5 (Item Level 55)"
+      },
+      {
+       "c": "prop",
+       "t": "Cost Multiplier: 120%"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Str"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports any skill that Hits enemies, making it more likely to Ignite and causing inflicted Ignites to deal their damage more quickly."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Ignites from Supported Skills deal Damage {{15}}% faster"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills have {{200}}% more Flammability Magnitude"
+      }
+     ]
+    }
+   }
+  },
   "Infusion": {
    "name": "Infusion",
    "slug": "Infusion",
@@ -3416,6 +3782,59 @@
       {
        "c": "mod",
        "t": "Supported Skills have {{40}}% more Knockback Distance"
+      }
+     ]
+    }
+   }
+  },
+  "Legacy_of_Lifesprig": {
+   "name": "Legacy of Lifesprig",
+   "slug": "Legacy_of_Lifesprig",
+   "url": "https://poe2db.tw/us/Legacy_of_Lifesprig",
+   "kind": "item",
+   "icon": "/codex-icons/Legacy_of_Lifesprig.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T03:59:22.122Z",
+     "type": "",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Rune"
+      },
+      {
+       "c": "prop",
+       "t": "Limited to: 1 Aldur's Legacy"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level 65"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "implicit",
+       "t": "Wands: {{+2}} to Level of all Spell Skills"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "flavour",
+       "t": "\"I did once wander from the Wildwood onto"
+      },
+      {
+       "c": "flavour",
+       "t": "a forested island. There I met men who believed"
+      },
+      {
+       "c": "flavour",
+       "t": "as I do, but they called it 'Tawhoa's Way'...\""
       }
      ]
     }
@@ -4032,6 +4451,79 @@
     }
    }
   },
+  "Olroth's_Resolve": {
+   "name": "Olroth's Resolve",
+   "slug": "Olroth's_Resolve",
+   "url": "https://poe2db.tw/us/Olroth's_Resolve",
+   "kind": "unique",
+   "icon": "/codex-icons/Olroth-s_Resolve.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T01:49:45.762Z",
+     "type": "Ultimate Life Flask",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Kalguuran Life Flasks"
+      },
+      {
+       "c": "prop",
+       "t": "Recovers 920 Life over 3 Second"
+      },
+      {
+       "c": "prop",
+       "t": "Consumes 10 of 75 Charges on use"
+      },
+      {
+       "c": "prop",
+       "t": "Currently has 75 Charges"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "req",
+       "t": "Requires: Level 60"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "{{(100—150)}}% increased Charges per use"
+      },
+      {
+       "c": "mod",
+       "t": "Regenerate {{(2.5—5)}}% of maximum Runic Ward per second during Effect"
+      },
+      {
+       "c": "mod",
+       "t": "Gain Guard equal to Current Runic Ward for {{10}} seconds when Effect ends"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "flavour",
+       "t": "Olroth the Gallant,"
+      },
+      {
+       "c": "flavour",
+       "t": "tireless and true,"
+      },
+      {
+       "c": "flavour",
+       "t": "he fights for me,"
+      },
+      {
+       "c": "flavour",
+       "t": "he fights for you!"
+      }
+     ]
+    }
+   }
+  },
   "Overabundance_III": {
    "name": "Overabundance III",
    "slug": "Overabundance_III",
@@ -4427,6 +4919,60 @@
       {
        "c": "mod",
        "t": "{{20}}% increased effect"
+      }
+     ]
+    }
+   }
+  },
+  "Remnant_Potency_II": {
+   "name": "Remnant Potency II",
+   "slug": "Remnant_Potency_II",
+   "url": "https://poe2db.tw/us/Remnant_Potency_II",
+   "kind": "support",
+   "icon": "/codex-icons/Remnant_Potency_II.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T02:00:18.933Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Remnant"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Remnant Potency"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 3 (Item Level 33)"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Str"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports Skills which create Remnants, making those Remnants more powerful, but delaying their effect."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Effects of Remnants generated by Supported Skills occur {{4}} seconds after being collected"
+      },
+      {
+       "c": "mod",
+       "t": "Remnants from Supported Skills have"
+      },
+      {
+       "c": "mod",
+       "t": "{{30}}% increased effect"
       }
      ]
     }
@@ -4942,6 +5488,56 @@
       {
        "c": "mod",
        "t": "{{50}}% more Magnitude of Ignite inflicted with Supported Skills"
+      }
+     ]
+    }
+   }
+  },
+  "Searing_Flame_II": {
+   "name": "Searing Flame II",
+   "slug": "Searing_Flame_II",
+   "url": "https://poe2db.tw/us/Searing_Flame_II",
+   "kind": "support",
+   "icon": "/codex-icons/Searing_Flame_II.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T02:00:15.399Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Fire"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Searing Flame"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 4 (Item Level 45)"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Str"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports any skill that Hits enemies, causing inflicted Ignites to deal more damage but its Hits to deal less damage."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "Supported Skills deal {{30}}% less Damage with Hits"
+      },
+      {
+       "c": "mod",
+       "t": "{{100}}% more Magnitude of Ignite inflicted with Supported Skills"
       }
      ]
     }
@@ -5753,6 +6349,60 @@
       {
        "c": "flavour",
        "t": "but merely a long sleep made eternal."
+      }
+     ]
+    }
+   }
+  },
+  "Steadfast_II": {
+   "name": "Steadfast II",
+   "slug": "Steadfast_II",
+   "url": "https://poe2db.tw/us/Steadfast_II",
+   "kind": "support",
+   "icon": "/codex-icons/Steadfast_II.webp",
+   "eras": {
+    "pre": {
+     "version": "unknown",
+     "fetched": "2026-12-10T01:46:27.401Z",
+     "type": "Support",
+     "lines": [
+      {
+       "c": "prop",
+       "t": "Channelling"
+      },
+      {
+       "c": "prop",
+       "t": "Category: Steadfast"
+      },
+      {
+       "c": "prop",
+       "t": "Tier: 3 (Item Level 33)"
+      },
+      {
+       "c": "prop",
+       "t": "Cost Multiplier: 110%"
+      },
+      {
+       "c": "req",
+       "t": "Support Requirements: +5 Str"
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "desc",
+       "t": "Supports Channelling Skills you use yourself, granting you higher Stun Threshold and Ailment Threshold while Channelling them."
+      },
+      {
+       "c": "sep"
+      },
+      {
+       "c": "mod",
+       "t": "You have {{100}}% more Ailment Threshold while Channelling Supported Skills"
+      },
+      {
+       "c": "mod",
+       "t": "You have {{50}}% more Stun Threshold while Channelling Supported Skills"
       }
      ]
     }

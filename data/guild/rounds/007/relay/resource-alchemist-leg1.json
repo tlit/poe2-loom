@@ -1,0 +1,192 @@
+{
+ "leg": 1,
+ "stage": "Spark",
+ "persona": "resource-alchemist",
+ "personaName": "The Resource Alchemist",
+ "build": {
+  "title": "The Sentry's Ledger: Overwrite-Tax Solar Orb Chayula",
+  "pitch": "A Solar Orb Acolyte of Chayula that holds The Sentry, the 1.0 quarterstaff whose ignites deal damage up to 200% faster as you inflict more of them. The orb re-ignites anything standing on it, so each ignite is overwritten before its tail runs out: every point of Ignite Speed is pure damage, paid for in ignite applications instead of mana.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Waking Dream, Choice of Power, Unravelling (option: Chaos Damage also contributes to Flammability and Ignite Magnitudes), Chayula's Gift",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Waking Dream",
+    "why": "Grants Into the Breach, the Remnant source that Choice of Power colours. It reserves Spirit (L15), so the next leg must book its Spirit line."
+   },
+   {
+    "order": 2,
+    "node": "Choice of Power",
+    "why": "All Flames of Chayula become Purple and Remnants get 50% increased effect (cached ascendancy page). Purple is the build's only Chaos source, which Unravelling needs."
+   },
+   {
+    "order": 3,
+    "node": "Unravelling",
+    "why": "1.0 line 759–761: a multi-choice node that requires Waking Dream. Take 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes' so the Purple Chaos share feeds the orb's ignite. Whether Purple's extra Chaos reaches an 'ignites as though dealing' statset is test-gated, and the floor leaves it out (L18, L19)."
+   },
+   {
+    "order": 4,
+    "node": "Chayula's Gift",
+    "why": "+10% maximum Chaos Resistance, Chaos Resistance doubled, and in 1.0 20% of Physical Damage taken as Chaos (line 763). This is the mitigation layer the engine never spends. It replaces Inner Turmoil, whose Volatility was deleted in 1.0 (lines 546, 1330)."
+   }
+  ],
+  "engine": "DEPOSITS: every ignite you inflict adds to The Sentry's counter: 'your ignites deal Damage 10% faster per Ignite you have inflicted recently, up to a maximum of 200%' (1.0 line 502). Twenty ignites in the 'recently' window fill it. Solar Orb (cached page, gem 20) is a 10 s orb, Limit 1, 0.8 s cast, castable while moving. It pulses for 181–271 Fire every 1.4 s, and it also ignites enemies within 1 m 'as though dealing 468–701 Fire'. That standing ignite is applied again and again to a boss parked on the orb, so each fresh application replaces the last before its 5 s duration ends (line 543). In this setup a faster ignite is not front-loading. It is a straight ×3 on Ignite DPS: 20%/s of the as-though hit (cached Ignite page) becomes 60%/s. WITHDRAWAL: per the cached Ignite page, Ignite is built from the final fire figure, so Spell increases, Searing Flame II's 75% more Ignite magnitude and Uhtred's Rite's 20% more all flow in once. The Sentry has no Physical Damage and adds only Fire, with 100% increased Flammability Magnitude, so each pulse is also a likely ignite deposit. Rough gem-20 ledger before tree, gear increases and Chaos: 585 average as-though × 0.2/s = 117/s, × 1.75 Searing Flame II = 205, × 3 Sentry = 615, × 1.2 Uhtred's Rite = 738 Ignite DPS per base unit. Each +100% increased Fire or Spell damage adds another full 738 (speculative until the next leg prices the tree). Pulse hits (~226 average / 1.4 s × 0.8) are a rounding error and only serve as counter deposits. Purple Chaos through Unravelling is upside, not floor.",
+  "skills": [
+   {
+    "name": "Solar Orb",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Searing Flame II",
+     "Uhtred's Rite",
+     "Elemental Penetration",
+     "Ignite III"
+    ],
+    "why": "Recast every 10 s, so it takes 0.8 s of each 10 s (8% of the timeline), and its standing ignite does the damage. Searing Flame II: 75% more Ignite magnitude against 20% less Hit, and the Hits are negligible (line 1298). Uhtred's Rite: 20% more if a Life Flask was used in the past 8 s (line 1323), kept from last round's feedback. Elemental Penetration replaces the deleted Fire Penetration that poe2db's recommended list still shows (L2, line 1209). Ignite III: 50% more Flammability Magnitude so pulses ignite reliably as deposits, and 30% faster (line 1231). Whether that 30% adds to The Sentry's 200% is speculative, so it sits in the upside line and the floor counts only ×3. Before the next leg relies on Elemental Penetration's value it should search line 1209."
+   },
+   {
+    "name": "Into the Breach",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Remnant source for Choice of Power's Purple Flames. Reserves Spirit (L15): Spirit line and drop order to be filled by the next leg, with supports only if they buy damage or penetration (last round's feedback: no pickup-range sockets)."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "The Sentry (Gothic Quarterstaff), a 1.0 drop with the new 'ignites deal Damage 10% faster per Ignite inflicted recently, up to 200%' line",
+    "why": "The whole multiplier: ×3 Ignite DPS on an ignite that is always overwritten. Level 11 requirement, so it can be equipped from early levelling. Pre-1.0 copies lack the line ('existing items are unaffected', line 502). L7: this is the one unique the build cannot exist without; the rare-staff stage is the levelling baseline at about one third of the ignite damage.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "The Hollow Mask",
+    "why": "Kept from the self-ignite kit only as flask income: its Ancient Blooms are meant to keep a Life Flask pressed every 8 s for Uhtred's Rite's ×1.2. The next leg must write the charge ledger (charges per use against Bloom income on a lone boss, at about 60% pickup, L16) or cut it for a flat flask-charge source.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Ignite Magnitude",
+    "why": "Multiplies the withdrawal directly.",
+    "nodes": []
+   },
+   {
+    "keyword": "Ignite Speed / ignites deal damage faster",
+    "why": "Line 796 adds 8 new Ignite Speed and Fire nodes in the Mercenary area. It is only worth anything if it stacks past The Sentry's 200% cap. Test before pathing.",
+    "nodes": []
+   },
+   {
+    "keyword": "increased Spell Damage / Fire Damage",
+    "why": "Flows into Ignite through the final fire figure (L17).",
+    "nodes": []
+   },
+   {
+    "keyword": "Orb / Skill Effect Duration",
+    "why": "Fewer recasts. Each 10 s orb costs 0.8 s of cast time.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Chayula's Gift: Chaos Resistance doubled, +10% maximum, 20% of Physical taken as Chaos (line 763). Never spent by the engine.",
+   "Not rooted: the orb casts while moving, and the boss is fought around a placed orb rather than through a channel. L5's largest-survivable-hit figure is still owed by the next leg.",
+   "Evasion and Energy Shield base: to be filled in."
+  ],
+  "progression": {
+   "levelling": "Solar Orb from its first gem level. Equip The Sentry at level 11 once a 1.0 copy drops, otherwise a rare quarterstaff with added fire. Searing Flame I before II.",
+   "earlyMaps": "",
+   "endgame": ""
+  },
+  "playstyle": "Drop Solar Orb under the boss and recast it every 10 s or when the boss walks off it. Press the Life Flask once every 8 s for Uhtred's Rite. Move freely in between; the ignite does the work. Packs: throw the orb into them, and many ignited enemies fill The Sentry's counter at once.",
+  "budget": "mid",
+  "difficulty": 2,
+  "risks": [
+   "The biggest assumption: Solar Orb's 1 m ignite re-applies often enough, on a lone boss, to reach The Sentry's 20 'inflicted recently' ignites and to overwrite each ignite before it runs out. If it applies only once per pulse (0.71/s), the counter sits around 3 (+30%), not 200%.",
+   "The ignite radius is 1 m. Bosses that walk or teleport leave the orb, and every recast costs 0.8 s.",
+   "Whether Purple Chaos or other 'gain as extra' modifiers apply to an 'ignites as though dealing' statset is unknown. Kept out of the floor.",
+   "Whether Ignite III's 30% faster adds to The Sentry's 200% or is capped with it is unknown."
+  ],
+  "evidence": [
+   {
+    "claim": "The Sentry: ignites deal Damage 10% faster per Ignite inflicted recently, max 200%; existing items unaffected; +20–30% Fire Resistance",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 502–503",
+    "rank": "released"
+   },
+   {
+    "claim": "The Sentry is a Gothic Quarterstaff (Monk weapon), level 11, No Physical Damage, adds 25–32 to 40–50 Fire, 100% increased Flammability Magnitude",
+    "source": "node tools/poe2db.mjs page \"The Sentry\" (pre-1.0 page, unchanged except line 502–503)",
+    "rank": "released"
+   },
+   {
+    "claim": "Solar Orb gem 20: pulse 181–271 Fire every 1.4 s, ignites enemies very close (1 m) as though dealing 468–701 Fire, 10 s, Limit 1, 0.8 s cast, castable while moving. Not named in the 1.0 notes, so unchanged",
+    "source": "node tools/poe2db.mjs page \"Solar Orb\"; text search of Version_1.0.0.txt finds no Solar Orb line",
+    "rank": "released"
+   },
+   {
+    "claim": "Ignite base duration is 5 s in 1.0",
+    "source": "Version_1.0.0.txt line 543",
+    "rank": "released"
+   },
+   {
+    "claim": "Unravelling requires Waking Dream and has a 'Chaos Damage also contributes to Flammability and Ignite Magnitudes' option; Chayula's Gift adds 20% Physical taken as Chaos",
+    "source": "Version_1.0.0.txt lines 759–763",
+    "rank": "released"
+   },
+   {
+    "claim": "Volatility is removed, so Inner Turmoil is dead",
+    "source": "Version_1.0.0.txt lines 546, 1330",
+    "rank": "released"
+   },
+   {
+    "claim": "Searing Flame II 20% less Hit / 75% more Ignite; Ignite III 50% more Flammability, 30% faster; Uhtred's Rite 20% more if a Life Flask was used in the past 8 s",
+    "source": "Version_1.0.0.txt lines 1298, 1231, 1323",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L2: Fire Penetration swapped for Elemental Penetration; every support checked against the 1.0 notes.",
+   "L9: no curse loop and no range supports. Each Solar Orb socket is a priced multiplier, except Elemental Penetration, which the next leg must price against boss resistance.",
+   "L17: Ignite built as 20%/s of the as-though fire figure; Hit modifiers flow in once.",
+   "L18 and L19: Purple Chaos into Unravelling, and Ignite III's speed stacking, are kept out of the floor as upside.",
+   "L20: the ignite-count assumption is named as the first day-one test.",
+   "L15: Into the Breach is booked as a Spirit reservation, with the line itself left for the next leg.",
+   "Personal feedback: Uhtred's Rite kept; no pickup-range sockets."
+  ],
+  "inCharacter": "Every ignite is a coin dropped in The Sentry's jar, and twenty coins make the till pay three to one. The orb tops up the jar faster than the old ignite can finish, so the ignite we lose to overwriting was never income. We stopped paying for it and banked the speed instead. Mana spend is near zero, and the only bill is one flask press every eight seconds, which Uhtred's Rite pays back at 20 percent."
+ },
+ "handoff": {
+  "kept": [
+   "Ignite Speed is pure damage when the ignite is overwritten: now the whole engine, through The Sentry's 1.0 line.",
+   "Choice of Power's Purple into Unravelling's Chaos-into-Ignite option, as test-gated upside.",
+   "Uhtred's Rite fed by Hollow Mask Blooms (last round's praised conversion)."
+  ],
+  "changed": [
+   {
+    "what": "Main skill is Solar Orb instead of Firestorm or Flameblast",
+    "why": "Its standing 1 m ignite re-applies constantly, which is what turns The Sentry's speed into a multiplier. It casts while moving, so the build is not rooted."
+   }
+  ],
+  "added": [
+   "The Sentry (1.0 rework) as the required weapon",
+   "Chayula's Gift as the unspent mitigation layer"
+  ],
+  "cut": [
+   {
+    "what": "Fireflower, Bijouborne with Cast on Charm Use and Rubies, Empire's Grasp, Explosive Transmutation with Elemental Discharge",
+    "why": "Nothing in the orb engine needs self-ignite or knockback. Bring Rubies back only if Cast on Charm Use buys a priced multiplier, for example a second ignite source to fill the counter."
+   },
+   {
+    "what": "Inner Turmoil",
+    "why": "Volatility was deleted in 1.0 (lines 546, 1330)."
+   }
+  ],
+  "forNext": "The weakest link is the counter. Nobody has measured how often Solar Orb's 1 m ignite counts as 'inflicted' on a single boss. Build a fallback deposit source: a fast fire-only attack with The Sentry, or a triggered ignite spell, priced on one timeline. Then write the Spirit line for Into the Breach, the Hollow Mask flask-charge ledger for Uhtred's Rite, and the largest-hit figure."
+ },
+ "run": {
+  "secs": 146,
+  "lookups": 7,
+  "cost": 0.7651706,
+  "agent": "claude"
+ }
+}

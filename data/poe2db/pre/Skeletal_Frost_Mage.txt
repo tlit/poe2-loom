@@ -1,0 +1,1310 @@
+# poe2db: Skeletal_Frost_Mage
+# source: https://poe2db.tw/us/Skeletal_Frost_Mage
+# fetched: 2026-12-09T18:29:40.791Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
+
+- Skeletal Frost Mage SkillGemSkeletalFrostMage
+- Supported By /247
+- Skeletal Frost Mage SkeletonFrostMagePlayerSummoned
+Skeletal Frost Mage
+Minion
+Persistent, Cold
+Tier: 5
+Level: (5—20)
+Reservation: (49—39) Spirit
+Requires: Level (14—90), (28—157) Int
+Activate to summon Reviving Skeletal Frost Mages that can envelop your Minions in an icy shield on Command.
+Minion Info
+display minion monster type [2]
+display statset no hit damage [1]
+is resummoning minion [1]
+minion base resummon time ms [12000]
+skeletal graft buff effect magnitude [35]
+Additional Effects From Quality:
+Minions deal (0—20)% more damage
+(0—20)% increased Spirit Reservation Efficiency
+Command
+Cost: (31—173) Mana
+base deal no damage [1]
+can perform skill while moving [1]
+minions do not move to skill target [1]
+movement speed +% final while performing action [-50]
+movement speed acceleration +% per second while performing action [160]
+movement speed while performing action locked duration % [50]
+skill is command [1]
+Ice Bomb
+Cooldown Time: 8.00 s
+Cast Time: 1.25 sec
+Critical Hit Chance: 12.00%
+Crystallises the air into icy shards that explode outwards when they hit the ground.
+Skills can be managed in the Skills Panel.
+- Skeletal Frost Mages now grant 10% of Damage Gained as Extra Cold Damage (previously 35% increased maximum Energy Shield).
+- Skeletal Frost Mage: Cooldown on Command: Ice Armour is now 6 seconds (previously 12 seconds), and Ice Armour Duration is now 4 seconds (previously 6 seconds).
+- Fixed a bug where the Ice Armour buff applied by Skeletal Frost Mages was not causing effected targets to be treated as Frozen for other effects.
+Show hidden stats Open Video
+## Recommended Support Gems /5
+Tier | Gems
+1 | Multishot I, Pierce I, Last Gasp
+2 | Multishot II, Freeze, Bidding I
+3 | Pierce II, Wildshards I, Muster
+4 | Projectile Acceleration II, Bidding II, Nova Projectiles II
+5 | Projectile Acceleration III, Minion Mastery, Wildshards II
+## From /1
+Uncut Skill Gem (Level 5)
+## Level Effect /36
+Level | Requires Level | Int | Mana | Minion Level
+5 | 14 | 28 | 49 | 10
+6 | 18 | 35 | 49 | 12
+7 | 22 | 41 | 46 | 14
+8 | 26 | 48 | 46 | 16
+9 | 31 | 57 | 46 | 18
+10 | 36 | 65 | 43 | 20
+11 | 41 | 74 | 43 | 22
+12 | 46 | 82 | 43 | 24
+13 | 52 | 92 | 41 | 26
+14 | 58 | 103 | 41 | 28
+15 | 64 | 113 | 41 | 30
+16 | 66 | 116 | 41 | 32
+17 | 72 | 126 | 39 | 34
+18 | 78 | 137 | 39 | 36
+19 | 84 | 147 | 39 | 38
+20 | 90 | 157 | 39 | 40
+21 | | | 38 | 42
+22 | | | 38 | 44
+23 | | | 38 | 46
+24 | | | 38 | 48
+25 | | | 38 | 50
+26 | | | 37 | 52
+27 | | | 37 | 54
+28 | | | 37 | 56
+29 | | | 37 | 58
+30 | | | 37 | 60
+31 | | | 36 | 62
+32 | | | 36 | 64
+33 | | | 36 | 66
+34 | | | 36 | 68
+35 | | | 36 | 70
+36 | | | 35 | 72
+37 | | | 35 | 74
+38 | | | 35 | 76
+39 | | | 35 | 78
+40 | | | 35 | 80
+Acronym
+Minion, Command
+Id
+SkeletalFrostMage
+BaseType
+Skeletal Frost Mage
+Class
+Skill Gems
+TargetTypes
+Any
+Type
+Minion, MinionsCanExplode, CreatesMinion, CreatesUndeadMinion, CreatesSkeletonMinion, HasReservation, Persistent, MultipleReservation, Cold, CommandableMinion
+ItemType
+Metadata/Items/Gems/SkillGemSkeletalFrostMage
+ActiveSkillsCode
+summon_skeleton_frost_mage
+## Version history /3
+Version | Changes
+1.0.0 | - Skeletal Frost Mages now grant 10% of Damage Gained as Extra Cold Damage (previously 35% increased maximum Energy Shield).
+- Skeletal Frost Mage: Cooldown on Command: Ice Armour is now 6 seconds (previously 12 seconds), and Ice Armour Duration is now 4 seconds (previously 6 seconds).
+- Fixed a bug where the Ice Armour buff applied by Skeletal Frost Mages was not causing effected targets to be treated as Frozen for other effects.
+0.3.0 | - Skeletal Frost Mage: Has a new Command Skill: Ice Armour. Ice Armour coats minions in an area in frost, reducing the damage they take from Hits, causes enemies that Hit them to take Cold damage, and counts as Frozen for other effects and Skills.Quality now provides Minions deal 0-20% more Damage, instead of 0-10% reduced Reservation.
+0.2.0 | - Skeletal Frost Mage's Ice Bomb now has an 8 second cooldown (previously 6).
+## Supported By /247
+Fire AttunementSupports any skill that deals damage, causing them to Gain Fire Damage but deal less Cold and Lightning Damage.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+KnockbackSupports any skill that Hits enemies, causing it to Knock Back enemies.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Fire Penetration ISupports any skill that Hits enemies, making those Hits Penetrate enemy Fire resistance.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Fire Penetration IISupports any skill that Hits enemies, making those Hits ignore enemy Fire resistance.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Bleed ISupports any skill that Hits enemies, giving it a chance to inflict Bleeding.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Bleed IISupports any skill that Hits enemies, giving it a chance to inflict Bleeding.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Bleed IIISupports any skill that Hits enemies, causing it to inflict Bleeding.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Bleed IVSupports any skill that Hits enemies, causing it to deal more Melee Physical Damage to Bleeding Enemies, but be unable to inflict Bleeding itself. Supported Skills also inflict Incision on Hit.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Brutality ISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Brutality IISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Brutality IIISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types, as well as giving Hits from that skill a chance to ignore Physical Damage reduction.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Meat Shield ISupports skills which create Minions, granting them less damage taken but making them deal less damage. Cannot support skills which create undamageable Minions.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Meat Shield IISupports skills which create Minions, granting them less damage taken but making them deal less damage.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Brutus' BrainSupports skills which create Minions, causing those Minions to be unable to deal or take Damage. Cannot support skills which create undamageable Minions.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Infernal Legion ISupports skills which create Minions which can be damaged, causing them and enemies near them to Ignite. The damage of the Ignite is based on the Life of the supported Minion.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Infernal Legion IISupports skills which create Minions which can be damaged, causing them and enemies near them to Ignite. The damage of the Ignite is based on the Life of the supported Minion.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Infernal Legion IIISupports skills which create Minions which can be damaged, causing them and enemies near them to Ignite. The damage of the Ignite is based on the Life of the supported Minion.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+LifetapSupports any Skill, turning its Mana cost into a Life cost. Does not support Skills which reserve Spirit.
+Atalui's BloodlettingSupports any Skill, turning a portion of its Mana cost into a Life cost. Does not support Skills which reserve Spirit. Supported Skills Gain a portion of their Life cost as extra Physical Damage.
+Execute ISupports any skill that Hits enemies, causing it to deal more damage against enemies on Low Life.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Execute IISupports any skill that Hits enemies, causing it to deal more damage against enemies on Low Life.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Execute IIISupports any skill that Hits enemies, causing it to deal more damage against enemies on Low Life, as well as dealing more damage while you are on Low Life.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Compressed Duration ISupports any skill that has a duration making that duration shorter.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Compressed Duration IISupports any skill that has a duration making that duration shorter.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Prolonged Duration ISupports any skill that has a duration, making that duration longer.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Prolonged Duration IISupports any skill that has a duration, making that duration longer.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Ignite ISupports any skill that Hits enemies, making it more likely to Ignite.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Ignite IISupports any skill that Hits enemies, making it more likely to Ignite.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Ignite IIISupports any skill that Hits enemies, making it more likely to Ignite and causing inflicted Ignites to deal their damage more quickly.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Searing Flame ISupports any skill that Hits enemies, causing inflicted Ignites to deal more damage but its Hits to deal less damage.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Searing Flame IISupports any skill that Hits enemies, causing inflicted Ignites to deal more damage but its Hits to deal less damage.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Eternal Flame ISupports any skill that Hits enemies, causing its Ignites to be inflicted less often but last longer.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Eternal Flame IISupports any skill that Hits enemies, causing its Ignites to last longer.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Eternal Flame IIISupports any skill that Hits enemies, causing it to refresh Ignites on Critical Hit.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Exploit WeaknessSupports any skill that Hits enemies, causing them to deal more Damage against enemies with Broken Armour but preventing them from Breaking Armour themselves. Cannot support skills that Consume Broken Armour.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Stun ISupports any skill that Hits Enemies, causing it to build up Stun more quickly.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Stun IISupports any skill that Hits Enemies, causing it to build up Stun more quickly.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Stun IIISupports any skill that Hits Enemies, causing it to build up Stun significantly more quickly, at the cost of Damage.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Rageforged ISupports any damaging skill that you use or Trigger yourself, causing it to spend Rage to deal more damage. If you don't have enough Rage to spend, the damage bonus will not apply.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Rageforged IISupports any damaging skill that you use or Trigger yourself, causing it to spend Rage to deal more damage, with a chance to skip spending Rage while still benefitting as though it had. If you don't have enough Rage to spend, the damage bonus will not apply.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Fire ExposureSupports any skill that Hits enemies, causing it to inflict Exposure when Igniting.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Deep Cuts ISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Bleeding.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Deep Cuts IISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Bleeding.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+RuptureSupports skills that Hit Enemies. Supported skills Aggravate Bleeding on Hitting Heavily Stunned Enemies.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Armour Break ISupports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Armour Break IISupports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt. On Fully Breaking Armour with Supported Skills, you have a chance to gain an Endurance Charge.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Armour Break IIISupports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt. On Fully Breaking Armour with Supported Skills, you have a chance to gain an Endurance Charge.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+HeftSupports Skills which deal Damage, increasing the maximum Physical Damage of their Hits.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+FlamepierceSupports Skills which can fire Projectiles. Initial Projectile created by Supported Skills will always Pierce Ignited Enemies, but Supported Skills cannot inflict Ignite themselves.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Rusted SpikesSupports Skills which deal Damage with Hits. When Supported Skills Pin an Enemy, they also Aggravate Bleeding on that Enemy.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Concoct ISupports Skills you use yourself which Damage enemies with Hits. Supported Skills consume a percentage of your maximum Life Flask charges, inflicting more powerful Bleeding based on Life Flask charges consumed.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Concoct IISupports Skills you use yourself which Damage enemies with Hits. Supported Skills consume a percentage of your maximum Life Flask charges, inflicting more powerful Bleeding based on Life Flask charges consumed.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+DauntlessSupports Skills you use yourself which can cause Damaging Hits. Supported Skills cannot be used unless you have been stationary for a certain duration, but deal increasingly more damage the longer you are stationary. Cannot support Skills which have a cooldown or another usage Condition.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Enduring Impact ISupports any skill that Hits enemies, giving it a chance to gain an Endurance Charge when causing a Heavy Stun.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Enduring Impact IISupports any skill that Hits enemies, giving it a chance to gain an Endurance Charge when causing a Heavy Stun.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Xoph's PyreSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Contribute to Ignites.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Uul-Netol's EmbraceSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Break Armour.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+Amanamu's TitheSupports Persistent Minion Skills, granting a chance when Supported Minions die for you to gain an Abyssal Monster Modifier.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Multishot ISupports Projectile skills, making them fire extra Projectiles. Also lowers Attack and Cast speed of supported skills, as well as lessening their damage.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Multishot IISupports Projectile skills, making them fire extra Projectiles. Also lowers Attack and Cast speed of supported skills, as well as lessening their damage.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Nova Projectiles ISupports Projectile Skills, making them fire Projectiles in a circle. Does not Support Skills which rain down Projectiles from above.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Projectile Acceleration ISupports Projectile skills, making those Projectiles travel faster.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Projectile Acceleration IISupports Projectile skills, making those Projectiles travel faster, and granting them a chance to Pierce Enemies.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Projectile Acceleration IIISupports Projectile skills, making those Projectiles travel faster, and causing increases and reductions to Projectile speed to also apply to Damage.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Lightning AttunementSupports any skill that deals damage, causing them to Gain Lightning Damage but deal less Cold and Fire Damage.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Pierce ISupports Projectile skills, making their Projectiles Pierce an enemy but deal less damage after doing so.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Pierce IISupports Projectile skills, making their Projectiles Pierce an enemy.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Pierce IIISupports Projectile skills, making their Projectiles Pierce an unlimited number of enemies, losing damage as they do so.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Blind ISupports any skill that Hits enemies, causing them to Blind on Hit.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Blind IISupports any skill that Hits enemies, causing them to Blind on Hit with increased effect.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Lightning PenetrationSupports any skill that Hits enemies, making those Hits Penetrate enemy Lightning resistance.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Chain ISupports Projectile skills and any other skills that Chain, causing them to Chain additional times.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Chain IISupports Projectile skills and any other skills that Chain, causing them to Chain additional times.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Chain IIISupports Projectile skills and any other skills that Chain, causing them to Chain additional times.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+ForkSupports Projectile skills, making their Projectiles Fork.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Projectile Deceleration ISupports Projectile skills, making those Projectiles travel more slowly.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Projectile Deceleration IISupports Projectile skills, making those Projectiles travel more slowly.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+ShockSupports any skill that Hits enemies, making it more likely to Shock.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Poison ISupports any skill that Hits enemies, giving it a chance to Poison enemies.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Poison IISupports any skill that Hits enemies, giving it a chance to Poison enemies.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Poison IIISupports any skill that Hits enemies, giving it a chance to Poison enemies and causing it to inflict more powerful Poisons against Bleeding Enemies.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Lasting ShockSupports any skill that Hits enemies or inflicts Shock, causing its Shocks to be inflicted less often but last longer.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+MomentumSupports any damaging skill that you use yourself, causing it to deal more damage if you move a sufficient distance while using the skill. Teleportation does not count towards the distance travelled.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Second Wind ISupports Skills which have a cooldown, giving them extra uses of that cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Second Wind IISupports Skills which have a cooldown, giving them extra uses of that cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Second Wind IIISupports Skills which have a cooldown, giving them extra uses of that cooldown and causing them to recover your Life when a Skill is used and goes on cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+OverchargeSupports any skill that Hits enemies, making its Shocks more effective but reflecting them back to you as well.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Neural OverloadSupports any skill that Hits enemies. Nearby enemies are marked when they are Primed for Electrocution, and hitting a marked enemy with a supported skill will Electrocute them.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+CorrosionSupports any skill that Hits enemies, causing Poison it applies to also Break enemy Armour. Cannot support skills that Consume Fully Broken Armour.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Bursting PlagueSupports skills that can Poison enemies, causing Poisoned enemies to gain Plague over time and explode in a Plague Burst on death. Cannot support the skills of Minions.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+ElectrocuteSupports any Skill which can deal Damage. Lightning Damage from Supported Skills can inflict Electrocute, but Supported Skills cannot inflict Shock.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Eonyr's ThunderSupports any Skill which can deal damage. Lightning damage from Supported Skills can inflict Electrocute, but Supported Skills cannot inflict Shock. Enemies slain while Electrocuted by Supported Skills explode, dealing a percentage of their maximum Life as Lightning damage.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+LockdownSupports any skill that Hits enemies, causing any Pin buildup it inflicts to be stronger the closer the enemy is to you.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+MobilitySupports skills that can be used while moving, allowing you to move faster while using them.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Pin ISupports any skill that Hits enemies, allowing its Physical damage to Pin enemies but making it unable to Stun.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Pin IISupports any skill that Hits enemies, allowing its Physical damage to Pin enemies but making it unable to Stun, as well as granting Critial Hit Chance against Immobilised enemies.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Pin IIISupports any skill that Hits enemies, allowing its Physical damage to Pin enemies but making it unable to Stun. Pin buildup caused by Supported Skill is lessened, but Pin duration is significantly longer.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Bounty ISupports any Skill that Hits Enemies, causing Enemies it kills to grant more Flask and Charm charges.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Bounty IISupports any Skill that Hits Enemies, causing Enemies it kills to grant more Flask and Charm charges.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Mana BountySupports any skill that Hits enemies, causing enemies it kills to grant more Mana Flask charges.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Life BountySupports any skill that Hits enemies, causing enemies it kills to grant more Life Flask charges.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Life DrainSupports any skill that Hits enemies, causing you to recover Life when it Culls an enemy.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Soul DrainSupports any skill that Hits enemies, causing you to recover Mana when it Culls an enemy.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+InnervateSupports damaging skills you use yourself. Killing a Shocked enemy with supported skills imbues your damage with Lightning damage for a short time.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Escalating PoisonSupports any skill that Hits enemies, allowing it to inflict an extra Poison on enemies but shortening the duration of those Poisons.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Lightning ExposureSupports any skill that Hits enemies, causing it to inflict Exposure when inflicting Shock.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Deadly Poison ISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Poison.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Deadly Poison IISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Poison.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Swift Affliction ISupports any skill that deals damage, causing it to deal more non-Ailment damage over time but have a shorter duration.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Swift Affliction IISupports any skill that deals damage, causing it to deal more non-Ailment damage over time but have a shorter duration.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Swift Affliction IIISupports any skill that deals damage, causing effects with a duration of one second or less to deal more non-Ailment damage over time.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Slow PotencySupports any skill, causing inflicted Slows to be more powerful.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Cooldown Recovery ISupports skills with Cooldowns, increasing the rate at which those Cooldowns Recover. Cannot modify the skills of minions.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Cooldown Recovery IISupports skills with Cooldowns, increasing the rate at which those Cooldowns Recover. Cannot modify the skills of minions.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Ricochet ISupports any Skill which creates Projectiles, giving those Projectiles a chance to Chain when impacting terrain.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Ricochet IISupports any Skill which creates Projectiles, giving those Projectiles a chance to Chain when impacting terrain.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Ricochet IIISupports any Skill which creates Projectiles, causing those Projectiles to Chain when impacting terrain, at the cost of any additional Projectiles, as well as causing them to always Pierce.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+FerocitySupports Skills that you use yourself. Supported Skills will consume a Frenzy Charge on use if possible, and will gain significant Skill Speed if they do, but cannot generate Frenzy Charges. Cannot Support Skills which consume Frenzy Charges.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+StormchainSupports Projectile Skills and Skills which can Chain. Supported Skills always Chain when initially Hitting a Shocked Enemy, but cannot themselves inflict Shock. Does not support Skills which cannot Chain.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+MaladySupports Skills which can cause Damaging Hits, causing base chance to inflict Bleeding with Supported Skills to instead apply to base chance to Poison, and causing base chance to Poison to instead apply to Bleeding.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Retreat ISupports Skills which create Projectiles. Supported Skills deal more damage with Projectiles if you have struck with a Melee Hit in the last eight seconds, but cannot themselves deal Melee Damage.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Retreat IISupports Skills which create Projectiles. Supported Skills deal more damage with Projectiles if you have struck with a Melee Hit in the last eight seconds, but cannot themselves deal Melee Damage.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Retreat IIISupports Skills which create Projectiles. Supported Skills deal more damage with Projectiles if you have struck with a Melee Hit in the last two seconds, but cannot themselves deal Melee Damage.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+CommiserateSupports Skills you use or Trigger yourself, which can cause Damaging Hits. Supported Skills inflict more powerful Ailments if you are afflicted with those Ailments when you inflict them, while also removing from you any Ailment that they inflict.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+BlindsideSupports Skills which can cause Damaging Hits. Supported Skills are more likely to Critically Hit Blinded Enemies, and deal more Damage with Critical Hits against Blinded Enemies, but cannot themselves inflict Blind.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+DeliberationSupports skills that can be used while moving, causing you to move slower while using them, but granting more damage in exchange.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+AdmixtureSupports Skills which can cause Damaging Hits. Bleeding inflicted by those Hits is more effective against Poisoned Enemies, and Poison inflicted by Supported Skills is more effective against Bleeding Enemies.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+InhibitorSupports any Skill you use or Trigger yourself. Supported Skills cannot consume Charges or Infusion by any means. Cannot Support Skills which require Charges or Infusion to be used.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Dominus' GraspSupports Projectile skills and any other skills that Chain, causing them to Chain more times.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Tul's StillnessSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Contribute to Freeze Buildup.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Rakiata's FlowSupports Skills that can cause Damaging Hits, causing those Hits to treat Enemy Elemental Resistances as inverted.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Atziri's ImpatienceSupports Skills you use yourself that have Cooldowns, dramatically increasing the rate at which those Cooldowns Recover, but causing you to lose Life, Mana, and Energy Shield when they are used. Cannot Support Meta Skills or Persistent Skills, or modify the Skills of Minions.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Tacati's IreSupports Skills which can cause Damaging Hits. Poison inflicted with Supported Skills deals Damage faster the higher your Rage.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Arakaali's LustSupports any Skill that Hits Enemies, causing it to deal increasingly higher damage the more Poisons are on the target.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Cold AttunementSupports any skill that deals damage, causing them to Gain Cold Damage but deal less Fire and Lightning Damage.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Magnified Area ISupports any skill with an area of effect, making it larger.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Magnified Area IISupports any skill with an area of effect, making it larger.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+SupercriticalSupports any skill that Hits enemies, causing it to deal more damage with Critical Hits but have less Critical Hit chance.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Oisín's OathSupports Skills which Hit enemies, causing their Mana Leech to recover based on Elemental damage instead of Physical damage.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Chaos AttunementSupports any skill that deals damage, causing them to Gain Chaos Damage but deal less Damage of other Types.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Rapid Casting ISupports Spells, causing them to cast faster.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Rapid Casting IISupports Spells, causing them to cast faster.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Rapid Casting IIISupports Spells, causing them to cast faster for each different Spell you've cast in the last eight seconds.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Concentrated AreaSupports any skill with an area of effect, causing that area to be smaller but any area damage it deals to be higher.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Cold PenetrationSupports any skill that Hits enemies, making those Hits Penetrate enemy Cold resistance.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Spell EchoSupports Cascadable Spells you use yourself. Supported Spells Echo.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Elemental ArmySupports skills which create Minions, bolstering the Elemental Resistances of those Minions. Cannot support skills which create undamageable Minions.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Vilenta's PropulsionSupports Spell Skills that fire Projectiles, causing increases and reductions to cast speed to also apply to Projectile speed.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Ice Bite ISupports damaging skills and Warcries you use yourself. Freezing an enemy with supported skills infuses your damage with Cold damage for a short time.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Ice Bite IISupports damaging skills and Warcries you use yourself. Freezing an enemy with supported skills infuses your damage with Cold damage for a short time.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+FreezeSupports any skill that Hits enemies, making it more effective at Freezing enemies.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Controlled DestructionSupports Spells that Hit enemies, boosting their damage but preventing them from dealing Critical Hits.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Elemental FocusSupports any skill that Hits enemies, causing it to deal more Elemental Damage but be unable to inflict Elemental Ailments.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+WildfireSupports any skill that Hits enemies, Spreading Ignites it inflicts to nearby enemies after a delay.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Arcane SurgeSupports Spells you cast yourself, tracking the mana you spend to cast them. Spending enough mana grants a burst of Mana Regeneration and Cast Speed.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Withering TouchSupports any skill that Hits enemies, giving it a chance to Wither enemies on Hit.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Feeding Frenzy ISupports skills which create Minions, making them deal and take more damage. Cannot support skills which create undamageable Minions.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Feeding Frenzy II Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Inexorable Critical ISupports any skill you use yourself that Hits enemies, causing it to accumulate Critical Hit chance over time.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Inexorable Critical IISupports any skill you use yourself that Hits enemies, causing it to accumulate Critical Hit chance over time, but also reduce your Critical Damage Bonus.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Frost NexusSupports any skill that Hits enemies, causing it to create patches of Chilled Ground around Frozen enemies.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Shock SiphonSupports any skill that Hits enemies, causing you to recover Energy Shield when it kills a Shocked enemy.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Shock ConductionSupports any skill that Hits enemies, giving it a chance to also Shock nearby enemies when you Shock an enemy.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Shock Conduction IISupports any skill that Hits enemies, giving it a chance to also Shock nearby enemies when you Shock an enemy. Always Shocks enemies which are Drenched.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Deep FreezeSupports any skill that Hits enemies, causing Freeze it inflicts to last longer.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Essence HarvestSupports Skills which create Reviving Persistent Minions. When those Minions die, you Recoup a percentage of your maximum Mana.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Pinpoint CriticalSupports any skill that Hits Enemies, causing it to Critically Hit more often but deal less damage with Critical Hits.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+FrostfireSupports any skill that Hits enemies, causing it to Consume Freeze on Igniting a Frozen enemy to boost the effect of the Ignite. Cannot support skills that Consume Freeze or Ignite.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+StormfireSupports any skill that Hits enemies. Enemies Shocked by Supported Skills take a percentage of damage from Ignite as Lightning damage as well as Fire damage.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Biting Frost ISupports any skill that Hits enemies, causing them to deal more damage to Frozen enemies but consume their Freeze. Cannot support skills that Consume Freeze.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Biting Frost IISupports any skill that Hits enemies, causing them to deal more damage to Frozen enemies but consume their Freeze, leaving them Chilled. Cannot support skills that Consume Freeze.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Elemental DischargeSupports any Spell that Hits enemies, causing it to Consume Elemental Ailments on hit to trigger an Elemental Discharge. Cannot support the skills of Minions or skills which already Consume Elemental Ailments.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Fiery DeathSupports any skill that Hits enemies, causing enemies it Ignites to have a chance to explode on death.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Mana FlareSupports any Spell that Hits enemies, causing it to trigger a Mana Flare on Critical Hit. The Mana Flare consumes your Mana to deal Fire damage. Cannot support the skills of Minions.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+AmbushSupports any skill that Hits enemies, making it more likely to Critically Hit enemies on full life.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Minion InstabilitySupports skills which create Minions, causing them to violently explode when reduced to Low Life.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Minion Pact ISupports damaging skills you use yourself, draining the life from one of your Minions on use in order to boost the skill's damage. Only takes effect if you have a Minion with enough life to drain the full amount.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Minion Pact IISupports damaging skills you use yourself, draining the life from one of your Minions on use in order to boost the skill's damage. Only takes effect if you have a Minion with enough life to drain the full amount.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Last GaspSupports Skills that create Persistent Minions, causing those Minions to fight on when they are fatally wounded, dying after a short duration.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Tecrod's RevengeSupports Skills that create Persistent Minions, causing those Minions to fight on when they are fatally wounded, dying after a duration. Minions from Supported Skills gain Soul Eater and a burst of speed on entering this state.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Cold ExposureSupports any skill that Hits enemies, causing it to inflict Exposure when it inflicts Freeze.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Cold MasterySupports Cold skills, granting them an additional level. Does not support skills which do not have levels.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Minion MasterySupports Minion skills, granting them an additional level. Does not support skills which do not have levels.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Spell CascadeSupports Cascadable Spells, causing them to Cascade to either side of the target area, along a randomly chosen axis.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Sacrificial Lamb ISupports Skills which create Minions, causing your Skills which can target Minions to prioritise targeting Minions from the Supported Skill before your other Minions where possible.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Sacrificial Lamb IISupports Skills which create Minions, causing your Skills which can target Minions to prioritise targeting Minions from the Supported Skill before your other Minions where possible, as well as causing them to always be considered Detonatable.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Potent ExposureSupports Skills which apply Exposure to Enemies, increasing the effect of applied Exposure.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Considered CastingSupports Spell Skills that Hit Enemies and you cast yourself, boosting Damage at the cost of Cast Speed.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Wildshards ISupports Projectile Spells. Supported Spells have a chance to fire many additional Projectiles in a circle.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Wildshards IISupports Projectile Spells. Supported Spells have a chance to fire many additional Projectiles in a circle.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Sione's TemperSupports Projectile Spells. Supported Spells have an increasingly higher chance to fire many additional Projectiles in a circle, resetting when they do.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Rising TempestSupports Skills which deal Damage, raising Elemental Damage dealt for each Skill used Recently of a different Elemental type. Cannot support Minion Skills.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+ExtractionSupports Spell Skills which cause Damaging Hits. Using supported Spells will cause you to Sacrifice a portion of your Life on use, gaining extra Chaos Damage in exchange. Does not support Persistent Skills, Minion Skills, or Triggered Skills.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Zenith ISupports Spell Skills. Supported Skills deal more damage while you are above 90% of your Maximum Mana. Does not modify Skills used by Minions.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Zenith IISupports Spell Skills. Supported Skills have increased Mana cost Efficiency and deal more damage while you are above 90% of your maximum Mana. Does not modify Skills used by Minions.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Bidding ISupports Minion Skills. Supported Minions deal more damage and have increased Cooldown Recovery Rate with Command Skills.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Bidding IISupports Minion Skills. Supported Minions deal more damage and have increased Cooldown Recovery Rate with Command Skills.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Bidding IIISupports Minion Skills. Supported Minions have significantly increased Cooldown Recovery Rate with Command Skills.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+CommandmentSupports Minions which have Command Skills. Supported Minions have massively increased cooldown recovery speed for Command Skills they use, but deal no damage with non-Command Skills.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Bone Shrapnel Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+DerangeSupports Skills which you use yourself which can deal damage. Supported Skills gain an Energy Shield cost equal to your Intelligence, while also dealing more non-Ailment Damage over time based off of your Intelligence. Cannot support Channelling Skills.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Profanity ISupports Skills you use yourself. Supported Skills consume a Corpse on use, dealing more Chaos Damage if they do.
+Profanity IISupports Skills you use yourself. Supported Skills consume many Corpses on use, dealing more Chaos Damage per Corpse consumed.
+FreezeforkSupports Skills which can fire Projectiles. Projectiles from Supported Skills always Fork when the initial Projectile Hits Frozen Enemies, but Supported Skills cannot build up Freeze themselves.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+VerglasSupports Skills you use yourself which can Hit Enemies. Supported Skills Gain a percentage of their Damage as Cold Damage when you destroy Ice Crystals.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+EmbitterSupports Skills which can Damage Enemies with Hits, causing all sources of Damage Gained to instead be treated as Damage Gained as extra Cold for Supported Skills.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Crazed MinionsSupports Minion Skills which summon Reviving Minions. Supported Minions deal significantly more Damage if they have Revived Recently.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+DeathmarchSupports Skills which create Persistent Minions. Supported Minions will restore Life to nearby Allied Minions on death, as well as removing Ailments from those Minions.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+AmbrosiaSupports Skills you use yourself which damage enemies with Hits. Supported Skills consume a percentage of your maximum Mana Flask charges, Gaining a percentage of damage as extra Lightning damage per Mana Flask charge consumed.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Ambrosia IISupports Skills you use yourself which damage enemies with Hits. Supported Skills consume a percentage of your maximum Mana Flask charges, Gaining a percentage of damage as extra Lightning damage per Mana Flask charge consumed.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+VolatilitySupports Skills you use yourself which can cause Damaging Hits. Supported Skills grant Volatility on Critical Hit.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+MusterSupports Skills which summon Minions. Supported Minions deal more Damage the more different kinds of Reviving Minions you have summoned.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Hulking MinionsSupports Skills which summon Persistent Minions. Supported Minions are larger, have more Life, and deal more Damage, but cost significantly more Spirit.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+CatharsisSupports any Skill you use yourself, causing supported Skill to detonate Volatility that is present on you. Supported Skill can only be used while you have a certain amount of Volatility and cannot support Skills which already have another Condition.
+GambleshotSupports Skills which fire Projectiles that are not ground targeted. Projectiles from Supported Skills randomly Fork, Chain or Pierce.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Static ShocksSupports Skills which can Hit enemies. Shocking an enemy with Hits from Supported Skills Triggers Static Shocks, causing that enemy to become a source of Lightning damage sending pulses towards nearby enemies.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Living LightningSupports Skills which cause Damaging Hits. Living Lightning Minions are created when dealing Lightning damage with Supported Skills - bundles of living electricity that target nearby enemies with Chaining Attacks. Enemies will not directly engage these Minions, and can pass through them. Does not modify skills used by Minions.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Living Lightning IISupports Skills which cause Damaging Hits. Living Lightning Minions are created when dealing Lightning damage with Supported Skills - bundles of living electricity that target nearby enemies with Chaining Attacks. Enemies will not directly engage these Minions, and can pass through them. Does not modify skills used by Minions.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+ElectromagnetismSupports Skills that Hit enemies. When Supported Skills Shock an enemy that is nearby other Shocked enemies, trigger Electromagnetism, sucking in nearby enemies, Hindering them, and dealing Lightning damage at an interval.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Esh's RadianceSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Contribute to Shock.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Atziri's Call[DNT-UNUSED] Supports Spells you use yourself which Hit enemies. On Critical Hit with supported Spells, Trigger Atziri's Storm at the location of the nearest enemy.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Kurgal's LeashSupports Commandable Minions causing you and the Supported Minion to gain Unholy Might when you Command them.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Varashta's BlessingSupports any Skill that can deal damage, causing it to deal more damage for each different Command Skill you have used in the past few seconds. Cannot modify the Skills of Minions.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Arbiter's IgnitionSupports Fire Spell Skills causing you to gain Elemental Archon when Igniting with them.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Thrill of the KillSupports Skills you use yourself which Hit enemies. Culling a Shocked enemy with Supported Skills infuses all of your Attacks with Lightning damage for a short time.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Thrill of the Kill IISupports Skills you use yourself which Hit enemies. Culling a Shocked enemy with Supported Skills infuses all of your Attacks with Lightning damage and grants an increased chance to Shock for a short time.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Coursing CurrentSupports Skills which Hit enemies. Shocking an enemy with Supported Skills Triggers Coursing Current, which sends Chaining Lightning Projectiles to nearby Drenched enemies.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Brittle ArmourSupports Skills which can Hit enemies. Hits with Supported Skills which Freeze enemies cause Physical damage against them to Break their Armour while they remain Frozen.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Practical Magic ISupports Skills which Hit enemies. Heavy Stunning an enemy with Supported Skills increases your Spell damage for a duration.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Practical Magic IISupports Skills which Hit enemies. Heavy Stunning an enemy with Supported Skills increases your Spell damage for a duration.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Blazing CriticalSupports Skills you use yourself which Hit enemies. Critical Hits with Supported Skills imbue all of your Attacks with Fire damage for a duration.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Concussive SpellsSupports Spells which Hit enemies. Supported Skills Daze on Critically Hitting enemies with Physical damage.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Prototype SeventeenSupports non-Channelling skill you use yourself that Hits enemies, causing it to gain Critical Hit chance based on Rage, but also remove all Rage upon Critically Hitting.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Uhtred's RiteSupports skills with Cooldowns, causing them to grant Overflowing Chalice when used. Supported skills deal more damage during the effect of your Life Flask and have increased Mana Cost Efficiency during the effect of your Mana Flask.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Trickster's ShardSupports non-instant Spells you cast yourself. Supported Spells will Trigger Fragment Self, creating a Fractured Mimic which will cast that Spell if you get enough of them.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Esh's ProwessSupports Lightning Skills that Hit, granting them an additional level and causing them to only roll the minimum or maximum value for Lightning damage. Does not Support Skills which do not have levels.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Uhtred's ConstellationSupports non-instant skills which have a cooldown, granting them two additional cooldown uses and more damage per different skill with a cooldown you have used recently.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Vorana's SiegeSupports skills which Hit targets and have an area of effect, increasing the affected area and causing it to Hit Isolated targets harder.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Mórrigan's InsightSupports any skill that Hits enemies, causing them to deal more damage and trigger Nature's Exchange when consuming Freeze on enemies. Cannot support skills that Consume Freeze.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Tul's AvalancheSupports Cascadable Spells you cast yourself, Sealing them when you Block, The Seals are broken when used, each making the Spell Echo. Cannot support skills with a Cooldown or which already gain Seals.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Runic ExtractionSupports any Skill that deals damage. Enemies you kill with supported Skills have a chance to drop a Verisium Infusion Remnant.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Scouring FlameSupports any skill that Hits enemies, causing inflicted Ignites to deal more damage but the skill to gain a Runic Ward cost.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
+Skeletal Frost Mage
+Undead
+monster no drops or experience [1]
+SkeletonFrostMagePlayerSummoned" data-category="MonsterVarieties">SpectreTagsbone_armour, bones, Caster, cold_affinity, is_unarmed, medium_height, medium_movement, not_dex, not_str, ranged, skeleton, slashing_weapon, Unarmed_onhit_audio, undead
+Life
+53%
+Energy Shield From Life
+15%
+Resistance
+0%
+50%
+0%
+Damage
+60%
+Accuracy
+100%
+Critical Hits Chance
+5%
+Critical Damage Bonus
++30%
+Attack Distance
+8 ~ 80
+Attack Time
+1 Second
+Damage Spread
+±30%
+Experience
+100%
+Model Size
+100%
+Type
+SkeletonFrostMagePlayerSummoned
+Metadata
+SkeletonFrostMagePlayerSummoned
+IsSummoned
+Y
+Reservation
+50
+Resistance
+0%
+50%
+0%
+Reservation
+30%
+Resistance
+0%
+50%
+0%
+The following values do not include map affix bonuses, monster buff bonuses, altar bonuses, atlas skill bonuses.
+Level
+68
+Life
+4,376
+Armour
+2,413
+Evasion Rating
+708
+Energy Shield
+656
+Damage
+140
+Spell Damage
+140
+Accuracy
+2,502
+Attack Time
+1
+Experience
+28,634
+Minion Life
+3,673
+Minion Energy Shield
+551
+Minion Damage
+581
+Minion Armour
+2,413
+The following values are skill base values and do not include map affix bonuses, monster buff bonuses, altar bonuses, atlas skill bonuses, monster base damage(ex: The Maven 150% multiplier), monster rarity bonuses (ex: unique 70% more, unique attack 33% less).
+FrostBoltSkeletonMageMinion
+Projectile, ProjectilesFromUser, Spell, Damage, Multicastable, Cold, Unleashable, Area, AttackInPlace
+Ice Shard
+Critical Hit Chance: 11%
+Cast Time: 1.25 sec
+Deals 562.1 to 843.2 Cold Damage
+100% chance for Hits to be Freezing
+100% more Freeze Buildup
+base is projectile [1]
+check for targets between initiator and projectile source [1]
+maintain projectile direction when using contact position [1]
+monster projectile variation [1064]
+projectile maximum duration override ms [180]
+projectile uses contact position [1]
+IceArmourSkeletonMageMinion
+Buff, Area, Duration, Minion, AreaSpell, AttackInPlace, Spell
+Ice Armour
+Cast Time: 1 sec
+Cooldown Time: 12 sec
+Command a Skeletal Frost Mage to target a location or Minion and apply Ice Armour to Minions in an area, reducing damage taken from Hits, causing damage to enemies that Hit them, and counting as Frozen for other effects.
+Ice Armour radius is 4 metres
+Ice Armour duration is 6 seconds
+Ice Armour grants 40% reduced damage taken from Hits
+Ice Armour deals 455.1 to 682.6 Cold damage to enemies
+is commandable skill [1]
+Show AI Script
+## Object Type
+version 2
+extends "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonPlayerSummoned"
+BaseEvents
+{
+set_minion_formation_frontline = false
+set_minion_formation_order = 4
+}
+Show Path of Building Spectre.lua -- src\Data\Spectres.lua
+minions["Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonFrostMagePlayerSummoned"] = {
+fireResist = 0,
+coldResist = 0,
+lightningResist = 0,
+chaosResist = 0,
+name = "Skeletal Frost Mage",
+life = 0.53,
+energyShield = 0.15,
+damage = 0.6,
+damageSpread = 0.3,
+attackTime = 1,
+attackRange = 80,
+accuracy = 1,
+weaponType1 = "Unarmed",
+skillList = {
+"FrostBoltSkeletonMageMinion",
+"IceArmourSkeletonMageMinion",
+},
+modList = {
+},
+}
+-- src\Data\Skills\spectre.lua
+skills["FrostBoltSkeletonMageMinion"] = {
+name = "Ice Shard",
+hidden = true,
+color = 4,
+baseEffectiveness = 0,
+incrementalEffectiveness = 0,
+skillTypes = {
+[SkillType.Projectile] = true,
+[SkillType.ProjectilesFromUser] = true,
+[SkillType.Spell] = true,
+[SkillType.Damage] = true,
+[SkillType.Multicastable] = true,
+[SkillType.Cold] = true,
+[SkillType.Unleashable] = true,
+[SkillType.Area] = true,
+[SkillType.AttackInPlace] = true,
+},
+statDescriptionScope = "skill_stat_descriptions",
+castTime = 1.25,
+baseFlags = {
+area = true,
+spell = true,
+projectile = true,
+},
+baseMods = {
+},
+qualityStats = {
+},
+stats = {
+"spell_minimum_base_cold_damage",
+"spell_maximum_base_cold_damage",
+"monster_projectile_variation",
+"base_chance_to_freeze_%",
+"active_skill_hit_damage_freeze_multiplier_+%_final",
+"projectile_maximum_duration_override_ms",
+"base_is_projectile",
+"projectile_uses_contact_position",
+"check_for_targets_between_initiator_and_projectile_source",
+"maintain_projectile_direction_when_using_contact_position",
+},
+levels = {
+[1] = {0.80000001192093, 1.2000000476837, 1064, 100, 100, 180, critChance = 11, levelRequirement = 1, statInterpolation = {3, 3}, cost = { }, },
+},
+}
+-- src\Data\Skills\spectre.lua
+skills["IceArmourSkeletonMageMinion"] = {
+name = "Ice Armour",
+hidden = true,
+color = 4,
+baseEffectiveness = 0,
+incrementalEffectiveness = 0,
+description = "[Command] a Skeletal Frost Mage to target a location or [Minion] and apply Ice Armour to [Minion|Minions] in an area, reducing damage taken from [Hit|Hits], causing damage to enemies that [Hit] them, and counting as [Freeze|Frozen] for other effects.",
+skillTypes = {
+[SkillType.Buff] = true,
+[SkillType.Area] = true,
+[SkillType.Duration] = true,
+[SkillType.Minion] = true,
+[SkillType.AreaSpell] = true,
+[SkillType.AttackInPlace] = true,
+[SkillType.Spell] = true,
+},
+statDescriptionScope = "apply_rimeshield",
+castTime = 1,
+baseFlags = {
+area = true,
+spell = true,
+duration = true,
+},
+baseMods = {
+},
+qualityStats = {
+},
+stats = {
+"spell_minimum_added_cold_damage",
+"spell_maximum_added_cold_damage",
+"active_skill_base_area_of_effect_radius",
+"base_skill_effect_duration",
+"rime_damage_taken_+%_final",
+"is_commandable_skill",
+},
+levels = {
+[1] = {0.80000001192093, 1.2000000476837, 40, 6000, -40, levelRequirement = 1, statInterpolation = {3, 3}, cost = { }, },
+},
+}
+## monster no drops or experience [1]
+FamilyMonsterNoDropsOrExperienceDomainsMonster (3)GenerationTypeUnique (3)Stats
+- monster no drops or experience 1 — 1 Global — Unscalable Value
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

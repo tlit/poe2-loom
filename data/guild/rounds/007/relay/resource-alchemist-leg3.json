@@ -1,0 +1,335 @@
+{
+ "leg": 3,
+ "stage": "Armour",
+ "persona": "ailment-scholar",
+ "personaName": "The Ailment Scholar",
+ "build": {
+  "title": "The Sentry's Ledger: Flameblast on the Solar Orb",
+  "pitch": "An Acolyte of Chayula places Solar Orb on the boss, then channels Flameblast centred on the orb from a safe distance. Each 10-stage release lays a large Ignite that the next release overwrites, and Ignite speed turns the tail that would otherwise be lost into damage, up to the point where each Ignite ends just as the next one lands.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Waking Dream, Chayula's Gift, Choice of Power, Unravelling (option: Your Chaos Damage also contributes to Flammability and Ignite Magnitudes)",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Waking Dream",
+    "why": "Grants Into the Breach, which makes a Flame of Chayula every 1.4 s within 8.5 m (cached page, level 1 row). It is also required for Unravelling (1.0 line 759). It reserves Spirit: the cached page carries HasReservation and a fix note saying supports change its Spirit cost. See the Spirit line."
+   },
+   {
+    "order": 2,
+    "node": "Chayula's Gift",
+    "why": "The floor's mitigation layer, never spent by the engine. It doubles Chaos Resistance, adds +10% to its maximum, and in 1.0 takes 20% of Physical Damage as Chaos (line 763). At 40% Chaos Resistance from gear, doubled to 80%, the converted fifth of a Physical hit is cut to 4% of the hit."
+   },
+   {
+    "order": 3,
+    "node": "Choice of Power",
+    "why": "Makes every Flame Purple (7% extra Chaos per stack, Into the Breach page) and gives Remnants 50% increased effect. It is upside only: it feeds Unravelling. It costs the Life and Mana leech Flames, which the Mana ledger below does not count on."
+   },
+   {
+    "order": 4,
+    "node": "Unravelling",
+    "why": "Take the option 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes' (line 761). Purple Chaos on the Flameblast hit then feeds Ignite, about ×1.28 at 4 stacks. Collecting the Flames means walking to them at −70% move speed while channelling (L16: about 60% pickup), so this stays out of the floor (L18, L19)."
+   }
+  ],
+  "engine": "DAMAGE: Flameblast centred on Solar Orb ('Flameblast can target a Solar Orb to be centred on the Orb', cached Solar Orb page). In 1.0 Flameblast has no cooldown (line 896) and gets 10% more Magnitude of Damaging Ailments per Stage (line 639). At gem 20 it deals 244–367 Fire (305.5 average), 75% more per Stage, up to 10 Stages. The floor takes the conservative stage readings: ×7.75 for damage and ×1.9 for ailments (L18). CYCLE: 2.5 s of stages plus a 0.6 s end animation is 3.1 s per release. Recasting the orb takes 0.8 s every 10 s. Timeline: 3 releases plus 1 orb cast per 10.1 s, so the gaps between releases are 3.1, 3.1 and 3.9 s. OVERWRITE: Ignite lasts 5 s (line 543), cut to 4.5 s by Swift Affliction II's 10% less duration. It is 20%/s of the final Fire Hit (cached Ignite page, L17). The damage one Ignite deals before it is overwritten is rate × min(duration, gap). Speed up to 4.5 / 3.1 = ×1.45 is pure damage; beyond that it adds nothing. The floor's speed is Ignite III's 30% faster (line 1231, released). It no longer rests on The Sentry's 'recently' counter, which was from memory. FLOOR SHEET (gem-only, no tree or gear increases, boss at 0% Fire Resistance): hit 305.5 × 7.75 × 0.8 (Searing Flame II) = 1,894 per release. Ignite rate 0.2 × 1,894 = 379/s × 1.75 (Searing Flame II) × 1.3 (Swift Affliction II, line 1314) × 1.9 (stages) × 1.3 (Fire Exposure, −30%, line 548) = 2,129/s before speed. Per 10.1 s at ×1.3 speed: 2,129 × (3.1×1.3 + 3.1×1.3 + 4.5) = 2,129 × 12.56 = 26,735, so 2,647/s, × 0.9 for interrupts = 2,382 Ignite DPS. Hits: 1,894 × 1.3 × 3 × 0.9 / 10.1 = 658. FLOOR ≈ 3,040 DPS on one timeline. Upside 1, speed to the ×1.45 ceiling (Ignite III plus The Sentry, if they stack): 2,129 × 13.5 / 10.1 × 0.9 = 2,561, so ≈ 3,220 in total (+6%). Upside 2, tree (pre-1.0 tree, speculative stacking): Immolation + Flamekeeper + 4 small 10% nodes = +80% Ignite Magnitude, ≈ 4,950. Every +100% increased Fire or Spell Damage then doubles the whole sheet. Upside 3: Unravelling ×1.28 on the Ignite share, if the test settles the pickups. The orb is not the damage. It anchors the explosion on the boss while you stand back, and it clears packs.",
+  "skills": [
+   {
+    "name": "Flameblast",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Searing Flame II",
+     "Fire Exposure",
+     "Swift Affliction II",
+     "Ignite III"
+    ],
+    "why": "The payoff. Searing Flame II: ×0.8 Hit, ×1.75 Ignite (line 1298). Fire Exposure: −30% for 8 s on Igniting (line 548), ×1.3 against a 0% boss. Cost multiplier 120% (page). Swift Affliction II: in 1.0 adds 30% more Damaging Ailment magnitude (line 1314). Its 10% less duration (page) only lowers the speed ceiling from ×1.61 to ×1.45, and the floor's ×1.3 sits under it. It replaces Uhtred's Rite, which cannot go here (see cut). Ignite III: 50% more Flammability Magnitude, insurance for the first day-one test, and 30% faster (line 1231): the floor's speed. Cost multiplier 120% (page). Gem move: none. Fill the sockets in this order: Searing Flame, Fire Exposure, Swift Affliction, Ignite."
+   },
+   {
+    "name": "Solar Orb",
+    "role": "utility",
+    "set": 1,
+    "supports": [
+     "Ignite I"
+    ],
+    "why": "0 Mana, 0.8 s cast, castable while moving, lasts 10 s (cached page, not in the 1.0 notes). It anchors Flameblast. Its ignite as though dealing 287–430 at gem 20 (level table, L18) primes The Sentry's counter and Ignites packs. Ignite I (30% more Flammability, 20% faster, line 1229) is priced as clear only."
+   },
+   {
+    "name": "Into the Breach",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by Waking Dream. Persistent and reserves Spirit (L15). No supports: each one raises the Spirit cost, and Into the Breach feeds only upside. Drop order if Spirit runs short: Into the Breach goes before Ghost Dance, because Ghost Dance is a defence and Into the Breach is upside only."
+   },
+   {
+    "name": "Ghost Dance",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Read this leg: reserves 30 Spirit. You gain a Ghost Shroud every 10.1 s at gem 20 (11.7 s at gem 4), up to 3 Shrouds. A Hit consumes one and recovers Energy Shield based on Evasion. After losing a Shroud you regenerate 2% of Evasion as ES per second. At about 2,500 Evasion that is 50 ES/s after each hit. The engine never spends it, so it is the second unspent layer."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Endgame: rare caster Staff with + levels to Fire Spell Skills and increased Spell Damage. Levelling: The Sentry (Gothic Quarterstaff, 1.0 copy: 'your ignites deal Damage 10% faster per Ignite you have inflicted recently, up to a maximum of 200%')",
+    "why": "Demoted this leg. With Swift Affliction II, the speed ceiling is ×1.45 and Ignite III already gives ×1.3, so The Sentry adds at most +6% to the floor (upside 1). It is a fine levelling weapon from level 11. Any + levels and Spell Damage rare beats it at maps (memory: about ×1.5–1.9 for the rare).",
+    "required": false
+   },
+   {
+    "slot": "helmet",
+    "name": "The Hollow Mask",
+    "why": "Kept as a defence piece: 15% additional Physical Damage Reduction (never spent) and +60–80 maximum Life. It also has 80–100% increased Reservation Efficiency of Remnant Skills, which roughly halves Into the Breach's Spirit. Its −10% to all Elemental Resistances must be made up on the rings and boots. Fallback: a rare Evasion/ES helmet with Life and resistances, at the cost of the 15% reduction (largest Physical hit 6,500 → 5,600).",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Evasion/Energy Shield body armour: +maximum Life, % increased Evasion and Energy Shield, +Chaos Resistance, one Elemental Resistance",
+    "why": "The largest share of the ES and Evasion pool that Ghost Dance runs on, and Chaos Resistance that Chayula's Gift doubles.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: + levels to Fire Spell Skills (memory), increased Mana Regeneration Rate, +Spirit, +Chaos Resistance",
+    "why": "Levels multiply the whole sheet. Regeneration carries the Mana ledger. Spirit covers Ghost Dance.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: increased Mana Regeneration Rate, Fire and Cold Resistance, increased Fire Damage",
+    "why": "Covers the Mask's −10% and the Mana ledger.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: +Chaos Resistance, Lightning Resistance, maximum Life",
+    "why": "Every 1% Chaos Resistance counts double under Chayula's Gift. The target is 40% from gear in total.",
+    "required": false
+   },
+   {
+    "slot": "belt",
+    "name": "Rare belt: maximum Life, Stun Threshold, Resistances, Mana Flask charges",
+    "why": "The Life Flask is no longer a damage trigger. The belt now buys pool and channel safety.",
+    "required": false
+   },
+   {
+    "slot": "gloves",
+    "name": "Rare Evasion/ES gloves: Life, Resistances, Chaos Resistance",
+    "why": "Avoid Cast Speed. It shortens the cycle below the 3.1 s the speed sums assume, and it raises Flameblast's cost ('Modifiers to cast speed also affect this skill's cost', page).",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare Evasion/ES boots: Movement Speed, Life, Resistances",
+    "why": "Repositioning between releases.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Recovery only. Press below 50% Life or straight after a big hit.",
+    "required": false
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Covers channel bursts. Press when the Mana globe drops under half.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "increased Ignite Magnitude",
+    "why": "A direct multiplier on 78% of the floor (the Ignite share). From the pre-1.0 (0.5) tree: no 1.0 tree is imported yet, so these names are today's.",
+    "nodes": [
+     "Immolation (25%)",
+     "Flamekeeper (20% Fire, 15% Ignite Magnitude)",
+     "Slow Burn (20% Magnitude, 20% duration: the duration lifts the speed ceiling)",
+     "small 10% Ignite Magnitude nodes"
+    ]
+   },
+   {
+    "keyword": "increased Spell Damage / increased Fire Damage",
+    "why": "Raises the final Hit, so the Ignite gets it once through the 0.2 × Hit rule (L17).",
+    "nodes": [
+     "Flamekeeper"
+    ]
+   },
+   {
+    "keyword": "Ignite Duration",
+    "why": "Underrated here: each +10% duration raises the speed ceiling by 0.145, which makes room for The Sentry's speed.",
+    "nodes": [
+     "Slow Burn"
+    ]
+   },
+   {
+    "keyword": "Mana Regeneration Rate",
+    "why": "The ledger needs +50% at 1,000 Mana to break even (below).",
+    "nodes": []
+   },
+   {
+    "keyword": "Chaos Resistance / maximum Chaos Resistance",
+    "why": "Doubled by Chayula's Gift.",
+    "nodes": []
+   },
+   {
+    "keyword": "Stun Threshold / Ailment Threshold",
+    "why": "Keeps the channel alive. These stop interruption, not damage (L5).",
+    "nodes": []
+   },
+   {
+    "keyword": "Avoid: Penetrates Fire Resistance",
+    "why": "Burn Away's penetration acts on Hits only (Elemental Penetration page), so it gives about 22% of the floor nothing. Take its Ignite Magnitude only if it is on the way.",
+    "nodes": [
+     "Burn Away"
+    ]
+   }
+  ],
+  "defences": [
+   "Layer 1, never spent: Chayula's Gift. 20% of Physical is taken as Chaos at 80% Chaos Resistance (40% from gear, doubled), so that fifth arrives as 4% of the hit.",
+   "Layer 2, never spent: The Hollow Mask's 15% additional Physical Damage Reduction.",
+   "Layer 3, never spent: Ghost Dance. 3 Shrouds, one every 10.1 s, each Hit consumes one for ES based on Evasion, then 2% of Evasion per second as ES regeneration (about 50/s at 2,500 Evasion).",
+   "Largest survivable hit (L5), with a target pool of 3,200 Life plus 1,500 ES = 4,700. Physical: 0.8 × 0.85 + 0.2 × 0.2 = 0.72 of raw taken, so about 6,500 raw. Elemental at 75%: 18,800 raw. Chaos at 80%: 23,500 raw. Evasion is not counted in these.",
+   "Channel and dodge: Flameblast moves at −70% speed, and a dodge-roll ends the channel. Rule: if at 5 or more Stages, release, then roll. Priced at one interrupt per 15 s losing about 1.5 s of stages: ×0.9 in the floor. The running Ignite keeps ticking for its 3.46 s through the roll.",
+   "Spirit line (L15): Ghost Dance 30 (read). Into the Breach's base cost is not on the cached page: about 30 from memory, about 15–17 after the Mask's 80–100% efficiency, with no supports. Total about 47 against about 100 Spirit (memory). Drop order: Into the Breach first (upside only), Ghost Dance last.",
+   "Mana ledger (L13), on a lone boss: Flameblast 57.5/s × 1.2 (Fire Exposure) × 1.2 (Ignite III) = 82.8/s while channelling. Searing Flame II and Swift Affliction II show no cost multiplier on their pages, so they are taken as 100%. Over the timeline that is 82.8 × 7.5 s / 10.1 s = 61.5/s. Solar Orb costs 0. Income: 1,000 Mana × 4%/s base (memory) = 40/s, × 1.6 with +60% increased regeneration from gear and tree = 64/s. Net +2.5/s. Without the increases it is −21.5/s, which empties 1,000 Mana in about 46 s. The Mana Flask then covers it at about 1 press per 15 s."
+  ],
+  "progression": {
+   "levelling": "Acts 1–2: Solar Orb with Ignite I, recast under packs. The Sentry from level 11 if a copy drops, otherwise any staff with added Fire. Flameblast from its first availability (no cooldown in 1.0, line 896). Fill its sockets in this order: Searing Flame I then II, Fire Exposure, Swift Affliction I then II (both carry the 1.0 30% ailment bonus, line 1314), Ignite II then III. The primer at every stage is the orb's guaranteed ignite. Ghost Dance from gem level 4 (level 10 requirement) once 30 Spirit is free. Into the Breach when Waking Dream is taken. Defence order: Elemental Resistances to 75%, then Chaos Resistance toward 40%.",
+   "earlyMaps": "The Hollow Mask (the Physical hit cap goes from about 5,600 to 6,500). Rings and amulet with Mana Regeneration to clear the −21.5/s deficit. Path Immolation and Flamekeeper. Swap The Sentry for a + levels rare Staff once one rolls Spell Damage.",
+   "endgame": "Ignite Magnitude nodes up to about +80%, and Slow Burn's duration so that The Sentry's speed has room under the ceiling (if you go back to it). Chaos Resistance to 40% from gear for the 80% doubled cap. Then Unravelling's Chaos once the pickup test is settled."
+  },
+  "playstyle": "(1) Solar Orb under the boss, recast when it fades (every 10 s) or the boss leaves it. (2) Hold Flameblast aimed at the orb, standing at range. The explosion grows on the orb. Release at 10 Stages (about 2.5 s; from memory, the Stage count shows on the buff bar). (3) Mana Flask when the globe is under half. Life Flask below half Life. (4) Slam coming: release if at 5 or more Stages, then roll. Packs: orb into the pack, one short Flameblast, walk on. It feels like loading a mortar and stepping out of the line of fire.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "First day-one test (L20), the biggest assumption: does a 10-Stage Flameblast release Ignite a pinnacle boss every time? Count ignites over 10 releases on the highest boss available. Fallback if fewer than 8 of 10 ignite: drop Swift Affliction II for Ignite II-style Flammability insurance on the orb, and price Flameblast as a hit nuke. Expected loss: about 55% of the floor.",
+   "Second test (upside only): do Ignite III's 30% and The Sentry's 10% per Ignite stack, and does Swift Affliction II's 10% less duration hit Ignite (page: 'Damaging Ailments they inflict', so yes as read)?",
+   "Mana: the 4% base regeneration is from memory. If it is lower, the deficit grows and the Mana Flask must cover it.",
+   "Into the Breach's Spirit cost is not on the cached page (memory: about 30).",
+   "Stage readings: ×7.75 and ×1.9 are conservative. ×8.5 and ×2.0 would add about +12%.",
+   "Fire Exposure's −30% may be lower on some bosses (memory). The floor assumes 0% boss resistance with full Exposure."
+  ],
+  "evidence": [
+   {
+    "claim": "Uhtred's Rite supports only skills with Cooldowns; Flameblast's cooldown is removed in 1.0",
+    "source": "Uhtred's Rite cached page line 13; Version_1.0.0.txt line 896",
+    "rank": "released"
+   },
+   {
+    "claim": "Swift Affliction I and II grant 30% more Damaging Ailment magnitude in 1.0; II has 10% less Duration of Supported Skills and Damaging Ailments",
+    "source": "Version_1.0.0.txt line 1314; node tools/poe2db.mjs page \"Swift Affliction II\"",
+    "rank": "released"
+   },
+   {
+    "claim": "Ghost Dance reserves 30 Spirit, gives a Shroud every 10.1–11.7 s (max 3), and 2% of Evasion as ES regeneration per second after losing one",
+    "source": "node tools/poe2db.mjs page \"Ghost Dance\"; not in the 1.0 notes",
+    "rank": "released"
+   },
+   {
+    "claim": "Fire Exposure and Ignite III have 120% cost multipliers; Flameblast costs 27.78–57.5 Mana/s, scaled by cast speed",
+    "source": "cached Fire_Exposure, Ignite_III and Flameblast pages",
+    "rank": "released"
+   },
+   {
+    "claim": "Ignite III 50% more Flammability, 30% faster; Searing Flame II ×0.8 Hit, ×1.75 Ignite; Ignite I 30% / 20%",
+    "source": "Version_1.0.0.txt lines 1231, 1298, 1229",
+    "rank": "released"
+   },
+   {
+    "claim": "Into the Breach reserves Spirit and its supports change that cost",
+    "source": "cached Into the Breach page lines 91, 107",
+    "rank": "released"
+   },
+   {
+    "claim": "The Hollow Mask: 15% additional Physical Damage Reduction, 80–100% increased Reservation Efficiency of Remnant Skills, +60–80 Life",
+    "source": "cached The Hollow Mask page",
+    "rank": "released"
+   },
+   {
+    "claim": "Chayula's Gift takes 20% of Physical as Chaos; Unravelling's Chaos-into-Ignite option",
+    "source": "Version_1.0.0.txt lines 759–763",
+    "rank": "released"
+   },
+   {
+    "claim": "Immolation, Flamekeeper, Slow Burn, Burn Away and small Ignite Magnitude nodes",
+    "source": "node tools/tree-search.mjs \"Ignite Magnitude\" (0.5 tree, pre-1.0 only)",
+    "rank": "memory"
+   },
+   {
+    "claim": "The Sentry 1.0 rework; Flameblast 10% more ailment magnitude per Stage; Ignite 5 s",
+    "source": "Version_1.0.0.txt lines 502, 639, 543",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L12/L2: checked each support against its page. Uhtred's Rite needs a Cooldown, and Flameblast has none in 1.0, so its socket was empty in practice. Replaced with Swift Affliction II at a released ×1.3.",
+   "L18: the floor's speed now comes from Ignite III (released), not from The Sentry's 'recently' counter (memory). Tree nodes are upside only, because the tree is pre-1.0.",
+   "L3/L10: Ignite damage is summed gap by gap as rate × min(duration, gap) over the real 3.1/3.1/3.9 s gaps. This replaces the ×0.99 guess, and the speed ceiling is recomputed as ×1.45 after Swift Affliction's duration cut.",
+   "L5: largest survivable hit for Physical, Elemental and Chaos, plus a priced dodge rule.",
+   "L13: Mana ledger rebuilt from the cost multipliers on the pages, with the deficit and the time to empty without the regeneration increases.",
+   "L15: Spirit line with Ghost Dance read at 30. The drop order is flipped so the defence is kept over the upside.",
+   "L9: The Sentry is demoted because it now earns at most +6%. Burn Away is flagged because its penetration skips the Ignite.",
+   "L8: flask rules and the Stage-count release rule. L1: no support appears on two skills."
+  ],
+  "inCharacter": "I read the Uhtred's Rite line twice: 'Supports skills with Cooldowns.' Flameblast has had none since line 896, so that socket was an empty promise. Swift Affliction II's thirty percent goes there instead, and it is real. Ignite III now pays the floor's speed on its own, and the ledger is honest at about three thousand before a single tree point."
+ },
+ "handoff": {
+  "kept": [
+   "Flameblast centred on Solar Orb: a stand-back channel with a guaranteed anchor, and every remaining socket is a priced multiplier.",
+   "The overwrite and speed-ceiling idea, recomputed gap by gap.",
+   "The ascendancy order: Chayula's Gift is the floor's defence, and Choice of Power and Unravelling are labelled upside.",
+   "The Hollow Mask, now as a defence piece (15% additional Physical reduction).",
+   "The first day-one test: Flameblast's ignite rate on a pinnacle."
+  ],
+  "changed": [
+   {
+    "what": "The floor's Ignite speed now comes from Ignite III's 30% instead of The Sentry's counter",
+    "why": "Ignite III's speed is a released line; The Sentry's 'recently' counter rested on memory (L18)."
+   },
+   {
+    "what": "The floor went from about 2,810 to about 3,040 DPS, summed over each gap",
+    "why": "Uhtred's Rite's ×1.1 is gone and Swift Affliction's ×1.3 is in. The ×0.99 gap guess is replaced by min(duration, gap) for each of the three gaps."
+   },
+   {
+    "what": "The Sentry is demoted to the levelling weapon; the endgame weapon is a rare + levels Staff",
+    "why": "The ceiling falls to ×1.45 with 4.5 s Ignites, so The Sentry adds at most +6%."
+   },
+   {
+    "what": "Spirit drop order flipped: Into the Breach goes first",
+    "why": "Ghost Dance is a defence never spent; Into the Breach only feeds upside."
+   },
+   {
+    "what": "Mana ledger rebuilt to 61.5/s against 64/s income",
+    "why": "Cost multipliers are now read from the pages (1.2 × 1.2), and Uhtred's Mana line is gone."
+   },
+   {
+    "what": "Gloves: no Cast Speed",
+    "why": "It shortens the cycle the sheet is built on and raises the channel's cost."
+   }
+  ],
+  "added": [
+   "Swift Affliction II on Flameblast",
+   "Ghost Dance numbers read from its page (30 Spirit, Shroud timing, ES regeneration)",
+   "Largest-hit figures for Physical, Elemental and Chaos",
+   "Tree keywords with named notables (0.5 tree, upside) and an avoid note on Burn Away",
+   "A second test on how the speed sources stack"
+  ],
+  "cut": [
+   {
+    "what": "Uhtred's Rite",
+    "why": "Its page says 'Supports skills with Cooldowns', and Flameblast's cooldown was removed (line 896). The socket did nothing."
+   },
+   {
+    "what": "The Life Flask as a damage trigger, and the belt's flask-charge plan",
+    "why": "Uhtred's Rite was the only reason for them."
+   }
+  ],
+  "forNext": "The weakest parts are the Mana ledger's 4% base regeneration and Into the Breach's Spirit cost, both from memory. Day one also has to show that a 10-Stage release Ignites a pinnacle (the first test) before any of the 3,040 is real."
+ },
+ "run": {
+  "secs": 170,
+  "lookups": 6,
+  "cost": 0.9115097999999999,
+  "agent": "claude"
+ }
+}

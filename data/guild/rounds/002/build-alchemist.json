@@ -1,0 +1,255 @@
+{
+ "id": "002-alchemist",
+ "round": 2,
+ "persona": "alchemist",
+ "personaName": "The Off-Meta Alchemist",
+ "kind": "streamer",
+ "revisedFrom": "The Puppet Thaw: Inverted-Resistance Frost Orchestra",
+ "build": {
+  "title": "The Puppet Thaw, Second Draft: Freeze-Window Inversion Caster",
+  "pitch": "Idle Hands Puppets cast three or four different no-cooldown cold spells for you and stack Skill Speed. The Pandemonius makes a Frozen enemy's resistance work in reverse, so a monster at +40% Cold Resistance takes 140% damage instead of 60%. This draft costs the trick honestly: it is a big win on Rares with resistance map mods, a small one on pinnacles, and it still works as a plain Stage 2 cold caster if the amulet never drops.",
+  "class": "Sorceress",
+  "ascendancy": "Stormweaver. Take the nodes in this order: Constant Gale (You have Arcane Surge, which keeps the mana bar full for Idle Hands), then Force of Will (20% of Damage is taken from Mana before Life), then Shaper of Winter (All Damage from Hits Contributes to Chill Magnitude), and last whichever 1.0 node adds Freeze or mana. Skip Heavy Snows: its 25% less Chill Magnitude works against Heart of Ice. Names and wording come from the imported 0.5 tree (PoB2). The 1.0 ascendancy has not been imported, so treat the order as speculative.",
+  "engine": "MAPS: you press Frostbolt and cast Ice Nova on it, and the Puppets cast everything else. BOSSES: when the boss is Frozen, you press Snap. That is three buttons plus dodge roll; Arctic Armour is a persistent buff you never press. Glossary: Chill = the enemy is slowed. Freeze = the enemy cannot act; you fill a Freeze bar with hits. Presence = the circle around your character. Puppets = copies of you made by the Idle Hands gloves, which cast your spells. Full Mana = your mana bar is full. Inverted resistance = while an enemy is Frozen, its Elemental Resistance counts as negative. A boss at +40% normally takes 60% damage; Frozen, it takes 140%. Step 1: weapon set 1 holds Frostbolt, Ice Nova, Eye of Winter and Freezing Shards. All four are damaging, non-Channelling spells with no cooldown, so the Puppets can cast all of them. Each different spell they cast adds one stacking Skill Speed buff, and the gloves add 12% increased Skill Speed on Full Mana. Eye of Winter lost its cooldown in 1.0 and replaces Snap in the Puppet pool, so Puppets never consume Freeze. Step 2: Arctic Armour (1.0: 300% more Chill Magnitude, 200% more Freeze Buildup) and the Freeze Buildup nodes fill the Freeze bar. Heart of Ice Chills everything in your Presence, which also Blinds it on Hit. Step 3: Snap sits on weapon set 2, so only you cast it. In 1.0 it can Consume Freeze multiple times on Rare and Unique enemies, which is why you only press it on Rares and bosses. Pressing it swaps weapon sets automatically (from memory, check in game). Note that Snap lost its 50% more damage against Unique enemies in 1.0 (line 910) and now has a 0.75 s cast time. The reading this build assumes: the sign of the final resistance value is flipped. Any reduction (Exposure, penetration, Deep Freeze) moves the value towards zero before the flip, and a 0% monster pushed to -10% becomes +10%. So the Stage 3 rule is no penetration, no Exposure and no resistance-lowering curses. COSTED MULTIPLIER (speculative uptime figures): on a pinnacle, assume a Freeze window of about 1 s every 6–8 s, so about 15% uptime. At +40% boss resistance, the averaged multiplier is 0.15×1.40 + 0.85×0.60 = 0.72 of 0%-resistance damage. A no-penetration caster without the amulet would deal 0.60, so the gain is about 1.2x. At 0% boss resistance the gain is 1.0x, nothing. The real home is Rares on maps with the 'monsters have +% Elemental Resistances' mod. Assume a Rare at +40% is Frozen about 50% of the time (repeated Snap consumes and Arctic Armour): 0.5×1.40 + 0.5×0.60 = 1.00, against 0.60 without the amulet, so about 1.67x. At +75% and 50% uptime: 0.5×1.75 + 0.5×0.25 = 1.00 against 0.25, so about 4x averaged. The 7x figure is the peak inside a Freeze window, not the average. Thin Ice (50% increased Damage with Hits against Frozen Enemies) adds to the increased pool, so it is worth roughly 1.1–1.2x inside windows.",
+  "skills": [
+   {
+    "name": "Frostbolt",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Controlled Destruction"
+    ],
+    "why": "Your map button. In 1.0 it has +10% chance to fire 8 more projectiles in a circle, and it is the target for Ice Nova. It is also a Puppet spell stack. Controlled Destruction gives 30% more Hit damage in 1.0 (line 1172) and is used on this skill only."
+   },
+   {
+    "name": "Ice Nova",
+    "role": "clear",
+    "set": 1,
+    "supports": [
+     "Magnified Area"
+    ],
+    "why": "Cast it on your Frostbolt to clear the pack. Infusions are optional: in 1.0 it has a 20% chance not to consume them. The Infusion loop from the last draft is dropped because it was a term newcomers could not follow. It is the second Puppet stack. The support name is from memory; check it in game."
+   },
+   {
+    "name": "Eye of Winter",
+    "role": "clear",
+    "set": 1,
+    "supports": [],
+    "why": "Its cooldown was removed in 1.0 (line 896), so Puppets can cast it. Its first Hit against each enemy deals 400% more damage (line 901), which suits Puppets that cast it once and leave. The 2 s cast time does not matter because you never cast it yourself. It replaces Snap in the Puppet pool, so Puppets stop eating Freeze."
+   },
+   {
+    "name": "Freezing Shards",
+    "role": "clear",
+    "set": 1,
+    "supports": [],
+    "why": "The fourth Puppet stack: a cheap projectile spray that adds Freeze Buildup. It is optional. If mana cost pushes you off Full Mana, drop it and run three stacks."
+   },
+   {
+    "name": "Snap",
+    "role": "single-target",
+    "set": 2,
+    "supports": [
+     "Concentrated Area"
+    ],
+    "why": "Your boss button, and only yours: it is on set 2, so Puppets cannot cast it. In 1.0 it consumes Freeze multiple times on Rare and Unique enemies (line 910). Carried-over downsides: 0.75 s cast time, and the 50% more damage against Unique enemies is gone. Concentrated Area tightens its area for bosses (name from memory). The support count is one per skill (L1)."
+   },
+   {
+    "name": "Arctic Armour",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "A persistent buff that costs Spirit and is never pressed. In 1.0: 300% more Chill Magnitude, 200% more Freeze Buildup, and 164–246 Cold Damage at gem level 20. Carried-over nerf: only 5% increased Armour per Stage (line 617). It counts as a Buff, so Puppets do not cast it."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "gloves",
+    "name": "Idle Hands (a copy with the Idle Hands Skill)",
+    "why": "Stage 2. Puppets plus a Skill Speed stack per different spell, plus 12% increased Skill Speed on Full Mana. It replaces the old 25% increased Attack Speed on Full Mana. This is a big quality-of-life and clear upgrade, but the build runs without it in Stage 1.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "The Pandemonius (1.0 copy; existing items are not affected)",
+    "why": "Stage 3, the build's identity. It grants Heart of Ice (Chills enemies in your Presence), inverts Monster Elemental Resistances for Hits against Frozen enemies, Blinds Chilled enemies on Hit (a free defence layer the last draft missed) and gives +50–100% Cold Resistance. Without it this is the Stage 2 caster.",
+    "required": true
+   },
+   {
+    "slot": "weapon",
+    "name": "Rare wand: + levels to Cold Spell Skills, increased Freeze Buildup, Cast Speed",
+    "why": "Gem levels raise every spell the Puppets cast. Penetration mods are fine in Stages 1–2 but must go once the amulet is on.",
+    "required": false
+   },
+   {
+    "slot": "offhand",
+    "name": "Rare focus: Energy Shield, maximum Mana, Mana Regeneration",
+    "why": "A bigger mana bar keeps you on Full Mana for the gloves and feeds Force of Will.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Energy Shield robe with Spirit and maximum Mana",
+    "why": "The main pool, plus Spirit for Arctic Armour.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: Mana Regeneration, Chaos Resistance, elemental resistances",
+    "why": "Mana sustain is the Hardcore critic's weak point, and chaos resistance has a target to meet.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm",
+    "why": "The answer to Freeze on you. Together with Icebreaker it is the ailment layer.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "increased Freeze Buildup",
+    "why": "Uptime is the real multiplier: every extra 10% Freeze uptime on a +40% target is worth about +0.08 of 0%-resistance damage.",
+    "nodes": [
+     "Perpetual Freeze",
+     "Thin Ice",
+     "Climate Change",
+     "Essence of the Mountain"
+    ]
+   },
+   {
+    "keyword": "Chill and Freeze Duration on Enemies",
+    "why": "A longer window means more Snap consumes inside it. Search for this before any damage node.",
+    "nodes": [
+     "Perpetual Freeze"
+    ]
+   },
+   {
+    "keyword": "Damage with Hits against Frozen Enemies",
+    "why": "Thin Ice's 50% increased works only inside the windows, so it is worth about 1.1–1.2x averaged.",
+    "nodes": [
+     "Thin Ice"
+    ]
+   },
+   {
+    "keyword": "maximum Energy Shield as additional Freeze Threshold",
+    "why": "Your own Freeze defence.",
+    "nodes": [
+     "Icebreaker",
+     "Warm the Heart",
+     "Cold Coat"
+    ]
+   },
+   {
+    "keyword": "faster start of Energy Shield Recharge",
+    "why": "The recovery layer.",
+    "nodes": [
+     "Rapid Recharge",
+     "Dependable Ward"
+    ]
+   },
+   {
+    "keyword": "Blind Effect",
+    "why": "Heart of Ice plus The Pandemonius Blinds everything around you, and Blind Effect makes that layer stronger.",
+    "nodes": [
+     "Pocket Sand",
+     "Frantic Swings"
+    ]
+   },
+   {
+    "keyword": "AVOID once The Pandemonius is on: resistance reduction, penetration, Exposure",
+    "why": "Under the flipped reading these lower your damage. Glaciation is a penetration notable (Penetrates 18% Cold Resistance), not a support: the last draft wrongly socketed it. Cold Exposure in 1.0 applies Exposure on Freeze, which is exactly the wrong moment. Heavy Frost ('ignore non-negative Elemental Resistances of Frozen Enemies') would set a +40% boss to 0 instead of -40%; skip it until tested.",
+    "nodes": [
+     "Glaciation",
+     "Deep Freeze",
+     "Brain Freeze",
+     "Heavy Frost"
+    ]
+   }
+  ],
+  "defences": [
+   "Pool: Energy Shield, about 4–5k by early maps on a rare robe and focus. This is an estimate, not a calculated figure.",
+   "Mitigation: Force of Will takes 20% of damage from Mana before Life, about 1,500 Mana as a second buffer once Energy Shield breaks. Trade-off: it drops you off Full Mana while you are being hit.",
+   "Mitigation: Blind Chilled enemies on Hit (The Pandemonius). Heart of Ice Chills everything in your Presence, so every enemy you hit near you is Blinded. Blind's 1.0 strength is not confirmed (speculative: it is about a 20% lower chance to be hit). Stage 3 only.",
+   "Recovery: Energy Shield recharge with faster-start nodes (Rapid Recharge, Dependable Ward), plus Mana Regeneration from Arcane Surge (Constant Gale).",
+   "Ailment answer: Thawing Charm, plus Icebreaker (Gain 50% of maximum Energy Shield as additional Freeze Threshold, about +2k threshold).",
+   "Chaos Resistance target: 0% by early maps and +30% by endgame (Dependable Ward gives +8%; rings give the rest).",
+   "Elemental resistances capped. The Pandemonius gives +50–100% Cold Resistance on its own, which frees ring affixes for chaos."
+  ],
+  "progression": {
+   "levelling": "STAGE 1, rares only, a normal cold caster with penetration allowed. Use Frostbolt + Ice Nova, Snap once you have it, and Arctic Armour when Spirit allows. Take Glaciation and the Elemental Penetration support freely for now, and path Freeze Buildup and Energy Shield recharge. Every stage has a Freeze primer: Frostbolt and Arctic Armour build Freeze from level 1, so Snap always has something to consume (L6).",
+   "earlyMaps": "STAGE 2, Idle Hands. Fill set 1 with Frostbolt, Ice Nova, Eye of Winter and Freezing Shards, and move Snap to set 2. Gain: Puppet damage, up to four Skill Speed stacks (stack value not published) and 12% on Full Mana. Keep penetration on. If The Pandemonius never drops, this is the permanent build and still a solid cold caster.",
+   "endgame": "STAGE 3, The Pandemonius. Respec Glaciation, Deep Freeze and Brain Freeze, remove Elemental Penetration, and take Thin Ice. Run two atlas setups: resistance-mod waystones for Rares and bosses, and plain quantity juicing for clear. Then add gem levels and Freeze Duration. A WHAT-NOT-TO-PICK-UP list for Stage 3: Deep Freeze, Brain Freeze, Glaciation, Heavy Frost, Elemental Penetration, Cold Exposure, any 'Penetrates' wand mod and resistance-lowering curses."
+  },
+  "playstyle": "Maps: tap Frostbolt into a pack and Ice Nova on it, and the Puppets pop up casting Eye of Winter and Shards around you. Bosses: keep Frostbolt going, and when the Freeze bar fills, press Snap two or three times inside the window. It is three buttons plus dodge roll, with the Puppets doing the rest. The satisfying moment is a Rare with a +40% resistance mod melting faster than the white monsters next to it.",
+  "budget": "mid",
+  "difficulty": 4,
+  "risks": [
+   "Pinnacle payoff is small: about 1.2x averaged at +40% boss resistance and 15% Freeze uptime, and 1.0x if 1.0 pinnacles sit at 0% resistance (unverified). The real gain is on resistance-modded Rares and map bosses.",
+   "The inversion reading is assumed: the sign of the final value is flipped after reductions. If the game inverts first and applies penetration afterwards, penetration would help, and Stage 3 should test a spare Elemental Penetration gem against a target dummy.",
+   "Whether Puppet hits count as your Hits for the inversion and for Freeze Buildup is unconfirmed. If they do not, the inversion only applies to your own Frostbolt, Ice Nova and Snap, which is still the boss rotation.",
+   "Whether Snap keeps the Freeze after the first consume on Uniques is unclear. 'Multiple times' may mean several consumes of one Freeze or a re-freeze. If Freeze ends on the first consume, the averaged figures drop further.",
+   "Automatic weapon-set swapping for set-2 skills is from memory; if it fails, Snap goes on 'both sets' and you accept that Puppets might also cast it.",
+   "Skill Speed per stack is not published; the Puppet stage's value is uncosted.",
+   "Supports Magnified Area and Concentrated Area, and the Stormweaver nodes, come from the 0.5 tree and memory; 1.0 wording is unchecked."
+  ],
+  "evidence": [
+   {
+    "claim": "The Pandemonius grants Heart of Ice (Chills enemies in your Presence), Hits against Frozen Enemies treat Monster Elemental Resistances values as inverted, Blind Chilled enemies on Hit, 50–100% Cold Resistance; existing items not affected",
+    "source": "data/poe2db/pre/Version_1.0.0.txt lines 287–290 (whole line read)",
+    "rank": "released"
+   },
+   {
+    "claim": "Idle Hands Puppets cast damaging, non-Channelling, non-Buff, no-cooldown Spells from your first valid Weapon Set; a stacking Skill Speed Buff per different Spell; 12% increased Skill Speed on Full Mana (25% Attack Speed removed)",
+    "source": "Version_1.0.0.txt lines 249–251",
+    "rank": "released"
+   },
+   {
+    "claim": "Eye of Winter and Snap had their Cooldown removed; Eye of Winter now has a 2 s Cast Time, fires 20 shards per second and deals 400% more with its first Hit against each enemy (down from 900%)",
+    "source": "Version_1.0.0.txt lines 896, 901; poe2db page Eye of Winter shows Spell/Projectile/Cold with a cast time (not Channelling)",
+    "rank": "released"
+   },
+   {
+    "claim": "Snap: 0.75 s Cast Time, consumes Freeze multiple times on Rare and Unique enemies, loses its 50% more damage against Unique enemies, and now has 20% more Area of Effect",
+    "source": "Version_1.0.0.txt lines 673, 910",
+    "rank": "released"
+   },
+   {
+    "claim": "Arctic Armour: 300% more Chill Magnitude, 200% more Freeze Buildup, 164–246 Cold Damage at level 20; Armour per Stage cut to 5%",
+    "source": "Version_1.0.0.txt lines 617, 1013",
+    "rank": "released"
+   },
+   {
+    "claim": "Controlled Destruction gives 30% more Hit damage; Cold Penetration is replaced by Elemental Penetration; Cold Exposure now applies Exposure on inflicting Freeze",
+    "source": "Version_1.0.0.txt lines 1167, 1168, 1172",
+    "rank": "released"
+   },
+   {
+    "claim": "Glaciation is a passive notable (Penetrates 18% Cold Resistance), not a support gem; Thin Ice, Icebreaker, Heavy Frost, Deep Freeze and Brain Freeze wording as quoted",
+    "source": "node tools/poe2db.mjs page Glaciation; node tools/tree-search.mjs Freeze (0.5 tree, no 1.0 tree imported)",
+    "rank": "memory"
+   },
+   {
+    "claim": "Stormweaver ascendancy nodes: Constant Gale, Force of Will, Shaper of Winter, Heavy Snows (25% less Chill Magnitude)",
+    "source": "node tools/tree-search.mjs (0.5 PoB2 tree)",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "L1: each support is on one skill only (Controlled Destruction on Frostbolt, Magnified Area on Ice Nova, Concentrated Area on Snap). Glaciation was wrongly listed as a support last time; it is a penetration notable and is now on the avoid list.",
+   "L2: whole lines carried over: Snap's lost 50% more against Uniques and its 0.75 s cast, Arctic Armour's Armour-per-Stage nerf, the Pandemonius Blind, and Eye of Winter's first-hit cut to 400%.",
+   "L3: the 7x figure is now a peak; averaged figures are given with uptime: pinnacle about 1.2x at 15% uptime, a modded Rare about 1.67x at +40% and about 4x at +75%. The flip reading is stated.",
+   "L4: penetration, Exposure (including 1.0 Cold Exposure on Freeze), Deep Freeze, Brain Freeze and Heavy Frost were checked against the inversion payoff and removed in Stage 3; Heavy Snows is skipped because it cuts Chill.",
+   "L5: layers are an Energy Shield pool, Force of Will mana buffer, Pandemonius Blind, Energy Shield recharge and Arcane Surge for recovery, Thawing Charm plus Icebreaker for ailments, and a +30% chaos target. Bent: the Blind number is speculative because its 1.0 strength is unpublished.",
+   "L6: Frostbolt and Arctic Armour prime Freeze at every stage; Snap is labelled single-target, never clear, and Puppets can no longer consume Freeze.",
+   "L7: three stages; Idle Hands is marked an upgrade. The Pandemonius stays 'required' only for the inversion identity, and Stage 2 is the stated fallback.",
+   "L8: one-line map and boss buttons, an honest count of three buttons plus dodge, and a glossary for Freeze, Chill, Presence, Puppets, Full Mana and inversion; the Infusion loop is dropped."
+  ],
+  "inCharacter": "Right, I owe you the boring maths: on a pinnacle the trick is about 1.2x, and I won't pretend otherwise. But put a +40% resistance mod on a Rare, Freeze it half the time, and you hit 1.67x what a plain caster would deal, for a map mod everyone else rerolls! And the best bit, which I missed last time: the same amulet Blinds everything my Heart of Ice touches, so the gimmick defends me too."
+ },
+ "run": {
+  "secs": 142,
+  "lookups": 7,
+  "cost": 0.7358091,
+  "agent": "claude"
+ }
+}

@@ -1,0 +1,480 @@
+{
+ "nodes": [
+  {
+   "id": "hollow-form-technique",
+   "label": "Hollow Form Technique",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "First Martial Artist pick; grants Hollow Form",
+   "detail": [
+    "Ascendancy pick 1 (screenshot order).",
+    "Grants the Hollow Form channelled skill."
+   ]
+  },
+  {
+   "id": "whirling-assault",
+   "label": "Whirling Assault",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Socketed attack the copies perform; self-cast main skill in Acts 1–3",
+   "detail": [
+    "1.0: +1.5 s added attack time (line 1001).",
+    "Each copy performs it once, so whether a copy outlives the spin is unverified."
+   ],
+   "supports": []
+  },
+  {
+   "id": "hollow-form",
+   "label": "Hollow Form",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Channel: astral copies perform Whirling Assault; charges add copies",
+   "detail": [
+    "Blindside is gone in 1.0 (line 1149), so Brutality I takes its socket.",
+    "Line 1118: supports still apply to the socketed skill 'if possible'.",
+    "Whether Heightened Charges reaches Hollow Form's own charge spending is untested."
+   ],
+   "supports": [
+    "Heavy Swing",
+    "Heightened Charges",
+    "Magnified Area II",
+    "Brutality I"
+   ]
+  },
+  {
+   "id": "killing-palm",
+   "label": "Killing Palm",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Dash-and-Cull charge generator and mapping movement",
+   "detail": [
+    "Each Cull grants a Power Charge, more from rares and uniques.",
+    "1.0: chains 2–4 extra targets (line 995); Rapid Attacks II is now 20% (line 1278).",
+    "Ancestral Call II supports Strikes you use yourself."
+   ],
+   "supports": [
+    "Rapid Attacks II",
+    "Charge Profusion II",
+    "Rage III",
+    "Ancestral Call II"
+   ]
+  },
+  {
+   "id": "way-of-the-stonefist",
+   "label": "Way of the Stonefist",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Second pick; turns Lochtonial Caress into Stone-Fist version",
+   "detail": [
+    "The 1.0 notes call the glove node 'Way of the Stone'.",
+    "Stone-Fist mods cut in 1.0 (lines 770–773)."
+   ]
+  },
+  {
+   "id": "lochtonial-caress",
+   "label": "Lochtonial Caress",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Stone-Fist gloves: 5–10% Power Charge to allies on Hit; aim 8%+",
+   "detail": [
+    "Runeforge at the Verisium Anvil for Runic Ward; this rerolls the values.",
+    "Unverified whether 'Allies in your Presence' includes you."
+   ]
+  },
+  {
+   "id": "well-of-power",
+   "label": "Well of Power amulet",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Instilled amulet that mostly covers Mana sustain",
+   "detail": [
+    "Rare ES/Evasion amulet with Spirit, crit and resistances."
+   ]
+  },
+  {
+   "id": "quarterstaff",
+   "label": "Rare Quarterstaff",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Physical damage per hit is the base every copy multiplies",
+   "detail": [
+    "% Physical, added Physical, Attack Speed, Critical Hit Chance."
+   ]
+  },
+  {
+   "id": "power-charges",
+   "label": "Power Charges",
+   "type": "resource",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "The bank: filled between channels, emptied into copies",
+   "detail": [
+    "Max-charge notables give +1 in 1.0, down from +2 (line 806)."
+   ]
+  },
+  {
+   "id": "channel-lock",
+   "label": "No charges while channelling",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "1.0: Hollow Form cannot gain Power Charges while channelled",
+   "detail": [
+    "Patch line 769, released.",
+    "This forces the fill-then-spend rhythm."
+   ]
+  },
+  {
+   "id": "powertread",
+   "label": "Powertread",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Reworked 1.0 boots; only new drops get the rework",
+   "detail": [
+    "Upgrade, not required. Until then, rare boots with movement speed and chaos res."
+   ]
+  },
+  {
+   "id": "power-leylines",
+   "label": "Power Leylines",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Granted by Powertread: stand on leylines to gain Power Charges",
+   "detail": [
+    "Patch line 293, released.",
+    "Boss refill where Killing Palm has nothing to Cull."
+   ],
+   "supports": []
+  },
+  {
+   "id": "ghost-dance",
+   "label": "Ghost Dance",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Evasion-to-ES buff; 1.0 existence unchecked (memory)",
+   "detail": [
+    "Sockets left empty on purpose.",
+    "If gone in 1.0, spend the Spirit on a Herald or aura."
+   ],
+   "supports": []
+  },
+  {
+   "id": "es-evasion",
+   "label": "Energy Shield + Evasion",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "~4.5k ES, ~15k Evasion, Life secondary; Deflection from tree",
+   "detail": [
+    "Evade chance against a map boss is a pre-1.0 formula guess.",
+    "Chaos res target 40% then 75%; critics say that is hard in SSF."
+   ]
+  },
+  {
+   "id": "astral-copies",
+   "label": "Astral copy burst",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Swarm of spinning copies; ~18k boss DPS, untimed",
+   "detail": [
+    "2,200 per strike × 4 strikes × 2.5 copies/s × 0.8 uptime.",
+    "Copies alive at once and strikes per copy are unmeasured."
+   ]
+  },
+  {
+   "id": "hollow-focus",
+   "label": "Hollow Focus Technique",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: the guide's third pick, Ghost Bells pre-boss charge stacker",
+   "detail": [
+    "The build takes Runic Meridians third instead.",
+    "Killing Palm on Ghost Bells fills charges before a boss."
+   ]
+  },
+  {
+   "id": "rend",
+   "label": "Rend",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: spends a Power Charge for a 50% more Lightning buff",
+   "detail": [
+    "The guide uses it; Brutality I's 50% less Elemental would halve it."
+   ],
+   "supports": []
+  },
+  {
+   "id": "pounce-mark",
+   "label": "Pounce + Predator's Mark",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: Pounce with Mark for Death II and Predator's Mark for bosses",
+   "detail": [
+    "The guide also runs quarterstaff skills on weapon set 2, plus Wind Dancer and Charge Regulation."
+   ],
+   "supports": [
+    "Mark for Death II"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "hollow-form-technique",
+   "to": "hollow-form",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "whirling-assault",
+   "to": "hollow-form",
+   "kind": "enables",
+   "label": "socketed attack"
+  },
+  {
+   "from": "killing-palm",
+   "to": "power-charges",
+   "kind": "sustains",
+   "label": "Culls grant charges"
+  },
+  {
+   "from": "way-of-the-stonefist",
+   "to": "lochtonial-caress",
+   "kind": "converts",
+   "label": "Stone-Fist version"
+  },
+  {
+   "from": "lochtonial-caress",
+   "to": "power-charges",
+   "kind": "sustains",
+   "label": "charge on Hit"
+  },
+  {
+   "from": "powertread",
+   "to": "power-leylines",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "power-leylines",
+   "to": "power-charges",
+   "kind": "sustains",
+   "label": "stand to refill"
+  },
+  {
+   "from": "hollow-focus",
+   "to": "power-charges",
+   "kind": "sustains",
+   "label": "Ghost Bells pre-boss"
+  },
+  {
+   "from": "channel-lock",
+   "to": "power-charges",
+   "kind": "conflicts",
+   "label": "no mid-channel gain"
+  },
+  {
+   "from": "power-charges",
+   "to": "hollow-form",
+   "kind": "scales",
+   "label": "extra copies"
+  },
+  {
+   "from": "well-of-power",
+   "to": "hollow-form",
+   "kind": "sustains",
+   "label": "Mana sustain"
+  },
+  {
+   "from": "hollow-form",
+   "to": "astral-copies",
+   "kind": "triggers",
+   "label": "spawns copies"
+  },
+  {
+   "from": "quarterstaff",
+   "to": "astral-copies",
+   "kind": "scales",
+   "label": "Physical base"
+  },
+  {
+   "from": "rend",
+   "to": "astral-copies",
+   "kind": "scales",
+   "label": "more Lightning buff"
+  },
+  {
+   "from": "rend",
+   "to": "hollow-form",
+   "kind": "conflicts",
+   "label": "Brutality I halves it"
+  },
+  {
+   "from": "pounce-mark",
+   "to": "astral-copies",
+   "kind": "scales",
+   "label": "boss mark"
+  },
+  {
+   "from": "ghost-dance",
+   "to": "es-evasion",
+   "kind": "sustains",
+   "label": "Evasion to ES"
+  },
+  {
+   "from": "lochtonial-caress",
+   "to": "es-evasion",
+   "kind": "sustains",
+   "label": "Runic Ward"
+  }
+ ],
+ "groups": [
+  {
+   "id": "from-screenshots",
+   "label": "From the screenshots",
+   "note": "Both gem sets, the first two ascendancy picks, Stone-Fist gloves, the Well of Power amulet and ES/Evasion first",
+   "nodes": [
+    "hollow-form-technique",
+    "hollow-form",
+    "whirling-assault",
+    "killing-palm",
+    "way-of-the-stonefist",
+    "lochtonial-caress",
+    "well-of-power",
+    "es-evasion"
+   ]
+  },
+  {
+   "id": "charge-bank",
+   "label": "The charge bank",
+   "note": "Fill between channels, because 1.0 stops gains during them",
+   "nodes": [
+    "power-charges",
+    "channel-lock",
+    "powertread",
+    "power-leylines"
+   ]
+  },
+  {
+   "id": "guide-missing",
+   "label": "Guide pieces missing",
+   "note": "In the full guide, not in this build",
+   "nodes": [
+    "hollow-focus",
+    "rend",
+    "pounce-mark"
+   ]
+  },
+  {
+   "id": "defence-buff",
+   "label": "Buff layer",
+   "note": "Unchecked for 1.0",
+   "nodes": [
+    "ghost-dance"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "18k rests on untimed copies",
+   "detail": "All seven critics noted that 4 strikes per copy and 2.5 copies a second ignore Whirling Assault's new 1.5 s added attack time, and nobody has counted how many copies are alive at once. The Pinnacle Bosser added that the ×3.0 tree and ×1.6 crit multipliers have no source.",
+   "severity": "high",
+   "source": "critics",
+   "factcheck": false,
+   "nodes": [
+    "astral-copies",
+    "whirling-assault"
+   ]
+  },
+  {
+   "title": "Heightened Charges may never fire",
+   "detail": "The Pinnacle Bosser, the Juiced Farmer and the Guide Writer pointed out that line 1118 passes supports to the socketed Whirling Assault, which consumes no charges. The bank premise has no day-one test, and the Elemental Penetration test that fills the slot instead proves nothing.",
+   "severity": "high",
+   "source": "critics",
+   "factcheck": false,
+   "nodes": [
+    "hollow-form",
+    "power-charges"
+   ]
+  },
+  {
+   "title": "Hollow Focus skipped",
+   "detail": "The judge rated the third pick worse: the guide takes Hollow Focus Technique, whose Ghost Bells let Killing Palm stack charges before a boss. The build takes Runic Meridians plus an unnamed node, which Fresh Exile and the Returning Casual also called a shrug.",
+   "severity": "high",
+   "source": "both",
+   "factcheck": false,
+   "nodes": [
+    "hollow-focus",
+    "hollow-form-technique"
+   ]
+  },
+  {
+   "title": "Rend and marks missing",
+   "detail": "The judge lists Rend, Pounce with Mark for Death II and Predator's Mark, Wind Dancer, Charge Regulation and the second weapon set as guide pieces the build dropped. Rend's Lightning payoff is also why Brutality I is not free in the guide's version.",
+   "severity": "medium",
+   "source": "guide",
+   "factcheck": false,
+   "nodes": [
+    "rend",
+    "pounce-mark"
+   ]
+  },
+  {
+   "title": "Ghost Dance unchecked",
+   "detail": "Five critics, from the Pinnacle Bosser to Fresh Exile, flagged Ghost Dance as rank 'memory' with no 1.0 check. It is the only link from Evasion to Energy Shield recovery, so if it is gone a defence layer goes with it.",
+   "severity": "medium",
+   "source": "critics",
+   "factcheck": false,
+   "nodes": [
+    "ghost-dance",
+    "es-evasion"
+   ]
+  },
+  {
+   "title": "No stun answer mid-channel",
+   "detail": "The Hardcore Survivalist counts two and a half layers on a 6k pool and finds nothing against Stun while standing still to channel. They want a Stone Charm, Stun Threshold or Stone Runes, and a chaos resistance target that is reachable in SSF.",
+   "severity": "medium",
+   "source": "critics",
+   "factcheck": false,
+   "nodes": [
+    "hollow-form",
+    "es-evasion"
+   ]
+  }
+ ],
+ "beyond": [
+  {
+   "title": "Leylines refill on bosses",
+   "detail": "The guide refills on bosses with Killing Palm on Ghost Bells. This build stands on Powertread's released 1.0 Power Leylines instead, so the bank still fills on a single-target boss with nothing to Cull.",
+   "value": "medium",
+   "nodes": [
+    "powertread",
+    "power-leylines",
+    "power-charges"
+   ]
+  },
+  {
+   "title": "Time Powertread on a dummy",
+   "detail": "Time 20 s of Palm-then-Hollow-Form cycles with and without Powertread and count copies per channel, and keep the boots only if they add 20% or more. That also gives the first real figure for copies alive at once.",
+   "value": "low",
+   "nodes": [
+    "powertread",
+    "astral-copies"
+   ]
+  }
+ ]
+}

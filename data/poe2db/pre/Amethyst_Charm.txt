@@ -1,0 +1,99 @@
+# poe2db: Amethyst_Charm
+# source: https://poe2db.tw/us/Amethyst_Charm
+# fetched: 2026-12-10T02:00:17.821Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
+
+- utility_charm_chaos_resistance buff
+- Amethyst Charm FourCharm11
+- Unique /1
+Amethyst Charm
+You have additional Chaos Resistance.
+base_chaos_damage_resistance_%
+BuffGroupsID
+31
+IsBuffDefinition
+1
+BuffMergeModesID
+3
+## Buff Related /1
+tbl | code | mod
+UtilityFlaskBuffs | | +18% to Chaos Resistance
+##
+Codebase chaos damage resistance %IsPublic1IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable1StatSemantics1
+Amethyst Charm
+Charms
+Lasts 4 Second
+Consumes 30 of 40 Charges on use
+Currently has 40 Charges
++18% to Chaos Resistance
+Requires: Level 40
+Used when you take Chaos damage from a Hit
+Used automatically when condition is met. Can only hold charges while in belt. Refill at Wells or by killing monsters.
+DropLevel
+40
+BaseType
+Amethyst Charm
+Class
+Charms
+Flags
+CanBeCorrupted, CanHaveAspects
+Type
+Metadata/Items/Flasks/FourCharm11
+Tags
+utility_flask, flask
+Icon
+Art/2DItems/Charms/Basetypes/AmethystCharm
+## Used when you take Chaos damage from a Hit
+FamilyFlaskEnchantmentDomainsFlask (2)GenerationTypeUnique (3)Stats
+- local flask use on chaos damage taken 1 — 1 Local
+Base.base_level
+1
+Base.tag
+default, flask, utility_flask
+Base.x_size
+1
+Base.y_size
+2
+Base.description_text
+ItemDescriptionFlask, ItemDescriptionFlaskUtility1
+Quality.max_quality
+20
+Charges.max_charges
+2
+Mods.stat_description_list
+Data/StatDescriptions/stat_descriptions.csd
+Mods.enable_rarity
+normal, magic, unique
+Mods.disable_rarity
+rare
+Mods.inventory_type
+Flask
+Usable.use_type
+Usable
+Usable.action
+flask
+## Unique /1
+Charms
+Forsaken Bangle Amethyst Charm
+Charms
+Requires: Level 40
+Used when you take Chaos damage from a Hit
+(15—25)% increased Duration
+50% of Chaos damage you prevent when Hit Recouped as Life and Mana during effect
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

@@ -1,0 +1,330 @@
+{
+ "leg": 3,
+ "stage": "Armour",
+ "persona": "resource-alchemist",
+ "personaName": "The Resource Alchemist",
+ "build": {
+  "title": "The Kindling Clock: Mana-Metered Fireball Ignite Chayula",
+  "pitch": "A Fireball caster who keeps walking, refreshes one heavy Ignite with every cast and folds Chayula's Purple Chaos into the burn through Unravelling. This leg found the real price of a cast: 125 Mana, not 35. The clock now runs on a written Mana ledger, a steady rate the regeneration pays for, and a bank of Mana spent in burn phases.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Waking Dream, Choice of Power, Unravelling (option: Chaos contributes to Flammability and Ignite Magnitudes), Chayula's Gift",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Waking Dream",
+    "why": "Grants Skill: Into the Breach. One Flame of Chayula manifests within 8.5 m every 1.4 s at gem level 1, falling to 1.21 s at level 20 (cached Into the Breach page). Each Purple Flame gives 7% of damage as extra Chaos for 8 s, stacking to 10. Uncollected Flames last 25 s (read), so a moving caster can come back for them. It is also the prerequisite for Unravelling (line 759)."
+   },
+   {
+    "order": 2,
+    "node": "Choice of Power",
+    "why": "All Flames you manifest are Purple, with 50% increased Remnant effect and pickup range. In the floor: 8 s ÷ 1.4 s = 5.7 Flames, × 60% pickup = 3.4 stacks, = 24% extra Chaos. The cost is the Red and Blue Flames, which take the 20% Life and 20% Mana leech with them (read). This build is Mana-limited, so that is a real cost, and it is paid knowingly."
+   },
+   {
+    "order": 3,
+    "node": "Unravelling",
+    "why": "Option (line 761): 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes.' The 24% Purple Chaos (208 per cast) goes into the Ignite base and the Ignite chance, worth +24% on the Ignite."
+   },
+   {
+    "order": 4,
+    "node": "Chayula's Gift",
+    "why": "The layer the engine never spends. Chaos resistance is doubled, with +10% to its maximum, so 43% raw caps at 85% (cached). 1.0 adds 20% of Physical damage taken as Chaos (line 763), so a physical hit takes 0.8 + 0.2 × 0.15 = ×0.83. Never take Embrace the Darkness: 'You have no Spirit' would delete Cast on Elemental Ailment and Into the Breach."
+   }
+  ],
+  "engine": "Fireball (cached page: 1.20 s cast, castable while moving; 1.0 damage 266–399 at gem 20, line 902) is the only applicator. HIT: 332.5 × 2.5 (assumed +150% increased budget) × 1.30 Controlled Destruction (line 1172) × 0.8 Searing Flame II (line 1298) = 865 Fire, plus 24% Purple Chaos (208) = 1,073 per cast. IGNITE: 0.2 × 1,073 × 1.75 Searing Flame II × 1.30 Ignite III (line 1231) = 488 DPS while up. The 5 s base ÷ 1.3 gives a 3.85 s run. THE METER (new this leg): Fireball costs 104 Mana at gem 20 (cached level table; line 902 changes only its damage). Ignite III's Cost Multiplier is 120% (cached). That makes 125 Mana per cast. Searing Flame II's and Controlled Destruction's multipliers are unread and taken as 100%. Leg 2 assumed 35, so the build was spending 3.6 times what it booked. FLOOR INCOME: 1,000 maximum Mana × 4% base regeneration (memory) × (1 + 100% increased, an assumed gear and tree budget) = 80 Mana/s. A sustainable cast rate is 80 ÷ 125 = 0.64 casts/s, one Fireball every 1.56 s. ONE TIMELINE, lone pinnacle, steady state: Hit 0.64 × 1,073 = 687. Ignite: 3.85 s × 0.64 = 2.46 casts per run, so at a 1-in-3 Ignite chance uptime is 1 − (2/3)^2.46 = 63%, and 0.63 × 488 = 307. FLOOR DPS = 994. BURN PHASE: casting at 1.0/s runs a deficit of 125 − 80 = 45 Mana/s. The 1,000-Mana bank lasts 22 s, and at 1.0/s the DPS is 1,073 + 0.79 × 488 = 1,459. Speed is still pure DPS for the Ignite (run time 3.85 s against a 1.56 s or 1.0 s recast). CLEAR: Cast on Elemental Ailment holds Living Bomb (60 Energy meter, 100 Spirit). It is priced at zero on pinnacles. Bomb Infusions arm Fireball's firebolt ring (read mechanic, damage unread, upside). Triggered Living Bomb is not a cast Fireball pays for, so it adds nothing to the Mana ledger. Its own cost is unread and handled under Mana below.",
+  "skills": [
+   {
+    "name": "Fireball",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Searing Flame II",
+     "Ignite III",
+     "Controlled Destruction",
+     "Arcane Surge"
+    ],
+    "why": "The applicator, priced above. Ignite III stays despite its 120% cost multiplier: it adds 30% Ignite speed and 50% more Flammability, the second of which holds the 1-in-3 Ignite chance the whole floor rests on. Socket 4 is Arcane Surge (1.0, line 1135): the buff arrives after spending 40% of maximum Mana (400), which is 3.2 casts or 5 s at 0.64/s. It lasts 8 s (line 545), so its uptime is about 100%. Its 15% increased Cast Speed (read, 0.3.0) is worth nothing while Mana binds, so it is counted only in burn phases. Its Mana Regeneration value is unread, which makes this socket test-gated (see lessonsApplied, L9). Socket 5 stays open; if a read Cost Efficiency support exists, it goes there."
+   },
+   {
+    "name": "Cast on Elemental Ailment",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Living Bomb"
+    ],
+    "why": "100 Spirit (cached). Clear engine; zero on a pinnacle. Boss swap rule kept: if fewer than one trigger per 8 s on a boss, swap it for Overwhelming Presence (18–24% less Elemental Ailment Threshold, line 1025). That raises the Ignite chance about ×1.3, which lifts uptime from 63% to about 74% at the steady rate."
+   },
+   {
+    "name": "Living Bomb",
+    "role": "clear",
+    "set": 1,
+    "supports": [],
+    "why": "Triggered seed: 340–510 Fire at gem 20, one per enemy, and its Fire Infusion arms Fireball's firebolt ring. No supports, because each one raises Cast on Elemental Ailment's Spirit."
+   },
+   {
+    "name": "Into the Breach",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "The only Unravelling feed. It reserves Spirit (HasReservation tag; supports raise the cost, per the 0.x fix note in the cached page), and the amount is unread. No supports, so that number stays at base. Drop order if Spirit is short: (1) on bosses, swap Cast on Elemental Ailment out first, since it is worth zero there; (2) put Atziri's Communion on the Breach so it reserves Life instead of Spirit (read), at an unread Life cost that comes off the pool and the hit ceiling; (3) never drop the Breach itself."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Staff: +# to Level of all Fire Spell Skills (or all Spell Skills), % increased Spell Damage, % increased Fire Damage, +# to maximum Mana, % increased Mana Regeneration Rate",
+    "why": "Gem levels pay for themselves: Mana per point of damage falls from 0.40 at gem 17 to 0.37 at gem 20 (cached table), and about 0.35 at gem 23 (extrapolated). Cast Speed moves down the priority list, because the build is Mana-bound and not cast-bound; Mana Regeneration replaces it.",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare Amulet: +# to Spirit, % increased Mana Regeneration Rate, +# to maximum Mana or Energy Shield, Chaos Resistance",
+    "why": "The two binding resources sit on one slot: Spirit (100 plus the Breach) and Mana regeneration (target +30–40% here, assumed).",
+    "required": true
+   },
+   {
+    "slot": "body",
+    "name": "Rare Evasion/Energy Shield body armour: +# Energy Shield, % increased Evasion and Energy Shield, +# maximum Life, Chaos Resistance",
+    "why": "ES is weighted up: target 2,800 ES across slots (up from 2,000) and 3,000 Life, for a 5,800 pool. ES is the cheapest physical-ceiling raise an Int caster has.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "Rare Evasion/Energy Shield helmet: Energy Shield, +# Life, Elemental and Chaos Resistances",
+    "why": "Pool and resistances.",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Rare Evasion/Energy Shield gloves: Energy Shield, +# Life, resistances. Upgrade: Blue Flame Bracers (1.0 rework, line 207)",
+    "why": "Blue Flame Bracers is an upside only: 120–160% increased Armour and ES, and it grants Frostflame, which puts Volatile Ice on Ignited enemies (Cold damage over the Ignite's duration, value unread). Its 'Cold also contributes to Ignite' line has no Cold to feed today, so it is not counted.",
+    "required": true
+   },
+   {
+    "slot": "boots",
+    "name": "Rare Evasion/Energy Shield boots: % increased Movement Speed, Energy Shield, +# Life, resistances",
+    "why": "Walking is the dodge layer, and it is also how you collect Purple Flames.",
+    "required": true
+   },
+   {
+    "slot": "ring1",
+    "name": "The Sentry (new 1.0 drops: Ignites deal damage 10% faster per Ignite inflicted recently, up to 200%, line 502). Rare stand-in: % increased Mana Regeneration Rate, Fire and Chaos Resistance",
+    "why": "Upgrade, not floor. At the steady 0.64/s rate, +200% speed gives a 1.5 s run, just under the 1.56 s recast, so the tail starts to waste. At 0.64/s, +150% is about where speed stops being pure damage; in burn phases (1.0/s) the full +200% counts. Ring slot is from memory.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare Ring: % increased Mana Regeneration Rate, Chaos Resistance, Elemental Resistances, +# Life",
+    "why": "Chaos to 43% raw for the Chayula's Gift cap; regeneration for the meter.",
+    "required": true
+   },
+   {
+    "slot": "belt",
+    "name": "Rare Belt: +# Life, resistances, % increased Flask Mana recovery",
+    "why": "The Mana Flask is the burn-phase refill.",
+    "required": true
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask (highest base)",
+    "why": "Physical recovery on a lone boss.",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask (highest base)",
+    "why": "This is now a fuel tank, not a backstop. Drink when the globe is under half during a burn phase; each flask extends the 1.0/s burst.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Mana Regeneration Rate",
+    "why": "The binding constraint. Each +10% increased adds 4 Mana/s at 1,000 Mana, which is +0.032 casts/s, or about +50 floor DPS. The best damage node on the tree for this build.",
+    "nodes": []
+   },
+   {
+    "keyword": "maximum Mana",
+    "why": "It raises regeneration (a % of maximum) and the burn-phase bank at once: +100 Mana is +8 Mana/s and +2 s of burst.",
+    "nodes": []
+   },
+   {
+    "keyword": "Cost Efficiency / Mana Cost",
+    "why": "Every 10% off the 125 cost is about +11% casts at steady state. Equal in value to Mana regeneration.",
+    "nodes": []
+   },
+   {
+    "keyword": "Ignites deal damage faster / Ignite Speed",
+    "why": "Pure DPS until the Ignite run falls under the recast (+150% total at 0.64/s).",
+    "nodes": [
+     "8 new Ignite Speed and Fire nodes in the Mercenary section (line 796), names unread; needs a 1.0 tree import"
+    ]
+   },
+   {
+    "keyword": "Ignite Magnitude / Flammability Magnitude",
+    "why": "Ignite DPS, and the Ignite chance that sets uptime (63% at 1 in 3).",
+    "nodes": []
+   },
+   {
+    "keyword": "Energy Shield / maximum Life",
+    "why": "Pool, and with it the physical ceiling.",
+    "nodes": []
+   },
+   {
+    "keyword": "Evasion Rating / Deflection Rating",
+    "why": "The physical avoidance layer for a Monk on Evasion/ES bases. Deflection is a 1.0 stat on several reworked items (lines 213, 1335).",
+    "nodes": []
+   },
+   {
+    "keyword": "Spirit",
+    "why": "Cast on Elemental Ailment (100) plus Into the Breach (unread).",
+    "nodes": []
+   },
+   {
+    "keyword": "Chaos Resistance",
+    "why": "43% raw is enough; stop there.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Chayula's Gift, never spent by the engine: 85% Chaos resistance, and 20% of Physical taken as Chaos (line 763). Physical hits take ×0.83.",
+   "Pool: 3,000 Life + 2,800 ES = 5,800 (assumed gear budget; ES weighted up this leg).",
+   "Largest survivable raw hit (L5): Physical 5,800 ÷ 0.83 = about 7,000 (up from 6,260). Elemental at 75%: 23,200. Chaos at 85%: about 38,700. A pinnacle physical slam above 7k is still the killer.",
+   "Price of a dodge: rolling out of a slam costs one cast slot. That is about 1,073 Hit in burn phases, but at the steady 0.64/s rate the roll fits inside the 1.56 s gap, so it costs nothing unless it is chained. The Ignite runs 3.85 s on its own. The Mana you did not spend stays in the bank.",
+   "Evasion (physical avoidance): about 8,000 rating on hybrid bases. Its avoidance against pinnacle accuracy is memory and unread, so it is not in the hit ceiling. Deflection keywords are the upgrade path.",
+   "Optional Armour: Blue Flame Bracers (120–160% increased Armour and ES) gives a small armour layer on top. Unpriced.",
+   "Lone-boss recovery, no kills: ES recharge (memory, about 12.5%/s of 2,800 = 350/s after the delay), Life regeneration from the tree (assumed 1.5% = 45/s), and the Life Flask. Choice of Power removes Red Flame leech."
+  ],
+  "progression": {
+   "levelling": "Fireball from the first gem. Mana is not tight early: gem 10 costs 35 (cached). Add Searing Flame II first. Add Ignite III (×1.2 cost) once you have about 40 Mana/s of regeneration. Before that, if the globe empties, take Ignite III out. Cast on Elemental Ailment with Living Bomb once Spirit allows (Uncut Spirit Gem level 14). Ascendancy: Waking Dream, then Choice of Power.",
+   "earlyMaps": "Unravelling, then Chayula's Gift. Mana tightens as gem levels rise (gem 15 costs 62, gem 20 costs 104). Path the Mana Regeneration and maximum Mana nodes before raw damage, because they are damage here. Cap Chaos at 43% raw. Add Arcane Surge as soon as it drops.",
+   "endgame": "Push regeneration to +160% (104/s, 0.83 casts/s, floor about 1,230). Into the Breach at level 20 manifests every 1.21 s with +50% Flame effect (read): 4.0 stacks × 10.5% = 42% Chaos (upside; the gem's level progression is memory). Add The Sentry, the Mercenary Ignite Speed nodes, +3 gem levels (extrapolated) and Blue Flame Bracers."
+  },
+  "playstyle": "What you press: Fireball at the boss on a steady beat, about one every 1.5 s, while you walk through the purple wisps. When the boss is open (stunned, a burn phase, a DPS check), speed up to one a second and drink the Mana Flask when the globe is under half. When the globe is under a quarter, go back to the slow beat. On screen (memory): the blue Mana globe is your meter; the Arcane Surge buff icon should stay lit; the Purple Flame counter should show 3 or more; the Cast on Elemental Ailment bar fills on packs. Roll out of slams: at the slow beat a roll costs nothing. Packs pop themselves with Living Bombs.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "Ignite chance per cast against a pinnacle threshold, from a 1,073 Hit, is unread (L20). Below 1 in 3, uptime falls below 63% and the floor toward 687.",
+   "Mana: Searing Flame II's and Controlled Destruction's Cost Multipliers are unread, taken as 100%. At 110% each the cost becomes 151 and the steady rate 0.53/s (floor about 830). Base 4% Mana regeneration is memory.",
+   "Arcane Surge's Mana Regeneration value is unread; the socket earns only burn-phase Cast Speed until it is read.",
+   "Living Bomb's own Mana cost when triggered is unread. If it has one, clear drains the meter (line 839 removes costs only from skills that had 0).",
+   "Into the Breach's Spirit cost is unread. Campaign Spirit (memory, about 100) plus a 30–50 amulet may not cover 100 plus the Breach. Atziri's Communion's Life reservation would cut the hit ceiling.",
+   "Ignite stacking (only the strongest deals damage) is memory.",
+   "Boss Fire resistance taken as 0% (memory). The +150% increased-damage budget is assumed."
+  ],
+  "evidence": [
+   {
+    "claim": "Fireball costs 104 Mana at gem 20 (35 at gem 10); 1.0 changes only its damage (266–399 at gem 20)",
+    "source": "data/poe2db/pre/Fireball.txt level table; Version_1.0.0.txt line 902",
+    "rank": "released"
+   },
+   {
+    "claim": "Ignite III has a 120% Cost Multiplier",
+    "source": "data/poe2db/pre/Ignite_III.txt line 13 (not changed in 1.0 notes)",
+    "rank": "released"
+   },
+   {
+    "claim": "Arcane Surge (support) grants the buff after spending 40% of maximum Mana, for 8 s; the buff gives 15% increased Cast Speed",
+    "source": "Version_1.0.0.txt lines 545, 1135; Arcane_Surge.txt 0.3.0 note",
+    "rank": "released"
+   },
+   {
+    "claim": "Into the Breach: Flame every 1.4 s at level 1 to 1.21 s at level 20, 0–50% increased Flame effect, Flames fade after 25 s; reserves Spirit, raised by supports",
+    "source": "data/poe2db/pre/Into_the_Breach.txt",
+    "rank": "released"
+   },
+   {
+    "claim": "Cast on Elemental Ailment reserves 100 Spirit",
+    "source": "Cast_on_Elemental_Ailment.txt line 14",
+    "rank": "released"
+   },
+   {
+    "claim": "Chayula's Gift adds 20% of Physical taken as Chaos; Waking Dream gates Unravelling; Unravelling's Chaos-into-Ignite option",
+    "source": "Version_1.0.0.txt lines 759–763",
+    "rank": "released"
+   },
+   {
+    "claim": "Blue Flame Bracers reworked: 120–160% increased Armour and ES, grants Frostflame (Volatile Ice over Ignite duration)",
+    "source": "Version_1.0.0.txt line 207",
+    "rank": "released"
+   },
+   {
+    "claim": "Controlled Destruction 30%, Searing Flame II ×0.8 Hit ×1.75 Ignite, Ignite III 30% faster, Ignite 5 s base, The Sentry up to 200% faster",
+    "source": "lines 1172, 1298, 1231, 543, 502",
+    "rank": "released"
+   },
+   {
+    "claim": "Base Mana regeneration 4% of maximum per second; campaign Spirit about 100; ES recharge rate",
+    "source": "memory",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "L13: every spent resource has a ledger. Mana: 125 per cast against 80/s income gives a steady 0.64/s and a 1,000-Mana bank that funds 22 s at 1.0/s (−45/s). Spirit: 100 plus the Breach (unread), with a drop order. Life is not spent, unless Atziri's Communion, which is named.",
+   "L3: one timeline. The floor (994) is the Mana-sustainable rate; the burn phase (1,459 for 22 s) is shown separately and not averaged in.",
+   "L10: rechecked. 104 × 1.2 = 125; 80 ÷ 125 = 0.64; 0.64 × 1,073 = 687; 1 − (2/3)^2.46 = 0.63; 0.63 × 488 = 307; 687 + 307 = 994.",
+   "L5: physical ceiling raised to about 7,000 through ES weighting, and the dodge is priced (free at the steady beat).",
+   "L15: Into the Breach has no supports, so its Spirit stays at base; drop order sheds Cast on Elemental Ailment before using Atziri's Communion.",
+   "L18: Into the Breach level-20 values, Arcane Surge regeneration, Blue Flame Bracers, The Sentry and Evasion avoidance are upside lines, not floor.",
+   "L9 broken on purpose: Arcane Surge's floor value is zero until its regeneration is read. It goes in socket 4 anyway because Mana is the one binding constraint and the socket was empty. Swap it for any read Cost Efficiency support.",
+   "L8: the Mana globe is named as the meter, with a plain rule (slow beat by default; burst when the boss is open and the globe is over half; flask under half in a burst).",
+   "L20: the first day-one test is still Ignite chance against a pinnacle; the Mana cost check is second.",
+   "L2: Fireball, Ignite III and Arcane Surge were searched in the 1.0 notes before pricing."
+  ],
+  "inCharacter": "The last two legs booked Fireball at 35 Mana. The till says 125, so this clock was writing cheques it could not cash. Now the regeneration pays 80 a second, the beat is set to what that buys, and the bank is spent only when the boss is open. A floor of 994 you can actually afford beats a 1,463 that runs dry in 25 seconds."
+ },
+ "handoff": {
+  "kept": [
+   "Fireball as the sole applicator with Searing Flame II, Ignite III and Controlled Destruction: every multiplier is read, and Ignite III's Flammability holds the Ignite chance.",
+   "The ascendancy path Waking Dream → Choice of Power → Unravelling → Chayula's Gift, and the warning against Embrace the Darkness.",
+   "Cast on Elemental Ailment with Living Bomb as clear, priced at zero on bosses, with the Overwhelming Presence swap.",
+   "Chayula's Gift as the layer the engine never spends."
+  ],
+  "changed": [
+   {
+    "what": "Mana cost per cast: from an assumed 35 to 125",
+    "why": "Cached Fireball table: 104 at gem 20, × 1.2 for Ignite III (read). The old ledger was +10/s; the real one is −45/s at 1.0/s."
+   },
+   {
+    "what": "Floor DPS: 1,463 became 994 (steady), with a burn phase of 1,459 for 22 s",
+    "why": "Cast rate is set by Mana income (0.64/s), and Ignite uptime is recomputed at that rate (63%)."
+   },
+   {
+    "what": "Pool: 3,200 Life + 2,000 ES became 3,000 Life + 2,800 ES",
+    "why": "Raises the physical ceiling from 6,260 to about 7,000 on the same slots."
+   },
+   {
+    "what": "Gear priorities: Cast Speed moved below Mana Regeneration and maximum Mana",
+    "why": "Cast Speed is worthless while Mana binds; each +10% regeneration adds about 50 floor DPS."
+   },
+   {
+    "what": "Spirit drop order: shed Cast on Elemental Ailment on bosses before using Atziri's Communion",
+    "why": "Cast on Elemental Ailment is worth zero on a pinnacle; Atziri's Communion would cut the Life pool and the hit ceiling."
+   }
+  ],
+  "added": [
+   "A full Mana ledger (spend, income, steady rate, bank, burn phase) and a globe-based press rule.",
+   "Arcane Surge in Fireball socket 4 (test-gated).",
+   "Tree keywords: Mana Regeneration Rate, maximum Mana, Cost Efficiency, Evasion/Deflection.",
+   "Into the Breach level-20 values (1.21 s, +50% effect, read) as an endgame upside to 42% Chaos.",
+   "Blue Flame Bracers as an Armour/ES glove upgrade (Frostflame unpriced).",
+   "Dodge pricing at the steady beat (free)."
+  ],
+  "cut": [
+   {
+    "what": "Leg 2's '35 Mana per cast, +10/s' Mana line",
+    "why": "Contradicted by the cached level table."
+   },
+   {
+    "what": "Cast Speed as a top staff and glove mod",
+    "why": "It buys nothing in a Mana-bound loop outside burn phases."
+   }
+  ],
+  "forNext": "Mana is now the throttle, so the floor moves most with three reads: Searing Flame II's and Controlled Destruction's Cost Multipliers, Arcane Surge's regeneration value, and a real 1.0 tree for Mana Regeneration and Cost Efficiency notables. Run test 1 (Ignite chance against a pinnacle) first, then read the in-game Fireball cost and Mana/s on the character sheet. Into the Breach's Spirit cost is still unread."
+ },
+ "run": {
+  "secs": 201,
+  "lookups": 7,
+  "cost": 0.9481196000000001,
+  "agent": "claude"
+ }
+}

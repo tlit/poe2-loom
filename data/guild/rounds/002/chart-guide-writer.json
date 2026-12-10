@@ -1,0 +1,971 @@
+{
+ "before": {
+  "nodes": [
+   {
+    "id": "earthquake",
+    "label": "Earthquake",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Main Slam: small impact that leaves a Jagged Ground patch",
+    "detail": [
+     "Impact 40–125%, eruption 184–666% attack damage (pre-1.0 page)",
+     "1.0: 100% of base attack speed plus 0.2 s added time",
+     "1.0: can lay a patch on top of an existing one"
+    ],
+    "supports": [
+     "Brutality I",
+     "Fist of War III",
+     "Jagged Ground I",
+     "Enduring Impact I"
+    ]
+   },
+   {
+    "id": "jagged-ground",
+    "label": "Jagged Ground",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Patch that slows by 40% and stacks up to the Limit (2–4, +2 from quality)",
+    "detail": [
+     "1.0: 40% slow by default, 4 s base duration",
+     "Jagged Ground I doubles it to 8 s",
+     "Stacking on a standing boss is new in 1.0"
+    ]
+   },
+   {
+    "id": "aftershock",
+    "label": "Aftershock",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "The patch's big eruption, plus extra Aftershocks from the Titan",
+    "detail": [
+     "The eruption is Earthquake's main damage",
+     "Unknown whether Titan's extra Aftershocks are Earthquake eruptions or generic"
+    ]
+   },
+   {
+    "id": "earthbreaker",
+    "label": "Earthbreaker",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "35% Surpassing chance for your own Slams to cause an extra Aftershock",
+    "detail": [
+     "Was 25% before 1.0",
+     "Taken first, at lab 1"
+    ]
+   },
+   {
+    "id": "ancestral-empowerment",
+    "label": "Ancestral Empowerment",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Every second Slam is Ancestrally Boosted",
+    "detail": [
+     "1.0: boosted strikes make 2 ancestors at 50% less damage",
+     "Round 1 assumed this also applies to slams"
+    ]
+   },
+   {
+    "id": "mountain-splitter",
+    "label": "Mountain Splitter",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Every third Slam adds 3 Aftershocks",
+    "detail": [
+     "Taken third, before Crushing Impacts",
+     "Lineage only if deaths are a problem"
+    ]
+   },
+   {
+    "id": "crushing-impacts",
+    "label": "Crushing Impacts",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Hits are Crushing Blows; 25% more damage against Heavy Stunned enemies",
+    "detail": [
+     "Taken last"
+    ]
+   },
+   {
+    "id": "mysterious-lineage",
+    "label": "Mysterious Lineage",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "15% more maximum Life. Optional, only if early maps kill you",
+    "detail": [
+     "Round 1 makes it conditional"
+    ]
+   },
+   {
+    "id": "mace",
+    "label": "Aftershock mace base",
+    "type": "gear",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Plated, Marching or Crown Mace: 20–25% Aftershock on Empowered Slams",
+    "detail": [
+     "Guide does not know if these bases are one- or two-handed",
+     "Every hit scales from weapon damage"
+    ]
+   },
+   {
+    "id": "leap-slam",
+    "label": "Leap Slam",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Movement that counts as a Slam and advances the Titan counters",
+    "detail": [
+     "1.0: 0.65 s minimum use time, so slower travel"
+    ],
+    "supports": []
+   },
+   {
+    "id": "armour-breaker",
+    "label": "Armour Breaker",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "The build's only source of Armour Break after the 1.0 tree changes",
+    "detail": [
+     "Hit until the armour bar fills"
+    ],
+    "supports": []
+   },
+   {
+    "id": "armour-break",
+    "label": "Fully Broken / Sundered",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "25% increased Physical damage taken, plus 25% more when Sundered",
+    "detail": [
+     "Both up from 20% in 1.0",
+     "Lasts 15 s; Sundered refreshes and inherits the duration",
+     "Jargon not explained for newcomers"
+    ]
+   },
+   {
+    "id": "heavy-stun",
+    "label": "Heavy Stun",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Full stun bar. Nothing in the build is set up to fill it",
+    "detail": [
+     "Gates Crushing Impacts, Boneshatter's charges and Enduring Impact I",
+     "No Stun support anywhere in round 1"
+    ]
+   },
+   {
+    "id": "boneshatter",
+    "label": "Boneshatter",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Single-target finisher on Heavy Stunned bosses",
+    "detail": [
+     "1.0: 100% of base attack speed",
+     "1.0: 1/2/3 Endurance Charges on stun by rarity",
+     "Brutality I listed here and on Earthquake at once"
+    ],
+    "supports": [
+     "Brutality I"
+    ]
+   },
+   {
+    "id": "endurance-charges",
+    "label": "Endurance Charges",
+    "type": "resource",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "From Boneshatter stuns and Enduring Impact I",
+    "detail": [
+     "Effects quoted from memory"
+    ]
+   },
+   {
+    "id": "clear",
+    "label": "Map clear",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Patches erupt behind you as you walk on; small radius",
+    "detail": [
+     "Aftershock radius 0.6–1.2 m, Jagged Ground 1.8 m",
+     "No area support in round 1"
+    ]
+   },
+   {
+    "id": "boss-damage",
+    "label": "Boss damage",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Break, stack patches on one spot, finish with Boneshatter",
+    "detail": [
+     "No multiplier chain written out"
+    ]
+   },
+   {
+    "id": "survival",
+    "label": "Survival",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Armour, life, charges and the 40% slow; one charm for ailments",
+    "detail": [
+     "8–12k armour (speculative)",
+     "4–4.5k life without Lineage"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "mace",
+    "to": "earthquake",
+    "kind": "scales",
+    "label": "weapon damage"
+   },
+   {
+    "from": "earthquake",
+    "to": "jagged-ground",
+    "kind": "triggers",
+    "label": "lays patch"
+   },
+   {
+    "from": "jagged-ground",
+    "to": "aftershock",
+    "kind": "triggers",
+    "label": "erupts"
+   },
+   {
+    "from": "earthbreaker",
+    "to": "aftershock",
+    "kind": "triggers",
+    "label": "extra Aftershock"
+   },
+   {
+    "from": "mountain-splitter",
+    "to": "aftershock",
+    "kind": "triggers",
+    "label": "3 per third Slam"
+   },
+   {
+    "from": "mace",
+    "to": "aftershock",
+    "kind": "triggers",
+    "label": "Empowered Slam implicit"
+   },
+   {
+    "from": "leap-slam",
+    "to": "ancestral-empowerment",
+    "kind": "enables",
+    "label": "advances counter"
+   },
+   {
+    "from": "leap-slam",
+    "to": "mountain-splitter",
+    "kind": "enables",
+    "label": "advances counter"
+   },
+   {
+    "from": "ancestral-empowerment",
+    "to": "earthquake",
+    "kind": "scales",
+    "label": "every second Slam"
+   },
+   {
+    "from": "earthquake",
+    "to": "clear",
+    "kind": "scales",
+    "label": "impact hits"
+   },
+   {
+    "from": "aftershock",
+    "to": "clear",
+    "kind": "scales",
+    "label": "eruptions"
+   },
+   {
+    "from": "aftershock",
+    "to": "boss-damage",
+    "kind": "scales",
+    "label": "stacked patches"
+   },
+   {
+    "from": "armour-breaker",
+    "to": "armour-break",
+    "kind": "enables",
+    "label": "fills bar"
+   },
+   {
+    "from": "armour-break",
+    "to": "boss-damage",
+    "kind": "scales",
+    "label": "+25% then +25%"
+   },
+   {
+    "from": "earthquake",
+    "to": "heavy-stun",
+    "kind": "enables",
+    "label": "indirect buildup"
+   },
+   {
+    "from": "heavy-stun",
+    "to": "boneshatter",
+    "kind": "requires",
+    "label": "needs stunned target"
+   },
+   {
+    "from": "heavy-stun",
+    "to": "crushing-impacts",
+    "kind": "enables",
+    "label": "25% more"
+   },
+   {
+    "from": "crushing-impacts",
+    "to": "boss-damage",
+    "kind": "scales",
+    "label": "more damage"
+   },
+   {
+    "from": "boneshatter",
+    "to": "boss-damage",
+    "kind": "scales",
+    "label": "finisher"
+   },
+   {
+    "from": "boneshatter",
+    "to": "endurance-charges",
+    "kind": "sustains",
+    "label": "charges on stun"
+   },
+   {
+    "from": "earthquake",
+    "to": "endurance-charges",
+    "kind": "sustains",
+    "label": "Enduring Impact I"
+   },
+   {
+    "from": "endurance-charges",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "damage reduction"
+   },
+   {
+    "from": "mysterious-lineage",
+    "to": "survival",
+    "kind": "scales",
+    "label": "15% more Life"
+   },
+   {
+    "from": "jagged-ground",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "40% slow"
+   }
+  ],
+  "groups": [
+   {
+    "id": "quake-engine",
+    "label": "Quake engine",
+    "note": "The weapon, the slam and its patches",
+    "nodes": [
+     "mace",
+     "earthquake",
+     "jagged-ground",
+     "aftershock",
+     "leap-slam"
+    ]
+   },
+   {
+    "id": "titan",
+    "label": "Titan notables",
+    "note": "Extra Aftershocks and boosts; Lineage optional",
+    "nodes": [
+     "earthbreaker",
+     "ancestral-empowerment",
+     "mountain-splitter",
+     "crushing-impacts",
+     "mysterious-lineage"
+    ]
+   },
+   {
+    "id": "boss-routine",
+    "label": "Boss routine",
+    "note": "Break, stun, finish",
+    "nodes": [
+     "armour-breaker",
+     "armour-break",
+     "heavy-stun",
+     "boneshatter",
+     "endurance-charges"
+    ]
+   }
+  ]
+ },
+ "after": {
+  "nodes": [
+   {
+    "id": "earthquake",
+    "label": "Earthquake",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "The only map button; Stun I makes it the primer for the boss finish",
+    "detail": [
+     "Impact 40–125%, eruption 184–666% (pre-1.0 page)",
+     "1.0: lost 100% increased Jagged Ground magnitude",
+     "Brutality I's 50% less Elemental costs nothing on an all-Physical skill"
+    ],
+    "supports": [
+     "Brutality I",
+     "Magnified Area I",
+     "Stun I",
+     "Jagged Ground I"
+    ]
+   },
+   {
+    "id": "jagged-ground",
+    "label": "Jagged Ground",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Crack that slows 40%, erupts after a detonation time, stacks to the Limit",
+    "detail": [
+     "Eruption runs on its own detonation time, so 8 s duration does not delay it",
+     "Limit 2–4, +2 from quality (pre-1.0 page)"
+    ]
+   },
+   {
+    "id": "aftershock",
+    "label": "Aftershock",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "The crack's eruption; extra Aftershocks assumed to repeat only the impact",
+    "detail": [
+     "Chain treats the extras as impact-only, so it is a floor"
+    ]
+   },
+   {
+    "id": "earthbreaker",
+    "label": "Earthbreaker",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "35% Surpassing chance for an extra Aftershock (about 1.06x)",
+    "detail": [
+     "First ascendancy"
+    ]
+   },
+   {
+    "id": "mysterious-lineage",
+    "label": "Mysterious Lineage",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "15% more maximum Life, now standard and taken second",
+    "detail": [
+     "Mountain Splitter is a softcore respec in its place"
+    ]
+   },
+   {
+    "id": "ancestral-empowerment",
+    "label": "Ancestral Empowerment",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Every second Slam is Ancestrally Boosted; slam bonus counted as 1.0–1.5x",
+    "detail": [
+     "The 1.0 '2 ancestors at 50% less' line is written for strikes"
+    ]
+   },
+   {
+    "id": "crushing-impacts",
+    "label": "Crushing Impacts",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "25% more against Heavy Stunned enemies, about 1.1x averaged",
+    "detail": [
+     "Crushing Blow's own effect not checked"
+    ]
+   },
+   {
+    "id": "mace",
+    "label": "Two Hand Mace",
+    "type": "gear",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Rare two-hander; Hrimnor's Hymn is an upgrade, never required",
+    "detail": [
+     "Plated and Crown Mace are One Hand Maces, so the Aftershock bases are dropped",
+     "Hrimnor's Hymn's extra Aftershock stacks with chance in 1.0"
+    ]
+   },
+   {
+    "id": "leap-slam",
+    "label": "Leap Slam",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Reposition and jump into packs; boots carry travel speed",
+    "detail": [
+     "1.0: 0.65 s minimum use time",
+     "Lazy mode: Earthquake plus Leap Slam"
+    ],
+    "supports": []
+   },
+   {
+    "id": "armour-breaker",
+    "label": "Armour Breaker",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Fills the armour bar; Break Endurance adds charges on Full Break",
+    "detail": [
+     "1.0: 100% of base attack speed"
+    ],
+    "supports": [
+     "Break Endurance"
+    ]
+   },
+   {
+    "id": "armour-break",
+    "label": "Fully Broken / Sundered",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Like Diablo's Vulnerable: 25% + 25%, about 1.4x at 80% uptime",
+    "detail": [
+     "Assumes both are additive 'increased damage taken'",
+     "80% uptime from one button is not costed"
+    ]
+   },
+   {
+    "id": "heavy-stun",
+    "label": "Heavy Stun",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Stun bar full; Earthquake with Stun I fills it from Act 1",
+    "detail": [
+     "Turns on Crushing Impacts, Boneshatter charges and Enduring Impact I"
+    ]
+   },
+   {
+    "id": "boneshatter",
+    "label": "Boneshatter",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Finisher on Heavy Stunned bosses; 3 Endurance Charges per Unique",
+    "detail": [
+     "Fist of War III supports Slams; Boneshatter is a Strike, so that socket is dead"
+    ],
+    "supports": [
+     "Enduring Impact I",
+     "Fist of War III"
+    ]
+   },
+   {
+    "id": "endurance-charges",
+    "label": "Endurance Charges",
+    "type": "resource",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "From Boneshatter, Enduring Impact I and Break Endurance",
+    "detail": [
+     "Near zero until a target is Heavy Stunned",
+     "Damage reduction quoted from memory"
+    ]
+   },
+   {
+    "id": "thawing-charm",
+    "label": "Thawing Charm",
+    "type": "gear",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "The named answer to freeze while standing in your cracks",
+    "detail": [
+     "Plus Stun Threshold on the belt and tree"
+    ]
+   },
+   {
+    "id": "clear",
+    "label": "Map clear",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Hold Earthquake; Magnified Area I widens the small cracks",
+    "detail": [
+     "Eruption delay leaves loot behind in fast maps"
+    ]
+   },
+   {
+    "id": "boss-damage",
+    "label": "Boss damage",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Relative chain about 1.65x, up to 2.5x; no absolute DPS",
+    "detail": [
+     "6.3 'impact units' per swing assumes every crack erupts",
+     "Throughput is really capped by Limit over detonation time"
+    ]
+   },
+   {
+    "id": "survival",
+    "label": "Survival",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Armour, Life, charges, flask, Thawing Charm, chaos res targets",
+    "detail": [
+     "Relies on Hulking Form and Stone Skin, which are not in the ascendancy order",
+     "4.5–5.5k life with Lineage"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "mace",
+    "to": "earthquake",
+    "kind": "scales",
+    "label": "weapon damage"
+   },
+   {
+    "from": "earthquake",
+    "to": "jagged-ground",
+    "kind": "triggers",
+    "label": "lays crack"
+   },
+   {
+    "from": "jagged-ground",
+    "to": "aftershock",
+    "kind": "triggers",
+    "label": "detonates"
+   },
+   {
+    "from": "earthbreaker",
+    "to": "aftershock",
+    "kind": "triggers",
+    "label": "extra Aftershock"
+   },
+   {
+    "from": "leap-slam",
+    "to": "ancestral-empowerment",
+    "kind": "enables",
+    "label": "advances counter"
+   },
+   {
+    "from": "ancestral-empowerment",
+    "to": "earthquake",
+    "kind": "scales",
+    "label": "every second Slam"
+   },
+   {
+    "from": "earthquake",
+    "to": "clear",
+    "kind": "scales",
+    "label": "impact hits"
+   },
+   {
+    "from": "aftershock",
+    "to": "clear",
+    "kind": "scales",
+    "label": "eruptions"
+   },
+   {
+    "from": "aftershock",
+    "to": "boss-damage",
+    "kind": "scales",
+    "label": "stacked cracks"
+   },
+   {
+    "from": "armour-breaker",
+    "to": "armour-break",
+    "kind": "enables",
+    "label": "fills bar"
+   },
+   {
+    "from": "armour-break",
+    "to": "boss-damage",
+    "kind": "scales",
+    "label": "about 1.4x"
+   },
+   {
+    "from": "earthquake",
+    "to": "heavy-stun",
+    "kind": "enables",
+    "label": "Stun I primer"
+   },
+   {
+    "from": "heavy-stun",
+    "to": "boneshatter",
+    "kind": "requires",
+    "label": "needs stunned target"
+   },
+   {
+    "from": "heavy-stun",
+    "to": "crushing-impacts",
+    "kind": "enables",
+    "label": "25% more"
+   },
+   {
+    "from": "crushing-impacts",
+    "to": "boss-damage",
+    "kind": "scales",
+    "label": "about 1.1x"
+   },
+   {
+    "from": "boneshatter",
+    "to": "boss-damage",
+    "kind": "scales",
+    "label": "finisher"
+   },
+   {
+    "from": "boneshatter",
+    "to": "endurance-charges",
+    "kind": "sustains",
+    "label": "3 per Unique"
+   },
+   {
+    "from": "armour-breaker",
+    "to": "endurance-charges",
+    "kind": "sustains",
+    "label": "Break Endurance"
+   },
+   {
+    "from": "endurance-charges",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "layer 3"
+   },
+   {
+    "from": "mysterious-lineage",
+    "to": "survival",
+    "kind": "scales",
+    "label": "15% more Life"
+   },
+   {
+    "from": "thawing-charm",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "freeze answer"
+   }
+  ],
+  "groups": [
+   {
+    "id": "quake-engine",
+    "label": "Quake engine",
+    "note": "Two-hander, the slam and its cracks",
+    "nodes": [
+     "mace",
+     "earthquake",
+     "jagged-ground",
+     "aftershock",
+     "leap-slam"
+    ]
+   },
+   {
+    "id": "titan",
+    "label": "Titan notables",
+    "note": "Earthbreaker, Lineage, Empowerment, Crushing Impacts",
+    "nodes": [
+     "earthbreaker",
+     "mysterious-lineage",
+     "ancestral-empowerment",
+     "crushing-impacts"
+    ]
+   },
+   {
+    "id": "boss-routine",
+    "label": "Boss routine",
+    "note": "Break, quake to stun, shatter",
+    "nodes": [
+     "armour-breaker",
+     "armour-break",
+     "heavy-stun",
+     "boneshatter",
+     "endurance-charges"
+    ]
+   }
+  ]
+ },
+ "bugs": [
+  {
+   "title": "Extra Aftershocks: unknown payoff",
+   "detail": "Nobody knows whether Earthbreaker and Mountain Splitter Aftershocks are Earthquake's big eruption or a generic slam Aftershock, and the build's damage hangs on it. The Off-Meta Alchemist, the Pinnacle Bosser, the Diablo Convert and the Hardcore Survivalist all called it the deciding question.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Diablo Convert",
+    "The Hardcore Survivalist"
+   ],
+   "before": [
+    "aftershock",
+    "earthbreaker",
+    "mountain-splitter"
+   ],
+   "status": "still",
+   "fix": "Still unconfirmed; the revision assumes impact-only extras and calls its chain a floor rather than answering it.",
+   "after": [
+    "aftershock",
+    "earthbreaker"
+   ]
+  },
+  {
+   "title": "Mace base hand unknown",
+   "detail": "The endgame weapon target was three mace bases the guide could not say were one- or two-handed. The Pinnacle Bosser, the Diablo Convert, Fresh Exile and the Returning Casual all asked for it to be checked before publishing.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The Pinnacle Bosser",
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The Returning Casual"
+   ],
+   "before": [
+    "mace"
+   ],
+   "status": "fixed",
+   "fix": "Plated and Crown Mace were checked as One Hand Maces, so the plan stays on a rare two-hander with Hrimnor's Hymn as an optional upgrade.",
+   "after": [
+    "mace"
+   ]
+  },
+  {
+   "title": "Finisher has no stun",
+   "detail": "Boneshatter only pays off on Heavy Stunned bosses, but nothing in the build fills the stun bar on purpose. The Hardcore Survivalist and the Juiced Farmer both flagged it.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The Hardcore Survivalist",
+    "The Juiced Farmer"
+   ],
+   "before": [
+    "boneshatter",
+    "heavy-stun"
+   ],
+   "status": "fixed",
+   "fix": "Stun I on Earthquake is named as the primer from Act 1, and Boneshatter is only pressed after the stun.",
+   "after": [
+    "earthquake",
+    "heavy-stun",
+    "boneshatter"
+   ]
+  },
+  {
+   "title": "Clear lacks area",
+   "detail": "Earthquake's cracks and Aftershocks are tiny and 1.0 took away its Jagged Ground magnitude, yet the round 1 support slot went to Fist of War III. The Off-Meta Alchemist and the Juiced Farmer both wanted an area support instead.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The Juiced Farmer"
+   ],
+   "before": [
+    "earthquake",
+    "clear"
+   ],
+   "status": "fixed",
+   "fix": "Magnified Area I replaces Fist of War III on Earthquake.",
+   "after": [
+    "earthquake",
+    "clear"
+   ]
+  },
+  {
+   "title": "Brutality I used twice",
+   "detail": "Boneshatter listed Brutality I while the note said it could only be socketed once, on Earthquake, so the finisher had no real second support. Fresh Exile asked which support to actually use.",
+   "severity": "low",
+   "factcheck": false,
+   "critics": [
+    "Fresh Exile"
+   ],
+   "before": [
+    "boneshatter",
+    "earthquake"
+   ],
+   "status": "partly",
+   "fix": "Brutality I now sits only on Earthquake, but the replacement Fist of War III cannot support Boneshatter, a Strike.",
+   "after": [
+    "boneshatter"
+   ]
+  },
+  {
+   "title": "Life node taken too late",
+   "detail": "Mysterious Lineage was optional and Mountain Splitter came first, though 15% more Life matters more than a third Aftershock against one-shots. The Pinnacle Bosser and the Hardcore Survivalist asked for Lineage as standard.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Pinnacle Bosser",
+    "The Hardcore Survivalist"
+   ],
+   "before": [
+    "mysterious-lineage",
+    "mountain-splitter"
+   ],
+   "status": "fixed",
+   "fix": "Mysterious Lineage is now the second notable and Mountain Splitter is only a softcore respec.",
+   "after": [
+    "mysterious-lineage",
+    "survival"
+   ]
+  }
+ ],
+ "newBugs": [
+  {
+   "title": "Fist of War can't fit",
+   "detail": "Fist of War III only supports Slams you use yourself, and Boneshatter is a Strike, so the finisher's second socket does nothing. The Off-Meta Alchemist suggested Heavy Swing there instead.",
+   "severity": "high",
+   "factcheck": true,
+   "critics": [
+    "The Off-Meta Alchemist"
+   ],
+   "after": [
+    "boneshatter"
+   ]
+  },
+  {
+   "title": "Hulking Form never taken",
+   "detail": "The defences and keywords lean on Hulking Form and Stone Skin, but neither is in the ascendancy order. Fresh Exile and the Returning Casual could not tell whether to take them.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "Fresh Exile",
+    "The Returning Casual"
+   ],
+   "after": [
+    "survival",
+    "mysterious-lineage"
+   ]
+  },
+  {
+   "title": "Crack output capped by Limit",
+   "detail": "The figure of 6.3 impact units per swing assumes every crack erupts, but the Limit and detonation time cap the output, and both are pre-1.0 numbers with no absolute DPS given. The Off-Meta Alchemist and the Pinnacle Bosser raised it.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser"
+   ],
+   "after": [
+    "jagged-ground",
+    "boss-damage"
+   ]
+  }
+ ]
+}

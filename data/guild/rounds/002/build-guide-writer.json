@@ -1,0 +1,262 @@
+{
+ "id": "002-guide-writer",
+ "round": 2,
+ "persona": "guide-writer",
+ "personaName": "The League-Start Guide Writer",
+ "kind": "streamer",
+ "revisedFrom": "Faultline Titan: the No-Unique Earthquake Starter",
+ "build": {
+  "title": "Faultline Titan: the No-Unique Earthquake Starter (revised)",
+  "pitch": "A Titan Warrior with a two-handed mace who slams Earthquake to crack the ground under a pack, then walks on while the cracks erupt behind them. It needs no uniques from Act 1 to the endgame, and 1.0 helps it directly: patches can now stack on a standing boss, Earthquake swings a third faster, Earthbreaker's Aftershock chance rises to 35%, and Armour Break hits harder.",
+  "class": "Warrior",
+  "ascendancy": "Titan, notables in this order: Earthbreaker (35% Surpassing chance for an extra Aftershock), then Mysterious Lineage (15% more maximum Life, now standard rather than optional), then Ancestral Empowerment (every second Slam you use yourself is Ancestrally Boosted), then Crushing Impacts (your Hits are Crushing Blows, and 25% more damage against Heavy Stunned enemies). Mountain Splitter (every third Slam adds 3 Aftershocks) is a respec option for softcore mapping, in place of Mysterious Lineage.",
+  "engine": "Mapping: hold Earthquake and use Leap Slam to move. Bosses: Armour Breaker until the bar fills, then Earthquake on one spot, then Boneshatter once they are Heavy Stunned. Plain words first. Earthquake's impact hits a small area and leaves Jagged Ground, a crack that slows enemies by 40%. After a short detonation time the crack erupts in an Aftershock, a second, much bigger hit: 184 to 666% attack damage, against 40 to 125% for the impact (pre-1.0 page numbers). In 1.0 a new crack can go on top of an old one, so against a boss who stands still every swing now gets its own eruption, up to the patch Limit (2 to 4, plus up to 2 from quality). Armour Break works like Diablo's Vulnerable. Fill the enemy's armour bar with Armour Breaker and they are Fully Broken, taking 25% increased Physical damage. Keep hitting and they are Sundered for another 25%. It lasts 15 s. Heavy Stun means the enemy's stun bar is full and they are dazed for a moment. Earthquake with Stun I fills that bar, and that turns on Crushing Impacts' 25% more and Boneshatter's charges. Ancestrally Boosted means every second slam gets help from ancestral spirits. Surpassing means chance above 100% guarantees one extra and rolls for the next. Boss multiplier chain (rough, averaged by uptime). Base: one impact plus one eruption per swing, about 6.3 'impact units', where before 1.0 a swing into an existing crack gave about 1. Armour Break: Fully Broken plus Sundered is 1.5x if both are 'increased damage taken' and add together, about 1.4x at 80% uptime. Crushing Impacts: 1.25x while Heavy Stunned, about 1.1x averaged over stun windows on a pinnacle. Earthbreaker: 35% chance of an extra Aftershock. If an extra Aftershock repeats only the impact (my assumption), that is about 1.06x. Ancestral Empowerment: the 1.0 note about '2 Ancestors at 50% less' is written for strikes, and the bonus for slams is not confirmed, so count 1.0x to 1.5x. Total over a bare, untouched Earthquake: about 1.4 × 1.1 × 1.06 ≈ 1.65x, up to about 2.5x if boosted slams also get the two ancestors. The new patch stacking is the biggest gain against bosses.",
+  "skills": [
+   {
+    "name": "Earthquake",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Brutality I",
+     "Magnified Area I",
+     "Stun I",
+     "Jagged Ground I"
+    ],
+    "why": "The only button in maps and the main boss damage. Brutality I in 1.0 gives 25% of damage as extra Physical but 50% less Elemental. Earthquake is all Physical, so the downside costs nothing (checked against L4). Magnified Area I replaces Fist of War III, because area is the weakest number for clearing. Stun I (50% more Stun buildup) makes Earthquake fill the stun bar, so the Boneshatter finisher has stunned targets. Jagged Ground I doubles crack duration to 8 s. The eruption now runs on its own detonation time, so the longer duration does not delay it, and it is a pure gain for stacking."
+   },
+   {
+    "name": "Boneshatter",
+    "role": "single-target",
+    "set": 1,
+    "supports": [
+     "Enduring Impact I",
+     "Fist of War III"
+    ],
+    "why": "The finisher. Use it once Earthquake has Heavy Stunned the boss: Crushing Impacts adds 25% more, and in 1.0 a stun on a Unique gives 3 Endurance Charges. Boneshatter cannot build Stun on its own, so Earthquake with Stun I is its primer at every stage, levelling included. Enduring Impact I (1.0: +10% Surpassing chance per enemy Power to gain an Endurance Charge on Heavy Stun) stacks charges further on bosses. Fist of War III gives a free Ancestral Boost every 10 s on the finisher."
+   },
+   {
+    "name": "Armour Breaker",
+    "role": "utility",
+    "set": 1,
+    "supports": [
+     "Break Endurance"
+    ],
+    "why": "The tree lost its Armour Break sources in 1.0, so this skill breaks the armour. 1.0 also made it faster (100% of base attack speed). Break Endurance was re-enabled in 1.0 and gives a 10% Surpassing chance per enemy Power to gain an Endurance Charge when it Fully Breaks a target, which adds more charges against bosses."
+   },
+   {
+    "name": "Leap Slam",
+    "role": "movement",
+    "set": 1,
+    "supports": [],
+    "why": "Moves you and counts as a Slam, so it advances the Ancestral Empowerment counter. 1.0 gave it a 0.65 s minimum use time, so use it to reposition and to jump into packs. Boots carry your travel speed."
+   },
+   {
+    "name": "Infernal Cry",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Optional fifth button. In 1.0 Combust deals 61 to 181% attack damage based on your weapon and has 20% more area, so it grows as the mace does. Combust is the Cry's own hit, so Brutality I on Earthquake does not halve it (speculative: I have not tested how the Empowerment interacts). Skip it if you want lazy mode."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Two Hand Mace rare: high physical damage per second, attack speed, +levels to Melee skills",
+    "why": "Every hit scales from weapon damage. Earthquake accepts One Hand Maces and Two Hand Maces. I've settled last round's open question: Plated, Marching and Crown Mace are One Hand Maces, so the new Aftershock implicit is not on a two-hander. Stay two-handed. A one-hand mace plus shield trades damage for blocking and is not this guide's path.",
+    "required": true
+   },
+   {
+    "slot": "weapon",
+    "name": "Hrimnor's Hymn (upgrade, not required)",
+    "why": "A two-handed mace usable at level 4: 'Slam Skills you use yourself cause an additional Aftershock'. 1.0 fixed it to stack with Aftershock chance. Lovely if it drops. The build does not wait for it.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Armour-base rare: life, armour %, resistances",
+    "why": "Stone Skin's 50% more Armour from body armour is a later option. Prioritise the armour base, then life.",
+    "required": false
+   },
+   {
+    "slot": "helmet",
+    "name": "Armour rare: life, resistances, chaos resistance if offered",
+    "why": "Resistances, life, and the chaos resistance target.",
+    "required": false
+   },
+   {
+    "slot": "gloves",
+    "name": "Rare gloves: added physical damage, attack speed, life",
+    "why": "Cheap damage while levelling.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare boots: 25 to 30%+ movement speed first, then life and resistances",
+    "why": "Leap Slam is slower in 1.0, so boots set the build's travel speed. Buy or craft these early.",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: Strength, life, +levels to Melee skills",
+    "why": "Strength for gem requirements, levels for damage.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: life, resistances, chaos resistance",
+    "why": "Cap elemental resistances, then push chaos resistance.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: life, resistances, accuracy",
+    "why": "Fill gaps.",
+    "required": false
+   },
+   {
+    "slot": "belt",
+    "name": "Rare belt: life, Stun Threshold, flask charges",
+    "why": "Stun Threshold covers being stunned while standing in a boss crack. Flask charges keep the life flask going.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask with recovery rate",
+    "why": "Main recovery.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm",
+    "why": "The answer to freeze, the death that stationary slam builds fear. Swap for a stun charm only if a boss stuns rather than freezes.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "chance for Slam Skills to cause an additional Aftershock",
+    "why": "All of it is Surpassing in 1.0 and there is more on the tree. Above 100% guarantees an extra Aftershock.",
+    "nodes": []
+   },
+   {
+    "keyword": "increased Area of Effect",
+    "why": "The Jagged Ground radius is 1.8 m and the Aftershock radius 0.6 to 1.2 m. Area matters most for clear.",
+    "nodes": []
+   },
+   {
+    "keyword": "Physical Damage / Mace Damage / Two Hand",
+    "why": "Main damage scaling.",
+    "nodes": []
+   },
+   {
+    "keyword": "Stun Buildup",
+    "why": "Earthquake primes Heavy Stun for Crushing Impacts, Boneshatter and Enduring Impact I.",
+    "nodes": []
+   },
+   {
+    "keyword": "Jagged Ground (effect, duration, Limit)",
+    "why": "More cracks stacked at once means more boss eruptions.",
+    "nodes": []
+   },
+   {
+    "keyword": "Maximum Life / Armour / Life Regeneration",
+    "why": "Hulking Form makes these small passives 50% stronger.",
+    "nodes": []
+   },
+   {
+    "keyword": "Stun Threshold / Freeze Threshold",
+    "why": "Ailment defence while you stand in your cracks.",
+    "nodes": []
+   },
+   {
+    "keyword": "Chaos Resistance",
+    "why": "Target +20% by early maps and +40% by endgame.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Armour (layer 1): an armour-base body plus armour small passives boosted by Hulking Form. About 8 to 12k on a mid-budget character (speculative). Stone Skin adds 50% more from body armour later.",
+   "Life (layer 2): 4.5 to 5.5k at level 90 with Mysterious Lineage's 15% more, now taken second. About 4 to 4.5k without it.",
+   "Endurance Charges (layer 3): Boneshatter gives 3 per Unique stunned, plus Enduring Impact I and Break Endurance. Their exact damage reduction in 1.0 is from memory, so speculative.",
+   "Recovery: Life Flask with recovery rate, plus Titan small-passive regeneration (about 0.5% per second, pre-1.0 page) and tree regeneration.",
+   "Ailment answer: Thawing Charm for Freeze, plus Stun Threshold on the belt and tree.",
+   "Resistances: 75% elemental from crafted rares. Chaos resistance: +20% target in early maps, +40% in endgame.",
+   "Bonus, not counted as a layer: Jagged Ground slows packs by 40%."
+  ],
+  "progression": {
+   "levelling": "Stage 0, Act 1: any mace, Earthquake from level 1, Leap Slam to move. Put Stun I on Earthquake as soon as you have it, because it primes everything later. Add Armour Breaker when the gem drops. Take Boneshatter for bosses once you have it, always after Earthquake has stunned them. First Ascendancy: Earthbreaker. Second: Mysterious Lineage. Spend currency on the weapon every act, and switch to a two-handed mace as soon as one beats your one-hander. If Hrimnor's Hymn drops, use it.",
+   "earlyMaps": "Stage 1, rare-gear baseline: a two-handed rare mace, 25%+ movement speed boots, capped resistances, chaos resistance at +20%, a Thawing Charm. Earthquake gets Brutality I, Magnified Area I, Stun I and Jagged Ground I. Ascendancy three: Ancestral Empowerment. Upgrade order: weapon, then boots, then resistances, then life, then area. Boss script: Armour Breaker until the bar fills, Earthquake on the same spot three or four times, then Boneshatter.",
+   "endgame": "Stage 2: Crushing Impacts. A well-rolled two-handed mace (physical damage, attack speed, +Melee levels), 20% quality Earthquake for a higher crack Limit, Surpassing Aftershock chance above 100%, then Stone Skin and armour, then chaos resistance to +40%. Hrimnor's Hymn is an upgrade if it drops, never a requirement."
+  },
+  "playstyle": "Lazy mode for maps uses two buttons: hold Earthquake and Leap Slam into packs. Five skill buttons in all, plus a flask: Earthquake, Leap Slam, Armour Breaker, Boneshatter and the optional Infernal Cry. Slow and heavy: slam, step forward, and the ground behind you bursts. The big moment is a stunned, broken boss standing on four stacked cracks as they erupt together.",
+  "budget": "low",
+  "difficulty": 2,
+  "risks": [
+   "Whether extra Aftershocks from Earthbreaker or Hrimnor's Hymn repeat only Earthquake's impact or also lay and erupt cracks is unconfirmed. The multiplier chain assumes impact only, so it is a floor.",
+   "Ancestral Empowerment on slams: the 1.0 '2 Ancestors, 50% less' line is written for strikes. The bonus for boosted slams is unknown, so it is counted as 1.0x to 1.5x.",
+   "Earthquake's 1.0 base damage, patch Limit and detonation time are not in the notes. The figures here are pre-1.0 page numbers.",
+   "Leap Slam's 0.65 s minimum makes travel slow without good boots.",
+   "I gloss Crushing Blows only as 'Crushing Impacts' hits'. I have not checked its own effect, and the build's maths uses only the 25% more."
+  ],
+  "evidence": [
+   {
+    "claim": "Earthbreaker: 35% Surpassing chance for Slam Skills you use yourself to cause an additional Aftershock (was 25%)",
+    "source": "Version_1.0.0.txt line 604 (whole line read)",
+    "rank": "released"
+   },
+   {
+    "claim": "Earthquake: loses 100% increased Jagged Ground magnitude, eruption is now a detonation time, can lay Jagged Ground on an existing patch, attack speed 100% of base (was 75%) plus 0.2 s added attack time",
+    "source": "Version_1.0.0.txt line 919",
+    "rank": "released"
+   },
+   {
+    "claim": "Plated Mace and Crown Mace are One Hand Maces. The Aftershock implicit (20 to 25%, Empowered Slams) is on those bases, existing items unaffected. They now have 1.35 attacks per second",
+    "source": "node tools/poe2db.mjs page 'Plated Mace' / 'Crown Mace'; Version_1.0.0.txt lines 1398, 1455",
+    "rank": "released"
+   },
+   {
+    "claim": "Earthquake accepts One Hand Maces and Two Hand Maces. Pre-1.0: Limit 2 to 4 patches (+0 to 2 from quality), 1.8 m Jagged Ground, 0.6 to 1.2 m Aftershock",
+    "source": "data/poe2db/pre/Earthquake.txt",
+    "rank": "memory"
+   },
+   {
+    "claim": "Brutality I: 25% of damage as extra Physical, 50% less Elemental",
+    "source": "Version_1.0.0.txt line 1157",
+    "rank": "released"
+   },
+   {
+    "claim": "Enduring Impact I: +10% Surpassing chance per enemy Power to gain an Endurance Charge on Heavy Stun. Break Endurance re-enabled: 10% Surpassing chance per Power on Full Armour Break",
+    "source": "Version_1.0.0.txt lines 1198, 1154",
+    "rank": "released"
+   },
+   {
+    "claim": "Crushing Impacts: Hits are Crushing Blows plus 25% more damage against Heavy Stunned enemies. Mountain Splitter: every third Slam gives 3 extra Aftershocks. Mysterious Lineage: 15% more maximum Life",
+    "source": "data/poe2db/pre/Titan.txt (pre-1.0, unchanged in the 1.0 notes apart from Earthbreaker)",
+    "rank": "memory"
+   },
+   {
+    "claim": "Ancestrally Boosted strikes create 2 Ancestors at 50% less damage. Boosted Slams count as Empowered. Hrimnor's Hymn's extra Aftershock now stacks with Aftershock chance. Boneshatter gives 1/2/3 Endurance Charges on stun",
+    "source": "Version_1.0.0.txt lines 833, 1622, 1721, 918",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L1: each support is used once. Brutality I is only on Earthquake. Boneshatter now has Enduring Impact I and Fist of War III. Stun I is used once, with no Stun II elsewhere.",
+   "L2: read whole lines. Brutality I's 50% less Elemental was checked against an all-Physical skill. The Earthquake line's lost Jagged Ground magnitude is now in the engine. Fist of War III's 10 s cooldown is stated. The 1.0 note on 2 Ancestors is about strikes, and I corrected last round's claim for slams.",
+   "L3: the boss multiplier chain is written out with uptime-averaged figures (about 1.65x, up to about 2.5x), and conditional parts are averaged (Crushing Impacts 1.25x becomes about 1.1x).",
+   "L4: Brutality I's downside was checked against the payoff damage type (Physical). It is harmless here.",
+   "L5: three counted layers with numbers (Armour, Life, Endurance Charges), named recovery (Life Flask and regeneration), a named ailment answer (Thawing Charm plus Stun Threshold) and a chaos resistance target (+20% then +40%). The slow is listed as a bonus, not a layer.",
+   "L6: Boneshatter is the payoff on Heavy Stun. Earthquake with Stun I is named as its primer from Act 1, and Boneshatter is not called a clearer.",
+   "L7: staged progression from a rare-gear baseline. Hrimnor's Hymn is listed as an upgrade only, and the one-handed Aftershock bases are dropped from the plan.",
+   "L8: the opening line names the map and boss buttons, the honest count is five plus a flask, there is a two-button lazy mode, and every mechanic has a plain-words gloss.",
+   "Personal feedback: weapon handedness is closed (One Hand Maces, so stay two-handed), the Boneshatter primer is closed (Stun I on Earthquake), and the multiplier chain is added. Mysterious Lineage moves to second as critics asked, and Mountain Splitter becomes a softcore swap."
+  ],
+  "inCharacter": "Right, friends, two loose ends from last time are now tied off. The shiny Aftershock maces are one-handers, so we stay on a big two-hander, and Stun I on Earthquake is what sets up every Boneshatter finish. Hold Earthquake in maps, break, quake and shatter on bosses, and follow the upgrade order. You'll never be waiting on a drop to play this build."
+ },
+ "run": {
+  "secs": 129,
+  "lookups": 11,
+  "cost": 0.7402896999999999,
+  "agent": "claude"
+ }
+}

@@ -1,7 +1,7 @@
 # poe2db: Snap
 # source: https://poe2db.tw/us/Snap
-# fetched: 2026-12-06T17:26:26.833Z
-# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+# fetched: 2026-12-09T18:14:51.051Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
 
 - Snap SkillGemColdSnap
 - Supported By /192
@@ -74,6 +74,10 @@ snap maximum proliferation depth [2]
 snap proliferation base delay ms [50]
 snap proliferation delay range ms [200]
 Skills can be managed in the Skills Panel.
+- When your character turns immediately after using a skill, they will now smoothly turn during the end of the skill's animation in most cases, rather than snapping to the new direction after the animation finishes.
+- Snap: Now has 40% Increased Cooldown Recovery Rate (previously 100%).
+- The following skills have had their Cooldown removed: Flameblast, Eye of Winter, Snap, and Lightning Conduit.
+- Snap:Now has a Cast Time of 0.75 seconds (previously 0.5 seconds), and can now Consume Freeze multiple times on Rare and Unique Enemies. Now offered as a Tier 3 Skill Gem (previously Tier 5). No longer has 50% More damage with Hits for Explosions originating from a Unique Enemy.
 Show hidden stats Open Video
 ## Recommended Support Gems /5
 Tier | Gems
@@ -138,8 +142,12 @@ ItemType
 Metadata/Items/Gem/SkillGemColdSnap
 ActiveSkillsCode
 snap
-## Version history /7
+## Version history /8
 Version | Changes
+1.0.0 | - When your character turns immediately after using a skill, they will now smoothly turn during the end of the skill's animation in most cases, rather than snapping to the new direction after the animation finishes.
+- Snap: Now has 40% Increased Cooldown Recovery Rate (previously 100%).
+- The following skills have had their Cooldown removed: Flameblast, Eye of Winter, Snap, and Lightning Conduit.
+- Snap:Now has a Cast Time of 0.75 seconds (previously 0.5 seconds), and can now Consume Freeze multiple times on Rare and Unique Enemies. Now offered as a Tier 3 Skill Gem (previously Tier 5). No longer has 50% More damage with Hits for Explosions originating from a Unique Enemy.
 0.5.5 | * Fixed a bug where it was possible to snapshot the effects of the Prism of Belief and From Nothing Unique Jewels.
 0.3.0 | - Cold Snap: Has been reworked, and renamed to Snap. It can now be used on any frozen, shocked or ignited enemy or on a Frostbolt, causing an explosion of the corresponding damage type and creating a remnant of the corresponding type from enemies. This explosion can chain react to a limited extent from enemies hit that are affected by the same ailment. Now deals 48-540 to 72-810 Cold Damage, 2-27 to 46-512 Lightning Damage, or 17-192 to 26-288 Fire Damage at Gem levels 5–20 (previously 70-670 to 105-1005 Cold Damage). Quality now grants 0-10% chance to spawn an additional remnant (previously 0-20% chance to not consume freeze). Cold Explosion now deals 50% more Damage against Unique Enemies. Now has a 4 second Cooldown.
 - Cold Snap: Has been reworked, and renamed to Snap. It can now be used on any frozen, shocked or ignited enemy or on a Frostbolt, causing an explosion of the corresponding damage type and creating a remnant of the corresponding type from enemies. This explosion can chain react to a limited extent from enemies hit that are affected by the same ailment. Now deals 48-540 to 72-810 Cold Damage, 2-27 to 46-512 Lightning Damage, or 17-192 to 26-288 Fire Damage at Gem levels 5–20 (previously 70-670 to 105-1005 Cold Damage). Quality now grants 0-10% chance to spawn an additional remnant (previously 0-20% chance to not consume freeze). Cold Explosion now deals 50% more Damage against Unique Enemies. Now has a 4 second Cooldown.
@@ -152,7 +160,6 @@ Version | Changes
 0.1.0d | * Fixed a snapshotting bug with the "Loads an Additional Bolt" Crossbow modifier.
 0.1.0 | * Fixed a bug where it was possible to snapshot your Mana value using Archmage Support.
 ## Supported By /192
-- Active Type: Spell, Damage, Area, Trappable, Totemable, Mineable, Multicastable, Triggerable, Cold, Fire, Lightning, Cascadable, AreaSpell, SkillConsumesFreeze, SkillConsumesIgnite, SkillConsumesShock, UsableWhileMoving, Unleashable, GeneratesRemnants, GeneratesInfusion, Cooldown, ManualCooldownConsumption
 Fire AttunementSupports any skill that deals damage, causing them to Gain Fire Damage but deal less Cold and Lightning Damage.
 Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
 Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
@@ -309,7 +316,7 @@ Harmonic Remnants ISupports Skills which create Remnants, allowing those Remnant
 Harmonic Remnants IISupports Skills which create Remnants, allowing those Remnants to be collected from further away, with a chance to create an additional Remnant.
 Zenith ISupports Spell Skills. Supported Skills deal more damage while you are above 90% of your Maximum Mana. Does not modify Skills used by Minions.
 Zenith IISupports Spell Skills. Supported Skills have increased Mana cost Efficiency and deal more damage while you are above 90% of your maximum Mana. Does not modify Skills used by Minions.
-Bone ShrapnelSupports Skills which Hit Enemies. Supported Skills trigger Bone Shrapnel explosions when killing Pinned Enemies.
+Bone Shrapnel
 DerangeSupports Skills which you use yourself which can deal damage. Supported Skills gain an Energy Shield cost equal to your Intelligence, while also dealing more non-Ailment Damage over time based off of your Intelligence. Cannot support Channelling Skills.
 Profanity ISupports Skills you use yourself. Supported Skills consume a Corpse on use, dealing more Chaos Damage if they do.
 Profanity IISupports Skills you use yourself. Supported Skills consume many Corpses on use, dealing more Chaos Damage per Corpse consumed.

@@ -1,0 +1,321 @@
+{
+ "id": "005-trigger-architect",
+ "round": 5,
+ "persona": "trigger-architect",
+ "personaName": "The Trigger Architect",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "The Bellows Ledger: Fuel-Banked Incinerate Chayula",
+  "pitch": "An Acolyte of Chayula who stores up Incinerate's fuel by spending Mana, then holds one long channel. Its ignites pile up every 0.075 s into one stack that lasts 8.8 s. Every ignite fires Fireflower, which uses the Ruby Charms, which trigger Fireball through Bijouborne, and every Mana point those casts spend becomes more fuel. The self-ignite loop literally supplies the main skill's power.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Waking Dream, Choice of Mana, Chayula's Gift, Unravelling (option: Your Chaos Damage also contributes to Flammability and Ignite Magnitudes)",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Waking Dream",
+    "why": "Grants Into the Breach, whose Flames of Chayula are extra Remnants in maps: each one picked up sets off Explosive Transmutation. Line 759 also makes Unravelling require it, so it has to come first. Taken at the first trial."
+   },
+   {
+    "order": 2,
+    "node": "Choice of Mana",
+    "why": "Remnants you create have 50% increased effect and can be collected from 50% further away, and the Flames are Blue. Mana is this build's fuel, so this choice beats Life. Whether Ancient Blooms (charm charges) also get the +50% is unconfirmed and left out of the maths. The longer pick-up range is also the build's main boss risk (see risks)."
+   },
+   {
+    "order": 3,
+    "node": "Chayula's Gift",
+    "why": "+10% to Maximum Chaos Resistance, Chaos Resistance is doubled, and in 1.0 20% of Physical Damage taken as Chaos (line 763). Taken at the second trial: this is the defensive notable."
+   },
+   {
+    "order": 4,
+    "node": "Unravelling",
+    "why": "Line 759 makes this a choice of four; take 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes' (line 761). Paired with the small node 'Gain 4% of Damage as Extra Chaos Damage' it is worth about ×1.04 to ignite at most. It is deliberately left out of the totals until a day-one test shows that chaos gained as extra counts towards Incinerate's 'ignites as though dealing' figure. The remaining points go to the Chaos Resistance and Damage as Chaos small nodes."
+   }
+  ],
+  "engine": "Incinerate (line 905: 201.4 Fire DPS at gem 20 in 1.0; cached page: it ignites as though dealing 83–124 Fire every 0.075 s, and ignites from a single use compound) does the damage. It cannot be cast from Mana. It burns fuel: 7 ms of fuel per Mana spent on any other skill, up to 5 s stored, and no fuel is gained while channelling. Three engines feed it. (1) The bank: a self-cast Flammability costs 178 Mana, which is 1.25 s of fuel per 0.7 s cast and lowers Fire Resistance by 29%. (2) The self-ignite loop: each Incinerate ignite makes Fireflower deal 100 Fire to you as a Hit. A Ruby Charm is used when you take a Fire Hit (20 of 40 charges, 4 s). Each use gives Cast on Charm Use (Bijouborne, level 11, +30% Energy) 40 × 1.3 = 52 Energy. Fireball is socketed in it: 1.2 s base cast, so 120 maximum Energy. With 4 Ruby Charms at about 1.08 uses/s, Fireball fires every 2.14 s. If triggered casts pay Mana (to be tested on day one), its 104 Mana adds 0.73 s of fuel each time it fires outside a channel. (3) The Hollow Mask's Wildwood's Gifts drops an Ancient Bloom every 1.39 s at its granted level 2. Each one restores 5 Charm, 5 Life Flask and 5 Mana Flask charges: the charms keep the loop running and the Mana Flask pays for the bank. Picking a Bloom up triggers Explosive Transmutation, and Elemental Discharge on it consumes Ignite for a Fire Discharge (1 s cooldown). In maps that consumption is the payoff, because the packs burst. On bosses it would erase an 8.8 s ignite stack (lesson 14), so Blooms are only collected away from the boss. In maps Living Bomb plants one seed per enemy (line 908). Incinerate makes the seeds go off in a chain, and each explosion leaves a Fire Infusion. Infusions are collected automatically (line 895) and set off Explosive Transmutation and Elemental Discharge on the pack, and Incinerate uses them up to leave Ignited Ground. Trigger Architect's catch: Cast on Ignite is left out because Incinerate has 'active skill energy generated −98%' on its page. It would never fill.",
+  "skills": [
+   {
+    "name": "Incinerate",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Eternal Flame I",
+     "Burgeon II"
+    ],
+    "why": "Main damage. Eternal Flame I: 75% increased Ignite duration (line 1201), with no downside listed. With +45% from the tree, ignites last 4 × 2.2 = 8.8 s, so each application deals 2.2× its total. Burgeon II (cached page): 20% more Damage per second spent channelling, up to 40%. Averaged over a 4.5 s channel that is ×1.31. Its 120% Cost Multiplier costs nothing, because Incinerate runs on fuel."
+   },
+   {
+    "name": "Flammability",
+    "role": "utility",
+    "set": 1,
+    "supports": [],
+    "why": "The fuel bank and the boss debuff. 178 Mana gives 1.25 s of fuel, and the curse is −29% Fire Resistance for 7.4 s at gem 20, after a 1.5 s delay. Cast it 3 times before each channel."
+   },
+   {
+    "name": "Cast on Charm Use",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Fireball"
+    ],
+    "why": "Granted by Bijouborne at level 11. 2 Energy per Charm charge used, +30% Energy gained. Fireball is the only spell socketed in it, so its maximum Energy is 120."
+   },
+   {
+    "name": "Fireball",
+    "role": "single-target",
+    "set": 1,
+    "supports": [],
+    "why": "Triggered every ~2.14 s by the Ruby Charms. 266–399 Fire at gem 20 (line 902). Its hits do not consume the ignite stack, it pays Mana that becomes fuel, and while levelling it is the self-cast main skill."
+   },
+   {
+    "name": "Explosive Transmutation",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Elemental Discharge"
+    ],
+    "why": "30 Spirit. Fires on every Remnant pick-up: Blooms, Infusions and Flames of Chayula. Cooldown 0.5 s with 5 uses, Fire explosion 116–174 at gem 20, and it costs 7–30 Runic Ward. Elemental Discharge stops it inflicting Ignite and makes it consume Ignite to trigger a Fire Discharge (1 s cooldown). In 1.0 the Discharge scales with gem level, not Intelligence (line 1193)."
+   },
+   {
+    "name": "Wildwood's Gifts",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by The Hollow Mask at level 2: one Ancient Bloom every 1.39 s, which pays the Charm, Life Flask and Mana Flask charges. This is what keeps the loop running."
+   },
+   {
+    "name": "Living Bomb",
+    "role": "clear",
+    "set": 1,
+    "supports": [],
+    "why": "Maps only: one seed per enemy (line 908), chain explosions, and automatically collected Fire Infusion Remnants (line 895). 85 Mana each, so it is 0.6 s of fuel as well. No Quality, because Quality raises the damage needed to set a seed off. Never cast it on a boss: its Infusion makes Explosive Transmutation and Elemental Discharge go off on the boss and wipe the stack."
+   },
+   {
+    "name": "Into the Breach",
+    "role": "utility",
+    "set": 1,
+    "supports": [],
+    "why": "From Waking Dream. Maps only: Blue Flames of Chayula are extra Remnants for Explosive Transmutation (0.x behaviour, from memory; not checked for 1.0)."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "amulet",
+    "name": "Fireflower",
+    "why": "Take 100 Fire Damage when you Ignite an Enemy, which is what uses the Ruby Charms. +1–4 to Level of all Fire Skills, which counts for Incinerate, Fireball and Flammability. 30–40% increased Mana Regeneration Rate. +10–15 Spirit. No 1.0 change is listed. Best corruption: +1% to all Maximum Elemental Resistances.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "The Hollow Mask",
+    "why": "Grants Wildwood's Gifts and 80–100% increased Reservation Efficiency of Remnant skills, plus +60–80 Life and 15% additional Physical Damage Reduction, with −10% to all Elemental Resistances to make up. No 1.0 change is listed.",
+    "required": true
+   },
+   {
+    "slot": "belt",
+    "name": "Bijouborne",
+    "why": "Grants Cast on Charm Use at level 11 and +2 Charm Slots on top of its implicit, which line 1492 likely cuts to 1–2. That makes 3–4 Ruby Charms, with 6 slots the cap (line 549). Two lines of 20–30% increased Charm Charges gained, and 10–50% reduced Charm Effect Duration, which does no harm because the Ruby Charm's buff is not what we want from it.",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Empire's Grasp",
+    "why": "Here it is a defensive piece: 150–200% increased Armour, and Heatproof sends 30% of that Armour against the 100-damage Fireflower Hits. In 1.0 it loses its 10–20% Global Physical Damage and gains Sundered Armour on knocking back enemies with Fully Broken Armour (line 394–396; new items only). Reversed knockback does nothing in this build, and that is said plainly.",
+    "required": true
+   },
+   {
+    "slot": "weapon",
+    "name": "Rare Wand: +Level of all Fire Spell Skills, increased Spell/Fire Damage, Mana. Upgrade: Candlemaker (line 220–221: 30–50% increased Fire Damage, and its Incinerate applies Exposure when it consumes a Fire Infusion; base type not checked)",
+    "why": "Gem levels and Fire damage. Candlemaker is an upgrade, not a requirement.",
+    "required": false
+   },
+   {
+    "slot": "offhand",
+    "name": "Rare Focus: +Level of all Spell Skills, Energy Shield, Mana",
+    "why": "Gem levels and a second pool.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Armour or Armour/Energy Shield base with Stone Runes",
+    "why": "Line 1377: +140 Stun and Ailment Threshold per Stone Rune, because you stand still to channel. Armour feeds Heatproof.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare: Movement Speed, Life, resistances",
+    "why": "Channelling slows you by 50% in 1.0 (line 905).",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare: Fire Resistance, maximum Mana, Mana Regeneration",
+    "why": "Fire Resistance is what makes Fireflower affordable, and Mana is fuel.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare: Life, resistances, Fire Damage",
+    "why": "",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask (highest base)",
+    "why": "Refilled by Blooms (5 charges each).",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask (highest base)",
+    "why": "Blooms make it the second fuel tap, about 90 Mana/s (memory of flask values).",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Ruby Charm ×3–4",
+    "why": "Used when you take Fire damage from a Hit. Uses 20 of 40 charges and lasts 4 s. Each use is 52 Cast on Charm Use Energy, and +25% Fire Resistance while it is active.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Ignite Duration on Enemies",
+    "why": "Each application keeps dealing damage while it lasts, so duration multiplies total damage. Aim for +45% from the tree (4 × 2.2 = 8.8 s with Eternal Flame I).",
+    "nodes": [
+     "Slow Burn",
+     "Burning Nature",
+     "Total Incineration"
+    ]
+   },
+   {
+    "keyword": "increased Ignite Magnitude",
+    "why": "Scales every 0.075 s application.",
+    "nodes": [
+     "Slow Burn"
+    ]
+   },
+   {
+    "keyword": "increased Fire Damage",
+    "why": "",
+    "nodes": [
+     "Pyromancer",
+     "Burning Nature"
+    ]
+   },
+   {
+    "keyword": "Charm Charges gained",
+    "why": "Ruby Charm uses per second are what fire Fireball.",
+    "nodes": [
+     "Primal Protection",
+     "Efficient Alchemy"
+    ]
+   },
+   {
+    "keyword": "Armour also applies to Fire Damage",
+    "why": "Reduces the Fireflower self-hits without stopping them from using the charms.",
+    "nodes": [
+     "Heatproof"
+    ]
+   },
+   {
+    "keyword": "Mana Regeneration Rate / maximum Fire Resistance",
+    "why": "Fuel, and the Fireflower budget. All notable names come from the pre-1.0 tree; no 1.0 tree is imported.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Fire Resistance at 75% plus 1–4% maximum from the corruption and the tree. Fireflower in the worst case: 13.3 ignites/s × 100 = 1,333 raw Fire/s while channelling, about 280/s after resistance, about 190/s averaged over the 68% channel uptime, before Heatproof.",
+   "Armour, never spent by the engine: Empire's Grasp (396–475 base, 150–200% increased) plus an Armour body, about 3,000. Heatproof applies 30% of it to Fire. The Hollow Mask adds 15% additional Physical Damage Reduction.",
+   "Chayula's Gift: Chaos Resistance doubled, +10% maximum, and 20% of Physical Damage taken as Chaos.",
+   "Stone Runes: +140 Stun and Ailment Threshold each (line 1377), for standing still while channelling.",
+   "Recovery on a lone boss: Blooms add 3.6 Life Flask charges/s, about 216 Life/s (flask values from memory), plus about 60/s regeneration from the tree. Net about +85/s against the Fireflower self-hits in the worst case.",
+   "Pools: about 5,000 Life, plus Energy Shield from the Focus."
+  ],
+  "progression": {
+   "levelling": "Acts 1–3: self-cast Fireball (gem level 3) and Flammability. Put on The Hollow Mask at level 5 for Blooms (Life and Mana Flask charges). Living Bomb from level 6 for packs. First trial: Waking Dream, then Choice of Mana. Add Explosive Transmutation once 30 Spirit is free; there is no Elemental Discharge until your own ignites come in. At level 31 Incinerate (gem level 9) becomes the main skill, fuelled by Fireball and Flammability casts; Eternal Flame I goes in when you have it. Second trial: Chayula's Gift.",
+   "earlyMaps": "Level 44: Bijouborne. Fireball moves from self-cast into its Cast on Charm Use socket. Level 52: Fireflower and Empire's Grasp, 3 Ruby Charms, and Elemental Discharge on Explosive Transmutation. The loop is now complete. Third trial: Unravelling. Expect about 7k boss DPS with gem 20 and +1 Fireflower, at the same uptime.",
+   "endgame": "4 Ruby Charms if the belt implicit rolls 2. Fireflower +3–4. Burgeon II. +45% Ignite Duration and about +180% magnitude/Fire from the tree and gear. About 11.8k boss DPS (see playstyle). Candlemaker for Exposure and 30–50% increased Fire is an upgrade."
+  },
+  "playstyle": "WHAT YOU PRESS. Maps: tap Living Bomb on a pack, then hold Incinerate through it. The seeds go off in a chain and the Infusions pop Explosive Transmutation on their own. Bosses, a 6.6 s cycle: cast Flammability 3 times (2.1 s, 534 Mana, 4.5 s of fuel), then hold Incinerate until the fuel runs out (about 4.5 s), then repeat. The fuel is the Incinerate buff icon with a counter (from memory, not seen in 1.0: expect it to count seconds stored, capped at 5). Everything else happens by itself: Fireball triggers about every 2.1 s, and the Ruby Charm slots light up and drain. Bloom rule: blooms appear within 8.5 m of you. On bosses, only walk through blooms on your side, at least 2 m behind your cone. A bloom picked up next to the boss fires Explosive Transmutation and Elemental Discharge there, and that wipes the 8.8 s stack. Flask rule: Mana Flask whenever the orb is below full during a bank. Life Flask below 60%. Gem move: Fireball goes from self-cast into Cast on Charm Use at level 44. WHY THE MATHS WORKS (one timeline, gem level 23, Fireflower +3). Ignite: 60 applications per 4.5 s channel, each 0.2 × 103.5 = 20.7/s (the 20%-per-second ignite rule is from memory) for 8.8 s. That is 10,930 per 6.6 s cycle = 1,656 base DPS. × gem levels 1.3 (an estimate) × 2.8 increased × Burgeon II 1.31 × Flammability 1.29 = about 10,200. Incinerate hit: 201.4 × the same multipliers × 0.68 uptime = about 840. Fireball: 332.5 × 1.3 × 2.8 × 1.29 ÷ 2.14 s = about 730. Explosive Transmutation and Elemental Discharge on the boss: 0, kept off it on purpose. TOTAL about 11.8k. MANA: income is 81/s regeneration (4% of 1,100 × 1.85) plus about 90/s from the Mana Flask fed by Blooms = 171/s. Spending is 534 + 3.1 Fireballs × 104 = 856 per 6.6 s = 130/s. Net +41/s. FLOOR (no Mana Flask): −49/s, so the 1,100 pool lasts about 22 s. After that, uptime falls to about 30% and DPS to about 5.6k. CHARGES: each Ruby Charm gets 5 × 1.4–1.6 = 7–8 charges per Bloom, about 5.4/s, so each can be used every ~3.7 s. That assumes a Bloom fills every charm (day-one test).",
+  "budget": "mid",
+  "difficulty": 4,
+  "risks": [
+   "Day-one test that decides the charm count: does one Bloom restore 5 charges to every charm or 5 in total? If it is shared, run 2 Ruby Charms. Fireball then fires about every 8 s, and its 730 DPS falls to about 200.",
+   "Day-one test: does Fireflower fire on every 0.075 s Incinerate ignite? If yes, budget 190 Fire/s and take Heatproof first. If it is throttled, the loop still works, because each charm needs only one Fire Hit per 4 s.",
+   "Day-one test: do spells triggered by Cast on Charm Use pay Mana? If not, Fireball adds no fuel (bank fuel falls to about 3.7 s, the cycle to 5.8 s, uptime to 64%, about −6% DPS) but Mana improves by 49/s.",
+   "Day-one test: channel for 1 s and for 3 s on a dummy and compare the ignite. If Burgeon II does not raise ignite magnitude, the total falls to about 9.1k; replace it with a support whose effect you have read.",
+   "Explosive Transmutation costs 7–30 Runic Ward per explosion; this build has no Ward source, so check on day one that it still fires. Without it, map clear loses the pick-up explosions and Elemental Discharge.",
+   "Incinerate's ignite figure (83–124 every 0.075 s) is from the pre-1.0 page. Line 905 only changes its hit DPS. Candlemaker's version 'grows stronger the longer you Channel', which the gem's own data does not show.",
+   "Boss Fire Resistance and the gem level 23 scaling (×1.3) are estimates.",
+   "Picking up a bloom next to the boss erases the stack. Choice of Mana's +50% pick-up range makes that more likely."
+  ],
+  "evidence": [
+   {
+    "claim": "Incinerate deals 39–201.4 Fire per second from gem 9–20 and has a 50% movement penalty in 1.0",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 905",
+    "rank": "released"
+   },
+   {
+    "claim": "Incinerate: fuel is 2–7 ms per Mana spent, up to 5 s stored, none gained while channelling. It ignites every 0.075 s as though dealing 83–124 at gem 20, single-use ignites compound, and it has −98% energy generated",
+    "source": "node tools/poe2db.mjs page \"Incinerate\" (pre-1.0 page)",
+    "rank": "released"
+   },
+   {
+    "claim": "Fireflower: Take 100 Fire Damage when you Ignite an Enemy, +1–4 to Level of all Fire Skills; Ruby Charm: used when you take Fire damage from a Hit, uses 20 of 40 charges, lasts 4 s",
+    "source": "cached Fireflower.txt and Ruby_Charm.txt; no 1.0 change found in the patch notes; the player's board shows the Fireflower Hit using the Ruby Charms",
+    "rank": "released"
+   },
+   {
+    "claim": "Cast on Charm Use: 2 Energy per charge, 10 maximum Energy per 0.1 s of socketed cast time; Bijouborne grants it at level 11 with +2 Charm Slots",
+    "source": "cached Cast_on_Charm_Use.txt and Bijouborne.txt; line 549 (6 charm slots maximum), line 1492 (belt implicits 1–2)",
+    "rank": "released"
+   },
+   {
+    "claim": "Fireball 266–399 Fire at gem 20; Flammability −29% Fire Resistance, 178 Mana, 0.7 s",
+    "source": "Version_1.0.0 line 902; cached Flammability.txt",
+    "rank": "released"
+   },
+   {
+    "claim": "Elemental Discharge: Supported Skills cannot inflict Ignite and consume it, 1 s cooldown; in 1.0 it scales with gem level instead of Intelligence",
+    "source": "cached Elemental_Discharge.txt; line 1193",
+    "rank": "released"
+   },
+   {
+    "claim": "Acolyte of Chayula 1.0: Unravelling requires Waking Dream and becomes a choice of four, one of which is 'Chaos contributes to Flammability and Ignite Magnitudes'; Chayula's Gift adds 20% of Physical taken as Chaos",
+    "source": "Version_1.0.0 lines 759–763",
+    "rank": "released"
+   },
+   {
+    "claim": "Living Bomb's limit of 1 seed is now per enemy; Infusions from it are collected automatically; Eternal Flame I gives 75% increased Ignite duration",
+    "source": "Version_1.0.0 lines 895, 908, 1201",
+    "rank": "released"
+   },
+   {
+    "claim": "Ignite deals 20% of the Fire hit per second for 4 s base",
+    "source": "my memory of PoE2 rules",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "L3: one 6.6 s timeline; Explosive Transmutation and Elemental Discharge counted as 0 on bosses, pack-only",
+   "L5: Armour, Chayula's Gift and Stone Runes as layers the engine never spends; Life Flask fed by Blooms as recovery on a lone boss",
+   "L8: what the fuel counter looks like (marked as memory), a Bloom rule, a flask rule, and the gem move",
+   "L9: every socketed support read (Eternal Flame I from line 1201, Burgeon II and Elemental Discharge pages); Ignite II left out because its 'faster' adds no total damage",
+   "L13: Mana income against spending, the floor DPS and how long the pool lasts; Fireflower Life budget",
+   "L14: Elemental Discharge's consumption kept off the boss with a pick-up rule",
+   "L12: Unravelling's chaos bonus left out until it is tested",
+   "L15: Spirit: Explosive Transmutation 30, Wildwood's Gifts about 0 through The Hollow Mask, Cast on Charm Use up to 60 if the belt-granted gem reserves like Cast on Ignite. At most 90 of about 110 (100 base + 10–15 from Fireflower), so nothing has to be dropped",
+   "L7: Candlemaker is an upgrade; every other slot is a rare",
+   "L1: each support is socketed once",
+   "L10: notables taken before the stage that needs them; the floor is 5.6k everywhere it appears"
+  ],
+  "inCharacter": "Input: one channel. Outputs: 13.3 ignites per second, 1.08 charm uses per second, a Fireball every 2.14 s and 0.72 Blooms per second, and every one of them pays back into the fuel tank. Cast on Ignite would have been the obvious meta gem, but Incinerate generates 98% less energy, so it would fire about twice a minute. I run the machine on Mana instead, because Mana is the one resource this loop actually produces."
+ },
+ "run": {
+  "secs": 541,
+  "lookups": 37,
+  "cost": 2.2197181999999995,
+  "agent": "claude"
+ }
+}

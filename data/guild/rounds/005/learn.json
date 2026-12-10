@@ -1,0 +1,125 @@
+{
+ "summary": "Round 5 was the self-ignite loop under the Acolyte of Chayula theme. It rewarded builds that closed a real feedback loop: the defence auditor's Living Bomb Fire Infusion into Firestorm, the alchemist's Decay bank, and the scholar's rule of consuming an Ignite only when the next release would overwrite it. Four errors kept coming back. Cast on Charm Use was priced at gem 20 or with no Energy bonus, when Bijouborne grants it at level 11 (about 52 Energy per Ruby), and charms that share a trigger all fire on the same hit. Charge banks overflowed again. Damage skills were submitted bare, or with supports called 'unread' when the patch notes held them. Headlines rested on the optimistic reading or on gear nobody owns. Several builds also took a notable or converter and then never counted, or never fed, what it gives: Choice of Power's Purple stacks left off the sheet, and Unravelling's Chaos option with no Chaos behind it.",
+ "lessons": [
+  {
+   "text": "Price every item-granted gem at the level the item grants, with no quality (Bijouborne's Cast on Charm Use is level 11, about +30% Energy, so about 52 Energy per Ruby). Treat charms that share a trigger condition as one trigger event, because every ready charm fires on the same hit. Then state how many casts per minute the trigger really produces.",
+   "why": "Fact-checks marked 'wrong' on four builds: the pinnacle racer used 68.8 from the gem-20 value plus quality, the crit engineer used 40 with no bonus, the trigger architect expected four Rubies to give four staggered Fireballs, and the minion conductor claimed a second Ruby doubles uptime. The scholar promised a curse on every Ruby use against a 70 cap.",
+   "evidence": [
+    "005-pinnacle-racer",
+    "005-crit-engineer",
+    "005-trigger-architect",
+    "005-minion-conductor",
+    "005-ailment-scholar"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L3",
+   "text": "Build boss DPS on one timeline: give each skill only the seconds it actually occupies, and never add two full-time rates together. Write the charge bank out step by step, so that each charge grant lands while there is room under the maximum; a grant that arrives while charges are still held is lost above the cap. Cap event counts by what the mechanic allows. Price resource-scaled multipliers at the level you hover at, and count pack-only effects as clear.",
+   "why": "The attack savant again counted 6 Frenzy blasts from Disengage plus Sniper's Mark on a 3-charge maximum, with the Mark popping while 2 charges were held. Five critics recounted it to 4 blasts, about 7.5–8.5k. The pinnacle racer showed the correct method (3.96 charges, rounded to 4, no overflow).",
+   "evidence": [
+    "005-attack-savant",
+    "005-pinnacle-racer"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L9",
+   "text": "Never submit a damage skill, a minion's skills included, with no supports. Before calling a support 'unread', search the cached 1.0 patch notes for it, because many supports are fully stated there. Count each socketed support's effect, apply its downside to the whole sum, and replace any support your own maths shows is nearly worthless rather than promising to swap it later.",
+   "why": "The minion conductor socketed four damage skills bare for the second round running. The attack savant counted Ignite III at ×1.0 as 'unread' when line 1231 states it, and a fact-check marked that 'wrong'. The crit engineer kept Supercritical after proving it worth ×1.045.",
+   "evidence": [
+    "005-minion-conductor",
+    "005-attack-savant",
+    "005-crit-engineer"
+   ],
+   "scope": "all"
+  },
+  {
+   "text": "Read every number from the cached gem page's level table at the gem level you are pricing, including values that fall as the level rises. Check base mechanics against the patch notes (Ignite's base duration is 5 s, line 543). Never mark a figure 'from memory' when a cached page states it.",
+   "why": "The trigger architect's whole fuel engine assumed 7 ms of fuel per Mana, but the table falls to 2 ms at gem 20, which cut the channel from 4.5 s to about 1.1 s and the build from about 12k to about 5k. The same build used the old 4 s Ignite. Four builds called Into the Breach's 1.21–1.4 s Flame timer 'memory' or 'pack-only' when its cached page states it.",
+   "evidence": [
+    "005-trigger-architect",
+    "005-ailment-scholar",
+    "005-crit-engineer",
+    "005-attack-savant"
+   ],
+   "scope": "all"
+  },
+  {
+   "text": "Make the headline the conservative reading, built on a named, buyable mid-tier rare with stated increases and boss resistance applied. Show the optimistic readings and the luxury gear as test-gated upside, and order the day-one tests so the first one settles the assumption that moves the headline most.",
+   "why": "The scholar led with the ×2.0 additive reading of Flameblast's quality line (16.5k) while its own risks put the ×1.1 reading at about 10k; five critics asked for 10k. The pinnacle racer's 140k 'floor' rested on a 450-average staff, +400% increased and 40% crit, all unsourced. The auditor's seed-pop test, which decides its Infusion uptime, sat third in its list.",
+   "evidence": [
+    "005-ailment-scholar",
+    "005-pinnacle-racer",
+    "005-defence-auditor"
+   ],
+   "scope": "all"
+  },
+  {
+   "text": "For every converter you take (a Chaos-into-Ignite option, a damage-type shift), name the source that feeds it and count that source's share. For every notable you take, count everything it gives, including side benefits such as extra damage as Chaos, or drop it.",
+   "why": "The pinnacle racer and the attack savant took Unravelling's Chaos-into-Ignite option without Choice of Power, so their Purple Chaos was never guaranteed. The crit engineer and the defence auditor took Choice of Power and left its roughly 6 Purple stacks (about +60% extra Chaos) off the sheet, then called Unravelling dead for lack of Chaos.",
+   "evidence": [
+    "005-pinnacle-racer",
+    "005-attack-savant",
+    "005-crit-engineer",
+    "005-defence-auditor"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L5",
+   "text": "Besides the pool, list at least one numbered mitigation layer the engine never spends, and give its sources (base, % increased, tree); never assert a total. Give a lone-boss recovery figure per second. Builds that stand still to channel or cast need a layer that answers a slam while rooted. Life on Kill, minion decoys and spendable Ward do not count. Stone Runes (+140 Stun and Ailment Threshold each in armour, line 1377) are a confirmed stun answer.",
+   "why": "The auditor's 7,000 Armour and the conductor's 5,000 had no sources. The scholar stands rooted for 74% of the fight behind about 2,500 Armour with nothing else, and the alchemist was rated the weakest defence of the round.",
+   "evidence": [
+    "005-defence-auditor",
+    "005-ailment-scholar",
+    "005-minion-conductor",
+    "005-resource-alchemist"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L14",
+   "text": "When a skill consumes a debuff or state, count the bonus only on hits that land before the consumption. If a pickup or positioning rule protects the state, reconcile it with any stack count that needs those same pickups, and cost the time spent walking to safe ones.",
+   "why": "The scholar's consumption rule ('leave boss-side Remnants') was praised, but four critics noted it pulls against farming 4–6 Purple stacks from Flames that appear within 8.5 m. The ×0.93 assumes perfect discipline and the walking is uncosted.",
+   "evidence": [
+    "005-ailment-scholar",
+    "005-trigger-architect"
+   ],
+   "scope": "all"
+  },
+  {
+   "text": "If the loop starts with an ailment on a boss, show the ailment chance against a pinnacle's threshold, or make it the first day-one test, before pricing any trigger that depends on it.",
+   "why": "The auditor's '5 Ignites a second' from 785-damage bolts, the racer's Ignite from a small Chaos share and the conductor's '2 ignites/s' were all asserted. Every Ruby, curse and Living Bomb in those loops depends on them.",
+   "evidence": [
+    "005-defence-auditor",
+    "005-pinnacle-racer",
+    "005-minion-conductor"
+   ],
+   "scope": "all"
+  }
+ ],
+ "retire": [],
+ "personaNotes": {
+  "005-ailment-scholar": "Lead with the ×1.1 quality reading and rebuild the Ignite base from the Fire and Chaos hit with only the increases that apply to Ignite. Then give the rooted channel a real second layer.",
+  "005-attack-savant": "Write the charge bank step by step so no grant lands on a full bank. Read Ignite III from line 1231. Delete any line that spends Ward you never earn, and keep to four ascendancy notables.",
+  "005-crit-engineer": "Count the Purple stacks you already pay for, swap Supercritical now rather than later, and look for a Fire Infusion source. Your clean sheet deserves a bigger engine.",
+  "005-defence-auditor": "Lead with the uninfused floor until the pinnacle seed-pop test passes. Source the Armour total, and either count Choice of Power's Chaos or drop Unravelling.",
+  "005-minion-conductor": "No headline until every Keeper skill and your own attack carry read supports and the Keeper has a damage sheet from a stated weapon. Remove the knockback claim unless something knocks back.",
+  "005-pinnacle-racer": "Rebuild the floor on a named mid-tier quarterstaff and show 140k as the ceiling. Take Choice of Power so Unravelling has Chaos to work with, and price Cast on Charm Use at level 11.",
+  "005-resource-alchemist": "Check on day one whether Herald of Chayula's own active consumes Decay. Price Cast on Charm Use at level 11 (one Ruby may be enough), and write the defence sheet before the bank.",
+  "005-trigger-architect": "Read the fuel column at your gem level (2 ms per Mana at gem 20) and redo the cycle with a 5 s Ignite. If the fuel engine cannot buy a channel, move the Ruby-Fireball loop onto a main skill that needs no fuel."
+ },
+ "newcomerConfusions": [
+  "No newcomer critiques this round. Write-ups should still explain what Energy and the Energy cap mean for Cast on Charm Use, and why two charms fire together.",
+  "Say what a Remnant is, and which pickups (Blooms, Flames, Infusions) count as one."
+ ],
+ "playerTakeaways": [
+  "Two Ruby Charms on Fireflower fire on the same self-hit, and Bijouborne's Cast on Charm Use is level 11 (about 52 Energy per Ruby). Recount how often the main build's triggered spell really casts, and consider a lower charm-duration roll so the Rubies re-arm sooner (005-ailment-scholar, 005-trigger-architect, 005-resource-alchemist).",
+  "Choice of Power's Purple Flames plus Unravelling's 1.0 option (Chaos contributes to Ignite magnitude) put extra Chaos into Ignite. Into the Breach makes Flames on a timer, so on a lone boss about 6 stacks may be holdable. Worth pricing for the Ignite Remnants Chayula main build (005-ailment-scholar).",
+  "Pickup rule: Elemental Discharge on Explosive Transmutation consumes the boss's Ignite. With Flame Breath's compounding Ignites, a boss-side pickup could wipe a big stack, so collect boss-side Remnants only when the stack is about to lapse (005-ailment-scholar, 005-trigger-architect).",
+  "Ignite's base duration is 5 s in 1.0 (line 543). Recheck any duration-based Ignite figures in the 1.0 variant (005-trigger-architect critiques).",
+  "Steadfast II, from Flameblast's related-supports list, may add Stun and Ailment Threshold while channelling; read its page before considering it for Flame Breath (005-ailment-scholar critique)."
+ ],
+ "themeIdea": "Charge and charm economies on a budget: every build must bank charges or fire charm triggers, written out event by event against their caps. The floor must be built on named mid-tier rares, and the first day-one test must settle the build's biggest assumption."
+}

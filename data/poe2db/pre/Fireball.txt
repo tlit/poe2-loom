@@ -1,7 +1,7 @@
 # poe2db: Fireball
 # source: https://poe2db.tw/us/Fireball
-# fetched: 2026-12-06T22:12:42.599Z
-# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+# fetched: 2026-12-09T20:41:39.123Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
 
 - Fireball SkillGemFireball
 - Supported By /214
@@ -64,6 +64,7 @@ projectile maximum range override [60]
 projectile uses contact position [1]
 should use additive aiming animation [1]
 Skills can be managed in the Skills Panel.
+- Fireball:Now deals 16-24 Fire Damage at Gem level 3 (previously 15-22), scaling up to 266-399 Fire damage at Gem level 20 (previously 224-336).
 Show hidden stats Open Video
 ## Recommended Support Gems /5
 Tier | Gems
@@ -130,15 +131,15 @@ ItemType
 Metadata/Items/Gem/SkillGemFireball
 ActiveSkillsCode
 fireball
-## Version history /3
+## Version history /4
 Version | Changes
+1.0.0 | - Fireball:Now deals 16-24 Fire Damage at Gem level 3 (previously 15-22), scaling up to 266-399 Fire damage at Gem level 20 (previously 224-336).
 0.5.2 | * Reduced the damage of the Fireball skill used by the Krell Skullcrawler Runic Monster.
 * Fireballs shot by turrets in the Trials of the Sekhemas no longer create an invisible area of effect explosion when they collide with something.
 0.3.0 | - Fireball: No longer creates secondary Firebolt projectiles by default. Instead, it can Consume a Fire Infusion to do so. Now has a minimum Gem level of 3 (previously 9). Primary projectile and explosion now deal 15-22 damage at Gem level 3 (previously 9-14), scaling up to 242-362 damage at Gem level 20 (previously 135-202). Secondary projectiles now deal 22-33 damage at Gem level 3 (previously 10-15), scaling up to 404-606 damage at Gem level 20 (previously 145-218). Secondary projectiles can now hit the same target as the primary projectile.
 0.2.0 | - Fireball no longer bypasses the Raging Spirit limit. The secondary Fireball projectiles are no longer affected by additional projectiles, this was mostly to prevent performance issues when used with Wildshards Support.
 - Fixed a bug where some Fireball traps in the Trial of the Sekhemas were terminating early on terrain.
 ## Supported By /214
-- Active Type: Spell, Projectile, ProjectilesFromUser, Damage, Area, Trappable, Totemable, Mineable, Multicastable, Triggerable, Fire, Unleashable, AreaSpell, Invokable, UsableWhileMoving
 Fire AttunementSupports any skill that deals damage, causing them to Gain Fire Damage but deal less Cold and Lightning Damage.
 Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
 Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
@@ -318,7 +319,7 @@ ExciseSupports any damaging Skill that you use yourself, granting it significant
 ExecrateSupports any damaging Skill that you use yourself, granting it significantly higher chance to inflict Ailments on hit, but causing it to gain a long cooldown. Cannot support Skills which already have a cooldown.
 Zenith ISupports Spell Skills. Supported Skills deal more damage while you are above 90% of your Maximum Mana. Does not modify Skills used by Minions.
 Zenith IISupports Spell Skills. Supported Skills have increased Mana cost Efficiency and deal more damage while you are above 90% of your maximum Mana. Does not modify Skills used by Minions.
-Bone ShrapnelSupports Skills which Hit Enemies. Supported Skills trigger Bone Shrapnel explosions when killing Pinned Enemies.
+Bone Shrapnel
 DerangeSupports Skills which you use yourself which can deal damage. Supported Skills gain an Energy Shield cost equal to your Intelligence, while also dealing more non-Ailment Damage over time based off of your Intelligence. Cannot support Channelling Skills.
 Profanity ISupports Skills you use yourself. Supported Skills consume a Corpse on use, dealing more Chaos Damage if they do.
 Profanity IISupports Skills you use yourself. Supported Skills consume many Corpses on use, dealing more Chaos Damage per Corpse consumed.

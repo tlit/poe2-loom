@@ -85,6 +85,49 @@
    ],
    "agent": "claude",
    "appliedAt": 1796826326919
+  },
+  {
+   "role": "user",
+   "text": "im also using the runeforgerd brass dome, as a huge ward pool, which overflows due to the remnants, which is a big defensive layer with all the ward remnants i collect in mapping",
+   "ts": 1796863233599
+  },
+  {
+   "role": "assistant",
+   "ts": 1796863350306,
+   "tools": [
+    "Running node tools/poe2db.mjs codex 2>&1 | grep -iE \"brass|dome|ward|runeforged\"; grep -",
+    "Running node tools/poe2db.mjs page \"The Brass Dome\" 2>&1 | head -45; echo ----; node too",
+    "Running grep -niE \"ward|hollow|max(imum)? elemental|armour\\b\" data/variants/repulsion-ch",
+    "Reading analysis.json",
+    "Reading analysis.json",
+    "Reading analysis.json",
+    "Reading analysis.json",
+    "Reading analysis.json",
+    "Reading analysis.json",
+    "Reading board.json",
+    "Reading analysis.json",
+    "Running grep -o '\"impact\": \"[a-z]*\"' data/variants/repulsion-chayula-1-0/analysis.json |",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing board.json",
+    "Running node -e \"for (const f of ['analysis','board']) JSON.parse(require('fs').readFile",
+    "Searching for \"\"id\": \"manifestations\"\"",
+    "Running py -c \"import json;[json.load(open(f'data/variants/repulsion-chayula-1-0/{f}.jso",
+    "Running node tools/poe2db.mjs codex 2>&1 | grep -i manifest"
+   ],
+   "error": false,
+   "text": "Adding The Brass Dome to the variant's chart and Gear panel now, with the Ward regen maths it changes.\n\nNow the edits.\n\nI've added The Brass Dome to this variant. It closes the \"Ward runs dry on bosses\" problem on paper, which was the build's second-biggest risk.\n\n**What the Runeforged Dome gives (poe2db, pre-1.0)**\n- +750 to 1000 maximum Runic Ward.\n- Runic Ward regenerates 5% of its maximum per second. On 750 to 1000 Ward that's about 37 to 50 Ward/s with no pickups at all.\n- The unique's own lines: 500 to 600% increased Armour, +200 to 300 Stun Threshold, and you take no extra damage from crits. The Runeforging section on poe2db doesn't say whether the Runeforged version keeps these. Check your tooltip, or paste it into the Scrapbook.\n\n**Boss Ward maths (speculative)**\n- Before the Dome, about 38 Ward/s went out (Bloom-triggered Transmutations plus Repulsion), against only 0 to 34/s from Kalguur. That needed an Immobilise every 3 s.\n- With the Dome's regen it breaks even with no Immobilises, and Kalguur becomes extra.\n- Two things are still unknown: whether the regen keeps running while skills spend Ward, and how big 1.0's new per-explosion cost on Repulsion is. To test: on a boss with no Immobilises, watch the Ward bar for 30 s.\n\n**One correction on Ward as defence**\nRunic Ward only takes damage that would drop your Life to 0 (poe2db, pre-1.0). It's a large second pool under your Life, not a shield in front of it. The Dome's Armour and the crit line protect you before that point, and the engine never spends them. Those are the layers the build was missing.\n\n**1.0 change (developer statement, poe2db 1.0 summary)**\nThe Dome's penalty grows from -5 to -1% to -10 to -5% all Maximum Elemental Resistances. A copy you already own only changes if you Divine it, so don't. Together with The Hollow Mask's -10% all Elemental Res, keep an eye on your resistances.\n\n**Your overflow in maps**\nI've added a gold \"untapped\" entry for it. The surplus can keep Verisium Manifestations up the whole time in maps (drop them first on bosses), or pay for a higher-level Explosive Transmutation.\n\n**What changed on the chart and Gear panel**\n- New: a node for The Brass Dome with links to Ward and Defences, and the Dome in the body slot of the Gear panel.\n- Updated: the Ward node, the defence layers, the description text, and the 1.0 changes list.\n- The Ward gap is now low severity, with the 30-second test. I left it open until that test is done.\n\nI couldn't run my usual JSON check here, so if the chart doesn't refresh, tell me.",
+   "agent": "claude"
   }
- ]
+ ],
+ "lessonsAt": "2026-12-10T00:32:11.367Z"
 }

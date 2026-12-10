@@ -1,0 +1,911 @@
+{
+ "before": {
+  "nodes": [
+   {
+    "id": "supercharged-slam",
+    "label": "Supercharged Slam",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Channelled Slam: 40% more per stage, 1 Aftershock per stage, 4 stages at quality",
+    "detail": [
+     "Two Hand Mace only",
+     "Plan reads per-stage bonus as 2.6× or 3.8×",
+     "About 53 Mana per second while channelling"
+    ],
+    "supports": [
+     "Aftershock II",
+     "Brutality II",
+     "Fist of War II",
+     "Burgeon II",
+     "Stun I"
+    ]
+   },
+   {
+    "id": "aftershocks",
+    "label": "Extra Aftershocks",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "About 6.7 full-stage hits per release, if the extras carry the stage bonus",
+    "detail": [
+     "1 impact + 4 stage + 1 Hymn + 0.35 Earthbreaker + 0.33 Mountain Splitter",
+     "1.0: all Slam Aftershock chance is Surpassing"
+    ]
+   },
+   {
+    "id": "hrimnors-hymn",
+    "label": "Hrimnor's Hymn",
+    "type": "gear",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Required weapon: +1 Aftershock on Slams, needs runemastering",
+    "detail": [
+     "1.0: stacks with Aftershock chance",
+     "Runeforging unconfirmed in 1.0",
+     "Base Oak Greathammer too weak without it"
+    ]
+   },
+   {
+    "id": "earthbreaker",
+    "label": "Earthbreaker",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "35% Surpassing chance for an extra Aftershock",
+    "detail": [
+     "Released 1.0 patch notes"
+    ]
+   },
+   {
+    "id": "mountain-splitter",
+    "label": "Mountain Splitter",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Every third Slam: 3 more Aftershocks ahead and to the sides",
+    "detail": [
+     "Counted as +0.33 per slam on a boss",
+     "Side Aftershocks mostly miss a single boss"
+    ]
+   },
+   {
+    "id": "crushing-impacts",
+    "label": "Crushing Impacts",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "25% more damage against Heavy Stunned enemies; Crushing Blows",
+    "detail": [
+     "Counted as a flat ×1.25"
+    ]
+   },
+   {
+    "id": "ancestral-empowerment",
+    "label": "Ancestral Empowerment",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Every second Slam is Ancestrally Boosted",
+    "detail": [
+     "Boosted Slams count as Empowered in 1.0"
+    ]
+   },
+   {
+    "id": "heavy-stun",
+    "label": "Heavy Stun",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Boss is briefly helpless; opens the Crushing Impacts window",
+    "detail": [
+     "Quality stun buildup cut from 300% to 100% more in 1.0"
+    ]
+   },
+   {
+    "id": "boneshatter",
+    "label": "Boneshatter",
+    "type": "skill",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Pitched as pack clear that builds Endurance Charges",
+    "detail": [
+     "1.0: 1/2/3 Endurance Charges on stun",
+     "Cannot cause Stun buildup itself (poe2db)"
+    ],
+    "supports": [
+     "Brutality II",
+     "Close Combat I",
+     "Heavy Swing"
+    ]
+   },
+   {
+    "id": "rolling-slam",
+    "label": "Rolling Slam",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Cheap Slam for map clear; advances the Slam counters",
+    "detail": [],
+    "supports": [
+     "Aftershock I",
+     "Brutality I"
+    ]
+   },
+   {
+    "id": "leap-slam",
+    "label": "Leap Slam",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Movement Slam; advances the counters before the boss",
+    "detail": [],
+    "supports": []
+   },
+   {
+    "id": "infernal-cry",
+    "label": "Infernal Cry",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Warcry that Empowers the charged release",
+    "detail": [],
+    "supports": []
+   },
+   {
+    "id": "titanrot",
+    "label": "Titanrot Cataphract",
+    "type": "gear",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Optional: Cannot be Light Stunned, Stone Ward Guard",
+    "detail": [
+     "Only guard on the channel",
+     "Nothing stops Freeze or Heavy Stun"
+    ]
+   },
+   {
+    "id": "channel-mana",
+    "label": "Channel Mana",
+    "type": "resource",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "About 53 Mana per second while channelling, one Mana Flask",
+    "detail": []
+   },
+   {
+    "id": "survival",
+    "label": "Survival",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Armour 20–30k and Life 5k, both unsourced guesses",
+    "detail": [
+     "Mysterious Lineage optional",
+     "No recovery while channelling"
+    ]
+   },
+   {
+    "id": "boss-damage",
+    "label": "Boss Damage",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "6.7 hits × 2.6 × 1.25 × 1.3 per release",
+    "detail": []
+   },
+   {
+    "id": "map-clear",
+    "label": "Map Clear",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Boneshatter plus Rolling Slam",
+    "detail": []
+   }
+  ],
+  "edges": [
+   {
+    "from": "channel-mana",
+    "to": "supercharged-slam",
+    "kind": "requires",
+    "label": "pays the channel"
+   },
+   {
+    "from": "infernal-cry",
+    "to": "supercharged-slam",
+    "kind": "scales",
+    "label": "Empowers release"
+   },
+   {
+    "from": "ancestral-empowerment",
+    "to": "supercharged-slam",
+    "kind": "scales",
+    "label": "every second Slam"
+   },
+   {
+    "from": "leap-slam",
+    "to": "ancestral-empowerment",
+    "kind": "triggers",
+    "label": "advances counter"
+   },
+   {
+    "from": "titanrot",
+    "to": "supercharged-slam",
+    "kind": "sustains",
+    "label": "no Light Stun"
+   },
+   {
+    "from": "supercharged-slam",
+    "to": "aftershocks",
+    "kind": "triggers",
+    "label": "1 per stage"
+   },
+   {
+    "from": "hrimnors-hymn",
+    "to": "aftershocks",
+    "kind": "scales",
+    "label": "+1 Aftershock"
+   },
+   {
+    "from": "earthbreaker",
+    "to": "aftershocks",
+    "kind": "scales",
+    "label": "35% Surpassing"
+   },
+   {
+    "from": "mountain-splitter",
+    "to": "aftershocks",
+    "kind": "scales",
+    "label": "+0.33 on bosses"
+   },
+   {
+    "from": "supercharged-slam",
+    "to": "heavy-stun",
+    "kind": "enables",
+    "label": "stun buildup"
+   },
+   {
+    "from": "boneshatter",
+    "to": "heavy-stun",
+    "kind": "enables",
+    "label": "claimed stun"
+   },
+   {
+    "from": "heavy-stun",
+    "to": "crushing-impacts",
+    "kind": "enables",
+    "label": "25% more window"
+   },
+   {
+    "from": "aftershocks",
+    "to": "boss-damage",
+    "kind": "scales",
+    "label": "6.7 hits"
+   },
+   {
+    "from": "crushing-impacts",
+    "to": "boss-damage",
+    "kind": "scales",
+    "label": "×1.25"
+   },
+   {
+    "from": "rolling-slam",
+    "to": "map-clear",
+    "kind": "enables",
+    "label": "clear"
+   },
+   {
+    "from": "boneshatter",
+    "to": "map-clear",
+    "kind": "enables",
+    "label": "claimed clear"
+   },
+   {
+    "from": "titanrot",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "Guard"
+   }
+  ],
+  "groups": [
+   {
+    "id": "aftershock-engine",
+    "label": "Aftershock Engine",
+    "note": "Every source of extra full-stage hits",
+    "nodes": [
+     "supercharged-slam",
+     "aftershocks",
+     "hrimnors-hymn",
+     "earthbreaker",
+     "mountain-splitter"
+    ]
+   },
+   {
+    "id": "stun-window",
+    "label": "Stun Window",
+    "note": "Heavy Stun feeds Crushing Impacts",
+    "nodes": [
+     "heavy-stun",
+     "crushing-impacts",
+     "boneshatter"
+    ]
+   },
+   {
+    "id": "map-kit",
+    "label": "Map Kit",
+    "note": "Clear and movement",
+    "nodes": [
+     "rolling-slam",
+     "leap-slam",
+     "map-clear"
+    ]
+   }
+  ]
+ },
+ "after": {
+  "nodes": [
+   {
+    "id": "supercharged-slam",
+    "label": "Supercharged Slam",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Boss button: 2.6× at 4 stages, one multiplier, no compounding",
+    "detail": [
+     "Two Hand Mace only",
+     "25–53 Mana per second while channelling",
+     "Five supports, socket count unchecked in 1.0"
+    ],
+    "supports": [
+     "Aftershock II",
+     "Brutality II",
+     "Steadfast II",
+     "Burgeon II",
+     "Fist of War II"
+    ]
+   },
+   {
+    "id": "rare-mace",
+    "label": "Rare Two Hand Mace",
+    "type": "gear",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Baseline weapon with a Mind Rune; no unique needed",
+    "detail": [
+     "Phys %, flat Phys, +Melee levels",
+     "Mind Rune: 5–8% Physical leeched as Mana"
+    ]
+   },
+   {
+    "id": "hrimnors-hymn",
+    "label": "Hrimnor's Hymn",
+    "type": "gear",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Optional upgrade: +1 Aftershock, about +18% if the dummy test passes",
+    "detail": [
+     "Swap only within about 15% of your rare's damage",
+     "1.0 upgrade route unconfirmed"
+    ]
+   },
+   {
+    "id": "earthbreaker",
+    "label": "Earthbreaker",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "35% Surpassing chance for an extra Aftershock",
+    "detail": []
+   },
+   {
+    "id": "aftershocks",
+    "label": "Extra Aftershocks",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "5.65 hits per release on a rare, 6.65 with the Hymn",
+    "detail": [
+     "Stage bonus on the extras still untested",
+     "Mountain Splitter no longer counted",
+     "Engine sentence on this maths is left half-written"
+    ]
+   },
+   {
+    "id": "crushing-impacts",
+    "label": "Crushing Impacts",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "×1.25 in Heavy Stun windows, about ×1.1 averaged at 40% uptime",
+    "detail": []
+   },
+   {
+    "id": "ancestral-empowerment",
+    "label": "Ancestral Empowerment",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Every second Slam Boosted; counted as ×1.0 until measured",
+    "detail": []
+   },
+   {
+    "id": "mysterious-lineage",
+    "label": "Mysterious Lineage",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "15% more maximum Life, now the default fourth pick",
+    "detail": []
+   },
+   {
+    "id": "heavy-stun",
+    "label": "Heavy Stun",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Release Primes the boss, Boneshatter finishes it",
+    "detail": [
+     "40% pinnacle uptime is a guess",
+     "On-screen Primed cue not described"
+    ]
+   },
+   {
+    "id": "boneshatter",
+    "label": "Boneshatter",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Finisher: Heavy Stuns Primed bosses for 3 Endurance Charges",
+    "detail": [
+     "Cannot cause Stun buildup itself",
+     "Its own hit is not counted in boss damage"
+    ],
+    "supports": [
+     "Heavy Swing",
+     "Close Combat I"
+    ]
+   },
+   {
+    "id": "rolling-slam",
+    "label": "Rolling Slam",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "The one map button; Stun primer while levelling",
+    "detail": [
+     "1.0: 20% more Area, loses Armour Break",
+     "Aftershock I may clash with Aftershock II"
+    ],
+    "supports": [
+     "Aftershock I",
+     "Magnified Area I",
+     "Heft"
+    ]
+   },
+   {
+    "id": "leap-slam",
+    "label": "Leap Slam",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Movement; no counting needed",
+    "detail": [],
+    "supports": []
+   },
+   {
+    "id": "infernal-cry",
+    "label": "Infernal Cry",
+    "type": "skill",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Empowers the release once per boss phase; value unstated",
+    "detail": [],
+    "supports": []
+   },
+   {
+    "id": "channel-guard",
+    "label": "Channel Guard",
+    "type": "defence",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Steadfast II, Stone Runes and a Thawing Charm against Freeze and Stun",
+    "detail": [
+     "Steadfast II: memory rank, not in 1.0 notes",
+     "Titanrot Cataphract is a later upgrade"
+    ]
+   },
+   {
+    "id": "channel-mana",
+    "label": "Channel Mana",
+    "type": "resource",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Mind Rune leech lands only on release; Mana Flask still needed",
+    "detail": [
+     "No Mana sustain tree keyword"
+    ]
+   },
+   {
+    "id": "survival",
+    "label": "Survival",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Four layers: Life, Armour, Endurance Charges, channel Thresholds",
+    "detail": [
+     "Recovery while channelling is only a Life Flask",
+     "Armour 15–20k still a guess"
+    ]
+   },
+   {
+    "id": "boss-damage",
+    "label": "Boss Damage",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "3.7× gem base per hit, 5.65–6.65 hits; no seconds per release",
+    "detail": []
+   },
+   {
+    "id": "map-clear",
+    "label": "Map Clear",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Held Rolling Slam; thin on juiced maps",
+    "detail": []
+   }
+  ],
+  "edges": [
+   {
+    "from": "rare-mace",
+    "to": "supercharged-slam",
+    "kind": "enables",
+    "label": "Two Hand Mace"
+   },
+   {
+    "from": "hrimnors-hymn",
+    "to": "supercharged-slam",
+    "kind": "enables",
+    "label": "upgrade weapon"
+   },
+   {
+    "from": "rare-mace",
+    "to": "channel-mana",
+    "kind": "sustains",
+    "label": "Mind Rune leech"
+   },
+   {
+    "from": "channel-mana",
+    "to": "supercharged-slam",
+    "kind": "requires",
+    "label": "pays the channel"
+   },
+   {
+    "from": "channel-guard",
+    "to": "supercharged-slam",
+    "kind": "sustains",
+    "label": "keeps channel"
+   },
+   {
+    "from": "infernal-cry",
+    "to": "supercharged-slam",
+    "kind": "scales",
+    "label": "Empowers release"
+   },
+   {
+    "from": "ancestral-empowerment",
+    "to": "supercharged-slam",
+    "kind": "scales",
+    "label": "every second Slam"
+   },
+   {
+    "from": "leap-slam",
+    "to": "ancestral-empowerment",
+    "kind": "triggers",
+    "label": "advances counter"
+   },
+   {
+    "from": "supercharged-slam",
+    "to": "aftershocks",
+    "kind": "triggers",
+    "label": "1 per stage"
+   },
+   {
+    "from": "earthbreaker",
+    "to": "aftershocks",
+    "kind": "scales",
+    "label": "35% Surpassing"
+   },
+   {
+    "from": "hrimnors-hymn",
+    "to": "aftershocks",
+    "kind": "scales",
+    "label": "+1 Aftershock"
+   },
+   {
+    "from": "supercharged-slam",
+    "to": "heavy-stun",
+    "kind": "enables",
+    "label": "Primes boss"
+   },
+   {
+    "from": "boneshatter",
+    "to": "heavy-stun",
+    "kind": "triggers",
+    "label": "finishes Primed"
+   },
+   {
+    "from": "heavy-stun",
+    "to": "crushing-impacts",
+    "kind": "enables",
+    "label": "25% more window"
+   },
+   {
+    "from": "aftershocks",
+    "to": "boss-damage",
+    "kind": "scales",
+    "label": "5.65–6.65 hits"
+   },
+   {
+    "from": "crushing-impacts",
+    "to": "boss-damage",
+    "kind": "scales",
+    "label": "about ×1.1"
+   },
+   {
+    "from": "rolling-slam",
+    "to": "map-clear",
+    "kind": "enables",
+    "label": "held button"
+   },
+   {
+    "from": "mysterious-lineage",
+    "to": "survival",
+    "kind": "scales",
+    "label": "15% more Life"
+   },
+   {
+    "from": "boneshatter",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "Endurance Charges"
+   },
+   {
+    "from": "channel-guard",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "Freeze answer"
+   }
+  ],
+  "groups": [
+   {
+    "id": "aftershock-engine",
+    "label": "Aftershock Engine",
+    "note": "Rare mace baseline, Hymn as upgrade",
+    "nodes": [
+     "supercharged-slam",
+     "aftershocks",
+     "rare-mace",
+     "hrimnors-hymn",
+     "earthbreaker"
+    ]
+   },
+   {
+    "id": "stun-window",
+    "label": "Prime and Shatter",
+    "note": "Release Primes, Boneshatter Heavy Stuns",
+    "nodes": [
+     "heavy-stun",
+     "crushing-impacts",
+     "boneshatter"
+    ]
+   },
+   {
+    "id": "channel-safety",
+    "label": "Channel Safety",
+    "note": "Keeps the channel alive and paid for",
+    "nodes": [
+     "channel-guard",
+     "channel-mana",
+     "mysterious-lineage",
+     "survival"
+    ]
+   },
+   {
+    "id": "map-kit",
+    "label": "Map Kit",
+    "note": "One held button plus movement",
+    "nodes": [
+     "rolling-slam",
+     "leap-slam",
+     "map-clear"
+    ]
+   }
+  ]
+ },
+ "bugs": [
+  {
+   "title": "Boneshatter cannot build stun",
+   "detail": "Boneshatter was sold as a pack clearer that charges up, but poe2db says it cannot cause Stun buildup and only Heavy Stuns enemies already Primed. The Hardcore Survivalist marked this wrong, and the Guide Writer and Juiced Farmer said the clear plan falls apart without a primer.",
+   "severity": "high",
+   "factcheck": true,
+   "critics": [
+    "The Hardcore Survivalist",
+    "The League-Start Guide Writer",
+    "The Juiced Farmer"
+   ],
+   "before": [
+    "boneshatter",
+    "map-clear",
+    "heavy-stun"
+   ],
+   "status": "fixed",
+   "fix": "Boneshatter is now the single-target finisher. Rolling Slam primes while levelling and Supercharged Slam primes after that.",
+   "after": [
+    "boneshatter",
+    "heavy-stun"
+   ]
+  },
+  {
+   "title": "Brutality II socketed twice",
+   "detail": "Brutality II is on both Supercharged Slam and Boneshatter, but each support gem can be socketed only once, so one of those sockets is empty. The Off-Meta Alchemist, the Hardcore Survivalist and the Returning Casual all caught it.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The Hardcore Survivalist",
+    "The Returning Casual"
+   ],
+   "before": [
+    "supercharged-slam",
+    "boneshatter"
+   ],
+   "status": "fixed",
+   "fix": "Brutality II is now on Supercharged Slam only, and Boneshatter takes Heavy Swing and Close Combat I.",
+   "after": [
+    "supercharged-slam",
+    "boneshatter"
+   ]
+  },
+  {
+   "title": "Unconfirmed runeforged Hymn required",
+   "detail": "The required weapon is called far too weak unless runemastered, and nobody could confirm how that works in 1.0. Six critics flagged that the build had no rare-mace route.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The League-Start Guide Writer",
+    "The Returning Casual",
+    "Fresh Exile",
+    "The Diablo Convert",
+    "The Juiced Farmer",
+    "The Hardcore Survivalist"
+   ],
+   "before": [
+    "hrimnors-hymn"
+   ],
+   "status": "fixed",
+   "fix": "A rare Two Hand Mace with a Mind Rune is now the baseline, and the Hymn is an optional upgrade at about +18%.",
+   "after": [
+    "rare-mace",
+    "hrimnors-hymn"
+   ]
+  },
+  {
+   "title": "Hit maths too rosy",
+   "detail": "The 3.8× compounding branch is not real, the extra Aftershocks may not carry the stage bonus, and Mountain Splitter and a flat ×1.25 Crushing Impacts overcount on one boss. The Alchemist, Guide Writer, Survivalist and Fresh Exile all said the headline 6.7 hits was inflated.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The League-Start Guide Writer",
+    "The Hardcore Survivalist",
+    "Fresh Exile"
+   ],
+   "before": [
+    "aftershocks",
+    "mountain-splitter",
+    "crushing-impacts"
+   ],
+   "status": "partly",
+   "fix": "The revision drops 3.8×, Mountain Splitter and the flat ×1.25, but whether the extra Aftershocks keep the stage bonus is still untested and left to a dummy test.",
+   "after": [
+    "aftershocks",
+    "crushing-impacts"
+   ]
+  },
+  {
+   "title": "Channel has no Freeze guard",
+   "detail": "The only channel protection was an optional Titanrot that stops Light Stuns, so a Freeze or Heavy Stun still costs the whole release, and nothing recovers Life while you channel. The Hardcore Survivalist and Guide Writer raised it.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The Hardcore Survivalist",
+    "The League-Start Guide Writer"
+   ],
+   "before": [
+    "titanrot",
+    "supercharged-slam",
+    "survival"
+   ],
+   "status": "partly",
+   "fix": "Steadfast II, Stone Runes and a Thawing Charm now guard the channel, but recovery while channelling is still just a Life Flask.",
+   "after": [
+    "channel-guard",
+    "survival"
+   ]
+  },
+  {
+   "title": "Mana tax on the channel",
+   "detail": "About 53 Mana per second while channelling, paid by a single Mana Flask. The Alchemist, Juiced Farmer and Returning Casual called it a real tax with no named sustain.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The Juiced Farmer",
+    "The Returning Casual"
+   ],
+   "before": [
+    "channel-mana"
+   ],
+   "status": "partly",
+   "fix": "A Mind Rune now leeches Physical damage as Mana, but only on release and with no proof yet, so the Mana Flask is still the plan.",
+   "after": [
+    "channel-mana",
+    "rare-mace"
+   ]
+  }
+ ],
+ "newBugs": [
+  {
+   "title": "Half-written maths sentence",
+   "detail": "The engine breaks off mid-sentence at '4.65 + 5×2.6 ... precisely:', and readers give up at that point. Five of the seven critics flagged it.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The League-Start Guide Writer",
+    "The Returning Casual"
+   ],
+   "after": [
+    "aftershocks",
+    "boss-damage"
+   ]
+  },
+  {
+   "title": "Five-button boss rotation",
+   "detail": "The boss loop is Cry, charge, release, watch for a Primed cue that is never described, then Boneshatter. Infernal Cry's value is never stated, so players cannot tell what they lose by skipping it.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Diablo Convert",
+    "The Returning Casual",
+    "The Hardcore Survivalist",
+    "Fresh Exile"
+   ],
+   "after": [
+    "infernal-cry",
+    "boneshatter",
+    "heavy-stun"
+   ]
+  },
+  {
+   "title": "Five supports, unchecked sockets",
+   "detail": "Supercharged Slam lists five supports, but the 1.0 socket count is not checked. The freeze guard also rests on Steadfast II, which only has memory rank and is not in the 1.0 notes.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "Fresh Exile",
+    "The Hardcore Survivalist",
+    "The Juiced Farmer"
+   ],
+   "after": [
+    "supercharged-slam",
+    "channel-guard"
+   ]
+  }
+ ]
+}

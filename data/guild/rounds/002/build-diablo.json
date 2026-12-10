@@ -1,0 +1,268 @@
+{
+ "id": "002-diablo",
+ "round": 2,
+ "persona": "diablo",
+ "personaName": "The Diablo Convert",
+ "kind": "noob",
+ "revisedFrom": "Thunderfall Titan: the Barbarian Who Calls Down the Sky",
+ "build": {
+  "title": "Thunderfall Titan: the Barbarian Who Calls Down the Sky (Act 1 Edition)",
+  "pitch": "A Titan with a two-handed mace. Rolling Slam is the one button I hold in maps, Boneshatter cracks open anything that survives, and Hammer of the Gods drops from the sky as my ultimate right after a boss is stunned. This time it has a primer from level 1, every support socketed once, and only four buttons in total.",
+  "class": "Warrior",
+  "ascendancy": "Titan: Earthbreaker, Crushing Impacts, Stone Skin, Hulking Form (taken in that order. Earthbreaker comes first now because it is my priming and damage notable. Hulking Form could become Ancestral Empowerment for damage; I haven't checked its 1.0 text)",
+  "engine": "Maps: hold Rolling Slam; bosses: Rolling Slam, then Boneshatter, then Hammer of the Gods. Total buttons: 4 (Rolling Slam, Boneshatter, Hammer of the Gods, Leap Slam), plus flasks. Glossary in plain words: Stun buildup is a bar that fills on an enemy as you hit it. Primed for Stun means that bar is nearly full (from memory, the bar under its life lights up; check in game). Heavy Stun means the enemy is knocked out and can't act for a moment. Aftershock is a second free slam where the first one landed. Glory is a meter for my ultimate, filled by Heavy Stuns. Here's how it fits together. Rolling Slam deals the stun damage: its first slam has 50% more Stun buildup, Stun I adds another 50% more, Hrimnor's Hymn adds 20–40% increased, and every Aftershock (Earthbreaker 35% chance, Hymn's guaranteed one, and the two now stack in 1.0) hits again for more buildup. On white packs Rolling Slam just kills them, and that's fine: it's my map button. On anything that survives (magic, rares, bosses) the enemy ends up Primed, and Boneshatter's strike causes a Heavy Stun. That sets off a Shockwave worth 200–724% Attack Damage (50% more if the enemy is Unique), grants Endurance Charges in 1.0 (1, 2 or 3 depending on the enemy's rarity), and fills Glory (100% of Monster Power; 20 Glory to use). Boneshatter can't build stun itself ('Cannot cause Stun buildup'), so it is never the clear button. It's the 'pop' button. When Glory is full I press Hammer of the Gods, at 1196–1529% of base, immediately after a Heavy Stun so the boss is still frozen in place for the 2.5 s fall. Rough boss maths (speculative): if Rolling Slam primes a pinnacle in about 8 s, that's one Shockwave (about 1,086% with the Unique bonus) plus the strike (312%) every 8–10 s, and if a Unique's Monster Power fills 20 Glory from one Heavy Stun, a Hammer (about 1,360% average ×1.3 from Brutality II) follows each window. Averaged, that's roughly 350–450% of weapon damage per second on a boss, less if the boss resists stuns longer.",
+  "skills": [
+   {
+    "name": "Rolling Slam",
+    "role": "clear",
+    "set": 1,
+    "supports": [
+     "Stun I",
+     "Impact Shockwave",
+     "Enduring Impact I"
+    ],
+    "why": "The one button in maps, available at level 1. Its 50% more Stun buildup plus Stun I primes packs and bosses with no channelling. Impact Shockwave goes here now, on a slam that actually causes Heavy Stuns, not on Boneshatter where it doubled up. Enduring Impact I gives extra Endurance Charges when white mobs get Heavy Stunned (1.0: +10% Surpassing chance per enemy Power)."
+   },
+   {
+    "name": "Boneshatter",
+    "role": "single-target",
+    "set": 1,
+    "supports": [
+     "Brutality I",
+     "Heft",
+     "Concentrated Area"
+    ],
+    "why": "The pop button on Primed rares and bosses, my Hammer of the Ancients. Brutality I's 50% less Elemental costs me nothing because the build is pure Physical. Concentrated Area tightens the Shockwave onto the boss. 1.0 makes it attack at 100% of base plus 0.45 s added time (was 60%), and Endurance Charges come on every stun."
+   },
+   {
+    "name": "Hammer of the Gods",
+    "role": "single-target",
+    "set": 1,
+    "supports": [
+     "Brutality II"
+    ],
+    "why": "The ultimate, from level 52. Brutality II is 30% more Physical with no Elemental, which suits a weapon-based Physical hit (speculative: I'm assuming the hammer is Physical because it scales off my mace). Fire it only right after a Heavy Stun, because the 2.5 s fall is unscalable in 1.0 and the boss can't walk out while stunned. In 1.0 it has only a 20% chance to keep its Glory, so expect one hammer per full meter."
+   },
+   {
+    "name": "Leap Slam",
+    "role": "movement",
+    "set": 1,
+    "supports": [],
+    "why": "Movement, which the last version had none of. It's a Slam, so Earthbreaker and Hymn Aftershocks land where I do and help prime. In 1.0 its use time is at least 0.65 s, so it's for gap-closing, not spamming."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Hrimnor's Hymn",
+    "why": "Level 4 requirement, so it's my Act 1 weapon: 20–40% increased Stun Buildup, 80–120% increased Physical Damage, Life per kill, and 'Slam Skills you use yourself cause an additional Aftershock', which stacks with Earthbreaker in 1.0. A critic pointed out its base damage is low (35–42 to 65–79), so it's a levelling and early-maps weapon, not endgame.",
+    "required": false
+   },
+   {
+    "slot": "weapon",
+    "name": "Rare Two Hand Mace: high flat Physical Damage, % increased Physical Damage, attack speed, +levels to Melee skills, Stun Buildup if it rolls",
+    "why": "The real endgame weapon. Everything (Shockwave, Hammer, Rolling Slam) scales off it. Swap the Hymn out once a rare's DPS clearly beats it, and lean on tree Stun Buildup to cover the stun the Hymn was giving.",
+    "required": true
+   },
+   {
+    "slot": "body",
+    "name": "Rare Armour body: high Armour, maximum Life, Strength, Stone Rune socketed",
+    "why": "Stone Skin gives 50% more Armour from the body. In 1.0 Stone Runes give +50/80/110/140 Stun and Ailment Threshold in armour items.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "Rare Armour helmet: Life, resistances, Stone Rune",
+    "why": "Resistances and more Stun/Ailment Threshold.",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Rare Armour gloves: added Physical Damage to Attacks, attack speed, Life",
+    "why": "Flat damage on every hit.",
+    "required": true
+   },
+   {
+    "slot": "boots",
+    "name": "Rare boots: Movement Speed, Life, resistances, chaos resistance",
+    "why": "Run speed and the chaos resistance target.",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: +levels to Melee skills, Strength, Life",
+    "why": "Gem levels raise Shockwave and Hammer percentages.",
+    "required": true
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: added Physical Damage to Attacks, Life, resistances",
+    "why": "Flat damage and resistances.",
+    "required": true
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: Life, resistances, chaos resistance",
+    "why": "Resistance fixer.",
+    "required": true
+   },
+   {
+    "slot": "belt",
+    "name": "Rare belt: Life, Strength, resistances, charm slots",
+    "why": "Filler, plus room for the charm.",
+    "required": true
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Main recovery button.",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Rolling Slam and Boneshatter both cost mana.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm",
+    "why": "Grants Freeze Immunity when used (level 22). This is my answer to being frozen, the death the Hardcore critic said no build covered.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Stun Buildup",
+    "why": "The dial for the whole loop. Faster priming means more Shockwaves, more Glory and more charges. This matters even more after the Hymn is swapped out.",
+    "nodes": []
+   },
+   {
+    "keyword": "Aftershock / Slam Skills",
+    "why": "Every Aftershock is another stun hit from Rolling Slam and Leap Slam.",
+    "nodes": []
+   },
+   {
+    "keyword": "damage against Heavy Stunned enemies / Heavy Stun duration",
+    "why": "Longer stuns give the Hammer a safer window and more Boneshatter time. A critic says Crushing Impacts already favours Heavy Stunned targets; my pre-1.0 page only shows 'Your Hits are Crushing Blows', so that's unverified.",
+    "nodes": []
+   },
+   {
+    "keyword": "Two Handed Mace / Mace Damage",
+    "why": "The weapon is the build.",
+    "nodes": []
+   },
+   {
+    "keyword": "Endurance Charges / maximum Endurance Charges",
+    "why": "Boneshatter and Enduring Impact I generate them constantly in 1.0.",
+    "nodes": []
+   },
+   {
+    "keyword": "Stun Threshold, Life Regeneration, Armour, maximum Life",
+    "why": "Not being stunned while I stun everything, plus a second recovery source besides the flask.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Armour: Stone Skin (50% more Armour from the body) plus Armour rares. Target 10,000 by early maps (speculative, not calculated).",
+   "Life: target 4,500–5,000 with Hulking Form (50% increased effect of small passives) and Life on every slot (speculative).",
+   "Endurance Charges: Boneshatter gives 1/2/3 per stun in 1.0 and Enduring Impact I adds more. From memory each charge gives some Physical damage reduction and elemental resistance; the exact 1.0 value is unchecked.",
+   "Stun Threshold: Stone Runes in body and helmet (+110–140 each at higher tiers in 1.0, and they also give Ailment Threshold) plus tree Stun Threshold.",
+   "Recovery: Life Flask, Life Regeneration from the tree, and Hymn's 10–20 Life per kill while levelling.",
+   "Ailment answer: Thawing Charm for Freeze Immunity, and Stone Rune Ailment Threshold for the rest.",
+   "Resistances: 75% elemental from rares; chaos resistance target +20% by red maps, 0% minimum in early maps."
+  ],
+  "progression": {
+   "levelling": "Act 1, level 1: Rolling Slam and Boneshatter with any two-handed mace. Rolling Slam primes, and Boneshatter pops rares and act bosses. Grab Hrimnor's Hymn (level 4) if I find one; if not, a rare mace with Physical Damage. Stun I when it drops (item level 16) goes on Rolling Slam. Leap Slam for movement as soon as I have it. Hammer of the Gods at level 52. First lab: Earthbreaker. Second: Crushing Impacts. Thawing Charm from level 22.",
+   "earlyMaps": "Hold Rolling Slam through packs. Boneshatter on anything that survives Primed. Hammer of the Gods on rares and bosses after a stun. Take Stone Skin, cap resistances, socket Stone Runes, and get chaos resistance to 0%. Hymn is still fine here.",
+   "endgame": "Rare high-Physical two-handed mace with +levels to Melee skills replacing the Hymn. Hulking Form, a stack of tree Stun Buildup and Heavy Stun nodes, more maximum Endurance Charges, Armour above 10k, chaos resistance +20%. Upgrades rather than requirements: a 1.0 Plated, Marching or Crown Mace base has an Empowered-Slam Aftershock implicit, but I'd need a warcry to Empower, so it's an option, not the plan."
+  },
+  "playstyle": "Maps: hold Rolling Slam and walk; Aftershocks ripple and white packs drop. Something tough survives with its stun bar lit up, I tap Boneshatter, it's Heavy Stunned and a Shockwave blows the pack apart. Bosses: Rolling Slam until the stun bar lights up, Boneshatter to stun, then straight into Hammer of the Gods while the boss is stuck, so the 2.5 s hammer can't miss. Leap Slam to get in and out. Four buttons, Diablo-style: generator, spender, ultimate, dash.",
+  "budget": "low",
+  "difficulty": 3,
+  "risks": [
+   "Pinnacle bosses may take far longer than 8 s to Prime. Then the Shockwave and Hammer windows are rare and boss damage falls well below my estimate. There's no armour break or exposure here; Armour Breaker would be a fifth button.",
+   "Hammer of the Gods is weaker in 1.0: only a 20% chance to keep Glory (was 50%), and the 2.5 s fall can't be sped up. If the boss isn't stunned, it can walk out.",
+   "How much Glory a Unique gives per Heavy Stun (Monster Power) is unchecked. If it's under 20, the ultimate needs several stun windows.",
+   "Rolling Slam's 1.0 change swapped its Armour Break for 20% more Area; pre-1.0 quality still lists Break Armour, so I don't rely on it.",
+   "My assumption that Hammer of the Gods deals Physical damage (for Brutality II) is speculative. If it has an Elemental part, Brutality II cuts it to zero.",
+   "Impact Shockwave's exact text isn't rechecked; if it's weak on Rolling Slam, swap in a Physical damage support.",
+   "Titan ascendancy numbers are from the pre-1.0 page except Earthbreaker's 1.0 change."
+  ],
+  "evidence": [
+   {
+    "claim": "Boneshatter grants Endurance Charges on stun (1/2/3 by rarity), attacks at 100% of base plus 0.45 s added Attack Time (was 60%), quality gives 20% more Physical Damage, no more +0.2 m strike range; separately it gets 20% more Area of Effect instead of +2 m radius",
+    "source": "data/poe2db/pre/Version_1.0.0.txt lines 918 and 622",
+    "rank": "released"
+   },
+   {
+    "claim": "Boneshatter 'Cannot cause Stun buildup' and Shockwaves on Heavy Stun of a Primed enemy for 200–724%, with 50% more from a Unique enemy",
+    "source": "node tools/poe2db.mjs page \"Boneshatter\" (pre-1.0)",
+    "rank": "released"
+   },
+   {
+    "claim": "Rolling Slam is a level 1 mace Slam whose first slam has 50% more Stun buildup; in 1.0 it gets 20% more Area of Effect in place of Break Armour",
+    "source": "poe2db page \"Rolling Slam\" (pre-1.0); Version_1.0.0.txt line 667",
+    "rank": "released"
+   },
+   {
+    "claim": "Earthbreaker: 35% Surpassing chance for Slams you use yourself to cause an extra Aftershock (was 25%)",
+    "source": "Version_1.0.0.txt line 604",
+    "rank": "released"
+   },
+   {
+    "claim": "Hrimnor's Hymn: level 4 Ezomyte Two Hand Mace, 35–42 to 65–79 Physical, 20–40% increased Stun Buildup, extra Aftershock on Slams you use yourself, now stacking with other Aftershock chances",
+    "source": "poe2db page \"Hrimnor's Hymn\"; Version_1.0.0.txt line 1721",
+    "rank": "released"
+   },
+   {
+    "claim": "Hammer of the Gods: 20% chance to not consume Glory (was 50%); Hammerfall duration unscalable; 1196–1529% of base, level 52, 20 Glory from 100% of Monster Power",
+    "source": "Version_1.0.0.txt lines 651 and 922; poe2db page (pre-1.0 numbers)",
+    "rank": "released"
+   },
+   {
+    "claim": "Enduring Impact I in 1.0: +10% Surpassing chance per enemy Power to gain an Endurance Charge on Heavy Stun",
+    "source": "Version_1.0.0.txt line 1198",
+    "rank": "released"
+   },
+   {
+    "claim": "Stone Runes in armour give +50/80/110/140 Stun and Ailment Threshold",
+    "source": "Version_1.0.0.txt line 1377",
+    "rank": "released"
+   },
+   {
+    "claim": "Brutality II: 30% more Physical, no Elemental; Stun I: 50% more Stun buildup; Thawing Charm grants Freeze Immunity at level 22",
+    "source": "poe2db pages (pre-1.0)",
+    "rank": "released"
+   },
+   {
+    "claim": "Supercharged Slam's Stun Buildup was cut to 100% more from 300%, which is why I dropped it",
+    "source": "Version_1.0.0.txt line 679",
+    "rank": "released"
+   },
+   {
+    "claim": "Leap Slam's use time is at least 0.65 s",
+    "source": "Version_1.0.0.txt line 924",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L1: every support now sits on exactly one skill. Stun I, Impact Shockwave and Enduring Impact I on Rolling Slam; Brutality I, Heft and Concentrated Area on Boneshatter; Brutality II on Hammer of the Gods.",
+   "L2: I read the whole lines this time. Hammer of the Gods' 20% Glory nerf, Supercharged Slam's stun cut, Boneshatter's lost strike range and changed attack time, Rolling Slam losing Armour Break, and Leap Slam's 0.65 s minimum are all carried over.",
+   "L3: boss damage is given as a rough averaged figure with a stun-window estimate, marked speculative.",
+   "L4: Brutality I and II both kill Elemental damage. The build is pure Physical, so I checked that and noted the one risk (whether Hammer of the Gods is all Physical).",
+   "L5: Armour, Life, Endurance Charges, Stun Threshold from Stone Runes, flask plus regeneration for recovery, Thawing Charm for ailments, and a chaos resistance target. I no longer count stun-lock as a defence.",
+   "L6: Rolling Slam primes at every stage from level 1, Boneshatter is labelled single-target/pop instead of clear, and Supercharged Slam is gone.",
+   "L7: rare-mace baseline; Hrimnor's Hymn is an optional levelling unique and the mace-base implicit is an upgrade.",
+   "L8: the first line names the map button and boss sequence, gives an honest four-button count, and glosses Primed, Heavy Stun, Aftershock and Glory.",
+   "Personal feedback: primer (Rolling Slam) and payoff (Boneshatter) now have separate supports, and the loop works from Act 1 with no gap."
+  ],
+  "inCharacter": "Okay, I got schooled last time: the slam I picked got nerfed, and you can't put the same gem in three skills, which no Diablo season ever taught me. So now it's real Barbarian: Rolling Slam builds the meter, Boneshatter spends it, and the Ancients' hammer drops while the boss is still seeing stars. Four buttons, a rare mace and no channelling: that's the closest PoE2 gets to Hammer of the Ancients, and I'm still not reading that whole passive tree."
+ },
+ "run": {
+  "secs": 135,
+  "lookups": 9,
+  "cost": 0.6971743,
+  "agent": "claude"
+ }
+}

@@ -1,0 +1,605 @@
+{
+ "nodes": [
+  {
+   "id": "flameblast",
+   "label": "Flameblast",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Channel 10 stages (1.67 s), release one big Fire nova; no cooldown in 1.0",
+   "detail": [
+    "Gem 20: 244–367 Fire, 75% more damage per stage, 10 stages",
+    "1.0 removes the 10 s cooldown (line 896, released)",
+    "Cycle 2.27 s including the 0.6 s release animation",
+    "Hit about 9,450 per release, about 4,160 Hit DPS (pre-mitigation)",
+    "Quality: 10% more Magnitude of Damaging Ailments per Stage (line 639), and the reading is untested"
+   ],
+   "supports": [
+    "Searing Flame II",
+    "Ignite II",
+    "Burgeon II"
+   ]
+  },
+  {
+   "id": "ignite",
+   "label": "Ignite",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "One big Ignite per release; 4 s under Ignite II, so it never drops on a 2.27 s cycle",
+   "detail": [
+    "5 s base in 1.0 (line 543), 25% faster from Ignite II",
+    "Each release overwrites the old Ignite",
+    "13,230/s claimed; it rests on the ×2.0 quality term and 20%/s base, both from memory"
+   ]
+  },
+  {
+   "id": "fireflower",
+   "label": "Fireflower",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Take 100 Fire when you Ignite: the self-hit that sets off the Ruby Charm",
+   "detail": [
+    "About 25 damage after resistance",
+    "+1–4 Fire skill levels (not counted)",
+    "30–40% increased Mana Regeneration Rate"
+   ]
+  },
+  {
+   "id": "ruby-charm",
+   "label": "Ruby Charm",
+   "type": "gear",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Used on taking Fire damage from a Hit; 20 of 40 charges; two are carried",
+   "detail": [
+    "Unconfirmed: does Fireflower's self-damage count as 'from a Hit'?",
+    "Charges in 5.4/s against 8.8/s wanted, so one Ruby fires on about 60% of releases",
+    "+25% Fire Res does nothing at capped resistance"
+   ]
+  },
+  {
+   "id": "bijouborne",
+   "label": "Bijouborne",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Grants Cast on Charm Use (level 11), +2 Charm Slots, 40–60% more charm charges",
+   "detail": [
+    "10–50% reduced charm duration roll matters for re-use"
+   ]
+  },
+  {
+   "id": "cast-on-charm-use",
+   "label": "Cast on Charm Use",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Granted by Bijouborne; Ruby use gives Energy to cast Flammability",
+   "detail": [
+    "2 Energy per charge, +30% at level 11: 52 per Ruby use",
+    "Flammability needs 70, so the curse goes out on every second use"
+   ],
+   "supports": []
+  },
+  {
+   "id": "flammability",
+   "label": "Flammability",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Curse recast by the charm loop; not counted in the DPS",
+   "detail": [
+    "1.0 numbers unread",
+    "About every 7.4 s against a 7.4 s duration, and only if every Bloom is collected"
+   ],
+   "supports": []
+  },
+  {
+   "id": "hollow-mask",
+   "label": "The Hollow Mask",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Grants Wildwood's Gifts; +Life, 15% Phys reduction, +13% Chaos Res",
+   "detail": [
+    "−10% all Elemental Resistances, covered on rings and boots",
+    "Runemastered for Ward if the runeforge keeps its mods (speculative)"
+   ]
+  },
+  {
+   "id": "wildwoods-gifts",
+   "label": "Wildwood's Gifts",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Granted skill: one Ancient Bloom every 1.39 s within 8.5 m",
+   "detail": [
+    "Level 2 from The Hollow Mask"
+   ],
+   "supports": []
+  },
+  {
+   "id": "ancient-blooms",
+   "label": "Ancient Blooms",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Each pickup: 5 charm, 5 life-flask and 5 mana-flask charges; a Remnant",
+   "detail": [
+    "7.5 charm charges with Bijouborne, about 5.4/s",
+    "Feeds the Life and Mana flasks on a lone boss",
+    "Picking one up fires Explosive Transmutation"
+   ]
+  },
+  {
+   "id": "into-the-breach",
+   "label": "Into the Breach",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Granted by Waking Dream: a Flame of Chayula every 1.21–1.4 s within 8.5 m",
+   "detail": [
+    "Timer, not kills (cached page)",
+    "Supports about 6 stacks on a lone boss"
+   ],
+   "supports": []
+  },
+  {
+   "id": "choice-of-power",
+   "label": "Choice of Power",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "All Flames Purple: 10.5% of damage as extra Chaos per stack, up to 10",
+   "detail": [
+    "Priced at 4 boss stacks: 46% extra Chaos",
+    "+50% pickup range makes accidental boss-side pickups likely"
+   ]
+  },
+  {
+   "id": "unravelling",
+   "label": "Unravelling",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "1.0 choice: Chaos counts towards Ignite magnitude, ×1.37 Ignite base at 4 stacks",
+   "detail": [
+    "Lines 759–761, requires Waking Dream",
+    "About ×1.8 at 10 stacks in maps"
+   ]
+  },
+  {
+   "id": "explosive-transmutation",
+   "label": "Explosive Transmutation",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Fires on every Remnant pickup, 1.8 m; Discharge consumes the Ignite",
+   "detail": [
+    "7–30 Ward per use, about 3 per full bar",
+    "Rule: boss-side pickups only in the last stage before release (×0.93 cost)",
+    "Discharge damage not counted: 1.0 rescale has no numbers (line 1193)"
+   ],
+   "supports": [
+    "Elemental Discharge"
+   ]
+  },
+  {
+   "id": "empires-grasp",
+   "label": "Empire's Grasp",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "The armour piece and a Ward source if runemastered; knockback does nothing here",
+   "detail": [
+    "396–475 Armour, 30–50 Life on kill",
+    "1.0 loses Global Physical Damage (line 395), and that costs nothing here",
+    "Runemastered Ward in 1.0 is speculative"
+   ]
+  },
+  {
+   "id": "chayulas-gift",
+   "label": "Chayula's Gift",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Chaos Res doubled to 85% cap; 20% of Physical taken as Chaos in 1.0",
+   "detail": [
+    "About 40% from tree plus the Mask's 13% doubles to the cap",
+    "Line 763"
+   ]
+  },
+  {
+   "id": "channel-defence",
+   "label": "Second defence layer",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: no evasion, block, ES or second pool while rooted 74% of the fight",
+   "detail": [
+    "Only about 2,500 Armour plus 15% PDR behind 5,000 Life",
+    "Life Flask size and recovery per second are from memory"
+   ]
+  },
+  {
+   "id": "boss-dps",
+   "label": "Boss DPS",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Claimed 16.5k pre-mitigation; about 10–11k on the conservative reading; floor 8.1k",
+   "detail": [
+    "Hit about 4.2k plus Ignite about 12.3k after the ×0.93 consumption cost",
+    "×1.1 quality reading gives about 10k",
+    "No boss resistance applied"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "flameblast",
+   "to": "ignite",
+   "kind": "enables",
+   "label": "sets one Ignite"
+  },
+  {
+   "from": "ignite",
+   "to": "fireflower",
+   "kind": "triggers",
+   "label": "100 Fire self-hit"
+  },
+  {
+   "from": "fireflower",
+   "to": "ruby-charm",
+   "kind": "triggers",
+   "label": "Fire hit uses"
+  },
+  {
+   "from": "bijouborne",
+   "to": "cast-on-charm-use",
+   "kind": "enables",
+   "label": "grants"
+  },
+  {
+   "from": "bijouborne",
+   "to": "ruby-charm",
+   "kind": "scales",
+   "label": "more charges"
+  },
+  {
+   "from": "ruby-charm",
+   "to": "cast-on-charm-use",
+   "kind": "triggers",
+   "label": "charm use"
+  },
+  {
+   "from": "cast-on-charm-use",
+   "to": "flammability",
+   "kind": "triggers",
+   "label": "every second use"
+  },
+  {
+   "from": "flammability",
+   "to": "ignite",
+   "kind": "scales",
+   "label": "curse"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "wildwoods-gifts",
+   "kind": "enables",
+   "label": "grants"
+  },
+  {
+   "from": "wildwoods-gifts",
+   "to": "ancient-blooms",
+   "kind": "enables",
+   "label": "spawns"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "ruby-charm",
+   "kind": "sustains",
+   "label": "charm charges"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "explosive-transmutation",
+   "kind": "triggers",
+   "label": "pickup"
+  },
+  {
+   "from": "into-the-breach",
+   "to": "choice-of-power",
+   "kind": "enables",
+   "label": "Flames turn Purple"
+  },
+  {
+   "from": "into-the-breach",
+   "to": "explosive-transmutation",
+   "kind": "triggers",
+   "label": "pickup"
+  },
+  {
+   "from": "choice-of-power",
+   "to": "flameblast",
+   "kind": "scales",
+   "label": "extra Chaos"
+  },
+  {
+   "from": "choice-of-power",
+   "to": "unravelling",
+   "kind": "enables",
+   "label": "Chaos source"
+  },
+  {
+   "from": "unravelling",
+   "to": "ignite",
+   "kind": "scales",
+   "label": "Chaos into Ignite"
+  },
+  {
+   "from": "ignite",
+   "to": "explosive-transmutation",
+   "kind": "enables",
+   "label": "Discharge fuel"
+  },
+  {
+   "from": "explosive-transmutation",
+   "to": "ignite",
+   "kind": "conflicts",
+   "label": "consumes Ignite"
+  },
+  {
+   "from": "empires-grasp",
+   "to": "explosive-transmutation",
+   "kind": "sustains",
+   "label": "Ward"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "explosive-transmutation",
+   "kind": "sustains",
+   "label": "Ward"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "chayulas-gift",
+   "kind": "scales",
+   "label": "+13% Chaos Res"
+  },
+  {
+   "from": "empires-grasp",
+   "to": "channel-defence",
+   "kind": "enables",
+   "label": "Armour only"
+  },
+  {
+   "from": "flameblast",
+   "to": "channel-defence",
+   "kind": "conflicts",
+   "label": "rooted 1.67 s"
+  },
+  {
+   "from": "flameblast",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "4.2k Hit"
+  },
+  {
+   "from": "ignite",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "Ignite ticks"
+  },
+  {
+   "from": "explosive-transmutation",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "Discharge upside"
+  }
+ ],
+ "groups": [
+  {
+   "id": "main-damage",
+   "label": "Flameblast and Ignite",
+   "note": "",
+   "nodes": [
+    "flameblast",
+    "ignite",
+    "boss-dps"
+   ]
+  },
+  {
+   "id": "self-ignite-loop",
+   "label": "Self-ignite loop",
+   "note": "",
+   "nodes": [
+    "fireflower",
+    "ruby-charm",
+    "bijouborne",
+    "cast-on-charm-use",
+    "flammability",
+    "hollow-mask",
+    "wildwoods-gifts",
+    "ancient-blooms",
+    "explosive-transmutation"
+   ]
+  },
+  {
+   "id": "chayula-chaos",
+   "label": "Purple Chaos",
+   "note": "",
+   "nodes": [
+    "into-the-breach",
+    "choice-of-power",
+    "unravelling"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defences",
+   "note": "",
+   "nodes": [
+    "empires-grasp",
+    "chayulas-gift",
+    "channel-defence"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Headline uses optimistic reading",
+   "detail": "16.5k prices Flameblast's quality line at ×2.0, but the ×1.1 reading gives about 10–11k, and lesson 18 says lead with that. All seven critics raised it, and the Trigger Architect and Defence Auditor note the line was cut from 40% to 10%.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Defence Auditor",
+    "The Minion Conductor",
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "flameblast",
+    "boss-dps"
+   ]
+  },
+  {
+   "title": "Ignite built from finished Hit",
+   "detail": "The Ignite base is 20% of the 9,450 Hit, which already carries Spell increases, Searing Flame II's less Hit and generic Chaos scaling, so it could move ±20%. The Crit Engineer, Minion Conductor, Pinnacle Racer and Resource Alchemist want it rebuilt from Fire plus Chaos with ailment-valid increases only.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Crit Engineer",
+    "The Minion Conductor",
+    "The Pinnacle Racer",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "ignite"
+   ]
+  },
+  {
+   "title": "Stacks fight the pickup rule",
+   "detail": "Four or more purple stacks need regular Flame pickups, but every boss-side pickup fires Explosive Transmutation and eats a live Ignite, and Choice of Power's extra range makes accidents likely. The Minion Conductor also showed the Flame rate is sourced (a timer every 1.21–1.4 s), not memory, so say which rule wins.",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Defence Auditor",
+    "The Minion Conductor",
+    "The Pinnacle Racer",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "choice-of-power",
+    "explosive-transmutation",
+    "into-the-breach"
+   ]
+  },
+  {
+   "title": "One layer while rooted",
+   "detail": "The Defence Auditor says a pinnacle slam mid-channel meets only about 2,500 Armour and 15% PDR on 5,000 Life, with no evasion, block, ES or second pool. Flask recovery per second is never given, so it cannot be checked against a boss hit.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Defence Auditor"
+   ],
+   "nodes": [
+    "channel-defence",
+    "empires-grasp"
+   ]
+  },
+  {
+   "title": "Curse lands half as often",
+   "detail": "Cast on Charm Use at level 11 gives 52 Energy per Ruby use against Flammability's 70, so the curse goes out on every second use, roughly 30% of releases. The Crit Engineer and Trigger Architect marked 'every Ruby use recasts Flammability' wrong, and the Attack Savant agreed.",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The Crit Engineer",
+    "The Trigger Architect",
+    "The Attack Savant"
+   ],
+   "nodes": [
+    "cast-on-charm-use",
+    "flammability",
+    "ruby-charm"
+   ]
+  },
+  {
+   "title": "Spirit and Ward unpriced",
+   "detail": "Into the Breach and Cast on Charm Use have no Spirit cost on about 110–115 Spirit. The only Ward comes from runemastered uniques whose 1.0 runeforging is speculative, with no fallback named. Raised by the Minion Conductor, Resource Alchemist, Pinnacle Racer and Trigger Architect.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Minion Conductor",
+    "The Resource Alchemist",
+    "The Pinnacle Racer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "explosive-transmutation",
+    "empires-grasp",
+    "into-the-breach"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Consume only dying Ignites",
+   "detail": "Every critic called this the best use of lesson 14 in the round. Elemental Discharge spends only the Ignite the next release would overwrite anyway, and the ×0.93 cost is in the total. It turns a damage loss into a free Discharge.",
+   "value": "high",
+   "by": [
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Defence Auditor",
+    "The Minion Conductor",
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "explosive-transmutation",
+    "ignite"
+   ]
+  },
+  {
+   "title": "Purple Chaos feeds Ignite",
+   "detail": "The Crit Engineer, Minion Conductor, Pinnacle Racer, Resource Alchemist and Trigger Architect praised Choice of Power and Unravelling working as one unit. The Purple Flames supply the Chaos, Unravelling puts it into the Ignite base, and that is priced at ×1.37 on a 4-stack hover.",
+   "value": "high",
+   "by": [
+    "The Crit Engineer",
+    "The Minion Conductor",
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "unravelling",
+    "choice-of-power"
+   ]
+  },
+  {
+   "title": "Full timeline and ledger",
+   "detail": "The 2.27 s cycle counts the release animation and cast-speed cost scaling, and Mana, Ward, Life and charm charges each have a net figure. The Resource Alchemist, Defence Auditor, Minion Conductor and Pinnacle Racer called it the best ledger and timeline of the round.",
+   "value": "medium",
+   "by": [
+    "The Resource Alchemist",
+    "The Defence Auditor",
+    "The Minion Conductor",
+    "The Pinnacle Racer"
+   ],
+   "nodes": [
+    "flameblast",
+    "ancient-blooms",
+    "ruby-charm"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "round": 6,
+ "persona": "alchemist",
+ "personaName": "The Off-Meta Alchemist",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "006-ailment-scholar",
+   "scores": {
+    "fun": 3,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 8,
+   "plaudits": [
+    "The tempo rule is the best find of the round. Only one Ignite deals damage, and a 3.85 s Ignite on a 2.27 s release cycle is overwritten with 1.58 s left. So Ignite Speed works as straight DPS up to 5 ÷ 2.27 = ×2.2, and Ignite duration is worth nothing. Nobody else saw it, and the tree advice follows from it.",
+    "The overlap also gives a cheap answer to L20. A missed Ignite costs little because the last one is still burning, and the 70% and 50% Ignite-rate cases are worked through (85% and 68% uptime).",
+    "Cutting Elemental Discharge and Empire's Grasp settles the pickup-against-consumption conflict by design rather than by discipline, and each cut says what it gains.",
+    "Steadfast II plus two Stone Runes is a real answer for a build that stands rooted most of the fight."
+   ],
+   "criticisms": [
+    "The Ignite base contradicts the cached Ignite page. That page says Ignite is 20% of the final Fire damage of the Hit and 'not further affected by any modifiers to the damage you deal'. So Spell increases DO reach the Ignite, and Searing Flame II's 20% less Hit does too. The sheet leaves out the Spell 50% (×1.25 too low) and keeps out the 0.8 (×1.25 too high). The two roughly cancel, but the stated method (L17) is wrong, and 'Fire and generic increases only' is the opposite of the page.",
+    "The rate-limiting step of the curse loop depends on Blooms giving every charm 5 charges. That is unread, and the build also runs three charms. If Blooms split, the Ruby fires about once per 12 s and the 81% curse uptime drops to around 40%.",
+    "The Amethyst Charm's trigger is from memory. It is listed as pushing curse uptime to 85–100%, but it is the only unsourced piece in the expected line.",
+    "Two cost multipliers in the mana line are assumed (×1.3 and ×1.2 for Ignite III and Searing Flame II). The −39/s deficit may be an artefact of those assumptions, and the flask rule is built on it.",
+    "The quality reading of ×1.1 for '10% more Magnitude of Damaging Ailments per Stage' at 10 stages is over-conservative. The line says per Stage. The floor is honest, but ×2.0 is the likelier reading and should be test 1, not test 2."
+   ],
+   "suggestions": [
+    "Rebuild the Ignite as 20% × the final Fire Hit (Spell increases and the ×0.8 included, line 1298 on top) plus the Unravelling Chaos share. The number barely moves, but the method then matches the cached page.",
+    "Merge tests 1 and 2: a 10-stage release at 0% and 20% quality settles the stage reading, the quality reading and the Ignite base in one go. It moves the headline from 10k to as much as 22k, more than the Ignite rate does.",
+    "Drop the Thawing Charm so Blooms can only split two ways, or name a fallback hand-cast every 7 s with its timeline cost (already given as about 9%) as the default until the Bloom split is read.",
+    "Search the tree for 'Ignites deal Damage faster' the moment a 1.0 tree is imported. Every point is worth more here than anywhere else in the Guild."
+   ],
+   "factcheck": [
+    {
+     "claim": "Ignite deals 20% of the Hit per second; Spell increases and Searing's less-Hit are kept out of the Ignite",
+     "verdict": "wrong",
+     "note": "The cached Ignite page: '20% of the Fire damage dealt by the Hit… calculated using the final damage dealt by the Hit… not further affected by any modifiers to the damage you deal.' 20% is confirmed, but Spell increases and the ×0.8 both reach the Ignite through the final Hit."
+    },
+    {
+     "claim": "Ignite base 5 s; Ignite III 50% more Flammability and 30% faster",
+     "verdict": "ok",
+     "note": "Lines 543 and 1231 say exactly that, so 3.85 s holds and the tempo maths stands."
+    },
+    {
+     "claim": "Flameblast quality is 10% more Magnitude of Damaging Ailments per Stage",
+     "verdict": "ok",
+     "note": "Line 639 and the cached page say it is per Stage, which makes ×1.1 at 10 stages the least likely reading."
+    }
+   ],
+   "comment": "Glorious: the burn you were throwing away was the damage all along, and Ignite Speed is the key. Fix the Ignite base to match the page you already cached, and this is the build I'd steal."
+  },
+  {
+   "build": "006-defence-auditor",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 4,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "Plant-and-walk is a real answer to L14: the storm rains on its own, so collecting Purple stacks costs no DPS.",
+    "'What kills you' is the clearest defence section of the round. It works a 10k slam through every layer and gives the largest hit you survive (about 7,700).",
+    "Day-one test 1 (seed pop time) is correctly the test that moves the headline most, and the floor prices neither the Ignite nor the Infusion.",
+    "The Purple Chaos takes only Spell and generic increases and is counted at 4 stacks, which is honest."
+   ],
+   "criticisms": [
+    "The 4.4k floor is very low for a mid-budget endgame build, and everything above it is gated by one test that nobody can run before launch.",
+    "Ignite II is worth about ×1.0 on damage (a 125 DPS Ignite), and it only feeds a curse loop the build itself says may fire once per 18 s. That is the support L9 says to replace. Its 120% cost multiplier is in the ledger with nothing to show for it.",
+    "Elemental Penetration takes a memory-sourced 30% boss Fire Resistance to 0 before the curse arrives. Stacked with Flammability's −23%, the curse may be the wasted piece if penetration cannot go below 0, and test 4 admits this.",
+    "The curse rate in the worst case (Blooms split four ways) is about 40% uptime, but the defences and the loop narrative talk as if it is automatic."
+   ],
+   "suggestions": [
+    "Replace Ignite II on Firestorm with Uhtred's Rite (20% more after a Life Flask, line 1323). Blooms pay for the flask, so it is a priced ×1.2 on the floor.",
+    "Choose between Elemental Penetration and the Flammability loop. If you keep penetration, cut Bijouborne, both Rubies and Fireflower for a rare belt and a Life/Spirit amulet, and add Remnant Potency's Spirit room. If you keep the curse, swap penetration for a more-damage support.",
+    "Add a tree search for Fire Infusion and Infusion duration, so a seed that pops mid-storm is not wasted."
+   ],
+   "factcheck": [
+    {
+     "claim": "Fire Infusion grants 100% more damage; Living Bomb Infusions are collected from any distance",
+     "verdict": "ok",
+     "note": "Lines 903 and 895 confirm both."
+    },
+    {
+     "claim": "Controlled Destruction gives 30% more Hit Damage in 1.0",
+     "verdict": "ok",
+     "note": "Line 1172: 30% (previously 25%)."
+    },
+    {
+     "claim": "Elemental Penetration penetrates 30% (120% cost)",
+     "verdict": "unverified",
+     "note": "The cached page shows a Cost Multiplier of 120%, and line 1209 confirms Fire Penetration was folded into it. I did not see the 30% figure in my search."
+    }
+   ],
+   "comment": "Lovely, honest bookkeeping, but the trick is a quarter-built machine: a curse loop with a ×1.0 support feeding it and a penetration gem cancelling it. Pick one engine and let it sing."
+  },
+  {
+   "build": "006-guide-writer",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "It reads the cached Ignite page correctly: Spell increases and the ×0.8 reach the Ignite through the final Hit. This settles the round-5 argument with the right source.",
+    "The two-engine overlay is clever. Flameblast's big release pops the seed, and the Infusion goes to a Firestorm that rains during the next channel. It is a real interaction, not a bigger number.",
+    "Cutting Bijouborne is backed by the level-11 Energy maths, and the two-button beginner line (about 10k) is great for newcomers.",
+    "The levelling path runs on rares from level 6 with a named primer at every stage."
+   ],
+   "criticisms": [
+    "Living Bomb's Fire Penetration cannot be obtained in 1.0 (line 1209 converts it into Elemental Penetration). That socket is filled with a gem that does not exist.",
+    "Controlled Destruction is priced at 25% from the pre-1.0 page. Line 1172 makes it 30%, so Firestorm is undercounted by about 4%.",
+    "It never checks whether a Flameblast release or a Living Bomb cast consumes the Fire Infusion before Firestorm gets it. The cycle casts Living Bomb and Flameblast after Firestorm, so the order matters.",
+    "A four-button, 6.7 s rotation with a hand-cast curse is more demanding than 'difficulty 3' suggests. A missed Flammability recast costs the ×0.85 resistance line.",
+    "A 10k slam (about 6,900 taken) against a 6,200 pool means the rooted 1.67 s channel is a one-shot window. The answer is 'dodge-roll', which cancels the channel."
+   ],
+   "suggestions": [
+    "Replace Fire Penetration on Living Bomb with Elemental Focus. The seed's damage is what matters, and Firestorm already has Elemental Focus, so use Concentrated Effect-style damage or Efficiency instead, under L1.",
+    "Add Steadfast II to Flameblast in place of nothing, or swap Burgeon II at low channel times: the build stands still for 3.3 s of every 6.7 s.",
+    "Add a day-one test: does Flameblast consume a Fire Infusion? If it does, cast Firestorm straight after the seed pops and before the next release.",
+    "Reprice Controlled Destruction at 30% (line 1172)."
+   ],
+   "factcheck": [
+    {
+     "claim": "Living Bomb is supported by Fire Penetration",
+     "verdict": "wrong",
+     "note": "Line 1209: Fire Penetration can no longer be obtained, and existing copies become Elemental Penetration."
+    },
+    {
+     "claim": "Ignite is 20% of the final Hit, so Spell increases and Searing's less-Hit reach it",
+     "verdict": "ok",
+     "note": "The cached Ignite page says this, and line 1298 has Searing Flame II's ×0.8 and ×1.75."
+    },
+    {
+     "claim": "Controlled Destruction: 25% more Spell Hit damage",
+     "verdict": "wrong",
+     "note": "Line 1172 makes it 30% in 1.0. The build undercounts it slightly."
+    }
+   ],
+   "comment": "A lovely two-stroke engine, with the big hit popping the bomb that doubles the storm. Swap out the gem that no longer exists and test whether Flameblast eats your Infusion, and it's a classic."
+  },
+  {
+   "build": "006-resource-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "Treating each Remnant as a coin (Purple stack, Life, Mana, charges) is a fresh frame, and the ledger shows an exact rate: about 1.3 pickups/s, 5.4 stacks held, a Ruby event every 4.5 s.",
+    "Uhtred's Rite is the cleverest support pick of the round. Blooms pay for the flasks, so 20% more damage (line 1323) is bought for nothing.",
+    "The infused storm is honestly priced at ×1.93 rather than ×2. The bigger radius lowers the hit fraction.",
+    "Wasted Energy (34 per event) is stated rather than quietly counted."
+   ],
+   "criticisms": [
+    "The Life ledger leans on Vigorous Remnants and Arcane Remnants (+187 Life/s, +35 Mana/s), taken from the pre-1.0 tree. That breaks L7/L18 in spirit: without them Life is −29/s on the scheduled presses. That is exactly the 'second pool your own cost can drain' I was told to fix.",
+    "'Into the Breach has no Spirit reservation' is wrong. The cached page tags it HasReservation and lists a fix to its Spirit cost. The Spirit budget is therefore short by an unknown amount, with three Remnant supports on it as well.",
+    "Three supports on Into the Breach and one on Wildwood's Gifts is a lot of socket and Spirit investment in utility. Each support on a Persistent skill can raise its reservation.",
+    "A 4.8k floor is still low. Gem levels from the +2 staff and Fireflower are left as upside even though Firestorm's 1.0 base is published only to gem 20."
+   ],
+   "suggestions": [
+    "Give a Life ledger that needs no Remnant notables: Life Regeneration nodes, plus pressing the Life Flask every 3.2 s on Bloom charges, which keeps Uhtred's Rite up anyway.",
+    "Drop Harmonic Remnants I on Into the Breach (Choice of Power already gives +50% range) to save Spirit. Put the Spirit drop order before the supports, not after.",
+    "Price Into the Breach's Spirit as unknown but non-zero, and say what the Hollow Mask's 80–100% Remnant reservation efficiency buys."
+   ],
+   "factcheck": [
+    {
+     "claim": "Into the Breach has no Spirit reservation",
+     "verdict": "wrong",
+     "note": "The cached Into_the_Breach.txt tags it 'Persistent, HasReservation' and carries 'Fixed a bug where the Spirit cost of Into the Breach was not correctly being affected by socketed Supports.'"
+    },
+    {
+     "claim": "Uhtred's Rite: 20% more damage after a Life Flask in the past 8 s",
+     "verdict": "ok",
+     "note": "Line 1323 says exactly that, including the 8 s window."
+    },
+    {
+     "claim": "Firestorm 133–200 at gem 20; Fire Infusion 100% more",
+     "verdict": "ok",
+     "note": "Line 903."
+    }
+   ],
+   "comment": "A merchant's walk I adore, and Uhtred's Rite on free flasks is pure alchemy. But the Life column still borrows from a 0.5 tree, so balance the books without it."
+  }
+ ],
+ "run": {
+  "secs": 97,
+  "lookups": 6,
+  "cost": 0.9291346,
+  "agent": "claude"
+ }
+}

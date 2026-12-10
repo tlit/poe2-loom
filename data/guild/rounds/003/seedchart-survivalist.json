@@ -1,0 +1,474 @@
+{
+ "nodes": [
+  {
+   "id": "killing-palm",
+   "label": "Killing Palm",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Dashes, Culls low-Life enemies and chains; each kill banks a Power Charge",
+   "detail": [
+    "Quarterstaff skill, the map clear and the charge primer.",
+    "1.0: capped at 2–4 extra dashing targets (line 995), so packs refill charges more slowly.",
+    "Power Charge per kill: poe2db, pre-1.0 page."
+   ],
+   "supports": [
+    "Rapid Attacks II",
+    "Charge Profusion II",
+    "Rage III",
+    "Ancestral Call II"
+   ]
+  },
+  {
+   "id": "power-charges",
+   "label": "Power Charges",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Banked before the channel, spent by the Hollow Form package",
+   "detail": [
+    "Filled by Killing Palm kills and, maybe, the Lochtonial Caress roll.",
+    "That the package consumes them is inferred from Heightened Charges (speculative). Day-one test 1."
+   ]
+  },
+  {
+   "id": "charge-lockout",
+   "label": "No charges while channelling",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "1.0: Hollow Form blocks Power Charge gain during the channel",
+   "detail": [
+    "'You cannot gain Power Charges while using this Skill' (line 769, released).",
+    "This is why the build fills first and channels second, never both at once."
+   ]
+  },
+  {
+   "id": "hollow-form-technique",
+   "label": "Hollow Form Technique",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "First Martial Artist ascendancy; grants the Hollow Form channel",
+   "detail": [
+    "Taken 1st, then Way of the Stonefist, then Runic Meridians.",
+    "The fourth notable is left unverified."
+   ]
+  },
+  {
+   "id": "hollow-form",
+   "label": "Hollow Form",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Channel that spawns illusions using the socketed Whirling Assault",
+   "detail": [
+    "The build leaves its support list empty and puts the gems on Whirling Assault.",
+    "Line 1118 only stops hit-assuming supports working on Hollow Form itself; the guide puts the supports in Hollow Form."
+   ],
+   "supports": []
+  },
+  {
+   "id": "whirling-assault",
+   "label": "Whirling Assault",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Spinning Strikes the illusions use; 1.0 adds 1.5 s of attack time",
+   "detail": [
+    "1.0: 1.5 s added attack time (previously 1 s total); quality now gives Stun buildup (line 1001).",
+    "Brutality II replaces Blindside, which can no longer be obtained (line 1149).",
+    "Heightened Charges: 25% chance to double the benefit of consumed charges (line 1223)."
+   ],
+   "supports": [
+    "Heavy Swing",
+    "Heightened Charges",
+    "Magnified Area II",
+    "Brutality II"
+   ]
+  },
+  {
+   "id": "way-of-the-stonefist",
+   "label": "Way of the Stonefist",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Second ascendancy; turns Lochtonial Caress into its Stone-Fist version",
+   "detail": [
+    "Called 'Way of the Stone' in the 1.0 notes.",
+    "1.0 cuts the glove mods: ES recharge 33%, AoE 22%, crit +2% (lines 770–773)."
+   ]
+  },
+  {
+   "id": "lochtonial-caress",
+   "label": "Lochtonial Caress",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Runeforged gloves: Runic Ward and a 5–10% Power Charge on Hit roll",
+   "detail": [
+    "Look for 8%+ on the 'Power Charge to Allies in your Presence on Hit' roll (screenshot).",
+    "Runeforging rerolls the numbers.",
+    "Whether it feeds charges mid-channel after line 769 is day-one test 2."
+   ]
+  },
+  {
+   "id": "well-of-power",
+   "label": "Well of Power",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Instilled on the amulet; mostly covers the channel's Mana",
+   "detail": [
+    "From the screenshot.",
+    "Mana Flask is the backup."
+   ]
+  },
+  {
+   "id": "wind-dancer",
+   "label": "Wind Dancer",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Spirit buff: stacking Evasion and a knockback when hit",
+   "detail": [
+    "Supports left empty: support tags not verified with poe2db down."
+   ],
+   "supports": []
+  },
+  {
+   "id": "evasion-es",
+   "label": "Evasion and Energy Shield",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "~18k Evasion, 5k+ ES at endgame over ~1.8k Life",
+   "detail": [
+    "Screenshot: prioritise ES and Evasion on gear; Life is secondary.",
+    "Roughly 60–70% of attacks evaded (speculative, no calculator run)."
+   ]
+  },
+  {
+   "id": "runic-ward",
+   "label": "Runic Ward",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Ward from runeforged gloves and Runic Meridians runes; amount unsourced",
+   "detail": [
+    "Runic Meridians is the third ascendancy: rune sockets on helmet and body.",
+    "'1–2k' has no source; another build found 23 base on the runemastered gloves.",
+    "Nothing in the build spends Ward."
+   ]
+  },
+  {
+   "id": "deflection",
+   "label": "Deflection Rating",
+   "type": "passive",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Tree layer that shaves the hits Evasion misses; no number given",
+   "detail": [
+    "Search the tree for 'Deflection Rating'.",
+    "The build does not give it a number, which L5 asks for."
+   ]
+  },
+  {
+   "id": "hollow-focus",
+   "label": "Hollow Focus",
+   "type": "passive",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "missing: the guide takes it; this build does not mention it",
+   "detail": [
+    "Named in the judge's 'missed' list.",
+    "Effect not checked here."
+   ]
+  },
+  {
+   "id": "ghost-dance",
+   "label": "Ghost Dance",
+   "type": "passive",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "missing: the guide's Evasion/ES recovery piece is absent",
+   "detail": [
+    "Named in the judge's 'missed' list.",
+    "Would fit an Evasion/ES channeller."
+   ]
+  },
+  {
+   "id": "weapon-set-split",
+   "label": "Weapon-set split",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "missing: guide splits sets and adds Rend, Pounce, Charge Regulation",
+   "detail": [
+    "Judge's 'missed' list: Rend, Pounce, Charge Regulation and a weapon-set split.",
+    "The build runs every skill on set 1."
+   ]
+  },
+  {
+   "id": "boss-dps",
+   "label": "Illusion boss DPS",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Claimed 4.5k / 9.4k / 15k by stage, on a 2-illusion model",
+   "detail": [
+    "Assumes 2 illusions × 4 strikes every 2.13 s.",
+    "Critics: images attack once and spawn at a rate, so the model may be wrong in either direction."
+   ]
+  },
+  {
+   "id": "safe-channel",
+   "label": "Safe channel",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Stand still and channel inside four layers, capped res, +30–50% chaos",
+   "detail": [
+    "Thawing Charm for Freeze, Staunching Charm for Bleed.",
+    "Stun and Ailment Threshold on the tree so the channel holds."
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "killing-palm",
+   "to": "power-charges",
+   "kind": "enables",
+   "label": "kills grant charges"
+  },
+  {
+   "from": "way-of-the-stonefist",
+   "to": "lochtonial-caress",
+   "kind": "converts",
+   "label": "Stone-Fist version"
+  },
+  {
+   "from": "lochtonial-caress",
+   "to": "power-charges",
+   "kind": "sustains",
+   "label": "charge on Hit"
+  },
+  {
+   "from": "lochtonial-caress",
+   "to": "runic-ward",
+   "kind": "enables",
+   "label": "runeforged Ward"
+  },
+  {
+   "from": "hollow-form-technique",
+   "to": "hollow-form",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "well-of-power",
+   "to": "hollow-form",
+   "kind": "sustains",
+   "label": "channel Mana"
+  },
+  {
+   "from": "hollow-focus",
+   "to": "hollow-form",
+   "kind": "scales",
+   "label": "missing"
+  },
+  {
+   "from": "hollow-form",
+   "to": "charge-lockout",
+   "kind": "enables",
+   "label": "1.0 drawback"
+  },
+  {
+   "from": "charge-lockout",
+   "to": "power-charges",
+   "kind": "conflicts",
+   "label": "no gain mid-channel"
+  },
+  {
+   "from": "hollow-form",
+   "to": "whirling-assault",
+   "kind": "triggers",
+   "label": "illusions use it"
+  },
+  {
+   "from": "power-charges",
+   "to": "whirling-assault",
+   "kind": "scales",
+   "label": "Heightened Charges consume"
+  },
+  {
+   "from": "weapon-set-split",
+   "to": "killing-palm",
+   "kind": "scales",
+   "label": "missing"
+  },
+  {
+   "from": "whirling-assault",
+   "to": "boss-dps",
+   "kind": "enables",
+   "label": "spinning Strikes"
+  },
+  {
+   "from": "wind-dancer",
+   "to": "evasion-es",
+   "kind": "scales",
+   "label": "Evasion stacks"
+  },
+  {
+   "from": "ghost-dance",
+   "to": "evasion-es",
+   "kind": "sustains",
+   "label": "missing"
+  },
+  {
+   "from": "evasion-es",
+   "to": "safe-channel",
+   "kind": "enables",
+   "label": "layers 1–2"
+  },
+  {
+   "from": "runic-ward",
+   "to": "safe-channel",
+   "kind": "enables",
+   "label": "layer 3"
+  },
+  {
+   "from": "deflection",
+   "to": "safe-channel",
+   "kind": "enables",
+   "label": "layer 4"
+  }
+ ],
+ "groups": [
+  {
+   "id": "from-screenshots",
+   "label": "From the screenshots",
+   "note": "Hollow Form and Killing Palm sockets, Stonefist gloves, Well of Power, ES/Evasion first",
+   "nodes": [
+    "killing-palm",
+    "hollow-form",
+    "whirling-assault",
+    "way-of-the-stonefist",
+    "lochtonial-caress",
+    "well-of-power",
+    "evasion-es"
+   ]
+  },
+  {
+   "id": "fill-then-spend",
+   "label": "Fill then spend",
+   "note": "The 1.0 rhythm: bank charges, then channel",
+   "nodes": [
+    "hollow-form-technique",
+    "power-charges",
+    "charge-lockout",
+    "boss-dps"
+   ]
+  },
+  {
+   "id": "defence-layers",
+   "label": "Defence layers",
+   "note": "Everything sits on the character, not the illusions",
+   "nodes": [
+    "wind-dancer",
+    "runic-ward",
+    "deflection",
+    "safe-channel"
+   ]
+  },
+  {
+   "id": "guide-missing",
+   "label": "Missing from guide",
+   "note": "In the guide, absent here",
+   "nodes": [
+    "hollow-focus",
+    "ghost-dance",
+    "weapon-set-split"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Supports on the wrong gem",
+   "detail": "The build leaves Hollow Form empty and socketed the supports on Whirling Assault, after reading line 1118 as 'supports work only on the socketed skill'. The League-Start Guide Writer showed that line 1118 only stops hit-assuming supports working on Hollow Form itself. The Pinnacle Bosser, the Diablo Convert, Fresh Exile and the judge all say the guide puts the supports in Hollow Form.",
+   "severity": "high",
+   "source": "both",
+   "factcheck": true,
+   "nodes": [
+    "hollow-form",
+    "whirling-assault"
+   ]
+  },
+  {
+   "title": "Illusion model undercounts damage",
+   "detail": "The Off-Meta Alchemist and the Pinnacle Bosser point out that images attack once and spawn at a rate, so a 2-illusion, 2.13 s loop is the wrong model, and charges never add images. The judge says this assumption makes the 4.5–15k DPS figures look far too low.",
+   "severity": "high",
+   "source": "both",
+   "factcheck": false,
+   "nodes": [
+    "boss-dps",
+    "hollow-form"
+   ]
+  },
+  {
+   "title": "Hollow Focus, Ghost Dance missing",
+   "detail": "The judge lists Hollow Focus and Ghost Dance as guide pieces this build never takes. Both sit on the channel-and-defence side that the build otherwise covers well.",
+   "severity": "medium",
+   "source": "guide",
+   "factcheck": false,
+   "nodes": [
+    "hollow-focus",
+    "ghost-dance"
+   ]
+  },
+  {
+   "title": "No weapon-set split",
+   "detail": "The judge notes that the guide splits weapon sets and uses Rend, Pounce and Charge Regulation, none of which appear here. Every skill sits on set 1, so the charge primer has no dedicated setup.",
+   "severity": "medium",
+   "source": "guide",
+   "factcheck": false,
+   "nodes": [
+    "weapon-set-split",
+    "killing-palm"
+   ]
+  },
+  {
+   "title": "Bosses with no adds starve charges",
+   "detail": "The Juiced Farmer says 'run on what you banked' is not a plan, and that Powertread leylines (line 293) answer bosses with no adds. Line 769 already blocks charge gain mid-channel, so a lone boss leaves the build at its arena-entry charges.",
+   "severity": "medium",
+   "source": "critics",
+   "factcheck": false,
+   "nodes": [
+    "power-charges",
+    "charge-lockout"
+   ]
+  },
+  {
+   "title": "Unsourced Ward and Deflection",
+   "detail": "The Pinnacle Bosser and the Guide Writer say the 1–2k Runic Ward has no source, and the Off-Meta Alchemist says Deflection has no number, against lesson L5. Several critics also say flasks and the Thawing Charm marked required: true make that flag meaningless.",
+   "severity": "low",
+   "source": "critics",
+   "factcheck": false,
+   "nodes": [
+    "runic-ward",
+    "deflection"
+   ]
+  }
+ ],
+ "beyond": [
+  {
+   "title": "Deflection under Evasion",
+   "detail": "Deflection from the tree adds a fourth layer that reduces the hits Evasion misses, which suits a build that stands still to channel. The guide does not path for it. Worth testing once Deflection has a real number from the 1.0 tree.",
+   "value": "medium",
+   "nodes": [
+    "deflection",
+    "safe-channel"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "round": 4,
+ "persona": "bosser",
+ "personaName": "The Pinnacle Bosser",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "004-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "The best original idea this round. Rathpith's life cost guarantees missing Life, so Vitality Siphon always has something to leech, and the leech fills Blood Reservoir. The 1.0 sources for both pieces check out: line 727 for the Reservoir and line 472 for Rathpith's 7%.",
+    "The Reservoir is modelled as a rate: leech per second × 3 gives the fill time, then fill plus burn gives the cycle. Both cycle readings are given (5.5k if the bank does not store while it burns, 8.7k if it does). That has the right shape.",
+    "The single-target Life deficit is worked out and listed as a known pressure, not left out.",
+    "The buttons come first and the count stays at 3 all the way through. The day-one tests could each change the plan."
+   ],
+   "criticisms": [
+    "Power is the problem. The endgame floor is 7.4k to 10.6k boss DPS on a Level 75 unique with 5,000 Life. That does not kill a pinnacle boss. The 13k to 19k upside rests on an untested question: do Physical or Area increases apply to a damage-per-second value equal to stored leech? Until a test shows it, I would assume they do not.",
+    "The deficit is understated. Exsanguinate hit DPS is 1,600 at 1.5 casts per second, so a hit is about 1,067 and leech is about 239 per cast. The cost is 350 per cast, or 525 Life per second against about 360 leeched: −165 per second, not −130. Over one 14 s fill that is about 2,300 Life, nearly half the pool, before the boss hits you once. One Life Flask does not cover that on loop.",
+    "Exsanguinate's 1.0 text (line 726) says Corrupted Blood. The cached page says Bleeding. The 320 Bleed DPS and the Blood Barbs Aggravation idea both rest on wording the patch notes contradict.",
+    "Controlled Destruction takes a socket on Exsanguinate, but its effect is not in the maths and never explained. Either count it or name what it does.",
+    "On one boss, 3 tendrils that each chain 2 times give 1 hit per cast. The pack figures (9 hits, a 3 s fill) are fine, but the build sells its boss damage on the 'bank triple' line, and that only adds up on packs.",
+    "The cost line says Exsanguinate costs 0 Mana and expels 'your own blood'. That may hide a Life cost of its own, on top of Rathpith's. This is unchecked."
+   ],
+   "suggestions": [
+    "Add a clean single-target test with exact steps: a training dummy, 30 s, Life logged every second. If Life trends down, swap Rapid Casting I for a damage support. Slower casts lose damage but stop the deficit.",
+    "Bring Life Regeneration forward from 'safety net' to a required tree keyword. You need about 165 Life per second net to hold position, and that is about 3.3% of 5,000 Life per second.",
+    "Find a second leech source that does not cost Life: Physical leech on the wand, or a Body Rune if a spell weapon can take one. It raises the fill rate without raising the cost.",
+    "Test whether Blood Reservoir takes increases to Duration or Cooldown Recovery Rate (its quality gives Cooldown Recovery Rate, so the cooldown must matter). That decides the 5.5k-or-8.7k reading.",
+    "Snapshot Controlled Destruction and Corrupted Blood before the next round."
+   ],
+   "factcheck": [
+    {
+     "claim": "Rathpith: Non-Channelling Spells cost an additional 7% of maximum Life, and 7% increased Spell Damage per 100 maximum Life",
+     "verdict": "ok",
+     "note": "Line 472 bundles the 7% Life cost with the 7% Spell Damage and 1% crit per 100 Life. Line 469 confirms the 7% and 1%."
+    },
+    {
+     "claim": "Blood Reservoir stores 300% of Life Leeched up to 15,257, at 3 m radius, for 4 s, with up to 100% more duration",
+     "verdict": "ok",
+     "note": "Every number matches the cached poe2db page (pre-1.0, datamined). Gem quality is Cooldown Recovery Rate, so there is a cooldown the maths does not model."
+    },
+    {
+     "claim": "Exsanguinate inflicts Bleeding on Hit, worth +320 DPS",
+     "verdict": "unverified",
+     "note": "The cached page says Bleeding. Line 726 of the 1.0 notes says Corrupted Blood. These are different debuffs, and the patch note ranks higher."
+    }
+   ],
+   "comment": "A genuinely new 1.0 engine and the shape of the maths is right. But a full bank every 14 s for about 9k DPS, while you lose 165 Life a second, has no answer for a pinnacle boss yet."
+  },
+  {
+   "build": "004-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "It is built on two real 1.0 changes that work together. Line 892 makes Galvanic Rounds a chaining Shock skill, and line 893 names 'chained to from Galvanic Rounds' as a way to detonate Stormblast Bolts. Both check out.",
+    "There is a floor without detonation (about 14k), and the unconfirmed 30% Detonator bonus is left out. That is honest maths.",
+    "Every support line I checked is right: Rapid Clip (line 1215), Fresh Clip (1214), Measured Ammo Conservation (1131), and Chain II's first-hit change.",
+    "The mana risk from line 876 (cost paid on skill use) comes with a concrete 10-second dummy test and a fallback.",
+    "No uniques, and only the crossbow is marked required. That is the right call."
+   ],
+   "criticisms": [
+    "The cycle counts time twice. Laying 15 Stormblast bolts takes 5 shots plus reload time, and you are not firing Galvanic Rounds during it. Yet the 4.5 s cycle adds about 17.5k of explosions on top of a full 14k Galvanic stream. I would take about 1 s of Galvanic uptime out of each cycle, which is roughly 20% of the Galvanic share.",
+    "'10 of 15 bolts land per cycle' is a guess, and it is the biggest multiplier in the build. The beams chain twice, so one Galvanic hit can detonate at most 2 lodged bolts. Detonating 10 needs at least 5 well-placed hits, and a moving boss leaves the bolts behind.",
+    "Concentrated Area on Stormblast does not make more explosions land. If anything, a smaller radius makes it harder for bolts lodged beside the boss to reach it. That socket works against the plan.",
+    "Rapid Clip at 38% is counted as an upside, but holding fire continuously means a reload only every 2.4 to 3.6 s. A full 19-bolt credit inside a 4 s window is optimistic once Measured Ammo Conservation stretches the clip.",
+    "Defences are the thinnest of the round: no block, no Ward, a Stun Threshold target marked unverified, and Life on Kill that does nothing on a boss."
+   ],
+   "suggestions": [
+    "Remodel the boss cycle as: Stormblast setup time + (Galvanic time × Galvanic DPS) + detonations per cycle × explosion damage, all over the cycle length. Say which stage the 32k applies to.",
+    "Swap Concentrated Area for a plain damage or Lightning support on Stormblast. Or test whether explosion radius actually limits how many bolts catch the boss.",
+    "Run both day-one tests on a moving boss, not only a dummy. Count detonations per Galvanic clip, because that number sets half the build's damage.",
+    "Add a boss recovery source that needs no kills: Life Leech from a Body Rune in the crossbow (line 1371 gives 5 to 8% in martial weapons), or Life Regeneration nodes."
+   ],
+   "factcheck": [
+    {
+     "claim": "Galvanic Rounds: 30–190% attack damage, 400% more chance to Shock, beams chain twice, Tier 5",
+     "verdict": "ok",
+     "note": "Line 892 has every part of this word for word."
+    },
+    {
+     "claim": "Stormblast Bolts can be detonated by Galvanic Rounds' chains, 267–632%, 30% more from a Detonator",
+     "verdict": "ok",
+     "note": "Line 893. Whether a beam picks a lodged bolt over nothing when next to a lone boss is not stated anywhere, so the build is right to make it a day-one test."
+    },
+    {
+     "claim": "Crossbow ammo skills pay their costs on skill use",
+     "verdict": "ok",
+     "note": "Line 876 confirms it. Line 875 confirms the background reload."
+    }
+   ],
+   "comment": "The strongest numbers this round on no uniques. But the 32k counts Galvanic time and Stormblast setup time twice, and the detonations per cycle are a guess. Call it 20k to 25k until the bolt count is measured."
+  },
+  {
+   "build": "004-guide-writer",
+   "scores": {
+    "fun": 5,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 5,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "The damage is modelled correctly as thrust plus serpents per charge, with Heightened Charges' 25% (line 1223) read as extra serpents. Maximum charges are recounted after line 806 (3 + 1 = 4).",
+    "Sniper's Mark gives a refill that needs no kills (line 866), with a stated floor: about 1,700 DPS in early maps and 11k at endgame. That is exactly what L13 asked for.",
+    "Line 987's doubled serpent damage is real, and builds on rares from Act 1 up are the best beginner offer this round.",
+    "Clear buttons, glossed jargon, and a levelling stand-in (Explosive Spear) that trains the same loop and leaves the bar at a stated level."
+   ],
+   "criticisms": [
+    "The main multiplier is counted twice. Disengage consumes Parried to grant the charges, so by the time Wind Serpent's Fury lands, the target is no longer Parried and the ×1.5 is gone. Without it the endgame figure falls from about 40k to about 27k, and early maps from about 6k to about 4k.",
+    "Perpetual Charge is left out as 'unread', but it is a straightforward upside. Its page reads: 'Supported Skills have 25% chance to not remove Charges but still count as consuming them'. On WSF that means some presses keep their charges for the next thrust. That is a free multiplier the build leaves on the table.",
+    "The serpents follow a 10 m line, and WSF knocks back with 200% more force against Uniques. If the first hit pushes the boss along the line, later serpents may still connect, but if it pushes sideways they miss. That is correctly listed as a test, but nothing in the maths discounts for it.",
+    "The cycle of Parry, Disengage and a 40%-speed thrust in 2.3 s is tight, and it depends on In for the Kill, which needs an Open Weakness in your Presence. Predatory Instinct's Reveal mechanic is pre-1.0 wording and is not shown to make that permanent on a boss.",
+    "Sniper's Mark needs a Critical Hit, but crit chance only comes online through Critical Strike, the fourth notable. Before that, the floor refill is unreliable."
+   ],
+   "suggestions": [
+    "Check whether Disengage really removes Parried before WSF can use it. If it does, drop the ×1.5 from the cycle, or count it only on the Disengage shockwave.",
+    "Count Perpetual Charge: 25% of presses keep their charges, so the number of thrusts you can make per set of charges goes up by about a third. Then test it against a serpent count.",
+    "Move Critical Strike earlier, or add flat crit chance on the spear, so the Sniper's Mark floor works in early maps.",
+    "Socket Shattering Parry on Parry once its text is read. It is the only support listed for skills that apply Parried."
+   ],
+   "factcheck": [
+    {
+     "claim": "Wind Serpent's Fury serpents deal 258–398% at gem levels 13–20",
+     "verdict": "ok",
+     "note": "Line 987, word for word."
+    },
+    {
+     "claim": "Perpetual Charge's effect is unknown, so it is left out of the maths",
+     "verdict": "wrong",
+     "note": "The cached poe2db page reads: 'Supported Skills have 25% chance to not remove Charges but still count as consuming them'. That is a known upside for a skill that spends all charges."
+    },
+    {
+     "claim": "Parried's 50% more Attack Damage applies to the WSF press that follows Disengage",
+     "verdict": "unverified",
+     "note": "The build's own text says Disengage 'consumes Parried'. If so, the debuff is gone before the thrust and the ×1.5 cannot apply."
+    }
+   ],
+   "comment": "The best-written build in the Guild, and the serpent maths has the right shape. But Disengage eats the Parried the ×1.5 depends on. Take it out, add Perpetual Charge, and the honest figure is mid-20s to 30k."
+  },
+  {
+   "build": "004-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 1,
+    "survivability": 5,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "The defences set the standard: seven numbered layers, a Stone Rune stun answer (line 1377), and Dance with Death avoided because of line 805.",
+    "The rework facts check out: Retaliate II's flat 40% (line 1291), Targes granting Parry (line 1390), and Armour Breaker's 0.15 s added time (line 916) carried into every stage as seconds per use.",
+    "Each banked state is shown as its own added figure, and there is a floor at every stage. That is how a damage ladder should look."
+   ],
+   "criticisms": [
+    "The damage does not kill bosses. The best stage is about 7k boss DPS, on a high-end mace. Pinnacle bosses need several times that. The build is honest about it, but that does not make it a boss build.",
+    "Armour Explosion's only real job on a boss happens once every 15 s, and the build says so. That leaves Armour Breaker as a 181% Strike with no scaling past the weapon.",
+    "Armour Demolisher I takes a socket but adds nothing until tested. On a build this low on damage, an empty socket costs too much.",
+    "Retaliate depends on the stun bar never emptying, but the decay rate is unknown and Evasion can stop Parry from adding build-up. The build stacks Evasion. If both go wrong, the ×1.4 is gone on any boss that does not hit you often.",
+    "Smith's Masterwork is from memory and contributes nothing counted. Two of the four ascendancy points are 'decided on day one'."
+   ],
+   "suggestions": [
+    "Find a real multiplier: a heavier skill that profits from Fully Broken (Boneshatter, for example) with Armour Breaker kept as the breaker, if the 1.0 gem pages support it.",
+    "Replace Armour Demolisher I with a support whose numbers you have read, such as Brutality I: its elemental downside only affects Armour Explosion's fire, which is already treated as clear.",
+    "Add one cheap stun build-up source that does not depend on being hit, or keep Evasion moderate, so the Retaliate multiplier does not depend on the boss's attack rate.",
+    "Check Heat of the Forge again once the 1.0 ascendancy screen is up. A socketed fire spell could be a second damage source that does not need the boss to hit you."
+   ],
+   "factcheck": [
+    {
+     "claim": "Retaliate II: 40% more Attack Damage while you have Stun Buildup, flat",
+     "verdict": "ok",
+     "note": "Line 1291. Retaliate I is 35% on the same condition (line 1290)."
+    },
+    {
+     "claim": "Targes grant Parry in 1.0",
+     "verdict": "ok",
+     "note": "Line 1390: 'Targes now grant Parry instead of Raise Shield.' The pre-1.0 Parry page still says Bucklers, so the day-one test is still sensible."
+    },
+    {
+     "claim": "Armour Breaker: 100% of base attack speed plus 0.15 s added time",
+     "verdict": "ok",
+     "note": "Line 916 confirms both (previously 80%)."
+    }
+   ],
+   "comment": "Every claim checks out and you will not die, but 7k DPS at the top stage is not boss damage. The multipliers are counted well; there just are not enough of them."
+  }
+ ],
+ "run": {
+  "secs": 92,
+  "lookups": 6,
+  "cost": 0.7623036999999999,
+  "agent": "claude"
+ }
+}

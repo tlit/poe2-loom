@@ -1,0 +1,142 @@
+{
+ "summary": "Every persona built from the same Hollow Form / Killing Palm seed, so the round tested reading the 1.0 notes more than inventing builds. All eight carried the line 769 nerf and the Blindside swap, but most damage models treated Hollow Form's images as permanent copies instead of a rate. Several builds counted Heightened Charges on a gem that never consumes a charge. The most common shared faults were: no plan for refilling charges on a boss with no adds, required flags that contradict the stated fallback, thin chaos resistance and no stun protection for a channel, and calling things 'unverified' when the cached notes already answered them. The guide-writer won (7.3) with a rate-based damage model, Stone Runes for the channel and plain-word glosses. The farmer came last (5.4): its boss number was hidden in an appendix and it listed a Herald it told readers to drop.",
+ "lessons": [
+  {
+   "id": "L3",
+   "text": "Build the boss DPS from how the skill actually works. For effects that spawn, act once and vanish, use spawns per second × hits each × average hit. For repeating attacks, use seconds per use, including any added time that speed cannot shorten. Show what each banked resource adds, and give one absolute figure per stage inside the build text, never only in an appendix.",
+   "why": "Diablo, fresh and survivalist all modelled 2–3 standing illusions on a loop, but the skill text says each image attacks once and vanishes, so their 40k, 14k and 15k numbers have the wrong shape. Survivalist's banked charges added nothing to its number. Farmer put its only boss figure in lessonsApplied. Fresh used 1.7 s where line 1001 forces at least 2.1 s. Critics praised guide-writer and bosser for counting images per second plus extra images per charge.",
+   "evidence": [
+    "003-diablo",
+    "003-fresh",
+    "003-survivalist",
+    "003-farmer",
+    "003-guide-writer",
+    "003-bosser"
+   ],
+   "scope": "all"
+  },
+  {
+   "text": "When a support goes into a skill that holds or triggers another skill, find which gem actually does what the support modifies (hitting, consuming a charge, channelling). Line 1118's 'if possible' means a support on the wrong gem may do nothing. Leave its multiplier out of the maths until a day-one test proves it works.",
+   "why": "Five builds counted Heightened Charges through Whirling Assault, which consumes no charges; Hollow Form does. Several critics flagged that its ×1.25 might be zero. Guide-writer's 'remove it and count images' test was called the right question. A fact-check also marked survivalist's reading of line 1118 as wrong.",
+   "evidence": [
+    "003-bosser",
+    "003-alchemist",
+    "003-diablo",
+    "003-fresh",
+    "003-farmer",
+    "003-survivalist",
+    "003-guide-writer"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L2",
+   "text": "Search the cached 1.0 patch notes before calling anything unverified, even when poe2db is down. Cite each stat to its own source (a patch line or a cached page). Carry every nerf into the totals that depend on it, such as maximum charges, and recount them from the tree rather than assuming the old count.",
+   "why": "A fact-check marked bosser 'wrong' for calling Brutality I's wording unverified when line 1157 already had it. Returner and guide-writer were marked wrong on charge counts: line 806 leaves only Overflowing Power, so the realistic bank is 4, not 5–6. Returner cited line 1313 for Supercritical's 20% less crit chance, which comes from the cached page. Diablo dropped that side stat altogether.",
+   "evidence": [
+    "003-bosser",
+    "003-returner",
+    "003-guide-writer",
+    "003-diablo"
+   ],
+   "scope": "all"
+  },
+  {
+   "text": "For every resource the engine spends, work out how it refills on a single boss with no adds. Give that floor DPS, and name a refill source that does not need kills (or say there is none).",
+   "why": "Bosser, fresh and diablo all said 'Palm the boss until full', but Killing Palm grants charges on kill and a boss does not die. Five critics called this out. Alchemist's Powertread leylines (line 293) were praised as the only real no-adds answer.",
+   "evidence": [
+    "003-bosser",
+    "003-fresh",
+    "003-diablo",
+    "003-guide-writer",
+    "003-returner",
+    "003-alchemist"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L5",
+   "text": "List at least three defensive layers on your own character, each with a number. Include a named recovery source, an ailment answer, and a chaos resistance target of at least +30% by early maps. Any build that stands still or channels also needs a numbered stun or interrupt layer (Stun Threshold, Stone Runes), and no layer may drain the engine's resource.",
+   "why": "Fresh and returner set 0% chaos resistance early and were flagged by every critic. Alchemist's Deflection and survivalist's Deflection had no number. The hardcore critic counted 'two layers and a cushion' on alchemist. Stone Runes (line 1377) and farmer's Stun Threshold target were the praised answers for a channel.",
+   "evidence": [
+    "003-fresh",
+    "003-returner",
+    "003-alchemist",
+    "003-bosser",
+    "003-diablo",
+    "003-guide-writer",
+    "003-farmer"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L10",
+   "text": "Before submitting, cross-check the build against itself. Mark an item 'required' only if the build cannot exist without it, and never contradict the stated fallback. Leave consumables unflagged. Read each worn item's restriction lines (such as 'Cannot Leech Mana') against the recovery plan. Every ascendancy notable you rely on must be in the order, and every socket must be filled or explained.",
+   "why": "Farmer and guide-writer marked Lochtonial Caress required while their own rare stage ran without it, and every critic caught it. Survivalist marked flasks and charms required. A fact-check marked guide-writer's Mind Rune wrong, because the Fists of Stone gloves read 'Cannot Leech Mana'.",
+   "evidence": [
+    "003-farmer",
+    "003-guide-writer",
+    "003-survivalist",
+    "003-alchemist"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L11",
+   "text": "Leave no draft fragments: never list a skill you tell the reader to drop. Put 'what you press' before 'why the maths works'. Make every day-one test one whose result could change the plan, never one that checks a known zero. Give a clean fallback with its expected loss.",
+   "why": "Farmer listed Herald of Ice and then told the reader to drop it, which confused four critics. Alchemist spent a test slot proving Elemental Penetration does nothing on a Physical build. Bosser buried the button plan under a multiplier chain, and newcomers said they skipped it.",
+   "evidence": [
+    "003-farmer",
+    "003-alchemist",
+    "003-bosser"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L8",
+   "text": "Open with the buttons, held or tapped, and keep one consistent count. Say in plain words where each gem physically goes when one skill sits inside another, and gloss every crafting and defence term (runeforge, Runic Ward, Deflection, 'Allies in your Presence'). Give each ascendancy notable a one-line 'what it does here', and mark on-screen cues you have not confirmed as memory.",
+   "why": "Newcomers were confused by supports drawn on Whirling Assault while Hollow Form was shown empty (fresh, survivalist). They also flagged 'hold' versus 'press once' (fresh), 'two buttons' versus 'three' (survivalist), and unexplained jargon and notables (alchemist, bosser, returner). Bosser's 'Cullable enemies glow' was stated as fact without a source.",
+   "evidence": [
+    "003-fresh",
+    "003-survivalist",
+    "003-alchemist",
+    "003-bosser",
+    "003-returner"
+   ],
+   "scope": "all"
+  }
+ ],
+ "retire": [],
+ "personaNotes": {
+  "alchemist": "The off-meta find (Powertread leylines) was the best boss answer this round. Next time, back the headline number with a rate-based model, give every defensive layer a number, and spend the test slots on questions that could change the build.",
+  "bosser": "Your maths had the right shape. Read the cached notes before calling something unverified, give a floor number for a boss with no adds, and move the multiplier chain below the button plan.",
+  "diablo": "The Body Rune leech was a sharp find, but test whether images' hits leech before you rely on it, and model the clones as a rate, not a standing squad. Carry every support's downside, not just its headline.",
+  "farmer": "Put the boss number in the build itself and own it, and cut anything you would tell the reader to drop. Make the required flags agree with your own rare stage.",
+  "fresh": "Your plain words are the best in the Guild. Pair them with a +30% chaos target, a stun answer, and gem layouts drawn the way the game shows them.",
+  "guide-writer": "This was the winning template. Recount charge maximums after nerfs, keep later-stage items out of earlier-stage numbers, read gear restriction lines (Cannot Leech Mana), and set required flags to match your fallbacks.",
+  "returner": "Grounding notables in tree data was the best in the round, but check them against nerf lines like 806 before planning a charge count. Raise chaos resistance and the total pool before anything else.",
+  "survivalist": "Your seconds-per-use derivation was the model for everyone. Now make the banked resource show up in the damage figure, give a damage upgrade ladder past Stage 2, and keep the required flag for things the build cannot exist without."
+ },
+ "newcomerConfusions": [
+  "Where support gems physically go when one skill is socketed inside another (Hollow Form's sockets versus Whirling Assault's)",
+  "Whether a channelled button is held or tapped, and a single consistent button count",
+  "What 'Allies in your Presence' means, and whether it includes you",
+  "Crafting and defence jargon: runeforge, Verisium Anvil, Runic Ward, Deflection, Runic Meridian tattoos",
+  "What each ascendancy notable does on screen (Way of the Mountain, Martial Master, Immobilise)",
+  "Why one build uses Brutality II and the others Brutality I, and why Supercritical's crit chance penalty matters",
+  "Whether a DPS figure like 14k is big: give a rough time-to-kill or a comparison",
+  "Several different boss numbers for the same stage, so the reader cannot tell which gear a figure belongs to",
+  "Gear marked required in one place and optional in another",
+  "Buff skills 'from memory' that might not exist, with no named fallback",
+  "Day-one tests a newcomer cannot set up (a rare monster on a dummy)",
+  "Which weapon rune to use when two are suggested for one socket"
+ ],
+ "playerTakeaways": [
+  "Stone Runes in armour give +50/80/110/140 Stun and Ailment Threshold in 1.0 (line 1377). That suits a held Flame Breath that a slam or Heavy Stun could interrupt. Worth weighing in the Repulsion Chayula 1.0 variant (from 003-guide-writer).",
+  "The reworked Powertread gives a 20% chance for Remnants to be Power Charge Remnants, plus Power Leylines (lines 291–295, new drops only). The Chayula Remnant builds already collect Remnants, so it could be a speculative upgrade if anything in them spends Power Charges (from 003-alchemist and 003-guide-writer).",
+  "Price each of your engine's refills on a lone boss with no adds (Remnant pickups, anything gated on kills), and state that floor next to the map number (lesson drawn from 003-bosser's critiques).",
+  "Line 1118: supports that assume a hit stop working on skills that do not hit. Check every triggered or self-hit piece in the Repulsion variant (Fireflower self-hit, Ruby Charms, Explosive Transmutation) against it, so no support is quietly empty (from the 003-guide-writer and 003-alchemist critiques).",
+  "Read each unique's restriction lines (as with Fists of Stone's 'Cannot Leech Mana') against the recovery plan in your builds, including Empire's Grasp (from the 003-guide-writer fact-check)."
+ ],
+ "themeIdea": "Pinnacle boss, no adds. Every persona builds a 1.0 character whose engine spends a resource that normally refills from kills (charges, Remnants, corpses, Rage). Each build must give a floor DPS with zero kills, a kill-free refill source, a numbered stun layer, and a socket layout drawn exactly as the game shows it. Use a different class from round 3, so that support routing (L9 and line 1118) and the hit-assumption checks get tested fresh."
+}

@@ -1,0 +1,596 @@
+# poe2db: Fortifying_Cry
+# source: https://poe2db.tw/us/Fortifying_Cry
+# fetched: 2026-12-09T18:27:27.370Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
+
+- Fortifying Cry SkillGemFortifyingCry
+- Supported By /239
+Fortifying Cry
+Warcry
+Attack, AoE, Melee, Trigger, Physical, Duration, Nova
+Tier: 9
+Level: (9—20)
+Cost: (42—85) Mana
+Cooldown Time: 8.00 s
+Use Time: 0.80 sec
+Requires: Level (31—90), (57—157) Str
+Requires: Armoured Shield
+Perform a Warcry that grants Guard and Triggers Shield Wave when subsequent Shield Attacks deal damage. This Skill's cooldown can be bypassed by expending an Endurance Charge.
+Fortifying Cry
+Warcry radius is 4 metres
+Guard duration is 4 seconds
+Can Trigger Shield Wave once per 5 enemy Power in
+range, counting up to 50 Power
+Grants (30—92) Guard for every 5 enemy Power in
+range, counting up to 20 Power
+base skill effect duration [8000]
+can perform skill while moving [1]
+cannot cancel skill before contact point [1]
+display statset no hit damage [1]
+movement speed +% final while performing action [-70]
+movement speed acceleration +% per second while performing action [160]
+movement speed while performing action locked duration % [50]
+warcry count power from enemies [1]
+warcry minimum benefit if monster power present [1]
+Additional Effects From Quality:
+(0—20)% more Guard gained
+Shield Wave
+Cost: 0 Mana
+Use Time: Instant
+Critical Hit Chance: 5.00%
+Attack Damage: (97—204)% of base
+(29—85) to (43—128) Base Off Hand Physical Damage
+5 to 7 Added Physical Damage per 15 Armour on Shield
+This Attack is Triggered by Fortifying Cry and counts as Empowered by it
+Shockwave radius is 2 metres
+Modifiers to Damage with Warcries affect this Skill
+attack is melee override [1]
+base skill show average damage instead of dps [1]
+display statset hide usage stats [1]
+is area damage [1]
+replace off hand unarmed attack stats with shield type [1]
+triggerable in any set [1]
+Additional Effects From Quality:
+Shockwave radius is (0—0.4) metres
+base secondary skill effect duration [0,40]
+Skills can be managed in the Skills Panel.
+- Inherently Triggered Skills and Supports which had 0 Mana Cost now have no Cost. Previously this caused sources of added costs (Mana, Life cost, Rage) to apply to these Triggered Skills. The following Skills and Supports are affected by this change: Accelerated Growth, Armour Explosion, Battershout, Blood Explosion, Bone Shrapnel Explosion, Brambleslam, Burning Inscription, Bursting Fen Toads, Caltrops, Catalysing Discharge, Charged Mark Support, Corrupted Cry, Coursing Current, Crash Lightning, Crater, Creeping Chill, Dark Consequences, Deadly Resolve, Decompose, Electromagnetism, Elemental Discharge, Elemental Surge, Embrace The Fall, Empowered Sparks, Fan the Flames, Fiery Death, Fiery Reclamation, Flame Pillar, Fortifying Cry, Fragment Self, Gale Force, Grim Resurrection, Grisly Pyre, Haemocrystals, Hailstorm, Ice Fragments, Iron Ward, Living Lightning, Mana Flare, Meteor, Molten Shower, Plague Bearer, Plague Burst, Poison Spores, Profane Decay, Quill Burst, Righteous Descent, Shattering Spite, Skittering Stone, Soaring Midnight, Starborn Onslaught, Starfall, Static Shocks, Summon Wolf, Tawhoa's Vengeance, Twisted Pact, Valako's Charge, Volcanic Eruption, and Volcanic Steps.
+- Fixed a bug where Magma Barrier and Fortifying Cry were not considered Shield Skills.
+- Fixed a visual bug where effects from Infernal Cry and Fortifying Cry could persist after using up their Empowerments.
+Show hidden stats Open Video
+## Recommended Support Gems /5
+Tier | Gems
+1 | Magnified Area I, Brutality I, Prolonged Duration I
+2 | Brutality II, Raging Cry, Armour Break I
+3 | Magnified Area II, Prolonged Duration II, Cooldown Recovery I
+4 | Heavy Swing, Rage II, Armour Break III
+5 | Brutality III, Physical Mastery, Heft
+## From /1
+Uncut Skill Gem (Level 9)
+## Level Effect /32
+Level | Requires Level | Str | Mana | FortifyingCryShockwavePlayer | Grants 2 Guard for every 5 enemy Power in
+range, counting up to 20 Power | 3 to 5 Base Off Hand Physical Damage
+9 | 31 | 57 | 42 | 97% | 30, 20 | 29, 43
+10 | 36 | 65 | 46 | 103% | 35, 20 | 33, 50
+11 | 41 | 74 | 49 | 109% | 40, 20 | 37, 56
+12 | 46 | 82 | 52 | 117% | 45, 20 | 42, 63
+13 | 52 | 92 | 56 | 125% | 50, 20 | 47, 70
+14 | 58 | 103 | 60 | 133% | 55, 20 | 52, 78
+15 | 64 | 113 | 64 | 142% | 61, 20 | 57, 85
+16 | 66 | 116 | 68 | 153% | 67, 20 | 62, 93
+17 | 72 | 126 | 72 | 164% | 73, 20 | 68, 101
+18 | 78 | 137 | 76 | 176% | 79, 20 | 73, 110
+19 | 84 | 147 | 80 | 189% | 85, 20 | 79, 119
+20 | 90 | 157 | 85 | 204% | 92, 20 | 85, 128
+21 | | | 90 | 220% | 99, 20 | 92, 137
+22 | | | 94 | 237% | 106, 20 | 98, 147
+23 | | | 99 | 255% | 113, 20 | 105, 157
+24 | | | 104 | 275% | 121, 20 | 112, 167
+25 | | | 110 | 296% | 129, 20 | 119, 178
+26 | | | 115 | 319% | 137, 20 | 126, 189
+27 | | | 120 | 344% | 145, 20 | 133, 200
+28 | | | 126 | 370% | 153, 20 | 141, 211
+29 | | | 132 | 399% | 162, 20 | 149, 223
+30 | | | 138 | 430% | 170, 20 | 157, 235
+31 | | | 144 | 463% | 179, 20 | 165, 247
+32 | | | 151 | 499% | 189, 20 | 173, 260
+33 | | | 157 | 537% | 198, 20 | 182, 273
+34 | | | 164 | 579% | 208, 20 | 191, 286
+35 | | | 171 | 624% | 218, 20 | 200, 299
+36 | | | 178 | 672% | 228, 20 | 209, 313
+37 | | | 185 | 724% | 238, 20 | 218, 327
+38 | | | 193 | 780% | 248, 20 | 228, 342
+39 | | | 201 | 840% | 259, 20 | 237, 356
+40 | | | 208 | 905% | 270, 20 | 247, 371
+Acronym
+Trigger, Warcry, Guard, Armour, Shock, Modifiers, Empower
+Id
+FortifyingCry
+BaseType
+Fortifying Cry
+Class
+Skill Gems
+TargetTypes
+Any
+Type
+Warcry, Area, Duration, Damage, ConsumesCharges, Cooldown, Physical, EmpowersOtherSkill, UsableWhileMoving, SkillConsumesEnduranceChargesOnUse, Nova
+ItemType
+Metadata/Items/Gem/SkillGemFortifyingCry
+ActiveSkillsCode
+fortifying_cry
+## Version history /5
+Version | Changes
+1.0.0 | - Inherently Triggered Skills and Supports which had 0 Mana Cost now have no Cost. Previously this caused sources of added costs (Mana, Life cost, Rage) to apply to these Triggered Skills. The following Skills and Supports are affected by this change: Accelerated Growth, Armour Explosion, Battershout, Blood Explosion, Bone Shrapnel Explosion, Brambleslam, Burning Inscription, Bursting Fen Toads, Caltrops, Catalysing Discharge, Charged Mark Support, Corrupted Cry, Coursing Current, Crash Lightning, Crater, Creeping Chill, Dark Consequences, Deadly Resolve, Decompose, Electromagnetism, Elemental Discharge, Elemental Surge, Embrace The Fall, Empowered Sparks, Fan the Flames, Fiery Death, Fiery Reclamation, Flame Pillar, Fortifying Cry, Fragment Self, Gale Force, Grim Resurrection, Grisly Pyre, Haemocrystals, Hailstorm, Ice Fragments, Iron Ward, Living Lightning, Mana Flare, Meteor, Molten Shower, Plague Bearer, Plague Burst, Poison Spores, Profane Decay, Quill Burst, Righteous Descent, Shattering Spite, Skittering Stone, Soaring Midnight, Starborn Onslaught, Starfall, Static Shocks, Summon Wolf, Tawhoa's Vengeance, Twisted Pact, Valako's Charge, Volcanic Eruption, and Volcanic Steps.
+- Fixed a bug where Magma Barrier and Fortifying Cry were not considered Shield Skills.
+- Fixed a visual bug where effects from Infernal Cry and Fortifying Cry could persist after using up their Empowerments.
+0.5.0 | * Fortifying Cry: Now only consumes one stack when you detonate a shield wall to create a shockwave around each shield wall segment. Fortifying Cry Shockwaves from a single Shield Wall cannot hit the same enemy multiple times. Shield Wave now deals 5 to 7 Added Physical Damage per 15 Armour on Shield (previously 6 to 8).
+0.4.0 | - Fixed a bug where Battershout Support wasn't working with Fortifying Cry nor Ancestral Cry.
+0.3.0b | * Fixed a bug where Resonating Shield, Shield Wall, and Fortifying Cry's shockwaves did not scale with area damage modifiers.
+0.3.0 | - Added a new Strength Skill Gem — Fortifying Cry: Perform a Warcry that grants Guard and causes subsequent Shield Attacks to release an Empowered shockwave when dealing damage. This Skill's cooldown can be bypassed by expending an Endurance Charge.
+## Supported By /239
+Fire AttunementSupports any skill that deals damage, causing them to Gain Fire Damage but deal less Cold and Lightning Damage.
+Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+KnockbackSupports any skill that Hits enemies, causing it to Knock Back enemies.
+Life Leech ISupports Attacks, causing their Physical damage to Leech Life.
+Fortifying Cry
+Shield Wave
+Life Leech IISupports Attacks, causing their Physical damage to Leech Life.
+Fortifying Cry
+Shield Wave
+Life Leech IIISupports Attacks, causing their Physical damage to Leech Life and preventing Leech gained this way from being removed at full Life.
+Fortifying Cry
+Shield Wave
+Heavy SwingSupports Melee Attacks, boosting their Physical damage at the cost of Attack Speed.
+Fortifying Cry
+Shield Wave
+BloodlustSupports Melee Attacks, causing them to deal more damage against Bleeding enemies, but preventing them from inflicting Bleeding.
+Fortifying Cry
+Shield Wave
+Fire Penetration ISupports any skill that Hits enemies, making those Hits Penetrate enemy Fire resistance.
+Fire Penetration IISupports any skill that Hits enemies, making those Hits ignore enemy Fire resistance.
+Bleed ISupports any skill that Hits enemies, giving it a chance to inflict Bleeding.
+Bleed IISupports any skill that Hits enemies, giving it a chance to inflict Bleeding.
+Bleed IIISupports any skill that Hits enemies, causing it to inflict Bleeding.
+Bleed IVSupports any skill that Hits enemies, causing it to deal more Melee Physical Damage to Bleeding Enemies, but be unable to inflict Bleeding itself. Supported Skills also inflict Incision on Hit.
+ImmolateSupports Attacks, granting them extra Fire damage against Ignited enemies but making them unable to Ignite enemies themselves.
+Fortifying Cry
+Shield Wave
+Brutality ISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types.
+Brutality IISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types.
+Brutality IIISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types, as well as giving Hits from that skill a chance to ignore Physical Damage reduction.
+Rage ISupports Melee Attacks, causing them to grant Rage on Hit.
+Fortifying Cry
+Shield Wave
+Rage IISupports Melee Attacks, causing them to grant Rage on Hit.
+Fortifying Cry
+Shield Wave
+Rage IIISupports Melee Attacks, causing them to grant Rage on Hit. Supported Skills have signficantly higher Attack speed while you or supported minion are not at maximum Rage.
+Fortifying Cry
+Shield Wave
+LifetapSupports any Skill, turning its Mana cost into a Life cost. Does not support Skills which reserve Spirit.
+Atalui's BloodlettingSupports any Skill, turning a portion of its Mana cost into a Life cost. Does not support Skills which reserve Spirit. Supported Skills Gain a portion of their Life cost as extra Physical Damage.
+Execute ISupports any skill that Hits enemies, causing it to deal more damage against enemies on Low Life.
+Execute IISupports any skill that Hits enemies, causing it to deal more damage against enemies on Low Life.
+Execute IIISupports any skill that Hits enemies, causing it to deal more damage against enemies on Low Life, as well as dealing more damage while you are on Low Life.
+Compressed Duration ISupports any skill that has a duration making that duration shorter.
+Fortifying Cry
+Shield Wave
+Compressed Duration IISupports any skill that has a duration making that duration shorter.
+Fortifying Cry
+Shield Wave
+Prolonged Duration ISupports any skill that has a duration, making that duration longer.
+Fortifying Cry
+Shield Wave
+Prolonged Duration IISupports any skill that has a duration, making that duration longer.
+Fortifying Cry
+Shield Wave
+Ignite ISupports any skill that Hits enemies, making it more likely to Ignite.
+Ignite IISupports any skill that Hits enemies, making it more likely to Ignite.
+Ignite IIISupports any skill that Hits enemies, making it more likely to Ignite and causing inflicted Ignites to deal their damage more quickly.
+Searing Flame ISupports any skill that Hits enemies, causing inflicted Ignites to deal more damage but its Hits to deal less damage.
+Searing Flame IISupports any skill that Hits enemies, causing inflicted Ignites to deal more damage but its Hits to deal less damage.
+Eternal Flame ISupports any skill that Hits enemies, causing its Ignites to be inflicted less often but last longer.
+Eternal Flame IISupports any skill that Hits enemies, causing its Ignites to last longer.
+Eternal Flame IIISupports any skill that Hits enemies, causing it to refresh Ignites on Critical Hit.
+Exploit WeaknessSupports any skill that Hits enemies, causing them to deal more Damage against enemies with Broken Armour but preventing them from Breaking Armour themselves. Cannot support skills that Consume Broken Armour.
+Enraged Warcry ISupports Warcries, causing them to spend Rage to bypass their usual Cooldown.
+Fortifying Cry
+Shield Wave
+Enraged Warcry IISupports Warcries, causing them to spend Rage to bypass their usual Cooldown.
+Fortifying Cry
+Shield Wave
+Stun ISupports any skill that Hits Enemies, causing it to build up Stun more quickly.
+Stun IISupports any skill that Hits Enemies, causing it to build up Stun more quickly.
+Stun IIISupports any skill that Hits Enemies, causing it to build up Stun significantly more quickly, at the cost of Damage.
+Raging CrySupports Warcry skills, causing them to grant you Rage on use depending on counted monster Power.
+Fortifying Cry
+Shield Wave
+Rageforged ISupports any damaging skill that you use or Trigger yourself, causing it to spend Rage to deal more damage. If you don't have enough Rage to spend, the damage bonus will not apply.
+Rageforged IISupports any damaging skill that you use or Trigger yourself, causing it to spend Rage to deal more damage, with a chance to skip spending Rage while still benefitting as though it had. If you don't have enough Rage to spend, the damage bonus will not apply.
+Armour ExplosionSupports Attacks and Warcries, causing them to trigger a Fiery explosion when they Fully Break an enemy's Armour.
+Fire ExposureSupports any skill that Hits enemies, causing it to inflict Exposure when Igniting.
+Deep Cuts ISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Bleeding.
+Deep Cuts IISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Bleeding.
+Corrupting Cry ISupports Warcries, Triggering Corrupted Cry to inflict Corrupted Blood on enemies in their area of effect.
+Fortifying Cry
+Shield Wave
+Corrupting Cry IISupports Warcries, Triggering Corrupted Cry to inflict Corrupted Blood on enemies in their area of effect.
+Fortifying Cry
+Shield Wave
+Paquate's PactSupports Warcries, Triggering Twisted Pact to inflict Corrupted Blood on enemies in their area of effect., at the cost of your Life.
+Fortifying Cry
+Shield Wave
+RuptureSupports skills that Hit Enemies. Supported skills Aggravate Bleeding on Hitting Heavily Stunned Enemies.
+Armour Break ISupports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt.
+Armour Break IISupports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt. On Fully Breaking Armour with Supported Skills, you have a chance to gain an Endurance Charge.
+Armour Break IIISupports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt. On Fully Breaking Armour with Supported Skills, you have a chance to gain an Endurance Charge.
+Elemental Armament ISupports Attacks, causing them to deal more Elemental damage.
+Fortifying Cry
+Shield Wave
+Elemental Armament IISupports Attacks, causing them to deal more Elemental damage.
+Fortifying Cry
+Shield Wave
+Elemental Armament IIISupports Attacks, causing them to deal more Damage for each Elemental Ailment on Enemies they Hit. Supported Skills cannot themselves inflict Elemental Ailments.
+Fortifying Cry
+Shield Wave
+HeftSupports Skills which deal Damage, increasing the maximum Physical Damage of their Hits.
+BattershoutSupports Warcry Skills. Supported Skills Consume Fully Broken Armour to trigger Physical Damage explosions on Enemies within their range but cannot themselves Break Armour.
+Fortifying Cry
+Shield Wave
+Rusted SpikesSupports Skills which deal Damage with Hits. When Supported Skills Pin an Enemy, they also Aggravate Bleeding on that Enemy.
+Concoct ISupports Skills you use yourself which Damage enemies with Hits. Supported Skills consume a percentage of your maximum Life Flask charges, inflicting more powerful Bleeding based on Life Flask charges consumed.
+Fortifying Cry
+Shield Wave
+Concoct IISupports Skills you use yourself which Damage enemies with Hits. Supported Skills consume a percentage of your maximum Life Flask charges, inflicting more powerful Bleeding based on Life Flask charges consumed.
+Fortifying Cry
+Shield Wave
+ClashSupports Melee Attack Skills. Supported Skills deal more Damage while you have a lower percentage of your Life remaining than the target struck, but less Damage when the reverse is true.
+Fortifying Cry
+Shield Wave
+SparSupports Melee Attack Skills. Supported Skills are more capable of Stunning Enemies the closer you are to being Heavily Stunned.
+Fortifying Cry
+Shield Wave
+DauntlessSupports Skills you use yourself which can cause Damaging Hits. Supported Skills cannot be used unless you have been stationary for a certain duration, but deal increasingly more damage the longer you are stationary. Cannot support Skills which have a cooldown or another usage Condition.
+Fortifying Cry
+Shield Wave
+Quill BurstSupports Melee Attack Skills. Supported Skills trigger Quill Burst, which deals your Thorns Damage in an Area around the target struck. Quill Burst can only be triggered on Hit after you've
+Retaliated with Thorns Damage.
+Fortifying Cry
+Shield Wave
+RipSupports Melee Attack Skills you use or Trigger yourself. Killing Blows with Supported Skills on Bleeding enemies create a Blood Remnant. Blood Remnants increase your Life regeneration rate for a short while after being collected.
+Fortifying Cry
+Shield Wave
+TearSupports Melee Attacks you use or Trigger yourself. On-Kill effects caused by Killing Blows with Supported Skills on Bleeding enemies have a chance to occur twice.
+Fortifying Cry
+Shield Wave
+Brink ISupports Melee Attack Skills. Supported Skills build up Heavy Stun more quickly, but cannot themselves Heavy Stun.
+Fortifying Cry
+Shield Wave
+Brink IISupports Melee Attack Skills. Supported Skills build up Stun more quickly, but cannot themselves Stun.
+Fortifying Cry
+Shield Wave
+TirelessSupports Warcry Skills. Attacks Empowered by Supported Skills have a chance not to lower the Empowerment count of Supported Skills when they are used.
+Fortifying Cry
+Shield Wave
+IncisionSupports Attack Skills. Supported Skills inflict Incision on Hit, which causes Enemies to be increasingly more likely to be inflicted with Bleeding. All Incision is removed from a target on inflicting it with Bleeding.
+Fortifying Cry
+Shield Wave
+Stoicism ISupports Attack Skills you use yourself. Supported Skills steadily gain more Damage, up to a cap. This Damage bonus is reset if you Dodge Roll or use a Travel Skill.
+Fortifying Cry
+Shield Wave
+Stoicism IISupports Attack Skills you use yourself. Supported Skills steadily gain more Damage, up to a cap. This Damage bonus is reset if you Dodge Roll or use a Travel Skill.
+Fortifying Cry
+Shield Wave
+Enduring Impact ISupports any skill that Hits enemies, giving it a chance to gain an Endurance Charge when causing a Heavy Stun.
+Enduring Impact IISupports any skill that Hits enemies, giving it a chance to gain an Endurance Charge when causing a Heavy Stun.
+Xoph's PyreSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Contribute to Ignites.
+Uul-Netol's EmbraceSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Break Armour.
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+Exposing CrySupports Warcries. Supported Skills apply Exposure on Hitting enemies.
+Fortifying Cry
+Shield Wave
+Zerphi's InfamySupports Attacks and Warcries you use yourself. Supported Skills gain a Glory requirement, and build Glory when you spend Life on Skills. Supported Skills deal more damage and have significantly
+increased area of effect.
+Fortifying Cry
+Shield Wave
+Echoing CrySupports Warcries. Supported Skills Echo twice, and their area grows larger each time, but are less effective and require you to have travelled a certain distance before use.
+Fortifying Cry
+Shield Wave
+Vruun's InevitabilitySupports Melee Attack Skills. Supported Skills gain Combo when you successfully Strike Enemies with other Melee Attacks. Supported Skills expend their Combo when used, gaining more area of effect the higher Combo they had. Cannot support skills which already gain Combo. Cannot modify the Skills of Minions.
+Fortifying Cry
+Shield Wave
+Heightened Accuracy ISupports Attacks, causing them to gain Accuracy.
+Fortifying Cry
+Shield Wave
+Heightened Accuracy IISupports Attacks, causing them to gain Accuracy, and never miss against Enemies on full Life.
+Fortifying Cry
+Shield Wave
+Lightning AttunementSupports any skill that deals damage, causing them to Gain Lightning Damage but deal less Cold and Fire Damage.
+Blind ISupports any skill that Hits enemies, causing them to Blind on Hit.
+Blind IISupports any skill that Hits enemies, causing them to Blind on Hit with increased effect.
+Lightning PenetrationSupports any skill that Hits enemies, making those Hits Penetrate enemy Lightning resistance.
+ShockSupports any skill that Hits enemies, making it more likely to Shock.
+Poison ISupports any skill that Hits enemies, giving it a chance to Poison enemies.
+Poison IISupports any skill that Hits enemies, giving it a chance to Poison enemies.
+Poison IIISupports any skill that Hits enemies, giving it a chance to Poison enemies and causing it to inflict more powerful Poisons against Bleeding Enemies.
+MaimSupports Attacks, causing them to Maim enemies.
+Fortifying Cry
+Shield Wave
+Lasting ShockSupports any skill that Hits enemies or inflicts Shock, causing its Shocks to be inflicted less often but last longer.
+MomentumSupports any damaging skill that you use yourself, causing it to deal more damage if you move a sufficient distance while using the skill. Teleportation does not count towards the distance travelled.
+Fortifying Cry
+Shield Wave
+Close Combat ISupports Attacks, causing them to deal more damage to enemies based on how close they are to you.
+Fortifying Cry
+Shield Wave
+Close Combat IISupports Attacks, causing them to deal more damage to enemies based on how close they are to you.
+Fortifying Cry
+Shield Wave
+Second Wind ISupports Skills which have a cooldown, giving them extra uses of that cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+Fortifying Cry
+Shield Wave
+Second Wind IISupports Skills which have a cooldown, giving them extra uses of that cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+Fortifying Cry
+Shield Wave
+Second Wind IIISupports Skills which have a cooldown, giving them extra uses of that cooldown and causing them to recover your Life when a Skill is used and goes on cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+Fortifying Cry
+Shield Wave
+OverchargeSupports any skill that Hits enemies, making its Shocks more effective but reflecting them back to you as well.
+Neural OverloadSupports any skill that Hits enemies. Nearby enemies are marked when they are Primed for Electrocution, and hitting a marked enemy with a supported skill will Electrocute them.
+CorrosionSupports any skill that Hits enemies, causing Poison it applies to also Break enemy Armour. Cannot support skills that Consume Fully Broken Armour.
+Bursting PlagueSupports skills that can Poison enemies, causing Poisoned enemies to gain Plague over time and explode in a Plague Burst on death. Cannot support the skills of Minions.
+ElectrocuteSupports any Skill which can deal Damage. Lightning Damage from Supported Skills can inflict Electrocute, but Supported Skills cannot inflict Shock.
+Eonyr's ThunderSupports any Skill which can deal damage. Lightning damage from Supported Skills can inflict Electrocute, but Supported Skills cannot inflict Shock. Enemies slain while Electrocuted by Supported Skills explode, dealing a percentage of their maximum Life as Lightning damage.
+LockdownSupports any skill that Hits enemies, causing any Pin buildup it inflicts to be stronger the closer the enemy is to you.
+MobilitySupports skills that can be used while moving, allowing you to move faster while using them.
+Fortifying Cry
+Shield Wave
+Pin ISupports any skill that Hits enemies, allowing its Physical damage to Pin enemies but making it unable to Stun.
+Pin IISupports any skill that Hits enemies, allowing its Physical damage to Pin enemies but making it unable to Stun, as well as granting Critial Hit Chance against Immobilised enemies.
+Pin IIISupports any skill that Hits enemies, allowing its Physical damage to Pin enemies but making it unable to Stun. Pin buildup caused by Supported Skill is lessened, but Pin duration is significantly longer.
+Bounty ISupports any Skill that Hits Enemies, causing Enemies it kills to grant more Flask and Charm charges.
+Bounty IISupports any Skill that Hits Enemies, causing Enemies it kills to grant more Flask and Charm charges.
+Mana BountySupports any skill that Hits enemies, causing enemies it kills to grant more Mana Flask charges.
+Life BountySupports any skill that Hits enemies, causing enemies it kills to grant more Life Flask charges.
+Life DrainSupports any skill that Hits enemies, causing you to recover Life when it Culls an enemy.
+Soul DrainSupports any skill that Hits enemies, causing you to recover Mana when it Culls an enemy.
+InnervateSupports damaging skills you use yourself. Killing a Shocked enemy with supported skills imbues your damage with Lightning damage for a short time.
+Fortifying Cry
+Shield Wave
+Escalating PoisonSupports any skill that Hits enemies, allowing it to inflict an extra Poison on enemies but shortening the duration of those Poisons.
+Murderous IntentSupports skills that can Empower skills other than themselves, causing skills they Empower to Cull enemies.
+Fortifying Cry
+Shield Wave
+Lightning ExposureSupports any skill that Hits enemies, causing it to inflict Exposure when inflicting Shock.
+Deadly Poison ISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Poison.
+Deadly Poison IISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Poison.
+Swift Affliction ISupports any skill that deals damage, causing it to deal more non-Ailment damage over time but have a shorter duration.
+Swift Affliction IISupports any skill that deals damage, causing it to deal more non-Ailment damage over time but have a shorter duration.
+Swift Affliction IIISupports any skill that deals damage, causing effects with a duration of one second or less to deal more non-Ailment damage over time.
+Slow PotencySupports any skill, causing inflicted Slows to be more powerful.
+Culling Strike ISupports Attack Skills, causing them to Cull Rare and Unique Enemies on Hit.
+Fortifying Cry
+Shield Wave
+Culling Strike IISupports Attack Skills, causing them to Cull Rare and Unique Enemies on Hit, and increasing the threshold at which they will Cull Enemies.
+Fortifying Cry
+Shield Wave
+Longshot ISupports Attacks, causing them to deal more damage from farther away.
+Fortifying Cry
+Shield Wave
+Longshot IISupports Attacks, causing them to deal more damage from farther away.
+Fortifying Cry
+Shield Wave
+Cooldown Recovery ISupports skills with Cooldowns, increasing the rate at which those Cooldowns Recover. Cannot modify the skills of minions.
+Fortifying Cry
+Shield Wave
+Cooldown Recovery IISupports skills with Cooldowns, increasing the rate at which those Cooldowns Recover. Cannot modify the skills of minions.
+Fortifying Cry
+Shield Wave
+Culmination ISupports Melee Attack Skills. Supported Skills gain Combo when you successfully Strike Enemies with other Melee Attacks. Supported Skills reset their Combo on use, dealing more Damage the higher Combo you had on use. Cannot support skills which already gain Combo. Cannot modify the Skills of Minions.
+Fortifying Cry
+Shield Wave
+Culmination IISupports Melee Attack Skills. Supported Skills gain Combo when you successfully Strike Enemies with other Melee Attacks. Supported Skills reset their Combo on use, dealing more Damage the higher Combo you had on use. Cannot support skills which already gain Combo. Cannot modify the Skills of Minions.
+Fortifying Cry
+Shield Wave
+FerocitySupports Skills that you use yourself. Supported Skills will consume a Frenzy Charge on use if possible, and will gain significant Skill Speed if they do, but cannot generate Frenzy Charges. Cannot Support Skills which consume Frenzy Charges.
+Fortifying Cry
+Shield Wave
+MaladySupports Skills which can cause Damaging Hits, causing base chance to inflict Bleeding with Supported Skills to instead apply to base chance to Poison, and causing base chance to Poison to instead apply to Bleeding.
+Pursuit ISupports Melee Attacks. Supported Skills deal more Melee damage if you have struck with a Projectile Attack Hit in the last eight seconds, but cannot themselves deal Projectile Damage.
+Fortifying Cry
+Shield Wave
+Pursuit IISupports Melee Attacks. Supported Skills deal more Melee damage if you have struck with a Projectile Attack Hit in the last eight seconds, but cannot themselves deal Projectile Damage.
+Fortifying Cry
+Shield Wave
+Pursuit IIISupports Melee Attacks. Supported Skills deal more Melee damage if you have struck with a Projectile Attack Hit in the last two seconds, but cannot themselves deal Projectile Damage.
+Fortifying Cry
+Shield Wave
+OverreachSupports Attack Skills which deal Damage in an Area. Supported Skills have significantly increased Area of Effect, but are less Accurate against nearby targets.
+Fortifying Cry
+Shield Wave
+CommiserateSupports Skills you use or Trigger yourself, which can cause Damaging Hits. Supported Skills inflict more powerful Ailments if you are afflicted with those Ailments when you inflict them, while also removing from you any Ailment that they inflict.
+BlindsideSupports Skills which can cause Damaging Hits. Supported Skills are more likely to Critically Hit Blinded Enemies, and deal more Damage with Critical Hits against Blinded Enemies, but cannot themselves inflict Blind.
+Punch ThroughSupports Melee Attack Skills. Supported Skills apply Easy Target when Knocking Back Enemies, causing the next Projectile Attack Hit they take to deal increased Damage.
+Fortifying Cry
+Shield Wave
+Frenzied RiposteSupports Attacks you use or Trigger yourself, causing them to Consume the Parried Debuff on Hit to grant you a Frenzy Charge. Cannot support Skills which already Consume the Parried Debuff.
+Fortifying Cry
+Shield Wave
+Heightened ChargesSupports any Skill that Consumes Charges, granting a chance for benefits of that Consumption to be doubled.
+Fortifying Cry
+Shield Wave
+ImpaleSupports Attacks, causing them to Impale on Hit but making them unable to Extract Impale themselves.
+Fortifying Cry
+Shield Wave
+DeliberationSupports skills that can be used while moving, causing you to move slower while using them, but granting more damage in exchange.
+Fortifying Cry
+Shield Wave
+AdmixtureSupports Skills which can cause Damaging Hits. Bleeding inflicted by those Hits is more effective against Poisoned Enemies, and Poison inflicted by Supported Skills is more effective against Bleeding Enemies.
+InhibitorSupports any Skill you use or Trigger yourself. Supported Skills cannot consume Charges or Infusion by any means. Cannot Support Skills which require Charges or Infusion to be used.
+Frozen SpiteSupports Skills that Hit enemies, causing them to create Ice Fragments on killing Frozen Enemies. Cannot Support Totem Skills and does not modify Skills used by Minions.
+Fortifying Cry
+Shield Wave
+Tul's StillnessSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Contribute to Freeze Buildup.
+Rakiata's FlowSupports Skills that can cause Damaging Hits, causing those Hits to treat Enemy Elemental Resistances as inverted.
+Atziri's ImpatienceSupports Skills you use yourself that have Cooldowns, dramatically increasing the rate at which those Cooldowns Recover, but causing you to lose Life, Mana, and Energy Shield when they are used. Cannot Support Meta Skills or Persistent Skills, or modify the Skills of Minions.
+Fortifying Cry
+Shield Wave
+Tacati's IreSupports Skills which can cause Damaging Hits. Poison inflicted with Supported Skills deals Damage faster the higher your Rage.
+Arakaali's LustSupports any Skill that Hits Enemies, causing it to deal increasingly higher damage the more Poisons are on the target.
+Cold AttunementSupports any skill that deals damage, causing them to Gain Cold Damage but deal less Fire and Lightning Damage.
+Magnified Area ISupports any skill with an area of effect, making it larger.
+Magnified Area IISupports any skill with an area of effect, making it larger.
+SupercriticalSupports any skill that Hits enemies, causing it to deal more damage with Critical Hits but have less Critical Hit chance.
+Mana LeechSupports Attacks, causing their Physical damage to Leech Mana.
+Fortifying Cry
+Shield Wave
+Oisín's OathSupports Skills which Hit enemies, causing their Mana Leech to recover based on Elemental damage instead of Physical damage.
+Chaos AttunementSupports any skill that deals damage, causing them to Gain Chaos Damage but deal less Damage of other Types.
+Concentrated AreaSupports any skill with an area of effect, causing that area to be smaller but any area damage it deals to be higher.
+Cold PenetrationSupports any skill that Hits enemies, making those Hits Penetrate enemy Cold resistance.
+Ice Bite ISupports damaging skills and Warcries you use yourself. Freezing an enemy with supported skills infuses your damage with Cold damage for a short time.
+Fortifying Cry
+Shield Wave
+Ice Bite IISupports damaging skills and Warcries you use yourself. Freezing an enemy with supported skills infuses your damage with Cold damage for a short time.
+Fortifying Cry
+Shield Wave
+Bhatair's VengeanceSupports Attacks and Warcries you use yourself. Freezing an enemy with Supported Skills infuses you and your allies with Cold damage for a short time.
+Fortifying Cry
+Shield Wave
+FreezeSupports any skill that Hits enemies, making it more effective at Freezing enemies.
+Elemental FocusSupports any skill that Hits enemies, causing it to deal more Elemental Damage but be unable to inflict Elemental Ailments.
+WildfireSupports any skill that Hits enemies, Spreading Ignites it inflicts to nearby enemies after a delay.
+Withering TouchSupports any skill that Hits enemies, giving it a chance to Wither enemies on Hit.
+Inexorable Critical ISupports any skill you use yourself that Hits enemies, causing it to accumulate Critical Hit chance over time.
+Fortifying Cry
+Shield Wave
+Inexorable Critical IISupports any skill you use yourself that Hits enemies, causing it to accumulate Critical Hit chance over time, but also reduce your Critical Damage Bonus.
+Fortifying Cry
+Shield Wave
+Frost NexusSupports any skill that Hits enemies, causing it to create patches of Chilled Ground around Frozen enemies.
+Shock SiphonSupports any skill that Hits enemies, causing you to recover Energy Shield when it kills a Shocked enemy.
+Shock ConductionSupports any skill that Hits enemies, giving it a chance to also Shock nearby enemies when you Shock an enemy.
+Shock Conduction IISupports any skill that Hits enemies, giving it a chance to also Shock nearby enemies when you Shock an enemy. Always Shocks enemies which are Drenched.
+Deep FreezeSupports any skill that Hits enemies, causing Freeze it inflicts to last longer.
+Pinpoint CriticalSupports any skill that Hits Enemies, causing it to Critically Hit more often but deal less damage with Critical Hits.
+Perpetual ChargeSupports skills that consume Power, Frenzy or Endurance Charges on use, giving them a chance not to remove each Charge while still gaining the benefits of consuming them.
+Fortifying Cry
+Shield Wave
+FrostfireSupports any skill that Hits enemies, causing it to Consume Freeze on Igniting a Frozen enemy to boost the effect of the Ignite. Cannot support skills that Consume Freeze or Ignite.
+StormfireSupports any skill that Hits enemies. Enemies Shocked by Supported Skills take a percentage of damage from Ignite as Lightning damage as well as Fire damage.
+Biting Frost ISupports any skill that Hits enemies, causing them to deal more damage to Frozen enemies but consume their Freeze. Cannot support skills that Consume Freeze.
+Biting Frost IISupports any skill that Hits enemies, causing them to deal more damage to Frozen enemies but consume their Freeze, leaving them Chilled. Cannot support skills that Consume Freeze.
+Fiery DeathSupports any skill that Hits enemies, causing enemies it Ignites to have a chance to explode on death.
+AmbushSupports any skill that Hits enemies, making it more likely to Critically Hit enemies on full life.
+Minion Pact ISupports damaging skills you use yourself, draining the life from one of your Minions on use in order to boost the skill's damage. Only takes effect if you have a Minion with enough life to drain the full amount.
+Fortifying Cry
+Shield Wave
+Minion Pact IISupports damaging skills you use yourself, draining the life from one of your Minions on use in order to boost the skill's damage. Only takes effect if you have a Minion with enough life to drain the full amount.
+Fortifying Cry
+Shield Wave
+Cold ExposureSupports any skill that Hits enemies, causing it to inflict Exposure when it inflicts Freeze.
+Physical MasterySupports Physical skills, granting them an additional level. Does not support skills which do not have levels.
+Potent ExposureSupports Skills which apply Exposure to Enemies, increasing the effect of applied Exposure.
+Rising TempestSupports Skills which deal Damage, raising Elemental Damage dealt for each Skill used Recently of a different Elemental type. Cannot support Minion Skills.
+Astral ProjectionSupports Nova Skills, causing those Skills to take place at the targeted location when used instead of around you.
+Fortifying Cry
+Shield Wave
+Bone Shrapnel
+DerangeSupports Skills which you use yourself which can deal damage. Supported Skills gain an Energy Shield cost equal to your Intelligence, while also dealing more non-Ailment Damage over time based off of your Intelligence. Cannot support Channelling Skills.
+Fortifying Cry
+Shield Wave
+Profanity ISupports Skills you use yourself. Supported Skills consume a Corpse on use, dealing more Chaos Damage if they do.
+Fortifying Cry
+Shield Wave
+Profanity IISupports Skills you use yourself. Supported Skills consume many Corpses on use, dealing more Chaos Damage per Corpse consumed.
+Fortifying Cry
+Shield Wave
+VerglasSupports Skills you use yourself which can Hit Enemies. Supported Skills Gain a percentage of their Damage as Cold Damage when you destroy Ice Crystals.
+Fortifying Cry
+Shield Wave
+EmbitterSupports Skills which can Damage Enemies with Hits, causing all sources of Damage Gained to instead be treated as Damage Gained as extra Cold for Supported Skills.
+AmbrosiaSupports Skills you use yourself which damage enemies with Hits. Supported Skills consume a percentage of your maximum Mana Flask charges, Gaining a percentage of damage as extra Lightning damage per Mana Flask charge consumed.
+Fortifying Cry
+Shield Wave
+Ambrosia IISupports Skills you use yourself which damage enemies with Hits. Supported Skills consume a percentage of your maximum Mana Flask charges, Gaining a percentage of damage as extra Lightning damage per Mana Flask charge consumed.
+Fortifying Cry
+Shield Wave
+VolatilitySupports Skills you use yourself which can cause Damaging Hits. Supported Skills grant Volatility on Critical Hit.
+Fortifying Cry
+Shield Wave
+CatharsisSupports any Skill you use yourself, causing supported Skill to detonate Volatility that is present on you. Supported Skill can only be used while you have a certain amount of Volatility and cannot support Skills which already have another Condition.
+Fortifying Cry
+Shield Wave
+Static ShocksSupports Skills which can Hit enemies. Shocking an enemy with Hits from Supported Skills Triggers Static Shocks, causing that enemy to become a source of Lightning damage sending pulses towards nearby enemies.
+Living LightningSupports Skills which cause Damaging Hits. Living Lightning Minions are created when dealing Lightning damage with Supported Skills - bundles of living electricity that target nearby enemies with Chaining Attacks. Enemies will not directly engage these Minions, and can pass through them. Does not modify skills used by Minions.
+Living Lightning IISupports Skills which cause Damaging Hits. Living Lightning Minions are created when dealing Lightning damage with Supported Skills - bundles of living electricity that target nearby enemies with Chaining Attacks. Enemies will not directly engage these Minions, and can pass through them. Does not modify skills used by Minions.
+ElectromagnetismSupports Skills that Hit enemies. When Supported Skills Shock an enemy that is nearby other Shocked enemies, trigger Electromagnetism, sucking in nearby enemies, Hindering them, and dealing Lightning damage at an interval.
+Esh's RadianceSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Contribute to Shock.
+Varashta's BlessingSupports any Skill that can deal damage, causing it to deal more damage for each different Command Skill you have used in the past few seconds. Cannot modify the Skills of Minions.
+Thrill of the KillSupports Skills you use yourself which Hit enemies. Culling a Shocked enemy with Supported Skills infuses all of your Attacks with Lightning damage for a short time.
+Fortifying Cry
+Shield Wave
+Thrill of the Kill IISupports Skills you use yourself which Hit enemies. Culling a Shocked enemy with Supported Skills infuses all of your Attacks with Lightning damage and grants an increased chance to Shock for a short time.
+Fortifying Cry
+Shield Wave
+Coursing CurrentSupports Skills which Hit enemies. Shocking an enemy with Supported Skills Triggers Coursing Current, which sends Chaining Lightning Projectiles to nearby Drenched enemies.
+Brittle ArmourSupports Skills which can Hit enemies. Hits with Supported Skills which Freeze enemies cause Physical damage against them to Break their Armour while they remain Frozen.
+Practical Magic ISupports Skills which Hit enemies. Heavy Stunning an enemy with Supported Skills increases your Spell damage for a duration.
+Practical Magic IISupports Skills which Hit enemies. Heavy Stunning an enemy with Supported Skills increases your Spell damage for a duration.
+Blazing CriticalSupports Skills you use yourself which Hit enemies. Critical Hits with Supported Skills imbue all of your Attacks with Fire damage for a duration.
+Fortifying Cry
+Shield Wave
+Concussive SpellsSupports Spells which Hit enemies. Supported Skills Daze on Critically Hitting enemies with Physical damage.
+Fortifying Cry
+Shield Wave
+Prototype SeventeenSupports non-Channelling skill you use yourself that Hits enemies, causing it to gain Critical Hit chance based on Rage, but also remove all Rage upon Critically Hitting.
+Fortifying Cry
+Shield Wave
+Uhtred's RiteSupports skills with Cooldowns, causing them to grant Overflowing Chalice when used. Supported skills deal more damage during the effect of your Life Flask and have increased Mana Cost Efficiency during the effect of your Mana Flask.
+Fortifying Cry
+Shield Wave
+Esh's ProwessSupports Lightning Skills that Hit, granting them an additional level and causing them to only roll the minimum or maximum value for Lightning damage. Does not Support Skills which do not have levels.
+Fortifying Cry
+Shield Wave
+Vruun's AftermathSupports Warcries, causing them to destroy Ice Crystals and Ice Fragments. Supported Skills empower additional Attacks if they destroy enough Ice Crystals and Ice Fragments.
+Fortifying Cry
+Shield Wave
+Uhtred's ConstellationSupports non-instant skills which have a cooldown, granting them two additional cooldown uses and more damage per different skill with a cooldown you have used recently.
+Fortifying Cry
+Shield Wave
+Vorana's SiegeSupports skills which Hit targets and have an area of effect, increasing the affected area and causing it to Hit Isolated targets harder.
+Mórrigan's InsightSupports any skill that Hits enemies, causing them to deal more damage and trigger Nature's Exchange when consuming Freeze on enemies. Cannot support skills that Consume Freeze.
+Concussive RunesSupports Attacks, causing a Runic Shockwave to erupt under enemies they Heavy Stun. The Shockwave costs Runic Ward, and will not Trigger if you do not have enough Runic Ward.
+Fortifying Cry
+Shield Wave
+Runic InfusionSupports Attacks you use or Trigger yourself, causing them to cost Runic Ward to use but deal additional Physical damage based on their Runic Ward cost. Cannot Support Channelling Skills, Sustained Skills, or Skills without a cost.
+Fortifying Cry
+Shield Wave
+Runic ExtractionSupports any Skill that deals damage. Enemies you kill with supported Skills have a chance to drop a Verisium Infusion Remnant.
+Scouring FlameSupports any skill that Hits enemies, causing inflicted Ignites to deal more damage but the skill to gain a Runic Ward cost.
+Olroth's ConvictionSupports skills that can Empower a specific number of other skills, causing them to apply to more skill uses.
+Fortifying Cry
+Shield Wave
+Olroth's HubrisSupports Attacks you use or Trigger yourself, causing them to cost Runic Ward to use but deal additional Physical and Cold damage based on their Runic Ward cost, in addition to causing Physical damage to Contribute to Freeze buildup. Cannot Support Channelling Skills, Sustained Skills, or Skills without a cost.
+Fortifying Cry
+Shield Wave
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

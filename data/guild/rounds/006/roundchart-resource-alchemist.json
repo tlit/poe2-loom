@@ -1,0 +1,563 @@
+{
+ "nodes": [
+  {
+   "id": "firestorm",
+   "label": "Firestorm",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Main skill: 133–200 Fire at gem 20, a bolt every 0.2 s for 6 s",
+   "detail": [
+    "1.4 s cast, Limit 1, hits each enemy at most once per 0.15 s",
+    "Each bolt carries 5 Purple stacks of extra Chaos (77.7% of base)",
+    "Supports multiply to ×2.03 on both damage types"
+   ],
+   "supports": [
+    "Concentrated Area",
+    "Controlled Destruction",
+    "Uhtred's Rite",
+    "Ignite II"
+   ]
+  },
+  {
+   "id": "living-bomb",
+   "label": "Living Bomb",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Hand-cast seed pops at 200% Ailment Threshold and leaves a Fire Infusion",
+   "detail": [
+    "481–721 Fire at gem 20; 1 seed per enemy (line 908)",
+    "Adds 0 to the floor until day-one test 1 passes",
+    "Costs 0.6 s and 102 Mana every cycle"
+   ],
+   "supports": [
+    "Elemental Focus"
+   ]
+  },
+  {
+   "id": "fire-infusion",
+   "label": "Fire Infusion",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Next Firestorm deals 100% more, bolts twice as often, radius +1.5 m",
+   "detail": [
+    "Line 903: 100% MORE damage",
+    "The bigger storm thins hits on one boss: worth ×1.93, not ×2",
+    "Floor counts no infused storms: 4.8k, 7.2k or 9.5k decided by test 1"
+   ]
+  },
+  {
+   "id": "waking-dream",
+   "label": "Waking Dream",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Grants Into the Breach; required before Unravelling in 1.0",
+   "detail": [
+    "First ascendancy notable",
+    "Line 759: prerequisite for Unravelling"
+   ]
+  },
+  {
+   "id": "into-the-breach",
+   "label": "Into the Breach",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "A Flame of Chayula every 1.22 s at level 19, 47% more Flame effect",
+   "detail": [
+    "Purple bank source; 1.02 Flames/s with Abundant Remnants I",
+    "Reserves Spirit: cached page tags it HasReservation",
+    "Three supports raise that reservation; not in the Spirit budget"
+   ],
+   "supports": [
+    "Remnant Potency I",
+    "Abundant Remnants I",
+    "Harmonic Remnants I"
+   ]
+  },
+  {
+   "id": "choice-of-power",
+   "label": "Choice of Power",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "All Flames Purple: 7% extra Chaos per stack, 8 s, 10 stacks",
+   "detail": [
+    "15.5% per stack if increases sum (speculative); 13.8% if Potency misses Flames",
+    "50% extra pickup range",
+    "Floor: 5 stacks held = 77.7% extra Chaos"
+   ]
+  },
+  {
+   "id": "hollow-mask",
+   "label": "The Hollow Mask",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Helmet granting Wildwood's Gifts; 15% Phys reduction, +13% Chaos Res",
+   "detail": [
+    "−10% all Elemental Resistances, covered by rings and boots"
+   ]
+  },
+  {
+   "id": "wildwoods-gifts",
+   "label": "Wildwood's Gifts",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "An Ancient Bloom every 1.39 s within 8.5 m",
+   "detail": [
+    "Granted by The Hollow Mask at level 2",
+    "Reserves about 17 Spirit (assumed)"
+   ],
+   "supports": [
+    "Harmonic Remnants II"
+   ]
+  },
+  {
+   "id": "ancient-blooms",
+   "label": "Ancient Blooms",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Each Bloom: 5 charm, 5 life-flask, 5 mana-flask charges",
+   "detail": [
+    "4.4 charges/s per Ruby assumes every charm is filled",
+    "If split across three charms, a Ruby event every ~13 s"
+   ]
+  },
+  {
+   "id": "remnant-notables",
+   "label": "Vigorous / Arcane Remnants",
+   "type": "passive",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "3% Life and 3% Mana per pickup: missing from any 1.0 tree",
+   "detail": [
+    "From the 0.5 PoB2 tree; no 1.0 tree imported",
+    "+187 Life/s and +35 Mana/s rest on these",
+    "Without them Life is −29/s on scheduled presses"
+   ]
+  },
+  {
+   "id": "fireflower",
+   "label": "Fireflower",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Take 100 Fire when you Ignite: the Hit that uses both Rubies",
+   "detail": [
+    "25 after 75% resistance",
+    "+10–15 Spirit, +1–4 Fire skill levels (upside)"
+   ]
+  },
+  {
+   "id": "ruby-charms",
+   "label": "Ruby Charm",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Two Rubies fire on one Fire Hit: 104 Energy, 70 needed",
+   "detail": [
+    "20 of 40 charges per use; +25% Fire Res for 4 s",
+    "34 Energy lost per event, stated",
+    "Charge-limited: the second Ruby adds no curses per minute"
+   ]
+  },
+  {
+   "id": "bijouborne",
+   "label": "Bijouborne",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Belt granting level-11 Cast on Charm Use, +2 charm slots",
+   "detail": [
+    "40–60% increased Charm Charges gained"
+   ]
+  },
+  {
+   "id": "cast-on-charm-use",
+   "label": "Cast on Charm Use",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Casts Flammability on every Ruby event, about 13 a minute",
+   "detail": [
+    "Max Energy 70 for Flammability's 0.7 s cast",
+    "Spirit cost assumed 60; first to drop if Spirit runs short"
+   ],
+   "supports": [
+    "Flammability"
+   ]
+  },
+  {
+   "id": "flammability",
+   "label": "Flammability",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "−23% Fire Resistance on the boss for 7.4 s; hand-cast fallback",
+   "detail": [
+    "Boss Fire Res 30% → 7% (×1.33 on Fire share)",
+    "Triggered cast costs 107 Mana with Efficiency II"
+   ],
+   "supports": [
+    "Efficiency II"
+   ]
+  },
+  {
+   "id": "unravelling",
+   "label": "Unravelling",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Chaos also counts for Flammability and Ignite (line 761)",
+   "detail": [
+    "Flammability ×1.65 from Purple Chaos",
+    "About +120 Ignite DPS, left out of the floor",
+    "Fourth notable; no earlier stage needs it"
+   ]
+  },
+  {
+   "id": "chayulas-gift",
+   "label": "Chayula's Gift",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Chaos Res doubled to 85%; 20% of Physical taken as Chaos",
+   "detail": [
+    "43% Chaos Res from mask, gloves and ring, doubled and capped",
+    "Line 763; never spent by the engine"
+   ]
+  },
+  {
+   "id": "armour-layer",
+   "label": "Armour",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Rare body, gloves and tree Armour, plus the mask's flat 15%",
+   "detail": [
+    "Two Stone Runes: +280 Stun and Ailment Threshold",
+    "Layer the engine never spends; about 4,800 Life pool"
+   ]
+  },
+  {
+   "id": "storm-dps",
+   "label": "Floor 4.8k DPS",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "1,226 per bolt × 4.25 hits/s × 0.923; 7.2k–9.5k with Infusions",
+   "detail": [
+    "Fire 785 + Chaos 441 per bolt",
+    "Gem 23 from staff and Fireflower is upside, not floor"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "waking-dream",
+   "to": "into-the-breach",
+   "kind": "enables",
+   "label": "grants"
+  },
+  {
+   "from": "into-the-breach",
+   "to": "choice-of-power",
+   "kind": "enables",
+   "label": "Flames"
+  },
+  {
+   "from": "choice-of-power",
+   "to": "firestorm",
+   "kind": "scales",
+   "label": "Purple extra Chaos"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "wildwoods-gifts",
+   "kind": "enables",
+   "label": "grants"
+  },
+  {
+   "from": "wildwoods-gifts",
+   "to": "ancient-blooms",
+   "kind": "enables",
+   "label": "spawns"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "ruby-charms",
+   "kind": "sustains",
+   "label": "charm charges"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "firestorm",
+   "kind": "sustains",
+   "label": "flasks feed Uhtred"
+  },
+  {
+   "from": "remnant-notables",
+   "to": "armour-layer",
+   "kind": "sustains",
+   "label": "Life per pickup"
+  },
+  {
+   "from": "firestorm",
+   "to": "fireflower",
+   "kind": "triggers",
+   "label": "Ignites"
+  },
+  {
+   "from": "fireflower",
+   "to": "ruby-charms",
+   "kind": "triggers",
+   "label": "Fire Hit"
+  },
+  {
+   "from": "bijouborne",
+   "to": "cast-on-charm-use",
+   "kind": "enables",
+   "label": "grants level 11"
+  },
+  {
+   "from": "ruby-charms",
+   "to": "cast-on-charm-use",
+   "kind": "triggers",
+   "label": "104 Energy"
+  },
+  {
+   "from": "cast-on-charm-use",
+   "to": "flammability",
+   "kind": "triggers",
+   "label": "casts"
+  },
+  {
+   "from": "flammability",
+   "to": "storm-dps",
+   "kind": "scales",
+   "label": "−23% Fire Res"
+  },
+  {
+   "from": "unravelling",
+   "to": "firestorm",
+   "kind": "scales",
+   "label": "Chaos into Ignite"
+  },
+  {
+   "from": "living-bomb",
+   "to": "fire-infusion",
+   "kind": "triggers",
+   "label": "seed pops"
+  },
+  {
+   "from": "fire-infusion",
+   "to": "firestorm",
+   "kind": "scales",
+   "label": "100% more"
+  },
+  {
+   "from": "firestorm",
+   "to": "living-bomb",
+   "kind": "enables",
+   "label": "fills threshold"
+  },
+  {
+   "from": "firestorm",
+   "to": "storm-dps",
+   "kind": "enables",
+   "label": "bolts"
+  }
+ ],
+ "groups": [
+  {
+   "id": "remnant-exchange",
+   "label": "Remnant Exchange",
+   "note": "",
+   "nodes": [
+    "waking-dream",
+    "into-the-breach",
+    "choice-of-power",
+    "hollow-mask",
+    "wildwoods-gifts",
+    "ancient-blooms",
+    "remnant-notables"
+   ]
+  },
+  {
+   "id": "curse-loop",
+   "label": "Self-Ignite Curse Loop",
+   "note": "",
+   "nodes": [
+    "fireflower",
+    "ruby-charms",
+    "bijouborne",
+    "cast-on-charm-use",
+    "flammability",
+    "unravelling"
+   ]
+  },
+  {
+   "id": "storm-engine",
+   "label": "Storm Engine",
+   "note": "",
+   "nodes": [
+    "firestorm",
+    "living-bomb",
+    "fire-infusion",
+    "storm-dps"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Unspent Defences",
+   "note": "",
+   "nodes": [
+    "chayulas-gift",
+    "armour-layer"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Into the Breach reserves Spirit",
+   "detail": "All four critics fact-checked the claim of no reservation: the cached page tags it HasReservation and notes supports change its Spirit cost. With three supports on it, the Spirit budget is short by an unknown amount.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "into-the-breach",
+    "cast-on-charm-use"
+   ]
+  },
+  {
+   "title": "Life ledger on 0.5 notables",
+   "detail": "Vigorous and Arcane Remnants (+187 Life/s, +35 Mana/s) come from the pre-1.0 tree, raised by all four critics. Without them Life is −29/s on scheduled presses, a second pool the build's own cost drains.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "remnant-notables"
+   ]
+  },
+  {
+   "title": "Infusion adds nothing yet",
+   "detail": "The Crit Engineer and The Attack Savant note Living Bomb costs 0.6 s and 102 Mana a cycle for 0 floor DPS until test 1 passes. The 4.8k floor is low and everything above it hangs on an untested seed pop.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Crit Engineer",
+    "The Attack Savant",
+    "The Off-Meta Alchemist"
+   ],
+   "nodes": [
+    "living-bomb",
+    "fire-infusion",
+    "storm-dps"
+   ]
+  },
+  {
+   "title": "Second Ruby buys no curses",
+   "detail": "The Trigger Architect points out charge-limited charms gain no casts from 104 Energy over a 70 cap, so the pair spends 40 charges and a slot per curse. The 4.4 charges/s rate also assumes every Bloom fills every charm, which the risks list contradicts.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "ruby-charms",
+    "ancient-blooms"
+   ]
+  },
+  {
+   "title": "Pinnacle Ignites asserted",
+   "detail": "The Crit Engineer says Ignites from 166-base bolts on a pinnacle threshold are assumed, yet the curse loop needs them. Worst-case 'every bolt Ignites' for Fireflower's drain is the opposite direction of the same untested claim.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "firestorm",
+    "fireflower"
+   ]
+  },
+  {
+   "title": "Four sockets on economy",
+   "detail": "The Attack Savant and The Crit Engineer say Potency, Abundant and two Harmonic supports buy range and spawns, not damage, and the 15.5% stack sums three increases speculatively. The Attack Savant also flags the Chaos ×2.1 'generic only' label as including 90% Spell damage.",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Off-Meta Alchemist"
+   ],
+   "nodes": [
+    "into-the-breach",
+    "choice-of-power",
+    "wildwoods-gifts"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Blooms buy Uhtred's 20%",
+   "detail": "Every critic named Uhtred's Rite the best support pick: Blooms pay for the flasks, so 20% more damage (line 1323) is free, and 'storm = flasks' is one press rule.",
+   "value": "high",
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "ancient-blooms",
+    "firestorm"
+   ]
+  },
+  {
+   "title": "Infused storm honestly priced",
+   "detail": "The Off-Meta Alchemist, Attack Savant and Crit Engineer praised pricing the Infusion at ×1.93, since the +1.5 m radius thins hits on one boss: real breakpoint geometry.",
+   "value": "medium",
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "fire-infusion",
+    "storm-dps"
+   ]
+  },
+  {
+   "title": "Ledger closes, waste stated",
+   "detail": "Critics liked the complete resource ledger (Mana +44/s, charges, Purple 5.4 stacks) and the 34 lost Energy stated openly; The Attack Savant also praised the Ward-budget case for cutting Explosive Transmutation.",
+   "value": "medium",
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "ruby-charms",
+    "choice-of-power"
+   ]
+  }
+ ]
+}

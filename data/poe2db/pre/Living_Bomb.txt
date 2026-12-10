@@ -1,7 +1,7 @@
 # poe2db: Living_Bomb
 # source: https://poe2db.tw/us/Living_Bomb
-# fetched: 2026-12-06T17:26:03.120Z
-# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+# fetched: 2026-12-09T18:18:36.904Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
 
 - Living Bomb SkillGemLivingBombPlayer
 - Supported By /195
@@ -32,6 +32,8 @@ Inflicts (0—20)% more Flammability Magnitude
 Deals (0—50)% more Fire Damage
 Explodes after enemy is dealt damage equal to (0—200)% of its Ailment Threshold
 Skills can be managed in the Skills Panel.
+- Infusions generated with Living Bomb, Frost Bomb and Orb of Storms are now automatically collected by the caster, no matter how far away they are.
+- Living Bomb:The Limit of 1 Active Seed is now per Enemy (previously global).
 Show hidden stats Open Video
 ## Recommended Support Gems /5
 Tier | Gems
@@ -98,8 +100,10 @@ ItemType
 Metadata/Items/Gem/SkillGemLivingBombPlayer
 ActiveSkillsCode
 living_bomb_player
-## Version history /3
+## Version history /4
 Version | Changes
+1.0.0 | - Infusions generated with Living Bomb, Frost Bomb and Orb of Storms are now automatically collected by the caster, no matter how far away they are.
+- Living Bomb:The Limit of 1 Active Seed is now per Enemy (previously global).
 0.4.0d | * Fixed a bug where the Unique Jewel Prism of Belief could not roll modifiers for Living Bomb.
 0.4.0 | - Living Bomb: Now deals 21 to 31 Fire Damage at Gem level 3 (previously 18 to 28), scaling to 481 to 721 Fire Damage at Gem level 20 (previously 340 to 510).
 0.3.0 | - Living Bomb and Solar Orb have swapped places. Living Bomb is now a tier 3 Elemental Skill Gem, while Solar Orb is an inherent skill to Pyrophyte Staves. Existing items are not affected by this change.
@@ -108,7 +112,6 @@ Version | Changes
 - Living Bomb: No longer explodes at the end of its duration. Instead, it explodes upon dealing sufficient damage to the enemy, or just killing it. It now drops a Fire Infusion Remnant on exploding. It now has a base duration of 15 seconds (previously 2.5). Now has a base Critical Hit Chance of 7% (previously 9%). Explosion now deals 30 to 46 Fire Damage at Gem level 5 (previously 31 to 46), scaling up to 340 to 510 Fire Damage at Gem level 20 (previously 278 to 418). Now has a minimum level of 3.
 - Living Bomb: No longer explodes at the end of its duration. Instead, it explodes upon dealing sufficient damage to the enemy, or just killing it. It now drops a Fire Infusion Remnant on exploding. It now has a base duration of 5 seconds (previously 2.5). Now has a base Critical Hit Chance of 7% (previously 9%). Explosion now deals 30 to 46 Fire Damage at Gem level 5 (previously 31 to 46), scaling up to 340 to 510 Fire Damage at Gem level 20 (previously 278 to 418).
 ## Supported By /195
-- Active Type: Spell, Damage, Area, Trappable, Totemable, Mineable, AreaSpell, Limit, Fire, UsableWhileMoving, Duration, GeneratesInfusion, GeneratesRemnants, Triggerable
 Fire AttunementSupports any skill that deals damage, causing them to Gain Fire Damage but deal less Cold and Lightning Damage.
 Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
 Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
@@ -270,7 +273,7 @@ Harmonic Remnants ISupports Skills which create Remnants, allowing those Remnant
 Harmonic Remnants IISupports Skills which create Remnants, allowing those Remnants to be collected from further away, with a chance to create an additional Remnant.
 Zenith ISupports Spell Skills. Supported Skills deal more damage while you are above 90% of your Maximum Mana. Does not modify Skills used by Minions.
 Zenith IISupports Spell Skills. Supported Skills have increased Mana cost Efficiency and deal more damage while you are above 90% of your maximum Mana. Does not modify Skills used by Minions.
-Bone ShrapnelSupports Skills which Hit Enemies. Supported Skills trigger Bone Shrapnel explosions when killing Pinned Enemies.
+Bone Shrapnel
 DerangeSupports Skills which you use yourself which can deal damage. Supported Skills gain an Energy Shield cost equal to your Intelligence, while also dealing more non-Ailment Damage over time based off of your Intelligence. Cannot support Channelling Skills.
 Profanity ISupports Skills you use yourself. Supported Skills consume a Corpse on use, dealing more Chaos Damage if they do.
 Profanity IISupports Skills you use yourself. Supported Skills consume many Corpses on use, dealing more Chaos Damage per Corpse consumed.

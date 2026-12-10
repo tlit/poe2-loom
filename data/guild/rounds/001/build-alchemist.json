@@ -1,0 +1,223 @@
+{
+ "id": "001-alchemist",
+ "round": 1,
+ "persona": "alchemist",
+ "personaName": "The Off-Meta Alchemist",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "The Puppet Thaw: Inverted-Resistance Frost Orchestra",
+  "pitch": "In 1.0, Idle Hands gloves summon Puppets of you that cast your spells, and you gain a stack of Skill Speed for each different spell they cast. The Pandemonius makes Frozen enemies' Elemental Resistances count as inverted, so this build does the opposite of normal: it wants enemies with high resistance, removes every penetration and Exposure effect, and runs the 'monsters have +% Elemental Resistances' map mods most players reroll.",
+  "class": "Sorceress",
+  "ascendancy": "Stormweaver. Planned order (from memory of the pre-1.0 tree; the 1.0 ascendancy tree is not imported, so this is speculative): Shaper of Winter, then Heavy Snows, then Force of Will, then Strike Twice. Pick whatever most raises Freeze Buildup or Chill, and whatever keeps you on Full Mana.",
+  "engine": "Step 1: on weapon set 1 you socket four different no-cooldown cold spells: Frostbolt, Ice Nova, Freezing Shards and Snap. Snap had its Cooldown removed in 1.0, which is the hidden key. Step 2: the Idle Hands Skill keeps creating Puppets that cast one of those set 1 spells. Each different spell they cast adds a stacking Skill Speed buff, so four spells give four stacks, plus 12% increased Skill Speed on Full Mana from the gloves. Step 3: you, the Puppets and Arctic Armour build Freeze. In 1.0 Arctic Armour has 200% more Freeze Buildup and 300% more Chill magnitude. Step 4: The Pandemonius (Heart of Ice Skill) chills everything in your Presence. Against Frozen enemies, Hits treat Monster Elemental Resistances as inverted. A boss at +40% cold resistance normally takes 60% of the damage; inverted, it sits at -40% and takes 140%. That is 2.33x more damage, before any other scaling. At +75% the multiplier is 1.75/0.25 = 7x. Step 5: Snap consumes the Freeze to make a cold blast and drops an Infusion Remnant. In 1.0 Snap can consume Freeze multiple times on Rare and Unique enemies, so on bosses the Freeze (and the inversion) should survive repeated Snaps. You pick up the Infusion and feed it to Ice Nova cast on a Frostbolt. The twist: lowering enemy resistance now hurts you. Deep Freeze (-8% cold res) turns -40 into -32 after inversion. Penetration and Exposure do the same, so all of it comes off. Speculative: how inversion interacts with penetration and with Heavy Frost is unconfirmed.",
+  "skills": [
+   {
+    "name": "Frostbolt",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Controlled Destruction",
+     "Glaciation"
+    ],
+    "why": "A slow, piercing bolt that builds Freeze, and the anchor for Ice Nova and Snap. In 1.0 it has +10% chance to fire 8 more projectiles in a circle. It is one Idle Hands spell stack."
+   },
+   {
+    "name": "Ice Nova",
+    "role": "clear",
+    "set": 1,
+    "supports": [
+     "Controlled Destruction",
+     "Magnified Area"
+    ],
+    "why": "Cast on a Frostbolt to clear packs. It uses the Infusion Remnants that Snap leaves behind. It is the second spell stack."
+   },
+   {
+    "name": "Freezing Shards",
+    "role": "clear",
+    "set": 1,
+    "supports": [
+     "Glaciation"
+    ],
+    "why": "A cheap projectile spray for Freeze Buildup, there mostly as a third different spell for the Puppets."
+   },
+   {
+    "name": "Snap",
+    "role": "single-target",
+    "set": 1,
+    "supports": [
+     "Controlled Destruction"
+    ],
+    "why": "No Cooldown in 1.0, so the Puppets can cast it too. On bosses it consumes Freeze repeatedly, as a big cold blast against an inverted resistance. It is the fourth spell stack and makes Infusion Remnants."
+   },
+   {
+    "name": "Arctic Armour",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "1.0 gives it 200% more Freeze Buildup and 300% more Chill magnitude. A Freeze lasting longer keeps the inversion up."
+   },
+   {
+    "name": "Flame Wall",
+    "role": "utility",
+    "set": 2,
+    "supports": [],
+    "why": "Optional. It goes on set 2 so the Puppets never cast it and its fire never pushes enemies from Freeze into Ignite. Drop it if Puppets turn out to pull from set 2."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "gloves",
+    "name": "Idle Hands (Sectioned Bracers), a 1.0 copy with the Idle Hands Skill",
+    "why": "The Puppets and the Skill Speed stack per different spell are the whole engine. Older copies do not grant the skill.",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "The Pandemonius (a 1.0 copy)",
+    "why": "Heart of Ice chills your Presence. Frozen enemies' Elemental Resistances count as inverted, which turns enemy resistance into your damage multiplier.",
+    "required": true
+   },
+   {
+    "slot": "weapon",
+    "name": "Rare wand: +levels to Cold Spell Skills, increased Freeze Buildup, Cast Speed, no penetration",
+    "why": "Gem levels raise every spell the Puppets cast. Skip penetration mods: they cut into the inverted resistance.",
+    "required": false
+   },
+   {
+    "slot": "offhand",
+    "name": "Rare focus: Energy Shield, maximum Mana, increased Freeze Buildup",
+    "why": "Mana keeps you on Full Mana for the gloves' 12% Skill Speed.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Energy Shield robe with Mana and Spirit",
+    "why": "Spirit for Arctic Armour. Energy Shield is the main defence.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: Mana, Mana Regeneration, resistances",
+    "why": "Stay at or above 90% Mana, which counts as Full Mana on Idle Hands.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "increased Freeze Buildup",
+    "why": "Inversion only works while the enemy is Frozen. Freeze uptime is the build's 'more damage' stat.",
+    "nodes": [
+     "Inescapable Cold",
+     "Perpetual Freeze",
+     "Shattering",
+     "Thin Ice"
+    ]
+   },
+   {
+    "keyword": "Freeze Duration on Enemies",
+    "why": "A longer Freeze is longer inversion, and more time for Snap to consume Freeze repeatedly on bosses.",
+    "nodes": [
+     "Inescapable Cold",
+     "Perpetual Freeze"
+    ]
+   },
+   {
+    "keyword": "Damage with Hits against Frozen Enemies",
+    "why": "Stacks multiplicatively with the inversion.",
+    "nodes": [
+     "Thin Ice",
+     "Climate Change"
+    ]
+   },
+   {
+    "keyword": "increased Skill Speed / Cast Speed",
+    "why": "Stacks with the Idle Hands buff. More casts means more Freeze Buildup.",
+    "nodes": []
+   },
+   {
+    "keyword": "AVOID: Cold Resistance reduction, Penetration, Exposure",
+    "why": "With inversion, lowering resistance lowers your damage. Deep Freeze is a trap here. Heavy Frost ('ignore non-negative resistances') may override inversion and set resistance to 0. Skip it until tested.",
+    "nodes": [
+     "Deep Freeze",
+     "Heavy Frost"
+    ]
+   }
+  ],
+  "defences": [
+   "Energy Shield as the main pool, about 4–6k by early endgame on a rare robe and focus (rough estimate)",
+   "Heart of Ice keeps everything in your Presence Chilled, so it is slowed. Frozen enemies do not act.",
+   "Arctic Armour for Chill on enemies around you (its 1.0 version is more offensive than defensive)",
+   "Capped elemental resistances. The Pandemonius gives +50–100% Cold Resistance on its own, which frees up affix space.",
+   "Stay at range: Frostbolt goes out ahead and Ice Nova bursts from it, so you rarely face-tank"
+  ],
+  "progression": {
+   "levelling": "Level as a plain Frostbolt + Ice Nova Sorceress, adding Snap as soon as you have the gem. The Snap-on-Frostbolt combo carries the campaign. Take Freeze Buildup nodes on the way.",
+   "earlyMaps": "Get the Idle Hands gloves first: the Puppets and the Skill Speed stacks are a big upgrade even without the amulet. Fill set 1 with four different cold spells. Arctic Armour as soon as Spirit allows.",
+   "endgame": "Add The Pandemonius, then remove every penetration and Exposure effect. Then pick waystones for 'Monsters have +% Elemental Resistances' and similar mods: they are free damage here. Last, more gem levels on cold spells and Freeze Duration."
+  },
+  "playstyle": "Press Frostbolt, then Ice Nova on it. Snap on Rares and bosses whenever you see a Frozen bar. The gloves keep spawning Puppets that cast your other spells by themselves, and the Skill Speed stacks keep rising as long as they cycle through all four. It feels like conducting an ice orchestra: you choose the target and the Puppets join in. The most satisfying moment is a heavily resistant boss melting faster than trash.",
+  "budget": "mid",
+  "difficulty": 4,
+  "risks": [
+   "Most normal monsters have 0% resistance, and 0 inverted is still 0. The payoff lives in resistant bosses and in the map mods that add resistance. On trash this is a normal cold caster. (Speculative about monster resistance values in 1.0.)",
+   "Do Puppet hits count as your Hits for The Pandemonius and for Freeze Buildup? Unconfirmed. If not, the Puppets are only Skill Speed stacks and extra damage, not inversion.",
+   "Snap consumes Freeze. On normal enemies that may remove the inversion before Snap's own hit lands. The 'multiple times on Rare and Unique' change implies Freeze stays on bosses, but this is not tested.",
+   "The order of inversion against penetration and against Heavy Frost is unknown. If penetration is applied after inversion, it could even help. Test before ruling it out entirely.",
+   "Idle Hands says 'one of your Spells from your first valid Weapon Set'. If Arctic Armour counts as a Buff it is excluded, as intended. The risk is if the Puppets ignore some cold spells.",
+   "Ascendancy notable names come from memory of the pre-1.0 tree; the 1.0 Stormweaver tree has not been checked."
+  ],
+  "evidence": [
+   {
+    "claim": "Idle Hands now grants the Idle Hands Skill: Puppets cast your damaging, non-Channelling, non-Buff, no-cooldown Spells from your first valid Weapon Set; you gain a stacking Skill Speed buff per different Spell; plus 12% increased Skill Speed on Full Mana",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 249–251; poe2db page Idle Hands (Sectioned Bracers base)",
+    "rank": "released"
+   },
+   {
+    "claim": "The Pandemonius grants the Heart of Ice Skill (chills enemies in your Presence), and Hits against Frozen Enemies treat Monster Elemental Resistances values as inverted",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 287–289",
+    "rank": "released"
+   },
+   {
+    "claim": "The Pandemonius is an amulet (Lapis Amulet in PoE2)",
+    "source": "web search: poe2db.tw/us/The_Pandemonius and mobalytics unique amulet listing",
+    "rank": "confirmed"
+   },
+   {
+    "claim": "Snap has had its Cooldown removed, so Idle Hands Puppets can cast it",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 896",
+    "rank": "released"
+   },
+   {
+    "claim": "Snap now has a 0.75 s Cast Time and can consume Freeze multiple times on Rare and Unique enemies",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 910",
+    "rank": "released"
+   },
+   {
+    "claim": "Snap leaves Infusion Remnants and can be cast on a Frostbolt for a bigger cold blast",
+    "source": "poe2db page Snap (pre-1.0 text)",
+    "rank": "memory"
+   },
+   {
+    "claim": "Arctic Armour has 300% more Chill magnitude and 200% more Freeze Buildup",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 1013",
+    "rank": "released"
+   },
+   {
+    "claim": "Freeze notables: Thin Ice, Inescapable Cold, Deep Freeze (-8% cold res, harmful here), Heavy Frost (ignore non-negative resistances)",
+    "source": "node tools/tree-search.mjs \"Freeze Buildup\" (0.5 pre-1.0 tree; no 1.0 tree imported)",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "None: this is the first round and there are no lessons yet."
+  ],
+  "inCharacter": "Everyone builds to strip enemy resistance, and here that loses you damage! Freeze a boss with 75% cold resistance, put The Pandemonius on, and it is suddenly at -75%: seven times the damage, and you never touched a curse. The gloves fill the screen with little copies of you, each casting a different spell. Do the maths and the most resistant boss in the map turns out to be the easiest kill."
+ },
+ "run": {
+  "secs": 110,
+  "lookups": 9,
+  "cost": 0.6192544,
+  "agent": "claude"
+ }
+}

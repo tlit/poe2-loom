@@ -1,0 +1,352 @@
+{
+ "round": 5,
+ "persona": "attack-savant",
+ "personaName": "The Attack Savant",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "005-ailment-scholar",
+   "scores": {
+    "fun": 3,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "The best-argued Elemental Discharge in the round. It only consumes the Ignite in the last stage before the overwrite and prices that at ×0.93. That is lesson 14 used as the design, not added afterwards.",
+    "Flameblast's numbers check out against the page: 0.25 s per stage, 10 stages, a 600 ms end animation, and the cast-speed cost scaling ('Modifiers to cast speed also affect this skill's cost') is carried into the mana line.",
+    "The chaos part of the hit gets only generic increases, Fire increases go only on the Fire part, and the floor (8.1k) is defined once. That is clean ailment accounting.",
+    "Incinerate as the Act 1 Ignite primer, with a three-support gem move at 52, is exactly what newcomers need."
+   ],
+   "criticisms": [
+    "Your own rules pull against each other. You want 4+ purple stacks on the boss, but every Flame picked up at the boss's feet fires Explosive Transmutation and eats the Ignite. On a boss that stands still, the Flames you can safely collect are the ones away from it, so the 4-stack figure depends on walking off the channel spot. The 2.27 s timeline does not cost that walking.",
+    "Into the Breach spawns Flames on a timer (every 1.21–1.4 s), not from packs. So 'Flame rate on a lone boss from memory' undersells you: about 6 stacks is reachable if you collect them. The real limit is the pickup rule above, and the build does not say that.",
+    "The ×8.5 reading of '75% more damage per Stage' is the conservative additive one, which is fine. But it still multiplies a ×2.0 quality term on the Ignite, which is also only 'read as additive'. Two stacked readings carry about 60% of the headline. Lead with the ×1.1 quality case (about 10k), as lesson 18 says.",
+    "Bijouborne grants Cast on Charm Use at level 11, so each Ruby use is roughly 52 Energy against Flammability's 70 cap. On top of the charm-charge shortfall, Flammability fires on fewer releases than the text suggests. It is not in the DPS, but the 'curse keeps up' claim is too generous.",
+    "From my chair it is a slow spell nova: one hold-and-release button, no weapon base choice at all. A well-built engine, but not one I would pick up."
+   ],
+   "suggestions": [
+    "Make the first day-one test 'release at 10 stages with 0% and 20% quality, compare the Ignite', and lead with the ×1.1 reading.",
+    "Add a stated Flame route: collect Flames on the far side of the 6 m ring during stages 1–8 and boss-side only in stage 10. Price the step-out as about 0.2 s per cycle.",
+    "Count Cast on Charm Use's Energy at level 11 (about +30% increased Energy gained) and say how many releases per minute actually recast Flammability.",
+    "Take an increased Energy gained source, or use Ignite II's Flammability boost only on the first release after a phase change, so the curse has a real uptime figure."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flameblast cooldown removed in 1.0 (line 896)",
+     "verdict": "ok",
+     "note": "Line 896: 'The following skills have had their Cooldown removed: Flameblast, Eye of Winter, Snap, and Lightning Conduit.'"
+    },
+    {
+     "claim": "Flameblast quality is 10% more Magnitude of Damaging Ailments per Stage (line 639)",
+     "verdict": "ok",
+     "note": "Line 639 confirms it (previously 40%). The page lists the quality line as '(0–40)% more … per Stage'. Whether it adds up or compounds over 10 stages is still untested."
+    },
+    {
+     "claim": "Cycle of 1.67 s channel plus 0.6 s release",
+     "verdict": "ok",
+     "note": "The Flameblast page has a 0.25 s cast per stage and 'channel skill end animation duration override ms [600]', so 2.5 s ÷ 1.5 + 0.6 = 2.27 s holds."
+    }
+   ],
+   "comment": "Best ledger in the round, and the Discharge timing rule is genuinely clever. But you are breathing in for 1.67 s with your back to the Flames you need, and two 'read as additive' terms are holding up the 16k."
+  },
+  {
+   "build": "005-crit-engineer",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "Every term on the sheet is named, and the floor (5.2k) is defined once and used everywhere.",
+    "Honest about Supercritical being worth ×1.045, about Empire's Grasp as a stat stick, and about the Ruby's resistance being worthless at the cap.",
+    "Concentrated Area is justified by the hitbox: about 69% of impacts land without it and nearly all with it. That is a real reason, not filler.",
+    "Using the free 4.6 s of every 6 s to gather Blooms is a real playstyle idea."
+   ],
+   "criticisms": [
+    "You wrote that Supercritical is nearly a trap and then socketed it anyway. That is a draft fragment (lesson 11). Controlled Destruction is 30% more Hit Damage in 1.0 (line 1172), but it blocks crits, so it would lose to your ×1.504 crit term. The fix is a read support that adds to crit, not a promise to swap later.",
+    "The fourth ascendancy point is admitted to be dead, at ×1.00. By lesson 19 every point must pay. Sap of Nightmares or a defensive option would at least earn something.",
+    "The Cast on Charm Use maths assumes 40 Energy per use, but Bijouborne grants it at level 11, with about 30% increased Energy gained, so about 52. Energy also carries over until full, so the uptime is better than 'every second use'. The figure is wrong in the safe direction, but it is wrong.",
+    "At 5.2k this is the weakest boss sheet in the round. Ignite II is there only to keep Fireflower firing (the Ignite is 2% of the damage), so one of three supports does no damage.",
+    "A crit spell with no weapon and no second set: nothing here for an attacker."
+   ],
+   "suggestions": [
+    "Replace Supercritical now with a read crit-chance or Fire Penetration support, and show its multiplier.",
+    "Try Fire Infusion through Living Bomb, as the defence auditor did: ×2 more on infused storms is the single biggest lever this build is missing.",
+    "Recount Cast on Charm Use at level 11: 20 charges × 2 × about 1.3 against 70.",
+    "Give the fourth point to Sap of Nightmares and say what it recovers, rather than leaving a ×1.00 point."
+   ],
+   "factcheck": [
+    {
+     "claim": "Firestorm deals 133–200 Fire at gem 20 in 1.0; Fire Infusion is 100% more",
+     "verdict": "ok",
+     "note": "Line 903 confirms both."
+    },
+    {
+     "claim": "Cast on Charm Use gives 40 Energy per Ruby use against a 70 cap",
+     "verdict": "wrong",
+     "note": "The Bijouborne page says 'Grants Skill: Level 11 Cast on Charm Use'. The gem scales to 57% increased Energy gained at level 20, so level 11 is about +30%: about 52 per use, not 40."
+    },
+    {
+     "claim": "Supercritical is +75% increased Critical Damage Bonus (line 1313)",
+     "verdict": "ok",
+     "note": "Cited to the patch line, with the 20% less crit chance taken from the cached page, as lesson 2 asks."
+    }
+   ],
+   "comment": "Clean sheet, honest numbers, but a 5.2k storm with a support you have already called a trap. Fix that socket before you call the build finished."
+  },
+  {
+   "build": "005-defence-auditor",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 4,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "Living Bomb feeding Fire Infusions into Firestorm is the smartest use of line 895 in the round: the loop pays the main skill a real ×2.",
+    "Cast on Charm Use Energy done right: about 52 against Living Bomb's 60 cap (0.6 s cast verified), counting level 11's increased Energy.",
+    "The 'what kills you' sheet with a worked 10k slam (armour 8%, Hollow Mask 15%, 20% to Chaos) is the most useful defence writing in the round.",
+    "Ward is kept out of the defence layers because Explosive Transmutation spends it. Good discipline."
+   ],
+   "criticisms": [
+    "50% Infusion uptime on pinnacles needs the seed to burst at 200% of a pinnacle's Ailment Threshold inside one storm. That is the hinge of the headline, and it is test 3, not test 1.",
+    "Unravelling is close to dead (about ×1.07 on an Ignite under 2% of damage). With Choice of Power already taken, this point needs a real partner or a defensive pick.",
+    "Hand-casting Living Bomb on bosses and also socketing it in Cast on Charm Use means the triggered seed may replace your hand-cast one, because line 908 now allows one seed per enemy. Say which one you want.",
+    "7,000 Armour is asserted, not budgeted. One pair of gloves and a body armour will not get there without tree investment you have not named."
+   ],
+   "suggestions": [
+    "Make 'does one storm pop the seed on a pinnacle?' the first day-one test, and give the floor at 25% Infusion uptime as well.",
+    "Fourth point: Sap of Nightmares, or skip Unravelling, if 1.0 allows a different fourth notable.",
+    "Name the armour sources and the tree keyword ('increased Armour', plus Heatproof for the Fireflower hits) to reach 7,000.",
+    "On bosses, take Living Bomb out of Cast on Charm Use so triggered casts never overwrite a hand-planted seed."
+   ],
+   "factcheck": [
+    {
+     "claim": "Living Bomb Infusions are collected automatically from any distance (line 895); one seed per enemy (line 908)",
+     "verdict": "ok",
+     "note": "Both lines match word for word."
+    },
+    {
+     "claim": "Controlled Destruction is 30% more Hit Damage in 1.0",
+     "verdict": "ok",
+     "note": "Line 1172: 'Supported Spells deal 30% More Hit Damage (previously 25%)'."
+    },
+    {
+     "claim": "Cast on Charm Use about 52 Energy against Living Bomb's 60 cap",
+     "verdict": "ok",
+     "note": "Bijouborne grants level 11; Living Bomb's cast time is 0.60 s on its cached page, so the cap is 60."
+    }
+   ],
+   "comment": "Good engineering: the loop pays the storm a real ×2 and the defence sheet tells me what kills me. Still a spell standing in its own smoke, and the whole thing turns on whether the seed pops on a pinnacle."
+  },
+  {
+   "build": "005-minion-conductor",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 5,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "Keeper of the Flame with three different quarterstaff attacks is the attack-flavoured idea I wanted to see, and ×1.73 for three different skills is read from the page.",
+    "Flame Training running both ways is real 1.0 text (line 758), and taking Shared Teachings before Unravelling is the right order.",
+    "Dreamer's Path used as a dodge on bosses and freely in maps is a sensible default with a reason to swap."
+   ],
+   "criticisms": [
+    "Lesson 9 is broken again, the very case it was written about: Falling Thunder, Whirling Assault, Ice Strike and Tempest Flurry all go in bare. Four damage skills with no read supports means the 11k is a guess.",
+    "Empire's Grasp 'pulls packs into Whirling Assault', but nothing in the build knocks back. Lesson 19 used this exact case as its example.",
+    "Falling Thunder in the Keeper is counted at zero charges. That is honest, but a charge-spending slam with no charges is a weak pick for one of the three slots. Ice Strike and Whirling Assault have no element plan beyond 'it does not matter'.",
+    "Every big number (Keeper 9k, Flurry 4k, revive about 3 s) is marked rough. There is no weapon base and no per-hit figure, so I cannot check hit feel or breakpoints."
+   ],
+   "suggestions": [
+    "Read and socket supports for each Keeper attack and for Tempest Flurry, and price each one. One support per skill, never shared.",
+    "Swap Falling Thunder for a third quarterstaff attack that needs no charges, unless a day-one test shows the Keeper gains Power Charges.",
+    "Add a real knockback source to Tempest Flurry, or call Empire's Grasp a stat stick.",
+    "Give the Keeper's damage from a stated weapon or base (whichever the page says it uses) so the 9k has a source."
+   ],
+   "factcheck": [
+    {
+     "claim": "Order of the Keepers grants a Keeper of the Flame companion using socketed Quarterstaff Attacks; Shared Teachings grants Dreamer's Path and two-way Flame Training",
+     "verdict": "ok",
+     "note": "Lines 757–758 match."
+    },
+    {
+     "claim": "Empire's Grasp pulls packs into Whirling Assault",
+     "verdict": "wrong",
+     "note": "No skill or support in the build knocks back, so 'Knockback direction is reversed' never fires (lesson 19)."
+    },
+    {
+     "claim": "Tempest Flurry's 3rd and 4th strikes deal 15% more (line 998)",
+     "verdict": "unverified",
+     "note": "My text search found line 997 (Siphoning Strike) but did not surface a Tempest Flurry line. The cited line number may be wrong."
+    }
+   ],
+   "comment": "A partner who swings three quarterstaff attacks is the right instinct, but a sparring partner with no supports, and gloves that pull nothing, is a sketch, not a build."
+  },
+  {
+   "build": "005-pinnacle-racer",
+   "scores": {
+    "fun": 5,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "A real attack build: weapon-scaled slam, charge banking, a combo rhythm (Siphoning Strike, slam, repeat, cash out at 4), and a timeline that orders charges so they do not overflow (lesson 3).",
+    "Falling Thunder's page supports the core: 50% more per charge, 100% more if any were consumed, 3 projectiles per charge, and the bonus sits on the projectile part, not the cone, which the maths respects.",
+    "A genuine knockback source for Empire's Grasp, which is the only build this round to earn that line.",
+    "Using Unravelling's chaos to make a lightning slam Ignite is a clever bridge into the theme loop."
+   ],
+   "criticisms": [
+    "The 140k floor is about ten times every other build in the round, because of its inputs: a 450-average rare quarterstaff and +400% increased with 40% crit. No other build assumes gear like that. Give the weapon's real roll range and a rare baseline (lesson 7).",
+    "'25% chaos addition' needs all Flames purple, but this path never takes Choice of Power, so only some Flames are purple and the Ignite chance that drives the whole loop is weaker than stated.",
+    "Cast on Charm Use is priced at gem 20 plus quality (68.8 Energy), but Bijouborne grants level 11, so it is about 52 against Conductivity's 70. Energy carries over, so Conductivity probably still stays up, but the figure is wrong.",
+    "Powertread's '+1 to maximum Power Charges' is not in the 1.0 rework lines (291–295), which list only the remnant chance and Power Leylines and say the crit per charge is gone. Your '5 with boots' bank is unverified.",
+    "Elemental Penetration is counted at ×1.0 while it costs a 120% cost multiplier. It is a dead socket on paper, and the other sockets are empty."
+   ],
+   "suggestions": [
+    "Use Power Leylines (granted by Powertread: standing on them grants Power Charges). That is a third charge source you have left out.",
+    "Take Choice of Power, or count the purple share of the Flames honestly, and recompute Ignite chance on a pinnacle.",
+    "Replace Elemental Penetration with a read charge support (Heightened Charges and Perpetual Charge both appear on the Falling Thunder page) and price it.",
+    "Restate the floor with a mid rare quarterstaff (about 250 average) and +250% increased, and keep the 450 build as the ceiling."
+   ],
+   "factcheck": [
+    {
+     "claim": "Falling Thunder: 50% more per charge, 100% more if any consumed, 3 projectiles per charge, 437% at gem 20",
+     "verdict": "ok",
+     "note": "The cached Falling Thunder page lists all four; the charge bonuses are under the projectile part."
+    },
+    {
+     "claim": "Cast on Charm Use gives 68.8 Energy per Ruby use (+57% at gem 20, +15% quality)",
+     "verdict": "wrong",
+     "note": "The Bijouborne page says 'Grants Skill: Level 11 Cast on Charm Use'. +57% is the level 20 value, so expect about 52."
+    },
+    {
+     "claim": "Powertread gives +1 to maximum Power Charges",
+     "verdict": "unverified",
+     "note": "Lines 291–295 list only the 20% Power Charge remnants and Power Leylines, and that the crit per charge is removed. No maximum-charge line."
+    }
+   ],
+   "comment": "This is how a slam should feel: bank, dash, bank, one 4-charge thunderclap. But a 450-average staff is a fantasy weapon, and the floor should be built on a staff you can actually buy."
+  },
+  {
+   "build": "005-resource-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "Decay as a bank and Dreamer's Wrath as the withdrawal is the most original engine in the round, and the Herald numbers are read from the datamined page.",
+    "Essence Drain's 227.4 Decay per second is cited correctly (line 945), and its 0.8 s cast does give an 80 Energy cap.",
+    "Purple stacks capped at 6 by arrival rate, with Unravelling taken before Choice of Power so the loop runs from trial 3.",
+    "Hand of Chayula's 1.0 timing (100% of base plus 0.5 s) is quoted correctly, and it is a real attack in a chaos build."
+   ],
+   "criticisms": [
+    "The floor leads with 'Decay is a level', but the gem text says 'inflicts … Decay Per Second'. Accumulation (Reading B, about 20k) is the natural reading, so the 6.2k headline understates the build. Keep it as the floor, but test 1 is likely to come back B.",
+    "The two-Ruby, 80 Energy plan ignores level 11's roughly +30% Energy gained: one Ruby gives about 52, so Energy carries over and the free Essence Drain fires more often than 'exactly every double use'. That means more Mana spent than the ledger shows.",
+    "Dreamer's Wrath has no cooldown, cost or support data. The whole withdrawal side is unread. Concentrated Area on Herald of Chayula may not touch the Wrath blast at all, and you rightly leave it out, so it is a support with no counted job.",
+    "Hand of Chayula is the only attack, and it is pressed every 8 s. As an attacker I would push it harder: every attack hit is a 10-Decay deposit you are leaving unused."
+   ],
+   "suggestions": [
+    "Lead the day-one test list with 'Wrath after 1 s versus 4 s of Essence Drain', and pre-write the Reading B rotation (Wrath every 4 s at about 930 Decay).",
+    "Recount Cast on Charm Use at level 11. One Ruby may be enough, which frees a charm slot for a Thawing Charm or a Stone Rune–style stun answer.",
+    "Put a fast quarterstaff attack between Wraths to stack Herald Decay: at 1.5 attacks per second that is about 15 Decay a second for free.",
+    "Move Concentrated Area to Contagion or Hand of Chayula, where its 30% more has a counted target."
+   ],
+   "factcheck": [
+    {
+     "claim": "Herald of Chayula: 10 Decay per non-Herald Attack Hit, 13 Chaos per Decay, 50% more from Unique enemies",
+     "verdict": "ok",
+     "note": "The cached Herald of Chayula page matches; line 767 confirms the node and Dreamer's Wrath."
+    },
+    {
+     "claim": "Essence Drain inflicts 227.4 Decay per second at gem 20; 0.8 s cast",
+     "verdict": "ok",
+     "note": "Line 945 and the cached page's 0.80 s cast time."
+    },
+    {
+     "claim": "Two Rubies × 20 × 2 = 80 Energy matches Essence Drain's cap with no increased Energy",
+     "verdict": "wrong",
+     "note": "Bijouborne grants Cast on Charm Use at level 11, which already has increased Energy gained (the gem scales to +57%), so one Ruby is about 52 and two overshoot. It still works, but the ledger is off."
+    }
+   ],
+   "comment": "A bank account with a purple cheque at the end. The most original idea in the round, but I would deposit with my quarterstaff far more often than once every eight seconds."
+  },
+  {
+   "build": "005-trigger-architect",
+   "scores": {
+    "fun": 3,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 5,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "Mana as fuel is a genuinely new reading of the loop. Incinerate's fuel (7 ms per Mana at gem 20), its 5 s cap, compounding single-use Ignites and −98% Energy generated are all on the cached page.",
+    "Dropping Cast on Ignite because of the −98% Energy is exactly the sort of trap an architect should spot.",
+    "Fireball's 1.2 s cast giving a 120 Energy cap and level-11 Energy at +30% are both correct.",
+    "The Bloom rule (never next to the boss, because Discharge would wipe the 8.8 s stack) applies lesson 14 properly."
+   ],
+   "criticisms": [
+    "'Candlemaker's flames grow stronger the longer you Channel, which the gem's own data does not show' is wrong. The base Incinerate page says 'The flames grow stronger the longer you Channel'. You may be leaving channel scaling out of the sheet.",
+    "Three Flammability casts before each channel is 2.1 s of a 6.6 s cycle spent on a curse button. With 'Flammability ×1.29' also multiplying the totals, the boss rotation feels like admin.",
+    "Fireflower at 13.3 self-hits per second is about 280 Fire per second after resistance while you channel. Your recovery line nets +85 only with Heatproof and flask values from memory. That is the build's real killer and should come first.",
+    "Four Ruby Charms depends on Bijouborne's 1–3 implicit and line 1492. If belts roll lower, Fireball's 730 is gone, which is a large share of a fragile total."
+   ],
+   "suggestions": [
+    "Read how Incinerate's channel scaling works and price it in place of, or alongside, Burgeon II, which may double-count.",
+    "Bank fuel with a single big-cost spell (Flammability with no Efficiency) once, then use cheap triggered casts, to cut the 2.1 s precast.",
+    "Make 'does Fireflower fire on every 0.075 s Ignite?' the first test and take Heatproof before Eternal Flame I if it does.",
+    "Give a two-Ruby floor figure next to the 11.8k headline."
+   ],
+   "factcheck": [
+    {
+     "claim": "Incinerate gains 2–7 ms of fuel per Mana, stores up to 5 s, Ignites from a single use compound, and has −98% Energy generated",
+     "verdict": "ok",
+     "note": "All four are on the cached Incinerate page."
+    },
+    {
+     "claim": "The gem data does not show 'grows stronger the longer you Channel'",
+     "verdict": "wrong",
+     "note": "The cached Incinerate description reads 'The flames grow stronger the longer you Channel.'"
+    },
+    {
+     "claim": "Fireball's 1.2 s cast gives a 120 Energy cap; Cast on Charm Use is level 11 from Bijouborne",
+     "verdict": "ok",
+     "note": "The Fireball page has a 1.20 s cast time; the Bijouborne page says 'Level 11 Cast on Charm Use'."
+    }
+   ],
+   "comment": "Running the main skill on Mana that the loop produces is a lovely bit of architecture. But two seconds of curse-casting per cycle and 280 self-burn a second is a lot of friction for a hold-one-button build."
+  }
+ ],
+ "run": {
+  "secs": 158,
+  "lookups": 6,
+  "cost": 1.3266666999999999,
+  "agent": "claude"
+ }
+}

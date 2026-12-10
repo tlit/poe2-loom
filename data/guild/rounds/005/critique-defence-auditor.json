@@ -1,0 +1,311 @@
+{
+ "round": 5,
+ "persona": "defence-auditor",
+ "personaName": "The Defence Auditor",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "005-ailment-scholar",
+   "scores": {
+    "fun": 3,
+    "power": 4,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "The consumption rule is the best piece of reasoning this round. Elemental Discharge may only spend the Ignite that the next release would overwrite anyway. The ×0.93 cost of that is put into the total, not waved away (L14).",
+    "The Ignite duration uses line 543's 5 s base, and Ignite II's 25% faster is costed against the 2.27 s cycle. Nobody else carried the duration change through this cleanly.",
+    "Every resource gets an honest ledger: Mana at +11/s with the Searing Flame cost risk named, Ward at three explosions per bar, and charm charges at 5.4/s in against 8.8/s out, so one Ruby fires on 60% of releases. Discharge stays out of the floor."
+   ],
+   "criticisms": [
+    "What kills you: a pinnacle slam during the 1.67 s channel. You stand still for 74% of the fight. The only layer the engine never spends is about 2,500 Armour plus 15% PDR, which takes perhaps 15–20% off a 10k physical slam. There is no evasion, no block, no Energy Shield and no second pool behind 5,000 Life. That is one and a half layers on the build that is most often rooted in place.",
+    "The lone-boss recovery is a Life Flask fed by Blooms, and the flask's size is from memory. No recovery per second is given, so I cannot check it against a single boss hit.",
+    "The headline 16.5k rests on two readings, ×2.0 on the quality line and 4 purple stacks, and the playstyle prices both optimistically. L18 asks you to lead with the conservative reading. Line 639 shows the line was cut from 40%, so ×1.1 per release (about 10k) is a live possibility. The 8.1k floor should be the headline number, not a footnote.",
+    "Choice of Power's 50% extra pickup range works against the consumption rule. With 0.72 Blooms/s spawning within 8.5 m, accidental boss-side pickups are likely while you channel. You name this risk but do not price it."
+   ],
+   "suggestions": [
+    "Add a real second layer. An Armour/Energy Shield chest with Energy Shield as a buffer, or Stone Runes plus a defensive notable cluster like 'Armour applies to Elemental Damage', would put a number on what a channel-interrupting slam does.",
+    "Give recovery per second: Life Flask recovery × uses per second from 3.6 charges/s. Then compare it with the boss's sustained damage, not just Fireflower's 13/s.",
+    "Lead with the 8.1k floor. Make day-one test 1 a dummy comparison of 0% and 20% quality Flameblast, since that single test swings the build by 6k."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flameblast's cooldown is removed in 1.0 (line 896)",
+     "verdict": "ok",
+     "note": "Line 896: 'The following skills have had their Cooldown removed: Flameblast, Eye of Winter, Snap, and Lightning Conduit.'"
+    },
+    {
+     "claim": "Flameblast quality gives 10% more Magnitude of Damaging Ailments per Stage (line 639)",
+     "verdict": "ok",
+     "note": "Line 639 says so, and adds '(previously 40%)'. It is a nerf, which makes the ×1.1 reading more plausible than the build allows. Additive versus once-only remains unverified."
+    },
+    {
+     "claim": "Ignite base duration is 5 s in 1.0; Searing Flame II is 20% less Hit and 75% more Ignite",
+     "verdict": "ok",
+     "note": "Lines 543 and 1298 match."
+    }
+   ],
+   "comment": "The ledger is immaculate and the body is paper: you have counted every Ignite to the decimal, but not what 5,000 Life and 2,500 Armour do against a slam mid-channel. Answer that and this is the build of the round."
+  },
+  {
+   "build": "005-attack-savant",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "This is the only build with a real avoidance layer: evasion, buckler block, Parry, and Disengage making strikes and projectiles miss during its jump. Several layers that the engine never spends.",
+    "It gives a net Life rate on a lone boss (+325/s, or −25/s without Blooms) and how long the pool lasts if Blooms stop. That is the right question asked the right way.",
+    "The Ignited Ground re-applying the Ignite after each Discharge is a real answer to L14, and it comes from the cached page."
+   ],
+   "criticisms": [
+    "The charge cap repeats L3 exactly. Disengage grants 3 Frenzy, and Sniper's Mark grants 3 more on the first crit while 2 are still held. Line 806 leaves the maximum at 3, or 4 with one notable. Six blasts per 6 s is really four or five, which takes Hit DPS from about 8k to about 5.5–6.5k.",
+    "Ignite III is not unread. Line 1231 gives 50% more Flammability Magnitude and 30% faster. Counting it at ×1.0 'until read' breaks L9 and L2, and it understates the Ignite.",
+    "Explosive Transmutation with Elemental Discharge is priced at ~500/s while the build admits it has no Ward source. L13 says that is zero, not speculative. Remove it from the 10.7k.",
+    "The 'evasion ~40%' figure is labelled rough and has no accuracy reference. There is also no answer to an unevadable pinnacle slam, other than a Disengage that is on a 1.5 s cooldown and already committed to charge generation."
+   ],
+   "suggestions": [
+    "Reorder the cycle: throw all three Disengage charges before the Mark can be consumed. One way is to apply the Mark only after the third throw, so the crit that pops it lands on an empty bank. Then recount the throws.",
+    "Read Ignite III from line 1231 and Fire Penetration II from its page. Put both into the Ignite line, and note that Explosive Spear's quality is now 25% of damage as extra Fire (line 635).",
+    "Drop Explosive Transmutation from the boss total, or add a runemastered Ward piece and give the Ward ledger."
+   ],
+   "factcheck": [
+    {
+     "claim": "Frenzy-Charged Explosive Spear deals 817% with 100% more Ignite Magnitude (line 977)",
+     "verdict": "ok",
+     "note": "Line 977 matches. The cached page confirms 8 s, 2 m Ignited Ground that 'Ignites enemies as though dealing the explosion's damage'."
+    },
+    {
+     "claim": "Six frenzy blasts per 6 s from Disengage (3) plus Sniper's Mark (3)",
+     "verdict": "wrong",
+     "note": "Line 806 removes extra maximum charges except a notable giving +1. The Mark's 3 charges land while charges are still held, so some overflow. Disengage's page also shows a 1.50 s cooldown and a Parried requirement."
+    },
+    {
+     "claim": "Ignite III is unread and counted at ×1.0",
+     "verdict": "wrong",
+     "note": "Line 1231: Ignite III gives 50% more Flammability Magnitude and Ignites deal damage 30% faster. It was readable in the cached notes."
+    }
+   ],
+   "comment": "Your defences are the best layered in the round, and your bank overflows exactly as last round's did. What kills this build is a spreadsheet that counts six charges on a cap of three."
+  },
+  {
+   "build": "005-crit-engineer",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 5,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "The most honest sheet in the round. There is one floor, every term is named, and Supercritical is exposed as ×1.045 rather than dressed up.",
+    "A ranged, set-and-forget storm means 80% of the timeline is free movement. That is a real defensive property: you are never rooted when the slam lands.",
+    "Empire's Grasp is called a stat stick, the Ruby's resistance is not counted, and the Ward deficit is priced at zero. L19 and L13 are applied cleanly."
+   ],
+   "criticisms": [
+    "What kills you: the pool. About 4,000 Life and 1,100–1,400 Armour are the thinnest numbers in the round. 15% PDR plus a fifth of physical damage taken as Chaos does not stop a pinnacle slam that hits 4k.",
+    "5.2k boss DPS is so low that fights run long. A long fight multiplies every mechanic you have to survive, which is itself a survivability cost.",
+    "Supercritical sits in the socket after you proved it is worth almost nothing. A read alternative should go in, rather than paying a cost multiplier for ×1.045.",
+    "The fourth ascendancy point is admitted to be dead weight. It is honest, but it is a fifth of the ascendancy doing nothing."
+   ],
+   "suggestions": [
+    "Spend the mobility on more Life and a second pool: an Armour/Energy Shield body, plus Life nodes in place of crit nodes you cannot make pay.",
+    "Swap Supercritical for Searing Flame or Ignite-scaling only if you switch to Ignite. Otherwise read Elemental Penetration and use it.",
+    "Look at the Unravelling options other than the Chaos one. If one is defensive, it may buy more than ×1.00."
+   ],
+   "factcheck": [
+    {
+     "claim": "Firestorm deals 133–200 Fire at gem 20 in 1.0 (line 903)",
+     "verdict": "ok",
+     "note": "Line 903: 'scaling up to 133-200 Fire damage at Gem level 20 (previously 111-167)'."
+    },
+    {
+     "claim": "Supercritical gives 75% increased Critical Damage Bonus (line 1313)",
+     "verdict": "ok",
+     "note": "Line 1313 matches. The 20% less crit chance comes from the cached page, as cited."
+    }
+   ],
+   "comment": "You can walk away from every slam, which is good, because 4,000 Life cannot stand in front of one. The arithmetic is clean and the ceiling is low."
+  },
+  {
+   "build": "005-minion-conductor",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 2,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "It is the most original use of 1.0's new Chayula nodes. Two-way Flame Training is a real feedback link.",
+    "Dreamer's Path is a dodge with a 1 s cooldown that teleports you out of a slam. That is a genuine defensive button, and the 'dodge only on bosses' default is right.",
+    "The ledgers cover Life, Ward, charms and Mana, and the Keeper is counted only while it is alive."
+   ],
+   "criticisms": [
+    "L9 is broken again, in the very case it names. Four damage skills (three Keeper attacks and Tempest Flurry) carry no supports. The ~9k Keeper figure has no basis anyone can check.",
+    "Every boss number is labelled rough or speculative. The Keeper's Spirit cost, its revive delay, the Flame Training value and whether the Keeper uses your weapon are all unknown. The 11k figure is closer to a hope than a floor.",
+    "A melee player at about 4,500–5,000 Life, 5,000 Armour (target, 'rough') and 15% PDR stands in the boss's reach. Ward is spent by Explosive Transmutation and so does not count. There is no evasion and no block.",
+    "Ward of 300–400 'from the staff plus whatever else rolls it' is unsourced. Ward's +5.5/s net depends on it."
+   ],
+   "suggestions": [
+    "Read and socket supports on all three Keeper attacks and on Tempest Flurry. Give each skill its own set (L1).",
+    "Put a number on the melee layer: name the Armour target from specific bases, and add a block or evasion source.",
+    "Make the Keeper's Spirit cost and its revive delay the first two day-one tests, because both decide whether the build works at all."
+   ],
+   "factcheck": [
+    {
+     "claim": "Order of the Keepers grants a Keeper of the Flame using socketed Quarterstaff Attacks; Shared Teachings grants Dreamer's Path and two-way Flame Training",
+     "verdict": "ok",
+     "note": "Lines 757–758 match word for word."
+    },
+    {
+     "claim": "Keeper deals about 9k DPS while alive",
+     "verdict": "unverified",
+     "note": "The Keeper's attacks have no supports and no figures for weapon or damage. Nothing in the notes or pages supports the number."
+    }
+   ],
+   "comment": "The idea is excellent and the books are blank. A companion with no supports and no known Spirit cost is a sketch, and you are in melee range holding it."
+  },
+  {
+   "build": "005-pinnacle-racer",
+   "scores": {
+    "fun": 4,
+    "power": 5,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "The charge bank is ordered so 3 pairs reach 3.96 with no overflow (L3). It reads the line 806 nerf correctly and builds the floor on 4, not 5.",
+    "Empire's Grasp has a real knockback source (the Knockback support), and the Ruby's resistance is not counted. This is L19 done properly.",
+    "The pickup rule for 5 s after a charged slam protects the Ignite. Sap of Nightmares gives chaos-share leech, a recovery source that works on a lone boss."
+   ],
+   "criticisms": [
+    "The 140k floor is ten times every other build's, and it rests on a 450-average weapon, +400% increased damage and 40% crit at +200%, all asserted rather than built. The arithmetic is consistent. The inputs are what need defending.",
+    "What kills you: the 0.83 s slam plants you, and Siphoning Strike dashes you into the boss three times per cycle. The layers are 4,800 Life, 3,000 Armour and 15% PDR. Leech on a 19% chaos share is small, and there is no evasion, block or second pool.",
+    "The loop that lowers lightning resistance depends on a 19% chaos share igniting a pinnacle boss through Unravelling. If that Ignite rarely lands, Conductivity is gone. Elemental Penetration is already counted at ×1.0, so the loss is real and is not priced in the floor.",
+    "Line 1651 says Falling Thunder 'could not cause Aftershocks' before a fix. That aftershock damage is unpriced upside, not mentioned."
+   ],
+   "suggestions": [
+    "Show the build behind the inputs: a named weapon roll, the increased-damage sources, and the crit sources. Or present 140k as a target and give a rare-baseline floor.",
+    "Price the no-Conductivity case (Ignite fails on the boss), with Elemental Penetration then worth ×1.3. It may well be a wash, so say so.",
+    "Add a second pool. A Runic Ward overflow is spent; an Energy Shield body or a block source is not."
+   ],
+   "factcheck": [
+    {
+     "claim": "Falling Thunder: 50% more per charge, 100% more if any were consumed, 3 projectiles per charge; 1.0 quality gives 30% more per charge (line 989)",
+     "verdict": "ok",
+     "note": "Cached page and line 989 match. Line 637 swaps the old 20% chance not to consume a charge for 20% increased Shock magnitude."
+    },
+    {
+     "claim": "Only Overflowing Power remains as a maximum-charge source (line 806)",
+     "verdict": "ok",
+     "note": "Line 806: notables that granted +2 now grant +1 to Maximum of a Charge, and every other source is removed."
+    }
+   ],
+   "comment": "The cycle timing is the best in the round, and the damage assumptions look as if a vendor priced them. Show me the weapon, then show me what happens when the slam lands during your 0.83 s plant."
+  },
+  {
+   "build": "005-resource-alchemist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 5,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "Two Rubies × 20 × 2 = 80 matching Essence Drain's 80 cap is the cleanest Cast on Charm Use maths this round (L16).",
+    "Reading A against Reading B is priced both ways. The floor leads, and test 1 settles it (L18).",
+    "It is an original use of 1.0's Decay mechanic and Herald of the Dreamer, with Empire's Grasp honestly called a stat stick."
+   ],
+   "criticisms": [
+    "What kills you: everything. About 4,500 Life, 1,100–1,400 Armour, 15% PDR and a 40–140 Ward pool that Explosive Transmutation spends. You stand still to cast Wrath. This is the weakest defence sheet in the round.",
+    "Essence Drain is both socketed in Cast on Charm Use and self-cast to open. One gem cannot be in both places, so either you need a second copy or the opener is not available.",
+    "Dreamer's Wrath has no page. Its cost, cooldown and supports are all unknown, yet the whole withdrawal hangs on it. The 6.2k floor is low, and it is unverified anyway.",
+    "Despair socketed into Hand of Chayula is assumed to work. If Hand does not take a curse, the ×1.25 goes."
+   ],
+   "suggestions": [
+    "Fix the Essence Drain duplicate: say which copy is socketed where, or drop the opener.",
+    "Stack Chaos Resistance and an Energy Shield body. With Chayula's Gift and capped chaos, Energy Shield is a real second pool for a caster. Chayula's Gift is not even taken here, and it should replace Choice of Power if the defences stay this thin.",
+    "Make 'does Hand of Chayula apply its socketed curse?' a day-one test next to the Decay reading."
+   ],
+   "factcheck": [
+    {
+     "claim": "Essence Drain at gem 20: 454.8 Chaos DoT and 227.4 Decay per second (line 945)",
+     "verdict": "ok",
+     "note": "Line 945 matches. Line 935 gives a slightly different low end (16.5 at level 3), but both agree on 454.8 at gem 20."
+    },
+    {
+     "claim": "Herald of the Dreamer grants Herald of Chayula and Dreamer's Wrath, which explodes living targets with Decay",
+     "verdict": "ok",
+     "note": "Line 767 matches. The 13 per Decay and 10 Decay per hit come from the datamined page, which the build ranks correctly as leaked."
+    }
+   ],
+   "comment": "A splendid bank with no vault door. You can account for every point of Decay, and nothing stands between 4,500 Life and the first slam you meet while casting."
+  },
+  {
+   "build": "005-trigger-architect",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "Reading Incinerate's −98% Energy and dropping Cast on Ignite is exactly the forensic catch the Guild wants.",
+    "This is the only build that prices Fireflower's worst case honestly: 13.3 ignites/s, 280/s after resistance, with Heatproof as a layer that answers it. It also gives net recovery per second (+85/s) on a lone boss.",
+    "The no-flask floor, at −49/s Mana and a pool that lasts 22 s before DPS falls to 5.6k, is a real fallback with a known loss."
+   ],
+   "criticisms": [
+    "L2 is missed: the Ignite duration uses the old 4 s base. Line 543 makes it 5 s, so the stack lasts 5 × 2.2 = 11 s, not 8.8 s. That is upside, but every figure that depends on duration is wrong.",
+    "What kills you: 5,000 Life with Armour (3,000) as the only unspent layer, rooted during a 4.5 s channel with a 50% movement penalty. The Focus's Energy Shield is named but not given a number.",
+    "Four Rubies spending Bloom charges depend on Blooms restoring every charm, which is unconfirmed. If they share, Fireball and part of the fuel collapse together.",
+    "The bank-and-channel rhythm means 2.1 s of Flammability casting plus 4.5 s rooted per cycle. There is little free time to dodge."
+   ],
+   "suggestions": [
+    "Redo the Ignite line at a 5 s base (line 543) and update the 11.8k and 5.6k figures.",
+    "Put a number on the Focus's Energy Shield. Consider an Armour/Energy Shield body so the second pool is real.",
+    "Plan a dodge window: cast Flammability while moving where possible, and leave the channel early when a slam is telegraphed. Price that loss."
+   ],
+   "factcheck": [
+    {
+     "claim": "Ignites last 4 × 2.2 = 8.8 s",
+     "verdict": "wrong",
+     "note": "Line 543: 'The base duration of Ignite is now 5 seconds (previously 4 seconds).' With 75% from Eternal Flame I (line 1201) and 45% from the tree, it is 11 s."
+    },
+    {
+     "claim": "Incinerate deals 39–201.4 Fire per second at gems 9–20 with a 50% movement penalty (line 905)",
+     "verdict": "ok",
+     "note": "Line 905 matches."
+    }
+   ],
+   "comment": "The best-engineered machine in the round, and it has an out-of-date duration in its gearbox. Fix line 543, give the Energy Shield a number, and I will sign off on it."
+  }
+ ],
+ "run": {
+  "secs": 116,
+  "lookups": 5,
+  "cost": 1.1566104000000001,
+  "agent": "claude"
+ }
+}

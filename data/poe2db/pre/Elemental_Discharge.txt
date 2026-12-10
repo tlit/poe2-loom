@@ -1,10 +1,10 @@
 # poe2db: Elemental_Discharge
 # source: https://poe2db.tw/us/Elemental_Discharge
-# fetched: 2026-12-06T17:25:31.870Z
-# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+# fetched: 2026-12-10T01:23:20.992Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
 
 - Elemental Discharge SupportGemElementalDischarge
-- Supported Gem /73
+- Supported Gem /83
 Elemental Discharge
 Support
 Spell, AoE, Trigger, Lightning, Cold, Fire, Payoff
@@ -30,6 +30,8 @@ Discharge radius is 2 metres
 is area damage [1]
 triggered by supported spell consuming ignite freeze shock on hit [1]
 Place into a Skill's Support Gem socket in the Skills Panel to apply its effects to that Skill. You cannot have multiple Support Gems of the same Category socketed within one Skill.
+- Inherently Triggered Skills and Supports which had 0 Mana Cost now have no Cost. Previously this caused sources of added costs (Mana, Life cost, Rage) to apply to these Triggered Skills. The following Skills and Supports are affected by this change: Accelerated Growth, Armour Explosion, Battershout, Blood Explosion, Bone Shrapnel Explosion, Brambleslam, Burning Inscription, Bursting Fen Toads, Caltrops, Catalysing Discharge, Charged Mark Support, Corrupted Cry, Coursing Current, Crash Lightning, Crater, Creeping Chill, Dark Consequences, Deadly Resolve, Decompose, Electromagnetism, Elemental Discharge, Elemental Surge, Embrace The Fall, Empowered Sparks, Fan the Flames, Fiery Death, Fiery Reclamation, Flame Pillar, Fortifying Cry, Fragment Self, Gale Force, Grim Resurrection, Grisly Pyre, Haemocrystals, Hailstorm, Ice Fragments, Iron Ward, Living Lightning, Mana Flare, Meteor, Molten Shower, Plague Bearer, Plague Burst, Poison Spores, Profane Decay, Quill Burst, Righteous Descent, Shattering Spite, Skittering Stone, Soaring Midnight, Starborn Onslaught, Starfall, Static Shocks, Summon Wolf, Tawhoa's Vengeance, Twisted Pact, Valako's Charge, Volcanic Eruption, and Volcanic Steps.
+- Elemental Discharge:No longer deals Damage based off a percentage of your Intelligence, it now has Spell Damage scaling based on the level of the gem it supports.
 Show hidden stats
 ## Skill Gems /1
 Tier | Gems
@@ -49,13 +51,13 @@ Class
 Support Gems
 ItemType
 Metadata/Items/Gems/SupportGemElementalDischarge
-## Version history /2
+## Version history /3
 Version | Changes
+1.0.0 | - Inherently Triggered Skills and Supports which had 0 Mana Cost now have no Cost. Previously this caused sources of added costs (Mana, Life cost, Rage) to apply to these Triggered Skills. The following Skills and Supports are affected by this change: Accelerated Growth, Armour Explosion, Battershout, Blood Explosion, Bone Shrapnel Explosion, Brambleslam, Burning Inscription, Bursting Fen Toads, Caltrops, Catalysing Discharge, Charged Mark Support, Corrupted Cry, Coursing Current, Crash Lightning, Crater, Creeping Chill, Dark Consequences, Deadly Resolve, Decompose, Electromagnetism, Elemental Discharge, Elemental Surge, Embrace The Fall, Empowered Sparks, Fan the Flames, Fiery Death, Fiery Reclamation, Flame Pillar, Fortifying Cry, Fragment Self, Gale Force, Grim Resurrection, Grisly Pyre, Haemocrystals, Hailstorm, Ice Fragments, Iron Ward, Living Lightning, Mana Flare, Meteor, Molten Shower, Plague Bearer, Plague Burst, Poison Spores, Profane Decay, Quill Burst, Righteous Descent, Shattering Spite, Skittering Stone, Soaring Midnight, Starborn Onslaught, Starfall, Static Shocks, Summon Wolf, Tawhoa's Vengeance, Twisted Pact, Valako's Charge, Volcanic Eruption, and Volcanic Steps.
+- Elemental Discharge:No longer deals Damage based off a percentage of your Intelligence, it now has Spell Damage scaling based on the level of the gem it supports.
 0.2.0g | * Most Skills that have no mana cost which you don't cast yourself are now also granted a hidden no skill cost stat preventing them from gaining additional costs, such as from Lich's Eldritch Empowerment Notable Passive Skill. Examples include Elemental Discharge, Impending Doom's Doom Blast and Blink. Spells you cast yourself granted from Wands and Staves will still be able to get additional costs.
 0.1.1 | * Fixed a bug where Mana Flare, Elemental Discharge, and the version of Ember Fusillade triggered by Dusk Vigil were not considered triggered skills (and therefore could be supported by some supports they don't apply to triggered skills)
-## Supported Gem /73
-- Allow Type: Spell, Damage, AND
-- Excluded Type: SkillConsumesFreeze, SkillConsumesIgnite, OR, SkillConsumesShock, OR, SupportedByElementalDischarge, NOT, AND
+## Supported Gem /83
 FireboltLaunch a fiery Projectile towards a target. The Projectile explodes on impact, damaging foes in a small area.
 Ice NovaConjure a wave of ice in all directions, Knocking Back enemies based on how close they are to you. Casting Ice Nova targeting near a Frostbolt Projectile will cause it to originate from the Frostbolt instead of you. Consumes a Cold Infusion if possible to leave a patch of Chilled Ground.
 Detonate DeadCause a Corpse to violently explode, damaging surrounding enemies.
@@ -79,7 +81,13 @@ FrostboltFire a slow-moving Piercing Projectile that is effective at Chilling en
 Dark PactSacrifice the life of a Minion to deal Chaos damage in an area around it. If you have no Minions, your own life is sacrificed instead.
 Abyssal PactSacrifice some of a damageable Minion's life to deal Physical damage in an area around it.
 Skeletal Frost MageActivate to summon Reviving Skeletal Frost Mages that can envelop your Minions in an icy shield on Command.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
 Skeletal Storm MageActivate to summon Reviving Skeletal Storm Mages that can call down a lightning strike on dead Skeletons on Command.
+Skeletal Storm Mage Minion
+Command: {0}
+Death Storm
 SoulrendFire a Piercing Projectile that seeks out enemies. Enemies hit are inflicted with a Debuff that Hinders them and deals Chaos damage over time for a short duration.
 Flame WallCreate a wall of Fire in front of you, which Ignites everything within its area. Any Projectiles fired through the wall by you and Allies deal added Fire damage. Consumes a Lightning Infusion if possible to also add Lightning damage to the Projectiles.
 HexblastDetonate a Curse on every enemy in an area, causing explosions of Chaos damage but removing the Curse. Can only detonate Curses for which at least half of the duration has expired.
@@ -100,6 +108,9 @@ Solar OrbCreate a fiery Orb that periodically releases fiery pulses. Enemies tha
 FireballLaunch a large ball of Fire which explodes on impact. The explosion Consumes a Fire Infusion if possible to launch a ring of smaller firebolts.
 Freezing ShardsLaunch icy Projectiles in a sweeping arc. Multiple Projectiles can hit the same enemy.
 DecomposeConsume a Corpse to create a cloud of flammable Poisonous gas. Any Burning effects or Detonator skills will explode the gas cloud, creating a fiery explosion.
+Dark EffigyRaise a Totem that bombards enemies afflicted by Chaos damage over time Debuffs.
+Dark Effigy
+Vile Effusion
 Bone BlastConjure a circle of ritual inscriptions that last for a short duration. When the duration ends, spikes of bone erupt from enemies in the area, damaging them and potentially causing Bleeding.
 Living BombPlant a seed of Fire inside an enemy. Dealing enough damage to the enemy, or killing it outright, causes the seed to explode, dealing damage in an area and leaving behind a Fire Infusion Remnant.
 UntetherPlant a seed of Abyssal Energy on the enemy's heart. Dealing enough damage to the enemy, or killing it outright, causes their heart to explode, dealing Physical damage in an area.
@@ -113,20 +124,51 @@ Elemental StormCreate a stationary Fire, Cold or Lightning storm at a target loc
 DecomposeConsume a Corpse to create a cloud of flammable Poisonous gas. Any Burning effects or Detonator skills will explode the gas cloud, creating a fiery explosion.
 Elemental ExpressionCreate a fiery explosion, an arcing bolt of lightning, or an icy wave of projectiles. The chance for an explosion is proportional to your Strength, for a bolt proportional to your Dexterity, and for a wave proportional to your Intelligence.
 Navira, the Last MirageSummon Navira, an invulnerable Water Djinn Minion to do your bidding. Navira will only act when you Command her to do so, bestowing restorative blessings upon you and your Allies with her Spells.
+Navira, the Last Mirage
+Command: {0}
+Navira's Fracturing Command: {0}
+Navira's Fracturing
 Ruzhan, the Blazing SwordSummon Ruzhan, an invulnerable Flame Djinn Minion, to do your bidding. Ruzhan emerges to Strike enemies with his greatsword whenever you use a damaging Skill, and casts devastating Fire Spells when Commanded to do so.
+Ruzhan, the Blazing Sword
+Command: {0}
+Ruzhan's Trap Command: {0}
+Ruzhan's Trap
+Ruzhan's Reckoning Command: {0}
+Ruzhan's Reckoning
+Ruzhan's Fury Command: {0}
+Ruzhan's Fury
 Kelari, the Tainted SandsSummon Kelari, an invulnerable Sand Djinn Minion, to do your bidding. Kelari will only act when you Command him to do so. Kelari delivers swift Hits with massive Critical Hit potential.
+Kelari, the Tainted Sands
+Command: {0}
+Kelari's Deception Command: {0}
+Kelari's Deception
+Kelari's Judgment Command: {0}
+Kelari's Judgment
 Kelari's MaledictionHarness Kelari's power to passively Consume Corpses in your Presence, causing Corpse Beetle Minions to burst forth. The Beetles passively follow you until Commanded. On your Command, they rush the target and explode.
+Kelari's Malediction
+Command: {0}
 Moment of VulnerabilitySend out a temporal Nova to take advantage of enemies' moment of vulnerability. Hitting enemies that are Primed for Stun, Electrocution, or Freeze causes a visage of them to appear, lasting as long as the original target would have been affected by the form of Immobilisation used to create the visage. A portion of the damage dealt to visages is also dealt to the original.
 Ancestral SpiritsThis skill is Triggered each time you summon a Totem, summoning an Ancestral Spirit Minion to fight for you. If the Totem dies then the Ancestral Spirit triggered by it's summoning will die too.
 EntangleConjures a rootbound fissure that crawls forward, damaging enemies in its path. While the fissure persists, vines lash out from it and attach to nearby enemies, damaging and Slowing them.
 Thrashing VinesSpur the growth of huge vines, which emerge randomly within the target area. The vines crash to the ground then retreat, targeting nearby enemies if possible.
 BriarpatchWhile active, a portion of the Physical Attack damage you deal is stored. Casting a Spell uses the stored damage to create a patch of Thorny Ground that deals Spell damage to moving enemies.
+The Stars AnswerLeash the stars themselves by leveraging your vast magical power, repeatedly Triggering Starfall targeting an enemy in an area around you, or a random location in that area if no enemies can be targeted.
+The Stars Answer
+Starfall
+ApocalypseBuild Glory by Hitting enemies with Elemental damage. When you have maximum Glory, you may become the walking Apocalypse for a duration, Triggering one of multiple powerful Elemental Skills at an interval while this Buff lasts.
+Apocalypse
+Hailstorm
+Meteor
+Crash Lightning
 Frostflame NovaUnleash a wave of volatile ice that feeds on flames. While the wave doesn't deal damage, the ice latches onto Ignited enemies, refreshing the duration of their active Ignite and rapidly Freezing them but preventing them from being Ignited further until the Ignite expires.
 SkyfallBuild Glory by spending Runic Ward. When you have maximum Glory, you may call down a mass of Verisium from the sky, dealing high damage at the targeted location and summoning a Temporary Minion. Targeting close to you will cause you to jump back as you cast. Consumes a Verisium Infusion, if possible, to increase the number of Minions summoned.
 Detonate LivingSpend Runic Ward to cause a destabilising Hit against an enemy under the Culling Strike Threshold, making them violently explode. Highlights enemies under the Culling Strike Threshold.
 Bitter DeadSpend Ward and target an area, transforming Corpses into bitter cores that seek out enemies and Chill enemies near them. The cores explode at the end of their duration, creating runes which deal additional Cold damage over time.
 Grim PillarsSpend Runic Ward to cause damaging Ice-Crystal spears to erupt from the ground around you. These spears can be destroyed for an explosion of Cold damage.
 Wardbound MinionsSpend all your Runic Ward to summon Temporary Wardbound Casters. These Minions target nearby enemies with damaging Cold Spells.
+Explosive TransmutationWhile active, picking up Remnants Triggers a deadly explosion, dealing damage at the location of the Remnant based on the type of Remnant picked up.
+Explosive Transmutation
+Transmutation Explosion
 Edit
 Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
 ## Sites

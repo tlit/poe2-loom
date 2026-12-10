@@ -1,0 +1,274 @@
+{
+ "id": "003-farmer",
+ "round": 3,
+ "persona": "farmer",
+ "personaName": "The Juiced Farmer",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "Hollow Cyclone: Palm-Charged Whirling Assault Martial Artist",
+  "pitch": "In maps you dash with Killing Palm, pack after pack, and it stacks Power Charges as it culls. On rares and bosses you channel Hollow Form, and a ring of illusions spin Whirling Assault around you, spending the charges for burst. The loop runs on one movement-clear button and one spend button, so it plays well in juiced maps, and the Lochtonial Caress Stone-Fist gloves top up charges for the whole party.",
+  "class": "Monk",
+  "ascendancy": "Martial Artist: 1) Hollow Form Technique (Labyrinth 1: the engine, so take it first). 2) Way of the Stonefist (turns Lochtonial Caress into its Stone-Fist version; the gear note shows this). 3) Way of the Mountain (an Immobilise lands, you gain a Mountain's Teachings stack, and the next Hollow Form spends it for 15% more damage). 4) Fourth pick is speculative: whichever Martial Artist notable gives the most defence. I could not read the 1.0 Martial Artist tree (poe2db answered 522 and poe2wiki blocks bots), so I name no fourth notable.",
+  "engine": "Killing Palm is the map button. It dashes to a target and strikes, then chains on to 2–4 more targets (the 1.0 cap). It culls, and Charge Profusion II gives extra Power Charges on top of the ones it makes. Rapid Attacks II keeps the chain snappy. Rage III and Ancestral Call II make each Palm hit splash onto nearby enemies, so Palm clears and gathers charges in the same press. Hollow Form is a channelled Martial Artist skill. While you channel it, illusions attack nearby enemies with the socketed melee attack, here Whirling Assault. Heightened Charges gives a 25% chance (1.0 wording) to double the benefit when a charge is consumed, which suggests Hollow Form spends Power Charges for its payoff. That is inferred, because I could not read the skill text. Heavy Swing (35% more melee Physical, 10% less Attack Speed) and Magnified Area II (45% increased Area) make each illusion's spin hit harder and wider. The key 1.0 change: 'Hollow Form now has You cannot gain Power Charges while using this Skill.' The 0.5.5 loop of refilling charges in the middle of the channel is dead. 1.0 forces a cycle instead: Palm to fill charges, channel Hollow Form to spend them, Palm again. The runeforged Lochtonial Caress roll ('5-10% chance to grant a Power Charge to Allies in your Presence on Hit') still matters, because Killing Palm hits feed your charges between channels. Read literally, it may also feed party members, though they could not gain charges while channelling either.",
+  "skills": [
+   {
+    "name": "Hollow Form",
+    "role": "single-target",
+    "set": 1,
+    "supports": [
+     "Whirling Assault",
+     "Heavy Swing",
+     "Heightened Charges",
+     "Magnified Area II",
+     "Brutality I"
+    ],
+    "why": "This is the screenshot's socket list. The first socket, Whirling Assault, is the attack the illusions use, not a support. Blindside 'Can no longer be obtained' in 1.0 (line 1149), so Brutality I fills that socket. Its 1.0 line is 'Gain 25% of Damage as Extra Physical Damage, and Deal 50% less Elemental Damage'. This is a pure-physical Heavy Swing build with no elemental payoff, so the downside costs almost nothing. If your Whirling Assault rolls elemental from gear, swap Brutality I for Concentrated Area."
+   },
+   {
+    "name": "Killing Palm",
+    "role": "clear",
+    "set": 1,
+    "supports": [
+     "Rapid Attacks II",
+     "Charge Profusion II",
+     "Rage III",
+     "Ancestral Call II"
+    ],
+    "why": "Exactly as in the screenshot. It is the map button and the charge generator. 1.0 caps the chain at 2–4 extra targets (line 995), so it no longer clears a whole screen in one press. Expect two or three presses per pack. Rapid Attacks II now gives 20% Attack Speed, down from 25% (line 1278)."
+   },
+   {
+    "name": "Whirling Assault",
+    "role": "main",
+    "set": 1,
+    "supports": [],
+    "why": "Not cast by you: it is socketed into Hollow Form for the illusions to use. 1.0: '1.5 seconds added attack time (previously 1 second total)', quality now gives Stun Buildup, and it no longer gains Area of Effect per level (line 1001). Each spin is slower, which is why Magnified Area II stays."
+   },
+   {
+    "name": "Wind Dancer",
+    "role": "buff",
+    "set": 1,
+    "supports": [
+     "Second Wind I"
+    ],
+    "why": "Speculative pick. It is an evasion layer that needs no Power Charges, so it still protects you when the charges are spent. If its 1.0 form doesn't fit, take Ghost Dance or any Evasion/ES buff. One support only, and it is not used on another skill."
+   },
+   {
+    "name": "Blink",
+    "role": "movement",
+    "set": 1,
+    "supports": [],
+    "why": "A dodge that gets you out of slams while you channel. No supports needed, and that is on purpose: it is a utility key."
+   },
+   {
+    "name": "Herald of Ice",
+    "role": "aura",
+    "set": 1,
+    "supports": [],
+    "why": "Speculative, for clear. It needs elemental Freeze to explode, and Brutality I halves elemental damage, so it is a weak fit. Leave it out if Spirit is short. It is the first thing to drop."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Quarterstaff: high physical damage per second, +% Critical Hit Chance, Attack Speed, +levels to Melee Skills",
+    "why": "Both Killing Palm and Whirling Assault scale off the staff's physical hit.",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Lochtonial Caress (Stone-Fist version through Way of the Stonefist), runeforged at the Verisium Anvil",
+    "why": "From the screenshot: upgrading at the Verisium Anvil adds Runic Ward and rerolls the item's numbers. Only the runeforged roll '5-10% chance to grant a Power Charge to Allies in your Presence on Hit' matters, so aim for 8% or more. 1.0 lowers the Fist of Stone glove mods: +2% base crit (was 3%), 22% increased Area of Effect for Attacks (was 32%), 33% faster start of ES Recharge (was 55%), and per-level mods are now per 2 levels.",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet, Instilled with Well of Power",
+    "why": "From the screenshot: Well of Power mostly covers Mana sustain. Also get +Spirit, Energy Shield, and resistances.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Evasion/Energy Shield chest: %ES, %Evasion, resistances, +Spirit",
+    "why": "From the gear note: put Energy Shield and Evasion first and treat added Life as secondary.",
+    "required": false
+   },
+   {
+    "slot": "helmet",
+    "name": "Rare Evasion/ES helmet: ES, chaos resistance",
+    "why": "Gets chaos resistance to its 30% target.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare boots: 30%+ Movement Speed, ES, resistances",
+    "why": "Movement speed is clear speed between Palm chains.",
+    "required": false
+   },
+   {
+    "slot": "belt",
+    "name": "Rare belt: Stun Threshold, Life, resistances",
+    "why": "Stun Threshold, because Hollow Form is a channel and a stun breaks it.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: Attack Speed, resistances, Accuracy",
+    "why": "Fills resistances.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: chaos resistance, ES",
+    "why": "Fills chaos resistance.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Emergency recovery.",
+    "required": false
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Backup until Well of Power is instilled.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm / Stone Charm",
+    "why": "Answers Freeze and Stun.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Power Charge",
+    "why": "More maximum charges means a bigger spend per Hollow Form channel.",
+    "nodes": []
+   },
+   {
+    "keyword": "Quarterstaff",
+    "why": "Staff damage, attack speed and crit.",
+    "nodes": []
+   },
+   {
+    "keyword": "Area of Effect",
+    "why": "Whirling Assault no longer gains area per level in 1.0.",
+    "nodes": []
+   },
+   {
+    "keyword": "Energy Shield Recharge",
+    "why": "Main recovery, alongside the glove's faster-start mod.",
+    "nodes": []
+   },
+   {
+    "keyword": "Evasion Rating",
+    "why": "Main mitigation layer.",
+    "nodes": []
+   },
+   {
+    "keyword": "Stun Threshold",
+    "why": "Keeps the channel from being broken.",
+    "nodes": []
+   },
+   {
+    "keyword": "Immobilise",
+    "why": "Feeds Way of the Mountain.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Evasion: about 15–20k rating, roughly 55–65% chance to evade hits (speculative; depends on the 1.0 tree). This protects your own character, with no charges needed.",
+   "Energy Shield: 4–5k from Evasion/ES gear. Recovery is ES Recharge, with 33% faster start from the Fist of Stone gloves plus tree nodes.",
+   "Runic Ward from the runeforged Lochtonial Caress: a separate buffer on top of ES. The size depends on the roll, so I give no number.",
+   "Stun Threshold: aim for 3k+ (belt plus tree) so slams don't cancel a channel. Stone Charm as backup.",
+   "Life is a small secondary pool, about 1.5k, topped up by the Life Flask.",
+   "Ailments: Thawing Charm for Freeze; Stone Charm for Stun.",
+   "Chaos resistance target: 30% by red maps, 50%+ late.",
+   "No defence drains the Power Charges the damage spends, and none switches off an engine bonus."
+  ],
+  "progression": {
+   "levelling": "Killing Palm from Act 1 does both clear and charge-making. Before Hollow Form (first Labyrinth), there is no spender, so charges simply sit. Use Killing Palm alone, plus any staff strike for bosses. As soon as you can, put Whirling Assault into Hollow Form. The illusions use it, so you never need to press it yourself.",
+   "earlyMaps": "Rare-gear baseline: a staff with about 250 physical DPS, Evasion/ES gear, and resistances capped. The rare stage is Hollow Form, Killing Palm and these supports, with no Lochtonial Caress, and the build works there at lower charge uptime. Next take Way of the Stonefist plus Lochtonial Caress. Instil Well of Power when you can.",
+   "endgame": "Runeforge the gloves until the Power Charge roll is 8% or higher. Then put the rest into maximum Power Charges, a mirror-grade staff, and Evasion/ES gear. Target speed in juiced maps: two or three Palm presses per pack, and a Hollow Form channel only on rares and bosses."
+  },
+  "playstyle": "Two buttons for damage, four in all. In maps you press Killing Palm, which dashes and chains through each pack while it builds Power Charges. The charge counter on your buff bar climbs. On a rare or boss you hold Hollow Form. You'll see ghostly copies of yourself appear and spin Whirling Assault, and the charge counter drains. When it hits zero, let go, Palm a couple of times to refill, and channel again. You also have Blink to dodge and Wind Dancer as a buff. It feels like a dash-clear build with a burst button, not a sit-and-channel build.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "Biggest risk, released: Hollow Form 'cannot gain Power Charges while using this Skill' (line 769). The 0.5.5 self-sustaining loop is gone. Day-one test 1: Palm to full charges, then channel Hollow Form on a dummy and watch whether the counter refills. Expect it to stay at zero. If boss DPS falls below about 6k, fall back: drop Hollow Form, put Whirling Assault on your own bar with Heavy Swing, Magnified Area II and Brutality I, and keep Killing Palm. Expect about 40% less boss damage, because you lose the multiple illusions.",
+   "Blindside is gone in 1.0 (line 1149), so I replaced it with Brutality I.",
+   "Whirling Assault is slower in 1.0 (1.5 s added attack time, line 1001). If 'added attack time' does not scale with attack speed, Rapid Attacks-style speed buys little for Hollow Form.",
+   "Killing Palm's chain is capped at 2–4 targets (line 995), so it clears less of the screen.",
+   "The Fist of Stone glove mods are lower in 1.0 (lines 770–774).",
+   "Inferred, not checked: that Hollow Form spends Power Charges, how many illusions it makes, and what my fourth ascendancy notable should be. poe2db returned 522 and poe2wiki blocks automation."
+  ],
+  "evidence": [
+   {
+    "claim": "Hollow Form cannot gain Power Charges while channelled in 1.0",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 769",
+    "rank": "released"
+   },
+   {
+    "claim": "Blindside can no longer be obtained",
+    "source": "Version_1.0.0.txt line 1149",
+    "rank": "released"
+   },
+   {
+    "claim": "Whirling Assault: 1.5 s added attack time, no area per level",
+    "source": "Version_1.0.0.txt line 1001",
+    "rank": "released"
+   },
+   {
+    "claim": "Killing Palm chains 2–4 extra targets",
+    "source": "Version_1.0.0.txt line 995",
+    "rank": "released"
+   },
+   {
+    "claim": "Heightened Charges: 25% chance to double charge-consumption benefits; Rapid Attacks II 20% attack speed",
+    "source": "Version_1.0.0.txt lines 1223, 1278",
+    "rank": "released"
+   },
+   {
+    "claim": "Brutality I: 25% extra physical, 50% less elemental",
+    "source": "Version_1.0.0.txt line 1157",
+    "rank": "released"
+   },
+   {
+    "claim": "Fist of Stone glove mods lowered (crit +2%, Area 22%, ES recharge start 33%)",
+    "source": "Version_1.0.0.txt lines 770–774",
+    "rank": "released"
+   },
+   {
+    "claim": "Heavy Swing supports Whirling Assault; Magnified Area II 45% Area; Charge Profusion supports Killing Palm",
+    "source": "cached poe2db pages (pre-1.0 numbers; no 1.0 change found)",
+    "rank": "released"
+   },
+   {
+    "claim": "Hollow Form illusions attack with socketed melee attacks while you channel",
+    "source": "poe2wiki search-result snippet (page itself blocked)",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "L2: checked every named skill and support in the patch notes. I swapped Blindside and carried over the nerfs to Whirling Assault, Killing Palm and Rapid Attacks II.",
+   "L3: the boss DPS line is speculative. Average Whirling Assault hit about 1,950 (about 750 base × 1.35 Heavy Swing × 1.25 Brutality × 1.15 Rage × 1.35 crit average) × 4 illusions × about 4 spin hits = about 31k per channel. With a 2.5 s cycle that is about 12k boss DPS. Hold 70% channel uptime and refill with Palm the rest of the time, and it averages about 9k boss DPS. Unconfirmed: I could not read the base numbers.",
+   "L5: Evasion, ES, Runic Ward and Stun Threshold, plus ES Recharge, charms and 30% chaos resistance. Evasion and ES do not depend on charges.",
+   "L6: Killing Palm is the Power Charge primer from Act 1. Before the first Labyrinth there is no spender, and I say so.",
+   "L8: the button plan opens the playstyle, and I say what the charge counter and illusions look like.",
+   "L1, L9: each support is used once, and I checked the 'Supports' lines I could read.",
+   "L4: Brutality I's elemental downside is checked against a physical build.",
+   "L7, L10, L11: rare-gear stage first, a day-one test, and a fallback with its expected loss.",
+   "Broke on purpose: tree keywords have no notable names, because no 1.0 tree is imported."
+  ],
+  "inCharacter": "Palm, Palm, Palm, the pack's gone, next screen. Hollow Form only comes out for rares and the boss. 1.0 killed the endless-charge loop, so this is a pulse build now, not a hold-forever build. Still, two buttons and a dash is the sort of thing that runs fifteen maps an hour if the juice holds."
+ },
+ "run": {
+  "secs": 188,
+  "lookups": 21,
+  "cost": 0.70343691,
+  "agent": "claude"
+ }
+}

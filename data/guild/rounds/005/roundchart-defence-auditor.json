@@ -1,0 +1,605 @@
+{
+ "nodes": [
+  {
+   "id": "firestorm",
+   "label": "Firestorm",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Main damage: a shrunken 2.12 m storm on the boss, about 92% of boss damage",
+   "detail": [
+    "1.0 line 903: 133–200 Fire at gem 20; Fire Infusion gives 100% MORE damage",
+    "One bolt every 0.2 s for 6 s; can hit each enemy only once every 0.15 s",
+    "Floor: 3,925 DPS uninfused, 7,536 infused, 5,730 at 50% Infusion uptime",
+    "Concentrated Area halves the area so nearly every bolt lands on a pinnacle"
+   ],
+   "supports": [
+    "Concentrated Area",
+    "Controlled Destruction",
+    "Ignite II"
+   ]
+  },
+  {
+   "id": "ignite",
+   "label": "Ignite",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Firestorm bolts Ignite the boss; each Ignite fires Fireflower's self-hit",
+   "detail": [
+    "Ignite II: 40% more Flammability Magnitude, 25% faster (line 1230)",
+    "Ignite damage itself is about 85 DPS, under 2% of the total",
+    "Its real job is to start the loop; '5 Ignites a second' on a pinnacle is not shown"
+   ],
+   "supports": []
+  },
+  {
+   "id": "fireflower",
+   "label": "Fireflower",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Take 100 Fire Damage when you Ignite an enemy: the self-hit that drives the Ruby",
+   "detail": [
+    "Also +1–4 Fire skills, 30–40% increased Mana Regeneration, +10–15 Spirit",
+    "Not mentioned in the 1.0 notes",
+    "About 125 Life a second on a boss, up to ~1,000 in a dense pack: what kills you"
+   ],
+   "supports": []
+  },
+  {
+   "id": "ruby-charm",
+   "label": "Ruby Charm",
+   "type": "gear",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Used when you take Fire damage from a Hit; 20 of 40 charges",
+   "detail": [
+    "Day-one test 2: is Fireflower's damage a Hit?",
+    "Fallback if not: hand-cast Living Bomb in maps too"
+   ],
+   "supports": []
+  },
+  {
+   "id": "bijouborne",
+   "label": "Bijouborne",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Belt: grants Cast on Charm Use and +2 Charm Slots",
+   "detail": [
+    "20–30% increased Charm Charges gained",
+    "10–50% reduced Charm Effect Duration lets the Ruby fire again sooner"
+   ],
+   "supports": []
+  },
+  {
+   "id": "cast-on-charm-use",
+   "label": "Cast on Charm Use",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "52 Energy per Ruby use against Living Bomb's 60 cap, so every second use triggers",
+   "detail": [
+    "Gem level 11; 2 Energy per charge used, ~1.3 from level (uncited)",
+    "Spirit cost unread",
+    "One triggered Living Bomb about every 8.9 s with no kills"
+   ],
+   "supports": []
+  },
+  {
+   "id": "living-bomb",
+   "label": "Living Bomb",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Seed pops at 200% of Ailment Threshold and leaves a Fire Infusion Remnant",
+   "detail": [
+    "601 average at gem 20; ~350 DPS in the floor",
+    "Seed limit 1 per enemy in 1.0 (line 908)",
+    "Hand-cast on bosses and also triggered: the triggered seed may replace the hand-cast one"
+   ],
+   "supports": [
+    "Elemental Focus"
+   ]
+  },
+  {
+   "id": "fire-infusion",
+   "label": "Fire Infusion",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Collected automatically from any distance; doubles the next Firestorm",
+   "detail": [
+    "Line 895: Living Bomb Infusions collected automatically",
+    "Line 903: 100% MORE damage, bolts twice as often, storm grows 1.5 m",
+    "Floor assumes Infusion on 50% of storms, which is not derived (test 3)"
+   ],
+   "supports": []
+  },
+  {
+   "id": "explosive-transmutation",
+   "label": "Explosive Transmutation",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Explodes where a Remnant is picked up; Elemental Discharge consumes the boss's Ignite",
+   "detail": [
+    "30 Spirit; 7–30 Runic Ward per explosion; 0.5 s cooldown, 5 uses",
+    "Boss-side only if auto-collected Infusions count as a pickup (day-one test 1)",
+    "Ward-limited to one every ~4.9 s: about 81 DPS",
+    "Elemental Discharge counted as 0 in the floor"
+   ],
+   "supports": [
+    "Elemental Discharge"
+   ]
+  },
+  {
+   "id": "hollow-mask",
+   "label": "The Hollow Mask",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Grants Wildwood's Gifts; 15% additional Physical Damage Reduction; +13% Chaos Res",
+   "detail": [
+    "+60–80 Life, −10% to all Elemental Resistances",
+    "Runeforging adds 54 Runic Ward (pre-1.0 data; survival into 1.0 speculative)"
+   ],
+   "supports": []
+  },
+  {
+   "id": "wildwood-gifts",
+   "label": "Wildwood's Gifts",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Granted by The Hollow Mask: an Ancient Bloom every ~1.38 s",
+   "detail": [
+    "Level 2 granted skill",
+    "Mask gives 80–100% increased Spirit efficiency"
+   ],
+   "supports": []
+  },
+  {
+   "id": "ancient-blooms",
+   "label": "Ancient Blooms",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Restore 5 charm, life-flask or mana-flask charges; lone-boss income",
+   "detail": [
+    "0.72 a second × 5 × 1.25 ≈ 4.5 charm charges a second",
+    "One Ruby use per 4.4 s with no kills",
+    "Drop near you, so their Explosive Transmutation is clear only"
+   ],
+   "supports": []
+  },
+  {
+   "id": "runic-ward",
+   "label": "Runic Ward",
+   "type": "resource",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "~103 Ward at 5% a second: the Explosive Transmutation budget, not a defence layer",
+   "detail": [
+    "54 runeforged mask + 49 runeforged gloves, plus a staff roll",
+    "5.15 Ward a second against 25 per explosion",
+    "Rests on runeforging surviving into 1.0"
+   ],
+   "supports": []
+  },
+  {
+   "id": "empires-grasp",
+   "label": "Empire's Grasp",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Stat stick: Armour and runeforged +49 Ward; no knockback, so its 1.0 line never fires",
+   "detail": [
+    "396–475 Armour",
+    "1.0 removes Global Physical Damage (unused here) and adds Sundered Armour on knockback (line 394)"
+   ],
+   "supports": []
+  },
+  {
+   "id": "chayulas-gift",
+   "label": "Chayula's Gift",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Chaos Res doubled; 1.0 takes 20% of Physical as Chaos",
+   "detail": [
+    "Line 763: 20% of Physical Damage taken as Chaos",
+    "38% Chaos Res from gear doubles to 76%",
+    "Biggest single cut to pinnacle slams"
+   ],
+   "supports": []
+  },
+  {
+   "id": "armour-layer",
+   "label": "Armour and PDR",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "~7,000 Armour + 15% PDR: a 10k slam lands as ~6,640",
+   "detail": [
+    "7,000 / (7,000 + 80,000) ≈ 8%, plus 15% from The Hollow Mask",
+    "~4,500 Life survives one slam, not two: dodge the second",
+    "Where the 7,000 Armour comes from is not budgeted"
+   ],
+   "supports": []
+  },
+  {
+   "id": "unravelling",
+   "label": "Unravelling",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Chaos contributes to Ignite: about ×1.07 on an Ignite under 2% of damage",
+   "detail": [
+    "Line 761 option; requires Waking Dream",
+    "Only Chaos source counted is Flames of Chayula",
+    "Swap for Sap of Nightmares if a day-one test favours it"
+   ],
+   "supports": []
+  },
+  {
+   "id": "boss-dps",
+   "label": "Floor boss DPS ~6.2k",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "6.2k floor at 50% Infusion; ~4.4k uninfused; ~8.1k with Infusion on every storm",
+   "detail": [
+    "Firestorm 5,730 + Ignite 85 + Living Bomb 350 + Explosive Transmutation 81",
+    "Elemental Discharge and Fireflower gem levels left out"
+   ],
+   "supports": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "firestorm",
+   "to": "ignite",
+   "kind": "triggers",
+   "label": "bolts Ignite"
+  },
+  {
+   "from": "ignite",
+   "to": "fireflower",
+   "kind": "triggers",
+   "label": "each Ignite"
+  },
+  {
+   "from": "fireflower",
+   "to": "ruby-charm",
+   "kind": "triggers",
+   "label": "100 Fire self-hit"
+  },
+  {
+   "from": "bijouborne",
+   "to": "cast-on-charm-use",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "ruby-charm",
+   "to": "cast-on-charm-use",
+   "kind": "triggers",
+   "label": "2 Energy per charge"
+  },
+  {
+   "from": "cast-on-charm-use",
+   "to": "living-bomb",
+   "kind": "triggers",
+   "label": "every second use"
+  },
+  {
+   "from": "living-bomb",
+   "to": "fire-infusion",
+   "kind": "converts",
+   "label": "seed pops"
+  },
+  {
+   "from": "fire-infusion",
+   "to": "firestorm",
+   "kind": "scales",
+   "label": "100% more"
+  },
+  {
+   "from": "fire-infusion",
+   "to": "explosive-transmutation",
+   "kind": "triggers",
+   "label": "auto pickup, untested"
+  },
+  {
+   "from": "explosive-transmutation",
+   "to": "ignite",
+   "kind": "converts",
+   "label": "Discharge consumes Ignite"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "wildwood-gifts",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "wildwood-gifts",
+   "to": "ancient-blooms",
+   "kind": "enables",
+   "label": "Bloom every 1.38 s"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "ruby-charm",
+   "kind": "sustains",
+   "label": "5 charges each"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "explosive-transmutation",
+   "kind": "triggers",
+   "label": "near-side clear"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "runic-ward",
+   "kind": "sustains",
+   "label": "+54 runeforged"
+  },
+  {
+   "from": "empires-grasp",
+   "to": "runic-ward",
+   "kind": "sustains",
+   "label": "+49 runeforged"
+  },
+  {
+   "from": "runic-ward",
+   "to": "explosive-transmutation",
+   "kind": "sustains",
+   "label": "25 Ward each"
+  },
+  {
+   "from": "empires-grasp",
+   "to": "armour-layer",
+   "kind": "sustains",
+   "label": "Armour"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "armour-layer",
+   "kind": "scales",
+   "label": "15% PDR"
+  },
+  {
+   "from": "chayulas-gift",
+   "to": "armour-layer",
+   "kind": "scales",
+   "label": "20% Phys as Chaos"
+  },
+  {
+   "from": "unravelling",
+   "to": "ignite",
+   "kind": "scales",
+   "label": "×1.07 at best"
+  },
+  {
+   "from": "firestorm",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "~92% of damage"
+  },
+  {
+   "from": "living-bomb",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "~350 DPS"
+  },
+  {
+   "from": "explosive-transmutation",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "~81 DPS"
+  }
+ ],
+ "groups": [
+  {
+   "id": "self-ignite-loop",
+   "label": "Self-ignite loop",
+   "note": "",
+   "nodes": [
+    "fireflower",
+    "ruby-charm",
+    "bijouborne",
+    "cast-on-charm-use",
+    "living-bomb",
+    "fire-infusion"
+   ]
+  },
+  {
+   "id": "storm-damage",
+   "label": "Storm damage",
+   "note": "",
+   "nodes": [
+    "firestorm",
+    "ignite",
+    "explosive-transmutation",
+    "runic-ward",
+    "unravelling",
+    "boss-dps"
+   ]
+  },
+  {
+   "id": "bloom-income",
+   "label": "Bloom income",
+   "note": "",
+   "nodes": [
+    "hollow-mask",
+    "wildwood-gifts",
+    "ancient-blooms"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "What kills you",
+   "note": "",
+   "nodes": [
+    "empires-grasp",
+    "chayulas-gift",
+    "armour-layer"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Seed timing is the hinge",
+   "detail": "Every critic said the 50% Infusion uptime depends on a pinnacle reaching 200% of its Ailment Threshold inside one storm, and that figure is never derived. The Pinnacle Racer and the Resource Alchemist want the uninfused ~4.4k in the headline, with day-one test 3 placed above test 1.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Minion Conductor",
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "fire-infusion",
+    "living-bomb",
+    "boss-dps"
+   ]
+  },
+  {
+   "title": "Few Ignites on a pinnacle",
+   "detail": "The Crit Engineer pointed out that a 785 bolt against a pinnacle's Ailment Threshold gives only a small Ignite chance, so '5 Ignites a second' is probably far too high. Fewer Ignites mean fewer Fireflower hits, fewer Ruby uses and fewer triggered bombs, and the whole loop runs slower.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "ignite",
+    "fireflower",
+    "ruby-charm"
+   ]
+  },
+  {
+   "title": "Unravelling is a dead point",
+   "detail": "Six critics called it about ×1.07 on an Ignite under 2% of damage, and the Pinnacle Racer wants the swap made the default. The Minion Conductor argued that it only looks dead because Choice of Power's Purple Chaos stacks (perhaps +60% on the main hit) were left unpriced.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Minion Conductor",
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "unravelling"
+   ]
+  },
+  {
+   "title": "7,000 Armour not budgeted",
+   "detail": "The Attack Savant and the Pinnacle Racer noted that Empire's Grasp gives only 396–475 Armour, and the rest is put down to 'body and tree' with no figures. The slam arithmetic rests on that number.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Attack Savant",
+    "The Pinnacle Racer"
+   ],
+   "nodes": [
+    "armour-layer",
+    "empires-grasp"
+   ]
+  },
+  {
+   "title": "Ward machinery, tiny return",
+   "detail": "The Resource Alchemist and the Ailment Scholar found that one explosion every ~4.9 s is about 81 DPS for 30 Spirit and two runeforged uniques. Even that rests on runeforging surviving into 1.0.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "runic-ward",
+    "explosive-transmutation"
+   ]
+  },
+  {
+   "title": "Casting time off the timeline",
+   "detail": "The Pinnacle Racer and the Trigger Architect noted that the 2.25 s opener plus a recast every 6 s is about a third of the fight spent casting, and none of it is on the timeline. The Attack Savant added that a triggered seed may replace the hand-cast one now that each enemy holds only one seed.",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Racer",
+    "The Trigger Architect",
+    "The Attack Savant"
+   ],
+   "nodes": [
+    "firestorm",
+    "living-bomb"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Best defence sheet",
+   "detail": "All seven critics rated 'what kills you' the best defence writing of the round. It names Fireflower as the pack killer, works a 10k slam through Chayula's Gift, Armour and the mask's PDR (A/(A+10D) used correctly) to about 6,640 taken, and keeps Ward out of the layers because the engine spends it.",
+   "value": "high",
+   "by": [
+    "The Ailment Scholar",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Minion Conductor",
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "armour-layer",
+    "chayulas-gift",
+    "fireflower"
+   ]
+  },
+  {
+   "title": "Living Bomb feeds the storm",
+   "detail": "The Ailment Scholar called it the best mechanical find of the round, and the Attack Savant and the Trigger Architect agreed. Automatic Infusion collection (line 895) and 100% MORE (line 903) mean the loop pays the main skill a real ×2 rather than being bolted on.",
+   "value": "high",
+   "by": [
+    "The Ailment Scholar",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Trigger Architect",
+    "The Pinnacle Racer"
+   ],
+   "nodes": [
+    "living-bomb",
+    "fire-infusion",
+    "firestorm"
+   ]
+  },
+  {
+   "title": "Energy priced honestly",
+   "detail": "The Trigger Architect said this is the only build to include the level-11 bonus. Every critic accepted 52 Energy against Living Bomb's 60 cap, priced at every second Ruby use.",
+   "value": "medium",
+   "by": [
+    "The Trigger Architect",
+    "The Ailment Scholar",
+    "The Crit Engineer",
+    "The Resource Alchemist",
+    "The Pinnacle Racer"
+   ],
+   "nodes": [
+    "cast-on-charm-use",
+    "ruby-charm"
+   ]
+  }
+ ]
+}

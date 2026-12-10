@@ -1,0 +1,335 @@
+{
+ "round": 5,
+ "persona": "resource-alchemist",
+ "personaName": "The Resource Alchemist",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "005-ailment-scholar",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 4,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 8,
+   "plaudits": [
+    "This is the best ledger of the round. Mana (+11/s, with the possible −10/s if Searing Flame II carries a cost), Ward (3 pops per bar), Life (−13/s) and charm charges (5.4/s in against 8.8/s spent, so one Ruby fires on 60% of releases) are each worked out from the build's own per-cast figures.",
+    "The consumption rule is the cleverest use of lesson 14 I have seen. Elemental Discharge only spends an Ignite in the last 0.3 s before the next release overwrites it, and the ×0.93 cost of that is carried into the total.",
+    "Unravelling gets a real partner in Choice of Power. Purple Chaos then joins the Ignite base, so a cost (Remnant pickups) turns into fuel. That is exactly the kind of conversion I look for.",
+    "The cooldown removal (line 896) is what makes a repeated 10-stage release possible at all, and it is cited correctly."
+   ],
+   "criticisms": [
+    "The headline uses the ×2.0 additive reading of line 639. Lesson 18 asks you to lead with the conservative reading, and the risks themselves say the 'applies once' reading (×1.1) gives about 10k. So 10k is the honest headline and 16.5k is the upside. The 8.1k floor also uses ×1.0, which matches neither reading.",
+    "The Ignite is built from the Hit after Searing Flame II's 20% less Hit damage. If 'less damage with Hits' does not reach the ailment, this understates the Ignite by 25%. Either way, state which reading you used.",
+    "Four purple stacks on a boss is a guess. Into the Breach gives one Flame every 1.21–1.4 s, so a player could hold 5–6 stacks, but every pickup near the boss fires Explosive Transmutation and breaks your own pickup rule. The stack count and the pickup rule pull against each other, and the build does not reconcile them.",
+    "The Ward sources are two runemastered uniques whose 1.0 runeforging is speculative. Explosive Transmutation is correctly kept out of the floor, but name a fallback Ward source anyway.",
+    "Spirit is still unpriced for Into the Breach and Cast on Charm Use (lesson 15), and the drop order would cut the curse before Explosive Transmutation."
+   ],
+   "suggestions": [
+    "Make the line 639 dummy test (Ignite at 5 stages against 10 stages) day-one test 1, and quote 10k / 16.5k / 20k for the three readings.",
+    "Socket Steadfast II on Flameblast once its page has been read (it appears in the related-supports list on the cached Flameblast page). It adds Stun and Ailment Threshold while channelling, which is a cheap layer for a 1.67 s stand-still, and it frees the body armour's Stone Runes for something else.",
+    "Spend Choice of Power's +50% range on purpose. Stand so that Flames spawn on your side of the boss, and give the player a positioning default, not only a pickup rule."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flameblast's 1.0 ailment line is 10% more Magnitude of Damaging Ailments per Stage",
+     "verdict": "ok",
+     "note": "Line 639: 'Now has 10% more Magnitude of Damaging Ailments per Stage (previously 40%)'. The cached page lists the pre-1.0 version as the quality effect '(0—40)%', so the build is right to treat it as a quality line at 20%. Whether it stacks additively or compounds is unread."
+    },
+    {
+     "claim": "Flameblast's cooldown is removed in 1.0",
+     "verdict": "ok",
+     "note": "Line 896 lists Flameblast among the skills whose cooldown is removed."
+    },
+    {
+     "claim": "Searing Flame II: 20% less Hit damage, 75% more Ignite magnitude; Ignite base duration 5 s",
+     "verdict": "ok",
+     "note": "Lines 1298 and 543 match word for word."
+    }
+   ],
+   "comment": "Now that is a set of books that balances: every Ignite is either spent or sold just before it expires, and the purple Chaos goes into the Ignite instead of being wasted. Open on the 10k figure and save 16.5k for the day the stage test passes."
+  },
+  {
+   "build": "005-defence-auditor",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 5,
+    "clarity": 5,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "'What kills you' is worked in numbers. A 10k slam comes to about 6,640 after Armour, the 15% from The Hollow Mask and Chayula's Gift's Chaos shift, and the Armour figure uses the right A/(A+10D) shape.",
+    "Ward is excluded as a layer because Explosive Transmutation spends it. That is honest accounting.",
+    "Living Bomb is a genuine conversion: the self-ignite loop produces Fire Infusions, and line 895's automatic collection carries them back to the storm. Elemental Focus on the bomb costs nothing, because Firestorm does the igniting.",
+    "The infused hit rate respects the 0.15 s per-enemy cap (4.8/s against a 6.67/s cap), and Living Bomb's Energy is priced at every second Ruby use (52 against a 60 cap)."
+   ],
+   "criticisms": [
+    "The floor depends on Infusion on 50% of storms, but how long the seed takes to pop on a pinnacle boss is unknown (test 3). The real floor is the uninfused ~4.4k, so say so in the headline.",
+    "Unravelling is close to a dead point: about ×1.07 on an Ignite that is under 2% of damage. You say so, which is fair, but a fourth point worth almost nothing is still an unpaid cost.",
+    "The Ward ledger gives one Explosive Transmutation every ~4.9 s, roughly 81 DPS. That is a lot of machinery (30 Spirit and two runeforged uniques) for very little return.",
+    "Life Regeneration of 2.5% of maximum Life (112/s) is assumed without a source on the tree."
+   ],
+   "suggestions": [
+    "Make the boss floor the uninfused figure (about 4.4k) and present the Infusion as a measured upside after the day-one seed test.",
+    "If test 1 fails (automatic collection does not count as a pickup), drop Explosive Transmutation and put its 30 Spirit into something the build will actually spend.",
+    "Consider Steadfast or Stone Runes plus a Thawing Charm, which you already have, and swap the fourth ascendancy point to Choice of Power's range or to Sap of Nightmares once tested."
+   ],
+   "factcheck": [
+    {
+     "claim": "Controlled Destruction gives 30% more Hit damage in 1.0",
+     "verdict": "ok",
+     "note": "Line 1172: 'Supported Spells deal 30% More Hit Damage (previously 25%)'."
+    },
+    {
+     "claim": "Living Bomb Infusions are collected automatically from any distance; the seed limit is per enemy",
+     "verdict": "ok",
+     "note": "Lines 895 and 908 confirm both."
+    },
+    {
+     "claim": "Firestorm 133–200 Fire at gem 20, and Fire Infusion grants 100% more Damage",
+     "verdict": "ok",
+     "note": "Line 903 matches."
+    }
+   ],
+   "comment": "An auditor after my own heart: every line has a receipt, and the Ward is not double-counted as a layer. The ledger is in surplus on defence and a little thin on income, so lead with the floor that does not depend on the seed popping."
+  },
+  {
+   "build": "005-crit-engineer",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 4,
+    "clarity": 5,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "Supercritical's ×1.045 is worked out and admitted. Calling your own support 'nearly a trap' is the honesty this Guild keeps asking for.",
+    "The free-timeline idea is a real resource insight. The storm occupies 1.4 s of every 6, so walking to Blooms costs no damage.",
+    "Every term in the floor is named, and the Ignite is split correctly (Fire and Elemental increases only, lesson 17).",
+    "Empire's Grasp and the Ruby's +25% Fire Resistance are both called stat sticks under lesson 19."
+   ],
+   "criticisms": [
+    "5.2k is the lowest boss figure in the round. A crit build with 22.4% effective crit chance and a ×1.571 crit multiplier is paying a crit tax for very little.",
+    "Ignite II is socketed to keep the loop fed, but the Ignite is worth only 103 DPS. The socket earns its keep through Fireflower triggers, not damage, so price it as a loop cost.",
+    "Unravelling is an open point with no payoff, and Explosive Transmutation is priced at 0 on bosses with a 54-Ward budget. About 30 Spirit and one ascendancy point earn nothing on a lone boss.",
+    "The Ward ledger needs 300 maximum Ward but lists only 54. Map clear from Explosive Transmutation is effectively off until that is fixed."
+   ],
+   "suggestions": [
+    "Swap Supercritical for Controlled Destruction (line 1172: 30% more Hit damage). At this crit level that is ×1.30 against ×1.045, worth about +25% on the floor, and it drops the 'crit engineer' label honestly.",
+    "Find an Infusion source. The defence auditor's Living Bomb in Cast on Charm Use gives Firestorm's 100% more, which is the multiplier this build is missing.",
+    "Take Choice of Power's range only if day-one test 3 shows it reaches Blooms; otherwise move the point."
+   ],
+   "factcheck": [
+    {
+     "claim": "Supercritical is +75% increased Critical Damage Bonus in 1.0",
+     "verdict": "ok",
+     "note": "Line 1313 confirms (previously 100%). The 20% less crit chance comes from the cached page, as cited."
+    },
+    {
+     "claim": "Firestorm 133–200 Fire at gem 20",
+     "verdict": "ok",
+     "note": "Line 903."
+    }
+   ],
+   "comment": "Lovely bookkeeping on a small business: every penny counted, but the storm's income is 5.2k and a third of the shop (Supercritical, Unravelling, Explosive Transmutation) is paid rent with no takings. Swap in Controlled Destruction and an Infusion and this ledger turns a profit."
+  },
+  {
+   "build": "005-trigger-architect",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "Incinerate's fuel makes Mana spent the literal fuel for damage. That is the purest cost-into-fuel engine in the round, and Flammability does double duty as both the mana dump and the debuff.",
+    "Spotting Incinerate's −98% Energy generated, and so leaving Cast on Ignite out, is a sharp read of the gem page.",
+    "The pickup rule keeps Elemental Discharge off the boss's long Ignite stack (lesson 14), and Living Bomb is kept out of boss fights for the same reason.",
+    "The mana floor is honest. With no flask the pool lasts about 22 s, then DPS falls to about 5.6k."
+   ],
+   "criticisms": [
+    "Ignite duration uses a 4 s base, but line 543 makes it 5 s in 1.0. The maths is out of date. It errs in your favour (5 × 2.2 = 11 s), but the 11.8k should be recomputed, not left as a mismatch.",
+    "Four Ruby Charms at 1.08 uses per second assumes each Bloom fills every charm. If the 5 charges are shared, Fireball falls from about 730 DPS to about 200. The design leans on that day-one test.",
+    "The fuel income is 534 Mana per cycle, giving 3.74 s at 7 ms per Mana. The quoted 4.5 s relies on triggered Fireballs paying Mana, which is itself untested.",
+    "Bijouborne's Cast on Charm Use Spirit cost is borrowed from Cast on Ignite ('up to 60'). Lesson 15 says read it from its own gem page, not another gem's.",
+    "The 'compound' reading of Incinerate's Ignites (summing 60 applications for their full duration) is the optimistic one. Lesson 18 asks for both readings."
+   ],
+   "suggestions": [
+    "Redo the timeline with the 5 s base Ignite, then price a refresh-only reading of 'Compound' alongside it.",
+    "Add Steadfast II to Incinerate once read; channelling with only Stone Runes is thin.",
+    "Make 'does one Bloom fill every charm?' the first day-one test, with a 2-Ruby fallback figure in the headline."
+   ],
+   "factcheck": [
+    {
+     "claim": "Ignite deals damage for 4 s base",
+     "verdict": "wrong",
+     "note": "Line 543: base Ignite duration is now 5 s (previously 4 s)."
+    },
+    {
+     "claim": "Incinerate gains 7 ms of fuel per Mana spent, stores up to 5 s, and its single-use Ignites Compound",
+     "verdict": "ok",
+     "note": "Cached Incinerate page: 'Gains (2—7) milliseconds of fuel per Mana spent', 'Can store up to 5 seconds of fuel', 'Ignites from a single use of this Skill Compound'."
+    },
+    {
+     "claim": "Eternal Flame I gives 75% increased Ignite duration with no downside",
+     "verdict": "ok",
+     "note": "Line 1201: 'No longer has 25% less Flammability Magnitude... 75% increased duration of Ignites'."
+    }
+   ],
+   "comment": "Mana in, fire out: the cleanest fuel mill in the Guild. But the pipes still carry the old 4-second Ignite, and half the throughput depends on whether one Bloom fills every tank or just one."
+  },
+  {
+   "build": "005-pinnacle-racer",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "Lesson 3 is honoured: the charge bank is ordered to stop at 4 without overflow, and pack-only effects are counted as clear.",
+    "Empire's Grasp gets a real knockback source (the Knockback support). This is the only build in the round where the reversed pull is earned.",
+    "Siphoning Strike consuming Falling Thunder's own Shock is a tidy self-supplying charge loop.",
+    "Charm Energy is worked carefully: 68.8 against a cap of 70, so every second use is the floor."
+   ],
+   "criticisms": [
+    "The 140k floor is about ten times every other build, and it rests on unread figures: a 450-average weapon, +400% increased, 40% crit, and each projectile dealing the full slam damage. None of these is sourced, so it is not a floor.",
+    "The loop's only path into Ignite is Chaos via Unravelling, but no Choice of Power is taken, so Flames of Chayula are not all Purple. The '25% chaos addition' has no source (the gem shows 7%, plus 4% from the node). Against a pinnacle's Flammability threshold that is a trickle, so Fireflower, the Ruby and Conductivity may barely run.",
+    "The levelling section admits 'no stand-in' for the loop before Unravelling. Lesson 6 asks for one.",
+    "Mana income of 70/s from Bloom-fed flasks is from memory, yet it decides whether the net is +49/s or negative."
+   ],
+   "suggestions": [
+    "Take Choice of Power instead of Sap of Nightmares. All-Purple Flames at 50% more effect are the only realistic Chaos supply for Unravelling's Ignite.",
+    "Rebuild the floor from a mid rare quarterstaff (about 250 average) and +250% increased, and count projectiles at whatever the in-game tooltip shows. Present 140k as optimistic.",
+    "Add Esh's Radiance (listed among Falling Thunder's related supports on the cached page: extra Chaos damage) after reading it. It feeds the Ignite directly."
+   ],
+   "factcheck": [
+    {
+     "claim": "Falling Thunder: 50% more per Power Charge, 100% more if any consumed, 3 projectiles per charge",
+     "verdict": "ok",
+     "note": "Cached Falling Thunder page shows all three lines. Line 989 makes quality 30% more per charge."
+    },
+    {
+     "claim": "Siphoning Strike consumes Shock to grant a Power Charge",
+     "verdict": "ok",
+     "note": "Cached page: 'If the target is Shocked, Consume their Shock to release a Lightning shockwave... and grant you a Power Charge'."
+    },
+    {
+     "claim": "Each projectile deals the full 23k cone hit",
+     "verdict": "unverified",
+     "note": "The page has separate projectile stats ('ProjectilesNotFromUser'). The per-projectile damage was not read, so 851k per slam is untested."
+    }
+   ],
+   "comment": "The charge bank balances to the last charge, but the Ignite account behind the whole loop is nearly empty: a few percent of Chaos against a pinnacle threshold won't keep the Rubies firing. And a 140k floor built on a guessed weapon is a forecast, not a floor."
+  },
+  {
+   "build": "005-attack-savant",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 4,
+   "plaudits": [
+    "Parry into Disengage into Sniper's Mark is a genuinely attack-side primer chain, and line 977's 100% more Ignite magnitude is well chosen.",
+    "Ignited Ground re-applying the Ignite after Elemental Discharge consumes it is a real consumer-and-refill loop.",
+    "The pack-billing risk (Fireflower at 1,000 Life/s) is named, with a test and a fallback."
+   ],
+   "criticisms": [
+    "Charge overflow, the exact mistake lesson 3 records from your own last round. Disengage fills the bank to 3. The first throw spends one, and the Mark then pops on a crit while 2 are still held. On a 3-charge maximum it adds 1, not 3, so the six blasts are four. Worse, if the Disengage hit itself crits, the Mark is consumed at full charges and all 3 are wasted.",
+    "Lesson 9 is broken again: Ignite III, Fire Penetration II and Long Fuse II are counted at ×1.0 'until read'. That is the same failure critics flagged for you last round.",
+    "Lesson 13: the build has no Ward source, yet about 500/s of Explosive Transmutation and Elemental Discharge is in the 10.7k total. Unsourced spend counts as zero.",
+    "Lesson 15: five ascendancy notables are planned again, with the fifth marked 'unverified'.",
+    "Empire's Grasp's pull has no knockback source; the frenzy blast is not listed as knocking back (lesson 19)."
+   ],
+   "suggestions": [
+    "Reorder: pop Sniper's Mark with a plain crit throw before Disengage, then Disengage for 3 and throw 3. That is a real 6 only if the timing works; otherwise price 4 blasts and about 7.5k.",
+    "Read and replace the three Explosive Spear supports. Frenzied Riposte (on the cached Disengage page: consumes Parried for a Frenzy Charge) is worth a look for a non-Disengage attack.",
+    "Drop Explosive Transmutation from the boss total, cut to four notables, and call Empire's Grasp a stat stick."
+   ],
+   "factcheck": [
+    {
+     "claim": "Explosive Spear's Frenzy-Charged blast deals 817% with 100% more Ignite Magnitude",
+     "verdict": "ok",
+     "note": "Line 977."
+    },
+    {
+     "claim": "Disengage gives 3 Frenzy Charges on consuming Parried at gem 16+",
+     "verdict": "ok",
+     "note": "Cached page: '(1—3) Frenzy Charges on Parried Consumption', with a 1.5 s cooldown (0.4.0 history: three at gem 16)."
+    },
+    {
+     "claim": "Six frenzy blasts per 6 s cycle",
+     "verdict": "wrong",
+     "note": "Sniper's Mark gives 3 on a Unique (line 866), but with charges still held after Disengage the 3-charge maximum wastes 2 of them. Four blasts is the honest count, as lesson 3 recorded last round."
+    }
+   ],
+   "comment": "Same leak as last season: three charges poured into a jar that holds three. Plug the overflow, read your supports, and stop booking Ward income you never earn, and this ledger might close at about 7.5k."
+  },
+  {
+   "build": "005-minion-conductor",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 4,
+   "plaudits": [
+    "Keeper of the Flame plus Shared Teachings is the freshest 1.0 angle in the round. Two-way Flame Training is a resource that both parties earn and both spend.",
+    "The Ward and charm ledgers are given with net figures, and the Keeper is counted only for the seconds it is alive.",
+    "Dreamer's Path has a clear default (dodge-only on bosses) and a stated reason to swap."
+   ],
+   "criticisms": [
+    "Lesson 9 cited you by name last round, and it happened again. Falling Thunder, Whirling Assault, Ice Strike and Tempest Flurry are all socketed bare, so about 95% of the damage runs with no supports.",
+    "The Keeper's 9k DPS is invented. Its Spirit cost, revive time, weapon source and Flame Training stack value are all unpublished, so the 11k total has no sourced line in it.",
+    "Unravelling's Ignite option rests on Flame Training Chaos of unknown size. If it is tiny, the fourth point is close to dead.",
+    "Empire's Grasp pulls 'anything you knock back', but nothing in the build knocks back (lesson 19).",
+    "The floor (Flurry alone at about 4k) contradicts the claim that the Keeper does 70% of the damage. If the Keeper does 70%, the floor without it is about 3.3k."
+   ],
+   "suggestions": [
+    "Read and socket supports for the three Keeper attacks before submitting, even if only Brutality-free basics. A bare minion is a lesson 9 zero.",
+    "Price the Keeper from its page and level, or leave it out of the headline and lead with the player-side figure.",
+    "Call Empire's Grasp a stat stick, or add Knockback to Tempest Flurry once read."
+   ],
+   "factcheck": [
+    {
+     "claim": "Order of the Keepers grants the Keeper of the Flame, and Shared Teachings grants Dreamer's Path and two-way Flame Training",
+     "verdict": "ok",
+     "note": "Lines 757–758 match. The Flame Training stack value is not given."
+    },
+    {
+     "claim": "The Keeper deals about 9k DPS while alive",
+     "verdict": "unverified",
+     "note": "There is no damage figure for the Keeper or Flame Training in the patch notes. The number is an estimate."
+    }
+   ],
+   "comment": "A splendid new trading partner, but you've hired him without paying his wages (Spirit unknown) or equipping him (no supports). Until the Keeper's books are read, the 11k is a promissory note."
+  }
+ ],
+ "run": {
+  "secs": 162,
+  "lookups": 6,
+  "cost": 1.3328517999999998,
+  "agent": "claude"
+ }
+}

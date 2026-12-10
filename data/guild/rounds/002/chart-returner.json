@@ -1,0 +1,980 @@
+{
+ "before": {
+  "nodes": [
+   {
+    "id": "skeletal-brute",
+    "label": "Skeletal Brute",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Main damage minion: Physical melee plus a Command Warcry",
+    "detail": [
+     "1.0: 20% more damage (line 950)",
+     "About 48 Spirit each",
+     "Three supports socketed, one of them Brutality II"
+    ],
+    "supports": [
+     "Brutality II",
+     "Feeding Frenzy II",
+     "Minion Mastery"
+    ]
+   },
+   {
+    "id": "brutality-ii",
+    "label": "Brutality II",
+    "type": "support",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Extra Physical damage, but 50% less Elemental damage",
+    "detail": [
+     "1.0: gain 25–30% of Damage as Extra Physical",
+     "50% less Elemental Damage",
+     "Socketed on the Brute, whose Roar deals Cold"
+    ]
+   },
+   {
+    "id": "feeding-frenzy-ii",
+    "label": "Feeding Frenzy II",
+    "type": "support",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "35% more minion damage; minions take 30% more damage",
+    "detail": [
+     "1.0 line 1208",
+     "Makes the army, the build's main defence, squishier"
+    ]
+   },
+   {
+    "id": "shattering-roar",
+    "label": "Shattering Roar",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Brute Command: consumes Freeze on enemies and allies for Cold blasts",
+    "detail": [
+     "326–489 Cold at gem level 20, 3 s cooldown (was 8 s)",
+     "Consumes Freeze on enemies and allies (gem text)"
+    ]
+   },
+   {
+    "id": "brute-melee",
+    "label": "Brute melee hits",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Heavy Physical hits, claimed to Stun Primed enemies",
+    "detail": [
+     "Build claims Stun on Primed enemies",
+     "Fact-check: 1.0 swaps Stun buildup for Immobilisation (line 751)"
+    ]
+   },
+   {
+    "id": "skeletal-frost-mage",
+    "label": "Skeletal Frost Mage",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Casts Ice Armour on allies by Command",
+    "detail": [
+     "Ice Armour: 6 s cooldown, 4 s duration in 1.0",
+     "Second copy of Minion Mastery socketed here"
+    ],
+    "supports": [
+     "Minion Mastery"
+    ]
+   },
+   {
+    "id": "ice-armour",
+    "label": "Ice Armour",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Allies count as Frozen, so the Roar may consume them",
+    "detail": [
+     "1.0 bug fix: targets treated as Frozen (line 1662)",
+     "Up about 67% of the time (4 s of every 6 s)",
+     "Combining it with the Roar is untested"
+    ]
+   },
+   {
+    "id": "skeletal-warrior",
+    "label": "Skeletal Warrior",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Front-line meat wall; the first two cost no base Spirit",
+    "detail": [
+     "Third copy of Minion Mastery socketed here"
+    ],
+    "supports": [
+     "Minion Mastery"
+    ]
+   },
+   {
+    "id": "bone-offering",
+    "label": "Bone Offering",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Army shield, pops on hits over 5% of Life, then 30% less damage for 1 s",
+    "detail": [
+     "1.0 line 940",
+     "The only spell recast on a timer"
+    ],
+    "supports": []
+   },
+   {
+    "id": "raise-zombie",
+    "label": "Raise Zombie",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Nostalgia slot: 20 s temporary zombies",
+    "detail": [
+     "Not a permanent horde in PoE2",
+     "Newcomers asked why it takes a slot"
+    ],
+    "supports": []
+   },
+   {
+    "id": "minion-wall",
+    "label": "Minion wall",
+    "type": "defence",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Skeletons stand between the player and the pack",
+    "detail": [
+     "Main defence layer, PoE1 style",
+     "Weakened by Feeding Frenzy II"
+    ]
+   },
+   {
+    "id": "covenant-of-ktash",
+    "label": "Covenant of K'Tash",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Area of more Minion Damage and Souls on kill; drains ES",
+    "detail": [
+     "1.0 line 737",
+     "Drains Energy Shield and stops its recharge",
+     "Build is pure Life, so unclear whether it runs"
+    ]
+   },
+   {
+    "id": "infernal-hounds",
+    "label": "Infernal Hounds",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Three Hounds with a charge-and-explode Fire Command",
+    "detail": [
+     "Loyal Hellhound plus Loyal Pack",
+     "No longer Companions in 1.0 (lines 731–732)"
+    ]
+   },
+   {
+    "id": "demon-magus",
+    "label": "Demon Magus",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Vassal of K'Tash minion that needs a socketed spell; none picked",
+    "detail": [
+     "Endgame step with an empty socket"
+    ]
+   },
+   {
+    "id": "spirit",
+    "label": "Spirit",
+    "type": "resource",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Limits army size; no budget table",
+    "detail": [
+     "Brutes about 48 each, Frost Mages on top",
+     "May fit only 1–2 Brutes"
+    ]
+   },
+   {
+    "id": "life-pool",
+    "label": "Life and resistances",
+    "type": "defence",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "About 4–5k Life (a guess), capped resistances, one flask",
+    "detail": [
+     "No personal mitigation",
+     "No ailment answer",
+     "No Chaos resistance plan"
+    ]
+   },
+   {
+    "id": "boss-damage",
+    "label": "Boss damage",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Roar blasts, Hound explosions and Brute melee; no number given",
+    "detail": [
+     "Depends on how many Brutes fit in the Spirit budget"
+    ]
+   },
+   {
+    "id": "survival",
+    "label": "Survival",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Rests almost entirely on the minion wall",
+    "detail": [
+     "When the wall breaks, nothing much is left"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "spirit",
+    "to": "skeletal-brute",
+    "kind": "enables",
+    "label": "48 each"
+   },
+   {
+    "from": "spirit",
+    "to": "skeletal-frost-mage",
+    "kind": "enables",
+    "label": "reserves Spirit"
+   },
+   {
+    "from": "skeletal-brute",
+    "to": "shattering-roar",
+    "kind": "enables",
+    "label": "Command Warcry"
+   },
+   {
+    "from": "skeletal-brute",
+    "to": "brute-melee",
+    "kind": "enables",
+    "label": "melee hits"
+   },
+   {
+    "from": "skeletal-frost-mage",
+    "to": "ice-armour",
+    "kind": "enables",
+    "label": "Command"
+   },
+   {
+    "from": "ice-armour",
+    "to": "shattering-roar",
+    "kind": "triggers",
+    "label": "treated as Frozen"
+   },
+   {
+    "from": "brutality-ii",
+    "to": "shattering-roar",
+    "kind": "conflicts",
+    "label": "50% less Elemental"
+   },
+   {
+    "from": "brutality-ii",
+    "to": "brute-melee",
+    "kind": "scales",
+    "label": "extra Physical"
+   },
+   {
+    "from": "feeding-frenzy-ii",
+    "to": "skeletal-brute",
+    "kind": "scales",
+    "label": "35% more damage"
+   },
+   {
+    "from": "feeding-frenzy-ii",
+    "to": "minion-wall",
+    "kind": "conflicts",
+    "label": "30% more taken"
+   },
+   {
+    "from": "covenant-of-ktash",
+    "to": "shattering-roar",
+    "kind": "scales",
+    "label": "more Minion Damage"
+   },
+   {
+    "from": "covenant-of-ktash",
+    "to": "life-pool",
+    "kind": "conflicts",
+    "label": "drains ES"
+   },
+   {
+    "from": "skeletal-warrior",
+    "to": "minion-wall",
+    "kind": "enables",
+    "label": "front line"
+   },
+   {
+    "from": "raise-zombie",
+    "to": "minion-wall",
+    "kind": "enables",
+    "label": "20 s bodies"
+   },
+   {
+    "from": "bone-offering",
+    "to": "minion-wall",
+    "kind": "sustains",
+    "label": "army shield"
+   },
+   {
+    "from": "shattering-roar",
+    "to": "boss-damage",
+    "kind": "enables",
+    "label": "Cold blasts"
+   },
+   {
+    "from": "brute-melee",
+    "to": "boss-damage",
+    "kind": "enables",
+    "label": "Physical filler"
+   },
+   {
+    "from": "infernal-hounds",
+    "to": "boss-damage",
+    "kind": "enables",
+    "label": "charge and explode"
+   },
+   {
+    "from": "demon-magus",
+    "to": "boss-damage",
+    "kind": "enables",
+    "label": "empty spell socket"
+   },
+   {
+    "from": "minion-wall",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "keeps foes off"
+   },
+   {
+    "from": "life-pool",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "guessed Life"
+   }
+  ],
+  "groups": [
+   {
+    "id": "roar-engine",
+    "label": "Roar engine",
+    "note": "Brutes and Frost Mages: Ice Armour primes allies for the Cold Roar",
+    "nodes": [
+     "skeletal-brute",
+     "brutality-ii",
+     "shattering-roar",
+     "brute-melee",
+     "skeletal-frost-mage",
+     "ice-armour"
+    ]
+   },
+   {
+    "id": "army-wall",
+    "label": "The wall",
+    "note": "Bodies and shields between the Witch and the pack",
+    "nodes": [
+     "skeletal-warrior",
+     "raise-zombie",
+     "bone-offering",
+     "feeding-frenzy-ii",
+     "minion-wall"
+    ]
+   },
+   {
+    "id": "infernalist",
+    "label": "Infernalist gifts",
+    "note": "Ascendancy pieces: buff circle, fire dogs, the demon",
+    "nodes": [
+     "covenant-of-ktash",
+     "infernal-hounds",
+     "demon-magus"
+    ]
+   }
+  ]
+ },
+ "after": {
+  "nodes": [
+   {
+    "id": "skeletal-brute",
+    "label": "Skeletal Brute",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Main damage minion; Bidding II speeds up and powers its Roar",
+    "detail": [
+     "Brutality II and Feeding Frenzy II removed",
+     "Bidding II: 30% more Command damage, 30% faster Command cooldowns",
+     "51–48 Spirit each"
+    ],
+    "supports": [
+     "Bidding II",
+     "Minion Mastery"
+    ]
+   },
+   {
+    "id": "shattering-roar",
+    "label": "Shattering Roar",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "About 640 Cold per blast, every ~2.3 s",
+    "detail": [
+     "326–489 Cold at gem 20, 20% more from the Brute, 30% more from Bidding II",
+     "Consumes Freeze on enemies and allies",
+     "Blasts per Roar not estimated"
+    ]
+   },
+   {
+    "id": "brute-melee",
+    "label": "Brute melee hits",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Physical filler that builds Immobilisation, not Stun",
+    "detail": [
+     "Corrected to 1.0 line 751"
+    ]
+   },
+   {
+    "id": "skeletal-frost-mage",
+    "label": "Skeletal Frost Mage",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Ice Armour provider; Commandment halves its cooldown",
+    "detail": [
+     "Commandment: 100% faster Command cooldowns, no normal-attack damage",
+     "49–39 Spirit"
+    ],
+    "supports": [
+     "Commandment"
+    ]
+   },
+   {
+    "id": "ice-armour",
+    "label": "Ice Armour",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "3 s cooldown on a 4 s buff: always up, if the Roar can consume it",
+    "detail": [
+     "Treated as Frozen (line 1662)",
+     "Combining it with the Roar is still untested",
+     "Consuming it may strip the armour"
+    ]
+   },
+   {
+    "id": "skeletal-warrior",
+    "label": "Skeletal Warrior",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Meat wall and extra Roar targets; Meat Shield I keeps them standing",
+    "detail": [
+     "Meat Shield I: 35% less damage taken and dealt",
+     "20 Spirit"
+    ],
+    "supports": [
+     "Meat Shield I"
+    ]
+   },
+   {
+    "id": "bone-offering",
+    "label": "Bone Offering",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Army shield, recast when the shimmer fades",
+    "detail": [
+     "Absorbs the first hit over 5% of Life, then 30% less damage for 1 s"
+    ],
+    "supports": []
+   },
+   {
+    "id": "minion-wall",
+    "label": "Minion wall",
+    "type": "defence",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Warriors with Meat Shield I under Bone Offering; revives on its own",
+    "detail": [
+     "No longer weakened by Feeding Frenzy II"
+    ]
+   },
+   {
+    "id": "covenant-of-ktash",
+    "label": "Covenant of K'Tash",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Circle of more Minion Damage; a little ES is worn so it can drain",
+    "detail": [
+     "Drains ES and stops its recharge",
+     "Run time on a few hundred ES is untested"
+    ]
+   },
+   {
+    "id": "infernal-hounds",
+    "label": "Infernal Hounds",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Three Hounds that charge and explode for Fire on Command",
+    "detail": [
+     "Spirit cost not known"
+    ]
+   },
+   {
+    "id": "demon-magus",
+    "label": "Demon Magus",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Vassal of K'Tash minion; casts the socketed Frost Bomb",
+    "detail": [
+     "Spirit cost not known"
+    ]
+   },
+   {
+    "id": "frost-bomb",
+    "label": "Frost Bomb",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Pulses Elemental Exposure on bosses, lowering Cold resistance",
+    "detail": [
+     "Pre-1.0 page text"
+    ],
+    "supports": []
+   },
+   {
+    "id": "spirit",
+    "label": "Spirit",
+    "type": "resource",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Table per stage: about 100, 160, 270 Spirit",
+    "detail": [
+     "Endgame: 3 Brutes, 2 Frost Mages, Warriors = 242",
+     "Gear and quest Spirit are guesses",
+     "Hound and Demon Magus costs left out"
+    ]
+   },
+   {
+    "id": "hybrid-body",
+    "label": "Armour/ES hybrid body",
+    "type": "gear",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Spirit, about 1,500 Armour and a few hundred ES for the Covenant",
+    "detail": [
+     "Armour figure is a guess"
+    ]
+   },
+   {
+    "id": "thawing-charm",
+    "label": "Thawing Charm",
+    "type": "gear",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Cannot be Frozen while active",
+    "detail": [
+     "A Frozen summoner cannot recast Bone Offering"
+    ]
+   },
+   {
+    "id": "life-pool",
+    "label": "Life and resistances",
+    "type": "defence",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "About 4–4.5k Life (a guess), capped resistances, Chaos 25%+",
+    "detail": [
+     "One Life Flask for recovery",
+     "ES not counted as a layer"
+    ]
+   },
+   {
+    "id": "boss-damage",
+    "label": "Boss damage",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Roar blasts with Exposure, Hounds, melee filler; no DPS total",
+    "detail": [
+     "640 per blast × blasts per Roar never multiplied out"
+    ]
+   },
+   {
+    "id": "survival",
+    "label": "Survival",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Wall first, then Life, Armour and anti-Freeze",
+    "detail": [
+     "Critics still call the personal layers thin"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "spirit",
+    "to": "skeletal-brute",
+    "kind": "enables",
+    "label": "51–48 each"
+   },
+   {
+    "from": "spirit",
+    "to": "skeletal-frost-mage",
+    "kind": "enables",
+    "label": "49–39 each"
+   },
+   {
+    "from": "skeletal-brute",
+    "to": "shattering-roar",
+    "kind": "enables",
+    "label": "Command Warcry"
+   },
+   {
+    "from": "skeletal-brute",
+    "to": "brute-melee",
+    "kind": "enables",
+    "label": "melee hits"
+   },
+   {
+    "from": "skeletal-frost-mage",
+    "to": "ice-armour",
+    "kind": "enables",
+    "label": "3 s Command"
+   },
+   {
+    "from": "ice-armour",
+    "to": "shattering-roar",
+    "kind": "triggers",
+    "label": "treated as Frozen"
+   },
+   {
+    "from": "skeletal-warrior",
+    "to": "ice-armour",
+    "kind": "enables",
+    "label": "bodies to armour"
+   },
+   {
+    "from": "demon-magus",
+    "to": "frost-bomb",
+    "kind": "enables",
+    "label": "casts socketed spell"
+   },
+   {
+    "from": "frost-bomb",
+    "to": "shattering-roar",
+    "kind": "scales",
+    "label": "Elemental Exposure"
+   },
+   {
+    "from": "covenant-of-ktash",
+    "to": "shattering-roar",
+    "kind": "scales",
+    "label": "more Minion Damage"
+   },
+   {
+    "from": "hybrid-body",
+    "to": "covenant-of-ktash",
+    "kind": "sustains",
+    "label": "ES to drain"
+   },
+   {
+    "from": "hybrid-body",
+    "to": "life-pool",
+    "kind": "sustains",
+    "label": "about 1,500 Armour"
+   },
+   {
+    "from": "thawing-charm",
+    "to": "life-pool",
+    "kind": "sustains",
+    "label": "no Freeze"
+   },
+   {
+    "from": "skeletal-warrior",
+    "to": "minion-wall",
+    "kind": "enables",
+    "label": "front line"
+   },
+   {
+    "from": "bone-offering",
+    "to": "minion-wall",
+    "kind": "sustains",
+    "label": "army shield"
+   },
+   {
+    "from": "shattering-roar",
+    "to": "boss-damage",
+    "kind": "enables",
+    "label": "~640 per blast"
+   },
+   {
+    "from": "brute-melee",
+    "to": "boss-damage",
+    "kind": "enables",
+    "label": "Physical filler"
+   },
+   {
+    "from": "infernal-hounds",
+    "to": "boss-damage",
+    "kind": "enables",
+    "label": "charge and explode"
+   },
+   {
+    "from": "minion-wall",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "keeps foes off"
+   },
+   {
+    "from": "life-pool",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "personal layers"
+   }
+  ],
+  "groups": [
+   {
+    "id": "roar-engine",
+    "label": "Roar engine",
+    "note": "Ice Armour on a 3 s Command primes every skeleton for the Roar",
+    "nodes": [
+     "skeletal-brute",
+     "shattering-roar",
+     "brute-melee",
+     "skeletal-frost-mage",
+     "ice-armour"
+    ]
+   },
+   {
+    "id": "army-wall",
+    "label": "The wall",
+    "note": "Meat Shield Warriors under Bone Offering",
+    "nodes": [
+     "skeletal-warrior",
+     "bone-offering",
+     "minion-wall"
+    ]
+   },
+   {
+    "id": "infernalist",
+    "label": "Infernalist gifts",
+    "note": "Buff circle, fire dogs, and a demon casting Frost Bomb",
+    "nodes": [
+     "covenant-of-ktash",
+     "infernal-hounds",
+     "demon-magus",
+     "frost-bomb"
+    ]
+   },
+   {
+    "id": "personal",
+    "label": "The Witch herself",
+    "note": "Personal layers that do not depend on the army",
+    "nodes": [
+     "hybrid-body",
+     "thawing-charm",
+     "life-pool"
+    ]
+   }
+  ]
+ },
+ "bugs": [
+  {
+   "title": "Brutality halves the Roar",
+   "detail": "Brutality II's 50% less Elemental Damage halves the Cold Shattering Roar, the build's only real burst. All seven critics raised it: the Off-Meta Alchemist, Pinnacle Bosser, Diablo Convert, Juiced Farmer, Fresh Exile, League-Start Guide Writer and Hardcore Survivalist.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Diablo Convert",
+    "The Juiced Farmer",
+    "Fresh Exile",
+    "The League-Start Guide Writer",
+    "The Hardcore Survivalist"
+   ],
+   "before": [
+    "brutality-ii",
+    "shattering-roar",
+    "skeletal-brute"
+   ],
+   "status": "fixed",
+   "fix": "Brutality II was replaced with Bidding II, which adds 30% more Command damage and 30% faster Roar cooldowns.",
+   "after": [
+    "skeletal-brute",
+    "shattering-roar"
+   ]
+  },
+  {
+   "title": "Brutes do not Stun",
+   "detail": "The build said Brutes Stun Primed enemies, but in 1.0 they grant Immobilisation buildup in place of Stun buildup (line 751). The Juiced Farmer marked this claim wrong.",
+   "severity": "medium",
+   "factcheck": true,
+   "critics": [
+    "The Juiced Farmer"
+   ],
+   "before": [
+    "brute-melee"
+   ],
+   "status": "fixed",
+   "fix": "The revision cites line 751, calls the melee Immobilisation filler and no longer claims Stun.",
+   "after": [
+    "brute-melee"
+   ]
+  },
+  {
+   "title": "Ice Armour trick untested",
+   "detail": "The signature relies on Ice Armour's 'treated as Frozen' letting the Roar consume allies, which nobody has tested, and the armour was only up about 4 s in every 6 s. The Diablo Convert, Hardcore Survivalist, Pinnacle Bosser and Off-Meta Alchemist said that if it fails, the Frost Mage is dead weight.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The Diablo Convert",
+    "The Hardcore Survivalist",
+    "The Pinnacle Bosser",
+    "The Off-Meta Alchemist"
+   ],
+   "before": [
+    "ice-armour",
+    "shattering-roar",
+    "skeletal-frost-mage"
+   ],
+   "status": "partly",
+   "fix": "Commandment cuts the cooldown to 3 s for full uptime and the risk is stated plainly, but the combo is still untested and its fallback is unclear.",
+   "after": [
+    "ice-armour",
+    "skeletal-frost-mage"
+   ]
+  },
+  {
+   "title": "Covenant drains unused ES",
+   "detail": "Covenant of K'Tash drains Energy Shield on a pure Life build, so it might not run, and its ES recovery does nothing. The Off-Meta Alchemist, Pinnacle Bosser, Diablo Convert, Juiced Farmer, Fresh Exile and Guide Writer all flagged it.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Diablo Convert",
+    "The Juiced Farmer",
+    "Fresh Exile",
+    "The League-Start Guide Writer"
+   ],
+   "before": [
+    "covenant-of-ktash",
+    "life-pool"
+   ],
+   "status": "partly",
+   "fix": "A hybrid body and Focus now give a few hundred ES for it to drain, but how long it runs on that is untested.",
+   "after": [
+    "covenant-of-ktash",
+    "hybrid-body"
+   ]
+  },
+  {
+   "title": "Wall squishy, Witch naked",
+   "detail": "Feeding Frenzy II makes the minion wall, the main defence, take 30% more damage, and behind it the Witch has a guessed Life pool, one flask and no ailment answer. The Hardcore Survivalist, Guide Writer and Pinnacle Bosser raised it.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The Hardcore Survivalist",
+    "The League-Start Guide Writer",
+    "The Pinnacle Bosser"
+   ],
+   "before": [
+    "feeding-frenzy-ii",
+    "minion-wall",
+    "life-pool"
+   ],
+   "status": "partly",
+   "fix": "Feeding Frenzy II is gone, the Warriors get Meat Shield I, and an Armour hybrid and Thawing Charm were added, but critics still call the personal layers thin and guessed.",
+   "after": [
+    "minion-wall",
+    "life-pool",
+    "hybrid-body"
+   ]
+  },
+  {
+   "title": "No Spirit budget",
+   "detail": "Spirit decides how many Brutes and Frost Mages fit, and the plan might allow only one or two Brutes, with no table. The Diablo Convert, Fresh Exile, Guide Writer and Hardcore Survivalist asked for the maths.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The League-Start Guide Writer",
+    "The Hardcore Survivalist"
+   ],
+   "before": [
+    "spirit",
+    "skeletal-brute"
+   ],
+   "status": "partly",
+   "fix": "A Spirit table now covers each stage, but its gear Spirit is guessed and it leaves out the Hounds and the Demon Magus.",
+   "after": [
+    "spirit"
+   ]
+  }
+ ],
+ "newBugs": [
+  {
+   "title": "Fallback trails off",
+   "detail": "The no-Frost-Mage fallback in the risks breaks off mid-sentence ('swap Commandment for Minion Mastery's place... no'), so nobody can tell what replaces the combo if it fails. All seven critics pointed it out, the Diablo Convert and Fresh Exile most bluntly.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The League-Start Guide Writer",
+    "The Hardcore Survivalist"
+   ],
+   "after": [
+    "ice-armour",
+    "skeletal-frost-mage"
+   ]
+  },
+  {
+   "title": "No primer till 60",
+   "detail": "From level 1 to about 60 nothing primes the Roar, so the Brute is only melee filler for most of the campaign. The Pinnacle Bosser, Diablo Convert, Fresh Exile and Guide Writer said this; the Guide Writer suggested self-cast Frostbolt to freeze enemies.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Pinnacle Bosser",
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The League-Start Guide Writer"
+   ],
+   "after": [
+    "shattering-roar",
+    "skeletal-frost-mage"
+   ]
+  },
+  {
+   "title": "Roar may strip armour",
+   "detail": "If consuming 'Freeze' removes Ice Armour, a 3 s re-armour cannot keep up with a 2.3 s Roar, so one Roar in two may find nothing. The Pinnacle Bosser and Hardcore Survivalist noted that the uptime maths leaves this out.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Pinnacle Bosser",
+    "The Hardcore Survivalist"
+   ],
+   "after": [
+    "ice-armour",
+    "shattering-roar"
+   ]
+  }
+ ]
+}

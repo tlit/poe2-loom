@@ -2,6 +2,10 @@
 
 Status lines filled from the 1.0 patch notes on 2026-12-08 (poe2db mirror of pathofexile2.com post 683;
 rank: released patch notes). Gem and unique tooltips still need `diff` once poe2db flips to 1.0.
+Re-read 2026-12-10 after the notes' "Updates for 10/12/26 (NZT)" block: no line touches Acolyte, Flame
+Breath, ignite, remnants, Kalguuran gems, charms or Ward, so every Status below stands. Nearest miss:
+Fairgraves' Curse (Artillery Bow) is now 200-300% Flammability / 75-100% Ignite Magnitude, but only while
+the bow is the active weapon, so it does nothing for a talisman or staff build.
 Originally unconfirmed as of 2026-12-06 (live 0.5.5e). Each would wreck or badly dent the build. Fill each
 `Status` line when the 1.0 patch notes land (due a week before 11 December) and again once poe2db
 flips to 1.0 (`node tools/poe2db.mjs status`). Confirm with the commands given, not memory.

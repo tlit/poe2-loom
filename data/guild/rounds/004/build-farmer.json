@@ -1,0 +1,253 @@
+{
+ "id": "004-farmer",
+ "round": 4,
+ "persona": "farmer",
+ "personaName": "The Juiced Farmer",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "Lightning Laundry: Galvanic Rounds Chain-Detonation Witchhunter",
+  "pitch": "A crossbow Witchhunter built on the 1.0 rework of Shockburst Rounds into Galvanic Rounds: a rapid-fire clip whose bolts give off lightning beams that chain twice. In maps the beams chain from pack to pack. On bosses they chain into Stormblast Bolts you have lodged in the ground and blow them up, so one held button clears the screen and the same chain becomes the boss burst.",
+  "class": "Mercenary",
+  "ascendancy": "Witchhunter. Notables in this order. 1) Pitiless Killer: your hits get Culling Strike, so a white or blue mob that drops low enough dies at once and you never chase its last sliver. 2) Witchbane: enemies get a Concentration bar worth 30% of their maximum Life, and your hits break it by 100% of the damage dealt. 3) No Mercy: up to 40% more damage, scaling with how much Concentration the enemy has lost. This is the real multiplier, and it needs Witchbane first. 4) Zealous Inquisition: enemies you kill have a 10% chance to explode for 100% of their maximum Life as Physical damage, so juiced packs set each other off. Obsessive Rituals (Sorcery Ward) is skipped on purpose: it gives 50% less Armour and Evasion, and 1.0 caps the barrier at 5,000.",
+  "engine": "Galvanic Rounds loads a clip of 15–19 bolts (pre-1.0 page) and fires them at 400% of the crossbow's base attack speed. In 1.0 each hit deals 30–190% attack damage, has 400% more chance to Shock, and gives off lightning beams that deal the same damage as the bolt and chain twice. Chain II on Galvanic Rounds adds 2 chains to the bolt itself, and in 1.0 Chain II's 50% less damage no longer applies to the first hit. Every bolt that chains through a pack therefore spreads more beams, and those beams Shock. Stormblast Bolts fires 3 charged bolts per shot from a 5-shot clip. They lodge in the ground for 10 seconds (30 at most), and in 1.0 they explode for 267–632% attack damage when an arcing shot hits them, 'such as when chained to from Galvanic Rounds'. On a lone boss the lodged bolts are the beams' chain targets, so the beams need no adds to keep working. Witchbane and No Mercy turn the steady stream of hits into up to 40% more damage. Culling Strike and Zealous Inquisition turn the kills into extra clear. Ammunition reloads by itself, and in 1.0 an ammo skill keeps reloading in the background while you fire another, so nothing the engine spends depends on kills.",
+  "skills": [
+   {
+    "name": "Galvanic Rounds",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Chain II",
+     "Rapid Clip",
+     "Measured Ammo Conservation"
+    ],
+    "why": "Held button for maps and bosses. Chain II adds 2 chains at no cost to the first hit. Rapid Clip gives 2% more damage per bolt reloaded in the last 4 seconds; a 19-bolt clip reloads about every 3 seconds, so it gives about 38% more at a full clip. Measured Ammo Conservation gives a 35% chance not to spend a bolt, so one clip lasts about 29 shots instead of 19. That means fewer reloads, which is the trade against Rapid Clip, and the day-one test settles it."
+   },
+   {
+    "name": "Stormblast Bolts",
+    "role": "single-target",
+    "set": 1,
+    "supports": [
+     "Lightning Penetration",
+     "Fresh Clip",
+     "Concentrated Area"
+    ],
+    "why": "Tap before a boss or a big rare. Each clip lays 15 charged bolts, which Galvanic Rounds' beams then detonate. Lightning Penetration suits the bolts' converted lightning. Concentrated Area tightens the explosions onto the boss so more of them land. Fresh Clip adds a little (about 5%) because only 5 bolts reload. No support is shared with Galvanic Rounds."
+   },
+   {
+    "name": "Herald of Thunder",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Persistent buff, never pressed. Galvanic Rounds Shocks everything it touches, and Herald of Thunder pays off on killing Shocked enemies with extra lightning for clear. Its exact 1.0 wording is from memory and unchecked."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Construct Crossbow (implicit: Loads an additional Bolt), or any rare crossbow until then. Mods: % increased Physical Damage, Adds Lightning Damage, % increased Attack Speed, +level to Projectile skills",
+    "why": "Every hit, beam and explosion is attack damage based on the weapon, so this is the single biggest stat. Under the 1.0 rule only newly made Construct Crossbows get the 'Loads an additional Bolt' implicit.",
+    "required": true
+   },
+   {
+    "slot": "offhand",
+    "name": "Rare quiver-free offhand is impossible with a two-handed crossbow, so this slot stays empty",
+    "why": "The crossbow is two-handed. Weapon set 2 swaps to the same crossbow and takes the Weapon Set passive points.",
+    "required": false
+   },
+   {
+    "slot": "helmet",
+    "name": "Rare Armour/Evasion helmet: Life, Chaos Resistance, an Elemental Resistance",
+    "why": "Life and chaos resistance toward the +30% early-maps target.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Armour/Evasion body armour: Life, Armour and Evasion %, Resistances",
+    "why": "The main defence slot for the hybrid Armour/Evasion layer.",
+    "required": false
+   },
+   {
+    "slot": "gloves",
+    "name": "Rare gloves: Adds Lightning Damage to Attacks, Attack Speed, Life gained on Kill, Life",
+    "why": "Life on Kill is the map recovery. Added lightning raises every bolt and beam.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare boots: 30%+ Movement Speed, Life, Resistances",
+    "why": "Maps per hour. You fire while moving, so movement speed counts for everything.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: +level to Projectile skills, Dexterity/Strength, Life",
+    "why": "Gem levels raise Galvanic Rounds from 30% towards 190% attack damage.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: Mana on Kill or Mana Leech, Chaos Resistance, Attack Speed",
+    "why": "Covers the 1.0 cost change, under which ammo skills pay on use (see risks).",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: Life, Resistances, Adds Lightning Damage to Attacks",
+    "why": "Resistance cap and flat damage.",
+    "required": false
+   },
+   {
+    "slot": "belt",
+    "name": "Rare belt: Life, Flask Charges gained, Resistances",
+    "why": "Keeps the life flask up for bosses with no adds.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Boss recovery. It does not depend on kills.",
+    "required": false
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Backup in case the 1.0 per-use cost outruns regeneration.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm (name from memory)",
+    "why": "Freeze answer: a frozen crossbow stops all damage.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Crossbow",
+    "why": "Crossbow damage, attack speed and reload speed clusters. Reload speed shortens the downtime between clips.",
+    "nodes": []
+   },
+   {
+    "keyword": "Reload",
+    "why": "Faster reloads mean shorter gaps, more bolts reloaded for Rapid Clip, and faster Stormblast setups.",
+    "nodes": []
+   },
+   {
+    "keyword": "Chain",
+    "why": "Extra chains on the bolt multiply beams in packs.",
+    "nodes": []
+   },
+   {
+    "keyword": "Lightning Damage",
+    "why": "Converted lightning and added lightning both scale with it.",
+    "nodes": []
+   },
+   {
+    "keyword": "Shock",
+    "why": "Galvanic Rounds already shocks hard. Shock effect is more damage taken on bosses.",
+    "nodes": []
+   },
+   {
+    "keyword": "Stun Threshold",
+    "why": "You stand in an aiming stance on bosses, so being stunned costs you whole clips.",
+    "nodes": []
+   },
+   {
+    "keyword": "Life on Kill",
+    "why": "Recovery in maps without leech.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Life: 3,800 by early maps and 5,000+ by endgame, from rare life rolls and tree life clusters.",
+   "Armour and Evasion hybrid: about 6,000 Armour and 6,000 Evasion in early maps (body, helmet and boots, plus the Witchhunter small nodes' 15% increased Armour and Evasion Rating). Obsessive Rituals is skipped so that the 50% less never applies.",
+   "Resistances: elemental capped at 75%. Chaos at +30% by early maps and +50% by endgame, from helmet and rings.",
+   "Recovery: Life gained on Kill on the gloves (about 30 per kill) in maps. On bosses, the Life Flask with Flask Charges gained on the belt. Neither drains mana or ammo.",
+   "Ailments: a Thawing Charm against Freeze. Shock and Ignite are covered by capped resistances, which reduce ailment magnitude. My view, not checked for 1.0.",
+   "Stun: you aim in place on bosses, so take Stun Threshold nodes for about 2,500 Stun Threshold by early maps (target, not verified against the 1.0 tree). Dodge roll cancels the aiming stance."
+  ],
+  "progression": {
+   "levelling": "Act 1: any crossbow and its basic bolts. Galvanic Rounds is a Tier 5 skill in 1.0, so pick it up as soon as uncut gems of that tier drop. It Shocks by itself (400% more chance), so it needs no primer, and the beams chain from the start. Add Chain II at the first chance for clear. Herald of Thunder comes once Spirit allows. First lab: Pitiless Killer, so culling speeds up the campaign. Stormblast Bolts is Tier 11 and arrives later. Until then, bosses are Galvanic Rounds alone, and the beams get no ground bolts to chain into: that is the honest gap at this stage.",
+   "earlyMaps": "Stormblast Bolts comes online. Second and third labs: Witchbane, then No Mercy. Rare gear only, with no unique in the build. Boss figure from my own model at this stage: weapon average hit about 180, Galvanic Rounds about 150% at its level, 200% increased damage, so about 800 per hit. 8 shots/s over a 2.4 s clip plus a 1 s reload gives about 5.6 hits/s, or about 4.5k DPS from the bolts. Stormblast explosion about 500% × 180 × 3 ≈ 2,700 each. If 10 of 15 bolts hit the boss every 4.5 s cycle, that is about 6k DPS. Total about 10k DPS, before shock and No Mercy.",
+   "endgame": "Fourth lab: Zealous Inquisition for juiced pack chain explosions. Better rare Construct Crossbow (weapon average about 300) and gem level 20. Boss model: Galvanic Rounds hit = 190% × 300 × 3.5 (250% increased) ≈ 2,000, × 1.2 average from No Mercy over a fight = 2,400. About 6 effective hits/s, about 14k DPS. Stormblast: 632% × 300 × 3.5 ≈ 6,600 per explosion × 1.2 = 7,900. 10 of 15 bolts land per 4.5 s cycle, so about 17.5k DPS. Shock is left out. Total about 32k sustained boss DPS on a mid-budget rare kit, rising with Rapid Clip's roughly 38% if the clip-timing test passes (about 37k). The 30% Detonator bonus on Stormblast is not counted, because it is unconfirmed that a Galvanic beam counts as a Detonator. Farming plan: the highest-density juice the 1.0 atlas offers (Breach-style packs). Chains scale with how close the mobs stand, and Zealous Inquisition explosions cascade. Which mechanic pays best in 1.0 is speculative until the atlas is live."
+  },
+  "playstyle": "Two pressed buttons plus a flask. In maps you hold Galvanic Rounds and walk, because it can be used while moving. Beams chain through the screen, Shocked mobs die to Herald of Thunder bursts, and low ones get culled. On a boss or a fat rare, tap Stormblast Bolts at the boss's feet for a clip of 5 shots (15 bolts), then hold Galvanic Rounds again. Its first beams chain into the lodged bolts and they go off together. Galvanic Rounds reloads in the background while you lay Stormblast, so swapping costs nothing. Herald of Thunder is on all the time and never pressed. Dodge roll is your movement and your way out of the aiming stance.",
+  "budget": "low",
+  "difficulty": 3,
+  "risks": [
+   "Mana: in 1.0, ammo skills pay their cost on skill use instead of on reload. If 'use' means every shot rather than every clip load, Galvanic Rounds at 8 shots/s would drain mana fast. Day-one test: hold Galvanic Rounds on a training dummy for 10 seconds and watch the mana bar. If it empties, move the ring to Mana Leech and take mana regeneration nodes before anything else.",
+   "Detonation: I am assuming the beams of a Galvanic Rounds bolt that hits the boss will choose lodged Stormblast Bolts as chain targets. The patch note names Galvanic chains as a way to detonate, but how targets are picked next to one boss is unconfirmed. Day-one test: lay 15 bolts by a boss, fire one Galvanic clip, and count the explosions. If most stay unexploded, the boss figure falls to the Galvanic Rounds share (about 14k) and Stormblast moves to packs only.",
+   "Measured Ammo Conservation and Rapid Clip pull against each other: fewer reloads means fewer reloaded bolts counted. Day-one test: compare 30-second dummy damage with each, and keep whichever wins.",
+   "Ascendancy notables come from the pre-1.0 poe2db page. The patch notes change only Sorcery Ward (which I skip), but other unlisted tweaks are possible.",
+   "Herald of Thunder's 1.0 wording is from memory.",
+   "Witchbane Concentration is 30% of the boss's life, so No Mercy's 40% takes a long time to reach on a pinnacle boss. I averaged it at ×1.2 over a fight, which is speculative."
+  ],
+  "evidence": [
+   {
+    "claim": "Shockburst Rounds is renamed Galvanic Rounds. It deals 30–190% attack damage, has 400% more chance to Shock, and gives off lightning beams that deal the same damage as the projectile and chain twice. It is now a Tier 5 skill.",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 892",
+    "rank": "released"
+   },
+   {
+    "claim": "Stormblast Bolts can be detonated by an arcing shot, such as when chained to from Galvanic Rounds. Explosions deal 267–632% attack damage and get 30% more when detonated by a Detonator.",
+    "source": "Version_1.0.0.txt line 893",
+    "rank": "released"
+   },
+   {
+    "claim": "Crossbow ammo skills keep reloading in the background while you use another ammo skill, and now pay their costs on skill use.",
+    "source": "Version_1.0.0.txt lines 875–876",
+    "rank": "released"
+   },
+   {
+    "claim": "Chain II: Chain +2 times, 50% less damage with hits. In 1.0 the penalty no longer applies to the first hit.",
+    "source": "poe2db page Chain II (pre-1.0) plus Version_1.0.0.txt line 1165",
+    "rank": "released"
+   },
+   {
+    "claim": "Rapid Clip gives 2% more damage per bolt reloaded in the past 4 seconds. Fresh Clip gives 1% per bolt in the past 8 seconds. Measured Ammo Conservation gives a 35% chance not to spend ammunition.",
+    "source": "Version_1.0.0.txt lines 1214–1215 and 1131",
+    "rank": "released"
+   },
+   {
+    "claim": "Stormblast Bolts fires 3 bolts, 5 bolts per clip, 10-second duration, at most 30 active. Galvanic Rounds (as Shockburst Rounds) fires at 400% attack speed with 15–19 bolts per clip and 20% less reload speed.",
+    "source": "poe2db pages Stormblast Bolts and Shockburst Rounds, fetched 2026-12-09, pre-1.0 numbers",
+    "rank": "memory"
+   },
+   {
+    "claim": "Witchhunter: Pitiless Killer (Culling Strike), Witchbane (Concentration = 30% of max Life, broken by 100% of damage), No Mercy (up to 40% more damage by missing Concentration), Zealous Inquisition (10% chance for kills to explode for 100% of max Life). Only Sorcery Ward changes in 1.0 (5,000 cap).",
+    "source": "poe2db page Witchhunter (pre-1.0) plus Version_1.0.0.txt line 612",
+    "rank": "released"
+   },
+   {
+    "claim": "Construct Crossbow's implicit is now 'Loads an additional Bolt' (new items only). Two-handed martial weapons deal about 1.3× a one-hander.",
+    "source": "Version_1.0.0.txt lines 1419 and 1392",
+    "rank": "released"
+   },
+   {
+    "claim": "poe.ninja meta could not rank ascendancies: only Standard is indexed and it has no class breakdown, so 'off-meta' rests on the theme's ban list and on Galvanic Rounds having been a Tier 11 niche gem before 1.0.",
+    "source": "node tools/poeninja.mjs meta",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "L2: every patch-note stat is cited to its own line, and pre-1.0 gem numbers are cited to the cached page.",
+   "L3: the boss DPS is built as hits/s × average hit for the bolts plus explosions per cycle ÷ cycle time, with a figure for each stage inside progression. The unconfirmed Detonator 30% is left out.",
+   "L5: Life, Armour/Evasion, chaos +30%→+50%, Life on Kill and flask recovery, a Thawing Charm, and a numbered Stun Threshold target for the aiming stance.",
+   "L6: Galvanic Rounds shocks by itself, so it needs no primer. The pre-Stormblast stage is stated plainly as single-source boss damage, not hidden.",
+   "L7, L10: no uniques. Only the crossbow is marked required, because the build cannot exist without one. Flasks and charm are unflagged.",
+   "L1, L9: each support is used once. Chain II reads 'Supports Projectile skills', and Galvanic Rounds is a Projectile. Fresh Clip and Rapid Clip are crossbow supports on crossbow skills. Lightning Penetration's support line was not checked, so it is marked here as memory.",
+   "L8, L11: buttons first (2 pressed, 1 persistent), each notable glossed, nothing listed that I then tell you to drop, and every day-one test can change the plan.",
+   "L12: Chain II goes on the gem that actually fires and chains (Galvanic Rounds), not on Stormblast.",
+   "L13: ammunition refills with no kills, and on a lone boss the lodged bolts serve as the chain targets. The floor without detonation is about 14k, stated in risks.",
+   "Broken on purpose: the offhand gear line is a placeholder explaining the empty slot, not an item, because the crossbow is two-handed."
+  ],
+  "inCharacter": "Hold one button, walk, and watch the beams hop across the screen. That is the whole map, and it's how you get a map done in under two minutes. On bosses you plant 15 bolts and let your own chains set them off, which is enough to clear content without ten buttons. Shock, cull and exploding corpses mean juiced Breach-style packs die in a chain reaction while you keep walking."
+ },
+ "run": {
+  "secs": 156,
+  "lookups": 10,
+  "cost": 0.7948808999999999,
+  "agent": "claude"
+ }
+}

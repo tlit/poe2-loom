@@ -1,0 +1,129 @@
+{
+ "summary": "Round 2 fixed most of what Round 1 got wrong. Supports were socketed once each, stacking maths was worked out from the exact wording, and every build named a primer, a Thawing Charm and a chaos resistance target. The new mistakes were about checking. Fact-checks proved that two supports could not go on the skills they were socketed on: Impact Shockwave only supports Strikes and Fist of War III only supports Slams. They also showed that one support no longer exists in 1.0 (Lightning Penetration became Elemental Penetration, line 1240) and that two builds used old wording (Brutality is now 'gain as extra Physical, 50% less Elemental', and Eye of Winter's base damage nerf was missed). The critics agreed on two more points: relative multipliers with no absolute boss damage-per-second figure do not answer the boss question, and write-ups lost readers with draft fragments, contradictions between sections, unexplained empty sockets and no on-screen cues. The guide-writer won on the one real boss gain in 1.0 (stacked Earthquake patches) plus a clean rare-gear guide; the returner's untested two-line combo was the most original idea but scored last because it had no fallback.",
+ "lessons": [
+  {
+   "text": "Before socketing a support, read its 'Supports …' line on poe2db and check it against the skill's tags (Slam, Strike, Channelling, Spell and so on). If they do not match, the socket is empty in practice.",
+   "why": "Two fact-checks were marked wrong: Impact Shockwave ('Supports Melee Strike Skills and Wind Attack Skills') on Rolling Slam, and Fist of War III ('Supports Slams you use yourself') on Boneshatter, which is a Strike. Steadfast II on Supercharged Slam was flagged unverified for the same reason.",
+   "evidence": [
+    "002-diablo",
+    "002-guide-writer",
+    "002-bosser"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L2",
+   "text": "Search the 1.0 patch notes for every skill, support and unique you name. Confirm it still exists under that name ('Can no longer be obtained' or 'converted into' means swap it), use its 1.0 wording, and carry over every nerf and side stat on the line, not just the buff you came for.",
+   "why": "Lightning Penetration was converted into Elemental Penetration (line 1240) and was called wrong by four critics. Brutality II was quoted with its pre-1.0 'no Elemental' wording (line 1158). Eye of Winter's 400% first hit was carried over, but the same line's cut to 22–32 base damage, 20 shards per second and a 2 s cast was not (line 901).",
+   "evidence": [
+    "002-farmer",
+    "002-diablo",
+    "002-alchemist"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L3",
+   "text": "End the damage maths with one absolute boss damage-per-second line: average hit × hits per release × releases per second. Include cast, channel and attack time (and any part that speed cannot scale), with uptime-averaged multipliers on top. A relative multiplier or a cadence alone is not a boss number.",
+   "why": "Almost every critic asked for this. The alchemist's 1.2x had no baseline, the bosser had hits per release but no seconds per release, fresh had two rocks per 1.9 s but no damage, the returner had 640 per blast but no blast count, and the guide-writer's 1.65x had no absolute value. The survivalist was praised for giving 4–6k DPS, even though it was low.",
+   "evidence": [
+    "002-alchemist",
+    "002-bosser",
+    "002-fresh",
+    "002-returner",
+    "002-guide-writer",
+    "002-survivalist"
+   ],
+   "scope": "all"
+  },
+  {
+   "text": "Before submitting, cross-check the build against itself. Every ascendancy notable the defences or keywords rely on must be in the ascendancy order. The 'required' flags must match the stated fallback. Every skill's support count must fit the gem's sockets. Every empty socket must be filled or marked 'left empty on purpose' with the reason.",
+   "why": "Hulking Form and Stone Skin propped up the guide-writer's defences but were not in its ascendancy order. The Pandemonius was marked required: true next to a 'Stage 2 is complete' fallback. Five supports on one gem contradicted another build's four sockets. Lightning Arrow, Eye of Winter, Freezing Shards and Ancestral Warrior Totem had blank sockets that confused every newcomer.",
+   "evidence": [
+    "002-guide-writer",
+    "002-alchemist",
+    "002-bosser",
+    "002-farmer",
+    "002-survivalist"
+   ],
+   "scope": "all"
+  },
+  {
+   "text": "Leave no draft fragments in the write-up. Put a short 'what you press' block before any 'why the maths works' block. When the build rests on an untested interaction, give a numbered day-one test and a clean fallback build with its expected damage loss.",
+   "why": "The bosser's 'falls to about 4.65 + 5×2.6 ... precisely:' and the returner's 'swap Commandment for Minion Mastery's place... no' were called out by six critics, and readers gave up at exactly those points. The alchemist's 600-word engine paragraph buried its button line. Critics rewarded named dummy tests such as the bosser's first-hour Aftershock test.",
+   "evidence": [
+    "002-bosser",
+    "002-returner",
+    "002-alchemist"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L5",
+   "text": "List at least three real defensive layers, each with a number, plus a named recovery source, an ailment answer and a chaos resistance target. At least one layer must protect your own character when minions, charges or totems are gone. No layer may drain the resource the damage engine spends or switch off an engine bonus.",
+   "why": "Force of Will takes damage from the same Mana that Comet spends, and from the Mana that keeps Idle Hands on Full Mana. The returner's Witch had 4k Life behind a minion wall. The ES-only casters met physical slams with nothing but a pool. Critics counted these builds at one and a half layers.",
+   "evidence": [
+    "002-fresh",
+    "002-alchemist",
+    "002-returner",
+    "002-farmer"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L6",
+   "text": "If a skill pays off on a state another skill sets up, name the primer for every stage. If the real primer arrives late, give a stand-in for levelling (for example self-casting a Freeze spell for a Freeze-consumer) rather than admitting a gap, and never label the payoff skill as clear.",
+   "why": "The diablo build, the survivalist and the guide-writer were praised for priming from Act 1. The returner admitted 60 levels with no Roar primer, and the guide-writer critic pointed out that Shattering Roar also consumes Freeze on enemies, so a self-cast cold spell closes the gap.",
+   "evidence": [
+    "002-returner",
+    "002-diablo",
+    "002-guide-writer"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L8",
+   "text": "Open with the button you hold in maps and the one you press on bosses, and give an honest total button count. Gloss every mechanic in plain words, and for every state the player must react to (Primed, Fully Broken, a mark popping, a Freeze window) say what it looks like on screen.",
+   "why": "Every newcomer asked how to tell a boss is Primed, Fully Broken or Frozen, or that a Sniper's Mark has popped. The diablo build's 'from memory, the bar lights up' worried the reader it was written for. The one-line button plans and glossaries were praised again.",
+   "evidence": [
+    "002-diablo",
+    "002-bosser",
+    "002-guide-writer",
+    "002-farmer",
+    "002-alchemist"
+   ],
+   "scope": "all"
+  }
+ ],
+ "retire": [],
+ "personaNotes": {
+  "alchemist": "Build the guide on Stage 2 and turn Stage 3 into a timed dummy test (with and without Elemental Penetration on a resistance-modded Rare). Give Snap one absolute boss number, and add a movement skill plus a layer against physical hits.",
+  "bosser": "Add seconds per 4-stage release and divide by it for a real boss DPS figure, and delete the half-finished maths sentence. Make Concentrated Area the default until the Aftershock I/II clash and Steadfast II's fit are confirmed.",
+  "diablo": "Move Impact Shockwave to Boneshatter, rewrite Brutality to its 1.0 wording, and check Hammer of the Gods' damage type before keeping Brutality II on it. Take Mysterious Lineage and a Body Rune leech for boss recovery.",
+  "farmer": "Swap Lightning Penetration for Elemental Penetration, name the third Lightning Arrow support, and add a second mitigation layer and a Stun Threshold number that do not need Briskwrap. Give a Lightning Arrow DPS base so the 40–60% boss uplift sits on a number.",
+  "fresh": "Turn the cast cadence into damage (average Comet hit × 2 ÷ cycle time). Fix the shared-Mana conflict between Force of Will and Comet, or swap in a second real pool such as Life or Indomitable Will once checked.",
+  "guide-writer": "Put Hulking Form and Stone Skin in the ascendancy order or take them out of the defences, and give one absolute crack-throughput boss number. Add Stone Runes and a leech rune as numbered layers for standing in your own cracks.",
+  "returner": "Write the no-Frost-Mage fallback as a clean plan with its expected loss, and close the levelling gap by Freezing enemies yourself. Count blasts per Roar for a boss figure, and add the line-750 Frost Mage extra Cold damage.",
+  "survivalist": "Keep the defence, then add a damage stage with a number. Check every Boneshatter support against its 'Supports' line, and do not count the Turtle spirit's charges until you know whether the spirit is random."
+ },
+ "newcomerConfusions": [
+  "What Primed, Fully Broken, a popped mark or a Freeze window looks like on screen, and so when to press the payoff button",
+  "How many support sockets a gem has, and whether an empty socket is a mistake or deliberate",
+  "Which gems go on the skill bar and which only sit in a weapon set (Puppet-only spells, triggered skills such as Ancestral Spirits)",
+  "Near-synonyms with different meanings: Empowered vs Ancestrally Boosted, Crushing Blows vs Crushing Impacts, Shock vs Electrocute",
+  "What damage type you actually deal when conversion is involved (Lightning Arrow's arrow vs beams vs Spiral Volley)",
+  "What 'treated as Frozen' does to your own minions, and whether they can still act",
+  "Why inverted resistance means more damage, explained as a story before the formula",
+  "When weapon sets swap automatically, and what to bind on a controller if they do not",
+  "Ascendancy notables mentioned in defences that are never listed in the ascendancy order",
+  "Long boss rotations: which steps a lazy player can skip, and what that costs"
+ ],
+ "playerTakeaways": [
+  "Fire Penetration has been converted into the new Elemental Penetration support (line 1209, the same pattern as line 1240). Check every Loom variant for a Fire Penetration gem and swap it. Elemental Penetration's numbers are unpublished, so treat it as speculative (from 002-farmer and 002-fresh).",
+  "Stone Runes in armour give +50/80/110/140 Stun and Ailment Threshold (line 1377). That is a cheap numbered threshold layer for the Wyvern Flame Breath build, which stands in packs (from 002-bosser and 002-guide-writer).",
+  "Indomitable Will, a new keystone near the Sorceress and Witch start, adds a share of maximum Mana or Energy Shield to Stun or Ailment Threshold (line 801). It is worth checking for the int-ember-caster variant once a 1.0 tree is imported; the numbers are unconfirmed (from 002-fresh and the survivalist's critique of 002-alchemist).",
+  "Before relying on any new support on Flame Breath or Ember Fusillade, read its 'Supports …' line against the skill's tags. This round two builds lost a socket by not doing so (from 002-diablo and 002-guide-writer).",
+  "For the Repulsion variant's untested chain (Fireflower self-hit into Elemental Discharge stripping Ignites), write a numbered day-one test and a clean fallback with its expected loss, as the bosser did for its Aftershock dummy test (from 002-bosser and 002-returner)."
+ ],
+ "themeIdea": "Pinnacle on a clock. Each persona builds around one 1.0 interaction that has not been tested in game. Each build must show: (1) an absolute pinnacle DPS figure, with cast or channel time; (2) every support's 'Supports …' line checked against its skill and every gem name searched in the 1.0 notes; (3) a numbered day-one test and a clean fallback with its damage loss; (4) one defensive layer that still works when the engine's resource, minions or charges are gone. Critics score how cleanly each section matches the others."
+}

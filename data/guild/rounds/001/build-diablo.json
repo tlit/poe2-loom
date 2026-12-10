@@ -1,0 +1,249 @@
+{
+ "id": "001-diablo",
+ "round": 1,
+ "persona": "diablo",
+ "personaName": "The Diablo Convert",
+ "kind": "noob",
+ "revisedFrom": null,
+ "build": {
+  "title": "Thunderfall Titan: the Barbarian Who Calls Down the Sky",
+  "pitch": "A Titan Warrior with a two-handed mace who spams Boneshatter like a Diablo Barbarian's Hammer of the Ancients. Every Heavy Stun sets off a Shockwave and builds Glory, and when Glory is full you drop Hammer of the Gods from the sky as your ultimate. It's one main button, one big ultimate, and a big mace doing the work, and 1.0 gives Boneshatter Endurance Charges on stun and the Titan more Aftershocks.",
+  "class": "Warrior",
+  "ascendancy": "Titan: Stone Skin, Earthbreaker, Crushing Impacts, Hulking Form (taken in that order; Colossal Capacity is the respec if I want more charges)",
+  "engine": "Boneshatter is the main button. On an enemy that is Primed for Stun its strike causes a Heavy Stun, and that sets off a Shockwave worth 200–724% Attack Damage in an area. My blind spot, written down honestly: poe2db says Boneshatter 'Cannot cause Stun buildup', so it can't prime anything itself. Supercharged Slam does the priming. I channel it, it builds stages (40% more damage per stage), and 1.0 lets me charge it while moving. Its slam and Aftershocks pile Stun buildup onto the pack, and Earthbreaker now gives 35% Surpassing chance for slams I use myself to cause an extra Aftershock. Crushing Impacts makes my hits Crushing Blows, which should help the stuns go through. Every Heavy Stun does two jobs. It sets off a Boneshatter Shockwave, and it generates Glory for Hammer of the Gods (100% of Monster Power as Glory, 20 Glory to use). In 1.0 each stun also grants Endurance Charges: 1 for normal and magic monsters, 2 for rares, 3 for uniques. When Glory is full, Hammer of the Gods calls a giant hammer onto the target for 1196–1529% of base. That's my ultimate, like Diablo's Call of the Ancients but bigger. Brutality I turns 25% of damage into extra Physical, and Heft makes the mace hit harder.",
+  "skills": [
+   {
+    "name": "Boneshatter",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Brutality I",
+     "Heft",
+     "Impact Shockwave",
+     "Concentrated Area"
+    ],
+    "why": "The Hammer of the Ancients button. Strike a primed enemy, Heavy Stun, then a Shockwave clears the pack. In 1.0 each stun also grants Endurance Charges, so it feeds itself like a Barbarian generating Fury."
+   },
+   {
+    "name": "Supercharged Slam",
+    "role": "clear",
+    "set": 1,
+    "supports": [
+     "Brutality I",
+     "Heft",
+     "Fist of War I"
+    ],
+    "why": "The primer. Channel, release, and the Aftershocks stun-prime the whole screen. Earthbreaker adds extra Aftershocks. In 1.0 it can be charged while moving, so it stops feeling like a turret."
+   },
+   {
+    "name": "Hammer of the Gods",
+    "role": "single-target",
+    "set": 1,
+    "supports": [
+     "Brutality I",
+     "Heft",
+     "Concentrated Area"
+    ],
+    "why": "The ultimate. It fills from Heavy Stuns, then a hammer from the sky deletes the boss. It's the cooldown I wait for, the same feeling as Wrath of the Berserker."
+   },
+   {
+    "name": "Infernal Cry",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "A warcry before packs. Shout, slam, smash: very Barbarian."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Hrimnor's Hymn",
+    "why": "The legendary mace for this set (from memory: a two-handed mace that adds an extra Aftershock). The 1.0 notes fix it so its Aftershock now stacks with other chances to cause an additional Aftershock, which goes straight into Earthbreaker. I need to check its base damage against a good rare.",
+    "required": false
+   },
+   {
+    "slot": "weapon",
+    "name": "Rare Two Hand Mace: high physical damage, % increased Physical Damage, attack speed, +levels to Melee skills",
+    "why": "The fallback if Hrimnor's Hymn is weak. Every skill here scales off weapon damage, so the mace is the build.",
+    "required": true
+   },
+   {
+    "slot": "body",
+    "name": "Rare Armour body: high Armour, maximum Life, Strength",
+    "why": "Titan wants Armour and Life. Stone Skin and Hulking Form do the rest.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "Rare Armour helmet: Life, resistances",
+    "why": "Resistance filler.",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Rare Armour gloves: added Physical Damage to Attacks, attack speed, Life",
+    "why": "Flat damage for every swing.",
+    "required": true
+   },
+   {
+    "slot": "boots",
+    "name": "Rare boots: Movement Speed, Life, resistances",
+    "why": "Run speed.",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: Strength, +levels to Melee skills, Life",
+    "why": "Gem levels make every button bigger.",
+    "required": true
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: added Physical Damage, Life, resistances",
+    "why": "Flat damage and resistance filler.",
+    "required": true
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: added Physical Damage, Life, resistances",
+    "why": "Same as ring one.",
+    "required": true
+   },
+   {
+    "slot": "belt",
+    "name": "Rare belt: Life, Strength, resistances",
+    "why": "Filler.",
+    "required": true
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Potion button, as in Diablo.",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Supercharged Slam drains mana while channelling.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Stun Buildup",
+    "why": "Faster priming means more Boneshatter Shockwaves and more Glory. This is the dial the whole build turns on.",
+    "nodes": []
+   },
+   {
+    "keyword": "Aftershock",
+    "why": "More Aftershocks means more stun across the screen. It stacks with Earthbreaker and Hrimnor's Hymn.",
+    "nodes": []
+   },
+   {
+    "keyword": "Two Handed Mace / Mace Damage",
+    "why": "The weapon is the build.",
+    "nodes": []
+   },
+   {
+    "keyword": "Endurance Charges",
+    "why": "Boneshatter now generates them in 1.0, so I want more maximum charges and a bonus per charge.",
+    "nodes": []
+   },
+   {
+    "keyword": "Glory",
+    "why": "Anything that builds Glory faster brings the ultimate back sooner.",
+    "nodes": []
+   },
+   {
+    "keyword": "Armour and maximum Life",
+    "why": "Barbarian tankiness.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Armour from Stone Skin, a Titan node, plus the Armour body and gear: aiming for about 8,000–12,000 by early maps (speculative).",
+   "Life: Hulking Form plus life on every slot, aiming for about 5,000 (speculative).",
+   "Endurance Charges from Boneshatter stuns, 1 to 3 per stun in 1.0. Each charge should give some damage reduction (from memory).",
+   "Heavily stunned enemies don't hit back, so stun-lock is a defence too.",
+   "Resistances capped at 75% from rare gear."
+  ],
+  "progression": {
+   "levelling": "Boneshatter and any two-handed mace from the start. Pick up Supercharged Slam once its level requirement allows (about level 41). Hammer of the Gods arrives at level 52; until then just Boneshatter everything. Titan points: Stone Skin first, then Earthbreaker.",
+   "earlyMaps": "Supercharged Slam to prime, then Boneshatter to pop the pack. Fire Hammer of the Gods whenever Glory is full, mostly on rares. Take Crushing Impacts and Hulking Form. Get the resistances capped before chasing damage.",
+   "endgame": "A big rare two-handed mace, or Hrimnor's Hymn if it compares well. Add +levels to Melee skills, more Aftershocks and Stun Buildup on the tree, and more maximum Endurance Charges. Push Armour high enough to face-tank."
+  },
+  "playstyle": "Hold Supercharged Slam while walking into a pack, let go, and Aftershocks ripple across the screen. Hit Boneshatter on whatever is primed and watch the Shockwaves chain. When Glory is full, press Hammer of the Gods on the boss and a hammer falls from the sky. In practice that's two buttons and an ultimate, the Barbarian loop of build a resource, spend a resource, then pop the big one.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "Boneshatter 'Cannot cause Stun buildup' (poe2db, pre-1.0). If Supercharged Slam's Aftershocks don't prime fast enough, Boneshatter just does a weak strike and no Shockwave. This is the biggest risk.",
+   "It's not really one button: priming means two skills. Coming from Diablo, that's a surprise.",
+   "Hammer of the Gods 'Hammerfall duration is now unscalable' in 1.0. The hammer always takes 2.5 seconds to land, so a moving boss can walk out of it.",
+   "Bosses are harder to Heavy Stun, so Glory may come slowly in boss fights. The ultimate may be rarer than it is in Diablo.",
+   "Hrimnor's Hymn's stats are from memory. I haven't checked it against the 1.0 numbers.",
+   "The 1.0 Titan ascendancy layout may have changed. The notables are listed from the pre-1.0 poe2db page."
+  ],
+  "evidence": [
+   {
+    "claim": "Boneshatter in 1.0 grants Endurance Charges when it stuns (1 for normal and magic, 2 for rare, 3 for unique), has an Attack Speed of 100% of base plus 0.45 s added Attack Time, and quality gives more Physical Damage",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 918",
+    "rank": "released"
+   },
+   {
+    "claim": "Earthbreaker now grants 35% Surpassing chance for slams you use yourself to cause an additional Aftershock (up from 25%)",
+    "source": "Version_1.0.0.txt line 604",
+    "rank": "released"
+   },
+   {
+    "claim": "Supercharged Slam can now be charged while moving",
+    "source": "Version_1.0.0.txt line 931",
+    "rank": "released"
+   },
+   {
+    "claim": "Hammer of the Gods' Hammerfall duration is now unscalable",
+    "source": "Version_1.0.0.txt line 922",
+    "rank": "released"
+   },
+   {
+    "claim": "Hrimnor's Hymn's additional Aftershock now stacks with other sources of additional Aftershock chance",
+    "source": "Version_1.0.0.txt line 1721",
+    "rank": "released"
+   },
+   {
+    "claim": "Brutality I now grants 'Gain 25% of Damage as Extra Physical Damage' and 'Deal 50% less Elemental Damage'",
+    "source": "Version_1.0.0.txt line 1157",
+    "rank": "released"
+   },
+   {
+    "claim": "Boneshatter cannot cause Stun buildup itself, and makes a Shockwave on Heavy Stun of a Primed enemy",
+    "source": "node tools/poe2db.mjs page \"Boneshatter\" (pre-1.0 numbers)",
+    "rank": "live data (pre-1.0)"
+   },
+   {
+    "claim": "Hammer of the Gods builds Glory from Heavy Stuns and needs 20 Glory to use",
+    "source": "node tools/poe2db.mjs page \"Hammer of the Gods\" (pre-1.0 numbers)",
+    "rank": "live data (pre-1.0)"
+   },
+   {
+    "claim": "Titan notables: Stone Skin, Earthbreaker, Crushing Impacts, Hulking Form, Colossal Capacity, Mysterious Lineage, Ancestral Empowerment",
+    "source": "data/poe2db/pre/Titan.txt (pre-1.0)",
+    "rank": "live data (pre-1.0)"
+   },
+   {
+    "claim": "Hrimnor's Hymn is a two-handed mace that adds an extra Aftershock",
+    "source": "my memory",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "None yet: this is the first round."
+  ],
+  "inCharacter": "Look, this is just Hammer of the Ancients with extra steps, and Call of the Ancients as the ultimate. I thought the mace would carry it like a Diablo set does, then found out Boneshatter can't stun on its own and the passive tree is the size of Sanctuary. Still, hold slam, smash, drop a god-hammer on the boss: that's a Barbarian, and I'm here for it."
+ },
+ "run": {
+  "secs": 87,
+  "lookups": 9,
+  "cost": 0.482436,
+  "agent": "claude"
+ }
+}

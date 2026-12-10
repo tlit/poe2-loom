@@ -1,0 +1,707 @@
+# poe2db: Archon_of_Chayula
+# source: https://poe2db.tw/us/Archon_of_Chayula
+# fetched: 2026-12-10T01:46:10.278Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
+
+- Archon of Chayula SkillGemArchonOfChayula
+- Supported By /176
+- Version history /2
+- archon_of_chayula buff
+- Archon of Chayula
+Archon of Chayula
+Buff
+Attack, AoE, Trigger, Physical, Chaos, Duration, Conditional, Storm
+Level: (1—20)
+Requires: Level (1—90)
+Requires: Any Martial Weapon
+Build Glory by dealing Chaos damage to enemies. When you have maximum Glory, you can entreat the Dreamer to inhabit you, briefly becoming his Archon.
+Archon of Chayula
+Requires 100 Glory to use
+Generates 100% of Monster Power as Glory for this Skill on dealing Chaos Hit damage to an enemy or inflicting a Chaos damage over time Debuff on an enemy
+Grants 20% more Physical and Chaos damage
+Grants 25% chance to Wither enemies for 4 seconds on Hit
+Trigger Chayula's Will every 3 seconds
+base deal no damage [1]
+can perform skill while moving [1]
+movement speed +% final while performing action [-70]
+movement speed acceleration +% per second while performing action [160]
+movement speed while performing action locked duration % [50]
+Additional Effects From Quality:
+Grants (0—5)% more Physical and Chaos damage
+Chayula's Will
+Cost: 0 Mana
+Attack Damage: (45—163)% of base
+Conjure a Chaos tornado that chases down and Slows enemies.
+Converts 70% of Physical damage to Chaos damage
+Tornado radius is 2.8 metres
+Tornado duration is 8 seconds
+active skill base secondary area of effect radius [80]
+archon chayula storm movement speed [20]
+archon of chayula tornado attack interval ms [200]
+base skill show average damage instead of dps [1]
+display statset hide usage stats [1]
+is area damage [1]
+secondary skill triggered by primary skill of gem [1]
+storm begin slowing down when at X units from target [25]
+storm end slowing down when at X units from target [10]
+storm min slow down % when close to target [20]
+tornado movement speed +% final [-50]
+tornado slow % at max range [30]
+Skills can be managed in the Skills Panel.
+- Archon of Chayula: Now has the Sustained tag.
+Show hidden stats
+## Recommended Support Gems /5
+Tier | Gems
+1 | Concentrated Area, Prolonged Duration I, Corrosion
+2 | Life Leech I, Overreach, Admixture
+3 | Supercritical, Poison II, Prolonged Duration II
+4 | Execute II, Culling Strike I, Advancing Storm
+5 | Poison III, Close Combat II, Chaos Mastery
+## From /1
+Archon of Chayula
+## Level Effect /40
+Level | Requires Level | ArchonOfChayulaTornadoPlayer
+1 | 0 | 45%
+2 | 3 | 49%
+3 | 6 | 54%
+4 | 10 | 60%
+5 | 14 | 64%
+6 | 18 | 70%
+7 | 22 | 75%
+8 | 26 | 80%
+9 | 31 | 84%
+10 | 36 | 89%
+11 | 41 | 94%
+12 | 46 | 100%
+13 | 52 | 106%
+14 | 58 | 112%
+15 | 64 | 119%
+16 | 66 | 127%
+17 | 72 | 135%
+18 | 78 | 143%
+19 | 84 | 153%
+20 | 90 | 163%
+21 | | 174%
+22 | | 185%
+23 | | 198%
+24 | | 211%
+25 | | 225%
+26 | | 240%
+27 | | 256%
+28 | | 273%
+29 | | 291%
+30 | | 311%
+31 | | 331%
+32 | | 353%
+33 | | 377%
+34 | | 402%
+35 | | 429%
+36 | | 457%
+37 | | 488%
+38 | | 520%
+39 | | 555%
+40 | | 592%
+Acronym
+Hit, Trigger, Glory, Physical damage, Chaos damage
+Id
+ArchonOfChayula
+BaseType
+Archon of Chayula
+Class
+Skill Gems
+TargetTypes
+Ground
+Type
+Buff, Duration, HasUsageCondition, UsableWhileMoving
+BuffIcon
+ItemType
+Metadata/Items/Gems/SkillGemArchonOfChayula
+ActiveSkillsCode
+archon_of_chayula
+## Version history /2
+Version | Changes
+1.0.0 | - Archon of Chayula: Now has the Sustained tag.
+0.5.1 | * The Acolyte of Chayula's Archon of Chayula skill no longer disables you from dealing elemental damage while active.
+## Supported By /176
+Fire AttunementSupports any skill that deals damage, causing them to Gain Fire Damage but deal less Cold and Lightning Damage.
+Archon of Chayula
+Chayula's Will
+Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+KnockbackSupports any skill that Hits enemies, causing it to Knock Back enemies.
+Archon of Chayula
+Chayula's Will
+Life Leech ISupports Attacks, causing their Physical damage to Leech Life.
+Archon of Chayula
+Chayula's Will
+Life Leech IISupports Attacks, causing their Physical damage to Leech Life.
+Archon of Chayula
+Chayula's Will
+Life Leech IIISupports Attacks, causing their Physical damage to Leech Life and preventing Leech gained this way from being removed at full Life.
+Archon of Chayula
+Chayula's Will
+Fire Penetration ISupports any skill that Hits enemies, making those Hits Penetrate enemy Fire resistance.
+Archon of Chayula
+Chayula's Will
+Fire Penetration IISupports any skill that Hits enemies, making those Hits ignore enemy Fire resistance.
+Archon of Chayula
+Chayula's Will
+Bleed ISupports any skill that Hits enemies, giving it a chance to inflict Bleeding.
+Archon of Chayula
+Chayula's Will
+Bleed IISupports any skill that Hits enemies, giving it a chance to inflict Bleeding.
+Archon of Chayula
+Chayula's Will
+Bleed IIISupports any skill that Hits enemies, causing it to inflict Bleeding.
+Archon of Chayula
+Chayula's Will
+Bleed IVSupports any skill that Hits enemies, causing it to deal more Melee Physical Damage to Bleeding Enemies, but be unable to inflict Bleeding itself. Supported Skills also inflict Incision on Hit.
+Archon of Chayula
+Chayula's Will
+ImmolateSupports Attacks, granting them extra Fire damage against Ignited enemies but making them unable to Ignite enemies themselves.
+Archon of Chayula
+Chayula's Will
+Brutality ISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types.
+Archon of Chayula
+Chayula's Will
+Brutality IISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types.
+Archon of Chayula
+Chayula's Will
+Brutality IIISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types, as well as giving Hits from that skill a chance to ignore Physical Damage reduction.
+Archon of Chayula
+Chayula's Will
+LifetapSupports any Skill, turning its Mana cost into a Life cost. Does not support Skills which reserve Spirit.
+Atalui's BloodlettingSupports any Skill, turning a portion of its Mana cost into a Life cost. Does not support Skills which reserve Spirit. Supported Skills Gain a portion of their Life cost as extra Physical Damage.
+Execute ISupports any skill that Hits enemies, causing it to deal more damage against enemies on Low Life.
+Archon of Chayula
+Chayula's Will
+Execute IISupports any skill that Hits enemies, causing it to deal more damage against enemies on Low Life.
+Archon of Chayula
+Chayula's Will
+Execute IIISupports any skill that Hits enemies, causing it to deal more damage against enemies on Low Life, as well as dealing more damage while you are on Low Life.
+Archon of Chayula
+Chayula's Will
+Compressed Duration ISupports any skill that has a duration making that duration shorter.
+Compressed Duration IISupports any skill that has a duration making that duration shorter.
+Prolonged Duration ISupports any skill that has a duration, making that duration longer.
+Prolonged Duration IISupports any skill that has a duration, making that duration longer.
+Ignite ISupports any skill that Hits enemies, making it more likely to Ignite.
+Archon of Chayula
+Chayula's Will
+Ignite IISupports any skill that Hits enemies, making it more likely to Ignite.
+Archon of Chayula
+Chayula's Will
+Ignite IIISupports any skill that Hits enemies, making it more likely to Ignite and causing inflicted Ignites to deal their damage more quickly.
+Archon of Chayula
+Chayula's Will
+Searing Flame ISupports any skill that Hits enemies, causing inflicted Ignites to deal more damage but its Hits to deal less damage.
+Archon of Chayula
+Chayula's Will
+Searing Flame IISupports any skill that Hits enemies, causing inflicted Ignites to deal more damage but its Hits to deal less damage.
+Archon of Chayula
+Chayula's Will
+Eternal Flame ISupports any skill that Hits enemies, causing its Ignites to be inflicted less often but last longer.
+Archon of Chayula
+Chayula's Will
+Eternal Flame IISupports any skill that Hits enemies, causing its Ignites to last longer.
+Archon of Chayula
+Chayula's Will
+Eternal Flame IIISupports any skill that Hits enemies, causing it to refresh Ignites on Critical Hit.
+Archon of Chayula
+Chayula's Will
+Exploit WeaknessSupports any skill that Hits enemies, causing them to deal more Damage against enemies with Broken Armour but preventing them from Breaking Armour themselves. Cannot support skills that Consume Broken Armour.
+Archon of Chayula
+Chayula's Will
+Stun ISupports any skill that Hits Enemies, causing it to build up Stun more quickly.
+Archon of Chayula
+Chayula's Will
+Stun IISupports any skill that Hits Enemies, causing it to build up Stun more quickly.
+Archon of Chayula
+Chayula's Will
+Stun IIISupports any skill that Hits Enemies, causing it to build up Stun significantly more quickly, at the cost of Damage.
+Archon of Chayula
+Chayula's Will
+Rageforged ISupports any damaging skill that you use or Trigger yourself, causing it to spend Rage to deal more damage. If you don't have enough Rage to spend, the damage bonus will not apply.
+Archon of Chayula
+Chayula's Will
+Rageforged IISupports any damaging skill that you use or Trigger yourself, causing it to spend Rage to deal more damage, with a chance to skip spending Rage while still benefitting as though it had. If you don't have enough Rage to spend, the damage bonus will not apply.
+Archon of Chayula
+Chayula's Will
+Armour ExplosionSupports Attacks and Warcries, causing them to trigger a Fiery explosion when they Fully Break an enemy's Armour.
+Archon of Chayula
+Chayula's Will
+Fire ExposureSupports any skill that Hits enemies, causing it to inflict Exposure when Igniting.
+Archon of Chayula
+Chayula's Will
+Deep Cuts ISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Bleeding.
+Archon of Chayula
+Chayula's Will
+Deep Cuts IISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Bleeding.
+Archon of Chayula
+Chayula's Will
+RuptureSupports skills that Hit Enemies. Supported skills Aggravate Bleeding on Hitting Heavily Stunned Enemies.
+Archon of Chayula
+Chayula's Will
+Armour Break ISupports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt.
+Archon of Chayula
+Chayula's Will
+Armour Break IISupports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt. On Fully Breaking Armour with Supported Skills, you have a chance to gain an Endurance Charge.
+Archon of Chayula
+Chayula's Will
+Armour Break IIISupports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt. On Fully Breaking Armour with Supported Skills, you have a chance to gain an Endurance Charge.
+Archon of Chayula
+Chayula's Will
+Elemental Armament ISupports Attacks, causing them to deal more Elemental damage.
+Archon of Chayula
+Chayula's Will
+Elemental Armament IISupports Attacks, causing them to deal more Elemental damage.
+Archon of Chayula
+Chayula's Will
+Elemental Armament IIISupports Attacks, causing them to deal more Damage for each Elemental Ailment on Enemies they Hit. Supported Skills cannot themselves inflict Elemental Ailments.
+Archon of Chayula
+Chayula's Will
+HeftSupports Skills which deal Damage, increasing the maximum Physical Damage of their Hits.
+Archon of Chayula
+Chayula's Will
+Rusted SpikesSupports Skills which deal Damage with Hits. When Supported Skills Pin an Enemy, they also Aggravate Bleeding on that Enemy.
+Archon of Chayula
+Chayula's Will
+IncisionSupports Attack Skills. Supported Skills inflict Incision on Hit, which causes Enemies to be increasingly more likely to be inflicted with Bleeding. All Incision is removed from a target on inflicting it with Bleeding.
+Archon of Chayula
+Chayula's Will
+Enduring Impact ISupports any skill that Hits enemies, giving it a chance to gain an Endurance Charge when causing a Heavy Stun.
+Archon of Chayula
+Chayula's Will
+Enduring Impact IISupports any skill that Hits enemies, giving it a chance to gain an Endurance Charge when causing a Heavy Stun.
+Archon of Chayula
+Chayula's Will
+Xoph's PyreSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Contribute to Ignites.
+Archon of Chayula
+Chayula's Will
+Uul-Netol's EmbraceSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Break Armour.
+Archon of Chayula
+Chayula's Will
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+Rapid Attacks ISupports Attacks, causing them to Attack faster.
+Archon of Chayula
+Chayula's Will
+Rapid Attacks IISupports Attacks, causing them to Attack faster.
+Archon of Chayula
+Chayula's Will
+Rapid Attacks IIISupports Attacks, causing them to Attack faster at the cost of Damage.
+Archon of Chayula
+Chayula's Will
+Heightened Accuracy ISupports Attacks, causing them to gain Accuracy.
+Archon of Chayula
+Chayula's Will
+Heightened Accuracy IISupports Attacks, causing them to gain Accuracy, and never miss against Enemies on full Life.
+Archon of Chayula
+Chayula's Will
+Lightning AttunementSupports any skill that deals damage, causing them to Gain Lightning Damage but deal less Cold and Fire Damage.
+Archon of Chayula
+Chayula's Will
+Blind ISupports any skill that Hits enemies, causing them to Blind on Hit.
+Archon of Chayula
+Chayula's Will
+Blind IISupports any skill that Hits enemies, causing them to Blind on Hit with increased effect.
+Archon of Chayula
+Chayula's Will
+Lightning PenetrationSupports any skill that Hits enemies, making those Hits Penetrate enemy Lightning resistance.
+Archon of Chayula
+Chayula's Will
+ShockSupports any skill that Hits enemies, making it more likely to Shock.
+Archon of Chayula
+Chayula's Will
+Poison ISupports any skill that Hits enemies, giving it a chance to Poison enemies.
+Archon of Chayula
+Chayula's Will
+Poison IISupports any skill that Hits enemies, giving it a chance to Poison enemies.
+Archon of Chayula
+Chayula's Will
+Poison IIISupports any skill that Hits enemies, giving it a chance to Poison enemies and causing it to inflict more powerful Poisons against Bleeding Enemies.
+Archon of Chayula
+Chayula's Will
+MaimSupports Attacks, causing them to Maim enemies.
+Archon of Chayula
+Chayula's Will
+Lasting ShockSupports any skill that Hits enemies or inflicts Shock, causing its Shocks to be inflicted less often but last longer.
+Archon of Chayula
+Chayula's Will
+Close Combat ISupports Attacks, causing them to deal more damage to enemies based on how close they are to you.
+Archon of Chayula
+Chayula's Will
+Close Combat IISupports Attacks, causing them to deal more damage to enemies based on how close they are to you.
+Archon of Chayula
+Chayula's Will
+OverchargeSupports any skill that Hits enemies, making its Shocks more effective but reflecting them back to you as well.
+Archon of Chayula
+Chayula's Will
+Neural OverloadSupports any skill that Hits enemies. Nearby enemies are marked when they are Primed for Electrocution, and hitting a marked enemy with a supported skill will Electrocute them.
+Archon of Chayula
+Chayula's Will
+CorrosionSupports any skill that Hits enemies, causing Poison it applies to also Break enemy Armour. Cannot support skills that Consume Fully Broken Armour.
+Archon of Chayula
+Chayula's Will
+Bursting PlagueSupports skills that can Poison enemies, causing Poisoned enemies to gain Plague over time and explode in a Plague Burst on death. Cannot support the skills of Minions.
+Archon of Chayula
+Chayula's Will
+ElectrocuteSupports any Skill which can deal Damage. Lightning Damage from Supported Skills can inflict Electrocute, but Supported Skills cannot inflict Shock.
+Archon of Chayula
+Chayula's Will
+Eonyr's ThunderSupports any Skill which can deal damage. Lightning damage from Supported Skills can inflict Electrocute, but Supported Skills cannot inflict Shock. Enemies slain while Electrocuted by Supported Skills explode, dealing a percentage of their maximum Life as Lightning damage.
+Archon of Chayula
+Chayula's Will
+LockdownSupports any skill that Hits enemies, causing any Pin buildup it inflicts to be stronger the closer the enemy is to you.
+Archon of Chayula
+Chayula's Will
+MobilitySupports skills that can be used while moving, allowing you to move faster while using them.
+Archon of Chayula
+Chayula's Will
+Pin ISupports any skill that Hits enemies, allowing its Physical damage to Pin enemies but making it unable to Stun.
+Archon of Chayula
+Chayula's Will
+Pin IISupports any skill that Hits enemies, allowing its Physical damage to Pin enemies but making it unable to Stun, as well as granting Critial Hit Chance against Immobilised enemies.
+Archon of Chayula
+Chayula's Will
+Pin IIISupports any skill that Hits enemies, allowing its Physical damage to Pin enemies but making it unable to Stun. Pin buildup caused by Supported Skill is lessened, but Pin duration is significantly longer.
+Archon of Chayula
+Chayula's Will
+Bounty ISupports any Skill that Hits Enemies, causing Enemies it kills to grant more Flask and Charm charges.
+Archon of Chayula
+Chayula's Will
+Bounty IISupports any Skill that Hits Enemies, causing Enemies it kills to grant more Flask and Charm charges.
+Archon of Chayula
+Chayula's Will
+Mana BountySupports any skill that Hits enemies, causing enemies it kills to grant more Mana Flask charges.
+Archon of Chayula
+Chayula's Will
+Life BountySupports any skill that Hits enemies, causing enemies it kills to grant more Life Flask charges.
+Archon of Chayula
+Chayula's Will
+Life DrainSupports any skill that Hits enemies, causing you to recover Life when it Culls an enemy.
+Archon of Chayula
+Chayula's Will
+Soul DrainSupports any skill that Hits enemies, causing you to recover Mana when it Culls an enemy.
+Archon of Chayula
+Chayula's Will
+Escalating PoisonSupports any skill that Hits enemies, allowing it to inflict an extra Poison on enemies but shortening the duration of those Poisons.
+Archon of Chayula
+Chayula's Will
+Lightning ExposureSupports any skill that Hits enemies, causing it to inflict Exposure when inflicting Shock.
+Archon of Chayula
+Chayula's Will
+Deadly Poison ISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Poison.
+Archon of Chayula
+Chayula's Will
+Deadly Poison IISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Poison.
+Archon of Chayula
+Chayula's Will
+Swift Affliction ISupports any skill that deals damage, causing it to deal more non-Ailment damage over time but have a shorter duration.
+Archon of Chayula
+Chayula's Will
+Swift Affliction IISupports any skill that deals damage, causing it to deal more non-Ailment damage over time but have a shorter duration.
+Archon of Chayula
+Chayula's Will
+Swift Affliction IIISupports any skill that deals damage, causing effects with a duration of one second or less to deal more non-Ailment damage over time.
+Archon of Chayula
+Chayula's Will
+Slow PotencySupports any skill, causing inflicted Slows to be more powerful.
+Archon of Chayula
+Chayula's Will
+Culling Strike ISupports Attack Skills, causing them to Cull Rare and Unique Enemies on Hit.
+Archon of Chayula
+Chayula's Will
+Culling Strike IISupports Attack Skills, causing them to Cull Rare and Unique Enemies on Hit, and increasing the threshold at which they will Cull Enemies.
+Archon of Chayula
+Chayula's Will
+Longshot ISupports Attacks, causing them to deal more damage from farther away.
+Archon of Chayula
+Chayula's Will
+Longshot IISupports Attacks, causing them to deal more damage from farther away.
+Archon of Chayula
+Chayula's Will
+MaladySupports Skills which can cause Damaging Hits, causing base chance to inflict Bleeding with Supported Skills to instead apply to base chance to Poison, and causing base chance to Poison to instead apply to Bleeding.
+Archon of Chayula
+Chayula's Will
+OverreachSupports Attack Skills which deal Damage in an Area. Supported Skills have significantly increased Area of Effect, but are less Accurate against nearby targets.
+Archon of Chayula
+Chayula's Will
+CommiserateSupports Skills you use or Trigger yourself, which can cause Damaging Hits. Supported Skills inflict more powerful Ailments if you are afflicted with those Ailments when you inflict them, while also removing from you any Ailment that they inflict.
+Archon of Chayula
+Chayula's Will
+BlindsideSupports Skills which can cause Damaging Hits. Supported Skills are more likely to Critically Hit Blinded Enemies, and deal more Damage with Critical Hits against Blinded Enemies, but cannot themselves inflict Blind.
+Archon of Chayula
+Chayula's Will
+Frenzied RiposteSupports Attacks you use or Trigger yourself, causing them to Consume the Parried Debuff on Hit to grant you a Frenzy Charge. Cannot support Skills which already Consume the Parried Debuff.
+Archon of Chayula
+Chayula's Will
+Delayed GratificationSupports Skills which require some Condition to be met for use. Supported Skills can be used an additional time after their Condition has been met, but meeting that Condition is harder.
+Archon of Chayula
+Chayula's Will
+ImpaleSupports Attacks, causing them to Impale on Hit but making them unable to Extract Impale themselves.
+Archon of Chayula
+Chayula's Will
+DeliberationSupports skills that can be used while moving, causing you to move slower while using them, but granting more damage in exchange.
+Archon of Chayula
+Chayula's Will
+AdmixtureSupports Skills which can cause Damaging Hits. Bleeding inflicted by those Hits is more effective against Poisoned Enemies, and Poison inflicted by Supported Skills is more effective against Bleeding Enemies.
+Archon of Chayula
+Chayula's Will
+InhibitorSupports any Skill you use or Trigger yourself. Supported Skills cannot consume Charges or Infusion by any means. Cannot Support Skills which require Charges or Infusion to be used.
+Archon of Chayula
+Chayula's Will
+Frozen SpiteSupports Skills that Hit enemies, causing them to create Ice Fragments on killing Frozen Enemies. Cannot Support Totem Skills and does not modify Skills used by Minions.
+Archon of Chayula
+Chayula's Will
+Tul's StillnessSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Contribute to Freeze Buildup.
+Archon of Chayula
+Chayula's Will
+Rakiata's FlowSupports Skills that can cause Damaging Hits, causing those Hits to treat Enemy Elemental Resistances as inverted.
+Archon of Chayula
+Chayula's Will
+Rigwald's FerocitySupports Attack skills, granting them Attack Speed at the cost of Damage or Damage at the cost of Attack Speed depending on Weapon Set they are used in. Does not modify skills used by Minions.
+Archon of Chayula
+Chayula's Will
+Tacati's IreSupports Skills which can cause Damaging Hits. Poison inflicted with Supported Skills deals Damage faster the higher your Rage.
+Archon of Chayula
+Chayula's Will
+Arakaali's LustSupports any Skill that Hits Enemies, causing it to deal increasingly higher damage the more Poisons are on the target.
+Archon of Chayula
+Chayula's Will
+Cold AttunementSupports any skill that deals damage, causing them to Gain Cold Damage but deal less Fire and Lightning Damage.
+Archon of Chayula
+Chayula's Will
+Magnified Area ISupports any skill with an area of effect, making it larger.
+Archon of Chayula
+Chayula's Will
+Magnified Area IISupports any skill with an area of effect, making it larger.
+Archon of Chayula
+Chayula's Will
+SupercriticalSupports any skill that Hits enemies, causing it to deal more damage with Critical Hits but have less Critical Hit chance.
+Archon of Chayula
+Chayula's Will
+Mana LeechSupports Attacks, causing their Physical damage to Leech Mana.
+Archon of Chayula
+Chayula's Will
+Oisín's OathSupports Skills which Hit enemies, causing their Mana Leech to recover based on Elemental damage instead of Physical damage.
+Archon of Chayula
+Chayula's Will
+Chaos AttunementSupports any skill that deals damage, causing them to Gain Chaos Damage but deal less Damage of other Types.
+Archon of Chayula
+Chayula's Will
+Concentrated AreaSupports any skill with an area of effect, causing that area to be smaller but any area damage it deals to be higher.
+Archon of Chayula
+Chayula's Will
+Cold PenetrationSupports any skill that Hits enemies, making those Hits Penetrate enemy Cold resistance.
+Archon of Chayula
+Chayula's Will
+FreezeSupports any skill that Hits enemies, making it more effective at Freezing enemies.
+Archon of Chayula
+Chayula's Will
+Elemental FocusSupports any skill that Hits enemies, causing it to deal more Elemental Damage but be unable to inflict Elemental Ailments.
+Archon of Chayula
+Chayula's Will
+WildfireSupports any skill that Hits enemies, Spreading Ignites it inflicts to nearby enemies after a delay.
+Archon of Chayula
+Chayula's Will
+Withering TouchSupports any skill that Hits enemies, giving it a chance to Wither enemies on Hit.
+Archon of Chayula
+Chayula's Will
+Frost NexusSupports any skill that Hits enemies, causing it to create patches of Chilled Ground around Frozen enemies.
+Archon of Chayula
+Chayula's Will
+Shock SiphonSupports any skill that Hits enemies, causing you to recover Energy Shield when it kills a Shocked enemy.
+Archon of Chayula
+Chayula's Will
+Shock ConductionSupports any skill that Hits enemies, giving it a chance to also Shock nearby enemies when you Shock an enemy.
+Archon of Chayula
+Chayula's Will
+Shock Conduction IISupports any skill that Hits enemies, giving it a chance to also Shock nearby enemies when you Shock an enemy. Always Shocks enemies which are Drenched.
+Archon of Chayula
+Chayula's Will
+Deep FreezeSupports any skill that Hits enemies, causing Freeze it inflicts to last longer.
+Archon of Chayula
+Chayula's Will
+Pinpoint CriticalSupports any skill that Hits Enemies, causing it to Critically Hit more often but deal less damage with Critical Hits.
+Archon of Chayula
+Chayula's Will
+FrostfireSupports any skill that Hits enemies, causing it to Consume Freeze on Igniting a Frozen enemy to boost the effect of the Ignite. Cannot support skills that Consume Freeze or Ignite.
+Archon of Chayula
+Chayula's Will
+StormfireSupports any skill that Hits enemies. Enemies Shocked by Supported Skills take a percentage of damage from Ignite as Lightning damage as well as Fire damage.
+Archon of Chayula
+Chayula's Will
+Biting Frost ISupports any skill that Hits enemies, causing them to deal more damage to Frozen enemies but consume their Freeze. Cannot support skills that Consume Freeze.
+Archon of Chayula
+Chayula's Will
+Biting Frost IISupports any skill that Hits enemies, causing them to deal more damage to Frozen enemies but consume their Freeze, leaving them Chilled. Cannot support skills that Consume Freeze.
+Archon of Chayula
+Chayula's Will
+Fiery DeathSupports any skill that Hits enemies, causing enemies it Ignites to have a chance to explode on death.
+Archon of Chayula
+Chayula's Will
+AmbushSupports any skill that Hits enemies, making it more likely to Critically Hit enemies on full life.
+Archon of Chayula
+Chayula's Will
+Cold ExposureSupports any skill that Hits enemies, causing it to inflict Exposure when it inflicts Freeze.
+Archon of Chayula
+Chayula's Will
+Chaos MasterySupports Chaos skills, granting them an additional level. Does not support skills which do not have levels.
+Archon of Chayula
+Chayula's Will
+Physical MasterySupports Physical skills, granting them an additional level. Does not support skills which do not have levels.
+Archon of Chayula
+Chayula's Will
+Potent ExposureSupports Skills which apply Exposure to Enemies, increasing the effect of applied Exposure.
+Archon of Chayula
+Chayula's Will
+Rising TempestSupports Skills which deal Damage, raising Elemental Damage dealt for each Skill used Recently of a different Elemental type. Cannot support Minion Skills.
+Archon of Chayula
+Chayula's Will
+Bone Shrapnel Archon of Chayula
+Chayula's Will
+Profanity ISupports Skills you use yourself. Supported Skills consume a Corpse on use, dealing more Chaos Damage if they do.
+Archon of Chayula
+Chayula's Will
+Profanity IISupports Skills you use yourself. Supported Skills consume many Corpses on use, dealing more Chaos Damage per Corpse consumed.
+Archon of Chayula
+Chayula's Will
+EmbitterSupports Skills which can Damage Enemies with Hits, causing all sources of Damage Gained to instead be treated as Damage Gained as extra Cold for Supported Skills.
+Archon of Chayula
+Chayula's Will
+Static ShocksSupports Skills which can Hit enemies. Shocking an enemy with Hits from Supported Skills Triggers Static Shocks, causing that enemy to become a source of Lightning damage sending pulses towards nearby enemies.
+Archon of Chayula
+Chayula's Will
+Living LightningSupports Skills which cause Damaging Hits. Living Lightning Minions are created when dealing Lightning damage with Supported Skills - bundles of living electricity that target nearby enemies with Chaining Attacks. Enemies will not directly engage these Minions, and can pass through them. Does not modify skills used by Minions.
+Archon of Chayula
+Chayula's Will
+Living Lightning IISupports Skills which cause Damaging Hits. Living Lightning Minions are created when dealing Lightning damage with Supported Skills - bundles of living electricity that target nearby enemies with Chaining Attacks. Enemies will not directly engage these Minions, and can pass through them. Does not modify skills used by Minions.
+Archon of Chayula
+Chayula's Will
+ElectromagnetismSupports Skills that Hit enemies. When Supported Skills Shock an enemy that is nearby other Shocked enemies, trigger Electromagnetism, sucking in nearby enemies, Hindering them, and dealing Lightning damage at an interval.
+Archon of Chayula
+Chayula's Will
+Esh's RadianceSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Contribute to Shock.
+Archon of Chayula
+Chayula's Will
+Varashta's BlessingSupports any Skill that can deal damage, causing it to deal more damage for each different Command Skill you have used in the past few seconds. Cannot modify the Skills of Minions.
+Archon of Chayula
+Chayula's Will
+Morgana's TempestSupports Storm skills, increasing their Limit and causing them to move quickly from the user to the target location, but become less effective. Cannot Support Triggered Skills.
+Archon of Chayula
+Chayula's Will
+Coursing CurrentSupports Skills which Hit enemies. Shocking an enemy with Supported Skills Triggers Coursing Current, which sends Chaining Lightning Projectiles to nearby Drenched enemies.
+Archon of Chayula
+Chayula's Will
+Advancing StormSupports Storm skills, causing them to appear at the user's location and move towards the target location.
+Archon of Chayula
+Chayula's Will
+Brittle ArmourSupports Skills which can Hit enemies. Hits with Supported Skills which Freeze enemies cause Physical damage against them to Break their Armour while they remain Frozen.
+Archon of Chayula
+Chayula's Will
+Practical Magic ISupports Skills which Hit enemies. Heavy Stunning an enemy with Supported Skills increases your Spell damage for a duration.
+Archon of Chayula
+Chayula's Will
+Practical Magic IISupports Skills which Hit enemies. Heavy Stunning an enemy with Supported Skills increases your Spell damage for a duration.
+Archon of Chayula
+Chayula's Will
+Vorana's SiegeSupports skills which Hit targets and have an area of effect, increasing the affected area and causing it to Hit Isolated targets harder.
+Archon of Chayula
+Chayula's Will
+Mórrigan's InsightSupports any skill that Hits enemies, causing them to deal more damage and trigger Nature's Exchange when consuming Freeze on enemies. Cannot support skills that Consume Freeze.
+Archon of Chayula
+Chayula's Will
+Concussive RunesSupports Attacks, causing a Runic Shockwave to erupt under enemies they Heavy Stun. The Shockwave costs Runic Ward, and will not Trigger if you do not have enough Runic Ward.
+Archon of Chayula
+Chayula's Will
+Runic InfusionSupports Attacks you use or Trigger yourself, causing them to cost Runic Ward to use but deal additional Physical damage based on their Runic Ward cost. Cannot Support Channelling Skills, Sustained Skills, or Skills without a cost.
+Archon of Chayula
+Chayula's Will
+Runic ExtractionSupports any Skill that deals damage. Enemies you kill with supported Skills have a chance to drop a Verisium Infusion Remnant.
+Archon of Chayula
+Chayula's Will
+Scouring FlameSupports any skill that Hits enemies, causing inflicted Ignites to deal more damage but the skill to gain a Runic Ward cost.
+Archon of Chayula
+Chayula's Will
+Olroth's HubrisSupports Attacks you use or Trigger yourself, causing them to cost Runic Ward to use but deal additional Physical and Cold damage based on their Runic Ward cost, in addition to causing Physical damage to Contribute to Freeze buildup. Cannot Support Channelling Skills, Sustained Skills, or Skills without a cost.
+Archon of Chayula
+Chayula's Will
+Archon of Chayula
+Ascendancy: Acolyte of Chayula
+Character: Monk
+Grants Skill: Archon of Chayula
+- Archon of Chayula: Now has the Sustained tag.
+ID
+AscendancyMonk3Notable10
+Icon
+AscendancyID
+Acolyte of Chayula
+PassiveSkillsHash
+34567
+Tags
+isNotable: true isUsed: true
+## Version history /2
+Version | Changes
+1.0.0 | - Archon of Chayula: Now has the Sustained tag.
+0.5.1 | * The Acolyte of Chayula's Archon of Chayula skill no longer disables you from dealing elemental damage while active.
+Archon of Chayula
+Duration: 10
+You deal more Physical and Chaos Damage, Wither enemies on Hit and periodically create Chaos Tornados.
+base_critical_strike_multiplier_+
+base_resist_all_elements_%
+base_movement_velocity_+%
+critical_strike_chance_+%
+withered_on_hit_for_4_seconds_%_chance
+archon_of_chayula_tornado_interval_ms
+physical_damage_+%_final_from_archon_buff
+chaos_damage_+%_final_from_archon_buff
+BuffGroupsID
+31
+IsBuffDefinition
+1
+BuffMergeModesID
+3
+## Buff Related /1
+tbl | code | mod
+BuffTemplates | ArchonOfChayula | archon of chayula tornado interval ms [0]
+chaos damage +% final from archon buff [0]
+physical damage +% final from archon buff [0]
+have archon of chayula [0]
+##
+Codephysical damage +% final from archon buffIsPublic0IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable1StatSemantics1
+##
+Codechaos damage +% final from archon buffIsPublic0IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable1StatSemantics1
+##
+Codearchon of chayula tornado interval msIsPublic0IsLocal0IsWeaponLocal0IsProxiedIsParty1IsVirtual0IsScalable1StatSemantics3
+##
+Codewithered on hit for 4 seconds % chanceIsPublic0IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable1StatSemantics1
+##
+Codebase movement velocity +%IsPublic1IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable1StatSemantics1
+##
+Codebase resist all elements %IsPublic1IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable1StatSemantics1
+##
+Codebase critical strike multiplier +IsPublic1IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable1StatSemantics3
+##
+Codecritical strike chance +%IsPublic1IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable1StatSemantics1
+## Community Wiki
+Edit
+## Archon of Chayula
+Archon of Chayula is unlocked by defeating It that was Tul and It that was Xesht. Talk to Chayula in the Monastery of keepers afterwards.
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

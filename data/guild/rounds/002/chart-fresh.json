@@ -1,0 +1,932 @@
+{
+ "before": {
+  "nodes": [
+   {
+    "id": "tempest-caller",
+    "label": "Tempest Caller",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Spell crits trigger Elemental Storm",
+    "detail": [
+     "Stormweaver notable, wording from the pre-1.0 poe2db page",
+     "Taken first"
+    ]
+   },
+   {
+    "id": "constant-gale",
+    "label": "Constant Gale",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Always have Arcane Surge, so a little more cast speed",
+    "detail": [
+     "Picked to win back Comet's slower cast",
+     "Wording from pre-1.0 data"
+    ]
+   },
+   {
+    "id": "force-of-will",
+    "label": "Force of Will",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "20% of damage taken from Mana before Life",
+    "detail": [
+     "Draws on the same Mana that pays for Comet"
+    ]
+   },
+   {
+    "id": "multiplying-squalls",
+    "label": "Multiplying Squalls",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "+2 to Limit for Elemental Skills: little use for storms triggered on crit",
+    "detail": [
+     "The build was unsure what Limit does here",
+     "The Off-Meta Alchemist called it the weakest of the four picks"
+    ]
+   },
+   {
+    "id": "comet",
+    "label": "Comet",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Huge cold hit, 13% base crit, costs up to 173 Mana",
+    "detail": [
+     "212-787 to 318-1181 Cold damage (pre-1.0 numbers)",
+     "Spell Echo makes it fall twice; the build was unsure Spell Echo supports it"
+    ],
+    "supports": [
+     "Elemental Focus",
+     "Cold Penetration",
+     "Spell Echo"
+    ]
+   },
+   {
+    "id": "elemental-focus",
+    "label": "Elemental Focus",
+    "type": "support",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "25% more Elemental Damage, but Comet cannot inflict ailments",
+    "detail": [
+     "Comet can no longer Chill or Freeze",
+     "Frost Bomb keeps its own Chill, because the support only affects the skill it is socketed in"
+    ]
+   },
+   {
+    "id": "cast-time",
+    "label": "2.4 s cast",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "1.0: base cast 2.4 s and the unscalable +1 s is gone (released)",
+    "detail": [
+     "The build read this as about 20% slower",
+     "In fact cast speed now scales the whole cast"
+    ]
+   },
+   {
+    "id": "frost-bomb",
+    "label": "Frost Bomb",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Elemental Exposure (20%, rising to 50%), Chill, Cold Infusion",
+    "detail": [
+     "Infusions are collected automatically in 1.0 (released)"
+    ],
+    "supports": []
+   },
+   {
+    "id": "living-bomb",
+    "label": "Living Bomb",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Seed that pops and leaves a Fire Infusion",
+    "detail": [
+     "Cast before every Comet, packs included"
+    ],
+    "supports": []
+   },
+   {
+    "id": "fire-infusion",
+    "label": "Fire Infusion",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Comet uses it up for a 3.4 m blast instead of 2.8 m",
+    "detail": [
+     "Collected automatically in 1.0 (released)"
+    ]
+   },
+   {
+    "id": "elemental-storm",
+    "label": "Elemental Storm",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Free storm on spell crit through Tempest Caller",
+    "detail": [
+     "Only Comet's 13% base crit feeds it",
+     "No crit multiplier anywhere"
+    ],
+    "supports": []
+   },
+   {
+    "id": "mana-pool",
+    "label": "Mana",
+    "type": "resource",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Pays for Comet and soaks damage for Force of Will",
+    "detail": [
+     "Only a Mana Flask refills it"
+    ]
+   },
+   {
+    "id": "energy-shield",
+    "label": "Energy Shield",
+    "type": "defence",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "2,000-3,000 by maps, a guess",
+    "detail": [
+     "Resistances 'maybe 75%'; no Chaos resistance, no recovery"
+    ]
+   },
+   {
+    "id": "boss-damage",
+    "label": "Boss damage",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Two Comets plus free storms",
+    "detail": [
+     "No damage figure given"
+    ]
+   },
+   {
+    "id": "survival",
+    "label": "Survival",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Thin: guessed Energy Shield and Force of Will",
+    "detail": [
+     "Stands still for the whole 2.4 s cast"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "constant-gale",
+    "to": "cast-time",
+    "kind": "scales",
+    "label": "Arcane Surge"
+   },
+   {
+    "from": "cast-time",
+    "to": "comet",
+    "kind": "requires",
+    "label": "2.4 s base cast"
+   },
+   {
+    "from": "elemental-focus",
+    "to": "comet",
+    "kind": "scales",
+    "label": "25% more, no ailments"
+   },
+   {
+    "from": "frost-bomb",
+    "to": "comet",
+    "kind": "scales",
+    "label": "Exposure"
+   },
+   {
+    "from": "living-bomb",
+    "to": "fire-infusion",
+    "kind": "enables",
+    "label": "drops infusion"
+   },
+   {
+    "from": "fire-infusion",
+    "to": "comet",
+    "kind": "converts",
+    "label": "bigger blast"
+   },
+   {
+    "from": "tempest-caller",
+    "to": "elemental-storm",
+    "kind": "enables",
+    "label": "grants storm"
+   },
+   {
+    "from": "comet",
+    "to": "elemental-storm",
+    "kind": "triggers",
+    "label": "on crit"
+   },
+   {
+    "from": "multiplying-squalls",
+    "to": "elemental-storm",
+    "kind": "scales",
+    "label": "+2 Limit"
+   },
+   {
+    "from": "comet",
+    "to": "boss-damage",
+    "kind": "enables",
+    "label": "two rocks"
+   },
+   {
+    "from": "elemental-storm",
+    "to": "boss-damage",
+    "kind": "scales",
+    "label": "free hits"
+   },
+   {
+    "from": "mana-pool",
+    "to": "comet",
+    "kind": "sustains",
+    "label": "173 Mana cost"
+   },
+   {
+    "from": "mana-pool",
+    "to": "force-of-will",
+    "kind": "sustains",
+    "label": "soaks hits"
+   },
+   {
+    "from": "comet",
+    "to": "force-of-will",
+    "kind": "conflicts",
+    "label": "drains same Mana"
+   },
+   {
+    "from": "force-of-will",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "20% to Mana"
+   },
+   {
+    "from": "energy-shield",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "guessed pool"
+   },
+   {
+    "from": "frost-bomb",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "Chill"
+   }
+  ],
+  "groups": [
+   {
+    "id": "stormweaver",
+    "label": "Stormweaver picks",
+    "note": "Four ascendancy notables, one of them nearly idle",
+    "nodes": [
+     "tempest-caller",
+     "constant-gale",
+     "force-of-will",
+     "multiplying-squalls"
+    ]
+   },
+   {
+    "id": "setup",
+    "label": "Bomb setup",
+    "note": "Cast before every Comet, packs included",
+    "nodes": [
+     "frost-bomb",
+     "living-bomb",
+     "fire-infusion"
+    ]
+   },
+   {
+    "id": "rock",
+    "label": "The rock",
+    "note": "Comet, its slow cast and the storms it triggers",
+    "nodes": [
+     "comet",
+     "elemental-focus",
+     "cast-time",
+     "elemental-storm"
+    ]
+   },
+   {
+    "id": "defence",
+    "label": "Defence",
+    "note": "One guessed pool and a shared Mana buffer",
+    "nodes": [
+     "energy-shield",
+     "mana-pool"
+    ]
+   }
+  ]
+ },
+ "after": {
+  "nodes": [
+   {
+    "id": "tempest-caller",
+    "label": "Tempest Caller",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Spell crits from Comet or Frostbolt trigger Elemental Storm",
+    "detail": [
+     "Wording from pre-1.0 data"
+    ]
+   },
+   {
+    "id": "constant-gale",
+    "label": "Constant Gale",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "You have Arcane Surge; its size is guessed at about 10%",
+    "detail": [
+     "Pre-1.0 wording"
+    ]
+   },
+   {
+    "id": "heavy-snows",
+    "label": "Heavy Snows",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Chill stacks twice, slowing by up to 35%",
+    "detail": [
+     "Replaces Multiplying Squalls",
+     "Crowd control, not a damage layer"
+    ]
+   },
+   {
+    "id": "force-of-will",
+    "label": "Force of Will",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "20% of damage from Mana first; Arcane Surge grows with missing Mana",
+    "detail": [
+     "Still shares its Mana with Comet"
+    ]
+   },
+   {
+    "id": "comet",
+    "label": "Comet",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Boss rock, falls twice; can Freeze again without Elemental Focus",
+    "detail": [
+     "Spell Echo confirmed: Comet is on its supported list",
+     "With Spell Echo's 150% cost it costs about 260 Mana a cast",
+     "Elemental Penetration is a new 1.0 support with unknown numbers"
+    ],
+    "supports": [
+     "Spell Echo",
+     "Elemental Penetration",
+     "Rapid Casting III"
+    ]
+   },
+   {
+    "id": "frostbolt",
+    "label": "Frostbolt",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Map button: pierces, explodes, strong Chill, 12% base crit",
+    "detail": [
+     "1.0: 10% chance to fire 8 more projectiles in a circle (released)",
+     "Can be cast while moving"
+    ],
+    "supports": [
+     "Magnified Area II"
+    ]
+   },
+   {
+    "id": "frost-bomb",
+    "label": "Frost Bomb",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Bosses and rares only: Exposure, Chill, Cold Infusion",
+    "detail": [
+     "Exposure is never put into a number"
+    ],
+    "supports": []
+   },
+   {
+    "id": "living-bomb",
+    "label": "Living Bomb",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Bosses only: leaves the Fire Infusion",
+    "detail": [
+     "1.0: the one-seed limit is per enemy (released)"
+    ],
+    "supports": []
+   },
+   {
+    "id": "fire-infusion",
+    "label": "Fire Infusion",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Infused Comet deals Fire, not Cold, in a 3.4 m blast",
+    "detail": [
+     "So Cold Penetration and the Glaciation notable miss it"
+    ]
+   },
+   {
+    "id": "elemental-storm",
+    "label": "Elemental Storm",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Free storms from crits by Comet or Frostbolt",
+    "detail": [
+     "Not known whether it counts for Rapid Casting III"
+    ],
+    "supports": []
+   },
+   {
+    "id": "cast-time",
+    "label": "2.4 s cast",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "All of it scales: about 1.9 s for two rocks (own maths)",
+    "detail": [
+     "2.4 / (1.6 × 1.1) / 0.7",
+     "Arcane Surge value guessed",
+     "Rapid Casting III counted as +30%"
+    ]
+   },
+   {
+    "id": "mana-pool",
+    "label": "Mana",
+    "type": "resource",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "1,200-1,500 guessed; Mana Flask passives about 2.5x stronger in 1.0",
+    "detail": [
+     "Feeds Comet, Force of Will and Indomitable Will",
+     "Only flasks refill it"
+    ]
+   },
+   {
+    "id": "energy-shield",
+    "label": "Energy Shield",
+    "type": "defence",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "3,000+ target, capped resistances, Chaos resistance planned",
+    "detail": [
+     "ES Recharge for recovery",
+     "Life is never counted"
+    ]
+   },
+   {
+    "id": "thawing-charm",
+    "label": "Thawing Charm",
+    "type": "gear",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Cannot be Frozen, so no freeze during the cast",
+    "detail": [
+     "Pre-1.0 wording"
+    ]
+   },
+   {
+    "id": "indomitable-will",
+    "label": "Indomitable Will",
+    "type": "passive",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "1.0 keystone: Mana or ES adds to Stun and Ailment Threshold",
+    "detail": [
+     "Released note line 801, numbers unknown",
+     "Listed with a question mark, not committed to"
+    ]
+   },
+   {
+    "id": "clear",
+    "label": "Map clear",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Frostbolt plus storms, Comet on big packs from range",
+    "detail": [
+     "Two buttons in maps"
+    ]
+   },
+   {
+    "id": "boss-damage",
+    "label": "Boss damage",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Bomb, bomb, double Comet, about 1.9 s",
+    "detail": [
+     "Cadence only, no damage figure"
+    ]
+   },
+   {
+    "id": "survival",
+    "label": "Survival",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "ES, resistances, Force of Will, charm, Chill and Freeze",
+    "detail": [
+     "Critics count only one and a half real layers"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "constant-gale",
+    "to": "cast-time",
+    "kind": "scales",
+    "label": "Arcane Surge"
+   },
+   {
+    "from": "living-bomb",
+    "to": "cast-time",
+    "kind": "scales",
+    "label": "Rapid Casting stacks"
+   },
+   {
+    "from": "cast-time",
+    "to": "comet",
+    "kind": "requires",
+    "label": "whole cast scales"
+   },
+   {
+    "from": "frost-bomb",
+    "to": "comet",
+    "kind": "scales",
+    "label": "Exposure"
+   },
+   {
+    "from": "living-bomb",
+    "to": "fire-infusion",
+    "kind": "enables",
+    "label": "drops infusion"
+   },
+   {
+    "from": "fire-infusion",
+    "to": "comet",
+    "kind": "converts",
+    "label": "Fire blast 3.4 m"
+   },
+   {
+    "from": "tempest-caller",
+    "to": "elemental-storm",
+    "kind": "enables",
+    "label": "grants storm"
+   },
+   {
+    "from": "comet",
+    "to": "elemental-storm",
+    "kind": "triggers",
+    "label": "on crit"
+   },
+   {
+    "from": "frostbolt",
+    "to": "elemental-storm",
+    "kind": "triggers",
+    "label": "on crit"
+   },
+   {
+    "from": "frostbolt",
+    "to": "clear",
+    "kind": "enables",
+    "label": "pierce and explode"
+   },
+   {
+    "from": "elemental-storm",
+    "to": "clear",
+    "kind": "scales",
+    "label": "free hits"
+   },
+   {
+    "from": "elemental-storm",
+    "to": "boss-damage",
+    "kind": "scales",
+    "label": "free hits"
+   },
+   {
+    "from": "comet",
+    "to": "boss-damage",
+    "kind": "enables",
+    "label": "two rocks"
+   },
+   {
+    "from": "frostbolt",
+    "to": "heavy-snows",
+    "kind": "enables",
+    "label": "big Chill"
+   },
+   {
+    "from": "heavy-snows",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "35% slow"
+   },
+   {
+    "from": "comet",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "Freeze is back"
+   },
+   {
+    "from": "mana-pool",
+    "to": "comet",
+    "kind": "sustains",
+    "label": "about 260 per cast"
+   },
+   {
+    "from": "mana-pool",
+    "to": "force-of-will",
+    "kind": "sustains",
+    "label": "soaks hits"
+   },
+   {
+    "from": "comet",
+    "to": "force-of-will",
+    "kind": "conflicts",
+    "label": "drains same Mana"
+   },
+   {
+    "from": "mana-pool",
+    "to": "indomitable-will",
+    "kind": "enables",
+    "label": "threshold from Mana"
+   },
+   {
+    "from": "indomitable-will",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "stun safety"
+   },
+   {
+    "from": "force-of-will",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "20% to Mana"
+   },
+   {
+    "from": "energy-shield",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "3k+ and resists"
+   },
+   {
+    "from": "thawing-charm",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "cannot be Frozen"
+   }
+  ],
+  "groups": [
+   {
+    "id": "stormweaver",
+    "label": "Stormweaver picks",
+    "note": "Heavy Snows replaces Multiplying Squalls",
+    "nodes": [
+     "tempest-caller",
+     "constant-gale",
+     "heavy-snows",
+     "force-of-will"
+    ]
+   },
+   {
+    "id": "boss-combo",
+    "label": "Boss combo",
+    "note": "Frost Bomb, Living Bomb, then a double Comet",
+    "nodes": [
+     "frost-bomb",
+     "living-bomb",
+     "fire-infusion",
+     "comet",
+     "cast-time"
+    ]
+   },
+   {
+    "id": "map-clear",
+    "label": "Map buttons",
+    "note": "Frostbolt crits keep storms going while mapping",
+    "nodes": [
+     "frostbolt",
+     "elemental-storm"
+    ]
+   },
+   {
+    "id": "defence",
+    "label": "Defence",
+    "note": "ES target, Mana layers and a freeze answer",
+    "nodes": [
+     "energy-shield",
+     "mana-pool",
+     "thawing-charm",
+     "indomitable-will"
+    ]
+   }
+  ]
+ },
+ "bugs": [
+  {
+   "title": "Almost no defences",
+   "detail": "Two to three thousand guessed Energy Shield, with no recovery, no Chaos resistance and resistances as an afterthought, while the player stands still for a 2.4 s cast. Every critic raised it, The Hardcore Survivalist, The Juiced Farmer and The League-Start Guide Writer most sharply.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Diablo Convert",
+    "The Juiced Farmer",
+    "The League-Start Guide Writer",
+    "The Returning Casual",
+    "The Hardcore Survivalist"
+   ],
+   "before": [
+    "energy-shield",
+    "survival"
+   ],
+   "status": "partly",
+   "fix": "The revision adds a 3,000+ ES target, capped resistances, a Chaos resistance plan, ES Recharge, a Life Flask and a Thawing Charm, but the ES is still a guess and Life is never counted.",
+   "after": [
+    "energy-shield",
+    "thawing-charm",
+    "survival"
+   ]
+  },
+  {
+   "title": "Cast time read backwards",
+   "detail": "The build called the 2.4 s Comet about 20% slower, but the unscalable +1 s is gone, so cast speed now shrinks the whole cast and it ends up faster than before. The Pinnacle Bosser marked the claim wrong.",
+   "severity": "high",
+   "factcheck": true,
+   "critics": [
+    "The Pinnacle Bosser"
+   ],
+   "before": [
+    "cast-time",
+    "comet",
+    "constant-gale"
+   ],
+   "status": "fixed",
+   "fix": "The revision says outright that all 2.4 s scales, makes Cast Speed the top keyword, and works the cast time out step by step.",
+   "after": [
+    "cast-time",
+    "comet"
+   ]
+  },
+  {
+   "title": "Comet and Force of Will share Mana",
+   "detail": "Comet's cost of up to 173 Mana drains the same pool that Force of Will needs to soak damage, so the layer is empty mid-fight. The Off-Meta Alchemist, The Diablo Convert, The Returning Casual and The Hardcore Survivalist all raised it.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The Diablo Convert",
+    "The Returning Casual",
+    "The Hardcore Survivalist"
+   ],
+   "before": [
+    "force-of-will",
+    "mana-pool",
+    "comet"
+   ],
+   "status": "still",
+   "fix": "The revision admits the clash and relies on the Mana Flask, but Spell Echo's 150% cost raises Comet to about 260 Mana a cast.",
+   "after": [
+    "force-of-will",
+    "mana-pool",
+    "comet"
+   ]
+  },
+  {
+   "title": "Focus kills Comet's Freeze",
+   "detail": "Elemental Focus stops Comet inflicting ailments, which throws away Chill and Freeze from the biggest cold hit, the Sorceress's built-in defence. Six critics pointed it out; Frost Bomb's own Chill was never affected.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Pinnacle Bosser",
+    "The Diablo Convert",
+    "The Juiced Farmer",
+    "The League-Start Guide Writer",
+    "The Returning Casual",
+    "The Hardcore Survivalist"
+   ],
+   "before": [
+    "elemental-focus",
+    "comet"
+   ],
+   "status": "fixed",
+   "fix": "Elemental Focus is gone, so Comet can Freeze again.",
+   "after": [
+    "comet"
+   ]
+  },
+  {
+   "title": "Three buttons per pack",
+   "detail": "Frost Bomb, then Living Bomb, then Comet before every pack is a rotation, not the promised one button, and too slow for mapping. The Diablo Convert, The Juiced Farmer and The Returning Casual raised it.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Diablo Convert",
+    "The Juiced Farmer",
+    "The Returning Casual"
+   ],
+   "before": [
+    "frost-bomb",
+    "living-bomb",
+    "comet"
+   ],
+   "status": "partly",
+   "fix": "Maps are now Frostbolt plus the odd Comet, but bosses still take three set-up casts before any damage lands.",
+   "after": [
+    "frostbolt",
+    "frost-bomb",
+    "living-bomb"
+   ]
+  },
+  {
+   "title": "Too few crits for storms",
+   "detail": "Tempest Caller needs spell crits, but only Comet's 13% base crit, the weapon and the amulet feed it, and nothing adds crit multiplier, so free storms will be rare. The Off-Meta Alchemist and The League-Start Guide Writer raised it.",
+   "severity": "low",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The League-Start Guide Writer"
+   ],
+   "before": [
+    "elemental-storm",
+    "tempest-caller"
+   ],
+   "status": "partly",
+   "fix": "Frostbolt's crits now trigger storms too and a ring adds spell crit, but crit is deliberately ranked after defence and there is still no crit multiplier.",
+   "after": [
+    "elemental-storm",
+    "frostbolt"
+   ]
+  }
+ ],
+ "newBugs": [
+  {
+   "title": "No boss damage number",
+   "detail": "Two Comets every 1.9 s is a cadence, not damage per second: there is no average hit, Exposure, penetration or crit figure, and the cadence rests on a guessed Arcane Surge value. The Off-Meta Alchemist, The Pinnacle Bosser and The Juiced Farmer asked for the chain.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Juiced Farmer"
+   ],
+   "after": [
+    "boss-damage",
+    "cast-time",
+    "comet"
+   ]
+  },
+  {
+   "title": "Stun answer left unsure",
+   "detail": "Indomitable Will turns the Mana or ES pool into Stun and Ailment Threshold, which is just what a 2.4 s cast needs, yet it is listed only as 'I think that's for me?'. The Hardcore Survivalist, The Juiced Farmer, The Off-Meta Alchemist and The Returning Casual want it checked and committed to.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Hardcore Survivalist",
+    "The Juiced Farmer",
+    "The Off-Meta Alchemist",
+    "The Returning Casual"
+   ],
+   "after": [
+    "indomitable-will",
+    "survival"
+   ]
+  },
+  {
+   "title": "Glaciation misses fire rock",
+   "detail": "The Glaciation keyword only penetrates Cold, but the build has just learned that the Fire-Infused boss Comet deals Fire, and the node's data is pre-1.0. The League-Start Guide Writer and The Diablo Convert flagged it.",
+   "severity": "low",
+   "factcheck": false,
+   "critics": [
+    "The League-Start Guide Writer",
+    "The Diablo Convert"
+   ],
+   "after": [
+    "fire-infusion",
+    "comet"
+   ]
+  }
+ ]
+}

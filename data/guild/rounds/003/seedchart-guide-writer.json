@@ -1,0 +1,491 @@
+{
+ "nodes": [
+  {
+   "id": "killing-palm",
+   "label": "Killing Palm",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Dashes, culls low-life targets, chains to 2–4 more and grants Power Charges",
+   "detail": [
+    "1.0: dashes to 2–4 more cullable targets (released, line 995)",
+    "A Power Charge per kill, more for rares and uniques",
+    "Fills the bar between channels"
+   ],
+   "supports": [
+    "Rapid Attacks II",
+    "Charge Profusion II",
+    "Rage III",
+    "Ancestral Call II"
+   ]
+  },
+  {
+   "id": "power-charges",
+   "label": "Power Charges",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Fuel orbs: each one spent in the channel calls an extra image",
+   "detail": [
+    "Fill, then spend: they cannot be gained while Hollow Form is held (1.0)",
+    "1.0 tree gives +1 maximum at most, so a realistic bank is 4 (Off-Meta Alchemist)"
+   ]
+  },
+  {
+   "id": "lochtonial-caress",
+   "label": "Lochtonial Caress",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Gloves: 5–10% chance on Hit to grant Power Charges, plus Runic Ward",
+   "detail": [
+    "Runeforge at the Verisium Anvil to reroll for 8–10%",
+    "Stone-Fist version reads 'Cannot Leech Mana' (pre-1.0 page)",
+    "1.0 Fist of Stone mods nerfed: AoE 22%, crit +2%, ES recharge start 33%"
+   ]
+  },
+  {
+   "id": "way-of-the-stonefist",
+   "label": "Way of the Stonefist",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "2nd ascendancy pair: turns the gloves into their Stone-Fist version",
+   "detail": [
+    "Line 770 may mean any gloves get the mods: untested"
+   ]
+  },
+  {
+   "id": "hollow-form-technique",
+   "label": "Hollow Form Technique",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "1st ascendancy pair: grants Hollow Form",
+   "detail": [
+    "Taken at the first Trial"
+   ]
+  },
+  {
+   "id": "hollow-form",
+   "label": "Hollow Form",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Channel that calls astral images, each performing the socketed attack once",
+   "detail": [
+    "1.0: You cannot gain Power Charges while using this Skill (line 769)",
+    "Supports that need a hit apply to the socketed skill only (line 1118)",
+    "Heightened Charges: does it still work? Day-one Test 2"
+   ],
+   "supports": [
+    "Heavy Swing",
+    "Heightened Charges",
+    "Magnified Area II",
+    "Brutality I"
+   ]
+  },
+  {
+   "id": "whirling-assault",
+   "label": "Whirling Assault",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Physical quarterstaff spin socketed into Hollow Form; each image spins once",
+   "detail": [
+    "1.0: 1.5 s added attack time, quality gives Stun buildup, no AoE per level",
+    "Do images vanish before the spin ends? Day-one Test 1"
+   ]
+  },
+  {
+   "id": "astral-images",
+   "label": "Astral images",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "About 2 per second of channel, +1 per Power Charge spent",
+   "detail": [
+    "Damage is images × Whirling Assault hits",
+    "Forum report: image hits may not leech (Test 4)"
+   ]
+  },
+  {
+   "id": "quarterstaff",
+   "label": "Rare quarterstaff",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Physical, attack speed, crit; Mind Rune in the socket",
+   "detail": [
+    "Every image's spin uses the weapon's damage",
+    "1.0: Gothic and Sinister bases at 13% base crit",
+    "Mind Rune leech conflicts with the Stone-Fist gloves (Hardcore Survivalist)"
+   ]
+  },
+  {
+   "id": "well-of-power",
+   "label": "Well of Power",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Instilled amulet that covers most of the channel's mana",
+   "detail": [
+    "From the guide's notes"
+   ]
+  },
+  {
+   "id": "ghost-dance",
+   "label": "Ghost Dance",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Spirit buff for Evasion and Energy Shield; text from memory",
+   "detail": [
+    "Not checked against 1.0",
+    "Spirit cost with Wind Dancer not checked"
+   ]
+  },
+  {
+   "id": "wind-dancer",
+   "label": "Wind Dancer",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Spirit buff: Evasion while not hit; 1.0 Gale Force no longer deals damage",
+   "detail": [
+    "1.0: 40% more damage per Stage (was 50%)"
+   ]
+  },
+  {
+   "id": "stone-runes",
+   "label": "Stone Runes",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "+140 Stun and Ailment Threshold each in armour, about +420 in total",
+   "detail": [
+    "1.0 value (line 1377)",
+    "Body, helmet and boots"
+   ]
+  },
+  {
+   "id": "es-evasion",
+   "label": "Energy Shield and Evasion",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "2.5k ES / 8k Evasion early maps, 5k / 15k endgame",
+   "detail": [
+    "Runic Ward takes hits before Energy Shield",
+    "Recovery: ES recharge plus the Life Flask"
+   ]
+  },
+  {
+   "id": "powertread",
+   "label": "Powertread",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Stage 3 boots: 20% Power Charge Remnants plus Power Leylines",
+   "detail": [
+    "Only copies dropped after launch get the rework (lines 291–295)"
+   ]
+  },
+  {
+   "id": "hollow-focus",
+   "label": "Hollow Focus",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: the guide's boss charge source (Ghost Bells) before Killing Palm",
+   "detail": [
+    "In the guide, not in this build",
+    "Would refill charges on bosses with no adds"
+   ]
+  },
+  {
+   "id": "rend",
+   "label": "Rend",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: the guide's Rend and weapon-set split",
+   "detail": [
+    "In the guide, not in this build",
+    "Brutality I would halve Rend's Lightning buff"
+   ]
+  },
+  {
+   "id": "boss-dps",
+   "label": "Image swarm damage",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "About 10k boss DPS at Stage 1, claimed 42k at Stage 2",
+   "detail": [
+    "Stage 1: 11 images × 3 hits × 1,800 per 7 s cycle",
+    "The Stage 2 jump from 1,800 to 6,000 per hit is not explained"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "killing-palm",
+   "to": "power-charges",
+   "kind": "sustains",
+   "label": "culls grant charges"
+  },
+  {
+   "from": "way-of-the-stonefist",
+   "to": "lochtonial-caress",
+   "kind": "enables",
+   "label": "Stone-Fist version"
+  },
+  {
+   "from": "lochtonial-caress",
+   "to": "power-charges",
+   "kind": "sustains",
+   "label": "charge on hit"
+  },
+  {
+   "from": "powertread",
+   "to": "power-charges",
+   "kind": "sustains",
+   "label": "charge remnants"
+  },
+  {
+   "from": "hollow-focus",
+   "to": "power-charges",
+   "kind": "sustains",
+   "label": "boss charge refill"
+  },
+  {
+   "from": "hollow-form-technique",
+   "to": "hollow-form",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "power-charges",
+   "to": "hollow-form",
+   "kind": "scales",
+   "label": "extra images"
+  },
+  {
+   "from": "hollow-form",
+   "to": "power-charges",
+   "kind": "conflicts",
+   "label": "no charges while channelling"
+  },
+  {
+   "from": "well-of-power",
+   "to": "hollow-form",
+   "kind": "sustains",
+   "label": "channel mana"
+  },
+  {
+   "from": "stone-runes",
+   "to": "hollow-form",
+   "kind": "sustains",
+   "label": "stops channel stuns"
+  },
+  {
+   "from": "hollow-form",
+   "to": "astral-images",
+   "kind": "triggers",
+   "label": "creates images"
+  },
+  {
+   "from": "whirling-assault",
+   "to": "astral-images",
+   "kind": "enables",
+   "label": "each image spins"
+  },
+  {
+   "from": "quarterstaff",
+   "to": "whirling-assault",
+   "kind": "scales",
+   "label": "weapon damage"
+  },
+  {
+   "from": "astral-images",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "images × hits"
+  },
+  {
+   "from": "rend",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "guide's extra damage"
+  },
+  {
+   "from": "ghost-dance",
+   "to": "es-evasion",
+   "kind": "scales",
+   "label": "ES and evasion"
+  },
+  {
+   "from": "wind-dancer",
+   "to": "es-evasion",
+   "kind": "scales",
+   "label": "evasion while unhit"
+  },
+  {
+   "from": "lochtonial-caress",
+   "to": "es-evasion",
+   "kind": "sustains",
+   "label": "Runic Ward, recharge"
+  },
+  {
+   "from": "es-evasion",
+   "to": "hollow-form",
+   "kind": "enables",
+   "label": "survive the channel"
+  }
+ ],
+ "groups": [
+  {
+   "id": "from-screenshots",
+   "label": "From the screenshots",
+   "note": "Hollow Form and Killing Palm socket sets, Whirling Assault, the gloves and Well of Power",
+   "nodes": [
+    "hollow-form",
+    "killing-palm",
+    "whirling-assault",
+    "lochtonial-caress",
+    "well-of-power"
+   ]
+  },
+  {
+   "id": "ascendancy",
+   "label": "Martial Artist picks",
+   "note": "Hollow Form Technique, then Way of the Stonefist",
+   "nodes": [
+    "hollow-form-technique",
+    "way-of-the-stonefist"
+   ]
+  },
+  {
+   "id": "charge-fuel",
+   "label": "Charge fuel",
+   "note": "Fill between channels, spend in them",
+   "nodes": [
+    "power-charges",
+    "powertread",
+    "hollow-focus"
+   ]
+  },
+  {
+   "id": "defence-layers",
+   "label": "Defence layers",
+   "note": "Keeps the monk standing while channelling",
+   "nodes": [
+    "es-evasion",
+    "ghost-dance",
+    "wind-dancer",
+    "stone-runes"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Five charges is not possible",
+   "detail": "The Off-Meta Alchemist checked that the 1.0 tree gives +1 maximum at most and Heightened Charges doubles a benefit, not a charge, so the bank is 4. The Juiced Farmer and Diablo Convert add that Stage 2's 42k counts Powertread, a Stage 3 item.",
+   "severity": "high",
+   "source": "critics",
+   "factcheck": true,
+   "nodes": [
+    "power-charges",
+    "powertread",
+    "boss-dps"
+   ]
+  },
+  {
+   "title": "Boss charges fill too slowly",
+   "detail": "The Pinnacle Bosser points out that a boss is not Cullable, so Killing Palm only gives charges through the 5–10% glove roll, and 3 charges in 3 s at about 1.5 APS is not plausible. The guide used Hollow Focus for boss charges, and that is missing here.",
+   "severity": "high",
+   "source": "both",
+   "factcheck": false,
+   "nodes": [
+    "killing-palm",
+    "hollow-focus",
+    "power-charges"
+   ]
+  },
+  {
+   "title": "Mind Rune cannot leech",
+   "detail": "The Hardcore Survivalist found that the Stone-Fist Lochtonial Caress reads 'Cannot Leech Mana', and no 1.0 line changes it. Mana falls back to Well of Power and the flask, and the Diablo Convert asks which rune goes in the one weapon socket.",
+   "severity": "medium",
+   "source": "critics",
+   "factcheck": true,
+   "nodes": [
+    "quarterstaff",
+    "lochtonial-caress",
+    "well-of-power"
+   ]
+  },
+  {
+   "title": "Gloves required yet optional",
+   "detail": "Every critic and the judge flagged that Lochtonial Caress is required: true while levelling says Hollow Form works without it, which breaks L10. The Returning Casual adds that a low budget does not fit runeforging for an 8–10% roll.",
+   "severity": "medium",
+   "source": "both",
+   "factcheck": false,
+   "nodes": [
+    "lochtonial-caress",
+    "way-of-the-stonefist"
+   ]
+  },
+  {
+   "title": "Buffs from memory",
+   "detail": "The Pinnacle Bosser, Fresh Exile and Diablo Convert note that Ghost Dance and Wind Dancer are 'from memory' yet carry a 15–25% evasion number. The Juiced Farmer adds that nobody checked whether both fit in Spirit.",
+   "severity": "medium",
+   "source": "critics",
+   "factcheck": false,
+   "nodes": [
+    "ghost-dance",
+    "wind-dancer",
+    "es-evasion"
+   ]
+  },
+  {
+   "title": "Rend and weapon sets missing",
+   "detail": "The judge notes the guide runs Rend on a weapon-set split, plus Pounce and Charge Regulation, and none of them is here. Brutality I would also halve Rend's Lightning buff if Rend came back.",
+   "severity": "low",
+   "source": "guide",
+   "factcheck": false,
+   "nodes": [
+    "rend"
+   ]
+  }
+ ],
+ "beyond": [
+  {
+   "title": "Stone Runes guard the channel",
+   "detail": "1.0 Stone Runes give +140 Stun and Ailment Threshold each, about +420 in total, so a stun is less likely to break the Hollow Form channel. The guide used Robust and Glacial runes. Test whether the channel survives boss slams.",
+   "value": "high",
+   "nodes": [
+    "stone-runes",
+    "hollow-form"
+   ]
+  },
+  {
+   "title": "Powertread for boss charges",
+   "detail": "The reworked Powertread's Power Charge Remnants and Leylines refill charges on bosses with no adds. The guide relied on Ghost Bells. Only copies that drop after launch get the rework.",
+   "value": "medium",
+   "nodes": [
+    "powertread",
+    "power-charges"
+   ]
+  },
+  {
+   "title": "Cull threshold as charge rate",
+   "detail": "Culling Strike nodes make Killing Palm kill sooner, so charges come faster in maps. The guide never treats culling as a charge-rate stat, so it is worth measuring.",
+   "value": "low",
+   "nodes": [
+    "killing-palm",
+    "power-charges"
+   ]
+  }
+ ]
+}

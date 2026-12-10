@@ -1,0 +1,490 @@
+{
+ "nodes": [
+  {
+   "id": "hollow-form-technique",
+   "label": "Hollow Form Technique",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "First Martial Artist pick; grants the Hollow Form skill",
+   "detail": [
+    "Martial Artist ascendancy, point 1",
+    "Grants Hollow Form, a channelled skill that holds a melee attack"
+   ]
+  },
+  {
+   "id": "hollow-form",
+   "label": "Hollow Form",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Hold to channel; images copy the socketed Whirling Assault",
+   "detail": [
+    "Boss and big-pack button, held after Killing Palm fills charges",
+    "1.0 notes line 769: 'You cannot gain Power Charges while using this Skill'",
+    "1.0: supports still apply to skills socketed into it; check they show as active on day one"
+   ],
+   "supports": []
+  },
+  {
+   "id": "whirling-assault",
+   "label": "Whirling Assault",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "The attack socketed in Hollow Form; the images whirl with it",
+   "detail": [
+    "Physical quarterstaff attack (from memory; check the gem's tags)",
+    "1.0 line 1001: 1.5 s added attack time, no more AoE per level",
+    "Supercritical stands in for Blindside, which can no longer be obtained",
+    "Supercritical: 75% increased Critical Damage Bonus, but 20% less Critical Hit chance (cached page)"
+   ],
+   "supports": [
+    "Heavy Swing",
+    "Heightened Charges",
+    "Magnified Area II",
+    "Supercritical"
+   ]
+  },
+  {
+   "id": "illusions",
+   "label": "Hollow Form images",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Images do the socketed attack once, then vanish",
+   "detail": [
+    "The build models 3 standing illusions, which is from memory",
+    "The quoted text says each image attacks once and vanishes, so damage depends on images per second",
+    "Whether image hits leech Life for you is untested"
+   ]
+  },
+  {
+   "id": "killing-palm",
+   "label": "Killing Palm",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Dash, cull and build Power Charges; the map button",
+   "detail": [
+    "1.0 line 995: dashes and strikes 2–4 additional valid targets",
+    "Rapid Attacks II is down to 20% increased Attack Speed (line 1278)",
+    "Charges come from kills, so a lone boss refills slowly"
+   ],
+   "supports": [
+    "Rapid Attacks II",
+    "Charge Profusion II",
+    "Rage III",
+    "Ancestral Call II"
+   ]
+  },
+  {
+   "id": "power-charges",
+   "label": "Power Charge",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Fuel: fill with Palm, spend while holding Hollow Form",
+   "detail": [
+    "Cannot be gained while Hollow Form is held (line 769)",
+    "The refill time with Palm is not counted in the boss DPS"
+   ]
+  },
+  {
+   "id": "way-of-stonefist",
+   "label": "Way of the Stonefist",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Second pick; turns Lochtonial Caress into its Stone-Fist version",
+   "detail": [
+    "Name as on the screenshot; the 1.0 notes say 'Way of the Stone'",
+    "1.0 Fist of Stone mods: +2% crit, 22% Attack AoE, 33% faster ES recharge start"
+   ]
+  },
+  {
+   "id": "lochtonial-caress",
+   "label": "Lochtonial Caress",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Gloves: chance to give allies in Presence a Power Charge on hit",
+   "detail": [
+    "Runeforge at the Verisium Anvil for Runic Ward; this rerolls the numbers",
+    "Only the '5-10% chance to grant a Power Charge to Allies in your Presence on Hit' roll matters; look for 8%",
+    "May do nothing while Hollow Form is held (line 769)"
+   ]
+  },
+  {
+   "id": "well-of-power",
+   "label": "Well of Power",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Amulet instil that mostly covers mana for the channel",
+   "detail": [
+    "From the screenshot: 'Instill Well of Power on your Amulet to mostly cover Mana sustain'",
+    "A Mana Flask covers mana until then"
+   ]
+  },
+  {
+   "id": "quarterstaff",
+   "label": "Rare Quarterstaff",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "High physical DPS staff that scales every hit, yours and the images'",
+   "detail": [
+    "Runemastered Gothic Quarterstaff: 1.5 APS, 13% crit in 1.0",
+    "Gothic/Sinister: 1.3 APS, 13% crit (lines 1409–1417)"
+   ]
+  },
+  {
+   "id": "body-rune",
+   "label": "Body Rune",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Leeches 5–8% of Physical Damage as Life from a martial weapon",
+   "detail": [
+    "1.0 line 1371: was 3–6%",
+    "Leech from Killing Palm hits is solid",
+    "Leech from the images' hits is untested; one forum report says they do not leech"
+   ]
+  },
+  {
+   "id": "wind-dancer",
+   "label": "Wind Dancer",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Evasion buff you turn on once; sockets left empty on purpose",
+   "detail": [
+    "Name and numbers from memory, not checked for 1.0"
+   ],
+   "supports": []
+  },
+  {
+   "id": "es-evasion",
+   "label": "Energy Shield and Evasion",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "About 4k ES and 12–15k Evasion, with about 2k Life behind them",
+   "detail": [
+    "From the screenshot: Energy Shield and Evasion first, added Life second",
+    "Chaos resistance target 30–50%",
+    "No stun layer for a build that stands still to channel"
+   ]
+  },
+  {
+   "id": "runic-ward",
+   "label": "Runic Ward",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Buffer from the runeforged gloves; stays on you during the channel",
+   "detail": [
+    "Comes from runeforging Lochtonial Caress at the Verisium Anvil"
+   ]
+  },
+  {
+   "id": "hollow-focus",
+   "label": "Hollow Focus Technique",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "missing: the guide's third pick; the build took Martial Master",
+   "detail": [
+    "The guide's picks 3 and 4: Hollow Focus Technique, Runic Meridians",
+    "The guide puts Life Leech III on Hollow Focus for recovery",
+    "The build's Martial Master and Way of the Mountain came from a wiki snippet"
+   ],
+   "supports": []
+  },
+  {
+   "id": "ghost-dance",
+   "label": "Ghost Dance",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "missing: the guide's recovery layer, not in this build",
+   "detail": [
+    "Ghost Dance is part of the guide's recovery",
+    "Charge Regulation, Pounce, Rend and the weapon-set split are also missing"
+   ]
+  },
+  {
+   "id": "boss-dps",
+   "label": "Boss burst",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "About 40k claimed, a burst-window figure from the wrong model",
+   "detail": [
+    "Assumes 3 standing illusions, 4 hits per 2.1 s whirl, and ×1.3 from charges",
+    "Other builds landed nearer 10–24k"
+   ]
+  },
+  {
+   "id": "pack-clear",
+   "label": "Pack clear",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Palm dashes through a pack and culls the low-life enemies",
+   "detail": [
+    "Capped at 2–4 extra targets in 1.0"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "hollow-form-technique",
+   "to": "hollow-form",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "whirling-assault",
+   "to": "hollow-form",
+   "kind": "enables",
+   "label": "socketed attack"
+  },
+  {
+   "from": "hollow-form",
+   "to": "illusions",
+   "kind": "triggers",
+   "label": "spawns images"
+  },
+  {
+   "from": "illusions",
+   "to": "boss-dps",
+   "kind": "enables",
+   "label": "images hit"
+  },
+  {
+   "from": "quarterstaff",
+   "to": "whirling-assault",
+   "kind": "scales",
+   "label": "weapon damage"
+  },
+  {
+   "from": "quarterstaff",
+   "to": "killing-palm",
+   "kind": "scales",
+   "label": "weapon damage"
+  },
+  {
+   "from": "quarterstaff",
+   "to": "body-rune",
+   "kind": "enables",
+   "label": "rune socket"
+  },
+  {
+   "from": "killing-palm",
+   "to": "power-charges",
+   "kind": "sustains",
+   "label": "charges on kill"
+  },
+  {
+   "from": "killing-palm",
+   "to": "pack-clear",
+   "kind": "enables",
+   "label": "dash and cull"
+  },
+  {
+   "from": "power-charges",
+   "to": "hollow-form",
+   "kind": "scales",
+   "label": "spent while held"
+  },
+  {
+   "from": "hollow-form",
+   "to": "power-charges",
+   "kind": "conflicts",
+   "label": "blocks charge gain"
+  },
+  {
+   "from": "way-of-stonefist",
+   "to": "lochtonial-caress",
+   "kind": "converts",
+   "label": "Stone-Fist version"
+  },
+  {
+   "from": "lochtonial-caress",
+   "to": "power-charges",
+   "kind": "sustains",
+   "label": "charge on hit"
+  },
+  {
+   "from": "lochtonial-caress",
+   "to": "runic-ward",
+   "kind": "enables",
+   "label": "runeforged Ward"
+  },
+  {
+   "from": "well-of-power",
+   "to": "hollow-form",
+   "kind": "sustains",
+   "label": "mana for channel"
+  },
+  {
+   "from": "killing-palm",
+   "to": "body-rune",
+   "kind": "sustains",
+   "label": "physical hits leech"
+  },
+  {
+   "from": "illusions",
+   "to": "body-rune",
+   "kind": "sustains",
+   "label": "leech untested"
+  },
+  {
+   "from": "wind-dancer",
+   "to": "es-evasion",
+   "kind": "scales",
+   "label": "evasion buff"
+  },
+  {
+   "from": "hollow-focus",
+   "to": "hollow-form",
+   "kind": "scales",
+   "label": "guide's third pick"
+  },
+  {
+   "from": "ghost-dance",
+   "to": "es-evasion",
+   "kind": "sustains",
+   "label": "guide's recovery"
+  }
+ ],
+ "groups": [
+  {
+   "id": "from-screenshots",
+   "label": "From the screenshots",
+   "note": "Both socket sets, Way of the Stonefist, the Lochtonial Caress roll, Well of Power and ES/Evasion first",
+   "nodes": [
+    "hollow-form",
+    "whirling-assault",
+    "killing-palm",
+    "way-of-stonefist",
+    "lochtonial-caress",
+    "well-of-power",
+    "es-evasion"
+   ]
+  },
+  {
+   "id": "charge-loop",
+   "label": "Charge loop",
+   "note": "Palm fills the charges, Hollow Form spends them, never both at once",
+   "nodes": [
+    "power-charges",
+    "pack-clear"
+   ]
+  },
+  {
+   "id": "image-burst",
+   "label": "Image burst",
+   "note": "",
+   "nodes": [
+    "hollow-form-technique",
+    "illusions",
+    "quarterstaff",
+    "boss-dps",
+    "hollow-focus"
+   ]
+  },
+  {
+   "id": "recovery",
+   "label": "Recovery and buffers",
+   "note": "",
+   "nodes": [
+    "body-rune",
+    "wind-dancer",
+    "runic-ward",
+    "ghost-dance"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Images vanish, maths assumes three",
+   "detail": "The Off-Meta Alchemist, Pinnacle Bosser and Juiced Farmer note that each image attacks once and vanishes, so damage depends on images per second, not on 3 standing copies whirling every 2.1 s. The 40k figure also leaves out Palm refill time, so at best it is a burst-window number.",
+   "severity": "high",
+   "source": "critics",
+   "factcheck": false,
+   "nodes": [
+    "illusions",
+    "boss-dps"
+   ]
+  },
+  {
+   "title": "Image leech untested",
+   "detail": "Five critics (Alchemist, Bosser, Farmer, Survivalist, Fresh Exile) say a forum report claims image hits do not leech, which would leave no recovery while you channel. The judge agrees the Body Rune swap is only fine once image leech is confirmed.",
+   "severity": "high",
+   "source": "both",
+   "factcheck": false,
+   "nodes": [
+    "body-rune",
+    "illusions"
+   ]
+  },
+  {
+   "title": "Supercritical's hidden downside",
+   "detail": "Every critic points out that Supercritical also has 20% less Critical Hit chance, which the ×1.6 crit average ignores, and its 'Supports' line was never read. The judge rates the swap itself as justified by 1.0.",
+   "severity": "medium",
+   "source": "critics",
+   "factcheck": false,
+   "nodes": [
+    "whirling-assault"
+   ]
+  },
+  {
+   "title": "Wrong ascendancy picks 3–4",
+   "detail": "The judge says the guide takes Hollow Focus Technique and Runic Meridians, but the build took Martial Master and Way of the Mountain from a wiki snippet. The Survivalist and Returning Casual add that nothing in the build uses them.",
+   "severity": "medium",
+   "source": "both",
+   "factcheck": false,
+   "nodes": [
+    "hollow-focus",
+    "hollow-form-technique"
+   ]
+  },
+  {
+   "title": "Charge bonus has no basis",
+   "detail": "The Alchemist and Guide Writer note that Heightened Charges sits on Whirling Assault, which consumes no charges, so the ×1.3 is made up. The Farmer adds that Palm gives charges on kills, so on a lone boss the refill is slow and never timed.",
+   "severity": "medium",
+   "source": "critics",
+   "factcheck": false,
+   "nodes": [
+    "power-charges",
+    "killing-palm"
+   ]
+  },
+  {
+   "title": "No Ghost Dance, no stun answer",
+   "detail": "The judge lists Ghost Dance, Charge Regulation, Pounce and Rend as missing from the guide. The Farmer and Survivalist add that a build standing still to channel has no stun layer.",
+   "severity": "medium",
+   "source": "both",
+   "factcheck": false,
+   "nodes": [
+    "ghost-dance",
+    "es-evasion"
+   ]
+  }
+ ],
+ "beyond": [
+  {
+   "title": "Body Rune leech while channelling",
+   "detail": "The guide recovers through Ghost Dance and Life Leech III on Hollow Focus. This build socketes a Body Rune in the staff, which leeches 5–8% of Physical Damage as Life in 1.0 (line 1371), for recovery that needs no support socket. Test first whether image hits leech for you: hold Hollow Form on a dummy and watch Life.",
+   "value": "medium",
+   "nodes": [
+    "body-rune",
+    "quarterstaff",
+    "illusions"
+   ]
+  }
+ ]
+}

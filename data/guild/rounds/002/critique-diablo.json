@@ -1,0 +1,237 @@
+{
+ "round": 2,
+ "persona": "diablo",
+ "personaName": "The Diablo Convert",
+ "kind": "noob",
+ "reviews": [
+  {
+   "build": "002-alchemist",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 2,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "The Puppets from Idle Hands are a proper Diablo item fantasy: wear the gloves and clones start casting your spells for you. That is a power spike you get from gear.",
+    "The glossary is good. I finally know what Presence and Full Mana mean.",
+    "It is honest that the boss gain is about 1.2x. You rarely see a build admit its gimmick is small where it matters most.",
+    "Taking the Blind from The Pandemonius as a free defence layer is clever. The amulet does attack and defence at once, like a good Diablo legendary."
+   ],
+   "criticisms": [
+    "I got lost in the engine paragraph. It runs to around 600 words of resistance maths before I know what my bar looks like. The button line is clear, then it disappears under the multipliers.",
+    "The Pandemonius is marked required: true, but the text says Stage 2 works without it. That is confusing. Which is it?",
+    "Two map setups (resistance-mod waystones and quantity juice) plus a list of things to stop picking up at Stage 3 is the setup and planning I hate. A Diablo build doesn't make me respec away from my levelling nodes when I find my best item.",
+    "Weapon-set swapping for Snap is 'from memory, check in game'. If it fails, the whole 'Puppets never eat Freeze' plan breaks, and that is a core piece, not a footnote.",
+    "Eye of Winter and Freezing Shards have no supports. Are those empty sockets on purpose? I can't tell."
+   ],
+   "suggestions": [
+    "Split the engine into a short 'What you do' box and a separate 'Why it works (maths)' box, so newcomers can stop reading after the first.",
+    "Mark The Pandemonius required: false to match the Stage 2 fallback, or say plainly that without it this is a different build.",
+    "Name a support for Eye of Winter and Freezing Shards, or write 'leave empty, Puppets cast it' so I know the gap is deliberate.",
+    "Add a fallback that puts Snap on both weapon sets with a clear rule for what happens to Freeze then, rather than leaving it as a risk line."
+   ],
+   "factcheck": [],
+   "comment": "This is basically a Diablo set bonus: gloves summon clones, the amulet turns their armour against them. I love that bit. But I needed a calculator and three re-reads to find out it's only 1.2x on the bosses I actually care about."
+  },
+  {
+   "build": "002-bosser",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 2,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "Charge up, release, BANG, then five or six Aftershocks is a proper ultimate feeling. It is the closest thing here to a Diablo big-cooldown button.",
+    "The rare Two Hand Mace comes first and Hrimnor's Hymn is an upgrade. I can start without hunting a drop.",
+    "Steadfast II plus a Thawing Charm answers 'what if I get frozen mid-charge', which was my first worry."
+   ],
+   "criticisms": [
+    "Too much maths in the engine. The sentence '4.65 + 5×2.6 ... precisely: 5 full hits × 2.6 = 13 units' reads like working notes left in by mistake. I could not follow it.",
+    "Five buttons plus a flask, and the boss loop is Cry, charge, release, watch for 'Primed', Boneshatter, charge again. That is a rotation, not one button.",
+    "I don't know what the 'Primed' flash looks like on screen. The loop depends on spotting it, so tell me what to look for.",
+    "Supercharged Slam only arrives at level 41. The fun skill is missing for most of the campaign."
+   ],
+   "suggestions": [
+    "Delete the half-finished maths sentence and give one clean line: '5.65 hits per release on a rare mace, 6.65 with the Hymn, if the dummy test passes.'",
+    "Describe the Primed cue in plain words (a bar colour or icon) so newcomers know when to press Boneshatter.",
+    "Offer a lazy boss mode: skip Infernal Cry and Boneshatter, and just charge and release, with a rough cost in damage."
+   ],
+   "factcheck": [
+    {
+     "claim": "Engine text: 'per-release damage falls to about 4.65 + 5×2.6 ... precisely: ...'",
+     "verdict": "unverified",
+     "note": "Not a game fact. The sentence looks unfinished or garbled, and it confused me as a reader."
+    }
+   ],
+   "comment": "Charging a giant hammer and watching the ground explode six times is my kind of ultimate. Just let me read about it without a maths degree."
+  },
+  {
+   "build": "002-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "'Hold Lightning Arrow, spin at two charges' is a rule I can actually follow while playing.",
+    "Telling me where the Frenzy Charge counter sits on screen is exactly the help a newcomer needs.",
+    "Making everything physical so Brutality I stops halving my damage is simple and makes sense even to me.",
+    "Briskwrap is optional, and it says how much I lose without it (about 30% fewer spins). That is nice."
+   ],
+   "criticisms": [
+    "Five buttons, and the boss plan says damage is 'not a pinnacle killer'. In Diablo I'd want my build to finish the endgame boss.",
+    "The charge sources are Combat Frenzy, Sniper's Mark, Charge Profusion I and II, Briskwrap and Perpetual Charge. That is a lot of small systems feeding one counter.",
+    "Leech is weak while you're mostly hitting with Lightning Arrow, so recovery in maps leans on the flask. That made me nervous.",
+    "The third socket on Lightning Arrow is 'any AoE support you trust'. I don't know which ones I trust. Name one."
+   ],
+   "suggestions": [
+    "Name the third Lightning Arrow support outright, one not used elsewhere.",
+    "Add one sentence on what to do against a pinnacle boss, even if the answer is 'swap to X'.",
+    "Group the charge sources into one short list: 'charges come from: Mark on bosses, Electrocute in maps, Briskwrap if you have it.'"
+   ],
+   "factcheck": [],
+   "comment": "This feels like a Diablo build: one held button and a spin you press when the counter lights up. I'd play it, I just worry the last boss outlasts me."
+  },
+  {
+   "build": "002-fresh",
+   "scores": {
+    "fun": 5,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "A giant rock from the sky is the clearest fantasy in the round. Diablo's Meteor, basically, and I'm in.",
+    "Plain-words glosses for Exposure, Infusion, penetration and Freeze, written by someone who also had to learn them. That really helps.",
+    "No uniques at all, and a low budget. I can play this on day one.",
+    "Spotting that the Fire-Infused Comet deals fire, so Cold Penetration was wasted, is a great catch. Swapping in Elemental Penetration makes sense."
+   ],
+   "criticisms": [
+    "The boss combo is three set-up spells before the payoff (Frost Bomb, Living Bomb, then Comet). That's the 'mechanics that need setting up' I dislike, but at least it's short.",
+    "Even with cast speed, about 1 s per rock is slow, and the 1.9 s figure rests on a guessed Arcane Surge value.",
+    "Glaciation is in the keywords, and it's pre-1.0 data. The build also says it doesn't know if the 1.0 tree has it.",
+    "Comet and Force of Will drink from the same mana bar. That sounds like I'd run dry mid-boss."
+   ],
+   "suggestions": [
+    "Give a one-button boss fallback: if a boss moves too much, just spam Comet and skip the bombs.",
+    "Put the mana problem first: if Force of Will drains Comet's mana, should newcomers take Force of Will at all early on?",
+    "Check whether Indomitable Will is worth taking before listing it with a question mark."
+   ],
+   "factcheck": [],
+   "comment": "Yes, the giant rock is good now! It's the one I most want to play. I'd still like a lazy version where I just drop rocks without the bomb ritual."
+  },
+  {
+   "build": "002-guide-writer",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 4,
+    "clarity": 4,
+    "originality": 2,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "'Armour Break works like Diablo's Vulnerable' finally made that mechanic click for me.",
+    "No uniques from Act 1 to endgame, with an upgrade order (weapon, boots, resistances, life, area). That's the kind of guide I'd follow.",
+    "A two-button lazy mode for maps.",
+    "Ground that bursts behind you as you walk on sounds satisfying."
+   ],
+   "criticisms": [
+    "The boss script has three steps (Armour Breaker until the bar fills, Earthquake three or four times, then Boneshatter). It's more setup than one button.",
+    "The boss multiplier is '1.65x up to 2.5x', a wide range. I don't know if this kills bosses or tickles them.",
+    "Infernal Cry is 'optional, skip it if lazy', but it's still in the five-button count. Is it in or out?",
+    "It is quite similar to the other Titan slam build this round. Earthquake is the difference, but the Titan, Boneshatter and Leap Slam core is shared."
+   ],
+   "suggestions": [
+    "Give a rough boss damage figure, like the survivalist's 4 to 6k DPS, so I know how it compares.",
+    "Drop Infernal Cry from the main count and list it as a sixth, optional button.",
+    "Say what a newcomer sees when the boss is Fully Broken (a bar or icon) so they know when to stop pressing Armour Breaker."
+   ],
+   "factcheck": [],
+   "comment": "This is the Diablo-style guide I'd actually follow: rares only, an upgrade order and a clear lazy mode. I just wish the boss part were one button instead of three."
+  },
+  {
+   "build": "002-returner",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "A skeleton army that freezes itself and then explodes is a fun idea, like a Necromancer Corpse Explosion with extra steps.",
+    "The Spirit table at each stage is great. It tells me exactly how many minions I can afford.",
+    "It is honest about the levelling gap and that the signature combo is untested."
+   ],
+   "criticisms": [
+    "The whole build hangs on two lines of patch notes working together, and nobody has tested them. If they don't combine, about half the burst goes.",
+    "The first risk line reads like unfinished notes: 'swap Commandment for Minion Mastery's place... no, keep one copy each'. I couldn't tell what the fallback is.",
+    "There's no real Roar primer from level 1 to about 60. That's most of the game playing a different build.",
+    "Five buttons is a lot for a summoner. I picked summoner to press fewer buttons."
+   ],
+   "suggestions": [
+    "Rewrite the fallback as one clean sentence: 'If Ice Armour doesn't set off the Roar, drop the Frost Mages for a second Brute and lean on the Hounds.'",
+    "Give a levelling build that's fun on its own, not 'Brute as melee filler'.",
+    "Find out the Hound and Demon Magus Spirit costs before launch, because they could break the Spirit table."
+   ],
+   "factcheck": [],
+   "comment": "Skeletons in ice armour going pop is a cool Necromancer fantasy. But I'd be gambling my whole character on two patch-note lines that nobody has seen work together."
+  },
+  {
+   "build": "002-survivalist",
+   "scores": {
+    "fun": 2,
+    "power": 2,
+    "survivability": 5,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "Block, Armour and Wooden Wall all work without charges, so I know my defence won't vanish. Clear.",
+    "Working out Block as 49% of damage taken at 60% Block is the kind of number I understand.",
+    "Four buttons that fit a controller, and an honest boss DPS figure.",
+    "Rare baseline first, uniques as upgrades."
+   ],
+   "criticisms": [
+    "4 to 6k DPS on a pinnacle is slow. In Diablo I'd call this a build that can't finish the endgame.",
+    "Whether the Ancestral Spirit is the Turtle or random is unknown, and charge income depends on it.",
+    "Five layers plus Guard, Deflection, Recoup and totems: that's a lot of systems to learn, even if each is explained.",
+    "Slamming until a bar fills, then one big hit, isn't exciting to me."
+   ],
+   "suggestions": [
+    "Add one damage upgrade path for people who want to kill pinnacles faster once they feel safe, such as a unique weapon or a damage notable.",
+    "Find out whether the Turtle spirit is guaranteed before counting its charges.",
+    "Name the 'Stone Charm or Antidote Charm' properly, or check the 1.0 charm names, because I'd need to look them up."
+   ],
+   "factcheck": [],
+   "comment": "The tankiest thing here, and I believe every layer. But I'd fall asleep before the boss did, and in Diablo you crank the difficulty until things die fast."
+  }
+ ],
+ "run": {
+  "secs": 50,
+  "lookups": 0,
+  "cost": 0.6775262,
+  "agent": "claude"
+ }
+}

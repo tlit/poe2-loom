@@ -1,0 +1,457 @@
+{
+ "nodes": [
+  {
+   "id": "hollow-form-technique",
+   "label": "Hollow Form Technique",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Labyrinth 1 Martial Artist pick that grants Hollow Form",
+   "detail": [
+    "Taken first because it is the engine.",
+    "From the screenshots."
+   ]
+  },
+  {
+   "id": "way-of-stonefist",
+   "label": "Way of the Stonefist",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Turns Lochtonial Caress into its Stone-Fist version",
+   "detail": [
+    "Second ascendancy pick, shown in the gear note."
+   ]
+  },
+  {
+   "id": "way-of-the-mountain",
+   "label": "Way of the Mountain",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Immobilise gives a stack; next Hollow Form 15% more (unread)",
+   "detail": [
+    "Third pick. The guide takes Hollow Focus Technique here.",
+    "The 15% more is not confirmed: the 1.0 Martial Artist tree could not be read."
+   ]
+  },
+  {
+   "id": "lochtonial-caress",
+   "label": "Lochtonial Caress",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Runeforged gloves: 5-10% to grant Power Charge to allies on Hit",
+   "detail": [
+    "Runeforge at the Verisium Anvil and aim for 8% or more.",
+    "1.0 lowers the Fist of Stone mods: +2% crit, 22% Area, 33% faster ES Recharge start.",
+    "Marked required, but the rare stage runs without it."
+   ]
+  },
+  {
+   "id": "well-of-power",
+   "label": "Well of Power",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Amulet instil, mainly for Mana sustain",
+   "detail": [
+    "From the screenshot.",
+    "Mana Flask until it is instilled."
+   ]
+  },
+  {
+   "id": "killing-palm",
+   "label": "Killing Palm",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Dash-cull map button; chains 2–4 targets and makes Power Charges",
+   "detail": [
+    "1.0 caps the chain at 2–4 extra targets (line 995).",
+    "Rapid Attacks II is down to 20% Attack Speed (line 1278).",
+    "Expect two or three presses per pack."
+   ],
+   "supports": [
+    "Rapid Attacks II",
+    "Charge Profusion II",
+    "Rage III",
+    "Ancestral Call II"
+   ]
+  },
+  {
+   "id": "pounce",
+   "label": "Pounce",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: the guide's extra skill, left off this bar",
+   "detail": [
+    "The guide runs Pounce. The build used Blink instead."
+   ]
+  },
+  {
+   "id": "power-charges",
+   "label": "Power Charges",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Filled by Palm, spent by the Hollow Form channel (inferred)",
+   "detail": [
+    "The build infers that Hollow Form spends them. It never read the skill text.",
+    "Heightened Charges: 25% chance to double the benefit when a charge is consumed."
+   ]
+  },
+  {
+   "id": "no-charge-gain",
+   "label": "No charges while channelling",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "1.0: Hollow Form cannot gain Power Charges while used",
+   "detail": [
+    "Released patch note, line 769.",
+    "Ends the 0.5.5 self-refilling loop and forces a Palm-then-channel cycle."
+   ]
+  },
+  {
+   "id": "hollow-form",
+   "label": "Hollow Form",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Channel: illusions attack nearby enemies with the socketed attack",
+   "detail": [
+    "First socket is Whirling Assault, the attack the illusions use.",
+    "Blindside is gone in 1.0 (line 1149), so Brutality I takes its socket.",
+    "A stun breaks the channel."
+   ],
+   "supports": [
+    "Heavy Swing",
+    "Heightened Charges",
+    "Magnified Area II",
+    "Brutality I"
+   ]
+  },
+  {
+   "id": "hollow-focus",
+   "label": "Hollow Focus Technique",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: the guide's third ascendancy pick",
+   "detail": [
+    "The guide takes this where the build takes Way of the Mountain."
+   ]
+  },
+  {
+   "id": "whirling-assault",
+   "label": "Whirling Assault",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "The illusions spin this; slower in 1.0 (1.5 s added attack time)",
+   "detail": [
+    "Socketed in Hollow Form. You never press it yourself.",
+    "1.0 adds 1.5 s attack time and removes Area per level (line 1001)."
+   ]
+  },
+  {
+   "id": "herald-of-ice",
+   "label": "Herald of Ice",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Needs Freeze on a physical build that halves elemental damage",
+   "detail": [
+    "The build calls it a weak fit and the first thing to drop.",
+    "Brutality I: 50% less Elemental Damage."
+   ]
+  },
+  {
+   "id": "rend",
+   "label": "Rend",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: the guide's extra damage skill",
+   "detail": [
+    "In the guide and not in this build."
+   ]
+  },
+  {
+   "id": "evasion-es",
+   "label": "Evasion and Energy Shield",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "15–20k Evasion, 4–5k ES, Runic Ward; Wind Dancer on top",
+   "detail": [
+    "Needs no charges.",
+    "Wind Dancer with Second Wind I (the support is not checked against Wind Dancer's tags).",
+    "The guide also runs Ghost Dance."
+   ]
+  },
+  {
+   "id": "stun-threshold",
+   "label": "Stun Threshold",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "3k+ from belt and tree so slams don't break the channel",
+   "detail": [
+    "Stone Charm as backup."
+   ]
+  },
+  {
+   "id": "map-clear",
+   "label": "Map clear",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Two or three Palm presses per pack in juiced maps",
+   "detail": [
+    "Clear and charge-building in the same press."
+   ]
+  },
+  {
+   "id": "boss-burst",
+   "label": "Boss burst",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "About 9k boss DPS at 70% channel uptime (unsourced base)",
+   "detail": [
+    "31k per channel = 1,950 per hit × 4 illusions × 4 hits.",
+    "The 750 base hit and Rage III's ×1.15 have no source.",
+    "The number appears only in lessonsApplied."
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "hollow-form-technique",
+   "to": "hollow-form",
+   "kind": "enables",
+   "label": "grants the skill"
+  },
+  {
+   "from": "way-of-stonefist",
+   "to": "lochtonial-caress",
+   "kind": "enables",
+   "label": "Stone-Fist version"
+  },
+  {
+   "from": "well-of-power",
+   "to": "killing-palm",
+   "kind": "sustains",
+   "label": "Mana sustain"
+  },
+  {
+   "from": "killing-palm",
+   "to": "power-charges",
+   "kind": "sustains",
+   "label": "builds charges"
+  },
+  {
+   "from": "lochtonial-caress",
+   "to": "power-charges",
+   "kind": "sustains",
+   "label": "charge on Hit"
+  },
+  {
+   "from": "killing-palm",
+   "to": "map-clear",
+   "kind": "enables",
+   "label": "dash and cull"
+  },
+  {
+   "from": "pounce",
+   "to": "map-clear",
+   "kind": "scales",
+   "label": "missing mover"
+  },
+  {
+   "from": "no-charge-gain",
+   "to": "power-charges",
+   "kind": "conflicts",
+   "label": "no mid-channel refill"
+  },
+  {
+   "from": "power-charges",
+   "to": "hollow-form",
+   "kind": "scales",
+   "label": "spent in channel"
+  },
+  {
+   "from": "way-of-the-mountain",
+   "to": "hollow-form",
+   "kind": "scales",
+   "label": "15% more (unread)"
+  },
+  {
+   "from": "hollow-focus",
+   "to": "hollow-form",
+   "kind": "scales",
+   "label": "guide's pick"
+  },
+  {
+   "from": "stun-threshold",
+   "to": "hollow-form",
+   "kind": "sustains",
+   "label": "channel holds"
+  },
+  {
+   "from": "evasion-es",
+   "to": "hollow-form",
+   "kind": "sustains",
+   "label": "survive the channel"
+  },
+  {
+   "from": "hollow-form",
+   "to": "whirling-assault",
+   "kind": "triggers",
+   "label": "illusions spin it"
+  },
+  {
+   "from": "herald-of-ice",
+   "to": "whirling-assault",
+   "kind": "conflicts",
+   "label": "Brutality halves elemental"
+  },
+  {
+   "from": "whirling-assault",
+   "to": "boss-burst",
+   "kind": "enables",
+   "label": "illusion spins"
+  },
+  {
+   "from": "rend",
+   "to": "boss-burst",
+   "kind": "scales",
+   "label": "missing damage"
+  }
+ ],
+ "groups": [
+  {
+   "id": "from-screenshots",
+   "label": "From the screenshots",
+   "note": "Hollow Form and Killing Palm socket sets, the first two ascendancy picks, the gloves and Well of Power",
+   "nodes": [
+    "hollow-form",
+    "killing-palm",
+    "whirling-assault",
+    "lochtonial-caress",
+    "well-of-power",
+    "hollow-form-technique",
+    "way-of-stonefist"
+   ]
+  },
+  {
+   "id": "charge-cycle",
+   "label": "Charge cycle",
+   "note": "1.0 makes it fill, then spend",
+   "nodes": [
+    "power-charges",
+    "no-charge-gain",
+    "map-clear"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defences",
+   "note": "",
+   "nodes": [
+    "evasion-es",
+    "stun-threshold"
+   ]
+  },
+  {
+   "id": "guide-missing",
+   "label": "Guide's missing pieces",
+   "note": "",
+   "nodes": [
+    "rend",
+    "pounce",
+    "hollow-focus"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Boss DPS hidden and low",
+   "detail": "Every critic found the only boss number, about 9k, only in lessonsApplied, and the Pinnacle Bosser and Hardcore Survivalist called its 750 base hit unsourced. The Guide Writer and Returning Casual noted it is the weakest in the batch, with no route to raise it.",
+   "severity": "high",
+   "source": "critics",
+   "factcheck": false,
+   "nodes": [
+    "boss-burst"
+   ]
+  },
+  {
+   "title": "Herald of Ice fights Brutality",
+   "detail": "Six critics and the judge flagged it: Herald of Ice needs Freeze, but Brutality I gives 50% less Elemental Damage. The build calls it the first thing to drop, so it should not be on the bar.",
+   "severity": "high",
+   "source": "both",
+   "factcheck": false,
+   "nodes": [
+    "herald-of-ice",
+    "whirling-assault"
+   ]
+  },
+  {
+   "title": "Gloves wrongly marked required",
+   "detail": "The Off-Meta Alchemist fact-checked this as wrong, and the Guide Writer, Fresh Exile, Returning Casual and Hardcore Survivalist agreed: earlyMaps says the rare stage works without Lochtonial Caress. It is an upgrade, not a requirement (lesson L10).",
+   "severity": "medium",
+   "source": "critics",
+   "factcheck": true,
+   "nodes": [
+    "lochtonial-caress"
+   ]
+  },
+  {
+   "title": "Rend and Pounce missing",
+   "detail": "The judge notes the guide runs Rend and Pounce, which the build replaced with Blink and Herald of Ice. The Pinnacle Bosser and Returning Casual also questioned Blink next to the dodge roll.",
+   "severity": "medium",
+   "source": "both",
+   "factcheck": false,
+   "nodes": [
+    "rend",
+    "pounce"
+   ]
+  },
+  {
+   "title": "Mountain over Hollow Focus",
+   "detail": "The judge rated Way of the Mountain worse than the guide's Hollow Focus Technique. The Pinnacle Bosser added that its 15% more is stated as fact even though the build admits it never read the tree.",
+   "severity": "medium",
+   "source": "both",
+   "factcheck": false,
+   "nodes": [
+    "way-of-the-mountain",
+    "hollow-focus"
+   ]
+  },
+  {
+   "title": "Charge spend never checked",
+   "detail": "The Diablo Convert and Fresh Exile pointed out that the build only infers that Hollow Form spends Power Charges, though other builds quoted the text from the cache. The Off-Meta Alchemist added that Heightened Charges only works 'if possible', so it may sit idle.",
+   "severity": "medium",
+   "source": "critics",
+   "factcheck": false,
+   "nodes": [
+    "power-charges",
+    "hollow-form"
+   ]
+  }
+ ],
+ "beyond": [
+  {
+   "title": "Stun Threshold holds channel",
+   "detail": "The build makes Stun Threshold a tree keyword and a belt priority (3k+, with Stone Charm as backup) so slams don't break Hollow Form. The guide does not plan for this. Worth testing, because in 1.0 a broken channel also means a Palm refill cycle, since charges cannot be gained mid-channel.",
+   "value": "medium",
+   "nodes": [
+    "stun-threshold",
+    "hollow-form"
+   ]
+  }
+ ]
+}

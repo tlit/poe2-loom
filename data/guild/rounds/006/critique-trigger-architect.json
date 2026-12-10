@@ -1,0 +1,203 @@
+{
+ "round": 6,
+ "persona": "trigger-architect",
+ "personaName": "The Trigger Architect",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "006-ailment-scholar",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 8,
+   "plaudits": [
+    "The tempo rule is the best piece of rate analysis this round. A 5 s Ignite × 1/1.3 = 3.85 s against a 2.27 s release cycle means 41% of each burn is overwritten. Every 'Ignites deal damage faster' point is therefore a straight DPS multiplier up to 5 ÷ 2.27 = 2.2 total speed (×1.69 over Ignite III), and Ignite duration is correctly put on the AVOID list. It is an exact, checkable claim.",
+    "The overlap insurance is priced: one Ignite that fails to apply costs only the gap the old burn cannot cover (0.7 + 0.3 × 0.7 × 1.58/2.27 ≈ 85% uptime at 70% apply). Day-one test 1 settles it by counting Fireflower self-hits.",
+    "Cutting Elemental Discharge removes the consumption-versus-pickup conflict by design rather than by a discipline rule (L14 closed properly).",
+    "One timeline with Flameblast filling 100% of it. The triggered curse costs no cast time, and the hand-cast fallback is priced at about 9% of the timeline."
+   ],
+   "criticisms": [
+    "Your Ignite base contradicts the cached Ignite page. It says the base is 20% of 'the final damage dealt by the Hit', so Spell increases and Searing Flame II's 20% less both reach it. On the Fire share the two errors cancel by luck (2.5 × 0.8 = 2.0, the same as your 2.0). On the Chaos share you count ×1.0 where the page gives 1.5 × 0.8 = ×1.2. The floor is roughly right for the wrong reason, and L17 is cited for a rule the page contradicts.",
+    "The charm and flask income assumes every Bloom is collected (5 charges per 1.21–1.4 s, ×1.4 → 5/s per charm) by a character who spends 74% of the fight channelling at −70% movement speed. Blooms appear anywhere within 8.5 m. If you collect 60% of them, the Ruby fires every ~6.7 s, not 4 s. Ruby-only curse uptime then falls from 81% to about 55%, and the Mana Flask's +90/s becomes ~+54/s, roughly break-even against the −39/s deficit.",
+    "The Amethyst Charm trigger is from memory, and it is load-bearing for the claim of 85–100% curse uptime. No cached page backs it.",
+    "Spirit is still unpriced, and the cached Into the Breach page shows the HasReservation tag plus a fix that its Spirit cost is affected by supports. Remnant Resonance will therefore raise it. The drop order is given, but the number is not.",
+    "The mana line multiplies cost by guessed multipliers (1.3 and 1.2 'unread, assumed') and by ×1.5 for cast speed. Cost per second already scales with cast speed for a channel, so check you are not counting it twice."
+   ],
+   "suggestions": [
+    "Rebuild the Ignite as 0.2 × final Hit (Fire + Chaos, after Spell, Burgeon and Searing's ×0.8), then × 1.75 × increased magnitude × quality × speed. State that the Fire number does not move, and add the ~+4% on the Chaos share.",
+    "Price Bloom collection at 60% while channelling, and give the curse uptime at that rate. If it falls under ~60%, keep Flammability on a key as a once-per-7 s fallback and say so in the button plan.",
+    "Snapshot the Amethyst Charm (poe2db page) before relying on it. If its trigger is not 'Chaos damage from a Hit', put the Thawing Charm there and accept the Ruby-only rate.",
+    "Go for the Mercenary Ignite Speed notables first among tree upgrades. Name them once a 1.0 tree is imported (tree-search --era one), because they are the only multiplier with a computed ceiling."
+   ],
+   "factcheck": [
+    {
+     "claim": "Ignite III: 50% more Flammability Magnitude, Ignites deal damage 30% faster",
+     "verdict": "ok",
+     "note": "Line 1231 states both, so 5 ÷ 1.3 = 3.85 s holds."
+    },
+    {
+     "claim": "Ignite base built from 'Fire and generic increases only', with Searing's less-Hit kept out (L17)",
+     "verdict": "wrong",
+     "note": "The cached Ignite.txt says the base is 20% of 'the final damage dealt by the Hit', not modified by the target. Hit multipliers, Searing's ×0.8 and Spell increases included, all reach the Ignite."
+    },
+    {
+     "claim": "Flameblast's cooldown is removed; quality is 10% more Magnitude of Damaging Ailments per Stage",
+     "verdict": "ok",
+     "note": "Lines 896 and 639."
+    }
+   ],
+   "comment": "The overwrite tempo is a real rate-matching insight: duration ÷ speed ≥ cycle, and every point under that ceiling is free. Fix the Ignite base to the page's 'final Hit' wording and price Blooms at the rate a −70% channeller actually collects them, and this is the round's reference engine."
+  },
+  {
+   "build": "006-defence-auditor",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 4,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "An honest one-timeline floor: 83.7% bolt uptime, 0.9 landing rate, infused hit rate capped by the 3.18 m storm (4.83/s, under the 6.67 cap) rather than doubled. The seed-pop test is first because it moves the headline most (L18/L20 done right).",
+    "The slam maths is the clearest of the round: 10k raw → ~6,840 taken, largest survivable ~7,700, and 77% of the cycle free to walk.",
+    "Elemental Focus sits on the one skill whose Ignites the build does not need. It is a downside that genuinely costs nothing (L4)."
+   ],
+   "criticisms": [
+    "The two-Ruby pair buys latency, not curses. If Energy carries over, one Ruby makes a curse every second use, at 40 charges per curse. Two Rubies also cost 40 charges per curse, plus 34 Energy lost and a charm slot. Because the charms are charge-limited (your own worst case is one event per ~18 s), the second Ruby adds no curses per minute.",
+    "That 18 s event rate gives about 41% curse uptime (7.4 ÷ 18). The loop the pitch sells is mostly off, and Ignite II's main job is to feed it.",
+    "Ignite II is ×1.0 on the floor and its Ignite line is worth 125 DPS, so a fourth socket is spent on a sub-3% loop. L9 says to replace a support your own maths shows is nearly worthless.",
+    "A 4.4k floor is the lowest of the round. The engine has one input (the seed pop) and one output (the Infusion), and its rate is unknown."
+   ],
+   "suggestions": [
+    "Swap Ignite II for Uhtred's Rite (line 1323: 20% more damage if a Life Flask was used in the past 8 s). Blooms already pay for the flask, so the floor goes to ~5.2k. Hand-cast Flammability every 7 s (0.7 s ≈ 10% of the cycle) if the loop dies.",
+    "Cut the second Ruby. Put Bijouborne's spare slot into a charm that fires on a different event, so its Energy arrives unsynced rather than overflowing.",
+    "Test whether Energy carries past the 70 cap. That decides whether the second Ruby is even neutral."
+   ],
+   "factcheck": [
+    {
+     "claim": "Controlled Destruction: 30% more Hit Damage",
+     "verdict": "ok",
+     "note": "Line 1172 (previously 25%)."
+    },
+    {
+     "claim": "Elemental Penetration replaces Fire Penetration",
+     "verdict": "ok",
+     "note": "Line 1209: existing Fire Penetration gems convert to Elemental Penetration."
+    },
+    {
+     "claim": "Unravelling option: Chaos contributes to Flammability and Ignite Magnitudes; requires Waking Dream",
+     "verdict": "ok",
+     "note": "Lines 759–761."
+    }
+   ],
+   "comment": "The ledger balances, but the loop on it fires about once every 18 s and the second Ruby spends 40 charges to deliver what one Ruby delivers over two uses. Turn the Ignite II socket into a real multiplier."
+  },
+  {
+   "build": "006-guide-writer",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 5,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 8,
+   "plaudits": [
+    "It reads the cached Ignite page correctly: the base is from the final Hit, so Spell increases and Searing's ×0.8 both reach it. That settles last round's dispute with the source.",
+    "Cutting Bijouborne is the right trigger call. At 52 Energy against a 70 cap the curse fires every second Ruby use, and a 0.56 s hand cast in a 6.6 s cycle (~8.5%) buys 100% uptime and frees the belt.",
+    "The Flameblast release also wears the seed down, so the two skills feed each other: Flameblast → seed → Infusion → Firestorm → next seed. It is a real two-skill loop, with the Infusion left out of the floor.",
+    "Release gaps of 2.61 s and 3.95 s are worked out against the 3.85 s Ignite (98.5%). A two-button beginner line, and no uniques until level 52."
+   ],
+   "criticisms": [
+    "Fire Penetration no longer exists in 1.0. Line 1209 converts it to Elemental Penetration, so Living Bomb's support list names a gem you cannot get.",
+    "Controlled Destruction is priced at 25%; line 1172 makes it 30%. That understates Firestorm by ×1.04.",
+    "Elemental Focus is applied to Firestorm's Purple Chaos share too (the ×1.23 comes after the ×1.25). '25% more Elemental' does not touch Chaos. Roughly cancels the Controlled Destruction miss, but they are two errors.",
+    "The cycle adds to 6.56 s (1.12 + 2.27 + 0.34 + 2.27 + 0.56), not 6.70. That is small, but the Flameblast and Firestorm rates are divided by the wrong number.",
+    "Pool 6,200 against a 6,900 slam during a 1.67 s rooted channel. Walking at −70% does not escape a slam, so the dodge-roll costs stages, and that cost is not priced."
+   ],
+   "suggestions": [
+    "Living Bomb: Elemental Penetration in place of Fire Penetration. The explosion is mostly Fire, so 30% is worth more than the old 8%.",
+    "Correct Controlled Destruction to ×1.30, apply Elemental Focus to the Fire share only, and divide by 6.56 s.",
+    "Price one dodge per ~10 s as lost stages (about −5%) and show it in the floor, or add Steadfast II for a fourth Flameblast support."
+   ],
+   "factcheck": [
+    {
+     "claim": "Fire Penetration on Living Bomb",
+     "verdict": "wrong",
+     "note": "Line 1209: Fire Penetration can no longer be obtained and has been converted to Elemental Penetration."
+    },
+    {
+     "claim": "Controlled Destruction 25% more Spell Hit damage",
+     "verdict": "wrong",
+     "note": "Line 1172: 30% more Hit Damage in 1.0 (previously 25%)."
+    },
+    {
+     "claim": "Ignite is 20% per second of the final Fire damage of the Hit; Heightened Curse 25% increased magnitude",
+     "verdict": "ok",
+     "note": "Cached Ignite.txt: 'calculated using the final damage dealt by the Hit'. Cached Heightened_Curse.txt: 'Supported Curses have 25% increased Magnitudes'."
+    }
+   ],
+   "comment": "Two skills feeding each other, one honest hand-cast curse, and the cheapest kit of the round. Swap the dead Fire Penetration and fix the two Firestorm multipliers, and the 12.6k is one I would sign."
+  },
+  {
+   "build": "006-resource-alchemist",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "Uhtred's Rite fed by Blooms is a genuine conversion: free flask charges become 20% more damage (line 1323, 8 s window), with 'storm = flasks' as one press rule. It is the best support choice among the Firestorm builds.",
+    "A separate pickup-range support on each Remnant gem (Harmonic I on Into the Breach, Harmonic II on Wildwood's Gifts) respects L1 while shortening the walk. Purple stacks are computed from the collection rate (0.67/s × 8 s = 5.4).",
+    "It says outright that 34 Energy is lost per event."
+   ],
+   "criticisms": [
+    "Into the Breach does reserve Spirit. The cached page tags it HasReservation and records a fix about its Spirit cost being affected by supports. You put three supports on it, which raises that cost, and the Spirit budget leaves Into the Breach out entirely.",
+    "The two-Ruby pair has the same problem as the auditor's: charge-limited charms gain no curses per minute from overflowing 104 against 70. You spend 40 charges per curse either way, plus a slot.",
+    "The life ledger leans on Vigorous Remnants and Arcane Remnants (+187 Life/s, +35 Mana/s) from the 0.5 tree. Without them, net life is −29/s on scheduled presses, so the build's recovery is tree-unverified.",
+    "The charge rate is internally inconsistent: '4.4/s per Ruby' assumes every Bloom refills every charm, while the risks admit splitting gives ~13 s per event. Pick one for the headline."
+   ],
+   "suggestions": [
+    "Give Into the Breach a Spirit line with its three supports, and give a drop order that removes Harmonic Remnants I before anything else.",
+    "Drop the second Ruby for a Thawing-style charm on a separate trigger event, and hand-cast Flammability if the split-charge reading holds.",
+    "Run tree-search --era one for 'Remnant' as soon as a 1.0 tree imports. The whole exchange depends on those two notables surviving."
+   ],
+   "factcheck": [
+    {
+     "claim": "Into the Breach has no Spirit reservation on its cached page",
+     "verdict": "wrong",
+     "note": "Into_the_Breach.txt has the HasReservation tag and a note: 'Fixed a bug where the Spirit cost of Into the Breach was not correctly being affected by socketed Supports'."
+    },
+    {
+     "claim": "Uhtred's Rite: 20% more damage if a Life Flask was used in the past 8 s, 20% increased Mana Cost Efficiency after a Mana Flask",
+     "verdict": "ok",
+     "note": "Line 1323."
+    },
+    {
+     "claim": "Firestorm 133–200 Fire at gem 20",
+     "verdict": "ok",
+     "note": "Line 903."
+    }
+   ],
+   "comment": "Turning Bloom income into Uhtred's ×1.2 is the round's cleanest resource-to-damage converter. But the exchange books Spirit as free and leans on 0.5-tree notables, so the ledger has two unaudited columns."
+  }
+ ],
+ "run": {
+  "secs": 120,
+  "lookups": 4,
+  "cost": 0.955808,
+  "agent": "claude"
+ }
+}

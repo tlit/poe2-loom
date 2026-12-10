@@ -1,0 +1,559 @@
+{
+ "nodes": [
+  {
+   "id": "flameblast",
+   "label": "Flameblast",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "The only button: a 10-stage channel, one big Fire Hit every 2.27 s",
+   "detail": [
+    "1.0: no cooldown (line 896); quality is 10% more Damaging Ailment Magnitude per Stage (line 639)",
+    "Gem 23 = gem 20 +2 Ashen Staff +1 Fireflower: 370–556 Fire (extrapolated past 20)",
+    "75% more per stage read as adding up: ×8.5 (memory)",
+    "Hit: about 13.1k per release, 5.8k/s before resistance"
+   ],
+   "supports": [
+    "Searing Flame II",
+    "Ignite III",
+    "Burgeon II",
+    "Steadfast II"
+   ]
+  },
+  {
+   "id": "ignite",
+   "label": "Ignite",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "5 s Ignite ÷1.3 = 3.85 s, but overwritten every 2.27 s: 41% wasted",
+   "detail": [
+    "Base duration 5 s (line 543); Ignite III makes it deal damage 30% faster (line 1231)",
+    "While the duration is at least the cycle, Ignite DPS = magnitude × speed",
+    "Claimed 10.1k/s before resistance; a critic's corrected method gives about 10.5k/s"
+   ]
+  },
+  {
+   "id": "ignite-speed",
+   "label": "Ignite Speed notables",
+   "type": "passive",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Pure DPS until speed reaches 5 ÷ 2.27 = 2.2: up to ×1.69 on the Ignite",
+   "detail": [
+    "8 new Ignite Speed and Fire notables in the Mercenary area (line 796)",
+    "Names, values and path cost unread",
+    "AVOID: increased Ignite Duration"
+   ]
+  },
+  {
+   "id": "fireflower",
+   "label": "Fireflower",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Take 100 Fire when you Ignite: the Ruby's trigger, and +1 to +4 Fire levels",
+   "detail": [
+    "The floor counts +1; a +4 roll is ×1.52",
+    "Self-hit lands as 25 after 75% Fire Resistance",
+    "Doubles as the Ignite counter for day-one test 1"
+   ]
+  },
+  {
+   "id": "into-the-breach",
+   "label": "Into the Breach",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "From Waking Dream: a Flame of Chayula every 1.21–1.4 s",
+   "detail": [
+    "Waking Dream is required before Unravelling in 1.0 (line 759)",
+    "Spirit cost rises with supports (cached page); unpriced"
+   ],
+   "supports": [
+    "Remnant Resonance"
+   ]
+  },
+  {
+   "id": "choice-of-power",
+   "label": "Choice of Power",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Every Flame is Purple; 50% increased Remnant effect",
+   "detail": [
+    "7% extra Chaos per stack ×1.5 = 10.5% (the floor)",
+    "×1.9 with Remnant Resonance = 13.3% (expected, test-gated)"
+   ]
+  },
+  {
+   "id": "purple-flames",
+   "label": "Purple Flames",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "4–5 stacks of extra Chaos, 8 s each; all safe to collect now",
+   "detail": [
+    "Floor: 4 stacks, +2,198 Chaos per release",
+    "Nothing consumes the Ignite, so pickups never fight the engine"
+   ]
+  },
+  {
+   "id": "unravelling",
+   "label": "Unravelling",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Chaos Damage also feeds Flammability and Ignite Magnitudes",
+   "detail": [
+    "1.0 multi-choice option (lines 759–761)",
+    "×1.10 to ×1.17 on the Ignite from the Purple Chaos"
+   ]
+  },
+  {
+   "id": "hollow-mask",
+   "label": "The Hollow Mask",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Grants Wildwood's Gifts; 80–100% Remnant reservation efficiency",
+   "detail": [
+    "+60–80 Life, 15% additional Physical Damage Reduction, +13% Chaos Resistance",
+    "−10% to all Elemental Resistances, covered by rares"
+   ]
+  },
+  {
+   "id": "wildwoods-gifts",
+   "label": "Wildwood's Gifts",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Granted skill: an Ancient Bloom every 1.21–1.4 s",
+   "detail": [
+    "Socket left empty on purpose: no read support improves it"
+   ],
+   "supports": []
+  },
+  {
+   "id": "ancient-blooms",
+   "label": "Ancient Blooms",
+   "type": "resource",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "5 charm, life-flask and mana-flask charges each, if every one is collected",
+   "detail": [
+    "×1.4 Bijouborne = 7 charm charges per Bloom, read as 5/s per charm",
+    "Unread whether every charm gets 5 or they are split across three",
+    "Also pays the Mana Flask for the −39/s channel deficit"
+   ]
+  },
+  {
+   "id": "bijouborne",
+   "label": "Bijouborne",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Cast on Charm Use at level 11, +2 Charm Slots, +40% charm charges",
+   "detail": [
+    "The reduced Charm Effect Duration roll is irrelevant: the Ruby is limited by charges"
+   ]
+  },
+  {
+   "id": "ruby-charm",
+   "label": "Ruby Charm",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Used on Fire damage from a Hit: 20 of 40 charges, 52 Energy",
+   "detail": [
+    "One use per 4 s at full Bloom income, on every second release",
+    "Untested: whether Fireflower's self-damage counts as a Hit"
+   ]
+  },
+  {
+   "id": "amethyst-charm",
+   "label": "Amethyst Charm",
+   "type": "gear",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Trigger from memory: Chaos damage from a Hit; a second charm event",
+   "detail": [
+    "Carries the 85–100% curse uptime in the expected line",
+    "No cached page backs the trigger"
+   ]
+  },
+  {
+   "id": "cast-on-charm-use",
+   "label": "Cast on Charm Use",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "52 Energy a use against a 70 cap: every second use casts the curse",
+   "detail": [
+    "Flammability: −23% to −29% Fire Resistance for 6–7.4 s",
+    "Ruby only: 81% uptime; with Amethyst 85–100% (claimed)",
+    "Fallback: hand-cast every 7 s, about 9% of the timeline",
+    "Efficiency II on Flammability for cost"
+   ],
+   "supports": [
+    "Flammability"
+   ]
+  },
+  {
+   "id": "chayulas-gift",
+   "label": "Chayula's Gift",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Never spent: 20% of Physical taken as Chaos at 82% Chaos Resistance",
+   "detail": [
+    "Line 763; 41% Chaos Resistance doubled",
+    "A fifth of each slam is cut to 3.6% of its size",
+    "Also turns boss slams into Amethyst triggers"
+   ]
+  },
+  {
+   "id": "max-hit-missing",
+   "label": "Largest survivable hit",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: no max-hit number while rooted for 74% of the fight",
+   "detail": [
+    "About 5,000 Life, about 2,500 Armour, 15% PDR: all estimates",
+    "Steadfast II and two Stone Runes stop stuns, not damage",
+    "About 2,500 Armour does little against a 10k pinnacle slam"
+   ]
+  },
+  {
+   "id": "boss-dps",
+   "label": "Boss DPS",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Floor about 10.0k, expected about 14.5k, test-gated about 22k",
+   "detail": [
+    "Floor: 4 stacks at 10.5%, no curse, 30% Fire Resistance, ×0.9 movement tax",
+    "Ignite 7.1k + Hit 4.0k before the tax",
+    "Upside: Fireflower +4 ×1.52; Ignite Speed up to ×1.69; quality ×2.0"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "fireflower",
+   "to": "flameblast",
+   "kind": "scales",
+   "label": "+1 gem level"
+  },
+  {
+   "from": "flameblast",
+   "to": "ignite",
+   "kind": "enables",
+   "label": "one big Ignite"
+  },
+  {
+   "from": "ignite-speed",
+   "to": "ignite",
+   "kind": "scales",
+   "label": "up to ×1.69"
+  },
+  {
+   "from": "into-the-breach",
+   "to": "purple-flames",
+   "kind": "enables",
+   "label": "makes Flames"
+  },
+  {
+   "from": "choice-of-power",
+   "to": "purple-flames",
+   "kind": "converts",
+   "label": "all Purple"
+  },
+  {
+   "from": "purple-flames",
+   "to": "unravelling",
+   "kind": "enables",
+   "label": "extra Chaos"
+  },
+  {
+   "from": "unravelling",
+   "to": "ignite",
+   "kind": "converts",
+   "label": "Chaos into Ignite"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "into-the-breach",
+   "kind": "sustains",
+   "label": "Remnant efficiency"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "wildwoods-gifts",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "wildwoods-gifts",
+   "to": "ancient-blooms",
+   "kind": "enables",
+   "label": "makes Blooms"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "ruby-charm",
+   "kind": "sustains",
+   "label": "charm charges"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "amethyst-charm",
+   "kind": "sustains",
+   "label": "charm charges"
+  },
+  {
+   "from": "ignite",
+   "to": "fireflower",
+   "kind": "triggers",
+   "label": "100 Fire self-hit"
+  },
+  {
+   "from": "fireflower",
+   "to": "ruby-charm",
+   "kind": "triggers",
+   "label": "Fire from a Hit"
+  },
+  {
+   "from": "chayulas-gift",
+   "to": "amethyst-charm",
+   "kind": "triggers",
+   "label": "Physical as Chaos"
+  },
+  {
+   "from": "bijouborne",
+   "to": "cast-on-charm-use",
+   "kind": "enables",
+   "label": "grants level 11"
+  },
+  {
+   "from": "ruby-charm",
+   "to": "cast-on-charm-use",
+   "kind": "triggers",
+   "label": "52 Energy"
+  },
+  {
+   "from": "amethyst-charm",
+   "to": "cast-on-charm-use",
+   "kind": "triggers",
+   "label": "second event"
+  },
+  {
+   "from": "cast-on-charm-use",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "−29% Fire Resistance"
+  },
+  {
+   "from": "ignite",
+   "to": "boss-dps",
+   "kind": "enables",
+   "label": "10.1k/s Ignite"
+  },
+  {
+   "from": "flameblast",
+   "to": "boss-dps",
+   "kind": "enables",
+   "label": "5.8k/s Hit"
+  },
+  {
+   "from": "chayulas-gift",
+   "to": "max-hit-missing",
+   "kind": "sustains",
+   "label": "Chaos shift"
+  }
+ ],
+ "groups": [
+  {
+   "id": "ignite-engine",
+   "label": "Ignite tempo engine",
+   "note": "",
+   "nodes": [
+    "flameblast",
+    "ignite",
+    "ignite-speed",
+    "fireflower",
+    "boss-dps"
+   ]
+  },
+  {
+   "id": "purple-chaos",
+   "label": "Purple Chaos",
+   "note": "",
+   "nodes": [
+    "into-the-breach",
+    "choice-of-power",
+    "purple-flames",
+    "unravelling"
+   ]
+  },
+  {
+   "id": "charm-loop",
+   "label": "Bloom and curse loop",
+   "note": "",
+   "nodes": [
+    "hollow-mask",
+    "wildwoods-gifts",
+    "ancient-blooms",
+    "bijouborne",
+    "ruby-charm",
+    "amethyst-charm",
+    "cast-on-charm-use"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Rooted defences",
+   "note": "",
+   "nodes": [
+    "chayulas-gift",
+    "max-hit-missing"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Ignite base method wrong",
+   "detail": "The cached Ignite page says Ignite is 20% of the final Hit damage, so Spell increases and Searing Flame II's ×0.8 do reach the Ignite, which is the opposite of the 'Fire and generic only' L17 rule. The Fire share cancels out by luck, but the Chaos share is under-counted (×1.0 against the page's ×1.2), as the Off-Meta Alchemist, Attack Savant, Crit Engineer and Trigger Architect all found.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "ignite",
+    "unravelling"
+   ]
+  },
+  {
+   "title": "Curse rests on unread Blooms",
+   "detail": "The Off-Meta Alchemist notes it is unread whether each charm gets 5 charges per Bloom or the three charms share them; if they share, the Ruby fires about every 12 s and curse uptime falls to about 40%. The Trigger Architect adds that a character channelling at −70% speed will not collect every Bloom: at 60% collected, uptime is about 55% and the Mana Flask only breaks even.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "ancient-blooms",
+    "ruby-charm",
+    "cast-on-charm-use"
+   ]
+  },
+  {
+   "title": "Mana line on guesses",
+   "detail": "Every critic notes that the cost multipliers for Ignite III and Searing Flame II (×1.3 and ×1.2) are assumed, so the −39/s deficit may really be about +60/s. The Trigger Architect also suspects the cast-speed ×1.5 counts cost twice for a channel.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "flameblast",
+    "ancient-blooms"
+   ]
+  },
+  {
+   "title": "No max-hit number",
+   "detail": "The Attack Savant points out that Steadfast II and Stone Runes stop stuns, not damage, and about 2,500 Armour does almost nothing against a 10k pinnacle slam. The build stands rooted for 74% of the fight but never states the largest hit it can take.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Attack Savant"
+   ],
+   "nodes": [
+    "max-hit-missing",
+    "chayulas-gift"
+   ]
+  },
+  {
+   "title": "Stage and gem numbers unsure",
+   "detail": "The Attack Savant says the gem-23 damage is extrapolated past poe2db's level-20 table, and that ×8.5 could be ×7.75 if stage 1 gets no bonus (about −9% on everything). The Off-Meta Alchemist wants the quality reading tested first, because ×2.0 per stage is the likelier reading.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Attack Savant",
+    "The Off-Meta Alchemist"
+   ],
+   "nodes": [
+    "flameblast",
+    "boss-dps"
+   ]
+  },
+  {
+   "title": "Amethyst trigger from memory",
+   "detail": "The Off-Meta Alchemist, Crit Engineer and Trigger Architect all flag that the Amethyst Charm's 'Chaos damage from a Hit' trigger has no cached page. It alone carries the claim of 85–100% curse uptime; without it, uptime is 81% at best.",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Crit Engineer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "amethyst-charm"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "The tempo rule",
+   "detail": "All four critics called it the best find of the round. A 3.85 s Ignite overwritten every 2.27 s wastes 41% of each burn, so Ignite Speed is straight DPS up to ×2.2 and duration is worth nothing. The Trigger Architect and Crit Engineer also praised the overlap insurance: a missed Ignite costs little because the last one is still burning.",
+   "value": "high",
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "ignite",
+    "ignite-speed"
+   ]
+  },
+  {
+   "title": "Every Flame is free",
+   "detail": "Cutting Elemental Discharge settles the conflict between consuming the Ignite and picking up Flames by design, not by player discipline, so every Purple Flame is free income. All four critics also noted that each cut says what it gains.",
+   "value": "medium",
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "purple-flames",
+    "into-the-breach"
+   ]
+  },
+  {
+   "title": "Steadfast for rooted channel",
+   "detail": "Steadfast II (100% more Ailment Threshold and 50% more Stun Threshold while channelling) plus two Stone Runes is a real answer to a slam while rooted. The Attack Savant checked it against the cached page.",
+   "value": "medium",
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "flameblast"
+   ]
+  }
+ ]
+}

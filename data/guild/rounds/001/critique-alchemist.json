@@ -1,0 +1,325 @@
+{
+ "round": 1,
+ "persona": "alchemist",
+ "personaName": "The Off-Meta Alchemist",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "001-bosser",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "This is the build where someone actually read the patch notes for interactions. Surpassing Aftershock chance (line 808), the Hymn fix so its extra Aftershock stacks with chance (line 1721) and Earthbreaker going to 35% all point at one button. That is real synergy, not a bigger number.",
+    "It shows its maths, lists its risks honestly, and gives Mysterious Lineage as a respec for when mapping goes badly.",
+    "All of Supercharged Slam's Aftershocks land on the same spot, with radius 2.8 m growing to 3 m. On a stationary boss, every stage Aftershock really does connect."
+   ],
+   "criticisms": [
+    "The 'if it multiplies, about 3.8×' branch is not real. The gem says '40% more Damage with Hits for each stage', which is one more-multiplier that scales with the stage count: 1 + 0.4 × 4 = 2.6× at 4 stages. It does not compound per stage. Plan around 2.6×.",
+    "Brutality II is socketed on both Supercharged Slam and Boneshatter. As far as I know, PoE2 lets each support gem be socketed only once across all your skills. The guide-writer's build assumes the same rule. One of those sockets is empty in practice.",
+    "The biggest unknown is still whether the extra Aftershocks from Earthbreaker and the Hymn use Supercharged Slam's Aftershock stat set, with its per-stage more. If they are generic Aftershocks without the stage bonus, the 6.7 'full-stage hits' falls to about 5.",
+    "Crushing Impacts' ×1.25 depends on Heavy Stun uptime against pinnacle bosses. That uptime comes in windows, not constantly, so it is closer to ×1.1 on average.",
+    "Defence is mostly filler rares. Mana at about 53 per second while channelling is a real tax."
+   ],
+   "suggestions": [
+    "Move Brutality II to Supercharged Slam only. Give Boneshatter something else, such as Heft or a stun support.",
+    "Swap Stun I for Aftershock I or another source of Surpassing chance once Heavy Stun comes reliably from the gem's 100% more Stun buildup at quality.",
+    "Test one thing in the first hour of 1.0: Hymn Aftershock damage against stage Aftershock damage on a training dummy. The whole build hangs on that number.",
+    "Use Mind Runes (Leech 5–8% Physical as Mana on Martial Weapons in 1.0) instead of a Mana Flask for the channel cost."
+   ],
+   "factcheck": [
+    {
+     "claim": "40% more per stage on both impact and Aftershocks, 1 Aftershock per stage, max 3 stages (+1 from quality)",
+     "verdict": "ok",
+     "note": "The pre-1.0 Supercharged Slam page shows both the Impact and Aftershock stat sets with '40% more damage with Hits for each stage', 'Releases 1 Aftershock per Stage', and quality +0–1 maximum Stage. The wording makes it additive: 2.6× at 4 stages, not 3.8×."
+    },
+    {
+     "claim": "Hrimnor's Hymn's extra Aftershock now stacks with chance-based Aftershock stats",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt line 1721, a released bug fix."
+    },
+    {
+     "claim": "Supercharged Slam quality gives 100% more Stun buildup (was 300%) and can be charged while moving",
+     "verdict": "ok",
+     "note": "Lines 679 and 931. The stun change is a nerf, which makes Crushing Impacts uptime harder, not easier."
+    }
+   ],
+   "comment": "Lovely. Count the Aftershocks, and the Hymn fix turns a forgotten mace into a boss-killer. One correction first: the stage bonus adds, so it is 2.6×, not 3.8×. Prove on a dummy that the Hymn's Aftershock carries the stages, and I'll be the first to copy it."
+  },
+  {
+   "build": "001-diablo",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "It found its own blind spot: Boneshatter 'Cannot cause Stun buildup'. It then designed a primer around that instead of pretending it isn't there. That's more honest than most.",
+    "Having Hammer of the Gods' Glory feed off the same Heavy Stuns that pop Boneshatter is a coherent resource loop. It has a Diablo shape and real PoE2 mechanics behind it."
+   ],
+   "criticisms": [
+    "Impact Shockwave on Boneshatter adds a Heavy Stun Aftershock to a skill that already Shockwaves on Heavy Stun. It's a double-dip at best and a wasted socket at worst. Check the gem text before relying on it.",
+    "Brutality I and Heft are each socketed on three skills, and Concentrated Area on two. I believe each support can be socketed only once across your skills, so most of these supports simply aren't there.",
+    "Hammer of the Gods lost value in 1.0: the chance to not consume Glory went from 50% to 20% (line 651), and Hammerfall can no longer be scaled faster (line 922). The 'ultimate' is rarer and slower than the pitch suggests.",
+    "The damage engine is two skills deep before anything dies. Prime with Supercharged Slam, then Boneshatter, and on bosses each Heavy Stun window gives one Shockwave. Power is low for a mid-budget build.",
+    "The Titan picks (Stone Skin, Hulking Form) are all defensive. Nothing pushes the damage."
+   ],
+   "suggestions": [
+    "Make Supercharged Slam the real damage dealer, not just a primer. Swap Hulking Form for Ancestral Empowerment, and treat Boneshatter as the pop-and-charge button.",
+    "Drop Impact Shockwave and give Boneshatter a damage support. Give each other skill a different support set so that every support actually counts.",
+    "Use Hrimnor's Hymn. Its fixed extra Aftershock stacks with Earthbreaker (line 1721), which also primes faster.",
+    "Tree keyword: 'Heavy Stun' and 'Stun Buildup' on Slams, because priming speed is the whole loop."
+   ],
+   "factcheck": [
+    {
+     "claim": "Boneshatter cannot cause Stun buildup itself",
+     "verdict": "ok",
+     "note": "The pre-1.0 Boneshatter page line 23 says 'Cannot cause Stun buildup'. The 1.0 notes don't remove it."
+    },
+    {
+     "claim": "Hammer of the Gods builds Glory from Heavy Stuns and needs 20 Glory",
+     "verdict": "ok",
+     "note": "The Hammer of the Gods page says 100% of Monster Power as Glory and 20 Glory to use. 1.0 also cuts the chance to not consume Glory to 20% (line 651), which the build doesn't mention."
+    },
+    {
+     "claim": "Hammerfall duration is unscalable in 1.0",
+     "verdict": "ok",
+     "note": "Line 922."
+    }
+   ],
+   "comment": "There's a real loop here, stun, Glory, hammer, but it's dressed in three copies of the same support and one that doesn't do anything. Cut the duplicates, let the Slam do the damage, and the Barbarian will hit like one."
+  },
+  {
+   "build": "001-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "Saving charges with Lightning Arrow and spending them on Spiral Volley is a neat idea, and 1.0 gives it teeth: 2 chains and 60% more per charge.",
+    "It counts the charge supply honestly (Combat Frenzy, Briskwrap, Sniper's Mark) and admits it is the weak point.",
+    "Briskwrap's rework fits this build properly. Deflection from Evasion plus flask sustain means the flask buttons need no upkeep."
+   ],
+   "criticisms": [
+    "Brutality I on Spiral Volley sits beside gear that stacks 'added lightning to attacks'. Brutality I's 50% less Elemental Damage halves exactly what the bow, rings and Lightning Arrow are built to scale. The damage types are working against each other.",
+    "Hourglass on a farming spender puts a long cooldown on the button you press for every dense pack. That suits a boss, not a breach.",
+    "At about 1 charge every 3–4 seconds on white packs, Spiral Volley is mostly firing with 1 to 2 charges. That makes the advertised 6-chain spin a rare-pack event, not the clear.",
+    "Wind Dancer is filler, and Electrocute plus Chain plus Primal Armament on Lightning Arrow are unchecked against 1.0."
+   ],
+   "suggestions": [
+    "Pick one element for Spiral Volley. Either go physical and drop added lightning on gear, or drop Brutality I for an elemental support and keep the bow lightning.",
+    "Replace Hourglass with a non-cooldown support such as a projectile or area support, or keep Hourglass only on a boss-swap setup.",
+    "Spend Wind Dancer's slot on a charge generator, or on a Herald that converts Lightning Arrow's clear into charges.",
+    "Tree keyword: 'Frenzy Charge' plus 'chance to not consume Frenzy Charges', if 1.0 has it. Charge retention beats charge cap here."
+   ],
+   "factcheck": [
+    {
+     "claim": "Spiral Volley: 60% more damage and 2 chains per Frenzy Charge in 1.0",
+     "verdict": "unverified",
+     "note": "I did not re-open line 867; I am trusting the build's citation. The build's other line citations I checked were correct."
+    },
+    {
+     "claim": "Briskwrap gives Deflection equal to 20–30% of Evasion",
+     "verdict": "ok",
+     "note": "Line 213 confirms Deflection Rating equal to 20–30% of Evasion, 60–100% increased Evasion, +20–30 Dexterity and Cold Resistance."
+    }
+   ],
+   "comment": "The bank-and-spend shape is charming, but Brutality I is quietly eating half your lightning, and Hourglass locks your bomb behind a timer. Pick an element and drop the cooldown, and this spins properly."
+  },
+  {
+   "build": "001-fresh",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "Good news: Spell Echo works on Comet. Comet's tags include Cascadable, and Spell Echo 'Supports Cascadable Spells'. Your instinct to ask was exactly right.",
+    "Frost Bomb's Exposure into Comet, and Living Bomb's Fire Infusion into the bigger ice-and-fire blast, is a real three-step combo. 1.0's automatic Infusion pickup makes it smooth.",
+    "Elemental Focus on a one-shot crit nuke is a fine choice. You don't need Comet to inflict ailments, because Frost Bomb does the chilling and has no Elemental Focus on it."
+   ],
+   "criticisms": [
+    "Comet now has a 2.4 s base cast time (line 899). That is a long time to stand still, and the only defences are Energy Shield and Force of Will. Survivability is the real problem.",
+    "Force of Will takes damage from Mana, but Comet's cost of up to 173 Mana drains the same pool. Mid-fight you'll often have neither.",
+    "Multiplying Squalls (+2 Limit for Elemental Skills) does little for a build whose storms are triggered on crit. It's the weakest of the four picks.",
+    "Spell crit is the trigger for Tempest Caller, yet no slot gives crit multiplier and only the amulet and weapon give crit chance."
+   ],
+   "suggestions": [
+    "Swap Cold Penetration for a crit support: Supercritical if you have high crit chance, or keep Cold Penetration and add crit chance to the rings.",
+    "Try Unleash or Hourglass on Comet if Spell Echo feels slow. Comet's page lists them with Spell Echo as its top supports.",
+    "Plan for Energy Shield and Mana together: Mind or Iron Runes on the staff, a 'maximum Mana' plus 'Energy Shield' focus, and capped resistances. Resistances matter because each element hits you through a 75% cap, not 0%.",
+    "Tree keyword: 'Cast Speed' plus 'Critical Hit Chance for Spells'. Both shorten the time between free Elemental Storms."
+   ],
+   "factcheck": [
+    {
+     "claim": "Spell Echo might not work on Comet ('Repeatable' vs 'Cascadable')",
+     "verdict": "ok",
+     "note": "Comet's pre-1.0 gem tags include 'Cascadable', and Spell Echo is listed as Comet's #2 support on poe2db. It works."
+    },
+    {
+     "claim": "Tempest Caller triggers Elemental Storm on Spell crits",
+     "verdict": "ok",
+     "note": "Stormweaver page: 'Grants Skill: Elemental Storm. Trigger Elemental Storm on Critical Hit with Spells'. Pre-1.0 data, with no Stormweaver change found in the 1.0 notes."
+    },
+    {
+     "claim": "Comet: no more +1 s added time, 2.4 s base cast",
+     "verdict": "ok",
+     "note": "Line 899."
+    }
+   ],
+   "comment": "Your rock works! Spell Echo does fit, and the bomb-then-Comet combo is genuinely tidy. Now give the Sorceress something to survive 2.4 seconds of standing still with, and some crit so the storms keep coming."
+  },
+  {
+   "build": "001-guide-writer",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 5,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "This is the clearest progression on the board: a weapon, then resistances, then the Aftershock base, then area. A newcomer can follow it without trading.",
+    "It properly spots the stacking-patch change for Earthquake (line 919) and the Armour Break rework, and Armour Breaker fills the tree's lost Break sources. That is a smart 1.0 read.",
+    "The 1.0 mace implicit giving Empowered Slams a chance at an Aftershock, combined with Ancestral Empowerment's boosted Slams counting as Empowered, is a genuine quiet interaction. I approve."
+   ],
+   "criticisms": [
+    "Its biggest unknown is the core one: whether the extra Aftershocks from Earthbreaker and Mountain Splitter erupt as Earthquake's own large Aftershock or as a generic slam Aftershock. The build's power depends on it.",
+    "Fist of War III and Enduring Impact I are named without the text being checked. If Fist of War III isn't a real gem tier, the clear support line is off.",
+    "Earthquake lost its 100% increased Jagged Ground magnitude in 1.0. With only 0.6–1.2 m Aftershock radius, clear will feel cramped without area investment."
+   ],
+   "suggestions": [
+    "Add Magnified Area or a similar area support to Earthquake early. Area is the clear's weakest number.",
+    "Test Jagged Ground I against a boss before keeping it. If the eruption waits for the full 8 seconds, it is a damage loss.",
+    "Once the Aftershock-implicit mace is in hand, consider Hrimnor's Hymn as an endgame alternative. Its fixed extra Aftershock stacks with chance."
+   ],
+   "factcheck": [
+    {
+     "claim": "Earthbreaker now gives a 35% Surpassing chance for an additional Aftershock",
+     "verdict": "unverified",
+     "note": "Cited as line 604. Other builds cite the same line and it fits the other line numbers, but I did not open it."
+    },
+    {
+     "claim": "Only one Brutality I can be socketed",
+     "verdict": "unverified",
+     "note": "This matches my understanding of PoE2's one-copy-per-support rule. It is the only build on the board that respects it."
+    }
+   ],
+   "comment": "Not my style, since there's no single wild trick, but the 'Empowered Slam' mace implicit with Ancestral Empowerment is a sneaky little gem, and the guide is impeccable. Verify how the Aftershocks interact and this is a starter I'd recommend."
+  },
+  {
+   "build": "001-returner",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 5,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "This is the most original idea on the board. Skeletal Frost Mage's Ice Armour now makes allies count as Frozen (line 1662), and the Brute's Shattering Roar 'Consumes Freeze on enemies and allies'. Your own armoured skeletons become cold bombs on a 3 s cooldown. That's exactly the kind of thing I live for.",
+    "It flags its own Brutality II conflict with the cold Roar instead of hiding it."
+   ],
+   "criticisms": [
+    "Brutality II does gut the Roar. 50% less Elemental on a Cold Warcry is a straight halving of the very interaction that makes the build special. Remove it.",
+    "Minion Mastery is socketed on three skills. With one copy per support, two of those slots are empty.",
+    "Covenant of K'Tash drains Energy Shield and interrupts ES Recharge (line 737). On a Life build the drain costs little, but the 'recover ES on Kill' half does nothing either. It's a pure minion damage buff, which is fine, but not what the build sells.",
+    "Ice Armour now lasts 4 s with a 6 s cooldown, so the ally-Freeze window is up about two thirds of the time. The Roar on a 3 s cooldown will sometimes find nothing to consume."
+   ],
+   "suggestions": [
+    "Replace Brutality II on the Brute with a cold or Warcry-friendly support, or any minion damage support that doesn't punish elemental damage.",
+    "Time the Commands together: Ice Armour, then Roar inside the 4 s window. Put more Spirit into Frost Mages, because each one is another Roar target.",
+    "Tree keyword: 'Command' cooldown recovery and 'Minion Area of Effect'. Both scale the Roar directly.",
+    "Vassal of K'Tash's Demon Magus wants a socketed spell. Something cold that Freezes enemies would feed the Roar too."
+   ],
+   "factcheck": [
+    {
+     "claim": "The Brute's Warcry Consumes Freeze on enemies and allies",
+     "verdict": "ok",
+     "note": "Skeletal Brute page line 16: 'Consumes Freeze on enemies and allies to deal damage in an Area around them'."
+    },
+    {
+     "claim": "Ice Armour now makes affected targets treated as Frozen",
+     "verdict": "ok",
+     "note": "Line 1662 fixes Ice Armour 'not causing effected targets to be treated as Frozen for other effects'. Line 951 gives a 6 s cooldown and a 4 s duration (was 6 s). Whether 'for other effects' includes Roar's consume is still speculative."
+    },
+    {
+     "claim": "Covenant of K'Tash drains ES and grants more Minion Damage and Souls",
+     "verdict": "ok",
+     "note": "Line 737, word for word."
+    }
+   ],
+   "comment": "You've found a real trick and then half-strangled it with Brutality II. Ice Armour into Shattering Roar is exactly the 'how does that work?' moment I love. Cut the elemental penalty and this summoner has a genuine signature."
+  },
+  {
+   "build": "001-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 4,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "Using The Biting Gale's 'Deflect all Hits while you have Endurance Charges' with Boneshatter's new Endurance Charges on stun is a sharp read of two separate 1.0 changes.",
+    "Wooden Wall, Turtle Charm and the Turtle spirit topping up charges every 6 s make a creative layered stack, and every piece can be found or crafted in SSF."
+   ],
+   "criticisms": [
+    "The drain is harsher than the risk list admits. Every deflected hit still deals some damage, so every hit costs a charge. Against swarms, a 3-charge bank lasts about three hits. Boneshatter needs a Primed target and the Turtle gives one charge every 6 s, so neither refills it fast enough.",
+    "The Biting Gale also has -10% Deflection prevention (line 265). Layer 1 is weaker than a normal Deflection build, not stronger.",
+    "Damage is thin: Shockwaves only fire on Heavy Stun of Primed enemies, behind two primer skills. Power is about 2.",
+    "Magnified Area I is socketed on two skills (only one copy is allowed), and Escalating Totems is unchecked."
+   ],
+   "suggestions": [
+    "Treat Deflection as a burst layer for big hits, not the main one. Push Block and Armour first, and enjoy Biting Gale as a bonus.",
+    "Add more ways to gain Endurance Charges: Enduring Impact on a second stun skill, and the tree's 'Endurance Charge on Heavy Stun'.",
+    "Swap Heavy Swing on Resonating Shield for a stun support. Resonating Shield's job is priming.",
+    "Check Turtle Charm's 'cannot be Heavy Stunned while blocking' claim on the 1.0 tree before building the ailment plan around it."
+   ],
+   "factcheck": [
+    {
+     "claim": "The Biting Gale: Deflect all Hits while you have Endurance Charges, -10% Deflection, lose 1 charge when you take damage from a deflected Hit",
+     "verdict": "ok",
+     "note": "Line 265, word for word."
+    },
+    {
+     "claim": "Boneshatter can't build stun, so other skills must Prime",
+     "verdict": "ok",
+     "note": "Boneshatter page line 23: 'Cannot cause Stun buildup'."
+    }
+   ],
+   "comment": "A delightful idea, a unique that turns stuns into armour, but the meter empties one hit at a time and refills one stun at a time. Make Block the backbone and let Biting Gale be the clever extra."
+  }
+ ],
+ "run": {
+  "secs": 123,
+  "lookups": 8,
+  "cost": 0.9607714,
+  "agent": "claude"
+ }
+}

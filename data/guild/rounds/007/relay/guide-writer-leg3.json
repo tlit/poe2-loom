@@ -1,0 +1,347 @@
+{
+ "leg": 3,
+ "stage": "Armour",
+ "persona": "defence-auditor",
+ "personaName": "The Defence Auditor",
+ "build": {
+  "title": "Seed and Fuse: the No-Unique Fireball Ignite Chayula",
+  "pitch": "Fireball is the only button you hold. It casts while you move, Purple Chaos lifts every Hit and also feeds the Ignite that each Hit refreshes. It needs no uniques from Act 1. Chayula's Gift turns a fifth of every Physical slam into Chaos damage at 85% resistance, a layer the engine never spends, and Efficiency II makes the Mana budget run positive on a lone boss.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Waking Dream (grants Into the Breach), Choice of Power, Unravelling (Chaos contributes to Flammability and Ignite Magnitudes), Chayula's Gift",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Waking Dream",
+    "why": "Grants the Into the Breach skill (cached Waking Dream page). A Flame of Chayula appears about every 1.21–1.4 s (cached Into the Breach page). Purple Flames last 8 s (0.4.0 history row). In 1.0 this node is the prerequisite for Unravelling (line 759)."
+   },
+   {
+    "order": 2,
+    "node": "Choice of Power",
+    "why": "Makes all Flames of Chayula Purple. Each stack gives 7% extra Chaos, and the floor counts 3 stacks (21%). The cost, which the build had not counted: there are no Red Flames, so the 20% of maximum Life leeched per Red Flame (0.5.0 history row) is gone. This build's Life recovery cannot come from Flames. The 50% Remnant effect is upside only (L18). Its multi-choice parent node is still unnamed (tag isMultipleChoiceOption)."
+   },
+   {
+    "order": 3,
+    "node": "Unravelling",
+    "why": "Take the 1.0 option 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes' (line 761). The 21% Purple Chaos then joins the Ignite base (×1.21) and Ignite chance. Choice of Power is the named source of that Chaos (L19)."
+   },
+   {
+    "order": 4,
+    "node": "Chayula's Gift",
+    "why": "This is the mitigation layer the engine never spends. The cached page reads '+10% to Maximum Chaos Resistance' and 'Chaos Resistance is doubled', and 1.0 adds '20% of Physical Damage taken as Chaos Damage' (line 763). With 42.5% Chaos resistance on gear, doubled to 85% (the 75% cap plus 10%), the shifted fifth is cut by 85%. A Physical hit then lands at 0.8 + 0.2 × 0.15 = 0.83 of its raw size, 17% less. Chaos damage from the boss itself is also cut 85%."
+   }
+  ],
+  "engine": "Fireball does the damage: 266–399 Fire at gem 20 (line 902), 1.2 s cast, castable while moving at −70% speed (cached page). Choice of Power makes every Flame of Chayula Purple, and each Purple stack adds 7% of damage as extra Chaos. Unravelling's 1.0 option counts that Chaos towards Ignite. Ignite is 20% per second of the final Hit (cached Ignite page) and lasts 5 s (line 543). Ignite III makes it deal its damage 30% faster (line 1231), so each Ignite burns out in 3.85 s. Fireball refreshes it every 1.2 s, so the tail is never needed and Ignite Speed is pure damage. This is a Hit build with an Ignite rider. Hits are about 80% of the floor, so Hit damage and cast speed come first, then Ignite Speed and Magnitude. Controlled Destruction's 30% more Hit damage (line 1172) flows into both. Living Bomb clears packs and rares. Each Seed pops at 200% of the enemy's Ailment Threshold and leaves a Fire Infusion, collected automatically from any range. The next Fireball explosion spends it on 12 firebolts. It is zero in the boss floor until test 2.",
+  "skills": [
+   {
+    "name": "Fireball",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Controlled Destruction",
+     "Ignite III",
+     "Efficiency II"
+    ],
+    "why": "The only button you hold. Controlled Destruction gives ×1.3 more Hit damage (line 1172), which the Ignite inherits. Ignite III gives ×1.3 Ignite speed and 50% more Flammability Magnitude (line 1231). Efficiency II replaces Elemental Penetration. Elemental Penetration reads 'Penetrate 30% of Enemy Elemental Resistances' with a 120% Cost Multiplier (cached page). The floor priced it at zero, because no boss Fire resistance is stated, and it pushed the Mana cost up. Efficiency II reads '40% less Cost' (cached page) and is worth about 75 Mana per second here (see the Mana budget). Swap back to Elemental Penetration only against a boss with stated Fire resistance, with Mana regeneration of at least 150/s. Elemental Focus stays off: it stops the Ignite (L4)."
+   },
+   {
+    "name": "Living Bomb",
+    "role": "clear",
+    "set": 1,
+    "supports": [
+     "Ignite II"
+    ],
+    "why": "Tap it on rares and big packs: one Seed per enemy, plus an automatic Infusion for the next Fireball's 12-bolt ring. Ignite II (40% more Flammability, 25% faster Ignite, line 1230) makes its own Ignite land. Do not add quality, because quality raises the pop threshold. Zero in the boss floor."
+   },
+   {
+    "name": "Into the Breach",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by Waking Dream. It is Persistent and carries HasReservation (cached tags). Supports change its Spirit cost (0.4.0 fix note), and the base cost is unread. It stays bare. Spirit line: Into the Breach only. Drop order if Spirit is short: no supports. It is the only Spirit spend, so spare Spirit is unpriced upside."
+   },
+   {
+    "name": "Flammability",
+    "role": "utility",
+    "set": 1,
+    "supports": [],
+    "why": "Fallback only, and not cast by default. Add it if test 1 shows Ignite uptime under 80% on a pinnacle. It is not in the floor."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Wand: +# to Level of all Spell Skills (or Fire Spell Skills), % increased Spell Damage, % increased Fire Damage, % increased Cast Speed, Maximum Mana",
+    "why": "The floor assumes gem 20 and +100% increased damage in total. Levels above 20 are extrapolated upside (L17). Maximum Mana raises regeneration, because regeneration is a percentage of the pool.",
+    "required": true
+   },
+   {
+    "slot": "offhand",
+    "name": "Rare Focus: high Energy Shield, % increased Spell Damage, % increased Mana Regeneration Rate",
+    "why": "About 400 of the 2,200 ES target, part of the +100% damage, and the largest single source of the +80% regeneration the Mana budget needs.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "Rare Evasion/Energy Shield helmet: Life, Energy Shield, Chaos resistance, elemental resistances (or The Hollow Mask as an upgrade)",
+    "why": "Pool and Chaos resistance. The Hollow Mask is not in the floor (L7).",
+    "required": true
+   },
+   {
+    "slot": "body",
+    "name": "Rare Evasion/Energy Shield chest: Life, high Energy Shield, Chaos resistance, elemental resistances",
+    "why": "The biggest ES and Evasion piece: about 700 ES and 2,000 Evasion of the targets.",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: +# to Level of Spell Skills (from memory: check the 1.0 mod pool), % increased Cast Speed, % increased Mana Regeneration Rate, Life",
+    "why": "Fireball levels and cast speed raise the floor; regeneration supports the Mana budget.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: Chaos resistance, elemental resistances, Mana Regeneration Rate (or Bijouborne as an upgrade)",
+    "why": "Chaos resistance is the Gift's fuel. With the doubling, every 1% on gear is 2% on the sheet.",
+    "required": true
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: Chaos resistance, elemental resistances, Life",
+    "why": "Same: the 42.5% Chaos resistance target.",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Rare Evasion/ES gloves: Life, Energy Shield, resistances",
+    "why": "Pool.",
+    "required": true
+   },
+   {
+    "slot": "boots",
+    "name": "Rare Evasion/ES boots: Movement Speed, Life, resistances",
+    "why": "You cast while moving. Speed lets you walk out of slams instead of rolling, which keeps the cast going.",
+    "required": true
+   },
+   {
+    "slot": "belt",
+    "name": "Rare belt: Life, Chaos resistance, resistances, Flask charges gained / Flask recovery",
+    "why": "Keeps the Life Flask, the build's only burst recovery since Red Flames are gone, charged on a lone boss.",
+    "required": true
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Flask rule: press it after any hit that takes over a third of your combined Life and ES, or whenever Life is below 50%. Do not wait for ES to break first.",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "With Efficiency II the budget is positive, so this is insurance. Press it only if the Mana globe falls below a quarter, for example after Living Bomb spam on a pack.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Spell Damage / Fire Damage",
+    "why": "Raises the Hit and the Ignite together. It is the largest share of the floor.",
+    "nodes": []
+   },
+   {
+    "keyword": "Cast Speed",
+    "why": "+10% cast speed is about +9% floor DPS, and it shortens the refresh. It costs Mana per second, so pair every 20% cast speed with about 15 Mana/s more regeneration.",
+    "nodes": []
+   },
+   {
+    "keyword": "Ignites you inflict deal Damage faster",
+    "why": "Pure damage on a 1.2 s refresh. On the 0.5 tree (no 1.0 tree is imported): Arsonist 18%, Burnout 15%. Upside until a 1.0 tree confirms them (L18). 1.0 adds Mercenary-area Ignite Speed passives (line 796).",
+    "nodes": [
+     "Arsonist",
+     "Burnout"
+    ]
+   },
+   {
+    "keyword": "Flammability Magnitude / Damage with Hits against Ignited Enemies",
+    "why": "0.5 tree: Fulmination has 80% Flammability plus 40% increased Hit damage against Ignited enemies. It answers test 1 and raises the Hit. Upside until the 1.0 tree is checked.",
+    "nodes": [
+     "Fulmination"
+    ]
+   },
+   {
+    "keyword": "Ignite Magnitude",
+    "why": "The second priority. 0.5 tree: Slow Burn, 20% Magnitude.",
+    "nodes": [
+     "Slow Burn"
+    ]
+   },
+   {
+    "keyword": "Gain Deflection Rating equal to % of Evasion Rating",
+    "why": "Turns Evasion into a chance to soften Physical slams that Evasion alone would not cover. 0.5 tree: The Wild Cat (12% of Evasion, plus 40% increased Evasion while moving, which you always are).",
+    "nodes": [
+     "The Wild Cat"
+    ]
+   },
+   {
+    "keyword": "Physical Damage taken as",
+    "why": "Stacks with the Gift's shift. 0.5 tree: Molten Being (5% of Physical taken as Fire, plus 5% of damage as extra Fire). Upside only.",
+    "nodes": [
+     "Molten Being"
+    ]
+   },
+   {
+    "keyword": "Maximum Energy Shield / Energy Shield Recharge",
+    "why": "Half of the pool, and the recovery between slams. The 1.0 faster-start modifier is capped at 33% (line 773).",
+    "nodes": []
+   },
+   {
+    "keyword": "Mana Regeneration Rate / Maximum Mana",
+    "why": "Keeps the Mana budget positive as cast speed rises.",
+    "nodes": []
+   },
+   {
+    "keyword": "Life Regeneration",
+    "why": "The only Life recovery that needs neither kills nor Red Flames.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Targets at endgame (rough, from rare gear; memory rank): 2,400 Life, 2,200 Energy Shield (4,600 pool), 6,000 Evasion, elemental resistances 75%, Chaos resistance 42.5% on gear, doubled to 85% by Chayula's Gift.",
+   "Unspent layer 1, Chayula's Gift (released, line 763 plus the cached page): 20% of Physical taken as Chaos at 85% resistance. A Physical hit lands at 0.83 of its raw size. A 10,000 slam deals 8,300, not 10,000. Nothing in the engine consumes it.",
+   "Unspent layer 2, Chaos resistance 85%: Chaos damage from the boss is cut to 15%. A 10,000 Chaos hit deals 1,500.",
+   "Unspent layer 3, Evasion (memory: applies to attack Hits only) plus Deflection from The Wild Cat (12% of 6,000 = 720 Deflection Rating; the chance against pinnacle accuracy is unread). Not counted in the largest survivable hit.",
+   "Largest survivable hit, floor (pool ÷ fraction taken, L5). Physical: 4,600 ÷ 0.83 = about 5,500 raw. Fire, Cold or Lightning at 75%: 4,600 ÷ 0.25 = 18,400. Chaos at 85%: about 30,600. Physical is the weak point. A telegraphed pinnacle slam over 5,500 must be dodged, not tanked.",
+   "Cost of a dodge, priced: Fireball casts while moving, so walking out of a slam costs nothing. A dodge roll costs at most one 1.2 s cast, about 1,050 Hit damage, and the Ignite keeps burning through it (3.85 s). Two rolls a minute cost about 3% of the floor.",
+   "Recovery on a lone boss, with no kills and no Red Flames. ES recharge (memory: about 12.5% of ES a second once it starts): about 275 ES/s after a short gap with no hits. Life regeneration from tree and gear: about 60 Life/s (estimate). Life Flask on the rule above. Sustained recovery while being hit is about 60/s, so the build survives by not being hit, by Chaos resistance and by the Gift, not by sustain.",
+   "Stun: you are not rooted, so stun is a nuisance, not a death. No Stun Threshold investment is priced."
+  ],
+  "progression": {
+   "levelling": "Fireball from gem level 3, with Controlled Destruction as soon as it drops and Efficiency II as soon as Mana runs dry (it will, at around 3 supports). Living Bomb for rares. Waking Dream at the first ascendancy, so Flames of Chayula start. Choose Choice of Power second, knowing it removes Red Flame leech; keep a Life Flask on the bar from that point. Gear: any Evasion/ES pieces with Life and resistances; a wand with spell levels.",
+   "earlyMaps": "Unravelling (the Chaos into Ignite option) at the third ascendancy, then Ignite III. Cap elemental resistances first, then build Chaos resistance towards 42.5% before the fourth ascendancy. Path to the cast speed and Ignite Speed keywords, and to The Wild Cat if the 1.0 tree still has it.",
+   "endgame": "Chayula's Gift once gear Chaos resistance is at least 35% (70% after doubling). Then push the pool to 4,600 and Evasion to 6,000, cast speed with matching Mana regeneration, spell levels, and the Ignite Speed notables. The Hollow Mask and Bijouborne are optional upgrades."
+  },
+  "playstyle": "Hold Fireball and keep walking around the boss. Walk out of telegraphed slams rather than rolling: you lose nothing while walking. Roll only if a slam's area is too big to walk out of. Tap Living Bomb on rares and packs. Watch the Purple stack count on the buff bar (memory: a purple Flame buff icon with a number) and walk through Purple Flames within reach, never into a slam to reach one. Press the Life Flask after any hit that takes a third of your combined globe.",
+  "budget": "low",
+  "difficulty": 2,
+  "risks": [
+   "Ignite uptime on a pinnacle is untested (L20). The floor assumes 80%. At 50% the floor drops from 1,090 to about 1,010 DPS. Fallback: the Flammability curse.",
+   "A Physical slam over about 5,500 raw kills from full pool. Pinnacle slam sizes in 1.0 are unread. Movement and dodging are the answer, and test 3 measures it.",
+   "Choice of Power removes Red Flame Life leech (20% of maximum Life per Red Flame), so sustained recovery on a lone boss is only about 60 Life/s plus ES recharge.",
+   "Controlled Destruction's Cost Multiplier is unread and assumed to be 120%. If it is 130%, the Mana cost rises to about 81/s and the budget is still positive.",
+   "Into the Breach's base Spirit cost is unread. It is the only Spirit spend.",
+   "Choice of Power's multi-choice parent node is unnamed.",
+   "All tree notables are from the 0.5 tree, because no 1.0 tree is imported. None of them is in the floor."
+  ],
+  "evidence": [
+   {
+    "claim": "Chayula's Gift: +10% maximum Chaos resistance and Chaos resistance doubled; 1.0 adds 20% of Physical taken as Chaos",
+    "source": "cached Chayula's Gift page; Version_1.0.0 line 763",
+    "rank": "released"
+   },
+   {
+    "claim": "Efficiency II: Supported Skills have 40% less Cost; cannot support skills that reserve Spirit",
+    "source": "cached Efficiency II page (not mentioned in the 1.0 notes)",
+    "rank": "released"
+   },
+   {
+    "claim": "Elemental Penetration: Penetrate 30% of Enemy Elemental Resistances, Cost Multiplier 120%; it replaces Fire Penetration",
+    "source": "cached Elemental Penetration page; lines 1068, 1209",
+    "rank": "released"
+   },
+   {
+    "claim": "Fireball costs 104 Mana at gem 20; 1.2 s cast time",
+    "source": "cached Fireball page",
+    "rank": "released"
+   },
+   {
+    "claim": "Ignite III Cost Multiplier 120%",
+    "source": "cached Ignite III page",
+    "rank": "released"
+   },
+   {
+    "claim": "Red Flames leech 20% of maximum Life when collected (lost under Choice of Power); Into the Breach Spirit cost changes with supports",
+    "source": "cached Into the Breach page, 0.5.0 and 0.4.0 history rows",
+    "rank": "released"
+   },
+   {
+    "claim": "Faster start of Energy Shield Recharge modifier capped at 33%",
+    "source": "line 773",
+    "rank": "released"
+   },
+   {
+    "claim": "The Wild Cat, Molten Being, Arsonist, Burnout, Fulmination and Slow Burn notables",
+    "source": "tools/tree-search.mjs on the 0.5 PoB2 tree (no 1.0 tree imported)",
+    "rank": "memory"
+   },
+   {
+    "claim": "Mana regenerates at about 4% of maximum per second; ES recharge is about 12.5% per second",
+    "source": "memory",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "L5: largest survivable hit worked out as pool ÷ fraction taken for each damage type: 5,500 Physical, 18,400 elemental, 30,600 Chaos. Not rooted; a dodge is priced at about 3% of the floor at two rolls a minute.",
+   "L13: Mana budget. Cost = 104 × 1.2 (Controlled Destruction, assumed) × 1.2 (Ignite III) × 0.6 (Efficiency II) = 90 per cast ÷ 1.2 s = 75/s. Regeneration: 1,400 Mana × 4% = 56/s × 1.8 (+80% increased) = 101/s. Net +26/s, so the Mana Flask is insurance. Without Efficiency II (the leg-2 setup, with Elemental Penetration): 150/s against 101/s is −49/s, which empties 1,400 Mana in about 29 s.",
+   "L9: Elemental Penetration was priced at zero and cost 20% more Mana, so it is replaced by Efficiency II, which is worth about 75 Mana/s in the budget. Flammability stays fallback-only, never beside a second answer.",
+   "L3/L10: floor unchanged and rechecked. Hit = 332.5 × 2.0 × 1.3 = 864.5, + 21% Chaos = 1,046 per cast ÷ 1.2 s = 872. Ignite = 0.2 × 1,046 × 1.3 = 272 × 0.8 = 218. Floor 1,090 DPS before boss resistance.",
+   "L15: Into the Breach has a Spirit line and a drop order, and stays bare. It is the only Spirit spend.",
+   "L18: every tree notable comes from the 0.5 tree and is upside only. Evasion and Deflection are outside the largest-hit numbers.",
+   "L19: Chayula's Gift is counted in full: the Chaos resistance doubling and the +10% maximum, not only the 1.0 shift.",
+   "L8: flask rules and a Purple stack readout are written, marked as memory where unseen.",
+   "L1: no support appears twice.",
+   "Personal feedback: the penetration-or-curse choice is now settled (neither by default). Gear that the floor and the budgets value at zero is now required only where it feeds a counted number (Chaos resistance, the pool, regeneration)."
+  ],
+  "inCharacter": "What kills you is a 5,500 Physical slam, and I have written that number down rather than call the defences fine. Chayula's Gift buys back 17% of every slam and 85% of every Chaos hit without costing the engine a thing. Choice of Power quietly took away the Red Flame leech, so this Monk lives by walking, not by sustain, and the sheet says so."
+ },
+ "handoff": {
+  "kept": [
+   "Fireball as the one held button: it casts while moving, which is itself the main Physical defence (walk out, priced at zero DPS lost).",
+   "The four-node ascendancy path and its order: the Gift is the unspent layer.",
+   "Controlled Destruction and Ignite III on Fireball: both read and priced.",
+   "Living Bomb with Ignite II for clear, zero in the boss floor.",
+   "Flammability as a fallback only, gated by test 1.",
+   "The 1,090 floor (rechecked) and day-one tests 1 to 3 from leg 2."
+  ],
+  "changed": [
+   {
+    "what": "Elemental Penetration → Efficiency II on Fireball",
+    "why": "Penetration was priced at zero with no stated boss resistance, and its 120% cost multiplier pushed the Mana budget to −49/s. Efficiency II's 40% less cost turns it to +26/s."
+   },
+   {
+    "what": "Chayula's Gift valued in full",
+    "why": "The cached page also doubles Chaos resistance and adds +10% to its maximum, so 42.5% on gear reaches 85%. The shifted fifth is nearly removed (0.83 of a Physical hit taken), and Chaos hits are cut 85%."
+   },
+   {
+    "what": "Largest survivable hit re-derived",
+    "why": "Leg 2's 3,700 Physical used an unspecified pool. At a 4,600 target pool it is 5,500 Physical, 18,400 elemental and 30,600 Chaos."
+   },
+   {
+    "what": "Flask rules",
+    "why": "The Mana Flask is now insurance. The Life Flask is the main burst recovery, because Choice of Power removes Red Flame leech."
+   }
+  ],
+  "added": [
+   "A full defence sheet with three unspent layers (the Gift's shift, 85% Chaos resistance, Evasion/Deflection) and lone-boss recovery numbers.",
+   "A Mana budget built from the read cost multipliers, and a Spirit line.",
+   "Tree keywords with notables (0.5 tree, upside only): The Wild Cat, Molten Being, Arsonist, Burnout, Fulmination, Slow Burn.",
+   "A Chaos resistance target (42.5% on gear) and when to take the Gift.",
+   "Day-one test 3 (added): stand in front of the target boss's biggest telegraphed slam once, at full pool, and read the damage taken. If it exceeds 4,600 × 0.83, every such slam must be walked out of, and the pool target rises."
+  ],
+  "cut": [
+   {
+    "what": "Elemental Penetration",
+    "why": "Unpriced in the floor, it raised the Mana cost by 20%, and no boss Fire resistance is stated. Swap it back only against stated resistance, with 150/s Mana regeneration."
+   },
+   {
+    "what": "Red Flame leech as an assumed recovery",
+    "why": "Choice of Power makes every Flame Purple, so it never existed in this build."
+   }
+  ],
+  "forNext": "Physical slams over about 5,500 still kill from full pool, and sustained recovery while being hit is only about 60 Life/s, because Choice of Power removed Red Flame leech. Find a read Physical layer (armour, Deflection or more 'taken as') or a non-kill recovery source on the 1.0 tree. Also name Choice of Power's parent node and read Into the Breach's base Spirit cost and Controlled Destruction's cost multiplier."
+ },
+ "run": {
+  "secs": 161,
+  "lookups": 8,
+  "cost": 0.8519623,
+  "agent": "claude"
+ }
+}

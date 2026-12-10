@@ -1,0 +1,212 @@
+{
+ "id": "004-alchemist",
+ "round": 4,
+ "persona": "alchemist",
+ "personaName": "The Off-Meta Alchemist",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "The Red Ledger: Rathpith Blood Reservoir Blood Mage",
+  "pitch": "Every spell you cast with Rathpith Globe costs 7% of your maximum Life. Vitality Siphon leeches that Life back, and the new Blood Reservoir banks 300% of the leeched Life and releases it as a Physical damage cloud around you for 4 to 8 seconds. You spend blood, leech it back and bank triple, so each point of spell damage becomes about 2.4 to 4.8 points of Reservoir damage, and nobody is building around it yet.",
+  "class": "Witch",
+  "ascendancy": "Blood Mage, taking these notables in this order. (1) Blood Barbs grants Exsanguinate, your main spell. Its pre-1.0 text also made Bleeding on Cursed targets Aggravated, but the 1.0 rework may have changed that, so test it. (2) Vitality Siphon: 20% of Spell Damage is Leeched as Life, which is the pump that refills you. (3) Sanguine Tides grants Blood Reservoir, the bank. It requires Vitality Siphon (patch line 727). (4) Grasping Wounds: 25% of the Life you would lose to a Hit is lost over 4 seconds instead. That is a defence, and Vitality Siphon leeches that Life back while it drains. If you have a spare point, add Crimson Power (extra Life equal to 100% of the body armour's Energy Shield). More Life means a bigger Rathpith damage bonus.",
+  "engine": "WHAT YOU PRESS. Hold Exsanguinate, a 1.0 s spell that you recast for as long as you hold it. Tap Blood Reservoir when its bank is full. Tap Vulnerability once on a boss. That is 3 buttons plus a life flask and dodge roll. Blood Reservoir is a Persistent buff: you switch it on once and it stays on while it banks, and pressing its button expels the stored blood (this is from my memory of how Persistent skills work, so check it on day one). HOW THE TRICK WORKS, STEP BY STEP. Step 1: Rathpith Globe, a Sacred Focus held in your off hand, makes every Non-Channelling Spell cost an extra 7% of maximum Life (patch line 472). Exsanguinate's own cost is 0 Mana, so that 7% is its whole cost. At 5,000 Life each cast costs 350 Life, which keeps you below full Life all the time. Step 2: Vitality Siphon leeches 20% of your Spell Damage as Life. Leech only recovers Life you are missing, and Step 1 guarantees you are always missing some. Step 3: Blood Reservoir 'stores 300% of Life Leeched as damage, up to 15,257' (poe2db, gem level 20, datamined). It 'deals Physical Damage per second equal to the stored Leech' in a 3 m radius for 4 s. 'Stored Life Leech grants up to 100% more Duration', so a full bank burns for 8 s. Step 4: because a fuller bank also burns longer, a full bank is worth 15,257 × 8 = 122,056 damage before any scaling, while half a bank is worth only about 45,800 (7,628 × 6 s). So wait for a full bank. Step 5: Rathpith also gives 7% increased Spell Damage and 1% increased Spell Critical Hit Chance per 100 maximum Life (line 469). At 5,000 Life that is +350% Spell Damage, so the cost and the damage come from the same stat. THE MATHS ON ONE BOSS WITH NO ADDS (speculative; it assumes one tendril per boss and that Reservoir damage does not scale): Exsanguinate's base is 84–125 (average 104.5). About gem level 22 gives roughly 130. Increases total +490% (Rathpith 350, tree 80, wand 60), so ×5.9 gives 767. Brutality I at about ×1.2 gives 920. Crit at 16% chance with +100% bonus gives ×1.16, so about 1,070 per hit. At 1.5 casts per second that is about 1,600 hit DPS. One Bleed adds about 320 DPS (30% of the hit per second, line 541). Leech is 0.2 × 1,600 × 1.12 (Blood Mage's 12% increased amount of Life Leeched node) = about 360 Life per second, so the bank fills at about 1,080 per second and is full in 14 s. Reservoir average: 122k every 22 s (14 s to fill, 8 s to burn) is about 5.5k DPS if the bank does not store while it burns, or 122k every 14 s is about 8.7k DPS if it does. FLOOR TOTAL about 7.4k–10.6k boss DPS. If increases to Physical or Area damage apply to the Reservoir, every +100% roughly doubles its share, giving about 13k–19k total. ON PACKS, 3 tendrils that each chain 2 times means up to 9 hits per cast, so the bank fills in about 3 s and you walk around inside a 15k-DPS blood cloud.",
+  "skills": [
+   {
+    "name": "Exsanguinate",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Brutality I",
+     "Rapid Casting I",
+     "Controlled Destruction"
+    ],
+    "why": "Hold this button. It fires chaining blood tendrils at up to 3 targets in a cone, each chaining 2 times, and inflicts Bleeding on Hit. It is the leech pump: its damage refills the Life that Rathpith charges, and that leech fills the Reservoir. All three supports are Spell or Physical supports (poe2db lists Rapid Casting I and Brutality I as recommended for it). Brutality I's downside (no Elemental damage) costs nothing on a Physical spell. Cast speed raises cost and leech in step, so the Life balance per cast does not change. These supports go only on this gem."
+   },
+   {
+    "name": "Blood Reservoir",
+    "role": "single-target",
+    "set": 1,
+    "supports": [],
+    "why": "The bank. Switch it on once, then press it when the bank is full: you stand in a 3 m radius of Physical damage per second equal to what is stored, for 4–8 s. I leave its sockets empty on purpose: it is a Persistent Buff, and I could not confirm any support that affects its expulsion (lesson L9/L12). A day-one test decides whether area or duration supports belong here."
+   },
+   {
+    "name": "Vulnerability",
+    "role": "utility",
+    "set": 1,
+    "supports": [],
+    "why": "Tap once per boss: it curses the target. It does two jobs. It primes Blood Barbs' Aggravated Bleeding, if that clause survived the rework. And it is a Non-Channelling Spell, so Rathpith makes it cost 7% of maximum Life, which is a free 350 Life of missing Life to leech back at the start of a fight."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "offhand",
+    "name": "Rathpith Globe (Sacred Focus): +60–100 maximum Life, Non-Channelling Spells cost an additional 7% of your maximum Life, 7% increased Spell Damage and 1% increased Spell Critical Hit Chance per 100 maximum Life",
+    "why": "This is the engine. Its life cost guarantees missing Life for leech to bank, and its scaling turns Life into Spell Damage. Without it, the Reservoir only banks on bosses when they hit you. That is the fallback: the build still clears maps, but boss DPS drops to roughly Exsanguinate alone, about 600–900 DPS at the same gear with no Rathpith bonus. So it is the build's centrepiece, but not something the build cannot exist without. Upgrade: a Vaal Cultivation Orb can add 'Lose 4% of maximum Life per second' (line 470). That adds 200 missing Life per second to leech back, so the bank fills faster only if your leech keeps up.",
+    "required": false
+   },
+   {
+    "slot": "weapon",
+    "name": "Rare Wand: + to Level of all Spell Skills, increased Spell Damage, increased Cast Speed, increased Physical Damage (for spells)",
+    "why": "Gem levels raise Exsanguinate's base damage, and therefore its leech. Physical spell increases count twice, once for the hit and once for the leech it feeds into the bank.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare body armour with high maximum Life, plus Stone Runes (+140 Stun and Ailment Threshold each, line 1377)",
+    "why": "Life is the build's damage stat through Rathpith. Stone Runes give the casting stance its anti-interrupt layer. With Crimson Power, choose an Energy Shield base.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare: +maximum Life, + to Level of all Spell Skills or Spell Damage, Chaos Resistance",
+    "why": "Life, damage and chaos resistance in one slot.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare: +maximum Life, Chaos Resistance, Elemental Resistances",
+    "why": "Gets chaos resistance to +30% by early maps.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare: +maximum Life, Chaos Resistance, Elemental Resistances",
+    "why": "Same as ring 1.",
+    "required": false
+   },
+   {
+    "slot": "belt",
+    "name": "Rare: +maximum Life, life flask recovery or charges",
+    "why": "The flask covers the Life deficit on single targets (see risks).",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Covers the gap between what you spend on a single target and what you leech back. Flasks do not count as leech, so they do not feed the bank, but they keep you casting.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "increased amount of Life Leeched",
+    "why": "Directly raises the bank's fill rate: 300% of every extra point of leech is banked.",
+    "nodes": []
+   },
+   {
+    "keyword": "maximum Life",
+    "why": "Each 100 Life is +7% Spell Damage through Rathpith. It also enlarges the life cost, which is the fuel.",
+    "nodes": []
+   },
+   {
+    "keyword": "Spell Damage / Physical Damage",
+    "why": "More hit damage means more leech, which means a faster bank.",
+    "nodes": []
+   },
+   {
+    "keyword": "Cast Speed",
+    "why": "More casts per second raises leech per second. The life cost rises in step, so the balance per cast holds.",
+    "nodes": []
+   },
+   {
+    "keyword": "Life Regeneration",
+    "why": "Covers the roughly 130 Life per second deficit on single targets without feeding the leech-only bank. It is the safety net.",
+    "nodes": []
+   },
+   {
+    "keyword": "Stun Threshold",
+    "why": "You stand still and cast, so you need an interrupt layer on top of the Stone Runes.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Life pool: about 5,000 at endgame (about 4,000 in early maps), including Rathpith's +60–100 and Blood Mage's 3% increased maximum Life smalls.",
+   "Recovery: Vitality Siphon leeches 20% of Spell Damage. That is about 360 Life per second on one boss, and far more on packs (up to 9 hits per cast). The Life Flask and regeneration (target 1.5% per second, about 75 Life per second) cover the single-target deficit.",
+   "Grasping Wounds: 25% of every Hit's Life loss is spread over 4 s. A 2,000 hit costs 1,500 at once and 500 over 4 s, and leech refills that 500 while it drains.",
+   "Stun and ailment layer: 2–3 Stone Runes in armour at +140 Stun and Ailment Threshold each (line 1377), so +280–420, plus Stun Threshold from the tree. This stops one stray hit from interrupting a cast.",
+   "Resistances: 75% Elemental. Chaos Resistance +30% by early maps (from rings and amulet) and +50% or more by endgame.",
+   "Honest note: the life cost does drain Life, the very thing this build spends, so it is a known pressure, not a free layer. On packs leech outruns cost. On one boss it does not, which is why the flask is listed as a layer."
+  ],
+  "progression": {
+   "levelling": "Acts before your first ascendancy: Witch with the starting wand skill (from memory) and then Bonestorm from level 14. Bonestorm is a channelled Physical spell, 116–175 at gem 20 on poe2db, so it uses the same Physical spell tree. Pick up Vulnerability early: it is the curse primer for every stage. First ascendancy: take Blood Barbs and switch to Exsanguinate with Brutality I. Second ascendancy: take Vitality Siphon, so the build now sustains itself.",
+   "earlyMaps": "Third ascendancy: take Sanguine Tides (Blood Reservoir). There is no Rathpith yet (it needs level 75), so use a rare focus with Life. The bank fills from boss hits (Grasping Wounds turns them into Life you leech back) and from Vulnerability's cost. On packs it fills from multi-target leech. Expect pack clear to feel like the endgame, and boss DPS of roughly 2–3k from Exsanguinate plus 1 Reservoir pop per fight.",
+   "endgame": "Rathpith Globe at level 75 or later switches on the full engine: about 7.4k–10.6k boss DPS before any Reservoir scaling, about 13k–19k if Physical or Area increases apply to the Reservoir. Then add Grasping Wounds (or Crimson Power with an Energy Shield body), push Life toward 6,000 (+70 points of Rathpith Spell Damage over 5,000 Life), and a Cultivated Rathpith with 'Lose 4% of maximum Life per second' if your leech covers it."
+  },
+  "playstyle": "Hold Exsanguinate and sweep the cone across packs. The bank fills in about 3 s, so tap Blood Reservoir and walk through the next pack inside the blood cloud. On bosses: Vulnerability once, then hold Exsanguinate and watch your Life dip and come back. When the Reservoir is full (about 14 s), get inside 3 m and press it, then keep casting during the 8 s burn. It feels like running a tab: you spend Life, the bank keeps the receipts, and you cash them in.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "Blood Reservoir's numbers (300% stored, 15,257 cap, 4 s base duration, up to 100% more duration) are datamined from poe2db before launch, not confirmed live.",
+   "Whether increases to Physical, Area or Damage over Time apply to Reservoir damage is unknown. The floor maths assumes they do not.",
+   "The cooldown, and whether the bank keeps storing while it is expelling, are both unknown. That decides 5.5k versus 8.7k Reservoir DPS.",
+   "A maximum leech rate per second may exist and throttle the bank on packs (from memory, not checked for 1.0).",
+   "Single-target Life deficit: about 350 spent per cast against about 240 leeched per cast, so about −130 Life per second at 1.2–1.5 casts per second. If the flask and regeneration cannot cover it, cast slower or put the gem levels into damage.",
+   "Blood Barbs was reworked (line 726). Its old 'Bleeding on Cursed targets is Aggravated' text may be gone, which would drop the Bleed to plain Bleeding.",
+   "Rathpith is level 75: the full engine arrives late (the staged fallback is given above)."
+  ],
+  "evidence": [
+   {
+    "claim": "Sanguine Tides now requires Vitality Siphon and grants Blood Reservoir, which stores blood equal to a percentage of Life you recover from Leech and expels it to damage enemies around you",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 727",
+    "rank": "released"
+   },
+   {
+    "claim": "Blood Reservoir stores 300% of Life Leeched up to 15,257, deals that much Physical damage per second in a 3 m radius for 4 s, with up to 100% more duration from stored Leech; quality gives Cooldown Recovery Rate",
+    "source": "node tools/poe2db.mjs page \"Blood Reservoir\" (pre-launch datamined page)",
+    "rank": "leaked"
+   },
+   {
+    "claim": "Blood Barbs now grants Exsanguinate: chaining blood tendrils in a cone that deal Physical damage and inflict Corrupted Blood",
+    "source": "Version_1.0.0.txt line 726",
+    "rank": "released"
+   },
+   {
+    "claim": "Exsanguinate: 1.00 s cast, 0 Mana cost, 84–125 Physical at gem 20, 8% crit, Chains 2 times, up to 3 targets, Bleeding on Hit (the patch line says Corrupted Blood, so the wording differs)",
+    "source": "node tools/poe2db.mjs page \"Exsanguinate\"",
+    "rank": "leaked"
+   },
+   {
+    "claim": "Rathpith Globe: Non-Channelling Spells cost an additional 7% of maximum Life; 7% increased Spell Damage and 1% increased Spell Critical Hit Chance per 100 maximum Life; Cultivated pool adds Lose 4% of maximum Life per second",
+    "source": "Version_1.0.0.txt lines 469, 470, 472 (base and slot, Sacred Focus, from the poe2db Rathpith Globe page)",
+    "rank": "released"
+   },
+   {
+    "claim": "Vitality Siphon: 20% of Spell Damage Leeched as Life; Grasping Wounds 25% of Hit Life loss spread over 4 s; Blood Mage small node 12% increased amount of Life Leeched",
+    "source": "node tools/poe2db.mjs page \"Blood Mage\" (pre-1.0 live data; the 1.0 notes list no change to these)",
+    "rank": "released"
+   },
+   {
+    "claim": "Bleeding deals 30% of the hit's pre-mitigation Physical damage per second, 8 s on monsters",
+    "source": "Version_1.0.0.txt lines 541–542",
+    "rank": "released"
+   },
+   {
+    "claim": "Stone Runes grant +140 Stun and Ailment Threshold in armour at top tier",
+    "source": "Version_1.0.0.txt line 1377",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L2: every stat is cited to its own patch line or cached page. Rathpith's 7% is from line 472, not the 6% on the cached page.",
+   "L3: the boss model is rate-based: leech per second × 3 gives the fill rate, the bank burns for 4–8 s, and the cycle includes fill plus burn time, with one absolute figure per stage.",
+   "L5: six layers with numbers, including recovery (leech), ailment and stun (Stone Runes), chaos +30% early. Breaking it knowingly: the Life cost does drain the build's resource, so I state the per-second deficit and its cover instead of hiding it.",
+   "L8: buttons first (3 plus flask). Persistent, Leech, Aggravated and Cultivated are glossed, and each notable has a one-line job. The Persistent toggle behaviour is marked as memory.",
+   "L6: Vulnerability is the curse primer from levelling onward.",
+   "L10: Rathpith is not marked required because a staged fallback exists with its loss given. Flasks are unflagged. Every notable used is in the order. Reservoir's empty sockets are explained.",
+   "L11 day-one tests that change the plan: (1) does Reservoir damage take Physical or Area increases (decides the tree keywords); (2) does it store while expelling, and what is its cooldown (decides pop-at-full versus pop-on-cooldown); (3) measure the single-boss Life deficit (decides Rapid Casting versus a damage support); (4) does Blood Barbs still Aggravate on Cursed (decides whether Vulnerability stays).",
+   "L1: each support is used once.",
+   "L4: Brutality I's no-Elemental downside costs nothing on an all-Physical build.",
+   "L12: no supports on the Reservoir until proven.",
+   "L13: the refill on a single boss with no adds is your own leech, which does not need kills.",
+   "L7: the early-maps stage runs on rares before Rathpith."
+  ],
+  "inCharacter": "Look at the receipt! Rathpith charges you 350 Life a cast, Vitality Siphon pays you back, and the Reservoir quietly writes down three times what it paid and hands the boss the bill at eight seconds of interest. Nobody has noticed that the Blood Mage's new bank and Rathpith's tax are the same transaction, and I want to watch the first boss go down in a cloud of my own overdraft."
+ },
+ "run": {
+  "secs": 247,
+  "lookups": 11,
+  "cost": 1.0820733,
+  "agent": "claude"
+ }
+}

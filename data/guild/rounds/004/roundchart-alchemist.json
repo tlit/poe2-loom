@@ -1,0 +1,520 @@
+{
+ "nodes": [
+  {
+   "id": "max-life",
+   "label": "Maximum Life",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "About 5,000 at endgame. It is both the fuel and the damage stat through Rathpith",
+   "detail": [
+    "About 4,000 in early maps, about 5,000 at endgame",
+    "Includes Rathpith's +60–100 and Blood Mage's 3% increased maximum Life smalls",
+    "Crimson Power (optional) adds Life equal to 100% of the body armour's Energy Shield"
+   ]
+  },
+  {
+   "id": "rathpith",
+   "label": "Rathpith Globe",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Every non-channelling spell costs 7% of max Life; +7% Spell Damage per 100 Life",
+   "detail": [
+    "Sacred Focus, off hand, level 75",
+    "Non-Channelling Spells cost an additional 7% of your maximum Life (1.0 notes line 472)",
+    "7% increased Spell Damage and 1% increased Spell Critical Hit Chance per 100 maximum Life (line 469)",
+    "At 5,000 Life: +350% Spell Damage, and 350 Life per cast",
+    "Cultivated: Lose 4% of maximum Life per second (line 470)"
+   ]
+  },
+  {
+   "id": "life-cost",
+   "label": "Missing Life",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Rathpith's tax keeps you below full Life, so leech always has room to work",
+   "detail": [
+    "350 Life per cast at 5,000 Life",
+    "Leech only recovers Life you are missing",
+    "On one boss you spend about 525 a second and leech about 360 back"
+   ]
+  },
+  {
+   "id": "vulnerability",
+   "label": "Vulnerability",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Curse tapped once per boss, which costs 7% Life and may set up Aggravated Bleeding",
+   "detail": [
+    "A non-channelling spell, so Rathpith charges 7% of maximum Life for it",
+    "Meant to set up Blood Barbs' Aggravated Bleeding, if that clause survived the rework"
+   ],
+   "supports": []
+  },
+  {
+   "id": "blood-barbs",
+   "label": "Blood Barbs",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "First Blood Mage notable: grants Exsanguinate",
+   "detail": [
+    "Reworked in 1.0 (line 726): now grants Exsanguinate",
+    "Its old 'Bleeding on Cursed targets is Aggravated' text may be gone"
+   ]
+  },
+  {
+   "id": "exsanguinate",
+   "label": "Exsanguinate",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Held spell: chaining blood tendrils in a cone. This is the leech pump",
+   "detail": [
+    "1.0 s cast, 0 Mana, 84–125 Physical at gem 20, 8% crit",
+    "Up to 3 targets, each chains 2 times: up to 9 hits on packs, 1 on a lone boss",
+    "About 1,070 per hit and 1,600 hit DPS at endgame (counts crit, which Controlled Destruction removes)",
+    "Can be cast while moving at 70% less movement speed"
+   ],
+   "supports": [
+    "Brutality I",
+    "Rapid Casting I",
+    "Controlled Destruction"
+   ]
+  },
+  {
+   "id": "bleed",
+   "label": "Bleeding",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "About 320 DPS of Bleeding, but the 1.0 patch line says Corrupted Blood",
+   "detail": [
+    "Bleeding: 30% of the hit's Physical damage per second, 8 s (lines 541–542)",
+    "Line 726 says Exsanguinate inflicts Corrupted Blood, so the wording differs",
+    "Aggravation on Cursed targets is unconfirmed"
+   ]
+  },
+  {
+   "id": "vitality-siphon",
+   "label": "Vitality Siphon",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "20% of Spell Damage is Leeched as Life. This refills you",
+   "detail": [
+    "Second Blood Mage notable",
+    "Required by Sanguine Tides (line 727)",
+    "With the 12% increased amount of Life Leeched small node"
+   ]
+  },
+  {
+   "id": "leech",
+   "label": "Life Leech",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "About 360 Life a second on one boss, and far more on packs",
+   "detail": [
+    "0.2 × 1,600 × 1.12 ≈ 360 per second on one boss",
+    "Only works while you are missing Life",
+    "A possible cap on leech per second is from memory and unchecked for 1.0"
+   ]
+  },
+  {
+   "id": "sanguine-tides",
+   "label": "Sanguine Tides",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Third notable: requires Vitality Siphon and grants Blood Reservoir",
+   "detail": [
+    "1.0 notes line 727 (released)"
+   ]
+  },
+  {
+   "id": "blood-reservoir",
+   "label": "Blood Reservoir",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Persistent buff that banks leech. Press it to expel the stored blood",
+   "detail": [
+    "Stores 300% of Life Leeched, up to 15,257 (gem 20, which needs character level 90; datamined)",
+    "Physical damage per second equal to the stored amount, 3 m radius, 4 s",
+    "Up to 100% more duration from stored Leech, so a full bank burns for 8 s",
+    "Toggle and press behaviour is from memory; cooldown unknown",
+    "Sockets left empty until a support is shown to work on it"
+   ],
+   "supports": []
+  },
+  {
+   "id": "bank",
+   "label": "Stored blood",
+   "type": "resource",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "300% of leech is banked. On one boss it fills in about 14 s, on packs in about 3 s",
+   "detail": [
+    "About 1,080 stored per second on one boss",
+    "Unknown whether it keeps storing while it expels",
+    "That decides 5.5k versus 8.7k Reservoir DPS"
+   ]
+  },
+  {
+   "id": "reservoir-cloud",
+   "label": "Blood cloud",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Full bank: about 122k damage over 8 s in 3 m. About 7.4k–10.6k boss DPS in total",
+   "detail": [
+    "15,257 per second × 8 s ≈ 122,056 before any scaling",
+    "13k–19k total only if Physical or Area increases apply to it (untested)",
+    "You have to stand within 3 m of the boss"
+   ]
+  },
+  {
+   "id": "grasping-wounds",
+   "label": "Grasping Wounds",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "25% of each hit's Life loss is spread over 4 s, and leech refills it as it drains",
+   "detail": [
+    "Fourth in the ascendancy order, but the endgame text says to add it later",
+    "A 2,000 hit costs 1,500 at once and 500 over 4 s"
+   ]
+  },
+  {
+   "id": "life-flask",
+   "label": "Life Flask",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Covers the single-target Life deficit. Flask recovery does not fill the bank",
+   "detail": [
+    "Regeneration target is 1.5% a second, about 75 Life",
+    "The deficit is about 165 a second, so you have to keep pressing the flask"
+   ]
+  },
+  {
+   "id": "missing-mitigation",
+   "label": "Mitigation layer",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: no Armour, Evasion or block. Life is the only pool, and you spend it",
+   "detail": [
+    "Stone Runes give +140 Stun and Ailment Threshold each (line 1377), which is not mitigation",
+    "No answer to Freeze or Shock beyond resistances"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "max-life",
+   "to": "rathpith",
+   "kind": "scales",
+   "label": "per 100 Life"
+  },
+  {
+   "from": "rathpith",
+   "to": "life-cost",
+   "kind": "enables",
+   "label": "7% Life per cast"
+  },
+  {
+   "from": "vulnerability",
+   "to": "life-cost",
+   "kind": "enables",
+   "label": "costs 7% too"
+  },
+  {
+   "from": "blood-barbs",
+   "to": "exsanguinate",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "rathpith",
+   "to": "exsanguinate",
+   "kind": "scales",
+   "label": "+350% Spell Damage"
+  },
+  {
+   "from": "exsanguinate",
+   "to": "bleed",
+   "kind": "triggers",
+   "label": "on hit"
+  },
+  {
+   "from": "vulnerability",
+   "to": "bleed",
+   "kind": "enables",
+   "label": "Aggravate, if kept"
+  },
+  {
+   "from": "exsanguinate",
+   "to": "leech",
+   "kind": "triggers",
+   "label": "spell damage"
+  },
+  {
+   "from": "vitality-siphon",
+   "to": "leech",
+   "kind": "enables",
+   "label": "20% leeched"
+  },
+  {
+   "from": "life-cost",
+   "to": "leech",
+   "kind": "enables",
+   "label": "room to leech"
+  },
+  {
+   "from": "grasping-wounds",
+   "to": "leech",
+   "kind": "enables",
+   "label": "delayed loss"
+  },
+  {
+   "from": "vitality-siphon",
+   "to": "sanguine-tides",
+   "kind": "requires",
+   "label": "prerequisite"
+  },
+  {
+   "from": "sanguine-tides",
+   "to": "blood-reservoir",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "leech",
+   "to": "bank",
+   "kind": "converts",
+   "label": "300% banked"
+  },
+  {
+   "from": "bank",
+   "to": "blood-reservoir",
+   "kind": "enables",
+   "label": "fuels the pop"
+  },
+  {
+   "from": "blood-reservoir",
+   "to": "reservoir-cloud",
+   "kind": "triggers",
+   "label": "expel"
+  },
+  {
+   "from": "life-flask",
+   "to": "life-cost",
+   "kind": "sustains",
+   "label": "covers deficit"
+  },
+  {
+   "from": "missing-mitigation",
+   "to": "max-life",
+   "kind": "sustains",
+   "label": "would guard pool"
+  }
+ ],
+ "groups": [
+  {
+   "id": "life-tax",
+   "label": "The Life tax",
+   "note": "",
+   "nodes": [
+    "max-life",
+    "rathpith",
+    "life-cost",
+    "vulnerability"
+   ]
+  },
+  {
+   "id": "leech-pump",
+   "label": "Leech pump",
+   "note": "",
+   "nodes": [
+    "blood-barbs",
+    "exsanguinate",
+    "bleed",
+    "vitality-siphon",
+    "leech"
+   ]
+  },
+  {
+   "id": "the-bank",
+   "label": "The bank",
+   "note": "",
+   "nodes": [
+    "sanguine-tides",
+    "bank",
+    "blood-reservoir",
+    "reservoir-cloud"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defences",
+   "note": "",
+   "nodes": [
+    "grasping-wounds",
+    "life-flask",
+    "missing-mitigation"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Boss damage rests on unknowns",
+   "detail": "The Pinnacle Bosser says the 7.4k–10.6k floor does not kill a pinnacle boss, and the 13k–19k upside needs Physical or Area increases to scale the Reservoir, which nobody has tested. The Hardcore Survivalist, The Diablo Convert and The Returning Casual add that the cooldown and whether it stores while it burns are also unknown, so the floor could be about 5.5k.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The Hardcore Survivalist",
+    "The Diablo Convert",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "reservoir-cloud",
+    "bank",
+    "blood-reservoir"
+   ]
+  },
+  {
+   "title": "Deficit is −165, not −130",
+   "detail": "The Pinnacle Bosser, The League-Start Guide Writer and The Hardcore Survivalist all redo the sum: 350 × 1.5 casts a second is 525 Life spent against about 360 leeched, which empties 5,000 Life in about 30 s. Regeneration covers less than half of that, so the flask becomes the engine, not a safety net.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The League-Start Guide Writer",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "life-cost",
+    "life-flask"
+   ]
+  },
+  {
+   "title": "Controlled Destruction kills crit",
+   "detail": "The League-Start Guide Writer's fact-check and The Juiced Farmer both say Controlled Destruction means no Critical Hits, so the ×1.16 crit multiplier and Rathpith's crit chance are wasted, though the support adds ×1.25 more Hit damage. The Juiced Farmer also says Brutality I is ×1.25 (line 1157), not about ×1.2.",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The League-Start Guide Writer",
+    "The Juiced Farmer",
+    "The Pinnacle Bosser"
+   ],
+   "nodes": [
+    "exsanguinate",
+    "rathpith"
+   ]
+  },
+  {
+   "title": "Life is the only layer",
+   "detail": "The Hardcore Survivalist says the build spends its only pool on purpose and has no Armour, Evasion or block, while it stands 3 m from the boss for 8 s. The Juiced Farmer and The League-Start Guide Writer add that it has no answer to Freeze or Shock.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Hardcore Survivalist",
+    "The Juiced Farmer",
+    "The League-Start Guide Writer",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "missing-mitigation",
+    "max-life",
+    "reservoir-cloud"
+   ]
+  },
+  {
+   "title": "Grasping Wounds timing contradicts",
+   "detail": "Five critics spotted it: Grasping Wounds is fourth in the order, and early maps relies on it to fill the bank from boss hits, yet the endgame says 'then add Grasping Wounds'. The League-Start Guide Writer and The Diablo Convert also note that the fallback without Rathpith is given as 600–900 DPS in one place and 2–3k in another, and the Hardcore Survivalist says the early bank cap is smaller below gem 20.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Diablo Convert",
+    "The Juiced Farmer",
+    "Fresh Exile",
+    "The League-Start Guide Writer",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "grasping-wounds",
+    "bank"
+   ]
+  },
+  {
+   "title": "Bleed is Corrupted Blood",
+   "detail": "The Pinnacle Bosser and The Hardcore Survivalist point out that line 726 says Exsanguinate inflicts Corrupted Blood, not Bleeding. Both the 320 Bleed DPS and Vulnerability's job of setting up Aggravation should stay out of the sums until a test shows them.",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "bleed",
+    "vulnerability"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Tax and bank, one loop",
+   "detail": "Every critic called this the most original idea of the round. Rathpith's 7% Life cost guarantees missing Life, Vitality Siphon leeches it back, and Blood Reservoir banks 300% of that leech. The Juiced Farmer, The Hardcore Survivalist and The League-Start Guide Writer all checked lines 469, 472 and 727.",
+   "value": "high",
+   "by": [
+    "The Pinnacle Bosser",
+    "The Juiced Farmer",
+    "The League-Start Guide Writer",
+    "The Hardcore Survivalist",
+    "Fresh Exile"
+   ],
+   "nodes": [
+    "rathpith",
+    "leech",
+    "bank"
+   ]
+  },
+  {
+   "title": "Bank modelled as a rate",
+   "detail": "The Pinnacle Bosser, The League-Start Guide Writer and The Juiced Farmer liked that the Reservoir is modelled as fill rate × fill time plus burn time, with both cycle readings kept as a range instead of the flattering one. The single-boss Life deficit is shown openly, not hidden.",
+   "value": "medium",
+   "by": [
+    "The Pinnacle Bosser",
+    "The League-Start Guide Writer",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "bank",
+    "reservoir-cloud",
+    "life-cost"
+   ]
+  },
+  {
+   "title": "Three buttons, one held",
+   "detail": "Fresh Exile, The Diablo Convert and The Returning Casual found it easy to play: hold Exsanguinate, tap Vulnerability, pop the Reservoir. The Juiced Farmer adds that Exsanguinate can be cast while moving, so on maps you arrive at the next pack with a full bank.",
+   "value": "medium",
+   "by": [
+    "Fresh Exile",
+    "The Diablo Convert",
+    "The Returning Casual",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "exsanguinate",
+    "blood-reservoir",
+    "vulnerability"
+   ]
+  }
+ ]
+}

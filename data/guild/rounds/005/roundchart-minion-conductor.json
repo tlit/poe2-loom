@@ -1,0 +1,580 @@
+{
+ "nodes": [
+  {
+   "id": "hollow-mask",
+   "label": "The Hollow Mask",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Grants Wildwood's Gifts; Remnants you create also affect Allies in your Presence",
+   "detail": [
+    "80–100% Reservation Efficiency of Remnant Skills",
+    "+60–80 Life, 15% additional Physical Damage Reduction",
+    "−10% elemental resistances to make up elsewhere",
+    "No 1.0 change found in the patch notes"
+   ]
+  },
+  {
+   "id": "wildwoods-gifts",
+   "label": "Wildwood's Gifts",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Granted skill: spawns an Ancient Bloom within 8.5 m every 1.21 s at gem 20",
+   "detail": [
+    "Granted by The Hollow Mask",
+    "Spirit cost unknown, reduced by the mask's efficiency"
+   ]
+  },
+  {
+   "id": "ancient-blooms",
+   "label": "Ancient Blooms",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Picked up: 5 charm, Life and Mana flask charges each; about 0.4/s on a boss",
+   "detail": [
+    "Revealed within 5 m; walking to them costs about 4 of every 20 s of Flurry",
+    "Whether they count as 'Remnants you create' (shared with the Keeper) is a day-one test"
+   ]
+  },
+  {
+   "id": "shared-teachings",
+   "label": "Shared Teachings",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Two-way Flame Training between you and the Keeper; grants Dreamer's Path",
+   "detail": [
+    "Ascendancy point 2, after Order of the Keepers",
+    "Released 1.0 patch notes, line 758"
+   ]
+  },
+  {
+   "id": "keeper",
+   "label": "Keeper of the Flame",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Companion with Falling Thunder, Whirling Assault, Ice Strike: ×1.73 more",
+   "detail": [
+    "Granted by Order of the Keepers (ascendancy point 1)",
+    "20% more damage per different socketed skill; socketed attacks cost no Mana (leaked page)",
+    "Claimed about 9k DPS while alive, 17 of 20 s: about 7.6k averaged",
+    "Falling Thunder counted at zero Power Charges",
+    "Spirit cost and revive delay unpublished"
+   ]
+  },
+  {
+   "id": "keeper-sheet",
+   "label": "Keeper damage sheet",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: no supports, weapon, attack speed or per-hit figure for the Keeper",
+   "detail": [
+    "Three Keeper attacks and Tempest Flurry are all socketed bare",
+    "Whether the Keeper uses your quarterstaff is unknown",
+    "About 95% of the damage has no supports and no sheet"
+   ]
+  },
+  {
+   "id": "tempest-flurry",
+   "label": "Tempest Flurry",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Your held attack: trains the Keeper, carries Fire and Chaos into ignites",
+   "detail": [
+    "1.0: third and fourth strikes deal 15% more (line 998)",
+    "Claimed about 3.2k averaged on the boss timeline",
+    "Ignite primer at every stage is its added Fire"
+   ]
+  },
+  {
+   "id": "flame-training",
+   "label": "Flame Training",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Stacks: extra Chaos with Attacks; per-stack value and maximum unpublished",
+   "detail": [
+    "Your melee hits stack it on the Keeper; the Keeper's hits stack it on you",
+    "Stops both ways while the Keeper is dead or reviving"
+   ]
+  },
+  {
+   "id": "unravelling",
+   "label": "Unravelling",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Option: your Chaos also contributes to Flammability and Ignite Magnitudes",
+   "detail": [
+    "Point 4; Waking Dream (point 3) is required first",
+    "Released 1.0 patch notes, lines 759–761",
+    "Value depends on the unpublished Flame Training size"
+   ]
+  },
+  {
+   "id": "ignite",
+   "label": "Ignite",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Your ignites: about 2/s asserted on a boss, never built from a hit",
+   "detail": [
+    "Only YOUR ignites fire Fireflower; the Keeper's do not",
+    "Consumed by Elemental Discharge, re-applied by Flurry within about 0.5 s"
+   ]
+  },
+  {
+   "id": "fireflower",
+   "label": "Fireflower",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "You take 100 Fire Damage when you Ignite an enemy: starts the charm chain",
+   "detail": [
+    "About 25 Fire after resistance per ignite",
+    "+10–15 Spirit, +1–4 to Fire skills, 30–40% Mana Regeneration",
+    "Must count as a Hit for the Ruby Charm: unconfirmed"
+   ]
+  },
+  {
+   "id": "ruby-charm",
+   "label": "Ruby Charm",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Used on a Fire Hit: 20 of 40 charges, +25% Fire Resistance for 4 s",
+   "detail": [
+    "Two Rubies, in Bijouborne's extra Charm Slots",
+    "Bank lasts about 16 s, then each fires about every 8 s on Bloom income"
+   ]
+  },
+  {
+   "id": "cast-on-charm-use",
+   "label": "Cast on Charm Use",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Granted by Bijouborne: 2 Energy per charm charge, casts Flammability at 70",
+   "detail": [
+    "Bijouborne: +2 Charm Slots, 20–30% increased Charm Charges gained",
+    "Spirit cost unknown; first to drop if Spirit is short"
+   ]
+  },
+  {
+   "id": "flammability",
+   "label": "Flammability",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Self-cast curse: −23 to −29% Fire Resistance on the target",
+   "detail": [
+    "Kept at a lower gem level to halve the 178 Mana cost at gem 20",
+    "Assumed to pay its Mana cost when triggered"
+   ]
+  },
+  {
+   "id": "explosive-transmutation",
+   "label": "Explosive Transmutation",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Bloom pickup explodes for Fire (30 Ward); Discharge consumes the Ignite",
+   "detail": [
+    "30 Spirit, 0.5 s cooldown, 116–174 Fire at gem 20",
+    "Elemental Discharge scales with gem level in 1.0 (line 1193)",
+    "About 0.2k of boss DPS together"
+   ],
+   "supports": [
+    "Elemental Discharge"
+   ]
+  },
+  {
+   "id": "dreamers-path",
+   "label": "Dreamer's Path",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Instant 1 s swap onto the Keeper; old body explodes for 531–797 Chaos",
+   "detail": [
+    "Granted by Shared Teachings",
+    "Sacrifices the Keeper until it revives (delay unknown)",
+    "Default: dodge only on bosses; spam in maps"
+   ]
+  },
+  {
+   "id": "empires-grasp",
+   "label": "Empire's Grasp",
+   "type": "gear",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Knockback reversed, but nothing in the build knocks back: a stat stick",
+   "detail": [
+    "1.0 removes 10–20% Global Physical Damage on new copies (lines 394–396)",
+    "About 1,100–1,400 Armour on the gloves"
+   ]
+  },
+  {
+   "id": "boss-dps",
+   "label": "Boss damage",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "About 11k on a 20 s timeline; about 70% Keeper, 25% Flurry",
+   "detail": [
+    "Keeper about 7.6k, Flurry and ignite about 3.2k, explosions plus Discharge about 0.2k, Dreamer's Path about 0.08k",
+    "Claimed floor about 4k, but 30% of 11k is about 3.3k"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "hollow-mask",
+   "to": "wildwoods-gifts",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "wildwoods-gifts",
+   "to": "ancient-blooms",
+   "kind": "enables",
+   "label": "Bloom every 1.21 s"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "ruby-charm",
+   "kind": "sustains",
+   "label": "5 charges each"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "explosive-transmutation",
+   "kind": "triggers",
+   "label": "pickup explodes"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "keeper",
+   "kind": "sustains",
+   "label": "shares Remnants (test)"
+  },
+  {
+   "from": "shared-teachings",
+   "to": "flame-training",
+   "kind": "enables",
+   "label": "two-way stacks"
+  },
+  {
+   "from": "shared-teachings",
+   "to": "dreamers-path",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "keeper-sheet",
+   "to": "keeper",
+   "kind": "requires",
+   "label": "supports, weapon, numbers"
+  },
+  {
+   "from": "tempest-flurry",
+   "to": "keeper",
+   "kind": "scales",
+   "label": "hits train Keeper"
+  },
+  {
+   "from": "keeper",
+   "to": "flame-training",
+   "kind": "triggers",
+   "label": "hits train you"
+  },
+  {
+   "from": "flame-training",
+   "to": "tempest-flurry",
+   "kind": "scales",
+   "label": "extra Chaos"
+  },
+  {
+   "from": "unravelling",
+   "to": "ignite",
+   "kind": "converts",
+   "label": "Chaos counts"
+  },
+  {
+   "from": "tempest-flurry",
+   "to": "ignite",
+   "kind": "triggers",
+   "label": "Fire hits ignite"
+  },
+  {
+   "from": "ignite",
+   "to": "fireflower",
+   "kind": "triggers",
+   "label": "100 Fire to you"
+  },
+  {
+   "from": "fireflower",
+   "to": "ruby-charm",
+   "kind": "triggers",
+   "label": "Fire Hit uses"
+  },
+  {
+   "from": "ruby-charm",
+   "to": "cast-on-charm-use",
+   "kind": "triggers",
+   "label": "2 Energy per charge"
+  },
+  {
+   "from": "cast-on-charm-use",
+   "to": "flammability",
+   "kind": "triggers",
+   "label": "casts at 70"
+  },
+  {
+   "from": "flammability",
+   "to": "ignite",
+   "kind": "scales",
+   "label": "−Fire Resistance"
+  },
+  {
+   "from": "ignite",
+   "to": "explosive-transmutation",
+   "kind": "enables",
+   "label": "Discharge consumes"
+  },
+  {
+   "from": "empires-grasp",
+   "to": "keeper",
+   "kind": "enables",
+   "label": "pull needs knockback"
+  },
+  {
+   "from": "dreamers-path",
+   "to": "keeper",
+   "kind": "conflicts",
+   "label": "sacrifices Keeper"
+  },
+  {
+   "from": "keeper",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "about 70%"
+  },
+  {
+   "from": "tempest-flurry",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "about 25%"
+  },
+  {
+   "from": "ignite",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "ignite damage"
+  },
+  {
+   "from": "explosive-transmutation",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "about 0.2k"
+  }
+ ],
+ "groups": [
+  {
+   "id": "bloom-income",
+   "label": "Bloom income",
+   "note": "",
+   "nodes": [
+    "hollow-mask",
+    "wildwoods-gifts",
+    "ancient-blooms",
+    "explosive-transmutation"
+   ]
+  },
+  {
+   "id": "the-army",
+   "label": "Keeper and Flurry",
+   "note": "",
+   "nodes": [
+    "shared-teachings",
+    "keeper",
+    "keeper-sheet",
+    "tempest-flurry",
+    "flame-training",
+    "dreamers-path"
+   ]
+  },
+  {
+   "id": "self-ignite-loop",
+   "label": "Self-ignite loop",
+   "note": "",
+   "nodes": [
+    "unravelling",
+    "ignite",
+    "fireflower",
+    "ruby-charm",
+    "cast-on-charm-use",
+    "flammability"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Four attacks, no supports",
+   "detail": "Falling Thunder, Whirling Assault, Ice Strike and Tempest Flurry are all socketed bare, which breaks lesson 9 in the very case that wrote it. Every critic raised it: The Ailment Scholar, The Attack Savant, The Crit Engineer, The Defence Auditor, The Pinnacle Racer, The Resource Alchemist and The Trigger Architect.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Defence Auditor",
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "keeper-sheet",
+    "tempest-flurry"
+   ]
+  },
+  {
+   "title": "Keeper 9k is unpriced",
+   "detail": "The Keeper carries about 70% of the 11k, yet it has no weapon base, attack speed, Spirit cost or revive delay, and nobody knows if it uses your staff. The Crit Engineer, The Pinnacle Racer, The Resource Alchemist, The Trigger Architect, The Defence Auditor and The Ailment Scholar all called the headline a guess.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Crit Engineer",
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Trigger Architect",
+    "The Defence Auditor",
+    "The Ailment Scholar"
+   ],
+   "nodes": [
+    "keeper-sheet",
+    "keeper",
+    "boss-dps"
+   ]
+  },
+  {
+   "title": "Ignite never built",
+   "detail": "Flame Training's per-stack Chaos is unpublished, so Unravelling may be a near-dead point, and the 'about 2 ignites/s' that runs Fireflower is only asserted. The Ailment Scholar, The Crit Engineer, The Pinnacle Racer and The Resource Alchemist want a real hit and ignite chance.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Crit Engineer",
+    "The Pinnacle Racer",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "flame-training",
+    "unravelling",
+    "ignite"
+   ]
+  },
+  {
+   "title": "Nothing knocks back",
+   "detail": "Empire's Grasp reverses knockback, but no skill or support in the build knocks back, so it pulls nothing into Whirling Assault (lesson 19). The Attack Savant marked the claim wrong, and The Ailment Scholar, The Crit Engineer, The Resource Alchemist and The Trigger Architect agreed.",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The Attack Savant",
+    "The Ailment Scholar",
+    "The Crit Engineer",
+    "The Resource Alchemist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "empires-grasp"
+   ]
+  },
+  {
+   "title": "Second Ruby doesn't double",
+   "detail": "The same Fireflower hit uses both Rubies at once, so 80 Energy lands against Flammability's 70 cap and the extra 10 is lost. The Ailment Scholar marked 'doubles the Energy and uptime' wrong.",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The Ailment Scholar"
+   ],
+   "nodes": [
+    "ruby-charm",
+    "cast-on-charm-use"
+   ]
+  },
+  {
+   "title": "Keeper down stalls loop",
+   "detail": "While the Keeper revives, Flame Training stops both ways and the Chaos→Ignite→Ruby chain slows, which the timeline never prices. The Resource Alchemist also notes the 4k floor contradicts the 70% Keeper share, which leaves about 3.3k.",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "The Trigger Architect",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "dreamers-path",
+    "flame-training",
+    "boss-dps"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Two-way Flame Training",
+   "detail": "Every critic called Order of the Keepers plus Shared Teachings the freshest 1.0 angle of the round. The Trigger Architect named it the only cross-entity loop: the Keeper's hits arm your Chaos, Unravelling turns it into Ignite, and your hits train the Keeper back. The Ailment Scholar, The Attack Savant and The Crit Engineer praised taking Shared Teachings before Unravelling.",
+   "value": "high",
+   "by": [
+    "The Trigger Architect",
+    "The Ailment Scholar",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Resource Alchemist",
+    "The Pinnacle Racer",
+    "The Defence Auditor"
+   ],
+   "nodes": [
+    "shared-teachings",
+    "flame-training",
+    "unravelling"
+   ]
+  },
+  {
+   "title": "Dreamer's Path as dodge",
+   "detail": "All seven critics liked the default of dodge-only on bosses and spam in maps, with the reason to swap given. The Defence Auditor called it a genuine defensive button, and The Trigger Architect liked the grey-portrait tell.",
+   "value": "medium",
+   "by": [
+    "The Defence Auditor",
+    "The Trigger Architect",
+    "The Pinnacle Racer",
+    "The Attack Savant",
+    "The Ailment Scholar",
+    "The Crit Engineer",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "dreamers-path"
+   ]
+  },
+  {
+   "title": "×1.73 read, uptime counted",
+   "detail": "The Attack Savant, The Crit Engineer and The Trigger Architect noted that the ×1.2 per different skill was read from the page and applied properly. The Pinnacle Racer, The Defence Auditor and The Resource Alchemist liked that the Keeper is counted only for the 17 of 20 s it is alive.",
+   "value": "medium",
+   "by": [
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Trigger Architect",
+    "The Pinnacle Racer",
+    "The Defence Auditor",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "keeper"
+   ]
+  }
+ ]
+}

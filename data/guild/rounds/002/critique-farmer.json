@@ -1,0 +1,337 @@
+{
+ "round": 2,
+ "persona": "farmer",
+ "personaName": "The Juiced Farmer",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "002-alchemist",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "This is the only build this round that has a farming angle. It runs the '+% monster Elemental Resistances' map mods that everyone else rerolls, so you get the juice without the reroll cost. That is a real strategy for currency per hour.",
+    "The maths is honest this time. The 7x is shown as a peak, the pinnacle figure is about 1.2x averaged and resistance-modded Rares about 1.67x. You get the real numbers, not a sales pitch.",
+    "The Stage 2 fallback (an Idle Hands cold caster with penetration) is a complete build on its own. If The Pandemonius never drops, you are still mapping.",
+    "Moving Snap to weapon set 2 so Puppets cannot spend Freeze is a smart fix."
+   ],
+   "criticisms": [
+    "There is no movement skill at all. Dodge roll plus base speed is slow in juiced maps, and Frostbolt is a slow projectile. Expect fewer maps per hour than the screen-wide clearers.",
+    "L2 was only half applied to Eye of Winter. Line 901 also cuts its damage hard: 22–32 Cold at gem level 20, down from 40–59, and 20 shards per second, down from 30. With 400% more on the first hit, a Puppet's Eye of Winter is a small number. It is a Skill Speed stack, not a source of clear.",
+    "Puppets cast 'one of your Spells' at random, so the clear is uneven. You cannot rely on four stacks being up when a pack shows up.",
+    "Map clear is two presses per pack: Frostbolt, then Ice Nova on top of it. That is fine, but it is not a held button.",
+    "Two atlas setups (resistance mods for Rares, quantity for clear) split the farm. Pick one strategy and say what it pays."
+   ],
+   "suggestions": [
+    "Add a movement skill and put movement speed on boots as a top-two affix. Flame Dash or a blink-type skill on set 1 would do, but check that Puppets cannot cast it (it has a cooldown, so they should not).",
+    "Treat Eye of Winter as a Skill Speed stack only, and get the clear from Frostbolt's 1.0 ring of projectiles plus Ice Nova area. Area of Effect on the tree beats damage for maps.",
+    "Write a single farming plan: 'roll Elemental Resistance mods on purpose, run Rare-heavy juice (Breach or Ritual style), and the inverted Rares die fastest'. That turns the gimmick into currency."
+   ],
+   "factcheck": [
+    {
+     "claim": "The Pandemonius grants Heart of Ice, inverts Monster Elemental Resistances against Frozen enemies, Blinds Chilled enemies on Hit, gives 50–100% Cold Resistance, and existing items are not affected",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt lines 287–290 match word for word."
+    },
+    {
+     "claim": "Snap has a 0.75 s cast time, consumes Freeze multiple times on Rare and Unique enemies, and loses its 50% more against Uniques",
+     "verdict": "ok",
+     "note": "Line 910 has all three, plus a move to a Tier 3 gem. Line 896 removes its cooldown."
+    },
+    {
+     "claim": "Eye of Winter's first-Hit bonus drops to 400% (line 901)",
+     "verdict": "ok",
+     "note": "Correct, but the same line cuts base damage to 22–32 at level 20 (from 40–59) and shards to 20 per second. The build leaves those cuts out."
+    }
+   ],
+   "comment": "Farming the map mods everyone else rerolls is the most profitable idea in the round. But with no movement skill and Puppets picking spells at random, I'd clear maybe two-thirds as many maps per hour as a slammer. Give it legs and it's a real farmer."
+  },
+  {
+   "build": "002-bosser",
+   "scores": {
+    "fun": 3,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "The stage maths is fixed: 1 + 0.4 × 4 = 2.6, Crushing Impacts is averaged to ×1.1, and it gives a dummy test for whether the extra Aftershocks keep the stage bonus. That is how a boss number should be built.",
+    "The rare Two Hand Mace comes first and the Hymn is an upgrade. It also notices that the Plated and Crown Mace implicits are on one-handers. Good.",
+    "Steadfast II plus Stone Runes plus a Thawing Charm finally gives the channel a real answer to Freeze."
+   ],
+   "criticisms": [
+    "Supercharged Slam charges while moving now, but it is still a channel, and that is my least favourite way to kill a map boss. Juiced map bosses die to burst while you run past them.",
+    "The mapping half is thin. Rolling Slam is held, but nothing says how it clears a juiced pack: no area numbers, no Aftershock chance on the clear, no farming strategy.",
+    "Steadfast II is only 'memory' rank: it is not in the 1.0 notes. The channel's freeze guard rests on a gem whose 1.0 state is unchecked.",
+    "Mana: 25–53 per second while channelling, paid back by Mind Rune leech only on release. In a long fight the Mana Flask is not a backup, it is the plan."
+   ],
+   "suggestions": [
+    "Put the tree's Surpassing Aftershock chance into Rolling Slam's clear too. Each guaranteed Aftershock on a held map button is free area. Say how many packs per screen that buys.",
+    "Give it a farming target that suits single-target strength: boss-heavy atlas strategies (map bosses with extra modifiers, pinnacle fragments). There the slow clear matters less.",
+    "Count the Mana Flask as a required piece until Mind Rune leech is proven on the dummy."
+   ],
+   "factcheck": [
+    {
+     "claim": "All sources of Slam Aftershock chance are Surpassing, and more of the stat is available",
+     "verdict": "ok",
+     "note": "Line 808, word for word."
+    },
+    {
+     "claim": "Supercharged Slam's quality stun buildup falls to 100% more, and it can be charged while moving",
+     "verdict": "ok",
+     "note": "Lines 679 and 931."
+    },
+    {
+     "claim": "Steadfast II gives 100% more Ailment Threshold and 50% more Stun Threshold while channelling",
+     "verdict": "unverified",
+     "note": "These are pre-1.0 poe2db numbers. Steadfast does not appear in the 1.0 notes, so its 1.0 state is unconfirmed."
+    }
+   ],
+   "comment": "Good boss maths, I'll give it that. But I'm holding a channel button while my map timer runs. Sell me the boss-rush farm and it becomes a niche I'd actually pay for."
+  },
+  {
+   "build": "002-diablo",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 5,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "Four buttons, no channel, with a held map button and a short boss rotation. On a controller this is the cleanest layout in the round.",
+    "Rolling Slam primes from level 1 and Boneshatter is correctly called the 'pop' button, not a clearer. L6 is done properly.",
+    "It is a cheap starter: all rares, and a level-4 Hymn as an Act 1 bonus."
+   ],
+   "criticisms": [
+    "Brutality is described with the old wording. In 1.0, Brutality II is 'Gain 30% of Damage as Extra Physical' with '50% less Elemental' (line 1158), not '30% more Physical, no Elemental'. The risk that 'Brutality II cuts it to zero' is wrong: it halves, it does not zero. The same goes for Brutality I.",
+    "Map clear relies on Rolling Slam alone, with no area scaling at all: no Magnified Area, and the supports are all aimed at stun. In juiced maps the Shockwave only goes off on Primed rares, so trash clear is Rolling Slam's base area.",
+    "It depends on Stun I being a 1.0 support. That is never checked against the notes.",
+    "Glory on bosses: 20% chance to keep it and a Monster Power that nobody has checked. One Hammer per window may be one per fight on pinnacles."
+   ],
+   "suggestions": [
+    "Swap Enduring Impact I on Rolling Slam for an area support such as Magnified Area I. Charges come from Boneshatter anyway, and area is what makes maps faster.",
+    "Rewrite the Brutality lines to the 1.0 wording. That also makes Infernal Cry's fire usable again if you ever add a warcry for the Empowered Slam implicit.",
+    "Add Surpassing Aftershock chance on the tree as the clear stat. Each extra Aftershock on Rolling Slam is free area and free stun."
+   ],
+   "factcheck": [
+    {
+     "claim": "Brutality II: 30% more Physical, no Elemental",
+     "verdict": "wrong",
+     "note": "Line 1158: 'Gain 30% of Damage as Extra Physical Damage, and Deal 50% less Elemental Damage'. The 'no Elemental' wording is pre-1.0."
+    },
+    {
+     "claim": "Hammer of the Gods: 20% chance to not consume Glory, and its Hammerfall duration is now unscalable",
+     "verdict": "ok",
+     "note": "Lines 651 and 922."
+    },
+    {
+     "claim": "Hammer of the Gods is Physical because it scales off the weapon",
+     "verdict": "unverified",
+     "note": "The poe2db page says 'dealing immense damage based on your weapon' at 1196–1529% of base. That suggests weapon damage type, so a Physical mace would make it Physical, but the page does not confirm it."
+    }
+   ],
+   "comment": "Four buttons and no channel: I'd play this on the couch. Fix the Brutality wording and give Rolling Slam some area, because right now it clears a juiced map like a campaign zone."
+  },
+  {
+   "build": "002-fresh",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "It found that the Fire-Infused Comet deals Fire, and replaced Cold Penetration with Elemental Penetration. That is a proper fact-check, and the poe2db page confirms it.",
+    "It reads the bad lines now: Controlled Destruction's 'cannot deal Critical Hits' would kill Tempest Caller's storms, so it is left off.",
+    "Holding Frostbolt in maps with free crit storms is a sensible two-button map plan."
+   ],
+   "criticisms": [
+    "Defences are still mostly hopes. The 3,000 ES is a guess, and Force of Will drains the same mana pool Comet spends. Heavy Snows' slow and Comet's Freeze are offence, not layers. That leaves one and a half real layers.",
+    "There is no movement skill. Frostbolt can be cast while moving, but it is slow, and Comet in maps means standing still for about a second per rock.",
+    "Boss: 1.9 s for two rocks depends on a guessed Arcane Surge value and unknown Elemental Penetration numbers, and no damage-per-second figure is given.",
+    "Living Bomb is a Fire Infusion source on bosses only, so the boss combo is four presses before any damage. That is a lot of setup for maps with a timer."
+   ],
+   "suggestions": [
+    "Look at Indomitable Will. Line 801 says it adds part of maximum Mana or Energy Shield to Stun or Ailment Threshold, which turns a mana-stacking Sorceress's pool into channel safety. Treat it as a real option, not a 'maybe for me'.",
+    "Add a blink or dash, and put movement speed on boots first.",
+    "Give a boss damage estimate: hits per second times the averaged Comet hit, with Exposure uptime."
+   ],
+   "factcheck": [
+    {
+     "claim": "Comet has 2.4 s base cast time and no longer has +1 s to Total Cast Time",
+     "verdict": "ok",
+     "note": "Line 899."
+    },
+    {
+     "claim": "The Fire-Infused Comet deals Fire damage",
+     "verdict": "ok",
+     "note": "The poe2db Comet page (pre-1.0) shows 'Fire-Infused: Deals (212–787) to (318–1181) Fire Damage'. Line 1648 says Comet is not a Fire spell, though, so 'Fire spell' bonuses will not apply."
+    },
+    {
+     "claim": "Cold Penetration has been converted into Elemental Penetration",
+     "verdict": "ok",
+     "note": "Line 1168, with line 1068 adding the new support. Its numbers are not in the notes."
+    }
+   ],
+   "comment": "The rock is good on a boss, honestly. But two seconds of setup and no dash means I'm doing maybe half as many maps per hour as a slammer. Keep Frostbolt as the clear, add some legs, and stop counting slows as armour."
+  },
+  {
+   "build": "002-guide-writer",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 4,
+    "clarity": 5,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 8,
+   "plaudits": [
+    "Earthquake's 'slam and keep walking' is a natural farming loop: the cracks erupt behind you, so you never stop. Patch stacking in 1.0 also fixes the boss half.",
+    "It is the most complete rare baseline in the round, with a clear upgrade order (weapon, boots, resistances, life, area). Movement-speed boots are marked as required, which is exactly right.",
+    "Brutality I's downside is checked against an all-Physical skill (L4), and the boss chain is averaged at about 1.65x with assumptions marked as a floor.",
+    "Three real layers with numbers, a Thawing Charm and a chaos target. It passes L5 cleanly."
+   ],
+   "criticisms": [
+    "Leap Slam's 0.65 s minimum (line 924) makes it a clunky movement skill for juiced maps. Boots carry everything.",
+    "Magnified Area I is right for clear, but the 1.0 Jagged Ground has lost its 100% increased magnitude (line 919). The slow is weaker than the pre-1.0 page suggests.",
+    "Earthquake's eruption delay is the clear's weakness in fast maps: you are already gone when the trash dies, so loot ends up behind you. Fine with a pet, awkward without."
+   ],
+   "suggestions": [
+    "Add Surpassing Aftershock chance to the mapping keywords too, not just bosses: each extra Aftershock is more instant impact damage while the eruption is pending.",
+    "Name a farming strategy. Earthquake's delayed area suits dense Breach or Delirium-type juice, where packs keep coming into the cracks.",
+    "Test Infernal Cry in maps as a corpse-explosion chain for clear, not just as an optional fifth button."
+   ],
+   "factcheck": [
+    {
+     "claim": "Earthquake: patches can stack, eruption is a detonation time, attack speed 100% of base plus 0.2 s added time, and it loses 100% increased Jagged Ground magnitude",
+     "verdict": "ok",
+     "note": "Line 919 has all four, so the whole line was read."
+    },
+    {
+     "claim": "Earthbreaker gives a 35% Surpassing Aftershock chance",
+     "verdict": "ok",
+     "note": "Line 604."
+    },
+    {
+     "claim": "Brutality I: Gain 25% of Damage as Extra Physical, 50% less Elemental",
+     "verdict": "ok",
+     "note": "Line 1157."
+    }
+   ],
+   "comment": "Slam, walk and let the floor do the work: that's a farmer's build. Give it fast boots and a dense juice strategy and it's the best maps-per-hour starter here."
+  },
+  {
+   "build": "002-returner",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "Dropping Brutality II is right: Brutality halved the Cold Roar (L4 learned). The Spirit table is a welcome addition.",
+    "Commandment on the Frost Mage is clever. Its downside costs nothing, and it doubles how fast Ice Armour comes back.",
+    "It openly says the Roar has no primer from level 1 to about 60."
+   ],
+   "criticisms": [
+    "The whole signature depends on two lines nobody has tested together: Ice Armour 'treated as Frozen' (line 1662) and the Roar consuming Freeze on allies. If it fails on day one, the build is a plain skeleton army.",
+    "It misses a buff in line 750: Frost Mages now grant '10% of Damage Gained as Extra Cold Damage'. That is free cold damage for the Roar, and the build does not mention it.",
+    "Minion clear in juiced maps is slow. A 3 s Roar cooldown means about one pack per Roar, and nothing is said about whether the army keeps up with fast mapping.",
+    "Personal defence is thin: about 4,000 Life, about 1,500 Armour, and the minion wall as layer one. In juiced maps the wall dies first."
+   ],
+   "suggestions": [
+    "Add line 750 to the engine: the Frost Mage's extra Cold damage is another reason to keep it even if the Ice Armour combo fails.",
+    "Put Minion Movement Speed at the top of the keywords, before Minion Damage. In maps the army has to be on the pack when you get there.",
+    "Add a personal layer that does not depend on the army, for example Armour plus Life regeneration on the tree, or a hybrid ES pool with real numbers."
+   ],
+   "factcheck": [
+    {
+     "claim": "Skeletal Brute: 20% more damage, Shattering Roar 326–489 Cold at level 20, 3 s cooldown",
+     "verdict": "ok",
+     "note": "Line 950."
+    },
+    {
+     "claim": "Ice Armour: 6 s cooldown, 4 s duration; it now makes targets treated as Frozen",
+     "verdict": "ok",
+     "note": "Lines 951 and 1662."
+    },
+    {
+     "claim": "Brutes build Immobilisation, not Stun, in 1.0",
+     "verdict": "ok",
+     "note": "Line 751: 25% increased Immobilisation buildup (previously 60% increased Stun buildup). Line 750 also gives Frost Mages 10% of Damage as Extra Cold, which the build missed."
+    }
+   ],
+   "comment": "Frozen skeletons going pop is a great image, but it's one Roar every three seconds trailing behind me in a juiced map. Fun to play, but it won't get through many maps an hour."
+  },
+  {
+   "build": "002-survivalist",
+   "scores": {
+    "fun": 2,
+    "power": 2,
+    "survivability": 5,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "Block, Armour and Wooden Wall all stay up without charges. Each has a number, and expected damage from blockable hits is worked out at 49%. It has the strongest defence write-up in the round.",
+    "Every big upgrade (The Biting Gale, Molten Tenet) comes with 'existing items not affected' handled correctly. The rare baseline is built first.",
+    "It gives a boss damage figure (4–6k DPS) and calls it the build's weak point. That is honest."
+   ],
+   "criticisms": [
+    "At 4–6k DPS, juiced maps are not on the table. Fine for Hardcore SSF, but this build will not pay its way in currency per hour.",
+    "Ancestral Spirits are not always the Turtle. Lines 594–598 list the Jadecaster, Jade Hulk, Warhorn and Turtle, so the Turtle's charge every 6 s happens only part of the time. The build flags this, but the swarm plan still relies on it.",
+    "There are no clear supports on Rolling Slam beyond Magnified Area I, so packs take several slams. Shield Charge is decent movement, though."
+   ],
+   "suggestions": [
+    "If the Jade Hulk comes up, its 25% Surpassing Aftershock chance for slams (line 596) helps Rolling Slam's clear. Count it as a bonus.",
+    "Add a 'farm' note: a block tank suits juice that is dangerous but slow (high-tier waystones with nasty mods, delirium-type pressure), not speed farming.",
+    "Swap Concentrated Area on Boneshatter for a damage support. The Shockwave on Primed packs is the only real clear burst you have."
+   ],
+   "factcheck": [
+    {
+     "claim": "The Biting Gale: Deflect all Hits while you have Endurance Charges, -10% Deflection prevention, and lose 1 charge per damaging deflected hit",
+     "verdict": "ok",
+     "note": "Line 265 lists all of it plus 70–100% Armour, +60–80 Life and 10–15% Elemental Resistances."
+    },
+    {
+     "claim": "Turtle Charm: 15% damage from blocked hits; Wooden Wall: 30% of hit damage taken from the totem",
+     "verdict": "ok",
+     "note": "Lines 592 and 593."
+    },
+    {
+     "claim": "The Turtle spirit gives an Endurance Charge every 6 s",
+     "verdict": "ok",
+     "note": "Line 598. Lines 594–597 show it is one of several spirits, so it is not guaranteed."
+    }
+   ],
+   "comment": "You'll never die in this build, but you'll also never finish a juiced map before the timer's up. Great for Hardcore SSF, not for farming."
+  }
+ ],
+ "run": {
+  "secs": 102,
+  "lookups": 4,
+  "cost": 0.9212969000000001,
+  "agent": "claude"
+ }
+}

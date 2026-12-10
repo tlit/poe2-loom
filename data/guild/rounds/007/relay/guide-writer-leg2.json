@@ -1,0 +1,306 @@
+{
+ "leg": 2,
+ "stage": "Scaffold",
+ "persona": "ailment-scholar",
+ "personaName": "The Ailment Scholar",
+ "build": {
+  "title": "Seed and Fuse: the No-Unique Fireball Ignite Chayula",
+  "pitch": "Fireball is the only button you hold. It casts while you move, every Hit is lifted by Purple Chaos, and that Chaos also feeds the Ignite it refreshes. It needs no uniques from Act 1, Living Bomb seeds clear packs and hand you a Fire Infusion for free, and every cast speed or spell damage point lifts both the Hit and the Ignite.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Waking Dream (grants Into the Breach), Choice of Power, Unravelling (Chaos contributes to Flammability and Ignite Magnitudes), Chayula's Gift",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Waking Dream",
+    "why": "Grants the Into the Breach skill (cached Waking Dream page: 'Grants Skill: Into the Breach'). Leg 1 listed Into the Breach as a notable, but it is the skill this node grants. A Flame of Chayula appears every 1.21–1.4 s (cached Into the Breach page) and Purple Flames last 8 s (0.4.0 history row). 1.0 also makes this node the prerequisite for Unravelling (line 759)."
+   },
+   {
+    "order": 2,
+    "node": "Choice of Power",
+    "why": "'All Flames of Chayula that you manifest are Purple', plus 'Remnants you create have 50% increased effect' and 50% more pickup range (cached page). Each Purple stack gives 7% extra Chaos ('breach flame chaos addition % [7]'). Floor: 3 stacks = 21%. The 50% effect, which would make it 10.5% a stack, is upside only until a test shows it applies to Flames of Chayula (L18). The cached page tags it isMultipleChoiceOption, so the next leg must name the parent node that offers it."
+   },
+   {
+    "order": 3,
+    "node": "Unravelling",
+    "why": "Take the 1.0 option 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes' (line 761). The 21% Purple Chaos then adds to the size of every Ignite (×1.21 on the Ignite base) and to Ignite chance. Choice of Power is the named source (L19)."
+   },
+   {
+    "order": 4,
+    "node": "Chayula's Gift",
+    "why": "The mitigation layer the engine never spends: '20% of Physical Damage taken as Chaos Damage' (line 763). With +30% Chaos resistance from gear, a 10k Physical slam loses 2k to the shift and about 600 of that to resistance. Its pre-1.0 text is unread and is not counted."
+   }
+  ],
+  "engine": "Fireball (gem 20: 266–399 Fire, line 902; cast time 1.2 s, castable while moving at −70% speed, cached page) does the damage. Choice of Power makes every Flame of Chayula Purple, and each Purple stack adds 7% of damage as extra Chaos. Unravelling's 1.0 option counts that Chaos towards Ignite. Ignite magnitude is 20% per second of the final Hit's damage, not counting the target's own modifiers (cached Ignite page), and lasts 5 s (line 543). Ignite III makes it deal damage 30% faster (line 1231), so each Ignite burns for 3.85 s. Fireball refreshes it every 1.2 s, so it never lapses and its tail is never needed: Ignite Speed is pure damage, as round 6 found. The Scholar's correction: one Fireball's Ignite collects only 0.26 × Hit per second. Hits at 0.83 casts/s are 3–4× the Ignite, so this is a Hit build with an Ignite rider. Scale Hit damage and cast speed first, then Ignite Speed and Magnitude. Controlled Destruction's 30% more Hit damage (line 1172) flows into both. Living Bomb (481–721 at gem 20) plants one Seed per enemy (line 908). The Seed pops after the enemy takes 200% of its Ailment Threshold, and the Fire Infusion it leaves is collected automatically from any range (line 895). The next Fireball explosion spends it on 12 firebolts with 100% more Flammability Magnitude. On packs and rares this works every time. On a pinnacle the Seed may never reach 200% of the threshold within its 15 s, so it is out of the boss floor until tested.",
+  "skills": [
+   {
+    "name": "Fireball",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Controlled Destruction",
+     "Ignite III",
+     "Elemental Penetration"
+    ],
+    "why": "The only button you hold. Controlled Destruction gives ×1.3 more Hit damage (line 1172), which also feeds the Ignite. Ignite III gives 50% more Flammability Magnitude (chance against a pinnacle) and 30% faster Ignite (×1.3 Ignite DPS), line 1231. Elemental Penetration replaced Fire Penetration (line 1209). Its value is unread, and it only pays against a boss with Fire resistance. The floor prices it at zero, so the next leg reads it or swaps it for a read Hit multiplier (L9). Keep Elemental Focus off: it stops the Ignite (L4)."
+   },
+   {
+    "name": "Living Bomb",
+    "role": "clear",
+    "set": 1,
+    "supports": [
+     "Ignite II"
+    ],
+    "why": "Tap it on every rare and big pack. One Seed per enemy, a 601-average Hit plus an Infusion picked up automatically, which turns the next Fireball into the 12-bolt Flammability ring. Ignite II (40% more Flammability, 25% faster Ignite, line 1230) makes its own Ignite land on rares. Do not quality it: quality raises the pop threshold by up to 200%. On a pinnacle, cast it only once test 2 shows the Seed pops within 15 s. It is priced at zero in the boss floor."
+   },
+   {
+    "name": "Into the Breach",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by Waking Dream. A Persistent skill that reserves Spirit (HasReservation tag, L15); its Spirit cost is unread. It stays bare because supports raise its Spirit cost. Drop order if Spirit is short: add no supports first. Harmonic Remnants I is the first support to add once Spirit allows, because pickup range raises the Purple stacks held."
+   },
+   {
+    "name": "Flammability",
+    "role": "utility",
+    "set": 1,
+    "supports": [],
+    "why": "Fallback only, and the default is not to cast it. Add it if day-one test 1 shows Ignite uptime under 80% on a pinnacle. It is not priced in the floor, and it never goes beside a second answer to Ignite chance (L9)."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Wand: +# to Level of all Spell Skills (or Fire Spell Skills), % increased Spell Damage, % increased Fire Damage, % increased Cast Speed",
+    "why": "Gem level raises the Hit and the Ignite together. The floor assumes gem 20 and +100% increased damage in total from weapon, focus and tree. Levels above 20 are upside: the cached table stops at 20 for Fireball (L17).",
+    "required": true
+   },
+   {
+    "slot": "offhand",
+    "name": "Rare Focus: Energy Shield, % increased Spell Damage, +# to Level of Spell Skills if offered, Mana Regeneration",
+    "why": "Second source of the +100% damage and of Mana regeneration, which covers the Mana deficit below.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "The Hollow Mask (upgrade) or a rare Evasion/Energy Shield helmet with Life and resistances",
+    "why": "Upgrade only: Ancient Blooms plus Uhtred's Rite on a Life Flask (round 6 takeaway). Not in the floor.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Evasion/Energy Shield chest: Life, Energy Shield, resistances, Chaos resistance",
+    "why": "Pool and Evasion for the unspent mitigation layer.",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: +# to Level of all Spell Skills (from memory: check the 1.0 mod pool), % increased Cast Speed, Mana Regeneration",
+    "why": "Each Fireball level raises the floor; cast speed shortens the 1.2 s cycle.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Bijouborne (upgrade) or a rare ring with resistances, Mana Regeneration and % Fire Damage",
+    "why": "Upgrade only, while no charm loop has been priced.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: resistances, Chaos resistance, Mana Regeneration",
+    "why": "Caps resistances; Chaos resistance makes Chayula's Gift count.",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Rare Evasion/ES gloves: Life, resistances",
+    "why": "Defence slot.",
+    "required": true
+   },
+   {
+    "slot": "boots",
+    "name": "Rare Evasion/ES boots: Movement Speed, Life, resistances",
+    "why": "You cast while moving, so movement speed is uptime.",
+    "required": true
+   },
+   {
+    "slot": "belt",
+    "name": "Rare belt: Life, resistances, Flask charges",
+    "why": "Keeps the Mana flask going.",
+    "required": true
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Flask rule: press it below 50% Life.",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Flask rule: press it whenever the Mana globe is below half during a boss. It covers the deficit below.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Spell Damage / Fire Damage",
+    "why": "Raises the Hit, and the Ignite with it. It is the largest share of the floor.",
+    "nodes": []
+   },
+   {
+    "keyword": "Cast Speed",
+    "why": "Each 10% is about +10% Hit DPS, and it shortens the refresh interval.",
+    "nodes": []
+   },
+   {
+    "keyword": "Ignite Speed",
+    "why": "Pure damage while each Ignite lasts longer than 1.2 s, but it scales only about 20% of the floor. 1.0 adds 8 Ignite Speed and Fire Damage passives in the Mercenary section (line 796). Values unread.",
+    "nodes": []
+   },
+   {
+    "keyword": "Ignite Magnitude",
+    "why": "Magnitude modifiers apply to Ignite. The second priority after Hit damage.",
+    "nodes": []
+   },
+   {
+    "keyword": "Flammability Magnitude",
+    "why": "Ignite chance against a pinnacle threshold (L20).",
+    "nodes": []
+   },
+   {
+    "keyword": "Mana Regeneration Rate",
+    "why": "Closes the Mana deficit.",
+    "nodes": []
+   },
+   {
+    "keyword": "Remnant effect / Remnant pickup range",
+    "why": "More Purple stacks held. Upside only.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Unspent layer 1: Chayula's Gift, 20% of Physical taken as Chaos (line 763). With 30% Chaos resistance, a 10k Physical slam loses about 600.",
+   "Unspent layer 2: Evasion on Evasion/ES bases. The figure is for the next leg once bases are rolled.",
+   "Largest survivable hit (rough, next leg to tighten): about 1,500 Life + 2,000 ES = 3,500 pool. Raw Physical about 3,700 (after the Gift's shift); raw Fire about 14,000 at 75% resistance.",
+   "Not rooted (L5): Fireball casts while moving. A dodge roll costs one 1.2 s cast, about 1,050 Hit damage, and the Ignite keeps burning through it (3.85 s life), so a dodge costs no Ignite."
+  ],
+  "progression": {
+   "levelling": "Fireball from gem level 3, with Controlled Destruction as soon as you have it, and Living Bomb for rares. Pick up Waking Dream at the first ascendancy so Flames of Chayula start, then Choice of Power. No uniques needed.",
+   "earlyMaps": "Unravelling (the Chaos into Ignite option) at the third ascendancy, then Ignite III. Seed every rare. Gear priorities: spell levels on the wand, then Mana regeneration.",
+   "endgame": "Chayula's Gift. Cast speed and spell levels on gear, Mercenary Ignite Speed nodes. The Hollow Mask and Bijouborne are optional upgrades."
+  },
+  "playstyle": "Hold Fireball while walking around the boss. Tap Living Bomb on rares and packs. When a Seed pops, the next Fireball fires a ring of bolts. Walk through Purple Flames when they are within reach (from memory: small purple wisps on the ground near you). Two buttons on a boss, three while mapping.",
+  "budget": "low",
+  "difficulty": 2,
+  "risks": [
+   "Ignite uptime on a pinnacle is untested (L20). The floor assumes 80%; if it is lower, the fallback is the Flammability curse.",
+   "Whether one boss takes both the projectile Hit and the explosion Hit from a single Fireball. The page lists both as separate blocks, but the floor counts one Hit per cast. Two would double Hit DPS.",
+   "The Living Bomb Seed needs 200% of a pinnacle's Ailment Threshold dealt within 15 s. At about 1.1k floor DPS it may never pop on a pinnacle, so it is zero in the floor.",
+   "Purple stacks held: (1 ÷ 1.3 s) × 8 s × 60% pickup = 3.7 stacks, floored at 3. The stack cap is unread.",
+   "Into the Breach's Spirit cost and Fireball's support cost multipliers are unread.",
+   "Choice of Power's parent multi-choice node is unnamed (cached tag isMultipleChoiceOption)."
+  ],
+  "evidence": [
+   {
+    "claim": "Waking Dream grants the Into the Breach skill; Into the Breach is not a separate notable",
+    "source": "cached poe2db Waking Dream page",
+    "rank": "released"
+   },
+   {
+    "claim": "Purple Flames give 7% extra Chaos each, last 8 s and appear every 1.21–1.4 s; Into the Breach reserves Spirit",
+    "source": "cached Into the Breach page (stat line, history, HasReservation tag)",
+    "rank": "released"
+   },
+   {
+    "claim": "Ignite = 20%/s of the final Hit's Fire damage, ignoring the target's modifiers; lasts 5 s in 1.0",
+    "source": "cached Ignite page line 26; Version_1.0.0 line 543",
+    "rank": "released"
+   },
+   {
+    "claim": "Ignite III: 50% more Flammability, Ignite 30% faster; Ignite II: 40%, 25%",
+    "source": "Version_1.0.0 lines 1231, 1230",
+    "rank": "released"
+   },
+   {
+    "claim": "Controlled Destruction: 30% more Hit damage",
+    "source": "line 1172",
+    "rank": "released"
+   },
+   {
+    "claim": "Fireball 266–399 at gem 20; Living Bomb one Seed per enemy, Infusion collected automatically",
+    "source": "lines 902, 908, 895",
+    "rank": "released"
+   },
+   {
+    "claim": "Living Bomb Seed pops at 200% of the enemy's Ailment Threshold; duration 15 s; quality raises the threshold",
+    "source": "cached Living Bomb page",
+    "rank": "released"
+   },
+   {
+    "claim": "Unravelling's Chaos-into-Ignite option requires Waking Dream; Chayula's Gift adds 20% Physical taken as Chaos",
+    "source": "lines 759–763",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L3/L10 floor on one timeline: Hit = 332.5 × 2.0 (+100% increased) × 1.3 (Controlled Destruction) = 864.5 Fire, + 21% Purple Chaos (181.5) = 1,046 per cast; ÷ 1.2 s = 872 Hit DPS (one Hit per cast). Ignite = 0.2 × 1,046 × 1.3 = 272/s × 80% uptime = 218. Floor = 1,090 DPS before boss resistance. Upside lines: second Hit per cast +872, 10.5% stacks about +45, cast speed and gem levels.",
+   "L13 Mana: 104 Mana per cast ÷ 1.2 s = 87/s before unread support multipliers. Choice of Power removes Blue Flames. Regeneration of about 60/s from gear and tree leaves −27/s, so a 1,500 pool lasts about 55 s. The Mana Flask covers the gap; the next leg reads the support multipliers.",
+   "L17: Ignite is built from the final Hit, so Controlled Destruction and Spell increases flow in once, and Ignite III's speed is applied once.",
+   "L18: Choice of Power's 50% effect, the second Fireball Hit, Living Bomb on bosses, the firebolt ring and Elemental Penetration are all left out of the floor.",
+   "L15: Into the Breach is a Persistent skill with a Spirit cost, left bare, with a drop order.",
+   "L1: no support gem appears twice (Ignite III on Fireball, Ignite II on Living Bomb).",
+   "L9: Flammability is a fallback, not a default; Elemental Penetration is flagged as unpriced.",
+   "L20: Ignite chance against a pinnacle is test 1.",
+   "Feedback from last round: tempo rule kept, Ignite rebuilt as 0.2 × the final Hit, and a largest survivable hit given."
+  ],
+  "inCharacter": "I read the Ignite line twice. Twenty per cent per second of the final Hit means a Fireball refreshed every 1.2 seconds collects only a quarter of each Hit as burn. So I've stopped calling this an Ignite build: it is a Hit build that the Purple Chaos lifts twice. Ignite Speed is still pure profit, but it is the dessert, not the meal."
+ },
+ "handoff": {
+  "kept": [
+   "Fireball as the only held button: castable while moving, so a dodge costs one cast and no Ignite.",
+   "Unravelling's Chaos-into-Ignite option fed by Choice of Power's Purple Flames (the 7% stat line is read).",
+   "Living Bomb as the Infusion source, but moved to clear.",
+   "The tempo rule: Ignite Speed is pure damage while each Ignite outlasts 1.2 s.",
+   "No required uniques; The Hollow Mask and Bijouborne stay as upgrades."
+  ],
+  "changed": [
+   {
+    "what": "Ascendancy path: Into the Breach removed as a notable; Waking Dream first; Chayula's Gift added fourth",
+    "why": "The cached Waking Dream page says it grants Into the Breach. Chayula's Gift is the unspent mitigation layer the brief asks for."
+   },
+   {
+    "what": "Engine framing: a Hit build with an Ignite rider",
+    "why": "0.26 × Hit per second of Ignite against 0.83 Hits per second makes Ignite about 20% of the floor, so Hit scaling comes first."
+   },
+   {
+    "what": "Living Bomb role: trigger to clear, zero in the boss floor",
+    "why": "The Seed needs 200% of the Ailment Threshold within 15 s, and that is unproven on a pinnacle at about 1.1k DPS."
+   },
+   {
+    "what": "Flammability: provisional to fallback, not cast by default",
+    "why": "L9: pressed only if test 1 fails."
+   }
+  ],
+  "added": [
+   "A floor of 1,090 DPS on one timeline, with upside lines",
+   "Elemental Penetration on Fireball (unpriced) and Ignite II on Living Bomb",
+   "A full rare gear plan with flask rules",
+   "A Mana budget of −27/s with the Mana Flask as cover",
+   "Largest survivable hit and the cost of a dodge",
+   "Day-one tests: (1) hold Fireball 30 s on the hardest boss available and time how long the Ignite icon is missing (under 80% uptime adds Flammability); (2) does a Living Bomb Seed pop on that boss within 15 s; (3) does one Fireball land two Hits on a single boss (damage numbers)."
+  ],
+  "cut": [
+   {
+    "what": "Into the Breach as an ascendancy notable",
+    "why": "It is a skill granted by Waking Dream, not a node."
+   }
+  ],
+  "forNext": "The weakest part is Ignite uptime against a pinnacle threshold, together with whether a Living Bomb Seed ever pops there. Read the Flammability-chance formula or design the test around it. Name Choice of Power's parent node, read Into the Breach's Spirit cost and Fireball's support cost multipliers, and replace Elemental Penetration with a read Hit multiplier if its value cannot be priced."
+ },
+ "run": {
+  "secs": 170,
+  "lookups": 13,
+  "cost": 0.8353404,
+  "agent": "claude"
+ }
+}

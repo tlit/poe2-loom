@@ -1,0 +1,557 @@
+{
+ "nodes": [
+  {
+   "id": "flameblast",
+   "label": "Flameblast",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Main skill: channel to 10 stages and release, about 11k per hit. No cooldown in 1.0",
+   "detail": [
+    "Cooldown removed in 1.0 (line 896)",
+    "323–484 Fire × 8.5 for stages at gem 22. The ×8.5 reading is day-one test 1",
+    "Channel 1.67 s + 0.6 s release = 2.27 s; can be channelled while moving at −70% speed",
+    "Searing Flame II: ×0.8 Hit, ×1.75 Ignite Magnitude",
+    "Burgeon II: ×1.33 on a 1.67 s channel"
+   ],
+   "supports": [
+    "Searing Flame II",
+    "Ignite III",
+    "Burgeon II"
+   ]
+  },
+  {
+   "id": "ignite",
+   "label": "Ignite",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "20% per second of the final Hit. About 6.6k/s, 52% of the floor",
+   "detail": [
+    "Cached Ignite page: built from the final Fire damage of the Hit, so Spell increases and Burgeon II reach it",
+    "Ignite III: deals damage 30% faster, so the 5 s base becomes 3.85 s",
+    "Release gap 3.95 s against 3.85 s: 98.5% uptime",
+    "Nothing consumes it any more: Explosive Transmutation was cut"
+   ]
+  },
+  {
+   "id": "living-bomb",
+   "label": "Living Bomb",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "One seed per boss. It pops past 200% of the Ailment Threshold",
+   "detail": [
+    "One seed per enemy (line 908), cast by hand once per cycle",
+    "Primer from level 6; pack leaders pop on kill in maps",
+    "Fire Penetration no longer exists in 1.0 (line 1209)"
+   ],
+   "supports": [
+    "Fire Penetration",
+    "Rapid Casting III"
+   ]
+  },
+  {
+   "id": "fire-infusion",
+   "label": "Fire Infusion",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Left by the burst seed and collected automatically. 100% more on the next Firestorm",
+   "detail": [
+    "Collected from any distance in 1.0 (line 895)",
+    "Firestorm: 100% more damage (line 903), 100% increased bolt frequency, +1.5 m radius",
+    "Not counted in the floor. Whether one cycle pops a pinnacle's seed is day-one test 2",
+    "No one checked whether Flameblast or Living Bomb takes the Infusion first"
+   ]
+  },
+  {
+   "id": "firestorm",
+   "label": "Firestorm",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Rains for 6 s during the channel. About 3.2k/s on the floor",
+   "detail": [
+    "Concentrated Area: 30% more Area Damage, radius 3 m → 2.12 m",
+    "Controlled Destruction is priced at 25%; it is 30% in 1.0 (line 1172)",
+    "Elemental Focus: no ailments, on purpose, so Fireflower's toll stays small",
+    "Takes the Fire Infusion"
+   ],
+   "supports": [
+    "Concentrated Area",
+    "Controlled Destruction",
+    "Elemental Focus"
+   ]
+  },
+  {
+   "id": "flammability",
+   "label": "Flammability",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Hand-cast curse: about −37% Fire Resistance with 100% uptime",
+   "detail": [
+    "−30% at gem 22 × 1.25 from Heightened Curse",
+    "Lasts 7.4 s in a 6.7 s cycle",
+    "Efficiency II: cost about 198 → 119 Mana",
+    "Replaces Bijouborne's Cast on Charm Use"
+   ],
+   "supports": [
+    "Heightened Curse",
+    "Efficiency II"
+   ]
+  },
+  {
+   "id": "into-the-breach",
+   "label": "Into the Breach",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Granted by Waking Dream. A Flame appears every 1.21–1.4 s, kills not needed",
+   "detail": [
+    "Works on a lone boss",
+    "Spirit cost unknown; The Hollow Mask's Remnant efficiency should cut it",
+    "Keep it over Wildwood's Gifts if Spirit is short"
+   ],
+   "supports": []
+  },
+  {
+   "id": "choice-of-power",
+   "label": "Choice of Power",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "All Flames are Purple. +50% pickup range",
+   "detail": [
+    "Second ascendancy notable",
+    "'Remnants you create have 50% increased effect': 10.5% per stack if Flames count. Upside only"
+   ]
+  },
+  {
+   "id": "purple-flames",
+   "label": "Purple Flames",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "7% of damage as extra Chaos per stack for 8 s. 5 stacks priced",
+   "detail": [
+    "Ceiling about 6 stacks from the 1.3 s timer and 8 s buff",
+    "Priced at 5 because you collect slowly while channelling at −70%",
+    "Nothing punishes a pickup any more"
+   ]
+  },
+  {
+   "id": "unravelling",
+   "label": "Unravelling",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Chaos counts towards Ignite Magnitude: ×1.23 on the Ignite, about +1.2k",
+   "detail": [
+    "Option: Your Chaos Damage also contributes to Flammability and Ignite Magnitudes (line 761)",
+    "39% of base damage as Chaos (5 stacks plus a 4% node)",
+    "Requires Waking Dream",
+    "Day-one test 3: Ignite tooltip at 0 and at 5 stacks"
+   ]
+  },
+  {
+   "id": "fireflower",
+   "label": "Fireflower",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "+1–4 to Level of all Fire Skills. Priced at +1, ×1.15 on Flameblast",
+   "detail": [
+    "+10–15 Spirit, 30–40% increased Mana Regeneration",
+    "The toll: about 0.45 Ignites/s × 25 Life = 11 Life/s",
+    "Without it the floor is about 11.3k"
+   ]
+  },
+  {
+   "id": "hollow-mask",
+   "label": "The Hollow Mask",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "15% additional Physical Damage Reduction, +60–80 Life, Remnant efficiency",
+   "detail": [
+    "80–100% increased Reservation Efficiency of Remnant skills",
+    "Grants Wildwood's Gifts"
+   ]
+  },
+  {
+   "id": "wildwoods-gifts",
+   "label": "Wildwood's Gifts",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Granted by The Hollow Mask. Makes Ancient Blooms",
+   "detail": [
+    "Drop this first if Spirit runs short"
+   ],
+   "supports": []
+  },
+  {
+   "id": "ancient-blooms",
+   "label": "Ancient Blooms",
+   "type": "resource",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "5 flask charges per Bloom, about 0.72/s: the lone-boss mana and Life budget",
+   "detail": [
+    "Mana −36/s without Blooms; about +72/s with them",
+    "Life +414/s with Blooms, +64/s without",
+    "Bloom rate and flask sizes come from round 5 and memory"
+   ]
+  },
+  {
+   "id": "chayulas-gift",
+   "label": "Chayula's Gift",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Chaos Resistance doubled, 20% of Physical taken as Chaos. Never spent",
+   "detail": [
+    "+10% maximum Chaos Resistance; 38% on gear reaches 85%",
+    "20% of Physical damage taken as Chaos (line 763)",
+    "Fourth ascendancy notable"
+   ]
+  },
+  {
+   "id": "channel-defence",
+   "label": "Slam cover",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: a 10k slam lands as about 6.9k against a 6.2k pool mid-channel",
+   "detail": [
+    "About 2,400 Armour, Stone Runes for stun, Thawing Charm for freeze",
+    "The plan is to dodge-roll every slam, which drops the channel",
+    "Walking at −70% does not get you clear of a slam"
+   ]
+  },
+  {
+   "id": "boss-dps",
+   "label": "Boss floor 12.6k",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "One 6.70 s timeline: Ignite 6.6k + Flameblast 2.9k + Firestorm 3.2k",
+   "detail": [
+    "Gem 22, +150% increases, 5 Purple stacks, quality read as ×1.1, boss ×0.85",
+    "Upside depends on tests: about 17k with an Infusion every cycle, about 22k if quality reads ×2.0",
+    "Beginner two-button line: about 10k"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "into-the-breach",
+   "to": "purple-flames",
+   "kind": "triggers",
+   "label": "Flame every 1.3 s"
+  },
+  {
+   "from": "choice-of-power",
+   "to": "purple-flames",
+   "kind": "enables",
+   "label": "all Flames Purple"
+  },
+  {
+   "from": "purple-flames",
+   "to": "unravelling",
+   "kind": "scales",
+   "label": "39% extra Chaos"
+  },
+  {
+   "from": "unravelling",
+   "to": "ignite",
+   "kind": "converts",
+   "label": "Chaos feeds Ignite"
+  },
+  {
+   "from": "fireflower",
+   "to": "flameblast",
+   "kind": "scales",
+   "label": "+1 gem level"
+  },
+  {
+   "from": "fireflower",
+   "to": "firestorm",
+   "kind": "scales",
+   "label": "+1 gem level"
+  },
+  {
+   "from": "flammability",
+   "to": "flameblast",
+   "kind": "scales",
+   "label": "−37% Fire res"
+  },
+  {
+   "from": "flammability",
+   "to": "firestorm",
+   "kind": "scales",
+   "label": "−37% Fire res"
+  },
+  {
+   "from": "flameblast",
+   "to": "ignite",
+   "kind": "triggers",
+   "label": "10-stage release"
+  },
+  {
+   "from": "flameblast",
+   "to": "living-bomb",
+   "kind": "triggers",
+   "label": "pushes seed past 200%"
+  },
+  {
+   "from": "living-bomb",
+   "to": "fire-infusion",
+   "kind": "triggers",
+   "label": "seed bursts"
+  },
+  {
+   "from": "fire-infusion",
+   "to": "firestorm",
+   "kind": "scales",
+   "label": "100% more"
+  },
+  {
+   "from": "firestorm",
+   "to": "living-bomb",
+   "kind": "sustains",
+   "label": "wears next seed"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "wildwoods-gifts",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "wildwoods-gifts",
+   "to": "ancient-blooms",
+   "kind": "triggers",
+   "label": "makes Blooms"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "flameblast",
+   "kind": "sustains",
+   "label": "mana flask charges"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "into-the-breach",
+   "kind": "sustains",
+   "label": "Remnant efficiency"
+  },
+  {
+   "from": "chayulas-gift",
+   "to": "channel-defence",
+   "kind": "enables",
+   "label": "part of slam"
+  },
+  {
+   "from": "channel-defence",
+   "to": "flameblast",
+   "kind": "enables",
+   "label": "survive the channel"
+  },
+  {
+   "from": "ignite",
+   "to": "boss-dps",
+   "kind": "enables",
+   "label": "6.6k/s"
+  },
+  {
+   "from": "flameblast",
+   "to": "boss-dps",
+   "kind": "enables",
+   "label": "2.9k/s"
+  },
+  {
+   "from": "firestorm",
+   "to": "boss-dps",
+   "kind": "enables",
+   "label": "3.2k/s"
+  }
+ ],
+ "groups": [
+  {
+   "id": "seed-and-storm",
+   "label": "Seed and storm",
+   "note": "",
+   "nodes": [
+    "flameblast",
+    "ignite",
+    "living-bomb",
+    "fire-infusion",
+    "firestorm",
+    "flammability"
+   ]
+  },
+  {
+   "id": "chayula-flames",
+   "label": "Purple Flames",
+   "note": "",
+   "nodes": [
+    "into-the-breach",
+    "choice-of-power",
+    "purple-flames",
+    "unravelling"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defence and sustain",
+   "note": "",
+   "nodes": [
+    "chayulas-gift",
+    "hollow-mask",
+    "wildwoods-gifts",
+    "ancient-blooms",
+    "channel-defence"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Fire Penetration is gone",
+   "detail": "Line 1209 of the 1.0 notes says Fire Penetration can no longer be obtained, and existing copies become Elemental Penetration, so Living Bomb's socket names a gem you cannot get. All four critics caught it.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "living-bomb"
+   ]
+  },
+  {
+   "title": "Slams one-shot the channel",
+   "detail": "A 10k slam lands at about 6,900 against a 6,200 pool while you are rooted in a 1.67 s channel, and the answer, dodge-rolling, cancels the stages. All four critics flagged it; the Trigger Architect and the Crit Engineer add that walking at −70% does not get you clear, and the lost stages are not priced.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "channel-defence",
+    "flameblast"
+   ]
+  },
+  {
+   "title": "Infusion order unchecked",
+   "detail": "The Off-Meta Alchemist notes the build never checks whether a Flameblast release or a Living Bomb cast uses up the Fire Infusion before Firestorm gets it. The cycle casts both after Firestorm, so the order decides whether the upside exists.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist"
+   ],
+   "nodes": [
+    "fire-infusion",
+    "firestorm",
+    "living-bomb"
+   ]
+  },
+  {
+   "title": "Ignite gap is 0.1 s",
+   "detail": "The Attack Savant points out that 98.5% uptime rests on a 3.95 s gap against a 3.85 s Ignite, so any dodge roll opens a real hole. The Trigger Architect adds that the cycle sums to 6.56 s, not 6.70, so the rates use the wrong divisor.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Attack Savant",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "ignite",
+    "boss-dps"
+   ]
+  },
+  {
+   "title": "Controlled Destruction is 30%",
+   "detail": "Line 1172 makes Controlled Destruction 30% more in 1.0, not 25%, so Firestorm is about 4% low. The Trigger Architect notes this roughly cancels another slip: Elemental Focus was applied to the Chaos share, which it does not touch.",
+   "severity": "low",
+   "factcheck": true,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "firestorm"
+   ]
+  },
+  {
+   "title": "Rapid Casting III wasted",
+   "detail": "The Attack Savant says it buys about 0.2 s once per 6.7 s cycle. The Crit Engineer adds that the two-spell beginner line never reaches the four spells it needs for its full bonus.",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "The Attack Savant",
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "living-bomb"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Reads the Ignite page right",
+   "detail": "All four critics say it settles round 5's argument with the source: Ignite is built from the final Hit, so Spell increases, Burgeon II and Searing's ×0.8 all reach it, and Unravelling's Chaos adds to that base.",
+   "value": "high",
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "ignite",
+    "flameblast",
+    "unravelling"
+   ]
+  },
+  {
+   "title": "Seed feeds the storm",
+   "detail": "The Attack Savant called it the best combo flow of the round: Flameblast's release pops the seed, the Infusion doubles the next Firestorm, and the storm wears down the next seed during the channel. The Trigger Architect liked that the Infusion stays out of the floor.",
+   "value": "high",
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "living-bomb",
+    "fire-infusion",
+    "firestorm"
+   ]
+  },
+  {
+   "title": "Bijouborne cut by the maths",
+   "detail": "52 Energy against a 70 cap means one curse per two Ruby uses, so a 0.56 s hand-cast Flammability is cleaner and frees the belt. The critics also praised the no-unique route to 52 and the two-button beginner line at about 10k.",
+   "value": "medium",
+   "by": [
+    "The Trigger Architect",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Off-Meta Alchemist"
+   ],
+   "nodes": [
+    "flammability"
+   ]
+  }
+ ]
+}

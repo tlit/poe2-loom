@@ -1,0 +1,296 @@
+{
+ "leg": 2,
+ "stage": "Scaffold",
+ "persona": "resource-alchemist",
+ "personaName": "The Resource Alchemist",
+ "build": {
+  "title": "The Sentry's Ledger: Overclocked-Ignite Glacial Cascade Chayula",
+  "pitch": "In 1.0 The Sentry, a level-11 quarterstaff, makes your Ignites deal damage up to 200% faster, scaling with how many Ignites you have inflicted recently. Glacial Cascade lands several Fire bursts and a Final Burst on every swing, which keeps that stack fed. Because the Ignite is overwritten every swing, all of that speed turns into damage. Fire Exposure and Blue Flame Bracers make sure every point of the Hit counts toward the Ignite.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Waking Dream, Choice of Power, Unravelling (Chaos contributes to Flammability and Ignite Magnitudes), Chayula's Gift",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Waking Dream",
+    "why": "Grants Into the Breach. Its cached page says a Flame of Chayula appears within 8.5 m every 1.21–1.4 s, and each Flame grants 7% of damage as extra Chaos. In 1.0, Unravelling requires this node (line 759). It is Persistent, so it reserves Spirit (see its Spirit line in skills)."
+   },
+   {
+    "order": 2,
+    "node": "Choice of Power",
+    "why": "Makes the Flames Purple: about 10.5% extra Chaos per stack with its 50% increased Remnant effect, before Remnant Potency II. This is the named Chaos source for Unravelling (L19). It is upside only: it is not in the floor until the stack count is measured (L18)."
+   },
+   {
+    "order": 3,
+    "node": "Unravelling",
+    "why": "Take the 1.0 option 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes' (line 761). At 4 Purple stacks (about +46% extra Chaos) the Ignite base goes up by about ×1.46, and so does the Flammability that fills The Sentry's stack. Upside line."
+   },
+   {
+    "order": 4,
+    "node": "Chayula's Gift",
+    "why": "+10% maximum Chaos Resistance, and Chaos Resistance is doubled (38% from gear becomes 76%). 1.0 adds 20% of Physical damage taken as Chaos (line 763). This is the mitigation the engine never spends."
+   }
+  ],
+  "engine": "Glacial Cascade on The Sentry. The Sentry has 'No Physical Damage' and adds 25–32 to 40–50 Fire, so every burst is a Fire Hit. Glacial Cascade's Physical-to-Cold conversion has no Physical to convert, so nothing is lost. The cached Ignite page says Ignite deals 20% per second of the final Fire Hit, and its chance comes from Flammability that builds up on the target. In 1.0 Ignite lasts 5 s (line 543), so one Ignite deals 100% of the Hit in total. The Final Burst (374% at gem 20) is the strongest Hit, so it sets the Ignite that counts. The weaker bursts (up to 125%) build Flammability and count toward The Sentry's 'Ignites inflicted recently' stack: 10% faster per Ignite, up to 200% (line 502). Ignite III adds 30% faster (line 1231). If these add together, that is +230%, and the Ignite finishes in 1.52 s. A swing comes every 0.71 s (1.4 s base × 0.8 = 1.12 per second, ×1.25 from Rapid Attacks II), so each Ignite is overwritten before its tail runs out, and Ignite speed is pure damage. Searing Flame II gives 75% more Ignite Magnitude and 20% less Hit damage (line 1298). The ×0.8 lands inside the Hit, so it counts once (L17). Fire Exposure gives −30% Fire Resistance on Ignite (line 547 sets Exposure at −30%), so it raises the Ignite's damage too. Blue Flame Bracers let Cold contribute to Ignite (line 208), so the 20% gained as Cold from 1.0 quality (line 992) is added to the Ignite base. The Freeze-consume on the Final Burst and Purple Chaos are not in the floor.",
+  "skills": [
+   {
+    "name": "Glacial Cascade",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Searing Flame II",
+     "Ignite III",
+     "Fire Exposure",
+     "Rapid Attacks II"
+    ],
+    "why": "This is both the single-target and the clear skill. Searing Flame II: ×1.75 Ignite, ×0.8 Hit (line 1298). Ignite III: 30% faster, 50% more Flammability (line 1231). Fire Exposure (cached page) inflicts Exposure on Igniting: −30% Fire Resistance (line 547), worth ×1.3 against a boss at 0% resistance. It is the only resistance answer here. Elemental Penetration was rejected: pen works on Hits, and this build's damage is a DoT (L9). Rapid Attacks II gives 20% increased Attack Speed (line 1278). It does not raise Ignite DPS directly, but it raises Ignites per second, and that is what fills The Sentry's stack. Socket 5 is left open for the next leg, which must price whatever goes there. Uhtred's Rite is CUT: its cached page says 'Supports skills with Cooldowns', the 1.0 notes change only its flask condition (line 1323), and Glacial Cascade has no cooldown."
+   },
+   {
+    "name": "Into the Breach",
+    "role": "buff",
+    "set": 1,
+    "supports": [
+     "Remnant Potency II",
+     "Clarity II"
+    ],
+    "why": "Granted by Waking Dream, and the source of the Purple Chaos. Spirit line: the cached page shows no reservation number, so by L15 it is treated as reserving, plus whatever each support adds. Read the in-game figure on day one. Remnant Potency II raises Flame effect, which means more Chaos and a bigger Ignite: a damage socket, not pickup range, as last round's feedback asked. Clarity II is the mana income line (the page lists it as a recommended support; the value is unread). Drop order if Spirit is short: Clarity II first (cover the gap with the Mana Flask), then Remnant Potency II, and never the skill itself."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "The Sentry (Gothic Quarterstaff), a 1.0 copy carrying the 'ignites deal Damage 10% faster per Ignite inflicted recently, up to 200%' line, Divined to 30% Fire Resistance",
+    "why": "The engine. Line 502 says existing items are unaffected, so only a copy with the new line works. Endgame upgrade: the Runemastered Gothic Quarterstaff on the cached page has 118–196 base Fire, against about 37 average from the plain Sentry's added Fire, which roughly triples the Hit. Whether a runeforged copy keeps the 1.0 line is unread, so it is a day-one test (the Runeforged step is 80–134 Fire at level 38).",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Blue Flame Bracers (1.0 rework; poe2db has no page under that name, so check the in-game name)",
+    "why": "Now earns its slot. 'Cold Damage also contributes to Flammability and Ignite magnitudes' (line 208) turns quality's 20% gained as Cold (line 992) into +20% Ignite base (×1.2). It also lets added Physical to Attacks count, because Glacial Cascade converts it to Cold. 120–160% increased Armour and Energy Shield is part of the defence. Without them: ×1/1.2 on the floor, and drop added-Physical mods.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: Adds Fire Damage to Attacks, Attack Speed, Fire Resistance, Chaos Resistance, Mana",
+    "why": "Flat Fire carries the Hit. The floor assumes about 20 average added Fire per ring (memory, unread). Chaos Resistance on rings is doubled by Chayula's Gift.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: same as ring1 (an added-Physical-to-Attacks roll also counts with the Bracers)",
+    "why": "Second flat-damage source; same about 20 average added Fire assumed.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: increased Fire Damage or Elemental Damage with Attacks, Mana Regeneration, +Spirit, Life",
+    "why": "Spirit keeps both Into the Breach supports running. Mana regeneration closes the mana ledger.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Evasion/Energy Shield body armour: Life, ES, Chaos Resistance, +Spirit if it rolls",
+    "why": "Pool for the largest-hit line.",
+    "required": false
+   },
+   {
+    "slot": "helmet",
+    "name": "Rare Evasion/ES helmet: Life, Resistances, Mana Regeneration",
+    "why": "Pool and mana.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare Evasion/ES boots: Movement Speed, Life, Resistances",
+    "why": "Glacial Cascade cuts movement by 70% while swinging (cached page), so base speed matters between swings.",
+    "required": false
+   },
+   {
+    "slot": "belt",
+    "name": "Rare belt: Life, Flask charges gained, Resistances",
+    "why": "Keeps the Mana Flask ready to cover the mana deficit.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Recovery only. With Uhtred's Rite cut, there is no damage timing tied to it.",
+    "required": false
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Covers the roughly 30–55 mana/s deficit (see the ledger in defences). Press it when the blue globe falls below half.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Ignites deal Damage faster / Ignite Speed",
+    "why": "Only worth it if The Sentry's stack is not full: any extra speed beyond +230% adds to the same multiplier. Line 796 puts 8 Ignite Speed and Fire nodes in the Mercenary section, so price the path before taking it.",
+    "nodes": []
+   },
+   {
+    "keyword": "Ignite Magnitude",
+    "why": "The floor assumes +60% from the tree (estimate).",
+    "nodes": []
+   },
+   {
+    "keyword": "Fire Damage / Attack Damage / Quarterstaff Damage",
+    "why": "Increases raise the Hit, and the Ignite is built from the final Hit. The floor assumes +150% (estimate).",
+    "nodes": []
+   },
+   {
+    "keyword": "Flammability Magnitude",
+    "why": "Ignite chance against a pinnacle's threshold. This is what decides the size of The Sentry's stack.",
+    "nodes": []
+   },
+   {
+    "keyword": "Quarterstaff Attack Speed",
+    "why": "More Ignites recently, up to the point where the stack holds 200%.",
+    "nodes": []
+   },
+   {
+    "keyword": "Mana Regeneration",
+    "why": "Closes the mana ledger.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "What you press: hold Glacial Cascade on the boss and dodge-roll big slams. Priced dodge: a roll costs about one swing (0.7 s). The Ignite already on the boss lasts 1.52 s, so it keeps ticking through the roll and loses about 0 DPS. The stack (4 s window) loses about 3 of 13 Ignites, about −30% speed for one swing, roughly 2% DPS per roll at one roll every 5 s.",
+   "Largest survivable hit (L5): pool target 4,500 Life + 2,000 ES = 6,500 (estimated rare rolls, memory). Physical hit: 80% taken as Physical and 20% as Chaos at 76% resistance, so 0.85 of the hit is taken. That is about 7,650. Fire hit at 75% resistance: about 26,000.",
+   "Chayula's Gift: Chaos Resistance doubled to about 76% (85% maximum), and 20% of Physical taken as Chaos (line 763). Never spent by the engine.",
+   "The Sentry: +20–30% Fire Resistance (line 503).",
+   "Blue Flame Bracers: 120–160% increased Armour and Energy Shield on the glove base.",
+   "Mana ledger (L13), lone boss: cost about 63 at gem 20 × 1.2 (Fire Exposure, from its page) × about 1.2 (other supports, unread) = about 91 per swing × 1.4 swings/s = about 127 mana/s spent. Income: base regeneration (4% of 1,200 mana, memory) with +80% increased regeneration ≈ 86/s, plus Clarity II (unread). Net about −40/s, so a 1,200 mana pool runs dry in about 30 s with no flask. The Mana Flask, pressed when the globe is half empty, covers it. No Life is spent."
+  ],
+  "progression": {
+   "levelling": "Before The Sentry (level 11) there is no Fire to Ignite with, so play Glacial Cascade as its own Cold build. The bursts build Freeze and the Final Burst consumes it (L6 stand-in). Socket the Ignite supports when The Sentry drops. Runeforged Sentry at level 38 (80–134 base Fire) if materials allow.",
+   "earlyMaps": "Plain Sentry, Searing Flame II, Ignite III, Fire Exposure, Rapid Attacks II. Floor about 1.2k on a boss (the floor sheet is in the risks).",
+   "endgame": "Runemastered Sentry (118–196 base Fire), provided the 1.0 line survives runeforging: about ×3 on the Hit, floor about 3.6k. Purple Chaos through Unravelling is about ×1.46 upside."
+  },
+  "playstyle": "One button. Hold Glacial Cascade so the wave runs through the boss, roll out of slams (the Ignite keeps burning), and walk through Purple Flames when they are close. Mana Flask at half the blue globe. On screen, the boss's Ignite debuff timer is your stack gauge (memory: it shows in the boss's debuff row). About 1.5 s means a full 200%; about 1.9 s means the 134% fallback.",
+  "budget": "mid",
+  "difficulty": 2,
+  "risks": [
+   "FLOOR SHEET (one timeline, lone boss, plain Sentry). Flat Fire = 37 (Sentry) + 40 (two rings, memory) = 77. Final Burst ×3.74 = 288. ×2.5 increases = 720. ×0.8 Searing Flame = 576 Fire. +20% as Cold with Bracers = 691. Ignite 20%/s = 138/s. ×1.75 Searing × 1.6 tree magnitude = 387/s. ×2.64 speed (Sentry 134% fallback + Ignite III 30%) = 1,022. ×1.3 Fire Exposure (boss at 0% resistance, memory) = 1,329. ×0.9 for re-acquiring after rolls = about 1,200 DPS floor. At a full 200% stack: about 1,490.",
+   "Endgame upside (test-gated): Runemastered Sentry, base Fire 157 + 37 + 40 = 234, about ×3.0, about 3.6k floor (about 4.5k at full stack). ×1.46 more from 4 Purple stacks through Unravelling. Crits (12% base) are uncounted.",
+   "Biggest assumption: Ignites per second on a lone pinnacle. 20 stacks needs 5 per second. Burst radius is 0.6 m (cached), so a boss with about a 2 m hitbox takes about 3 bursts plus the Final Burst, about 4 hits per swing at 1.4 swings/s. That means 90% Ignite chance per hit for 200%, and the 60% fallback gives 134%. Below about 40% chance the stack is about 9, and Ignite DPS falls about 22% from the fallback.",
+   "Whether the 200% from The Sentry and the 30% from Ignite III add or multiply is unread.",
+   "Whether a Runeforged or Runemastered Sentry keeps the 1.0 line ('existing items are unaffected', line 502) is unread. This is the whole endgame step.",
+   "Into the Breach's Spirit cost with two supports is unread. If it overflows the Spirit pool, Clarity II goes first."
+  ],
+  "evidence": [
+   {
+    "claim": "The Sentry: Ignites 10% faster per Ignite inflicted recently, up to 200%; existing items unaffected; +20–30% Fire Resistance",
+    "source": "Version_1.0.0.txt lines 502–503",
+    "rank": "released"
+   },
+   {
+    "claim": "The Sentry has No Physical Damage and adds 25–32 to 40–50 Fire; Runeforged 80–134 Fire (level 38), Runemastered 118–196 Fire",
+    "source": "node tools/poe2db.mjs page \"The Sentry\"",
+    "rank": "released"
+   },
+   {
+    "claim": "Glacial Cascade: 8 Bursts, 0.6 m radius, 4.8 m wave, Final Burst 120–374%, −70% movement while attacking; 1.0: 80% attack speed, 20% gained as Cold at quality, 20% more Area instead of Attack Speed",
+    "source": "poe2db Glacial Cascade page; lines 648 and 992",
+    "rank": "released"
+   },
+   {
+    "claim": "Uhtred's Rite supports only skills with Cooldowns",
+    "source": "node tools/poe2db.mjs page \"Uhtred's Rite\"; line 1323 changes only the flask condition",
+    "rank": "released"
+   },
+   {
+    "claim": "Ignite: chance from total Flammability on the target; 20% per second of the final Fire Hit; 5 s base in 1.0",
+    "source": "poe2db Ignite page; line 543",
+    "rank": "released"
+   },
+   {
+    "claim": "Fire Exposure inflicts Exposure on Igniting; Exposure is −30% if not otherwise specified",
+    "source": "poe2db Fire Exposure page; line 547",
+    "rank": "released"
+   },
+   {
+    "claim": "Rapid Attacks II is 20% increased Attack Speed",
+    "source": "line 1278",
+    "rank": "released"
+   },
+   {
+    "claim": "Into the Breach is Persistent, Flames give 7% Chaos, Clarity I/II and Remnant Potency are recommended supports; reservation number not shown",
+    "source": "node tools/poe2db.mjs page \"Into the Breach\"",
+    "rank": "released"
+   },
+   {
+    "claim": "Blue Flame Bracers: Cold contributes to Flammability and Ignite; 120–160% increased Armour and ES",
+    "source": "line 208",
+    "rank": "released"
+   },
+   {
+    "claim": "Base mana regeneration 4% per second; ring added-Fire values; pinnacle bosses at 0% Fire Resistance",
+    "source": "memory",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "Personal feedback 'keep Uhtred's Rite' broken on purpose: its cached page limits it to skills with Cooldowns, so on Glacial Cascade it is an empty socket (L9, L12). Its socket is now Fire Exposure, a priced ×1.3.",
+   "L9: one resistance answer (Fire Exposure); Elemental Penetration and the curse are both rejected.",
+   "L15: Into the Breach is booked as reserving, with supports and a drop order.",
+   "L13: mana ledger with spend, income, deficit, time to empty and its cover. No Life is spent.",
+   "L5: largest survivable hit about 7,650 Physical, and the dodge-roll is priced against the Ignite tail and the stack.",
+   "L3/L10: one timeline; the floor sheet is multiplied out step by step and rechecked.",
+   "L17: the Ignite base comes from the final Hit, and Searing Flame's ×0.8 is applied once.",
+   "L18: Purple Chaos, the Runemastered Sentry and crits are upside lines; the floor is shown without them.",
+   "L6: levelling stand-in is Glacial Cascade's own Freeze-consume before The Sentry.",
+   "L2: every gem checked against the notes (Rapid Attacks II is 20%, not the page's 25%).",
+   "L1: no support used twice."
+  ],
+  "inCharacter": "I audited the till and found Uhtred's Rite sitting in a socket that never paid in: no cooldown, no 20%. Into the drawer it goes, and Fire Exposure takes the ×1.3. The real ledger is simple: a Hit of about 700 turned into Ignite at ×3.3 speed. That is a thin Hit with an excellent exchange rate, so the Runemastered Sentry is the deposit I am watching."
+ },
+ "handoff": {
+  "kept": [
+   "The Sentry and Glacial Cascade engine: the overwrite rule holds (a 1.52 s Ignite against a 0.71 s swing), so Ignite speed is pure damage.",
+   "Searing Flame II and Ignite III: both priced at their 1.0 values.",
+   "The ascendancy path in order: Waking Dream, Choice of Power, Unravelling (Chaos into Ignite), Chayula's Gift.",
+   "Blue Flame Bracers: now priced at ×1.2 through the quality Cold."
+  ],
+  "changed": [
+   {
+    "what": "Glacial Cascade socket 3: Uhtred's Rite becomes Fire Exposure",
+    "why": "Uhtred's Rite supports only skills with Cooldowns (cached page). Fire Exposure gives −30% Fire Resistance on Ignite, ×1.3."
+   },
+   {
+    "what": "Blue Flame Bracers kept, with a price",
+    "why": "They turn the 20% gained as Cold, and any added Physical, into Ignite base."
+   },
+   {
+    "what": "Ignite-speed assumption",
+    "why": "Added Rapid Attacks II to feed the stack; the stack fallback is kept at 134%."
+   }
+  ],
+  "added": [
+   "Rapid Attacks II on Glacial Cascade",
+   "Remnant Potency II and Clarity II on Into the Breach, with a Spirit drop order",
+   "A full rare gear plan, a Mana Flask and the mana ledger",
+   "The floor sheet: about 1.2k on the plain Sentry, about 3.6k on the Runemastered Sentry",
+   "The largest survivable hit (about 7,650 Physical) and the priced dodge-roll",
+   "The levelling stand-in (Cold Glacial Cascade with its Freeze-consume)"
+  ],
+  "cut": [
+   {
+    "what": "Uhtred's Rite",
+    "why": "It cannot support a skill with no cooldown, so the slot was worth zero."
+   },
+   {
+    "what": "Uhtred's Life Flask timing",
+    "why": "There is no longer anything for it to pay."
+   }
+  ],
+  "forNext": "The Hit is still thin: about 1.2k floor on the plain Sentry. The build's ceiling depends on whether a Runeforged or Runemastered Sentry keeps the 1.0 Ignite-speed line, and on the Ignite count per second on a pinnacle. Make those the first two day-one tests, and price socket 5 plus a real 1.0 tree path for Ignite Magnitude and Fire increases."
+ },
+ "run": {
+  "secs": 208,
+  "lookups": 9,
+  "cost": 0.9092551,
+  "agent": "claude"
+ }
+}

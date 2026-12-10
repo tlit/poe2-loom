@@ -1,0 +1,979 @@
+{
+ "before": {
+  "nodes": [
+   {
+    "id": "lightning-arrow",
+    "label": "Lightning Arrow",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "The everyday clear: chains through white packs and builds Electrocute",
+    "detail": [
+     "Attack speed 100% of base in 1.0 (was 90%)",
+     "Supports are from pre-1.0 memory and were not checked"
+    ],
+    "supports": [
+     "Electrocute",
+     "Chain",
+     "Primal Armament"
+    ]
+   },
+   {
+    "id": "endless-munitions",
+    "label": "Endless Munitions",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Deadeye: +1 projectile for both bow skills",
+    "detail": [
+     "First ascendancy pick"
+    ]
+   },
+   {
+    "id": "lightning-gear",
+    "label": "Lightning Bow & Rings",
+    "type": "gear",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Rare bow and rings stacking added lightning to attacks",
+    "detail": [
+     "Bow: +projectile levels, % lightning added, attack speed, crit",
+     "Rings: lightning added to attacks, resistances, rarity"
+    ]
+   },
+   {
+    "id": "electrocute",
+    "label": "Electrocute",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Lightning ailment built by Lightning Arrow hits",
+    "detail": [
+     "Feeds Combat Frenzy"
+    ]
+   },
+   {
+    "id": "combat-frenzy",
+    "label": "Combat Frenzy",
+    "type": "skill",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "30 Spirit: a Frenzy Charge on Electrocute, at most every 6.1-7.3 s",
+    "detail": [
+     "Pre-1.0 numbers; not in the 1.0 notes"
+    ],
+    "supports": []
+   },
+   {
+    "id": "briskwrap",
+    "label": "Briskwrap",
+    "type": "gear",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Required body: eats a corpse every 3 s, 25% chance of a Frenzy Charge",
+    "detail": [
+     "Deflection equal to 20-30% of Evasion",
+     "Flask charges from corpses",
+     "Only newly dropped copies have the 1.0 mods"
+    ]
+   },
+   {
+    "id": "snipers-mark",
+    "label": "Sniper's Mark",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "2 charges from a rare, 3 from a unique when a crit pops it",
+    "detail": [
+     "6 s cooldown",
+     "Needs a crit to pay out"
+    ],
+    "supports": []
+   },
+   {
+    "id": "max-frenzy-notables",
+    "label": "Max Frenzy Notables",
+    "type": "passive",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Former +2 notables now give +1 maximum Frenzy Charges each",
+    "detail": [
+     "1.0 removed every other tree source",
+     "Distance from the Ranger start unknown"
+    ]
+   },
+   {
+    "id": "frenzy-charges",
+    "label": "Frenzy Charges",
+    "type": "resource",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "The bank: about 1 charge every 3-4 s on white packs",
+    "detail": [
+     "Saved between packs via Frenzy Charge Duration nodes"
+    ]
+   },
+   {
+    "id": "spiral-volley",
+    "label": "Spiral Volley",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Charge dump: 2 chains and 60% more per charge, 100% more if any used",
+    "detail": [
+     "Added Attack Time now scales with attack speed",
+     "Quality doubling chance 10% (was 20%)"
+    ],
+    "supports": [
+     "Perpetual Charge",
+     "Brutality I",
+     "Hourglass"
+    ]
+   },
+   {
+    "id": "brutality-i",
+    "label": "Brutality I",
+    "type": "support",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Extra physical, but 50% less Elemental Damage",
+    "detail": [
+     "Halves the lightning the gear is built to add"
+    ]
+   },
+   {
+    "id": "hourglass",
+    "label": "Hourglass",
+    "type": "support",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Puts a long cooldown on the farming spender",
+    "detail": [
+     "Suits a boss, not a breach"
+    ]
+   },
+   {
+    "id": "gathering-winds",
+    "label": "Gathering Winds",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Tailwind on every skill use; lost when hit",
+    "detail": [
+     "Movement speed for maps per hour"
+    ]
+   },
+   {
+    "id": "wind-dancer",
+    "label": "Wind Dancer",
+    "type": "skill",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Filler evasion buff; 40% more per stage in 1.0 (was 50%)",
+    "detail": [
+     "Builder said to drop it for a Herald if Spirit allows"
+    ],
+    "supports": []
+   },
+   {
+    "id": "evasion-life",
+    "label": "Evasion & Life",
+    "type": "defence",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "60-70% evade, 4.5-5k Life, flasks fed by corpses",
+    "detail": [
+     "Deflection only with Briskwrap",
+     "No recovery without corpses",
+     "Charm 'for whatever juice brings'"
+    ]
+   },
+   {
+    "id": "map-clear",
+    "label": "Map Clear",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Lightning Arrow trash clear, Spiral Volley bomb on dense packs",
+    "detail": [
+     "Three buttons per pack"
+    ]
+   },
+   {
+    "id": "boss-burst",
+    "label": "Boss Burst",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "One charged spin per Mark cycle; no sustained boss plan",
+    "detail": [
+     "3 charges: about 280% more, once per 6 s"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "endless-munitions",
+    "to": "lightning-arrow",
+    "kind": "scales",
+    "label": "+1 arrow"
+   },
+   {
+    "from": "lightning-gear",
+    "to": "lightning-arrow",
+    "kind": "scales",
+    "label": "added lightning"
+   },
+   {
+    "from": "lightning-gear",
+    "to": "spiral-volley",
+    "kind": "scales",
+    "label": "added lightning"
+   },
+   {
+    "from": "brutality-i",
+    "to": "lightning-gear",
+    "kind": "conflicts",
+    "label": "halves elemental"
+   },
+   {
+    "from": "brutality-i",
+    "to": "spiral-volley",
+    "kind": "scales",
+    "label": "extra physical"
+   },
+   {
+    "from": "hourglass",
+    "to": "spiral-volley",
+    "kind": "conflicts",
+    "label": "cooldown on spender"
+   },
+   {
+    "from": "lightning-arrow",
+    "to": "electrocute",
+    "kind": "triggers",
+    "label": "builds Electrocute"
+   },
+   {
+    "from": "electrocute",
+    "to": "combat-frenzy",
+    "kind": "triggers",
+    "label": "on Electrocute"
+   },
+   {
+    "from": "combat-frenzy",
+    "to": "frenzy-charges",
+    "kind": "sustains",
+    "label": "1 per 6-7 s"
+   },
+   {
+    "from": "briskwrap",
+    "to": "frenzy-charges",
+    "kind": "sustains",
+    "label": "25% per corpse"
+   },
+   {
+    "from": "snipers-mark",
+    "to": "frenzy-charges",
+    "kind": "sustains",
+    "label": "2-3 on pop"
+   },
+   {
+    "from": "max-frenzy-notables",
+    "to": "frenzy-charges",
+    "kind": "scales",
+    "label": "+1 max each"
+   },
+   {
+    "from": "frenzy-charges",
+    "to": "spiral-volley",
+    "kind": "scales",
+    "label": "+60%, +2 chains"
+   },
+   {
+    "from": "lightning-arrow",
+    "to": "map-clear",
+    "kind": "enables",
+    "label": "chains trash"
+   },
+   {
+    "from": "spiral-volley",
+    "to": "map-clear",
+    "kind": "enables",
+    "label": "dense packs"
+   },
+   {
+    "from": "spiral-volley",
+    "to": "boss-burst",
+    "kind": "enables",
+    "label": "charged spin"
+   },
+   {
+    "from": "briskwrap",
+    "to": "evasion-life",
+    "kind": "sustains",
+    "label": "Deflection, flasks"
+   },
+   {
+    "from": "wind-dancer",
+    "to": "evasion-life",
+    "kind": "scales",
+    "label": "filler evasion"
+   },
+   {
+    "from": "evasion-life",
+    "to": "gathering-winds",
+    "kind": "enables",
+    "label": "keeps Tailwind"
+   },
+   {
+    "from": "gathering-winds",
+    "to": "map-clear",
+    "kind": "sustains",
+    "label": "Tailwind speed"
+   }
+  ],
+  "groups": [
+   {
+    "id": "clear-engine",
+    "label": "Clear Engine",
+    "note": "Lightning Arrow chains trash and builds Electrocute",
+    "nodes": [
+     "endless-munitions",
+     "lightning-arrow",
+     "electrocute",
+     "map-clear"
+    ]
+   },
+   {
+    "id": "charge-bank",
+    "label": "Charge Bank",
+    "note": "Four slow sources fill one Frenzy counter",
+    "nodes": [
+     "combat-frenzy",
+     "briskwrap",
+     "snipers-mark",
+     "max-frenzy-notables",
+     "frenzy-charges"
+    ]
+   },
+   {
+    "id": "the-spin",
+    "label": "The Spin",
+    "note": "Spiral Volley and its clashing supports",
+    "nodes": [
+     "spiral-volley",
+     "brutality-i",
+     "hourglass",
+     "boss-burst"
+    ]
+   },
+   {
+    "id": "speed-defence",
+    "label": "Speed & Defence",
+    "note": "Evasion keeps Tailwind up",
+    "nodes": [
+     "gathering-winds",
+     "wind-dancer",
+     "evasion-life"
+    ]
+   }
+  ]
+ },
+ "after": {
+  "nodes": [
+   {
+    "id": "lightning-arrow",
+    "label": "Lightning Arrow",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Held in maps: arrow converts 80% phys, beams 100% and chain twice",
+    "detail": [
+     "Chain and Primal Armament dropped",
+     "Third socket left open"
+    ],
+    "supports": [
+     "Electrocute",
+     "Lightning Penetration"
+    ]
+   },
+   {
+    "id": "lightning-penetration",
+    "label": "Lightning Penetration",
+    "type": "support",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Can no longer be obtained in 1.0; became Elemental Penetration",
+    "detail": [
+     "1.0 notes line 1240",
+     "Replacement's numbers not published"
+    ]
+   },
+   {
+    "id": "endless-munitions",
+    "label": "Endless Munitions",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Deadeye: +1 projectile for both bow skills",
+    "detail": [
+     "First ascendancy pick"
+    ]
+   },
+   {
+    "id": "rare-bow",
+    "label": "Physical Bow",
+    "type": "gear",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "One damage type: physical bow, gloves and rings",
+    "detail": [
+     "Lightning Arrow converts it; Spiral Volley keeps it physical"
+    ]
+   },
+   {
+    "id": "electrocute",
+    "label": "Electrocute",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Lightning ailment; no longer stops Shock in 1.0",
+    "detail": [
+     "Line 1191"
+    ]
+   },
+   {
+    "id": "herald-of-thunder",
+    "label": "Herald of Thunder",
+    "type": "skill",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Shocked kills call bolts on the next 2-3 hits; replaces Wind Dancer",
+    "detail": [
+     "30 Spirit; pre-1.0 numbers"
+    ],
+    "supports": []
+   },
+   {
+    "id": "combat-frenzy",
+    "label": "Combat Frenzy",
+    "type": "skill",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "A Frenzy Charge on Electrocute, at most every 6.1-7.3 s",
+    "detail": [
+     "Pre-1.0 figure",
+     "Charge Profusion II chance assumed about 30%"
+    ],
+    "supports": [
+     "Charge Profusion II"
+    ]
+   },
+   {
+    "id": "briskwrap",
+    "label": "Briskwrap",
+    "type": "gear",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Optional upgrade over a rare evasion body",
+    "detail": [
+     "Without it: about 30% fewer spins and no Deflection",
+     "Only copies with 'Consume a Corpse' have the 1.0 mods"
+    ]
+   },
+   {
+    "id": "snipers-mark",
+    "label": "Sniper's Mark",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "2-3 charges on a crit pop; 98% pop at 20% crit",
+    "detail": [
+     "6 s cooldown, 8 s duration",
+     "30% chance of 1 more charge"
+    ],
+    "supports": [
+     "Charge Profusion I"
+    ]
+   },
+   {
+    "id": "max-frenzy-notables",
+    "label": "Max Frenzy Notables",
+    "type": "passive",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Former +2 notables give +1 each; 1.0 tree not imported",
+    "detail": [
+     "Line 806"
+    ]
+   },
+   {
+    "id": "frenzy-charges",
+    "label": "Frenzy Charges",
+    "type": "resource",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "About 0.2-0.28 a second: a 2-charge spin every 7-10 s",
+    "detail": [
+     "Rule: spin at 2 or more"
+    ]
+   },
+   {
+    "id": "spiral-volley",
+    "label": "Spiral Volley",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "1 + 0.6 x charges, times 2: 4.4x at 2 charges, 5.6x at 3",
+    "detail": [
+     "Each target hit once per spin",
+     "Ricochet I costs 120%"
+    ],
+    "supports": [
+     "Perpetual Charge",
+     "Brutality I",
+     "Ricochet I"
+    ]
+   },
+   {
+    "id": "brutality-i",
+    "label": "Brutality I",
+    "type": "support",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "25% as extra physical; its 50% less elemental has nothing to halve",
+    "detail": [
+     "Line 1157"
+    ]
+   },
+   {
+    "id": "body-rune",
+    "label": "Body Rune Leech",
+    "type": "gear",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Bow rune leeches 8% of Physical Damage as Life",
+    "detail": [
+     "Line 1371",
+     "Strong on spins, weak on Lightning Arrow"
+    ]
+   },
+   {
+    "id": "gathering-winds",
+    "label": "Gathering Winds",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Tailwind on every skill use; not counted as defence",
+    "detail": [
+     "Lost when hit"
+    ]
+   },
+   {
+    "id": "evasion-life",
+    "label": "Evasion & Life",
+    "type": "defence",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "60-65% evade, 5-5.5k Life, Thawing Charm, chaos 30% then 50%",
+    "detail": [
+     "Deflection only at the Briskwrap stage",
+     "Stun Threshold named with no number"
+    ]
+   },
+   {
+    "id": "map-clear",
+    "label": "Map Clear",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Hold Lightning Arrow, Herald bolts, spin at 2 charges",
+    "detail": [
+     "One or two buttons per pack"
+    ]
+   },
+   {
+    "id": "boss-burst",
+    "label": "Boss Burst",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Mark then spin: about 40-60% on top of Lightning Arrow",
+    "detail": [
+     "Not a pinnacle killer",
+     "No Lightning Arrow DPS figure"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "endless-munitions",
+    "to": "lightning-arrow",
+    "kind": "scales",
+    "label": "+1 arrow"
+   },
+   {
+    "from": "rare-bow",
+    "to": "lightning-arrow",
+    "kind": "converts",
+    "label": "phys to lightning"
+   },
+   {
+    "from": "rare-bow",
+    "to": "spiral-volley",
+    "kind": "scales",
+    "label": "stays physical"
+   },
+   {
+    "from": "lightning-penetration",
+    "to": "lightning-arrow",
+    "kind": "scales",
+    "label": "removed in 1.0"
+   },
+   {
+    "from": "brutality-i",
+    "to": "spiral-volley",
+    "kind": "scales",
+    "label": "+25% physical"
+   },
+   {
+    "from": "lightning-arrow",
+    "to": "electrocute",
+    "kind": "triggers",
+    "label": "builds Electrocute"
+   },
+   {
+    "from": "lightning-arrow",
+    "to": "herald-of-thunder",
+    "kind": "triggers",
+    "label": "Shocked kills"
+   },
+   {
+    "from": "electrocute",
+    "to": "combat-frenzy",
+    "kind": "triggers",
+    "label": "on Electrocute"
+   },
+   {
+    "from": "combat-frenzy",
+    "to": "frenzy-charges",
+    "kind": "sustains",
+    "label": "1 per 6-7 s"
+   },
+   {
+    "from": "briskwrap",
+    "to": "frenzy-charges",
+    "kind": "sustains",
+    "label": "optional, 25%"
+   },
+   {
+    "from": "snipers-mark",
+    "to": "frenzy-charges",
+    "kind": "sustains",
+    "label": "2-3 on pop"
+   },
+   {
+    "from": "max-frenzy-notables",
+    "to": "frenzy-charges",
+    "kind": "scales",
+    "label": "+1 max each"
+   },
+   {
+    "from": "frenzy-charges",
+    "to": "spiral-volley",
+    "kind": "scales",
+    "label": "+0.6x, +2 chains"
+   },
+   {
+    "from": "spiral-volley",
+    "to": "body-rune",
+    "kind": "enables",
+    "label": "physical hits leech"
+   },
+   {
+    "from": "lightning-arrow",
+    "to": "body-rune",
+    "kind": "conflicts",
+    "label": "mostly lightning"
+   },
+   {
+    "from": "body-rune",
+    "to": "evasion-life",
+    "kind": "sustains",
+    "label": "corpse-free recovery"
+   },
+   {
+    "from": "briskwrap",
+    "to": "evasion-life",
+    "kind": "sustains",
+    "label": "Deflection, flasks"
+   },
+   {
+    "from": "evasion-life",
+    "to": "gathering-winds",
+    "kind": "enables",
+    "label": "keeps Tailwind"
+   },
+   {
+    "from": "lightning-arrow",
+    "to": "map-clear",
+    "kind": "enables",
+    "label": "held in maps"
+   },
+   {
+    "from": "herald-of-thunder",
+    "to": "map-clear",
+    "kind": "enables",
+    "label": "pack bolts"
+   },
+   {
+    "from": "spiral-volley",
+    "to": "map-clear",
+    "kind": "enables",
+    "label": "2-charge spins"
+   },
+   {
+    "from": "spiral-volley",
+    "to": "boss-burst",
+    "kind": "enables",
+    "label": "one hit per Mark"
+   },
+   {
+    "from": "gathering-winds",
+    "to": "map-clear",
+    "kind": "sustains",
+    "label": "Tailwind speed"
+   }
+  ],
+  "groups": [
+   {
+    "id": "clear-engine",
+    "label": "Clear Engine",
+    "note": "Lightning Arrow, Shock and Herald bolts",
+    "nodes": [
+     "lightning-arrow",
+     "lightning-penetration",
+     "endless-munitions",
+     "electrocute",
+     "herald-of-thunder",
+     "map-clear"
+    ]
+   },
+   {
+    "id": "charge-bank",
+    "label": "Charge Bank",
+    "note": "Electrocute in maps, Mark on bosses, Briskwrap if owned",
+    "nodes": [
+     "combat-frenzy",
+     "briskwrap",
+     "snipers-mark",
+     "max-frenzy-notables",
+     "frenzy-charges"
+    ]
+   },
+   {
+    "id": "the-spin",
+    "label": "The Spin",
+    "note": "One physical bow feeds the spender",
+    "nodes": [
+     "rare-bow",
+     "spiral-volley",
+     "brutality-i",
+     "boss-burst"
+    ]
+   },
+   {
+    "id": "speed-defence",
+    "label": "Speed & Defence",
+    "note": "Evasion, leech and Tailwind",
+    "nodes": [
+     "gathering-winds",
+     "body-rune",
+     "evasion-life"
+    ]
+   }
+  ]
+ },
+ "bugs": [
+  {
+   "title": "Brutality halves lightning gear",
+   "detail": "Brutality I's 50% less Elemental Damage on Spiral Volley cancels the added lightning that the bow and rings stack. The Off-Meta Alchemist showed the build's damage types working against each other.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist"
+   ],
+   "before": [
+    "brutality-i",
+    "lightning-gear",
+    "spiral-volley"
+   ],
+   "status": "fixed",
+   "fix": "The bow, gloves and rings went physical, so Brutality I has no elemental damage to halve and Lightning Arrow converts the physical.",
+   "after": [
+    "rare-bow",
+    "brutality-i",
+    "spiral-volley"
+   ]
+  },
+  {
+   "title": "Cooldown on the spender",
+   "detail": "Hourglass puts a long cooldown on the button pressed at every dense pack, which suits a boss but not a breach. The Off-Meta Alchemist flagged it as the wrong trade for a farmer.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist"
+   ],
+   "before": [
+    "hourglass",
+    "spiral-volley"
+   ],
+   "status": "fixed",
+   "fix": "Hourglass was swapped for Ricochet I, and its 120% cost is carried into the mana plan.",
+   "after": [
+    "spiral-volley"
+   ]
+  },
+  {
+   "title": "Charges come too slowly",
+   "detail": "At about one charge every 3-4 s, most spins use 1-2 charges, so the advertised 6-chain spin is a rare-pack event, and boss damage is a burst once per 6 s. The Off-Meta Alchemist, Pinnacle Bosser, Fresh Exile and Returning Casual all raised it.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "Fresh Exile",
+    "The Returning Casual"
+   ],
+   "before": [
+    "frenzy-charges",
+    "combat-frenzy",
+    "spiral-volley"
+   ],
+   "status": "partly",
+   "fix": "Charge Profusion I and II, a 'spin at 2' rule and honest income figures were added, but a spin still comes only every 7-10 s and rests on a pre-1.0 Combat Frenzy figure.",
+   "after": [
+    "frenzy-charges",
+    "combat-frenzy",
+    "snipers-mark"
+   ]
+  },
+  {
+   "title": "Briskwrap marked required",
+   "detail": "Only newly dropped Briskwraps have the 1.0 mods, yet the build's charges, Deflection and recovery all hung on it. The League-Start Guide Writer, Hardcore Survivalist, Returning Casual, Fresh Exile and Diablo Convert all asked for a fallback.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The League-Start Guide Writer",
+    "The Hardcore Survivalist",
+    "The Returning Casual",
+    "Fresh Exile",
+    "The Diablo Convert"
+   ],
+   "before": [
+    "briskwrap"
+   ],
+   "status": "fixed",
+   "fix": "Briskwrap is now an optional upgrade over a rare evasion body, with the loss given (about 30% fewer spins and no Deflection).",
+   "after": [
+    "briskwrap",
+    "evasion-life"
+   ]
+  },
+  {
+   "title": "No corpse-free recovery",
+   "detail": "Evasion and about 4.5k Life were the only layers, recovery came from corpses alone, and the ailment answer was a charm 'for whatever juice brings'. The Hardcore Survivalist and League-Start Guide Writer called this thin for juiced maps and bosses.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The Hardcore Survivalist",
+    "The League-Start Guide Writer"
+   ],
+   "before": [
+    "evasion-life",
+    "briskwrap"
+   ],
+   "status": "partly",
+   "fix": "A Body Rune leech, a Thawing Charm and chaos resistance targets were added, but leech barely works on Lightning Arrow and there is still no second layer without Briskwrap.",
+   "after": [
+    "body-rune",
+    "evasion-life"
+   ]
+  },
+  {
+   "title": "Unchecked Lightning Arrow supports",
+   "detail": "Chain and Primal Armament came from pre-1.0 memory, and Wind Dancer was filler. The Off-Meta Alchemist, Pinnacle Bosser, Guide Writer and Hardcore Survivalist all asked for a skill set checked against 1.0.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The League-Start Guide Writer",
+    "The Hardcore Survivalist"
+   ],
+   "before": [
+    "lightning-arrow",
+    "wind-dancer"
+   ],
+   "status": "partly",
+   "fix": "Chain, Primal Armament and Wind Dancer went, but the replacement Lightning Penetration no longer exists in 1.0 and the third socket is empty.",
+   "after": [
+    "lightning-arrow",
+    "lightning-penetration",
+    "herald-of-thunder"
+   ]
+  }
+ ],
+ "newBugs": [
+  {
+   "title": "Lightning Penetration is gone",
+   "detail": "Line 1240 of the 1.0 notes says Lightning Penetration can no longer be obtained, and existing copies become Elemental Penetration, whose numbers are unpublished. The Off-Meta Alchemist, Pinnacle Bosser, Guide Writer and Hardcore Survivalist all fact-checked it as wrong.",
+   "severity": "high",
+   "factcheck": true,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The League-Start Guide Writer",
+    "The Hardcore Survivalist"
+   ],
+   "after": [
+    "lightning-penetration",
+    "lightning-arrow"
+   ]
+  },
+  {
+   "title": "Empty Lightning Arrow socket",
+   "detail": "The main clear skill has one real support and a third socket left to 'any AoE support you trust'. Every newcomer critic, the Off-Meta Alchemist and the Guide Writer asked for a named support.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The League-Start Guide Writer",
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The Returning Casual"
+   ],
+   "after": [
+    "lightning-arrow"
+   ]
+  },
+  {
+   "title": "Too many charge systems",
+   "detail": "Five buttons, two auras and six charge sources feeding one counter make a lot to learn for a 'hold one button' farmer. The Diablo Convert, Fresh Exile, Returning Casual and Hardcore Survivalist all found it too busy.",
+   "severity": "low",
+   "factcheck": false,
+   "critics": [
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The Returning Casual",
+    "The Hardcore Survivalist"
+   ],
+   "after": [
+    "frenzy-charges",
+    "snipers-mark",
+    "combat-frenzy"
+   ]
+  }
+ ]
+}

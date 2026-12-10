@@ -1,0 +1,256 @@
+{
+ "id": "001-survivalist",
+ "round": 1,
+ "persona": "survivalist",
+ "personaName": "The Hardcore Survivalist",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "The Shell Game: Biting Gale Turtle Warbringer",
+  "pitch": "A one-hand mace and shield Warbringer that stacks five defence layers on top of the reworked The Biting Gale: every Heavy Stun from Boneshatter pays out Endurance Charges, and while you hold even one, every hit against you is Deflected. Totems soak 30% of each hit, a Warbringer spirit turtle tops the charges up every six seconds, and Turtle Charm cuts blocked hits to 15%, so this is a Hardcore SSF character that cannot be one-shot and still clears with shockwaves.",
+  "class": "Warrior",
+  "ascendancy": "Warbringer: Answered Call, then Wooden Wall, then Turtle Charm, then a fourth notable for damage or stun (my memory has Imploding Impacts or a Warcry notable, which is speculative; check the 1.0 tree)",
+  "engine": "Damage comes from Boneshatter's Shockwave (200 to 724% attack damage, plus 50% more for Shockwaves from a Unique enemy). Boneshatter cannot build stun itself, so Rolling Slam and Resonating Shield build stun until the target is Primed, and then Boneshatter Heavy Stuns it. In 1.0 that Heavy Stun also gives 1 Endurance Charge from a Normal or Magic monster, 2 from a Rare and 3 from a Unique. The charges feed The Biting Gale ('Deflect all Hits you take while you have Endurance Charges'), and each deflected hit that still damages you costs one charge. That is the loop: stun, gain charges, deflect, spend charges, stun again. Placing Ancestral Warrior Totem triggers Ancestral Spirits through Answered Call. In 1.0 the Ancestral Spirit Turtle gives an Endurance Charge every 6 s inside its aura, so the loop keeps going between packs. Wooden Wall sends 30% of each hit to the nearest totem first. Enduring Impact II on Boneshatter adds a 15% Surpassing chance per enemy Power for extra charges on Heavy Stun.",
+  "skills": [
+   {
+    "name": "Boneshatter",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Enduring Impact II",
+     "Concentrated Area",
+     "Brutality I",
+     "Heft"
+    ],
+    "why": "Shockwave payoff plus Endurance Charges on Heavy Stun (1.0 patch notes), which keeps Biting Gale's deflection running. Supports after Enduring Impact II are suggestions, not checked against 1.0."
+   },
+   {
+    "name": "Rolling Slam",
+    "role": "clear",
+    "set": 1,
+    "supports": [
+     "Magnified Area I",
+     "Vanguard II"
+    ],
+    "why": "Builds stun to Prime packs. It gets 20% more area in 1.0, and Vanguard II now gives 15 to 300 Guard on Heavy Stun, which adds another buffer."
+   },
+   {
+    "name": "Resonating Shield",
+    "role": "single-target",
+    "set": 1,
+    "supports": [
+     "Heavy Swing"
+    ],
+    "why": "Builds stun on bosses from behind the shield, so Boneshatter can then Heavy Stun them for 3 charges and the 50% more Shockwave. The support is a placeholder."
+   },
+   {
+    "name": "Ancestral Warrior Totem",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Escalating Totems"
+    ],
+    "why": "No longer costs mana to place in 1.0 and gets 6% attack speed per active totem. Placing it triggers Ancestral Spirits through Answered Call, and it is the body Wooden Wall sends damage to. Escalating Totems is new in 1.0 and its text is unchecked (speculative)."
+   },
+   {
+    "name": "Ancestral Spirits",
+    "role": "minion",
+    "set": 1,
+    "supports": [
+     "Meat Shield I",
+     "Magnified Area I"
+    ],
+    "why": "Granted by Answered Call. The Turtle spirit gives an Endurance Charge every 6 s in its aura (1.0). Its aura area scales with area of effect after a bug fix, so it gets Magnified Area I. Whether you can choose the Turtle every time is unverified."
+   },
+   {
+    "name": "Shield Wall",
+    "role": "utility",
+    "set": 1,
+    "supports": [],
+    "why": "An instant wall to break line of sight against ranged packs while charges rebuild. Its base attack time is 1 s in 1.0."
+   },
+   {
+    "name": "Shield Charge",
+    "role": "movement",
+    "set": 1,
+    "supports": [],
+    "why": "Moves you with the shield up and staggers the pack you land in."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "body",
+    "name": "The Biting Gale",
+    "why": "The whole engine: 70 to 100% increased Armour, +60 to 80 Life, +10 to 15% all Elemental Resistances, and Deflect all Hits while you have Endurance Charges.",
+    "required": true
+   },
+   {
+    "slot": "weapon",
+    "name": "Rare one-hand Mace: % increased Physical Damage, adds Physical Damage, Attack Speed, +Strength",
+    "why": "Boneshatter needs a mace. An SSF-craftable rare is enough.",
+    "required": true
+   },
+   {
+    "slot": "offhand",
+    "name": "Rare Tower Shield: high Armour, +Life, Resistances, +% Block",
+    "why": "Turtle Charm raises maximum Block to 75% and cuts blocked hits to 15% damage. Resonating Shield and Shield Wall scale with the shield.",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Molten Tenet (if found) or rare Armour, Life, Resistances",
+    "why": "Molten Tenet makes 25 to 50% of Armour apply to Fire Damage and Recoups 10% of Fire Damage prevented as Life. A good find, not a requirement. That it is a glove slot is from memory (Infernoclasp).",
+    "required": false
+   },
+   {
+    "slot": "helmet",
+    "name": "Rare: Life, Armour, Resistances, Stun Threshold",
+    "why": "Resistance patching.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare: Movement Speed, Life, Resistances",
+    "why": "Cap resistances, especially Chaos.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare: Strength, Life, Resistances",
+    "why": "Strength scales Ancestral Spirits' damage (1% per 1 Str).",
+    "required": false
+   },
+   {
+    "slot": "belt",
+    "name": "Rare: Life, Resistances, Flask Charges",
+    "why": "Recovery.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Recovery layer.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Stone Charm / Thawing Charm / Antidote Charm",
+    "why": "Answers to stun, freeze and poison for Hardcore. The names are from memory.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Endurance Charge",
+    "why": "More charges and longer charges mean more time Deflecting.",
+    "nodes": []
+   },
+   {
+    "keyword": "Block chance",
+    "why": "The Warbringer small block nodes are 8% in 1.0. Aim for 50% or more to make Turtle Charm count.",
+    "nodes": []
+   },
+   {
+    "keyword": "Totem Life",
+    "why": "Wooden Wall sends 30% of each hit to the totem, and Ancestral Spirits use totem life modifiers. 37 new Totem passives were added in 1.0.",
+    "nodes": []
+   },
+   {
+    "keyword": "maximum Life",
+    "why": "The pool.",
+    "nodes": []
+   },
+   {
+    "keyword": "Armour",
+    "why": "Physical mitigation under everything else.",
+    "nodes": []
+   },
+   {
+    "keyword": "Stun Buildup / Heavy Stun",
+    "why": "Faster Priming means more charges.",
+    "nodes": []
+   },
+   {
+    "keyword": "Maximum Resistances",
+    "why": "75% is not enough in Hardcore.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Layer 1, Deflection: every hit is Deflected while you hold one Endurance Charge or more. Deflection prevents less in 1.0 (Biting Gale has -10%); how much it prevents is from memory, roughly 30 to 40%, unverified.",
+   "Layer 2, Wooden Wall: 30% of hit damage goes to the nearest totem's life first.",
+   "Layer 3, Block: 50 to 75% Block, with blocked hits doing 15% damage (Turtle Charm).",
+   "Layer 4, Armour: about 10 to 15k from Biting Gale plus a tower shield, against physical hits. Molten Tenet extends it to fire if you find it.",
+   "Layer 5, Guard: Vanguard II gives 15 to 300 Guard per Heavy Stun.",
+   "Pool: 4,500 to 5,500 Life, with Elemental Resistances capped and Chaos resistance at 30% or more.",
+   "Ailments: you cannot be Heavy Stunned while blocking; Stun, Freeze and Poison are handled by charms."
+  ],
+  "progression": {
+   "levelling": "Mace with Rolling Slam and Boneshatter from Act 1; pick up a shield early. Take Answered Call and Wooden Wall first, because totems carry you through the campaign.",
+   "earlyMaps": "Wear The Biting Gale once found; until then, wear a rare Full Plate. Take Turtle Charm and push block. Craft a rare mace.",
+   "endgame": "Biting Gale with 3 to 4 Endurance Charges, 60% or more Block, and a 6-link Boneshatter. Push Shockwave damage with mace crafts and Strength."
+  },
+  "playstyle": "Plant a totem, Rolling Slam the pack, then Boneshatter the Primed targets for Shockwaves and charges. Before a boss, place the totem and spirit turtle, then alternate Resonating Shield and Boneshatter. Steady and slow, never on low life.",
+  "budget": "low",
+  "difficulty": 3,
+  "risks": [
+   "Biting Gale 'Lose 1 Endurance Charge when you take Damage from a deflected Hit': many small hits can drain your charges faster than Boneshatter refills them. Test against swarming packs.",
+   "I have not verified Deflection's base damage prevention in 1.0. If it is low, layer 1 is weaker than shown here.",
+   "Ancestral Spirits may summon a random spirit; whether the Turtle is guaranteed is unconfirmed.",
+   "Boneshatter's 0.45 s added attack time makes it slow.",
+   "Escalating Totems and the fourth ascendancy notable are not checked against 1.0 text."
+  ],
+  "evidence": [
+   {
+    "claim": "The Biting Gale (formerly Kingsguard): 70-100% Armour, +60-80 Life, 10-15% Elemental Resistances, Deflect all Hits while you have Endurance Charges, -10% Deflection, lose 1 charge per deflected hit that damages you.",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 265; poe2db Kingsguard page",
+    "rank": "released"
+   },
+   {
+    "claim": "Boneshatter grants Endurance Charges on Stun (1/2/3 for Normal or Magic/Rare/Unique) and has 0.45 s added attack time.",
+    "source": "Version_1.0.0.txt line 918",
+    "rank": "released"
+   },
+   {
+    "claim": "The Ancestral Spirit Turtle gives an Endurance Charge every 6 s inside its aura.",
+    "source": "Version_1.0.0.txt line 598",
+    "rank": "released"
+   },
+   {
+    "claim": "Wooden Wall: 30% of hit damage is taken from the nearest totem first.",
+    "source": "Version_1.0.0.txt line 593; poe2db Wooden Wall",
+    "rank": "released"
+   },
+   {
+    "claim": "Turtle Charm: 15% of damage from blocked hits; maximum Block is 75%.",
+    "source": "Version_1.0.0.txt line 592; poe2db Turtle Charm",
+    "rank": "released"
+   },
+   {
+    "claim": "Answered Call triggers Ancestral Spirits on Totem summon and gives +1 totem.",
+    "source": "poe2db Answered Call",
+    "rank": "released"
+   },
+   {
+    "claim": "Vanguard II gives 15-300 Guard on Heavy Stun; Enduring Impact II gives 15% Surpassing chance for an Endurance Charge per enemy Power on Heavy Stun.",
+    "source": "Version_1.0.0.txt lines 1199, 1329",
+    "rank": "released"
+   },
+   {
+    "claim": "Ancestral Warrior Totem has no placement mana cost and 6% attack speed per active totem.",
+    "source": "Version_1.0.0.txt lines 616, 917",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "none: this is the first round"
+  ],
+  "inCharacter": "Count them: Deflection, a totem taking 30%, Block at 15%, Armour, Guard, and then Life. Six layers before anything reaches the health bar, and every one of them can be found or crafted in SSF. The damage is fine; the point is that you will still be alive at level 100."
+ },
+ "run": {
+  "secs": 79,
+  "lookups": 5,
+  "cost": 0.5153125,
+  "agent": "claude"
+ }
+}

@@ -1,0 +1,376 @@
+{
+ "leg": 4,
+ "stage": "Finish",
+ "persona": "defence-auditor",
+ "personaName": "The Defence Auditor",
+ "build": {
+  "title": "The Sentry's Ledger: a Walking Burn on the Solar Orb",
+  "pitch": "An Acolyte of Chayula drops Solar Orb under the boss and keeps walking. The orb Ignites the boss every 1.4 s, and The Sentry makes each Ignite burn up to three times faster. Because the next pulse lands before the faster Ignite runs out, none of the burn is wasted. The player's own engine runs on top: every Ignite fires Fireflower, Ruby, Cast on Charm Use, and Explosive Transmutation consumes and resets the burn. The self-hits that drive it also keep Ghost Dance's Energy Shield regeneration switched on, so the build's main recovery works on a lone boss.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Waking Dream, Chayula's Gift, Choice of Power, Unravelling (option: Your Chaos Damage also contributes to Flammability and Ignite Magnitudes)",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Waking Dream",
+    "why": "Grants Into the Breach, which makes a Flame of Chayula every 1.4 s within 8.5 m (cached page). These Flames are the Remnants that Explosive Transmutation explodes, so this node is now part of the engine, not upside. It reserves Spirit (HasReservation on the cached page; L15). It is required for Unravelling (1.0 line 759)."
+   },
+   {
+    "order": 2,
+    "node": "Chayula's Gift",
+    "why": "Mitigation the engine never spends. 20% of Physical Damage is taken as Chaos in 1.0 (line 763). Chaos Resistance is doubled (40% from gear becomes 80%), so that fifth of a Physical hit arrives as 4% of the hit."
+   },
+   {
+    "order": 3,
+    "node": "Choice of Power",
+    "why": "Makes every Flame Purple (7% extra Chaos per stack, Into the Breach page) and gives Remnants 50% increased effect. Purple Remnants pick Explosive Transmutation's Chaos explosion (139–259 at gem 20, cached page), and the floor counts that. The Purple stacks on the pulse hits are upside only (they depend on pickups)."
+   },
+   {
+    "order": 4,
+    "node": "Unravelling",
+    "why": "Chaos-into-Ignite option (line 761). Its only source is Choice of Power's Purple stacks on the orb pulses and on Living Bomb. At about 4 stacks that is +28% Chaos, which feeds the pulse Ignites only. The orb's guaranteed Ignite is 'as though dealing Fire' and gains nothing. Counted as upside (L19): worth about +40 DPS gem-only. It is the first node to respec if a better 1.0 notable appears."
+   }
+  ],
+  "engine": "WHAT YOU PRESS: Solar Orb, every 10 s or when the boss leaves it. Everything else is triggered. DAMAGE: Solar Orb pulses every 1.4 s (208–311 Fire at gem 21) and Ignites enemies within 1 m 'as though dealing' 330–494 Fire at gem 21. That is gem 20 plus Fireflower's minimum +1 to Fire Skills, from the cached level table row. The Ignite is guaranteed, so there is no roll against a pinnacle's threshold (L20). Ignite is 20%/s of that figure (L17). THE NEW PART: re-Ignites arrive every 1.4 s and Ignite lasts 4.5 s (5 s from line 543, minus Swift Affliction II's 10%). Any Ignite speed up to 4.5 / 1.4 = ×3.2 is therefore pure damage. The Sentry (1.0: 10% faster per Ignite you inflicted recently, up to 200%, line 501) plus Ignite III's 30% (line 1231) reaches ×3.3, just over the ceiling. THE PLAYER'S ENGINE, KEPT: each Ignite deals Fireflower's 100 Fire to you. That Hit fires the Ruby Charm, and the Ruby use gives Bijouborne's Cast on Charm Use 2 Energy per charge (40 per use), which casts Living Bomb. Living Bomb leaves a Fire Infusion Remnant. Flames of Chayula and that Remnant explode through Explosive Transmutation when you walk over them, and Elemental Discharge on Explosive Transmutation consumes the Ignite. The next pulse or Living Bomb re-Ignites, which adds to The Sentry's count again. FLOOR (gem-only, boss at 0% Fire Resistance, one timeline): Ignite 0.2 × 412 = 82.4/s × 1.75 (Searing Flame II, line 1298) × 1.3 (Swift Affliction II, line 1314) × 1.3 (Fire Exposure, line 548) = 243.7/s × 1.3 (Ignite III speed only) = 316.8/s. Uptime: ×0.8 for the orb sitting under the boss, × 0.70 for consumption (0.43 pickups/s at 60% of 0.71 Flames/s, each costing about 0.7 s until the next pulse). That gives 316.8 × 0.56 = 177. Pulse hits: 259.5 × 0.8 (Searing Flame II) × 1.3 / 1.4 s × 0.8 = 154. Explosive Transmutation Chaos explosions: 199 × 0.43/s = 86. FLOOR ≈ 417 DPS. Living Bomb, Elemental Discharge's hit, The Sentry, tree and gear increases are all left out. UPSIDE, each gated on a test: The Sentry at the ceiling (×3.2 in place of ×1.3) takes the Ignite to 437, total ≈ 677. Fireflower at +4 (gem 24 row, ×1.51 on the orb) gives ≈ 978. Picking up just before a pulse lifts consumption uptime from 0.70 to 0.87, ×1.24 on the Ignite. Pre-1.0 tree +80% Ignite Magnitude gives ≈ 1,500. After that, each +100% increased Fire or Spell Damage doubles the orb's share.",
+  "skills": [
+   {
+    "name": "Solar Orb",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Searing Flame II",
+     "Swift Affliction II",
+     "Fire Exposure",
+     "Ignite III"
+    ],
+    "why": "The only damage button. It costs 0 Mana, so the supports' cost multipliers multiply zero and the old Mana ledger problem goes away. It casts in 0.8 s and can be cast while moving (−70% for those 0.8 s, page). Its guaranteed Ignite is the primer at every stage, from Act 1 (L6). Searing Flame II: ×1.75 Ignite, ×0.8 pulse Hit (line 1298). Swift Affliction II: ×1.3 magnitude (line 1314); its 10% shorter duration sets the ×3.2 speed ceiling. Fire Exposure: −30% on Igniting (line 548), kept up permanently by the 1.4 s pulses. Ignite III: 30% faster (line 1231), the floor's only speed. Its Flammability is wasted on a guaranteed Ignite, so this is the socket to change if a better speed or magnitude support turns up. Socket order: Searing Flame, Swift Affliction, Fire Exposure, Ignite."
+   },
+   {
+    "name": "Cast on Charm Use",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Living Bomb"
+    ],
+    "why": "Granted by Bijouborne (level 11). Gains 2 Energy per charm charge used (cached page), so 40 Energy per Ruby use. Its maximum Energy for a 0.6 s spell is not on the cached page, so Living Bomb's rate is upside only (L18). From the player's own engine, kept as is."
+   },
+   {
+    "name": "Living Bomb",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Ignite I"
+    ],
+    "why": "Cast on Charm Use's payload. 481–721 Fire at gem 20 (page), 0.6 s base cast time. In 1.0 the 1-seed limit is per enemy (line 908). Its blast leaves a Fire Infusion Remnant for Explosive Transmutation and re-Ignites after a consumption, which adds to The Sentry's count. Ignite I: 30% more Flammability, so its Hit actually Ignites a pinnacle (line 1229). Its Mana cost (up to 85) is about 8/s at one cast per 10.5 s (memory: assumes triggered casts still pay)."
+   },
+   {
+    "name": "Explosive Transmutation",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Elemental Discharge"
+    ],
+    "why": "The player's engine, restored after leg 1 cut it. Picking up a Remnant triggers a 1.8 m explosion of the Remnant's type, with a 0.5 s cooldown and 5 uses, costing 7–30 Ward (page). Reserves 30 Spirit (page). Elemental Discharge: consumes the Ignite on Hit (1 s cooldown, page) and deals Fire. Its 1.0 scaling is now by gem level (line 1193) and is not priced. Every consumption followed by a re-Ignite counts as a new Ignite for The Sentry."
+   },
+   {
+    "name": "Into the Breach",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by Waking Dream. The Remnant supply for Explosive Transmutation: 0.71 Flames/s. No supports, because each one raises its Spirit cost (L15)."
+   },
+   {
+    "name": "Ghost Dance",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "30 Spirit (page). After you lose a Shroud you regenerate 2% of Evasion as Energy Shield per second. Fireflower's self-hits strip a Shroud every 1.4 s, so on a boss this layer is always on regeneration rather than holding hits. At 1,500 Evasion that is 30 ES/s against the 14 Life/s Fireflower costs (see the Life ledger)."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "The Sentry (Gothic Quarterstaff; 1.0: your Ignites deal Damage 10% faster per Ignite you have inflicted recently, up to 200%)",
+    "why": "The selling point, back from the demotion leg 3 gave it. It was demoted because Flameblast's 3.1 s gaps capped speed at ×1.45. The orb's 1.4 s gaps raise the ceiling to ×3.2, and The Sentry is the only source big enough to fill it. Runemastered (30–40% faster, cached page) adds nothing above the ceiling unless you also take Ignite Duration (Slow Burn).",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "The Hollow Mask",
+    "why": "Wildwood's Gifts drops Ancient Blooms for charm charges. That pays for the Ruby, which feeds Cast on Charm Use. Also 15% additional Physical Damage Reduction and 80–100% Remnant Reservation Efficiency (cached page). Its −10% to all Elemental Resistances is made up on the rings and boots.",
+    "required": true
+   },
+   {
+    "slot": "body",
+    "name": "The Brass Dome (runeforged, as in the player's build)",
+    "why": "The Runic Ward that pays for Explosive Transmutation, at 30 Ward per explosion × 0.43/s = 13 Ward/s. The Ward pool size and Remnants of Kalguur refills (about 500 per Remnant) are memory, and refills need an Immobilise, which is rare on a boss. Fallback: a rare Evasion/ES body. Explosive Transmutation then stops once Ward is empty, and the floor loses its 86.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Fireflower",
+    "why": "Part of the engine: 'Take 100 Fire Damage when you Ignite an Enemy' starts the Ruby loop. It also gives +1–4 to Level of all Fire Skills (the floor uses +1; +4 is ×1.51 on the orb), +10–15 Spirit, and 30–40% increased Mana Regeneration Rate (cached page).",
+    "required": true
+   },
+   {
+    "slot": "belt",
+    "name": "Bijouborne",
+    "why": "Grants Cast on Charm Use (level 11) and +2 charm slots. Part of the engine.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Ruby Charm",
+    "why": "Used when you take Fire damage from a Hit. It consumes 20 of 40 charges, gives +25% Fire Resistance for 4 s, and gives Cast on Charm Use 40 Energy. One Ruby only: a second Ruby fires on the same event and adds only overflow (L16).",
+    "required": true
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: Fire and Cold Resistance, Life Regeneration, Evasion",
+    "why": "Makes up the Mask's −10%. Life Regeneration covers the Fireflower drain if Ghost Dance is dropped.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: +Chaos Resistance, Lightning Resistance, maximum Life",
+    "why": "Chaos Resistance counts double under Chayula's Gift. Target 40% from gear.",
+    "required": false
+   },
+   {
+    "slot": "gloves",
+    "name": "Rare Evasion/ES gloves: Life, Resistances, Chaos Resistance",
+    "why": "Pool and Evasion for Ghost Dance's regeneration.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare Evasion/ES boots: Movement Speed, Life, Resistances",
+    "why": "The build fights on foot. Movement speed is uptime, because it gets you to Remnants just before a pulse.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Recovery after a big hit. Press below 50% Life.",
+    "required": false
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Rarely needed: Solar Orb costs 0. Press if Living Bomb's triggers ever drain the globe below a quarter.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "increased Ignite Magnitude",
+    "why": "Multiplies the largest share of the floor (the orb's Ignite). The names are from the 0.5 tree; no 1.0 tree is imported.",
+    "nodes": [
+     "Immolation",
+     "Flamekeeper",
+     "Slow Burn",
+     "small 10% Ignite Magnitude nodes"
+    ]
+   },
+   {
+    "keyword": "Ignite Duration",
+    "why": "Each +10% raises the speed ceiling by 0.32 (4.95 / 1.4). That is the only way the runemastered Sentry's extra speed becomes damage.",
+    "nodes": [
+     "Slow Burn"
+    ]
+   },
+   {
+    "keyword": "increased Fire Damage / increased Spell Damage",
+    "why": "Raises the Ignite base and the pulse hits once each (L17).",
+    "nodes": [
+     "Flamekeeper"
+    ]
+   },
+   {
+    "keyword": "Evasion Rating / Energy Shield",
+    "why": "Ghost Dance's regeneration is 2% of Evasion per second, and it covers the Fireflower self-damage.",
+    "nodes": []
+   },
+   {
+    "keyword": "Chaos Resistance / maximum Chaos Resistance",
+    "why": "Doubled by Chayula's Gift.",
+    "nodes": []
+   },
+   {
+    "keyword": "Spirit",
+    "why": "Explosive Transmutation 30 + Ghost Dance 30 + Into the Breach (memory, about 15–17 after the Mask) + Cast on Charm Use (unknown).",
+    "nodes": []
+   },
+   {
+    "keyword": "Avoid: Penetrates Fire Resistance",
+    "why": "Penetration works on Hits only. Fire Exposure already covers resistance, and L9 says not to buy two answers to the same problem.",
+    "nodes": [
+     "Burn Away"
+    ]
+   }
+  ],
+  "defences": [
+   "Layer 1, never spent: Chayula's Gift. 20% of Physical is taken as Chaos at 80% Chaos Resistance, so that part arrives as 4% of the hit.",
+   "Layer 2, never spent: The Hollow Mask's 15% additional Physical Damage Reduction.",
+   "Layer 3, recovery that works on a lone boss: Ghost Dance. Fireflower's self-hit removes a Shroud every 1.4 s, so its 2%-of-Evasion regeneration is always running: 30 ES/s at 1,500 Evasion. Because those self-hits keep using the Shrouds up, they are never counted as absorbing a boss hit.",
+   "Largest survivable hit (L5), pool 3,200 Life + 1,500 ES = 4,700. Physical: 0.8 × 0.85 + 0.2 × 0.2 = 0.72 of raw taken, so about 6,500 raw. Elemental at 75%: 18,800 raw. Chaos at 80%: 23,500 raw. Evasion and The Brass Dome's Armour are not counted.",
+   "Life ledger (L13), lone boss: Fireflower deals 100 Fire per Ignite you inflict, × 0.25 after 75% Fire Resistance = 25 per Ignite. On the floor that is about 0.57 Ignites/s (orb pulses at 80% uptime, Living Bomb not counted) = 14/s. Ghost Dance gives +30 ES/s, so the net is +16/s. At the 2 Ignites/s The Sentry's upside needs, the drain is 50/s, a deficit of 20/s. Covered by about 20 Life Regeneration per second from the rings. If nothing covers it, 4,700 lasts about 4 minutes.",
+   "Ward ledger: Explosive Transmutation spends 30 Ward × 0.43/s = 13/s. The Brass Dome's pool is from memory. When Ward runs dry the explosions stop, the floor loses 86 DPS, and the Ignite stops being consumed, which raises uptime. The net loss is about 10 DPS.",
+   "Spirit line (L15): Explosive Transmutation 30 (page), Ghost Dance 30 (page), Into the Breach about 15–17 after the Mask (memory, no supports), Cast on Charm Use unknown. About 77+ against about 100 base (memory) + 10–15 from Fireflower. Drop order: Ghost Dance first only if a Life Regeneration ring already covers 14/s. Into the Breach and Explosive Transmutation are the engine and never drop.",
+   "Mana ledger: Solar Orb 0. Living Bomb about 85 per trigger every 10.5 s = 8/s, covered by base regeneration plus Fireflower's 30–40%. No deficit."
+  ],
+  "progression": {
+   "levelling": "Acts 1–2: Solar Orb from the first gem, with Ignite I until Living Bomb takes it. Recast it under packs while walking. The Sentry from level 11 (it has 100% increased Flammability today and the speed rework in 1.0). Supports in order: Searing Flame I then II, Swift Affliction I then II (both get +30% in 1.0, line 1314), Fire Exposure, Ignite II then III. Ghost Dance at gem 4 (level 10). Into the Breach when you take Waking Dream. Before the uniques, the floor is the orb alone: about 330 DPS gem-only at gem 20.",
+   "earlyMaps": "Fireflower (level 52), Bijouborne with a Ruby Charm, and Cast on Charm Use with Living Bomb: the engine comes online. The Hollow Mask for Bloom charges. Explosive Transmutation with Elemental Discharge once Ward is available. Resistances to 75%, Chaos Resistance toward 40%.",
+   "endgame": "Fireflower with +3/+4 (×1.38–1.51 on the orb). Ignite Magnitude nodes to about +80%. Slow Burn so the runemastered Sentry's extra speed fits under the ceiling. Evasion toward 2,500 (50 ES/s). Then Unravelling's Chaos, once Purple stacks are proven on the move."
+  },
+  "playstyle": "One button. Drop Solar Orb under the boss (0.8 s, −70% speed only during the cast) and keep walking around it. Watch the orb flare every 1.4 s and walk over Flames and Fire Remnants just before a flare: the explosion consumes the Ignite and the flare puts it straight back. Recast the orb when it fades (10 s) or the boss walks out of its 1 m bite. Life Flask below half. Slam coming: just walk out, because nothing is channelled. It feels like tending a brazier: you never stop moving, and the burn speeds up as the ledger fills.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "Test 1, the floor's premise (L20): does the orb re-Ignite the boss on every 1.4 s pulse, or only once on contact? Read it from the 100-Fire Fireflower hits on yourself: there should be one per 1.4 s. If it only Ignites on contact, the speed ceiling collapses, The Sentry's count starves and Fireflower barely fires. Fallback: Living Bomb becomes the second pressed button (0.6 s cast) as the re-Igniter. Expected loss: about 40% of the floor.",
+   "Test 2: The Sentry's count. Does the orb's Ignite count as 'inflicted', how long is 'recently' (memory: 4 s), and does it stack additively with Ignite III? This decides the whole upside from 417 to about 677.",
+   "Test 3: does Elemental Discharge consume the Ignite while its 1 s cooldown is running? Does the orb re-apply at once or only on the next pulse? The floor assumes a 0.7 s loss per consumption.",
+   "Test 4: does Fireflower's 100 Fire count as a Hit for the Ruby Charm and for Ghost Dance's Shroud? The player's engine assumes so. If not, the Ruby loop and the regeneration layer both fail, and the floor (which counts neither) is unchanged.",
+   "The 1 m Ignite radius: bosses that keep moving drag uptime below 0.8. Each recast costs 0.8 s at −70% speed.",
+   "Cast on Charm Use's Energy threshold and The Brass Dome's Ward pool are from memory. Neither is in the floor.",
+   "Boss Fire Resistance: the floor assumes 0% with full Exposure."
+  ],
+  "evidence": [
+   {
+    "claim": "The Sentry's 1.0 copy: Ignites deal Damage 10% faster per Ignite inflicted recently, up to 200%; existing items unaffected",
+    "source": "Version_1.0.0.txt line 501; cached The_Sentry page",
+    "rank": "released"
+   },
+   {
+    "claim": "Solar Orb: 0 Mana, 0.8 s, castable while moving with −70% during the action, 1.4 s pulses, 10 s duration, 1 m Ignite radius, gem 21 rows 208–311 hit and 330–494 Ignite base",
+    "source": "cached Solar_Orb page and level table; not in the 1.0 notes",
+    "rank": "released"
+   },
+   {
+    "claim": "Flameblast keeps −70% movement speed while channelling",
+    "source": "cached Flameblast page; the 1.0 notes change only its cooldown and ailment magnitude (lines 639, 896)",
+    "rank": "released"
+   },
+   {
+    "claim": "Fireflower: 100 Fire Damage taken per Ignite, +1–4 Fire Skill levels, +10–15 Spirit, 30–40% Mana Regeneration",
+    "source": "cached Fireflower page; not in the 1.0 notes",
+    "rank": "released"
+   },
+   {
+    "claim": "Explosive Transmutation: 30 Spirit, 0.5 s cooldown with 5 uses, Ward cost, explosion type set by the Remnant, Chaos 139–259 at gem 20",
+    "source": "cached Explosive_Transmutation page; not in the 1.0 notes",
+    "rank": "released"
+   },
+   {
+    "claim": "Elemental Discharge consumes Ignite on Hit, 1 s cooldown; 1.0 scales it by gem level",
+    "source": "cached Elemental_Discharge page; Version_1.0.0.txt line 1193",
+    "rank": "released"
+   },
+   {
+    "claim": "Cast on Charm Use gains 2 Energy per charge used; Ruby Charm uses 20 of 40 charges on taking Fire damage from a Hit",
+    "source": "cached Cast_on_Charm_Use and Ruby_Charm pages",
+    "rank": "released"
+   },
+   {
+    "claim": "Living Bomb 481–721 at gem 20, 0.6 s; 1.0 seed limit per enemy",
+    "source": "cached Living_Bomb page; Version_1.0.0.txt line 908",
+    "rank": "released"
+   },
+   {
+    "claim": "Searing Flame II ×0.8 Hit ×1.75 Ignite; Swift Affliction II +30% magnitude; Fire Exposure −30%; Ignite III 30% faster; Ignite I 30%/20%; Ignite 5 s",
+    "source": "Version_1.0.0.txt lines 1298, 1314, 548, 1231, 1229, 543",
+    "rank": "released"
+   },
+   {
+    "claim": "Chayula's Gift 20% Physical as Chaos; Unravelling's Chaos-into-Ignite option",
+    "source": "Version_1.0.0.txt lines 759–763",
+    "rank": "released"
+   },
+   {
+    "claim": "Ghost Dance 30 Spirit, 2% of Evasion as ES per second after losing a Shroud",
+    "source": "cached Ghost Dance page (read by leg 3)",
+    "rank": "released"
+   },
+   {
+    "claim": "'Recently' = 4 s; Cast on Charm Use's maximum Energy; The Brass Dome's Ward; base Spirit 100",
+    "source": "memory",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "Player's bar over every lesson: I reversed leg 2's Flameblast. It is −70% while channelling for 7.5 of every 10.1 s, a 52% time-weighted slow, so it fails 'fights on the move' however strong it is. Side by side: Flameblast's floor was 3,040 DPS but it fails the bar. The orb's floor is 417, rising to about 1,500 with the gated upsides, and it passes.",
+   "Player's bar, the engine: leg 1 cut Fireflower, Rubies, Bijouborne's Cast on Charm Use and Explosive Transmutation with Elemental Discharge without the numbers comparison the bar requires. All of them are restored, and the new mechanic (Ignite speed) is built to feed on them.",
+   "L3/L17: one timeline, with the Ignite as 20%/s of the orb's 'as though' figure and each multiplier applied once. The speed ceiling is recomputed from the real 1.4 s gap.",
+   "L18: The Sentry, Living Bomb, Elemental Discharge, Purple stacks and tree nodes are all left out of the floor, each in a test-gated upside line.",
+   "L20: the orb's Ignite is guaranteed, so there is no threshold roll, and the first test checks that it reapplies on every pulse.",
+   "L13: Life ledger for the Fireflower self-damage (14/s on the floor, 50/s at the upside), Ward ledger for Explosive Transmutation, and a Mana ledger that is now trivial.",
+   "L14: the consumption rule (pick up just before a flare) is reconciled with the pickup rate and priced at 0.70 versus 0.87 uptime.",
+   "L16: one Ruby only. L1: no support on two skills. L15: Spirit line and drop order. L19: Unravelling's Chaos source is named and counted as upside. L5: largest hits by type. L11: no dropped skills listed, and buttons come before the maths."
+  ],
+  "playerBar": {
+   "onTheMove": "Solar Orb is the only pressed damage. It slows you by −70% for its 0.8 s cast once per 10 s, about 6% of the time (11% if the boss forces a recast every 5 s). All other damage, the Ignite, pulses, Living Bomb and explosions, lands while you walk at full speed. Walking over Remnants is itself part of the engine.",
+   "buttons": [
+    "Solar Orb"
+   ],
+   "newToPlayer": "Ignite speed tuned to the refresh rate. The player's builds stack Ignite magnitude and compound Ignites. This one makes every Ignite burn up to three times faster through The Sentry, fed by the Ignite count the player's own Fireflower loop already produces, and times the burn to end just as the orb re-applies it. It also turns Fireflower's self-hits into a permanent Ghost Dance Energy Shield regeneration."
+  },
+  "inCharacter": "What kills you here? Nothing that channelling would have saved you from, because you are never standing still. I struck out three thousand DPS of Flameblast because it broke the walking rule. What is left is a 417 floor I can defend line by line, and its ceiling depends on one test you can run in the first hour."
+ },
+ "handoff": {
+  "kept": [
+   "The Acolyte of Chayula path and Chayula's Gift: mitigation the engine never spends.",
+   "Solar Orb as the anchor, now the damage button too, at 0 Mana and castable while moving.",
+   "Searing Flame II, Swift Affliction II, Fire Exposure and Ignite III: priced, released multipliers, moved onto the orb.",
+   "Ghost Dance, now fed constantly by the Fireflower self-hits.",
+   "The Hollow Mask, the largest-hit sheet and the gated test structure."
+  ],
+  "changed": [
+   {
+    "what": "Main skill: Flameblast centred on Solar Orb became Solar Orb's own pulse Ignite",
+    "why": "Flameblast's −70% channel for 74% of the cycle fails the player's on-the-move bar."
+   },
+   {
+    "what": "The Sentry: from demoted levelling weapon to required weapon and selling point",
+    "why": "The 1.4 s refresh lifts the speed ceiling from ×1.45 to ×3.2, so its 200% is now damage, not overflow."
+   },
+   {
+    "what": "Floor from 3,040 to 417 DPS gem-only",
+    "why": "A bar-legal floor on read data only. The upside reaches about 1,500 before gear increases."
+   },
+   {
+    "what": "Ghost Dance: from hit absorber to regeneration engine",
+    "why": "Self-hits use the Shrouds up, and the 30 ES/s regeneration covers the 14 Life/s Fireflower drain."
+   },
+   {
+    "what": "Belt, amulet and body: rare pieces became Bijouborne, Fireflower and The Brass Dome",
+    "why": "The player's engine needs them."
+   }
+  ],
+  "added": [
+   "Fireflower, Ruby Charm, Bijouborne's Cast on Charm Use with Living Bomb (Ignite I)",
+   "Explosive Transmutation with Elemental Discharge",
+   "Life and Ward ledgers, and the 'walk over Remnants just before a flare' rule"
+  ],
+  "cut": [
+   {
+    "what": "Flameblast",
+    "why": "−70% movement while channelling. It fails the bar."
+   },
+   {
+    "what": "Leg 1's removal of the player's engine",
+    "why": "The bar requires it to stay unless a replacement beats it on the numbers, and none was shown."
+   },
+   {
+    "what": "Rare + levels Staff endgame weapon",
+    "why": "The Sentry is now the build. Fireflower supplies the + levels."
+   }
+  ],
+  "forNext": "Everything above 417 depends on one fact: does Solar Orb re-Ignite the boss on every 1.4 s pulse? Check day one by counting the 100-Fire self-hits, then measure The Sentry's count on a lone boss."
+ },
+ "run": {
+  "secs": 315,
+  "lookups": 11,
+  "cost": 1.2537890000000003,
+  "agent": "claude"
+ }
+}

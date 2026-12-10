@@ -1,0 +1,296 @@
+{
+ "id": "005-attack-savant",
+ "round": 5,
+ "persona": "attack-savant",
+ "personaName": "The Attack Savant",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "Powder Keg Pilgrim: Frenzy-Fused Explosive Spear Chayula",
+  "pitch": "An Acolyte of Chayula throws Explosive Spears, spending Frenzy Charges from Parry→Disengage and Sniper's Mark so the cross blast goes off instantly and leaves Ignited Ground. That ground keeps lighting the boss, and every new ignite pays the Fireflower toll, pops Ruby Charms into Cast on Charm Use Flammability, and loads Explosive Transmutation for the next Remnant pickup. It is a real weapon build: 817% frenzy blasts on a crit-base spear, with a ~10k boss DPS line that adds up on one timeline.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Waking Dream → Herald of the Dreamer → Unravelling (Ignite option) → Choice of Life → Chayula's Gift",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Waking Dream",
+    "why": "Grants Into the Breach, and Unravelling now requires it (patch line 759). From memory, kills inside the Breach manifest Flames of Chayula, the Remnants that set off Explosive Transmutation in packs (memory rank, test day one)."
+   },
+   {
+    "order": 2,
+    "node": "Herald of the Dreamer",
+    "why": "New in 1.0 (line 767): Herald of Chayula makes every non-Herald attack hit inflict Decay, and killing blows that consume Decay explode for Chaos damage. Every Explosive Spear projectile, blast and shockwave applies Decay, so packs chain-explode. Dreamer's Wrath can force the explosion on a living boss. I count it in clear only; it adds 0 to boss DPS until I see its numbers."
+   },
+   {
+    "order": 3,
+    "node": "Unravelling",
+    "why": "Take the 1.0 option 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes' (line 761). The Herald's chaos explosions now ignite packs they did not touch with fire. Each of those ignites pays the Fireflower toll and feeds the charm loop. Boss value is small: only the 4% extra Chaos from the small nodes. It is counted as 0."
+   },
+   {
+    "order": 4,
+    "node": "Choice of Life",
+    "why": "Remnants have 50% increased effect and can be collected from 50% further away, and the Flames are Red (life). That means more pickups per second, so more Explosive Transmutation triggers, and the Life Remnants pay the Fireflower toll in packs."
+   },
+   {
+    "order": 5,
+    "node": "Chayula's Gift",
+    "why": "+10% maximum Chaos Resistance and Chaos Resistance doubled. In 1.0 it also takes 20% of Physical damage as Chaos (line 763). This is the defensive capstone, if the 1.0 point count allows a fifth notable (unverified: drop it first if not)."
+   }
+  ],
+  "engine": "The main damage is Explosive Spear's Frenzy-Charged blast. Gem 20 deals 817% attack damage in 1.0 (line 977), 100% converted to Fire, with 100% MORE Ignite Magnitude (line 977, up from increased). It creates Ignited Ground (2 m, 8 s), which 'Ignites enemies as though dealing the explosion's damage' (cached page). Frenzy Charges come from two attack-side primers. (a) Parry with a buckler, then Disengage, which consumes Parried for 3 Frenzy Charges at gem 16+ (cached page). (b) Sniper's Mark: the next Critical Hit consumes it for 3 Frenzy Charges on a Unique (line 866), so the Akoyan Spear's 7.5% base crit (line 1396) does work. The loop: each ignite deals 100 Fire to me through Fireflower, which uses Ruby Charms ('Used when you take Fire damage from a Hit', not yet proven to count the Fireflower toll). Bijouborne's Cast on Charm Use then casts Flammability, so the next spear blast ignites harder and the boss loses Fire Resistance. Wildwood's Gifts (The Hollow Mask) drops an Ancient Bloom every 1.21–1.4 s, and each Bloom refills 5 charm, 5 life flask and 5 mana flask charges (cached page), so the charms never run dry. Picking up a Bloom or a Flame of Chayula triggers Explosive Transmutation, and Elemental Discharge on it consumes the boss's Ignite for a fire discharge. The Ignited Ground lights the boss again on its next tick. The return path: the discharge spends the old ignite, the spear's ground re-applies a fresh one, and that new ignite is another Fireflower toll, another charm and another Flammability. Empire's Grasp reverses knockback, so the blast drags packs into the 2 m Ignited Ground instead of out of it.",
+  "skills": [
+   {
+    "name": "Explosive Spear",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Ignite III",
+     "Fire Penetration II",
+     "Long Fuse II"
+    ],
+    "why": "817% frenzy blast plus 489% delayed explosion for un-charged throws. The three supports are on the gem's own recommended list (cached page), but their pages are not cached, so the maths counts them at ×1.0 until read on day one."
+   },
+   {
+    "name": "Sniper's Mark",
+    "role": "single-target",
+    "set": 1,
+    "supports": [],
+    "why": "6 s cooldown, 8 s duration. On a boss, the next crit consumes it for 3 Frenzy Charges (line 866) = 0.5 charges/s."
+   },
+   {
+    "name": "Parry",
+    "role": "utility",
+    "set": 1,
+    "supports": [],
+    "why": "A buckler block that applies Parried to the attacker. It is the primer for Disengage and also a defensive button."
+   },
+   {
+    "name": "Disengage",
+    "role": "movement",
+    "set": 1,
+    "supports": [],
+    "why": "Consumes Parried for a shockwave and 3 Frenzy Charges at gem 16+ (cached page). It can be used during other skills, and strikes and projectiles miss while you jump."
+   },
+   {
+    "name": "Explosive Transmutation",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Elemental Discharge"
+    ],
+    "why": "Fires on every Remnant or Ancient Bloom pickup. Gem 20 fire explosion 116–174 (pre-1.0 page), costing 7–30 Ward each. Elemental Discharge consumes the Ignite for a discharge that scales with gem level in 1.0 (line 1193), on a 1 s cooldown."
+   },
+   {
+    "name": "Wildwood's Gifts",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by The Hollow Mask. A Bloom every 1.21–1.4 s within 8.5 m is the boss-fight Remnant source and the charm-charge engine."
+   },
+   {
+    "name": "Herald of Chayula",
+    "role": "aura",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by Herald of the Dreamer. Attack hits apply Decay, and kills consuming Decay explode for Chaos, which ignites through Unravelling. Map clear."
+   },
+   {
+    "name": "Flammability",
+    "role": "trigger",
+    "set": 1,
+    "supports": [],
+    "why": "Socketed in Bijouborne's Cast on Charm Use. Every Ruby Charm use curses the area: more ignite chance and less boss Fire Resistance."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare spear: Akoyan Spear for 7.5% base crit (line 1396) as the upgrade; any rare spear with % Physical, flat Physical and attack speed is required",
+    "why": "Every multiplier is weapon-scaled. A 1.55 APS base × 80% skill speed = 1.24 throws/s before increases, so each +10% local attack speed is ~0.12 throws/s.",
+    "required": true
+   },
+   {
+    "slot": "offhand",
+    "name": "Rare buckler: Evasion, Life, block",
+    "why": "Parry needs a buckler, and Parry is half the Frenzy supply.",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "Fireflower",
+    "why": "Take 100 Fire Damage when you Ignite an Enemy, the trigger for the whole loop. Also +1–4 to Level of all Fire Skills (Explosive Spear is a Fire skill), +10–15 Spirit and 30–40% increased Mana Regeneration.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "The Hollow Mask",
+    "why": "Grants Wildwood's Gifts, and 80–100% increased Reservation Efficiency of Remnant Skills.",
+    "required": true
+   },
+   {
+    "slot": "belt",
+    "name": "Bijouborne",
+    "why": "+2 Charm Slots, level 11 Cast on Charm Use, and 20–30% increased Charm Charges gained.",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Empire's Grasp",
+    "why": "Reversed knockback pulls packs into the Ignited Ground. In 1.0, new copies lose the 10–20% Global Physical and gain Sundered Armour on knocking back Fully Broken Armour enemies (lines 394–396), which this build never breaks. Older copies keep the Physical.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Ruby Charm ×3",
+    "why": "+25% Fire Resistance on use, which shrinks the Fireflower toll, and each use fires Cast on Charm Use.",
+    "required": true
+   },
+   {
+    "slot": "body",
+    "name": "Rare Evasion/Armour body with Life, plus a Stone Rune",
+    "why": "Life pool, plus +140 Stun and Ailment Threshold (Guild lesson L5) because I stand still for Parry and throws.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life flask (largest base)",
+    "why": "Bloom refills keep it running on bosses.",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana flask",
+    "why": "Covers the small mana deficit below.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Frenzy Charge",
+    "why": "Maximum Frenzy Charges above 3 lets Parry + Mark stack six blasts in one go. Recount the maximum from the 1.0 tree; don't assume old nodes survived.",
+    "nodes": []
+   },
+   {
+    "keyword": "Spear",
+    "why": "Spear damage and attack speed is the cheapest multiplier on the main hit.",
+    "nodes": []
+   },
+   {
+    "keyword": "Ignite Magnitude",
+    "why": "Scales the ground ignite, which is 20% of boss DPS.",
+    "nodes": []
+   },
+   {
+    "keyword": "Critical Hit Chance",
+    "why": "Sniper's Mark only pays on a crit. ~30% total gets the mark consumed within about a second.",
+    "nodes": []
+   },
+   {
+    "keyword": "Charm",
+    "why": "Charm charges and effect keep the Ruby Charms cycling.",
+    "nodes": []
+   },
+   {
+    "keyword": "Fire Resistance / Maximum Fire Resistance",
+    "why": "Each point cuts the Fireflower toll.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Life ~4,500 at endgame (pool).",
+   "Evasion ~7–8k from spear-hand gear, body and buckler (~40% to evade, rough).",
+   "Buckler block plus Parry on boss swings. Disengage makes strikes and projectiles miss during its jump.",
+   "Fire Resistance 75% capped, plus Ruby Charm 25% additional Fire Resistance on use. Each Fireflower toll is 100 × 0.25 = 25 Life.",
+   "Chayula's Gift: 20% of Physical taken as Chaos, with Chaos Resistance doubled (line 763).",
+   "Stone Rune +140 Stun and Ailment Threshold.",
+   "Boss recovery with no adds, per second: life regen ~65 (tree, rough), and a life flask kept on by Blooms (0.77 Bloom/s × 5 charges = ~3.8 charges/s, about one flask use per 3 s, ~350 Life/s, rough). The cost is the Fireflower toll: ~3.5 ignites/s × 25 = ~90 Life/s. Net ≈ +325 Life/s. If Blooms stop (out of range), net is −25/s and 4,500 Life lasts about 3 minutes."
+  ],
+  "progression": {
+   "levelling": "Any spear from Act 1 with Explosive Spear, which ignites from Act 1 because the explosion converts 100% to Fire. Primer before Disengage and Sniper's Mark: throws lodge and explode on their 2.5 s timer, so throw three and walk on. Disengage arrives once the gem is available: Parry a hit, then Disengage for 1 charge (3 at gem 16). Sniper's Mark at level 22. Fireflower needs character level 52 and Empire's Grasp also 52. The Hollow Mask and Bijouborne come when found, so before maps the loop is: Fireflower self-burn plus Ruby Charm on an ordinary belt.",
+   "earlyMaps": "Waking Dream and Herald of the Dreamer are taken. Rare spear ~120–200 phys average. Rough boss DPS: ~5k (frenzy blast ~3,200 × 6 per 6 s, plus ignite ~1k). With all four loop uniques but no Bijouborne, there is no Flammability on charms: self-cast it instead.",
+   "endgame": "All five notables, Akoyan Spear ~300 average physical, ~30% crit. Boss DPS ~10.7k (see playstyle). Without Akoyan (5% base crit, ~20% total): the mark takes longer to pop, about 4 frenzy blasts per 6 s instead of 6, giving ~8k. This fallback figure is the same everywhere it appears."
+  },
+  "playstyle": "WHAT YOU PRESS. Maps: Explosive Spear on left-click into the pack; Herald explosions and Transmutation pops do the rest. Bosses, on a 6 s cycle: (1) Sniper's Mark on the boss, a red reticle over it (memory). (2) Parry when its swing starts. A good Parry shows the Parried debuff icon over the boss (memory). (3) Disengage into it, and three Frenzy orbs show on your charge bar. (4) Throw three spears: each instant cross blast spends an orb, and the first crit pops the mark for three more. (5) Throw those. (6) Walk over the green-gold Blooms that spawn near the boss. Six keys: Spear, Mark, Parry, Disengage, life and mana flask; charms are automatic. Flask rule: drink life whenever it is not already running, because Blooms refill it. ONE TIMELINE (6 s, endgame): Mark 0.5 s, Parry 0.5 s, Disengage 0.4 s, 6 frenzy throws at 0.625 s = 3.75 s, 0.85 s left = 1.4 plain throws. Frenzy blast: 300 avg × 8.17 = 2,450, × 2.5 increases × 0.85 boss res after Flammability × 1.3 crit = ~6,760; ×6 = 40,560. Plain throws: 1.4 × (1,260 hit + 4,050 explosion) = 7,430. Hit DPS = 48,000 / 6 = 8,000. Ignite: 6,760 × 20%/s (memory) × 2 (100% more) = 2,700/s; the ground re-applies it for 8 s, and the Discharge consumes it once per ~3 s with ~0.5 s lost, so ×0.83 = 2,240/s. Explosive Transmutation + Elemental Discharge on boss-adjacent pickups: ~500/s (speculative). TOTAL ≈ 10,700 boss DPS. Herald and Dreamer's Wrath are counted at 0. MANA: Spear 34 × 1.6/s + Mark 79 / 6 s = 67/s spent. Regen ~65/s (1,200 mana, Fireflower's 35%). Net −2/s, covered by the Bloom-fed mana flask; floor DPS unchanged. WARD: ET costs up to 30 per pop at ~0.77 pops/s = 23 Ward/s. This build has no Ward source of its own. Default: run ET at a gem level costing 7 Ward. Swap to gem 20 only if Ward income from gear covers it.",
+  "budget": "mid",
+  "difficulty": 4,
+  "risks": [
+   "Ruby Charm triggers on 'Fire damage from a Hit'. If the Fireflower toll is not a Hit, the charm → Cast on Charm Use → Flammability path dies. Fallback: self-cast Flammability, a 7th key and ~0.5 s per cycle, costing ~8% DPS.",
+   "Ignited Ground re-igniting packs could bill the Fireflower toll many times per second (10 enemies × 4 ignites/s × 25 = 1,000 Life/s). Day-one test: stand in a big pack's ground and watch the Life bar. If it is heavy, drop Ignite III first.",
+   "Explosive Spear's 'Limit 3 lodged Spears' plus the 2.5 s detonation caps plain-throw explosions at 1.2/s. Over-limit behaviour is unknown, so I capped them.",
+   "The Elemental Discharge 1.0 damage values are unpublished (line 1193 changes only the scaling), and ~500/s is a guess.",
+   "Herald of the Dreamer, Unravelling's options and Order of the Keepers are new: point costs and numbers are unknown, so Chayula's Gift may not fit.",
+   "Disengage's cooldown and the boss's Parry windows decide whether the 3-charge supply is once per 6 s or slower. If slower, DPS falls toward the ~8k fallback."
+  ],
+  "evidence": [
+   {
+    "claim": "Explosive Spear's Frenzy-Charged variant deals 200–817% with 100% more Ignite Magnitude",
+    "source": "Version_1.0.0.txt line 977",
+    "rank": "released"
+   },
+   {
+    "claim": "Explosive Spear's 50% movement penalty during use (was 70%)",
+    "source": "Version_1.0.0.txt line 972",
+    "rank": "released"
+   },
+   {
+    "claim": "Sniper's Mark grants 3 Frenzy Charges when consumed on a Unique",
+    "source": "Version_1.0.0.txt line 866; cached Sniper's Mark page (consumed by next Critical Hit, 6 s cooldown)",
+    "rank": "released"
+   },
+   {
+    "claim": "Herald of the Dreamer: attack hits inflict Decay; chaos explosions on consuming Decay",
+    "source": "Version_1.0.0.txt line 767",
+    "rank": "released"
+   },
+   {
+    "claim": "Unravelling requires Waking Dream and has a 'Chaos contributes to Flammability and Ignite Magnitudes' option",
+    "source": "Version_1.0.0.txt lines 759–761",
+    "rank": "released"
+   },
+   {
+    "claim": "Empire's Grasp loses Global Physical on new copies and gains Sundered Armour on knockback of Fully Broken enemies",
+    "source": "Version_1.0.0.txt lines 394–396",
+    "rank": "released"
+   },
+   {
+    "claim": "Elemental Discharge now scales with gem level instead of Intelligence",
+    "source": "Version_1.0.0.txt line 1193",
+    "rank": "released"
+   },
+   {
+    "claim": "Akoyan Spear has 7.5% base crit and 1.55 APS",
+    "source": "Version_1.0.0.txt line 1396",
+    "rank": "released"
+   },
+   {
+    "claim": "Fireflower: Take 100 Fire Damage when you Ignite an Enemy; Wildwood's Gifts Blooms restore 5 charm/life/mana flask charges; Disengage grants 3 Frenzy Charges at gem 16+",
+    "source": "cached poe2db pages (pre-1.0 numbers, no 1.0 line changes them)",
+    "rank": "released"
+   },
+   {
+    "claim": "Ignite deals 20% of hit damage per second; Into the Breach makes Flames of Chayula from kills",
+    "source": "my memory of 0.x",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "L3: one 6 s timeline; Herald and pack-only explosions counted as clear, not boss damage.",
+   "L13: net Life, Mana and Ward per second on a lone boss, with floor and deficit cover.",
+   "L5: buckler block plus evasion plus Stone Rune, and Bloom-fed flask recovery on a boss.",
+   "L6: primers named per stage (timer explosions before Disengage, self-cast Flammability before Bijouborne).",
+   "L8: what each bar looks like, marked memory, plus a flask rule and a Ward default.",
+   "L9 bent: three Explosive Spear supports have no cached page, so they are counted at ×1.0 and flagged for a day-one read.",
+   "L1: each support on one skill only.",
+   "L10/L7: fallback ~8k given the same everywhere; required names the item class (any rare spear), with Akoyan as the upgrade.",
+   "L14: Elemental Discharge consumes the Ignite, so the ignite uptime is costed at ×0.83 and re-applied by the ground.",
+   "L15: Spirit: ET 30 + Wildwood's Gifts (heavily discounted by the Mask) + Herald (unknown, ~30). Fits ~115 with Fireflower; Herald is dropped first."
+  ],
+  "inCharacter": "Feel that? Mark, Parry, hop, and three cross-blasts land with three more queued off the first crit. That's six 817% detonations in under four seconds off a 7.5% base spear. The fire loop isn't bolted on: the blast's own ground keeps paying Fireflower's toll, the charms fire my curse off it, and every Bloom I step on cashes the old ignite for a fresh one."
+ },
+ "run": {
+  "secs": 226,
+  "lookups": 20,
+  "cost": 1.0764833999999999,
+  "agent": "claude"
+ }
+}

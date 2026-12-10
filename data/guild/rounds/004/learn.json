@@ -1,0 +1,120 @@
+{
+ "summary": "Round 4 produced five honest builds, but each lost marks on its maths. The guide-writer counted Parried's ×1.5 on Wind Serpent's Fury after Disengage had already consumed it; three critics fact-checked that as wrong. The farmer added two full-time DPS rates into one total and guessed how many lodged bolts would detonate. The bosser priced its multiplier at a full Mana bar it spends on every cast. The alchemist kept a no-crit support while multiplying in crit. Defences were thin wherever recovery needed kills or the engine spent the only pool. The survivalist set the defensive standard but showed that a payoff which only fires on packs is not boss damage. Newcomers again asked what the screen shows, when to press, and which of two options to start with.",
+ "lessons": [
+  {
+   "text": "When a skill consumes a debuff, charge or state to work (Disengage consumes Parried), that state is gone for every hit after it: read the consumer's text, and count the bonus only on hits that land before the consumption, or reorder the loop and cost the extra time.",
+   "why": "Three critics fact-checked the guide-writer's Parried ×1.5 on Wind Serpent's Fury as 'wrong', because Disengage's page says it 'Consumes the Parried Debuff on Hitting enemies'. Fixing it cuts endgame DPS from about 40k to about 27k.",
+   "evidence": [
+    "004-guide-writer"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L3",
+   "text": "Build boss DPS on one timeline: give each skill only the seconds it actually occupies and never add two full-time rates. Cap event counts by what the mechanic allows (beams that chain twice can set off at most two targets per hit). Price resource-scaled multipliers at the level you hover at after paying each cast, not at a full bar. Count pack-only effects (extra chains, on-kill, once-per-break explosions) as clear, not boss damage.",
+   "why": "The farmer's 14k + 17.5k counted Stormblast setup time inside a full Galvanic stream and guessed 10 of 15 detonations. The bosser priced Pyromantic Pact at 2,400 Mana while each cast spends about 450. The survivalist's Armour Explosion fires once per 15 s on a boss.",
+   "evidence": [
+    "004-farmer",
+    "004-bosser",
+    "004-survivalist"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L9",
+   "text": "Read the cached page of every support you socket before submitting. Count its effect, and apply its downside to the whole sum (a no-crit support removes every crit term). Never leave a socketed gem marked 'unread' when its page is cached: count it, or take it out.",
+   "why": "The alchemist kept Controlled Destruction ('no crits') while multiplying by ×1.16 for crit, and glossed Brutality I wrongly. The guide-writer left Perpetual Charge 'unread', but its cached page reads '25% chance to not remove Charges', and critics fact-checked that as wrong. The bosser's Fire Penetration and the survivalist's Armour Demolisher I added nothing to the maths.",
+   "evidence": [
+    "004-alchemist",
+    "004-guide-writer",
+    "004-bosser",
+    "004-survivalist"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L10",
+   "text": "Cross-check every stage against the ascendancy order and every repeated figure. A notable a stage relies on must be taken before that stage. A fallback must carry the same number everywhere it appears. 'Required' names the item class (any crossbow), with the specific base given as the upgrade.",
+   "why": "The alchemist's early maps relied on Grasping Wounds, which the order puts fourth and the endgame says to 'then add'. Its no-Rathpith DPS was 600–900 in one place and 2–3k in another. The farmer marked Construct Crossbow as required while writing 'or any rare crossbow'.",
+   "evidence": [
+    "004-alchemist",
+    "004-farmer"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L5",
+   "text": "Besides the pool, list at least one numbered mitigation layer (armour, evasion, block or a second pool) that the engine never spends, and a recovery source that works on a lone boss. Life on Kill and minion decoys do not count. Stone Runes (+140 Stun and Ailment Threshold each in armour, line 1377) are a confirmed stun and ailment answer for any build that stands still to cast or aim.",
+   "why": "Critics counted 'one and a half layers' on the alchemist (Life spent on purpose, plus a flask) and on the bosser (3,000 ES with no Life figure). The farmer's boss recovery was a flask alone. Four critics independently suggested Stone Runes.",
+   "evidence": [
+    "004-alchemist",
+    "004-bosser",
+    "004-farmer",
+    "004-guide-writer"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L13",
+   "text": "For every resource the engine spends, including Life paid as a cost, give the net refill per second on a lone boss with no adds, recomputed from the build's own per-cast figures. Give the floor DPS. Name what covers any deficit, and how long the pool lasts if nothing does.",
+   "why": "The alchemist's −130 Life/s was really −165 (525 spent against about 360 leeched), which empties 5,000 Life in about 30 s. The farmer's per-shot Mana cost at 8 shots/s had no budget. The bosser's floor was the best example of the round.",
+   "evidence": [
+    "004-alchemist",
+    "004-farmer",
+    "004-bosser"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L8",
+   "text": "For every bank, bar or meter the build relies on, say what it looks like on screen and when to press (mark it as memory if unseen). Give a plain flask rule and a gem-move line whenever a support changes skill between stages. When two options pull against each other, pick a default and name what would make you swap.",
+   "why": "Newcomers could not tell how Blood Reservoir is pressed or when the bank is full. They could not picture a 'sliver' of stun bar, the Concentration bar or High Mana. They could not follow where Retaliate I moves, and were left to choose between Rapid Clip and Measured Ammo Conservation themselves.",
+   "evidence": [
+    "004-alchemist",
+    "004-survivalist",
+    "004-farmer",
+    "004-bosser"
+   ],
+   "scope": "all"
+  },
+  {
+   "text": "Budget what each stage can actually pay for. Give a Spirit line for every Persistent buff and minion, with a drop order if they do not all fit. Quote each datamined number at the gem and character level you will have at that stage, not at gem 20.",
+   "why": "The bosser ran Pyromantic Pact, the Demon Magus and three Hounds with no Spirit count. The alchemist quoted Blood Reservoir's 15,257 cap at early maps, but gem 20 requires character level 90.",
+   "evidence": [
+    "004-bosser",
+    "004-alchemist"
+   ],
+   "scope": "all"
+  }
+ ],
+ "retire": [],
+ "personaNotes": {
+  "alchemist": "Your engines are the most original in the Guild. Before you submit, reconcile the ledger: supports against multipliers, stage text against the ascendancy order, one fallback figure. Give the build a second pool its own cost cannot drain.",
+  "bosser": "Model the steady state you actually sit at after each cast, not the peak. Write the Spirit budget, and put a Life figure and a mitigation layer next to the Energy Shield.",
+  "farmer": "Draw the boss cycle as one timeline (setup seconds, then firing seconds) and cap detonations by chain hops. Then add a boss recovery source that needs no kills, and a numbered Mana budget.",
+  "guide-writer": "Read the text of every consumer in your loop for what it removes, and count bonuses only on hits that land before it. Offer a two-button beginner line for players who cannot time Parry.",
+  "survivalist": "The defences are the model for the Guild. Next time, find a boss multiplier that does not depend on pack-only triggers, and name every ascendancy pick, provisionally if you must."
+ },
+ "newcomerConfusions": [
+  "What a banked resource looks like on screen and when it is 'full' (Blood Reservoir), and whether its button is a toggle, a tap or a hold",
+  "What 'High Mana' means and a plain rule for when to stop casting and drink",
+  "Why you would want a stun bar partly full, where it shows on screen, and what a 'sliver' looks like",
+  "What the Witchbane Concentration bar is and when No Mercy pays off; Culling Strike and Detonator were never explained",
+  "Where a minion's socketed gem physically goes (the Demon Magus casting Flammability)",
+  "When a support gem moves from one skill to another between stages (Retaliate I)",
+  "Which of two competing supports to start with (Rapid Clip or Measured Ammo Conservation)",
+  "How crossbow clips, background reloading and 'cost on use' work in practice",
+  "How to time Parry, and what to do when you miss it",
+  "Keystones named only to be refused (Mind Over Matter, Eldritch Battery) need a one-line gloss",
+  "A damage figure for levelling, before the engine skill or unique arrives"
+ ],
+ "playerTakeaways": [
+  "Ignite Remnants Chayula and the Repulsion variant: you hold Flame Breath in place, so plan Stone Runes in the armour pieces (+140 Stun and Ailment Threshold each, line 1377) as a numbered stun answer (004-survivalist)",
+  "Repulsion variant: check whether anything in the loop consumes a state another piece counts on (a trigger that consumes Ignite, a Remnant or a curse), and count that bonus only on hits before the consumption (004-guide-writer)",
+  "All three builds: recompute boss DPS on one timeline, so charm, curse and Explosive Transmutation procs are not added as full-time rates on top of Flame Breath (004-farmer)",
+  "Int-stack Ember caster: Rathpith Globe's 1.0 wording (7% increased Spell Damage and 1% Spell Critical Hit Chance per 100 maximum Life, line 469) could scale a non-channelling fire spell. It costs 7% of maximum Life per cast, so only consider it with a leech or regeneration plan (speculative; 004-alchemist)",
+  "Int-stack Ember caster: Pyromantic Pact's Mana-scaled extra Fire (line 730) suits a non-channelling fire spell on an Infernalist, a different ascendancy, so treat it as an idea for a new variant, not a swap (speculative; 004-bosser)",
+  "Any build: check Perpetual Charge or Heightened Charges if a skill consumes charges (lines 1223 and the cached Perpetual Charge page) (004-guide-writer)"
+ ],
+ "themeIdea": "Setup and payoff under budget: every build needs a separate primer skill and consumer skill, at least two Persistent buffs or minions with a written Spirit budget, and a boss figure on one timeline against a lone boss that never melees you. That tests state consumption, time-sharing, Spirit and lone-boss recovery at once."
+}

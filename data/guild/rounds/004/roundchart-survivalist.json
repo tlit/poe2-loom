@@ -1,0 +1,524 @@
+{
+ "nodes": [
+  {
+   "id": "morning-star",
+   "label": "Rare Morning Star",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "One-hand mace for Armour Breaker; implicit can Sunder Fully Broken Armour",
+   "detail": [
+    "Required: Armour Breaker needs a mace.",
+    "Implicit: 15–20% chance to Sunder Fully Broken Armour on Hit (1.0 notes line 1458).",
+    "Wanted: % increased Physical, Adds Physical, Attack Speed."
+   ]
+  },
+  {
+   "id": "targe",
+   "label": "Rare Targe",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Off-meta key: Targes grant Parry in 1.0, and its Armour/Evasion adds Parry damage",
+   "detail": [
+    "Line 1390: Targes grant Parry.",
+    "Line 1032: Parry adds damage from the shield's Armour and Evasion.",
+    "The pre-1.0 Parry page still says 'Requires: Bucklers'. Test on day one."
+   ]
+  },
+  {
+   "id": "armour-breaker",
+   "label": "Armour Breaker",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Main button: mace Strike, 181% at gem 20, Breaks Armour on every hit",
+   "detail": [
+    "Seconds per use = 1 / (1.4 × (1 + inc. speed)) + 0.15 (line 916).",
+    "Retaliate II matches it because it is a Strike you use yourself.",
+    "Armour Demolisher I adds nothing to the maths until its 1.0 numbers are tested."
+   ],
+   "supports": [
+    "Retaliate II",
+    "Armour Explosion",
+    "Armour Demolisher I"
+   ]
+  },
+  {
+   "id": "parry",
+   "label": "Parry",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Granted by the Targe; blocks the hit you see coming and applies Parried",
+   "detail": [
+    "Blocks the next hit within 1 m (projectiles 1.5 m).",
+    "Holds off stun build-up decay for 2 s.",
+    "Whether a granted skill takes supports in 1.0 is unchecked."
+   ],
+   "supports": [
+    "Shattering Parry",
+    "Retaliate I"
+   ]
+  },
+  {
+   "id": "parried",
+   "label": "Parried",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Enemy takes 50% more Attack Damage for 2 s; about ×1.33 at 2 s uptime in every 3 s",
+   "detail": [
+    "Only when the boss swings into Parry range.",
+    "Applies to Armour Explosion as well, because it is Attack Damage."
+   ]
+  },
+  {
+   "id": "stun-buildup",
+   "label": "Stun Buildup (a sliver)",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Any build-up turns on Retaliate II's flat 40% more (line 1291)",
+   "detail": [
+    "Fed by hits taken and by Parry.",
+    "The decay rate after the 2 s hold is unknown.",
+    "Evasion can stop Parry adding build-up."
+   ]
+  },
+  {
+   "id": "fully-broken",
+   "label": "Fully Broken Armour",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "25% increased Physical damage taken for 15 s (lines 551–552)",
+   "detail": [
+    "Physical only: it does not scale the fire Armour Explosion.",
+    "Shattering Parry starts the break before the first swing."
+   ]
+  },
+  {
+   "id": "sunder",
+   "label": "Sundered",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "From the Morning Star implicit; refreshes the Fully Broken duration (line 852)",
+   "detail": [
+    "Keeps the 25% Physical taken running on long boss fights."
+   ]
+  },
+  {
+   "id": "fire-explosion",
+   "label": "Armour Explosion blast",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Fire blast, 75–365% attack damage, 1.6 m, one per enemy Fully Broken: clears maps",
+   "detail": [
+    "Line 1136.",
+    "On a boss it fires once per 15 s break, so it is a map tool.",
+    "Fire, so Fully Broken's Physical bonus misses it. Parried and Retaliate still apply."
+   ]
+  },
+  {
+   "id": "boss-dps",
+   "label": "Boss DPS",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "~1,930 in early maps; ~7,090 at Stage 4 with Parried (floor 3,806)",
+   "detail": [
+    "Stage 4: 3,045 base → 3,806 Fully Broken → 5,330 Retaliate → 7,090 Parried.",
+    "Parry's sweep, Manifest Weapon and the explosions are not counted."
+   ]
+  },
+  {
+   "id": "missing-boss-scaling",
+   "label": "Boss scaling",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "missing: no damage scaling past the weapon; crit (Stage 5) waits on the 1.0 tree",
+   "detail": [
+    "Every critic called the damage too low for pinnacle bosses."
+   ]
+  },
+  {
+   "id": "stone-runes",
+   "label": "Stone Rune ×4",
+   "type": "defence",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "+140 each, so +560 Stun and Ailment Threshold: keeps the bar a sliver",
+   "detail": [
+    "Line 1377: +50/80/110/140 by tier.",
+    "Body, helmet, gloves, boots."
+   ]
+  },
+  {
+   "id": "defence-layers",
+   "label": "Block, Armour/Evasion, Life",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Block 35→50%, 15k Armour/10k Evasion, 4,500 Life, capped res, +30–50% chaos",
+   "detail": [
+    "Regeneration of 2%/s as recovery.",
+    "Dance with Death is skipped because of line 805.",
+    "Hybrid Evasion can stop Parry adding build-up."
+   ]
+  },
+  {
+   "id": "smiths-masterwork",
+   "label": "Smith's Masterwork",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "From memory: extra body armour mods for max res or armour; not counted",
+   "detail": [
+    "Not in the cached 1.0 notes.",
+    "Fallback: take Living Weapon first.",
+    "Points 3 and 4 are chosen on day one."
+   ]
+  },
+  {
+   "id": "living-weapon",
+   "label": "Living Weapon",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Grants Manifest Weapon; 50% more damage in 1.0 (line 602)",
+   "detail": [
+    "Heat of the Forge is skipped because there is no fire spell to socket."
+   ]
+  },
+  {
+   "id": "manifest-weapon",
+   "label": "Manifest Weapon",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Floating copy of the mace: takes aggro, adds a few hits; empty sockets",
+   "detail": [
+    "Costs Spirit and is never pressed.",
+    "Not counted in DPS."
+   ],
+   "supports": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "morning-star",
+   "to": "armour-breaker",
+   "kind": "requires",
+   "label": "mace Strike"
+  },
+  {
+   "from": "morning-star",
+   "to": "sunder",
+   "kind": "triggers",
+   "label": "Sunder on hit"
+  },
+  {
+   "from": "targe",
+   "to": "parry",
+   "kind": "enables",
+   "label": "grants Parry"
+  },
+  {
+   "from": "parry",
+   "to": "parried",
+   "kind": "triggers",
+   "label": "applies Parried"
+  },
+  {
+   "from": "parry",
+   "to": "stun-buildup",
+   "kind": "sustains",
+   "label": "adds build-up"
+  },
+  {
+   "from": "parry",
+   "to": "fully-broken",
+   "kind": "enables",
+   "label": "Shattering Parry breaks"
+  },
+  {
+   "from": "stone-runes",
+   "to": "stun-buildup",
+   "kind": "sustains",
+   "label": "keeps a sliver"
+  },
+  {
+   "from": "defence-layers",
+   "to": "stun-buildup",
+   "kind": "conflicts",
+   "label": "Evasion avoids build-up"
+  },
+  {
+   "from": "stun-buildup",
+   "to": "armour-breaker",
+   "kind": "scales",
+   "label": "Retaliate II 40%"
+  },
+  {
+   "from": "parried",
+   "to": "armour-breaker",
+   "kind": "scales",
+   "label": "50% more attack"
+  },
+  {
+   "from": "armour-breaker",
+   "to": "fully-broken",
+   "kind": "triggers",
+   "label": "breaks armour"
+  },
+  {
+   "from": "sunder",
+   "to": "fully-broken",
+   "kind": "sustains",
+   "label": "refreshes duration"
+  },
+  {
+   "from": "fully-broken",
+   "to": "fire-explosion",
+   "kind": "triggers",
+   "label": "Armour Explosion"
+  },
+  {
+   "from": "fully-broken",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "25% Physical taken"
+  },
+  {
+   "from": "armour-breaker",
+   "to": "boss-dps",
+   "kind": "enables",
+   "label": "181% Strike"
+  },
+  {
+   "from": "missing-boss-scaling",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "missing"
+  },
+  {
+   "from": "living-weapon",
+   "to": "manifest-weapon",
+   "kind": "enables",
+   "label": "grants"
+  },
+  {
+   "from": "manifest-weapon",
+   "to": "defence-layers",
+   "kind": "sustains",
+   "label": "draws aggro"
+  },
+  {
+   "from": "smiths-masterwork",
+   "to": "defence-layers",
+   "kind": "scales",
+   "label": "body armour mods"
+  }
+ ],
+ "groups": [
+  {
+   "id": "parry-loop",
+   "label": "Parry and Retaliate",
+   "note": "",
+   "nodes": [
+    "targe",
+    "parry",
+    "parried",
+    "stun-buildup"
+   ]
+  },
+  {
+   "id": "break-engine",
+   "label": "Armour break engine",
+   "note": "",
+   "nodes": [
+    "morning-star",
+    "armour-breaker",
+    "sunder",
+    "fully-broken",
+    "fire-explosion",
+    "boss-dps",
+    "missing-boss-scaling"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defence layers",
+   "note": "",
+   "nodes": [
+    "stone-runes",
+    "defence-layers"
+   ]
+  },
+  {
+   "id": "ascendancy",
+   "label": "Smith of Kitava",
+   "note": "",
+   "nodes": [
+    "smiths-masterwork",
+    "living-weapon",
+    "manifest-weapon"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Boss damage far too low",
+   "detail": "Every critic flagged about 1,930 boss DPS in early maps and about 7k at Stage 4 on a high-end mace, a fifth of what other builds claim. The Pinnacle Bosser and the League-Start Guide Writer note nothing scales it past the weapon, so it is a tank, not a boss killer.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Diablo Convert",
+    "The Juiced Farmer",
+    "Fresh Exile",
+    "The League-Start Guide Writer",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "boss-dps",
+    "missing-boss-scaling"
+   ]
+  },
+  {
+   "title": "Retaliate feed may fail",
+   "detail": "The Pinnacle Bosser and the Off-Meta Alchemist point out that the decay rate is unknown and the hybrid Evasion the build stacks can stop Parry adding build-up, which would lose the ×1.4. Fresh Exile and the Returning Casual add that a 'sliver' of stun bar is hard to see or manage.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The Off-Meta Alchemist",
+    "Fresh Exile",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "stun-buildup",
+    "defence-layers"
+   ]
+  },
+  {
+   "title": "Targe may lack Parry",
+   "detail": "The Diablo Convert and Fresh Exile note that the cached Parry page still says 'Requires: Bucklers', and the whole build is named after Parry. Line 1390 says Targes grant it, but only a day-one test settles it.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Diablo Convert",
+    "Fresh Exile"
+   ],
+   "nodes": [
+    "targe",
+    "parry"
+   ]
+  },
+  {
+   "title": "Half the ascendancy blank",
+   "detail": "Every critic noted that Smith's Masterwork leads the order from memory and that points 3 and 4 are 'pick on day one'. The Juiced Farmer adds that there is no real fallback beyond reading the screen.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Diablo Convert",
+    "The Juiced Farmer",
+    "Fresh Exile",
+    "The League-Start Guide Writer",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "smiths-masterwork",
+    "living-weapon"
+   ]
+  },
+  {
+   "title": "Explosion is maps only",
+   "detail": "The Pinnacle Bosser and the League-Start Guide Writer say Armour Explosion fires once per 15 s break on a boss, and Armour Demolisher I fills a socket while adding nothing to the maths. The Juiced Farmer doubts clear too: tanky packs need several swings each before they fully break.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The League-Start Guide Writer",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "fire-explosion",
+    "armour-breaker"
+   ]
+  },
+  {
+   "title": "Retaliate I placement unclear",
+   "detail": "The Off-Meta Alchemist asks whether a granted skill like Parry takes supports at all, and the League-Start Guide Writer warns that tiered Retaliate gems may not be allowed together. The Diablo Convert and Fresh Exile could not tell when Retaliate I moves from Armour Breaker to Parry.",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The League-Start Guide Writer",
+    "The Diablo Convert",
+    "Fresh Exile"
+   ],
+   "nodes": [
+    "parry"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Eight numbered defence layers",
+   "detail": "Every critic praised the defences: block, Armour/Evasion, Life, capped resistances with chaos, +560 threshold from four Stone Runes, and regeneration, each with a number. The Pinnacle Bosser and the Juiced Farmer singled out skipping Dance with Death because of line 805.",
+   "value": "high",
+   "by": [
+    "The Pinnacle Bosser",
+    "The Diablo Convert",
+    "The Juiced Farmer",
+    "Fresh Exile",
+    "The League-Start Guide Writer",
+    "The Returning Casual",
+    "The Off-Meta Alchemist"
+   ],
+   "nodes": [
+    "defence-layers",
+    "stone-runes"
+   ]
+  },
+  {
+   "title": "Reads the Retaliate rework",
+   "detail": "The Off-Meta Alchemist, the League-Start Guide Writer and the Diablo Convert liked that a flat 40% 'while you have Stun Buildup' means a sliver pays the same as a full bar. Stone Runes keep the bar at a sliver, so the risky idea becomes a safe one.",
+   "value": "high",
+   "by": [
+    "The Off-Meta Alchemist",
+    "The League-Start Guide Writer",
+    "The Diablo Convert",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "stun-buildup",
+    "stone-runes"
+   ]
+  },
+  {
+   "title": "Honest damage ladder",
+   "detail": "The League-Start Guide Writer, the Pinnacle Bosser and the Off-Meta Alchemist liked the seconds-per-use maths with the 0.15 s added time, each banked state shown as its own figure, and a floor at every stage.",
+   "value": "medium",
+   "by": [
+    "The League-Start Guide Writer",
+    "The Pinnacle Bosser",
+    "The Off-Meta Alchemist",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "boss-dps",
+    "armour-breaker",
+    "parried"
+   ]
+  }
+ ]
+}

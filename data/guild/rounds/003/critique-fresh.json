@@ -1,0 +1,242 @@
+{
+ "round": 3,
+ "persona": "fresh",
+ "personaName": "Fresh Exile",
+ "kind": "noob",
+ "reviews": [
+  {
+   "build": "003-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "The 'slot machine' idea clicked for me right away: fill the bank, then cash it in for a crowd of spinning copies. That sounds fun, and I understood why the 1.0 change matters.",
+    "The playstyle tells me what I'll see on screen: orbs and a buff counter for charges, translucent blue copies, and a red skull flash for a Cull. I wouldn't have known any of that.",
+    "It gives one boss number (about 18k) and shows the multipliers. Even I can follow 'per strike × strikes × copies per second'.",
+    "Five buttons in total, and two of them do the work. That's a number I can handle."
+   ],
+   "criticisms": [
+    "Ascendancy picks 3 and 4 are basically 'unverified, check in game'. As a newcomer I don't know what to check for, so half my ascendancy points come with no instructions.",
+    "I didn't understand 'Allies in your Presence'. Is that me? The build says the gloves are 'required' and 'vital', then admits it doesn't know whether they give ME charges. If they don't, why are they required?",
+    "Stage 3 asks me to put a Rare monster with resistance mods on a dummy. I don't know how to do that, or whether it's even possible. It reads like homework.",
+    "'Runic Meridian Tattoo', 'Verisium Anvil', 'runeforged', 'Deflection': lots of jargon with no plain-words gloss. Culls got explained, these didn't.",
+    "Ghost Dance is 'rank: memory'. So the buff I'm told to turn on might not exist?"
+   ],
+   "suggestions": [
+    "Mark Lochtonial Caress as required: false until day one proves 'Allies in your Presence' includes you, and say what the build loses without it, like the bosser did (about 25%).",
+    "Add a one-line glossary: runeforge = upgrade at a crafting bench, Runic Ward = a small shield that soaks the first hit, Deflection = some hits do less damage.",
+    "Replace the 'Rare monster on a dummy' test with something a newcomer can do: 'hold Hollow Form for 10 s with 0 charges, then with full charges, and count the copies'."
+   ],
+   "factcheck": [],
+   "comment": "Fill the bank, then the jackpot! I love the idea and I could probably play it. I just wish someone told me whether the gloves actually give ME the charges before I go hunting for them."
+  },
+  {
+   "build": "003-bosser",
+   "scores": {
+    "fun": 3,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "It tells me exactly when to switch: Palm until the counter under the buff bar reads 3–4, then hold Hollow Form for about 3 seconds. That's an instruction I can follow.",
+    "'Cullable enemies glow while Killing Palm is on your bar, so palm the glowing ones.' That's the most useful sentence I read today.",
+    "The day-one tests are in a sensible order and I could do them myself, for example 'check that Heightened Charges is not greyed out'.",
+    "The gloves are marked as an upgrade, with the loss spelled out if I don't have them. That's honest."
+   ],
+   "criticisms": [
+    "The DPS maths sits in the middle of the playstyle section and goes on for ages: 300 × 0.7 × 3.5 × 1.35 × 1.2 × 1.6 × 0.85. My eyes glazed over. The bit about how to play got lost in it.",
+    "Four ascendancy picks: Way of the Mountain, Martial Master, Hollow Focus Technique, Tempest Bells. I have no idea what any of them do, and the build doesn't say in plain words.",
+    "Two buffs, Wind Dancer and Ghost Dance, both 'from memory'. That's two buttons I might not even have.",
+    "Endgame says 40–50k but gives no maths for it, so I can't tell where the jump from 24k comes from."
+   ],
+   "suggestions": [
+    "Move the maths to its own 'why it works' section after the button plan, as the earlier lessons asked.",
+    "Give each ascendancy notable one plain line: 'Way of the Mountain: when you stop an enemy moving, your next Hollow Form hits 15% harder' (if that's right).",
+    "Pick one defensive buff and give a fallback, rather than listing two unverified ones."
+   ],
+   "factcheck": [],
+   "comment": "I'd trust this one the most on a boss, because it tells me when to stop palming and start holding. I just skipped the whole multiplier paragraph, sorry!"
+  },
+  {
+   "build": "003-diablo",
+   "scores": {
+    "fun": 5,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "'Build up, press, and watch the clones melt things' is exactly why I'd pick this. It sounds amazing.",
+    "'In maps you press one button' is the best opening line out of all of these. Left click, purple orbs, then hold the ultimate.",
+    "The Body Rune in the staff heals me while the clones hit. That's a recovery I actually understand.",
+    "Wearing the gloves as they drop and not worrying about the anvil is very me. It made me feel like I could start without reading a wiki."
+   ],
+   "criticisms": [
+    "Supercritical replaces Blindside, but the returner's build says Supercritical also has 20% less Critical Hit chance. This build only mentions the good half, so I don't know which to believe.",
+    "The Body Rune heals me 'while holding Hollow Form on a boss', but another build says a forum report claims the copies' hits don't leech. If that's true, my main recovery is gone while I channel.",
+    "Ascendancy picks 3 and 4 come from 'a wiki search summary'. That's not much to go on.",
+    "Early maps: 'each hit about 2,500, 3 illusions…'. Where does the 3 come from? Later it's 'from memory'. The number I'd lean on is a guess."
+   ],
+   "suggestions": [
+    "State Supercritical's full 1.0 line, including any downside, or swap it for Brutality I like most other builds. Brutality I is all upside for a physical build.",
+    "Add a day-one test: 'hold Hollow Form on a dummy with low Life and watch whether your life globe fills'. If it doesn't, name a backup recovery.",
+    "Say in one line what Martial Master and Way of the Mountain do, or tell me which two to take if I'm unsure."
+   ],
+   "factcheck": [
+    {
+     "claim": "Supercritical gives 75% increased Critical Damage Bonus (line 1313)",
+     "verdict": "unverified",
+     "note": "The returner build quotes the same line as also giving 20% less Critical Hit chance. This build leaves that out, so one of them has it wrong or incomplete."
+    }
+   ],
+   "comment": "This is the one I'd roll first: one button in maps and a clone army on bosses! But please tell me whether the healing still works while the clones are out."
+  },
+  {
+   "build": "003-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "'Palm, Palm, Palm, the pack's gone, next screen' sounds great. Dash builds look really cool.",
+    "It says outright that Hollow Form is only for rares and bosses, which is simpler than the builds that want me to channel on every pack.",
+    "Blink is a dodge button for slams. Finally someone tells me how to get out of the way."
+   ],
+   "criticisms": [
+    "Herald of Ice is in the skill list, and in the same breath it says it's a weak fit and the first thing to drop. Then why is it there? That confused me.",
+    "The only DPS number (about 9k) is hidden in the lessons section, not in the playstyle or progression where I'd look.",
+    "The ascendancy says the fourth pick is 'whichever notable gives the most defence' but names nothing, so I'm on my own.",
+    "It isn't sure Hollow Form even spends Power Charges ('inferred'). If that's the whole loop, it's scary that nobody checked.",
+    "The gloves are marked required: true, but earlyMaps says the build works at the rare stage without them. Which is it?",
+    "Six skills listed, more than the others, and Wind Dancer gets Second Wind I with no explanation of what that does."
+   ],
+   "suggestions": [
+    "Drop Herald of Ice from the list altogether and say 'spare Spirit: add a defensive buff'.",
+    "Move the boss DPS line into the endgame or playstyle section so a reader can find it.",
+    "Set the gloves to required: false to match the rare-gear stage.",
+    "Explain Second Wind I in one plain sentence, or leave Wind Dancer's sockets empty on purpose."
+   ],
+   "factcheck": [],
+   "comment": "Dashing through packs sounds awesome, but 9k on a boss sounds small even to me. And why would I socket Herald of Ice if you're telling me to throw it away?"
+  },
+  {
+   "build": "003-guide-writer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 4,
+    "clarity": 5,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 8,
+   "plaudits": [
+    "'In plain words: Power Charges are fuel orbs, and channelling means hold the button down and stand still.' Thank you! This is the first build that explained channelling to me.",
+    "The levelling path, step by step, with an upgrade order ('new staff every act > resistances > ES/Evasion > Stone Runes'), means I could follow it without a wiki.",
+    "Stone Runes stop me being stunned out of the channel, and it gives a number. I didn't know stun was a thing, now I do.",
+    "There's a DPS figure for each stage (10k, then 42k) with the fill time included, and it says attack speed can't shorten the 1.5 s. I actually followed that.",
+    "Budget is low and everything is rare until I choose to upgrade."
+   ],
+   "criticisms": [
+    "The gloves are marked required: true, but levelling says 'Hollow Form works without them'. That mixed me up.",
+    "The ascendancy order puts Lochtonial Caress first and Way of the Stonefist after, but the gear line says to runeforge it 'then' turn it Stone-Fist. Does the order matter? Other guides say the anvil rerolls the numbers.",
+    "Ghost Dance and Wind Dancer are both 'from memory', and defence layer 4 rests on them. So a quarter of my defence might not exist.",
+    "The DPS maths in the playstyle is a long run of numbers again. It's better laid out than some, but still a wall."
+   ],
+   "suggestions": [
+    "Flip the gloves to required: false to match the levelling text.",
+    "Add 'what it looks like when you're stunned' and what Ward looks like on the life globe, so I know my defences are working.",
+    "Split the BOSS MATHS into its own block under the button plan."
+   ],
+   "factcheck": [],
+   "comment": "This is the one I'd actually print out and keep beside the keyboard. It talks to me like I've never played before, which is true!"
+  },
+  {
+   "build": "003-returner",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "Controller buttons (A, RT)! I'm on a pad, so 'tap A, hold RT' is perfect.",
+    "It actually names tree nodes (Lust for Power, The Power Within and so on) instead of just keywords, so I'd know what to click.",
+    "The stun bar explanation is great: 'when it's full the boss goes still, that's a Heavy Stun, so keep holding'. Now I know what that bar is.",
+    "It's honest that 12–14k is low, and tells me why."
+   ],
+   "criticisms": [
+    "The tree nodes are from the 0.5 tree, not 1.0. So the names I'd click might have moved or changed.",
+    "A chaos resistance target of 0%, and only 20% by endgame, is lower than every other build. Even I noticed that. Is that bad?",
+    "Runic Ward is '23 on the base'. That's tiny. It's listed as a layer, but it sounds like nothing.",
+    "'Spectral Throw totem', 'Power Charge on Crit in a six-link': old-game references I didn't get at all.",
+    "Way of the Mountain is provisional because 'I don't know what a Mountain's Teaching actually gives', so I'm spending points on a mystery."
+   ],
+   "suggestions": [
+    "Raise the chaos resistance target to at least +30% by early maps, like the others.",
+    "Mark the 0.5 node names as '0.5 names, check after launch', or re-run the tree search once the 1.0 tree is imported.",
+    "Pick one of Way of the Mountain or Martial Adept for me, rather than making it a test."
+   ],
+   "factcheck": [],
+   "comment": "Tea in one hand, controller in the other, ghost blokes spinning: I'm sold on the vibe! But 0% chaos resistance sounds like the kind of thing that gets a newbie like me killed."
+  },
+  {
+   "build": "003-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 5,
+    "clarity": 3,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "So many defences, each with a number: Evasion, Energy Shield, Ward, Deflection, two charms. I'd feel safe playing this.",
+    "'A frozen channeller is a dead channeller.' Now I know why the Thawing Charm matters.",
+    "The DPS maths shows where the 2.13 s comes from, and that the 1.5 s can't be sped up. That's the clearest explanation of the Whirling Assault nerf I've seen.",
+    "It compares with 0.5 (20k before, 9.4k now), so I understand what the patch cost."
+   ],
+   "criticisms": [
+    "Hollow Form has an empty support list and the supports sit on Whirling Assault instead. Every other build puts them all under Hollow Form. Which one is how the game actually looks? I got really confused here.",
+    "4.5k boss DPS at the start and 9.4k later is the lowest of everyone. Safe, but will I ever kill anything?",
+    "The playstyle says 'Two buttons', then later 'Total: 3 buttons plus 2 flasks'. Which is it?",
+    "Brutality II here, Brutality I everywhere else. I don't know why it's different or whether it matters."
+   ],
+   "suggestions": [
+    "Show the socket layout the way the screenshot does (Whirling Assault plus supports, all inside Hollow Form), or explain in one line why it's drawn differently.",
+    "Fix the button count so it says one number.",
+    "Say in a sentence why Brutality II beats Brutality I here (30% versus 25%?), so newcomers aren't confused when other guides differ."
+   ],
+   "factcheck": [],
+   "comment": "I'd probably never die with this, which is nice! But 4.5k damage on a boss sounds like a really long fight, and the empty Hollow Form sockets totally threw me."
+  }
+ ],
+ "run": {
+  "secs": 57,
+  "lookups": 0,
+  "cost": 0.7017878,
+  "agent": "claude"
+ }
+}

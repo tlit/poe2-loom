@@ -1,0 +1,210 @@
+{
+ "round": 4,
+ "persona": "alchemist",
+ "personaName": "The Off-Meta Alchemist",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "004-bosser",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "A real off-meta find. Reworked Pyromantic Pact turns the Mana bar into the multiplier, and the build pays for it with Mana Regeneration Rate rather than with a unique. Your fuel and your damage are the same stat, which is my kind of trick.",
+    "The resource refill is modelled honestly. You give cost per cast, regeneration per second and the cast rate that leaves (0.89/s), and you split burst from floor. That answers L13 properly.",
+    "You say plainly that 'High Mana' is undefined and give its fallback (×2.01, −32%). You also reject Spell Echo with a reason from its 'Supports' line.",
+    "Placement is clear: Flammability goes in the Demon Magus, with self-cast as the stand-in before Vassal of K'Tash."
+   ],
+   "criticisms": [
+    "The sustain model contradicts itself. It prices the multiplier at 2,400 current Mana (×2.97) but spends about 450 Mana per cast, roughly 18% of the 2,500 pool. Every cast cuts the multiplier at once: at 2,000 Mana it is ×2.65, not ×2.97. If High Mana is a high band (Low Mana is 35%, so High may be something like 80%+), one or two casts drop you out of the doubled state. 'Cast at regeneration rate and stay on High Mana' only works if you hover a full cast's cost above the line. The 7,570 floor is optimistic until the threshold is known.",
+    "The doubled extra cost means the fuel gauge feeds back on itself. More maximum Mana raises the multiplier and the cost per cast in step, so regeneration rate, not the size of the pool, sets sustained DPS. Your keywords rank maximum Mana as 'the largest multiplier', which overstates its value at sustain.",
+    "Survivability is the weak layer. About 3,000 Energy Shield, no Life figure and no evasion or armour number make a thin pool for a 70%-slowed caster. Energy Shield Recharge is your only recovery, and it stops whenever a boss keeps hitting you. The Hounds are admitted to be a cushion, not a layer, so you really have ES, resistances and a stun target: three layers, and the first one is fragile.",
+    "Fire Penetration takes up a socket while counting for nothing in the maths. Either check it or swap it for a support you have read.",
+    "Two hits per Fireball (projectile plus explosion on the same boss) is plausible but not shown. It decides 43% of your base damage, so it deserved the headline day-one test slot."
+   ],
+   "suggestions": [
+    "Model the steady state, not the peak. Pick the current Mana you hover at (threshold + one cast's cost), price the Pact at that number, and give the result as the floor.",
+    "Add a second recovery layer that needs no kills and no pause in hits: Life or ES regeneration, or ES on the body plus a Life flask with a number. Name a real block, evasion or armour figure.",
+    "Look for anything that lowers the Pact's extra cost or gives 'Mana cost efficiency'. It raises sustained casts per second directly, and it is the hidden scaling stat of this build.",
+    "Swap Fire Penetration for a support whose 'Supports' line you have read and that does not raise the cost multiplier (Controlled Destruction's cost multiplier also needs checking)."
+   ],
+   "factcheck": [
+    {
+     "claim": "Pyromantic Pact: 4% extra Fire per 100 current Mana, +6.8% of maximum Mana cost, both doubled on High Mana; ascendancy node adds 5% extra Fire",
+     "verdict": "ok",
+     "note": "Line 730 confirms the shape and the 5%. poe2db's Pyromantic Pact page (level 13, requires 52) shows 4% per 100 current Mana, +6.8% of maximum Mana cost and 'Effects are Doubled while you have High Mana'. The numbers are pre-launch datamine, ranked correctly."
+    },
+    {
+     "claim": "Flammability is a Fire resistance curse (name from memory)",
+     "verdict": "ok",
+     "note": "poe2db Flammability page: Spell, Curse, 'lowering their Fire Resistance', −23 to −29% Fire Resistance, 1.5 s delay, 0.70 s cast. The name and role are right. Note the 1.5 s delay before it applies when the Magus casts it."
+    },
+    {
+     "claim": "Fireball deals 266–399 at gem level 20; projectile and explosion each list damage",
+     "verdict": "ok",
+     "note": "Line 902 confirms 266–399. The poe2db Fireball page lists a 'Projectile' block and an 'Explosion' block (radius 1.7 m), each with its own damage. Whether both land on one boss is still only a test, not a fact."
+    }
+   ],
+   "comment": "Oh, I love a Mana bar doing double duty as a damage multiplier. But every cast drains the very number you multiply by, so do the maths at the Mana you actually sit at, not at a full orb."
+  },
+  {
+   "build": "004-farmer",
+   "scores": {
+    "fun": 5,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 5
+   },
+   "overall": 8,
+   "plaudits": [
+    "This is the cleverest interaction on the board. Line 893 names Galvanic Rounds chains as a Stormblast detonator, and you turned that into a boss setup where your own lodged bolts serve as chain targets, so the beams need no adds. That's exactly the trick I look for.",
+    "Chain II's first-hit fix (line 1165) is read correctly and goes on the gem that actually chains.",
+    "The 1.0 cost change on ammo skills (line 876) is turned into a real day-one test with a named fix, Mana Leech on the ring. That test could genuinely change the build.",
+    "No uniques, cheap rare gear, and the Detonator 30% is honestly left out."
+   ],
+   "criticisms": [
+    "The boss model assumes 10 of 15 bolts get detonated every cycle, and nothing backs that. The beams fire from a bolt that hits the boss and 'chain twice'. With 15 lodged bolts, one hit's beams can reach at most 2 of them, and only if the chain picks bolts over the boss. You need about 6 Galvanic hits/s and enough beam hops for 10 detonations. More likely, most bolts go off in the first second and the rest of the 4.5 s cycle has nothing to chain into. Show it as detonations per second from beam hops, not 'bolts that land'.",
+    "Chain II adds chains to the bolt, not obviously to the beams. On a lone boss a chaining bolt has no second target, so Chain II is near zero there. It is a map support counted as general power.",
+    "Rapid Clip versus Measured Ammo Conservation: you list both while admitting they pull against each other. Rapid Clip's '+38%' assumes a whole 19-bolt reload inside 4 s every cycle, which is optimistic once Conservation stretches the clip.",
+    "The defences lean on Life on Kill, and the ailment answer for Shock and Ignite is 'capped resistances', marked as your own view. On a boss, the only recovery is a Life flask. There is no regeneration and no leech figure.",
+    "You give no armour or evasion mitigation percentage, only ratings. Fine for a farmer, thin for pinnacle bosses."
+   ],
+   "suggestions": [
+    "Model detonations as Galvanic hits/s × beams per hit (2 hops) × the share of hops that pick a bolt, capped by the bolts lodged. That gives a floor and a ceiling, rather than 10/15.",
+    "On bosses, consider moving a chaining support's slot to a boss multiplier. Or leave Chain II for maps and test whether its extra chains turn into extra beams.",
+    "Add a recovery layer that needs no kills: Life Regeneration nodes or Life Leech, with a number.",
+    "Test Herald of Thunder's 'killing Shocked enemies' trigger. It needs kills, so call it a clear tool only and keep it out of anything boss-related."
+   ],
+   "factcheck": [
+    {
+     "claim": "Galvanic Rounds: 30–190% attack damage, 400% more chance to Shock, beams deal the same damage as the projectile and chain twice, Tier 5",
+     "verdict": "ok",
+     "note": "Line 892, word for word."
+    },
+    {
+     "claim": "Stormblast Bolts can be detonated by Galvanic Rounds chains; explosions 267–632%; 30% more from a Detonator",
+     "verdict": "ok",
+     "note": "Line 893: 'detonated if they are hit by an arcing shot, such as when chained to from Galvanic Rounds'. The 267–632% (gem 9–20) and 30% more are confirmed. How many detonate per cycle is not confirmed."
+    },
+    {
+     "claim": "Chain II supports Galvanic Rounds and its penalty skips the first hit",
+     "verdict": "ok",
+     "note": "Chain II page: 'Supports Projectile skills and any other skills that Chain'. Line 1165 confirms the first-hit exemption. Whether it adds chains to the beams as well as the bolt is unverified."
+    }
+   ],
+   "comment": "Your own bolts are the chain targets. That is a gorgeous trick, and the one I'd have been proud to find. Now count the beam hops per second honestly, because two chains per hit won't set off ten bolts at once."
+  },
+  {
+   "build": "004-guide-writer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "Parry → Disengage → Wind Serpent's Fury is a lovely loop built from 1.0 changes: line 987 doubles the serpent, and line 866 lets Sniper's Mark refill with no kills.",
+    "Charges are recounted after line 806 (3 + 1 = 4), and Heightened Charges sits on the gem that consumes them. Lessons L2 and L12 are both applied.",
+    "Explosive Spear trains the same loop while levelling, and you say when it leaves the bar and why. Lovely teaching.",
+    "Day-one tests (serpent count, knockback misses) can each change the plan."
+   ],
+   "criticisms": [
+    "The loop eats its own multiplier. Disengage's skill text says it 'Consumes the Parried Debuff on Hitting enemies' to grant Frenzy Charges. By the time Wind Serpent's Fury lands, Parried is gone, so the ×1.5 in every figure is not there. Early boss DPS falls from about 6,000 to about 4,000, and endgame from about 40,000 to about 27,000.",
+    "The no-Parry floor assumes Sniper's Mark's crit lands with a hit other than WSF, but WSF has already spent the charges by then. Order matters: Mark, then a crit from Disengage or Parry, then WSF. Say which button lands the crit.",
+    "Perpetual Charge sits in a socket unread. Brutality II as its fallback contradicts L4 unless you check its downside.",
+    "Knockback (200% more against Uniques) pushing the boss out of the 10 m line is a real risk to the serpent count, and the risk section notes it without a fix.",
+    "Evasion has no mitigation percentage beyond 'speculative 50%'. The ailment answer is a charm 'for whichever ailment hurts you most', which is not a named answer."
+   ],
+   "suggestions": [
+    "Take Parried out of the WSF maths, or rebuild the loop so a second Parry lands before WSF (Parry, Disengage, Parry again, thrust). Then cost the extra cycle time.",
+    "If you want an attack multiplier that survives Disengage, look for Exposure, Break or Open Weakness sources instead. Predatory Instinct's 50% already stays, so build around that.",
+    "Name a knockback answer: thrust from point-blank, or a 'knockback' reduction keyword, and test serpent hits against a wall versus open ground.",
+    "Read Perpetual Charge's poe2db page before launch and fill or empty that socket on the evidence."
+   ],
+   "factcheck": [
+    {
+     "claim": "Parried (50% more Attack Damage) is still on the boss when Wind Serpent's Fury hits after Disengage",
+     "verdict": "wrong",
+     "note": "poe2db Disengage page: 'Consumes the Parried Debuff on Hitting enemies to release a shockwave and grant you a Frenzy Charge'. Disengage removes Parried before the thrust, so the ×1.5 should not be in the WSF figures."
+    },
+    {
+     "claim": "Wind Serpent's Fury serpent deals 258–398% at gem levels 13–20",
+     "verdict": "ok",
+     "note": "Line 987 confirms it (previously 129–199%)."
+    },
+    {
+     "claim": "Heightened Charges: 25% chance for benefits of consuming charges to be doubled",
+     "verdict": "ok",
+     "note": "Line 1223 confirms 25%. The page reads 'Supports any Skill that Consumes Charges', and WSF consumes them, so the socket is valid. Whether 'doubled' means extra serpents is still a test."
+    }
+   ],
+   "comment": "Catch, hop, stab is a charming dance, but the hop eats the Parried debuff the stab was counting on. Take that ×1.5 out and the loop still works. It's just a third smaller."
+  },
+  {
+   "build": "004-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 5,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "Reading Retaliate II right is a real off-meta insight. A flat 40% 'while you have Stun Buildup' (line 1291) means a sliver of bar pays the same as a full one, and Stone Runes (line 1377) keep it a sliver.",
+    "Targes granting Parry (line 1390) is a fresh 1.0 hook, and the 'does Parry appear on a Targe' test is exactly the kind that could change the build.",
+    "The seconds-per-use model includes the 0.15 s added time that speed cannot shorten (line 916), and you stop stacking speed at the right point. Banked states show their added figures. That's textbook L3.",
+    "Eight defensive layers, each with a number, and Dance with Death correctly refused (line 805)."
+   ],
+   "criticisms": [
+    "Power is the problem. About 7,090 boss DPS at a 'high-end' Stage 4 is a fifth of what other builds here claim. Armour Explosion fires once per 15 s break on a boss, as you admit, so the clever part is clear only.",
+    "Retaliate I goes on Parry, and Parry is granted by the Targe. Whether a granted skill accepts supports in 1.0 is unchecked, and you have no number for Parry's counter-sweep, so that socket may be decorative.",
+    "'Fully Broken: 25% increased Physical damage taken' is multiplied in as ×1.25 more. It is increased damage taken, which is a separate multiplier, so it is probably fine, but it should say so.",
+    "Smith's Masterwork leads the order from memory, and two notables are 'pick on day one'. Half the ascendancy is blank.",
+    "Evasion avoiding Parry's stun build-up undermines the Retaliate feed, and you stack hybrid Evasion anyway. The trade-off is named but not quantified."
+   ],
+   "suggestions": [
+    "Find a second damage engine for bosses. Lean on Morning Star's Sunder (line 1458) refreshing Fully Broken via line 852, and check whether repeated Sunder retriggers Armour Explosion, which would turn the map tool into boss damage.",
+    "Add a crit or elemental scaling layer to Stage 3, or swap Armour Demolisher I for a support you have read with a real multiplier.",
+    "Quantify the Evasion trade: at X Evasion, Parry fails to build stun Y% of the time, so Retaliate uptime is Z.",
+    "Fill the two blank ascendancy picks from the poe2db Smith of Kitava page now. Mark them pre-1.0 rather than leaving them empty."
+   ],
+   "factcheck": [
+    {
+     "claim": "Retaliate II: flat 40% more Attack Damage while you have Stun Buildup",
+     "verdict": "ok",
+     "note": "Line 1291 confirms it, and line 1290 gives Retaliate I at 35%. Both are separate gems, so L1 holds."
+    },
+    {
+     "claim": "Targes grant Parry in 1.0",
+     "verdict": "ok",
+     "note": "Line 1390: 'Targes now grant Parry instead of Raise Shield.' Line 1389 splits Shields into Tower, Crest and Targe."
+    },
+    {
+     "claim": "Armour Breaker: 100% of base attack speed plus 0.15 s Added Attack Time",
+     "verdict": "ok",
+     "note": "Line 916 confirms both (previously 80%, no added time)."
+    }
+   ],
+   "comment": "Keeping a sliver of stun bar on purpose is a deliciously odd idea, and every rule behind it checks out. It just needs a second payoff, because right now the clever bit only ever kills packs."
+  }
+ ],
+ "run": {
+  "secs": 114,
+  "lookups": 6,
+  "cost": 0.8405566000000002,
+  "agent": "claude"
+ }
+}

@@ -1,0 +1,335 @@
+{
+ "round": 1,
+ "persona": "bosser",
+ "personaName": "The Pinnacle Bosser",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "001-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 5,
+    "budget": 2
+   },
+   "overall": 6,
+   "plaudits": [
+    "The core text is real and quoted correctly: The Pandemonius 'Hits against Frozen Enemies treat Monster Elemental Resistances values as inverted', and Idle Hands' Puppets cast damaging, non-Channelling, non-Buff, no-cooldown Spells from your first weapon set. Both are released notes, lines 250 and 289.",
+    "Spotting that Snap lost its Cooldown (line 896), which makes it castable by the Puppets, is a sharp catch. So is the 'consume Freeze multiple times on Rare and Unique' change (line 910).",
+    "The maths is correct: +75% inverted becomes -75%, so 1.75 / 0.25 = 7x. Flagging penetration and Exposure as anti-synergy shows real understanding."
+   ],
+   "criticisms": [
+    "The whole multiplier only applies while the boss is Frozen. Heart of Ice only Chills. On a pinnacle you get a few short Freeze windows per fight, and each Snap may consume one, so a 7x multiplier with 15% uptime is roughly 1.9x averaged. No uptime figure is given.",
+    "The payoff depends on boss resistance values. If pinnacles sit at about 0% elemental resistance (unverified for 1.0), inversion does nothing on the bosses that matter. Only the map mod case is solid.",
+    "'Inverted' may also apply to negative values. If so, any res reduction that pushes a 0% boss below zero becomes positive resistance. This makes 'strip all penetration' even more important, but also makes Chilled-but-not-Frozen hits normal. State the reading you assume.",
+    "Snap lost its '50% More damage with Hits for Explosions originating from a Unique Enemy' in 1.0 (line 910). The build calls Snap the single-target button without accounting for that.",
+    "There is no single-target damage number at all, and only one defence layer (ES of about 4–6k) for a build that has to stand near bosses to keep Freeze up."
+   ],
+   "suggestions": [
+    "Quantify Freeze uptime against a pinnacle: Freeze Buildup needed, Freeze duration, and how often Snap consumes it. Then give the effective multiplier, not the 7x peak.",
+    "Search the tree for 'Freeze Duration' and 'Freeze Buildup against Unique' before the 'Damage against Frozen' nodes. Uptime is the real multiplier.",
+    "Add a second defence layer, such as Ward or Mana-before-Life via Force of Will on Stormweaver. Also look at the Blind on Chilled enemies line, which is free 'less to be hit'.",
+    "Check how The Pandemonius treats Cold Exposure in particular. Exposure applies to the resistance before any inversion, so it may need its own test rather than a blanket ban."
+   ],
+   "factcheck": [
+    {
+     "claim": "The Pandemonius inverts Monster Elemental Resistances against Frozen enemies",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt line 289. It also adds 'Blind Chilled enemies on Hit' and 50–100% Cold Resistance; existing copies are unchanged (line 290)."
+    },
+    {
+     "claim": "Snap has no Cooldown in 1.0 and consumes Freeze multiple times on Rares and Uniques",
+     "verdict": "ok",
+     "note": "Lines 896 and 910. Line 910 also removes its 50% more damage for explosions from a Unique enemy, which the build misses."
+    },
+    {
+     "claim": "Arctic Armour has 200% more Freeze Buildup and 300% more Chill magnitude",
+     "verdict": "ok",
+     "note": "Line 1013. Line 617 also cuts its Armour per Stage to 5% (from 20%), so it is now almost purely offensive, as the build says."
+    }
+   ],
+   "comment": "Seven times damage is a peak number; show me Freeze uptime on a pinnacle and I will show you the average. The most original multiplier on the board, but the build hasn't measured how often it is active."
+  },
+  {
+   "build": "001-diablo",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 2,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "It admits the main weakness honestly: Boneshatter cannot build Stun itself, so it needs a primer.",
+    "The Boneshatter Endurance Charge numbers (1/2/3 by rarity) and the Hammer of the Gods 'unscalable Hammerfall' risk are both quoted correctly.",
+    "A clear build-and-spend loop that someone new to PoE2 will grasp quickly."
+   ],
+   "criticisms": [
+    "The primer was nerfed. Supercharged Slam now has 100% more Stun Buildup, down from 300% (line 679). That is a 2x cut on the skill this build depends on, and it is not mentioned.",
+    "Hammer of the Gods' chance to not consume Glory dropped from 50% to 20% (line 651), so the ultimate comes round less often than before.",
+    "Hrimnor's Hymn is an Ezomyte Two Hand Mace at 35–42 to 65–79 base Physical Damage: a levelling unique, not an endgame weapon. Keep the rare.",
+    "Brutality I is on all three attacks: 25% of damage as extra Physical is a weak multiplier when you are already pure Physical. Heft, Brutality I and Concentrated Area on every gem means no real single-target scaling.",
+    "Boss plan: pinnacles take a long time to Heavy Stun, the Hammerfall takes 2.5 s to land, and the boss can walk out of it. There is no armour break or exposure, and no damage number."
+   ],
+   "suggestions": [
+    "Prime with Earthquake or Rolling Slam stacked with Stun Buildup, rather than relying on the nerfed Supercharged Slam alone.",
+    "Add Armour Breaker for Fully Broken plus Sundered Armour (25% + 25% increased Physical Damage taken in 1.0). That is your boss multiplier.",
+    "Swap one Brutality I for a real more-multiplier on Hammer of the Gods, and time it on a stunned boss so it cannot leave the impact area.",
+    "Tree keywords: 'Stun Buildup', 'Heavy Stun duration', 'damage against Heavy Stunned enemies'. Crushing Impacts already gives 25% more against Heavy Stunned targets, so build round it."
+   ],
+   "factcheck": [
+    {
+     "claim": "Supercharged Slam is the build's stun primer",
+     "verdict": "wrong",
+     "note": "1.0 notes line 679 cut its Stun Buildup to 100% more (from 300%). It still primes, but much more slowly."
+    },
+    {
+     "claim": "Hrimnor's Hymn is a two-handed mace that adds an extra Aftershock, now stacking with other Aftershock chance",
+     "verdict": "ok",
+     "note": "Ezomyte Two Hand Mace, 'Slam Skills you use yourself cause an additional Aftershock'; the stacking fix is line 1721. Its base damage is low (35–42 to 65–79)."
+    },
+    {
+     "claim": "Boneshatter grants 1/2/3 Endurance Charges on stun in 1.0",
+     "verdict": "ok",
+     "note": "Line 918, along with 100% base attack speed and 0.45 s added attack time."
+    }
+   ],
+   "comment": "Two nerfs to the loop that aren't in the write-up, and no damage number against a boss. Fun to play, but it has no answer for a pinnacle."
+  },
+  {
+   "build": "001-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "The Spiral Volley numbers are exact and well used: 60% more per Frenzy Charge, 2 chains per charge, and the 0.4 s is now Added Attack Time (line 867).",
+    "Charge income is estimated honestly at about one charge every 3–4 s, with a fallback plan.",
+    "Sniper's Mark giving 3 charges on a unique turns the map boss into a full-bank spin. That is a real single-target payoff."
+   ],
+   "criticisms": [
+    "The damage multiplier depends on charge count, and 1.0 removed most maximum Frenzy Charge sources from the tree. With 3 charges, 180% more (additive per charge, as worded) times 100% more is a good burst once per 6 s, not sustained boss damage.",
+    "Between Sniper's Marks there is no plan for pinnacle damage: Lightning Arrow is a clear skill, and Combat Frenzy charges come every 6–7 s.",
+    "Its numbers are pre-1.0 page values, and Lightning Arrow's support list is unverified."
+   ],
+   "suggestions": [
+    "Give the boss rotation as numbers: Sniper's Mark, consume it, spin with 3–4 charges, then how much damage comes from filler until the next charge.",
+    "Hunt for +1 maximum Frenzy Charges on gear (helmet or amulet) and path to every former +2 notable. Each charge is 60% more.",
+    "Spend Spiral Volley's quality: the 10% doubling chance is small but it multiplies the whole bank."
+   ],
+   "factcheck": [
+    {
+     "claim": "Spiral Volley: 60% more damage and 2 chains per Frenzy Charge, +0.4 s now Added Attack Time",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt line 867."
+    },
+    {
+     "claim": "Spiral Volley charge-benefit doubling chance is 10% (was 20%)",
+     "verdict": "ok",
+     "note": "Line 676."
+    },
+    {
+     "claim": "Briskwrap gives Deflection equal to 20–30% of Evasion",
+     "verdict": "ok",
+     "note": "Line 213. The corpse and Frenzy Charge parts were not re-checked."
+    }
+   ],
+   "comment": "A good mapper with a real map boss button. For pinnacles, show me the damage between charges before you call it endgame."
+  },
+  {
+   "build": "001-fresh",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "Comet is a genuinely strong single-target skill and the instinct is right. Big hit, Exposure first, a Fire Infusion for the bigger blast.",
+    "Good questions asked honestly, and the evidence is quoted correctly: the 2.4 s base cast time and the automatic pick-up of Infusions."
+   ],
+   "criticisms": [
+    "The cast-time worry is backwards. Before 1.0, Comet was 1 s base plus a flat 1 s that cast speed could not touch. Now all 2.4 s scales with cast speed, so with Arcane Surge and about 50% increased cast speed it is faster than before (around 1.6 s against 1.67 s or more).",
+    "Elemental Focus stops Comet inflicting ailments, so Comet will not Chill or Freeze by itself. Frost Bomb keeps its own Chill, because the support only applies to the skill it is socketed in. Fine here, but say so.",
+    "Cold Penetration and Frost Bomb's Exposure both lower resistance. That is fine, but against pinnacle bosses Exposure is the bigger win; Penetration only adds on top.",
+    "Defences are close to none: 2–3k ES and Force of Will is not enough to stand still for a 2 s cast near a pinnacle."
+   ],
+   "suggestions": [
+    "Keep Spell Echo: Comet has the Cascadable tag and poe2db lists Spell Echo among its top supports.",
+    "Stack cast speed now; it scales the whole 2.4 s. Search the tree for 'Cast Speed' and 'Critical Hit Chance for Spells'.",
+    "Raise ES well past 3k and cap resistances (75% is the cap: every point below it is extra damage taken). Consider a second layer such as Ward or Block on the focus."
+   ],
+   "factcheck": [
+    {
+     "claim": "Spell Echo works on Comet",
+     "verdict": "ok",
+     "note": "The poe2db Comet page lists the Cascadable tag and has Spell Echo as a top support; Spell Echo 'Supports Cascadable Spells you use yourself'."
+    },
+    {
+     "claim": "Comet is about 20% slower in 1.0",
+     "verdict": "wrong",
+     "note": "Line 899: it is 2.4 s base, and the unscalable +1 s is gone. With no cast speed it is slower (2.4 s against 2 s), but with any real cast speed it is faster than before."
+    },
+    {
+     "claim": "Infusions from Living Bomb and Frost Bomb are collected automatically",
+     "verdict": "ok",
+     "note": "Line 895, as cited."
+    }
+   ],
+   "comment": "Good boss skill, and the maths on cast speed is better news than you thought. Now give it some defence so you survive long enough to cast it."
+  },
+  {
+   "build": "001-guide-writer",
+   "scores": {
+    "fun": 3,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 5,
+    "originality": 2,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "The best-evidenced build here. Earthbreaker 35%, Earthquake's stacking patches and attack speed, Armour Break at 25% + 25%, the boosted slams counting as Empowered: all released, all cited.",
+    "A real boss plan: Armour Breaker to Fully Broken, stack patches in one spot, then Boneshatter the Heavy Stunned target with Crushing Impacts' 25% more.",
+    "Stacking Earthquake patches up to the Limit is a real 1.0 single-target multiplier, and it is identified."
+   ],
+   "criticisms": [
+    "It does not say how many multipliers stack: patches at the Limit, Ancestral Empowerment's 2 ancestors at 50% less, Surpassing Aftershocks, Sundered. A rough multiplier chain would make the case.",
+    "Its biggest unknown (whether Titan's extra Aftershocks set off Jagged Ground) is the deciding question and is still open.",
+    "The 'Jagged Ground I delays the eruption' worry is answered in the notes: the eruption delay is now a detonation time, separate from skill effect duration (line 919). So Jagged Ground I should not delay it."
+   ],
+   "suggestions": [
+    "Write out the multiplier chain on a stunned boss: Sundered plus Fully Broken, Crushing Impacts 25% more, patches stacked to the Limit, and the Aftershock chance above 100%.",
+    "Take Mysterious Lineage before Mountain Splitter for pinnacles. 15% more Life is worth more than a third Aftershock against one-shots.",
+    "Check the hand of the Plated, Marching and Crown Mace bases before telling new players to look for them."
+   ],
+   "factcheck": [
+    {
+     "claim": "Earthquake can create Jagged Ground on an existing patch, 100% base attack speed + 0.2 s",
+     "verdict": "ok",
+     "note": "Line 919. It also makes the eruption delay a detonation time, which resolves the build's Jagged Ground I risk."
+    },
+    {
+     "claim": "Earthbreaker gives a 35% Surpassing chance for an additional Aftershock",
+     "verdict": "ok",
+     "note": "Line 604."
+    },
+    {
+     "claim": "Brutality I is now 25% of damage as extra Physical",
+     "verdict": "ok",
+     "note": "Line 1157. It also adds 50% less Elemental Damage, which does not matter for this build."
+    }
+   ],
+   "comment": "This one has a boss rotation that you can follow. Add the multiplier chain and it becomes a guide I'd recommend."
+  },
+  {
+   "build": "001-returner",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "The Ice Armour 'treated as Frozen' fix (line 1662) feeding the Brute's Shattering Roar, which consumes Freeze on allies, is a clever reading. Combined with the Roar's 3 s cooldown it could be a real repeatable nuke.",
+    "It notices that Brutality II's 50% less Elemental Damage hits the Cold Roar. That is the correct conflict."
+   ],
+   "criticisms": [
+    "Brutality II is still on the Brute. Its 'more' is extra Physical damage gained, but it halves the Roar, which is the only boss-relevant burst. Pick one.",
+    "Ice Armour duration dropped to 4 s (from 6 s) with a 6 s cooldown (line 951). So the allies are Frozen for 4 of every 6 s at most, and the Roar can consume it once per window.",
+    "Covenant of K'Tash drains Energy Shield and interrupts its recharge (line 737). On a Life build with no ES, its benefit is unclear and it may not run at all. It is still a core part of the plan.",
+    "Feeding Frenzy II (minions take 30% more damage) on a build with no minion defence plan will lose Brutes on pinnacles. There is no damage number for bosses."
+   ],
+   "suggestions": [
+    "Replace Brutality II with a support that helps the Roar (cold or warcry damage), and test whether consuming an ally's Ice Armour actually sets off the blast.",
+    "Run a little ES (hybrid base) so the Covenant can run, or drop it for minion life and Spirit.",
+    "Tree keywords: 'Minion Life', 'Command cooldown', 'Spirit'. Fit more Brutes before adding the Frost Mage."
+   ],
+   "factcheck": [
+    {
+     "claim": "Skeletal Brute 20% more damage, Shattering Roar 326–489 Cold at gem level 20, 3 s cooldown",
+     "verdict": "ok",
+     "note": "Line 950."
+    },
+    {
+     "claim": "Ice Armour makes allies count as Frozen, with a 6 s cooldown",
+     "verdict": "ok",
+     "note": "Lines 951 and 1662. Line 951 also cuts its duration to 4 s; that the Roar consumes it is still untested."
+    },
+    {
+     "claim": "Covenant of K'Tash drains ES",
+     "verdict": "ok",
+     "note": "Line 737: it drains ES and stops ES Recharge while active."
+    }
+   ],
+   "comment": "An interesting Roar loop, but Brutality II halves it. Without a number for the Roar against a boss, this army has no boss answer."
+  },
+  {
+   "build": "001-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 4,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "The Biting Gale text is quoted exactly (line 265), including the downsides: -10% Deflection and losing a charge on each deflected hit that deals damage.",
+    "The charge loop is well sourced: Boneshatter 1/2/3 charges, the Turtle's charge every 6 s (line 598), Turtle Charm at 15% (line 592), Wooden Wall.",
+    "The layers really do stack, and the Turtle aura now scales with area (line 1709)."
+   ],
+   "criticisms": [
+    "Single-target damage is close to absent: one-hand mace Boneshatter, Brutality I on Physical, and placeholder supports. Hardcore pinnacles still have enrage timers and phase damage checks.",
+    "Charge drain is the real defensive weakness. Pinnacle bosses throw many hits, and each one that deals damage costs a charge. The Turtle's 1 charge per 6 s will not keep up, so layer 1 goes away exactly when it is needed.",
+    "Deflection's base prevention is unverified, and The Biting Gale cuts it by 10%."
+   ],
+   "suggestions": [
+    "Add Armour Breaker and Crushing Impacts-style multipliers (or switch to Titan) so Boneshatter has something to scale with on bosses.",
+    "Test charge drain against a multi-hit boss attack before relying on Deflection. Keep a flat damage-reduction layer that does not depend on charges.",
+    "Enduring Impact II plus Rare and Unique targets is the best charge income. Prime with Resonating Shield first on bosses, and count how many charges per minute it gives."
+   ],
+   "factcheck": [
+    {
+     "claim": "The Biting Gale: Deflect all Hits while you have Endurance Charges, -10% Deflection, lose a charge per deflected hit that damages you",
+     "verdict": "ok",
+     "note": "Line 265."
+    },
+    {
+     "claim": "The Ancestral Spirit Turtle grants an Endurance Charge every 6 s in its aura",
+     "verdict": "ok",
+     "note": "Line 598; the aura area scaling fix is line 1709."
+    },
+    {
+     "claim": "Turtle Charm: 15% damage from blocked hits",
+     "verdict": "ok",
+     "note": "Line 592 (previously 20%)."
+    }
+   ],
+   "comment": "Six layers, but no number for damage on a pinnacle. Survival is fine until the enrage timer runs out."
+  }
+ ],
+ "run": {
+  "secs": 95,
+  "lookups": 6,
+  "cost": 0.7960194,
+  "agent": "claude"
+ }
+}

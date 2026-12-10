@@ -1,6 +1,6 @@
 # poe2db: Version_1.0.0
 # source: https://poe2db.tw/us/Version_1.0.0
-# fetched: 2026-12-09T14:23:35.631Z
+# fetched: 2026-12-10T03:58:57.633Z
 # stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
 
 ## Community Wiki
@@ -1810,6 +1810,45 @@ Updated Intel XeSS to version 3.0.
 - Fixed an issue where character dialogue was sometimes incorrect when picking up Mushroom quest items in the Apex of Filth.
 - Fixed a bug where dropped items could replay their drop sounds if you walked away and came back.
 We really hope you enjoy the Full Release of Path of Exile 2. Thank you for your continued support!
+Updates for 10/12/26 (NZT):
+Unique Items
+- (NEW) New Unique item: Ako's Answer.
+- New Unique item: Echo of Kalandra. (previously Iter Exilium)
+- New Unique item: Silver Wolves Heirloom. (previously Domhan's Despair)
+- (NEW) Reworked Unique Item: Redblade Banner
+- Now grants Redblade Ferocity when your Warcry counts at least 20 power. Redblade Ferocity is a buff that causes your Shield attacks to always Critically Hit, lasts 8 seconds, and cannot be refreshed while active.
+- Now has 20-30% increased block chance (previously 10-15%).
+- (NEW) Reworked Unique Item: The Fallen Formation.
+- Has been completely reworked and re-enabled. Existing items are unaffected.
+- (NEW) Rebalanced Unique item: Fairgraves' Curse
+- Now has 200-300% increased Flammability Magnitude (previously 30-50%).
+- Now has 75-100% increased Ignite Magnitude (previously 10-20%).
+Player Changes
+- Extracting Impale from a Poisoned target now causes an explosion, dealing unscalable secondary Physical Damage equal to 20% of the Impale's stored damage to the target and all other targets within 1.5 metres and inflicting Festering Wounds on all targets hit. Festering Wounds increases the effect of Poison on the target by 2% for 4 seconds, and can stack up to 20 times.
+Pathfinder
+- (NEW) Acidic Concoction: No longer Consumes poison to create an acidic burst. Instead, hitting a poisoned enemy transforms all poison on it into necrotic poison and refreshes its duration.
+- (NEW) Acidic Concoction: Now creates a Gas Cloud if at least one poisoned enemy is hit. The gas cloud deals 20% more damage and has 30% more area of effect per poison removed from the target with the most poisons.
+Ritualist
+- (NEW) The Wildwood Persistence Ascendancy Passive Skill now additionally grants immunity to Corrupted Blood and Elemental Damage also contributes to Bleeding Magnitude.
+(New) The Mind Phylacteries Ascendancy Passive Skill now consumes 20% of maximum Mana to trigger Charms with insufficient charges (previously 25%).
+Stormweaver
+- (NEW) The Elemental Storm skill granted by the Tempest Caller Ascendancy Passive Skill now deals 20% more damage at all levels.
+Martial Artist
+- (NEW) The Fists of Stone version of Maligaro's Virtuosity now grants Critical Hit Chance for Attacks is 25-30% (previously 25-40%).
+Skill Changes
+- Added a new Undead type to Minion Skills that are in the Undead monster category. They are currently as follows: Raise Zombie, Raging Spirits, Soul Crystal, Summon Skeleton Arsonist, Summon Skeleton Brute, Summon Skeleton Cleric, Summon Skeleton Frost Mage, Summon Skeleton Reaver, Summon Skeleton Sniper, Summon Spectre, Summon Skeleton Storm Mage, Summon Skeleton Warrior, and Unearth.
+Occult Skill Changes
+- Bone Offering: The Explosion now inflicts 3 Impales and correctly scales with Area modifiers.
+- Bone Offering: Shielded Minions absorb the first Hit dealing over 5% of their Maximum Life (previously 25%), with the goal of making it much easier to trigger the effect. The damage reduction now also lingers for 3 seconds after the shield is lost. Quality now grants +2 seconds to lingering damage reduction at 20% quality (previously 30% less damage taken for 1 second after shield lost).
+Spirit Skill Changes
+- (NEW) Ravenous Swarm: Swarms no longer have a duration. Now simply summons up to (3-5) Swarms at gem levels 4–20.
+Support Gem Changes
+- (NEW) New Lineage Support: Sin's Lament.
+- (NEW) New Support: Sand and Death.
+Item Changes
+- (NEW) The Legacy of Lifesprig Rune now grants After spending 200 Mana your next plant skill will be Overgrown (previously +2 to Level of all Spell Skills).
+Bug Fixes — User Interface
+- (NEW) Fixed a bug where Revealed Weaknesses from effects such as the Amazon's Predatory Instinct Ascendancy Passive Skill could sometimes fail to properly display on monsters with many appendages.
 Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
 ## Sites
 - poedb.tw

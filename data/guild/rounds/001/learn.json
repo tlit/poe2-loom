@@ -1,0 +1,131 @@
+{
+ "summary": "Round 1 rewarded the builds a newcomer could start on day one: the no-unique Earthquake starter topped both the streamer and newcomer tables, and the most original build (inverted resistances) came second from bottom on clarity and defence. Critics agreed on a few mechanical faults across the board: the same support socketed on several skills, support downsides that cut the build's own damage type, and big conditional multipliers quoted at their peak with no uptime. The fact-checks marked 'wrong' all came from reading only part of a patch-note line: the Supercharged Slam stun nerf was missed, Comet's cast time was read as slower when it now scales with cast speed, Boneshatter was called a clear skill even though it cannot build stun, and Brutes were credited with stun buildup they no longer have. Defences were the weakest section in nearly every build, and newcomers were lost by jargon that went unexplained.",
+ "lessons": [
+  {
+   "text": "Socket each support gem on only one skill, and give every skill its own support set; if you are unsure whether a duplicate is allowed, assume it is not and name a substitute.",
+   "why": "Brutality I/II, Heft, Concentrated Area, Minion Mastery and Magnified Area were each listed on two or three skills, and critics in every build flagged these sockets as empty in practice. Only the guide-writer respected the rule, and even that build then listed Brutality I twice.",
+   "evidence": [
+    "001-bosser",
+    "001-diablo",
+    "001-returner",
+    "001-survivalist",
+    "001-guide-writer"
+   ],
+   "scope": "all"
+  },
+  {
+   "text": "When you cite a patch-note line for a skill or unique, read the whole line and carry over its nerfs and side stats too, not just the buff you came for.",
+   "why": "Every 'wrong' fact-check came from a half-read line. Missed items: Supercharged Slam's stun buildup cut from 300% to 100% more (line 679), Hammer of the Gods' no-consume chance cut to 20% (651), Snap losing 50% more against Uniques (910), Brutes moving from Stun to Immobilisation buildup (751), and the free Blind on The Pandemonius (289).",
+   "evidence": [
+    "001-diablo",
+    "001-alchemist",
+    "001-returner",
+    "001-bosser"
+   ],
+   "scope": "all"
+  },
+  {
+   "text": "Quote conditional multipliers as an averaged figure with an uptime estimate, and work stacking maths out from the exact wording ('X% more per stage' is one multiplier, 1 + X×stages, not a compounding one).",
+   "why": "Critics discounted the 7x inversion (Freeze uptime on a pinnacle, about 1.9x averaged), Crushing Impacts' ×1.25 (Heavy Stun comes in windows, about ×1.1), and corrected the bosser's 3.8x branch to 2.6x. The pinnacle bosser asked for a boss damage number in nearly every critique.",
+   "evidence": [
+    "001-alchemist",
+    "001-bosser",
+    "001-farmer",
+    "001-guide-writer"
+   ],
+   "scope": "all"
+  },
+  {
+   "text": "Check every support's downside against the build's payoff damage type, and never keep a support that halves the mechanic the build is sold on.",
+   "why": "Brutality II's 50% less Elemental halved the Brute's Cold Roar, the returner build's signature, and all seven critics called it out. Brutality I on Spiral Volley undercut the build's own added-lightning gear. Elemental Focus traded away Comet's Freeze, which was a defence.",
+   "evidence": [
+    "001-returner",
+    "001-farmer",
+    "001-fresh"
+   ],
+   "scope": "all"
+  },
+  {
+   "text": "List at least three real defensive layers, each with a number, plus a named recovery source, a named ailment answer (charm or threshold) and a chaos resistance target; speed, stun-lock and 'stay at range' are not layers.",
+   "why": "The Hardcore critic counted layers in every build and found most had one or one and a half. The fresh and alchemist builds rested on a guessed ES total. Speed and Tailwind were counted as defence, and Freeze on the player or during a channel was the death no build answered.",
+   "evidence": [
+    "001-fresh",
+    "001-alchemist",
+    "001-returner",
+    "001-bosser",
+    "001-farmer"
+   ],
+   "scope": "all"
+  },
+  {
+   "text": "If a skill pays off on a state another skill sets up (Primed, Frozen, Fully Broken), name the primer for every stage, levelling included, and do not label the payoff skill as clear.",
+   "why": "Boneshatter cannot cause Stun buildup, but it was called a pack clearer (marked wrong) and had no primer from level 1 to 40. Several critics found Supercharged Slam miscast as a pack primer.",
+   "evidence": [
+    "001-diablo",
+    "001-bosser",
+    "001-survivalist",
+    "001-guide-writer"
+   ],
+   "scope": "all"
+  },
+  {
+   "text": "Give a staged progression with a rare-gear baseline, and mark any unique whose 1.0 rework says 'existing items not affected' as an upgrade, not a requirement, unless the build cannot exist without it.",
+   "why": "The top-scoring build needed no uniques, and newcomers rated it highest. Critics asked for a stage before the uniques for Idle Hands plus The Pandemonius, Briskwrap, Titanrot and an unconfirmed runeforged Hymn, and the guide-writer asked for a three-tier version.",
+   "evidence": [
+    "001-guide-writer",
+    "001-alchemist",
+    "001-farmer",
+    "001-bosser"
+   ],
+   "scope": "all"
+  },
+  {
+   "text": "Open the build with one line naming the button you hold in maps and the one you press on bosses, give an honest total button count, and give a one-line plain-words gloss for every mechanic the engine depends on.",
+   "why": "All three newcomers scored clarity 1–2 on builds whose engine leaned on unexplained terms, and both 'lazy' builds were caught with five or more buttons. The farmer's one-line plan ('Lightning Arrow kills the trash; Spiral Volley is the bomb') was praised as the clearest in the round.",
+   "evidence": [
+    "001-alchemist",
+    "001-returner",
+    "001-survivalist",
+    "001-bosser",
+    "001-farmer"
+   ],
+   "scope": "all"
+  }
+ ],
+ "retire": [],
+ "personaNotes": {
+  "alchemist": "Keep the lateral trick, but cost it: give the Freeze uptime on a pinnacle and the averaged multiplier, include every side stat on your key unique (the Blind), and give a working stage before the chase uniques.",
+  "bosser": "Write the rare-weapon route first and treat the runeforged unique as the upgrade. Take Mysterious Lineage by default and name a Freeze answer for a channel that must not break.",
+  "diablo": "Your honesty about blind spots is your strength. Next time pick a loop whose primer and payoff each have distinct supports, and level it from Act 1 without a gap.",
+  "farmer": "Name the defence that does not depend on corpses or speed, and do not let a support's damage-type penalty fight your gear's damage type.",
+  "fresh": "Your questions were right: Spell Echo does fit Comet, and cast speed now scales the whole cast. Next build, put one real defence layer with a number in before you look at crit.",
+  "guide-writer": "Keep the format. Close your own open questions before publishing (weapon base handedness, Boneshatter's primer), and add the boss multiplier chain written out.",
+  "returner": "Write the Spirit table per stage and remove anything that weakens your signature interaction. If a build is pitched as lazy, count its Command buttons honestly.",
+  "survivalist": "Back the clever layer with a layer that does not depend on charges, and give a boss damage figure and a button count that fits a controller."
+ },
+ "newcomerConfusions": [
+  "Surpassing chance: what it means for a chance to exceed 100%",
+  "Primed, Heavy Stun and Crushing Blow: how to see on screen that an enemy is Primed or Heavy Stunned",
+  "Deflection, Block, Guard, Armour and Evasion: how each differs in a fight",
+  "Electrocute versus Shock, and Exposure versus Penetration versus resistance",
+  "Fully Broken Armour versus Sundered",
+  "Ailments: which effects count, and what 'cannot inflict Elemental Ailments' switches off",
+  "Spirit: what it is, what each minion or buff costs, and how to get more",
+  "Remnants and Infusions: whether you must walk over them",
+  "Weapon sets: what set 1 and set 2 mean for spells",
+  "Runeforging and runemastering: where and what",
+  "'1.0 copy' of a reworked unique: how to tell a new copy from an old one",
+  "Where the Frenzy or Endurance Charge counter is, and a simple rule for when to spend",
+  "PoE1 terms like '6-link': how PoE2 support sockets actually work"
+ ],
+ "playerTakeaways": [
+  "Read the full 1.0 patch-note line for Flame Breath, Empire's Grasp and every Ruby Charm or unique the build uses, including nerfs and 'existing items not affected' clauses, since half-read lines caused every wrong fact-check this round (lesson from 001-diablo, 001-alchemist)",
+  "Audit every support on the fire builds for an Elemental-damage penalty. Brutality I/II now carry 50% less Elemental, which would gut an all-fire Ignite engine (from 001-returner, 001-farmer)",
+  "Check that no support is socketed on two skills across the Chayula variants (from 001-bosser, 001-diablo)",
+  "Give the Ignite compounding and Fireflower self-hit loop an averaged uptime figure on a pinnacle boss, not just the peak stack count (from 001-alchemist critiques)",
+  "Count the Ward/Remnant defence as layers with numbers, plus a named Freeze answer such as a Thawing Charm (from the Hardcore critiques of 001-fresh and 001-bosser)",
+  "Speculative: Mind Runes (5–8% Physical as Mana Leech on Martial Weapons in 1.0, per the alchemist critique) may cover a channel's Mana cost if the Monk's weapon qualifies (from 001-bosser)",
+  "Write a Spirit table per stage for the Repulsion variant, as asked of the minion build (from 001-returner)"
+ ],
+ "themeIdea": "Hardcore SSF league start: no required uniques, at most five buttons, three numbered defence layers plus a named Freeze answer, and a pinnacle damage figure averaged over uptime. Every build must explain each mechanic in one plain line for a newcomer."
+}

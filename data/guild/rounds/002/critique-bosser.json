@@ -1,0 +1,333 @@
+{
+ "round": 2,
+ "persona": "bosser",
+ "personaName": "The Pinnacle Bosser",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "002-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 5,
+    "budget": 2
+   },
+   "overall": 6,
+   "plaudits": [
+    "This is the most honest multiplier work in the round. It treats the 7x as a peak and gives the averaged figure for both cases: about 1.2x at 15% Freeze uptime on a pinnacle and about 1.67x on a +40% Rare. I asked for this last round and got it.",
+    "The puppet pool is set up correctly. Snap goes on weapon set 2 because Puppets cast only from 'your first valid Weapon Set' and only spells with no cooldown (line 250). Arctic Armour is kept out because it is a Buff. Eye of Winter's cooldown removal (line 896) lets the Puppets cast it.",
+    "Snap's lost 50% more against Uniques and its slower 0.75 s cast (line 910) are both carried over, as L2 asks.",
+    "The Stage 3 avoid list follows from the flipped-sign reading. It is the right kind of logic, even though the reading itself is not confirmed."
+   ],
+   "criticisms": [
+    "The build calls Snap its boss button but gives no Snap damage figure. The pinnacle multiplier is relative to 'a caster without the amulet', and there is no baseline number. A 1.2x on an unknown number is not a boss answer.",
+    "L2 was missed on Eye of Winter. Line 901 also cuts its damage to 22–32 Cold at gem level 20 (previously 40–59), cuts the shards to 20 per second (previously 30) and slows the cast to 2 s. Line 636 cuts the return chance to 20%. The '400% more first hit' looks big, but it sits on a gutted base.",
+    "Pinnacle Freeze uptime of 15% is asserted, not derived. Pinnacle Freeze thresholds and immunity windows decide the whole Stage 3 case, and the build gives no buildup figure (Arctic Armour's 200% more on what base hit?).",
+    "The flipped-sign reading decides whether penetration helps or hurts, and so it decides half the build's choices. Yet the build only lists testing it as a risk. Until it is tested, deleting all penetration in Stage 3 is a gamble on bosses at 0% resistance, where the amulet gains nothing anyway.",
+    "Puppet Master I and II are new 1.0 supports (lines 1098–1099) and go unmentioned in a build that runs on Puppets."
+   ],
+   "suggestions": [
+    "Give one boss number: Snap's hit at gem level 20, times consumes per window, times windows per minute. Then apply the 1.2x.",
+    "Look up Puppet Master I/II and put one on the skill that matters most to the Puppets. If it raises Puppet cadence, it may be worth more than Freezing Shards' slot.",
+    "Keep Elemental Penetration in Stage 3 until a dummy test settles the flip order. At 0% boss resistance it is pure gain under either reading of the flip.",
+    "Path 'Freeze Buildup' and 'Freeze Duration' before Thin Ice. Uptime is your only real pinnacle lever, as your own keyword section says."
+   ],
+   "factcheck": [
+    {
+     "claim": "The Pandemonius grants Heart of Ice, inverts Monster Elemental Resistances for Hits against Frozen enemies, and Blinds Chilled enemies on Hit",
+     "verdict": "ok",
+     "note": "Lines 288–289 match word for word."
+    },
+    {
+     "claim": "Snap: 0.75 s cast, consumes Freeze multiple times on Rare and Unique enemies, loses its 50% more against Uniques",
+     "verdict": "ok",
+     "note": "Line 910 confirms all three, and line 896 removes its cooldown."
+    },
+    {
+     "claim": "Eye of Winter's only relevant 1.0 change is the cooldown removal plus 400% more on its first hit",
+     "verdict": "wrong",
+     "note": "Line 901 also cuts its damage to 22–32 at gem level 20 (previously 40–59), its shards to 20 per second (previously 30) and slows the cast to 2 s; line 636 cuts the return chance to 20%. The build omitted these nerfs."
+    }
+   ],
+   "comment": "Best maths in the room, and I respect a build that writes 1.2x on a pinnacle and means it. But that 1.2x multiplies a number you never gave me, and the Eye of Winter you call 'free damage' got about half its base cut."
+  },
+  {
+   "build": "002-diablo",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "The primer and payoff are clean from level 1: Rolling Slam builds the stun, and Boneshatter pops a Primed enemy. That fixes L6 properly.",
+    "Hammer of the Gods is timed after a Heavy Stun so its unscalable 2.5 s fall (line 922) cannot miss. That is real boss-mechanic thinking.",
+    "Supports appear once each, and Supercharged Slam was dropped for the right reason (line 679).",
+    "The boss figure is honest and works with the reality of the stun windows."
+   ],
+   "criticisms": [
+    "About 350–450% of weapon damage per second on a boss is low. Earthquake stacking patches on a standing boss (line 919) would beat it with the same Titan and weapon. Your multiplier chain has no Armour Break, no Exposure and no Crushing Impacts number.",
+    "Crushing Impacts is taken second but never costed. Its 25% more against Heavy Stunned targets is exactly when your Hammer and Boneshatter land, so it may be worth close to the full 1.25x on those hits. Count it.",
+    "The Glory economy is the single biggest unknown. 'One Hammer per stun window' assumes a pinnacle's Monster Power is 20 or more, and the build does not check this.",
+    "Life of 4,500–5,000 with no Mysterious Lineage is thin for a melee build standing in pinnacle mechanics. Endurance Charges are counted as a layer with no number."
+   ],
+   "suggestions": [
+    "Take Mysterious Lineage (15% more Life) over Hulking Form unless Hulking Form's 1.0 text shows a clear damage gain.",
+    "Cost Crushing Impacts as about 1.2x on the Shockwave and Hammer hits, since both land inside Heavy Stun.",
+    "Add Armour Breaker as the fifth button for pinnacles only: Fully Broken plus Sundered is up to 1.5x on a pure Physical build.",
+    "Put Stun Buildup on the tree before Hammer levels. Priming time is the denominator of every boss number you have."
+   ],
+   "factcheck": [
+    {
+     "claim": "Hammer of the Gods: 20% chance not to consume Glory, unscalable Hammerfall, 1196–1529% of base",
+     "verdict": "ok",
+     "note": "Lines 651 and 922 confirm the nerfs; the pre-1.0 page shows 1196–1529% Attack Damage and 'Requires 20 Glory'."
+    },
+    {
+     "claim": "Hammer of the Gods is Physical, so Brutality II is safe",
+     "verdict": "unverified",
+     "note": "The page says only 'immense damage based on your weapon'. A pure Physical mace makes it Physical in practice, but the gem lists no type."
+    },
+    {
+     "claim": "Boneshatter grants 1/2/3 Endurance Charges on stun and attacks at 100% of base plus 0.45 s added",
+     "verdict": "ok",
+     "note": "Line 918 confirms both."
+    }
+   ],
+   "comment": "Clean loop and an honest four buttons, but 400% weapon damage per second is a map-boss number, not a pinnacle one. Count Crushing Impacts, break armour on bosses, and let me see the chain multiply."
+  },
+  {
+   "build": "002-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "Spiral Volley's maths is right: 60% more per charge is one 1 + 0.6n multiplier, times 2, which gives 4.4x, 5.6x and 6.8x (line 867). This is L3 done well.",
+    "Going all Physical so Brutality I's downside has nothing to halve is a sharp fix, and the bow's Body Rune leech solves recovery in boss rooms with no corpses.",
+    "Sniper's Mark pop chances are worked out from crit chance and hit rate. That is the numbers-first approach I want."
+   ],
+   "criticisms": [
+    "Lightning Penetration can no longer be obtained in 1.0. Line 1240 converts it into Elemental Penetration, so Lightning Arrow's second support no longer exists under that name.",
+    "Boss damage is admitted to be Lightning Arrow plus 40–60%. That is fine for a farmer, but there is no Lightning Arrow DPS figure, so the 40–60% sits on nothing.",
+    "Spiral Volley hits each target once. Against a pinnacle that is one 5.6x hit every 6–8 s, which shows up well on single-hit damage but adds little to sustained boss damage.",
+    "Evasion of 60–65% plus Life is the only real layer without Briskwrap, and the leech is weak while clearing (most of Lightning Arrow's damage is Lightning)."
+   ],
+   "suggestions": [
+    "Swap Lightning Penetration for Elemental Penetration (line 1240).",
+    "Give a Lightning Arrow hit-rate times average-hit number so the boss claim has a base.",
+    "Add an Armour or Energy Shield hybrid layer, or a 'Deflection Rating' keyword on the tree, so the rare-gear stage has a second mitigation layer."
+   ],
+   "factcheck": [
+    {
+     "claim": "Spiral Volley: 60% more damage and 2 chains per Frenzy Charge, +0.4 s Added Attack Time",
+     "verdict": "ok",
+     "note": "Line 867 matches, and line 676 confirms the 10% doubling chance."
+    },
+    {
+     "claim": "Lightning Penetration support on Lightning Arrow",
+     "verdict": "wrong",
+     "note": "Line 1240: Lightning Penetration 'Can no longer be obtained, existing items have been converted into the new Elemental Penetration Support'."
+    }
+   ],
+   "comment": "The Spiral Volley maths is exactly right, and you're honest that it isn't a pinnacle killer. Fix the support that no longer exists and give me a Lightning Arrow number so the 40–60% means something."
+  },
+  {
+   "build": "002-fresh",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "The build caught its own mistake on Comet's cast time (line 899) and works the cast time out step by step. Rapid Casting III is counted as additive, which is correct.",
+    "Dropping Elemental Focus to bring Freeze back, and refusing Controlled Destruction and Supercritical because they cut the crits that trigger storms, is good L4 discipline.",
+    "Defences come with numbers, and every layer and answer has a name. This is real progress for a newcomer."
+   ],
+   "criticisms": [
+    "There is no boss damage number at all. Two Comets every 1.9 s is a cadence, not DPS: give the average hit at your gem level, times 2, times your crit and Exposure multipliers.",
+    "Comet's base cast rose to 2.4 s from 1 s plus 1 s (so about 2 s effective before), and cast speed now scales all of it. Read honestly, that is only a small change, and the 30% less from Spell Echo hurts.",
+    "Elemental Penetration is the second support on the boss skill and its numbers are unknown. Frost Bomb's Exposure is uncosted.",
+    "Energy Shield of 3,000 in early maps, standing still to cast Comet, is a thin pool for pinnacles. Force of Will draws on the same mana Comet spends, which the build admits."
+   ],
+   "suggestions": [
+    "Write the boss chain: Comet's average hit × 2 (Echo) × Exposure × penetration × crit multiplier, then divide by 1.9 s.",
+    "Add 'Energy Shield Recharge' plus the Indomitable Will keystone only if the stun threshold is truly a problem. Otherwise put 'maximum Energy Shield' first and aim for 5,000.",
+    "Test whether Elemental Storm counts towards Rapid Casting III. If it does, the cast-time maths improves."
+   ],
+   "factcheck": [
+    {
+     "claim": "Comet: no more +1 s to Total Cast Time; 2.4 s base cast time",
+     "verdict": "ok",
+     "note": "Line 899 confirms (previously 1 s base)."
+    },
+    {
+     "claim": "Cold Penetration is converted to Elemental Penetration",
+     "verdict": "ok",
+     "note": "Lines 1068 and 1168 confirm; line 1209 shows Fire Penetration also converts."
+    },
+    {
+     "claim": "Fire-Infused Comet deals Fire damage",
+     "verdict": "unverified",
+     "note": "This rests on the pre-1.0 page. Line 1648 says Comet is 'not a Fire spell' for Raging Spirits, which is about tags, not damage type, so it neither confirms nor refutes the claim."
+    }
+   ],
+   "comment": "Your maths for the cast is right this time, well done. Now multiply it into damage: a giant rock with no damage number is still 'it feels strong'."
+  },
+  {
+   "build": "002-guide-writer",
+   "scores": {
+    "fun": 3,
+    "power": 4,
+    "survivability": 4,
+    "clarity": 5,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 8,
+   "plaudits": [
+    "This is the only build that sources its boss gain from the biggest real 1.0 change: Jagged Ground can now stack on an existing patch (line 919). Against a boss that stands still, that turns roughly one impact unit per swing into about six.",
+    "The multiplier chain is written out and averaged by uptime: Armour Break about 1.4x, Crushing Impacts about 1.1x, Earthbreaker about 1.06x. Ancestral Empowerment is honestly bracketed at 1.0x to 1.5x. This is my kind of chain.",
+    "Mysterious Lineage moved to second as asked, and the weapon handedness question is closed with evidence (the Aftershock bases are One Hand Maces, line 1455).",
+    "Each mechanic gets a plain-words gloss, the build has a two-button lazy mode, and it needs no uniques: the clearest build in the round."
+   ],
+   "criticisms": [
+    "Armour Breaker's 'Fully Broken plus Sundered = 1.5x' assumes both are 'increased damage taken' and add together. That is speculative and is the largest single term in the chain.",
+    "Four supports on Earthquake (Brutality I, Magnified Area I, Stun I, Jagged Ground I) assumes a socket count the build has not checked. The name Jagged Ground I is unverified.",
+    "The base damage figures (184–666% for the eruption, Limit 2–4) are pre-1.0. The 6.3 impact units rests on them and on a detonation time nobody has measured.",
+    "There is no absolute boss DPS, only a relative chain. I would like a one-line hits-per-second figure."
+   ],
+   "suggestions": [
+    "Give one absolute line: eruption % × weapon average × patches per second at 1.0 attack speed (100% of base plus 0.2 s added).",
+    "Rank Earthquake's supports for when a socket is missing: drop Magnified Area I first on bosses. Area does little against one large target.",
+    "Count Endurance Charges with a number once Boneshatter's 3 per Unique stun is live, or leave them out of the layer count."
+   ],
+   "factcheck": [
+    {
+     "claim": "Earthquake can lay Jagged Ground on an existing patch, eruption is a detonation time, attack speed 100% of base plus 0.2 s added",
+     "verdict": "ok",
+     "note": "Line 919 matches word for word, including the lost 100% Jagged Ground magnitude."
+    },
+    {
+     "claim": "Plated, Marching and Crown Mace carry a 20–25% Empowered-Slam Aftershock implicit; existing items unaffected",
+     "verdict": "ok",
+     "note": "Line 1455 confirms; line 1398 gives 1.35 attacks per second."
+    },
+    {
+     "claim": "Hrimnor's Hymn's extra Aftershock now stacks with Aftershock chance",
+     "verdict": "ok",
+     "note": "Line 1721 confirms."
+    }
+   ],
+   "comment": "This one finds the actual 1.0 boss multiplier, the patch stacking, and builds the chain on top of it. Turn the relative chain into one absolute number and I'll be happy to take it to a pinnacle."
+  },
+  {
+   "build": "002-returner",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 5,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "Spotting that line 1662 (Ice Armour now makes targets 'treated as Frozen') combines with Shattering Roar consuming Freeze 'on allies' is the most original read of the patch notes in the round.",
+    "The Roar's numbers come from line 950: 326–489 Cold, 3 s cooldown, 20% more. Uptime is worked out correctly: a 6 s cooldown and 4 s buff (line 951) give 67%, and Commandment's 100% faster recovery makes a 3 s cooldown.",
+    "Brutality II was removed for halving the Cold payoff, and Feeding Frenzy II for weakening the wall. That is clean L4 discipline, and the Spirit table is a real addition."
+   ],
+   "criticisms": [
+    "No boss damage figure: 640 per blast × blasts per Roar is never multiplied out. The number of armoured skeletons the Roar consumes decides everything, and against a pinnacle the blast area must reach the boss from where the skeletons stand.",
+    "The signature combo is untested. If consuming 'Freeze' strips Ice Armour, the 3 s re-armour against a 2.3 s Roar means one Roar in two may find nothing to consume.",
+    "Personal defences are thin: 4,000–4,500 Life, about 1,500 Armour and capped resistances. The minion wall is not a layer against pinnacle area attacks that ignore minions.",
+    "The fallback risk text breaks off mid-thought ('swap Commandment for Minion Mastery's place... no').",
+    "The levelling gap to about level 60 with no primer is admitted but not solved."
+   ],
+   "suggestions": [
+    "Give a boss DPS line: blasts per Roar (say 4 armoured skeletons in range) × 640 × Exposure, divided by 2.3 s.",
+    "Add a personal layer with a number, such as an Armour/Evasion hybrid or 'Life Recoup', and a second ailment charm for Stun.",
+    "Write the fallback cleanly: a third Brute plus 'Cooldown Recovery Rate for Command Skills' keywords, with an estimate of the damage lost."
+   ],
+   "factcheck": [
+    {
+     "claim": "Ice Armour now makes targets treated as Frozen (bug fix)",
+     "verdict": "ok",
+     "note": "Line 1662 confirms: 'not causing effected targets to be treated as Frozen for other effects'."
+    },
+    {
+     "claim": "Skeletal Brute: 20% more damage, Roar 326–489 Cold at gem 20, 3 s cooldown",
+     "verdict": "ok",
+     "note": "Line 950 confirms (previously 8 s)."
+    },
+    {
+     "claim": "Brutes give Immobilisation buildup, not Stun",
+     "verdict": "ok",
+     "note": "Line 751: 25% increased Immobilisation buildup (previously 60% increased Stun buildup)."
+    }
+   ],
+   "comment": "Best discovery of the round, a real two-line combo from the patch notes. But 640 a blast multiplied by an unknown number of blasts is not boss damage yet, and your own body is the softest thing on the field."
+  },
+  {
+   "build": "002-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 5,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "The defences are layered properly. Block at 49% expected damage taken from 60% Block with Turtle Charm's 15% (line 592), Armour and Wooden Wall all work without charges, and The Biting Gale (line 265) sits on top as a bonus.",
+    "The build gives a boss DPS estimate (4–6k averaged, roughly one Heavy Stun every 6–8 s) and names it as the weak point. That is honest.",
+    "The Turtle's 6 s charge (line 598) and its aura scaling with area (line 1709) are used correctly."
+   ],
+   "criticisms": [
+    "4–6k averaged DPS will not clear pinnacle enrage timers. Even if you survive forever, a boss you never kill is a failed boss.",
+    "Boneshatter's 1.0 change (line 918, 100% of base plus 0.45 s added) slows it on a one-hand mace, and the build has no Armour Break and no Exposure to lift boss damage.",
+    "Four supports on Boneshatter plus Heft, which is unchecked, and an Enduring Impact family clash that is only hedged.",
+    "Deflection's 1.0 value (about 40% base) comes from pre-1.0 community sources."
+   ],
+   "suggestions": [
+    "Add Earthquake as the boss skill. Patch stacking (line 919) gives a Titan-like ramp, and Boneshatter becomes the finisher only.",
+    "Take 'Stun Buildup' and 'damage against Heavy Stunned enemies' on the tree so Shockwaves come every 4–5 s instead of 6–8 s.",
+    "Decide the fourth Warbringer notable on damage, not defence. The defence is already done."
+   ],
+   "factcheck": [
+    {
+     "claim": "The Biting Gale: Deflect all Hits while you have Endurance Charges, -10% Deflection prevention, lose 1 charge per damaging deflected hit",
+     "verdict": "ok",
+     "note": "Line 265 matches in full."
+    },
+    {
+     "claim": "Turtle Charm: 15% damage from blocked hits",
+     "verdict": "ok",
+     "note": "Line 592 (previously 20%)."
+    }
+   ],
+   "comment": "The safest character here, and the maths on Block is right. But 4–6k on a pinnacle means you'll be alive for the enrage, not past it. Spend one slot on a boss multiplier."
+  }
+ ],
+ "run": {
+  "secs": 111,
+  "lookups": 6,
+  "cost": 0.982704,
+  "agent": "claude"
+ }
+}

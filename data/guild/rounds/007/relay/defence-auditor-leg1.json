@@ -1,0 +1,192 @@
+{
+ "leg": 1,
+ "stage": "Spark",
+ "persona": "defence-auditor",
+ "personaName": "The Defence Auditor",
+ "build": {
+  "title": "The Sentry's Ledger: Overclocked-Ignite Glacial Cascade Chayula",
+  "pitch": "In 1.0, The Sentry became a level-11 quarterstaff that makes your Ignites deal damage 10% faster for each Ignite you have inflicted recently, up to 200%. Glacial Cascade lands up to nine hits per swing, which fills that stack on a lone boss, and its Final Burst lands a big Hit that sets the Ignite again before the last one runs out. Earlier rounds showed that when every cycle overwrites the Ignite, Ignite speed is pure damage, and this build has the biggest Ignite-speed source in the game sitting in its weapon slot.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Waking Dream, Choice of Power, Unravelling (Chaos contributes to Flammability and Ignite Magnitudes), Chayula's Gift",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Waking Dream",
+    "why": "Grants Into the Breach, which puts a Flame of Chayula within 8.5 m every 1.21–1.4 s (cached page, per the round 6 builds). In 1.0, Unravelling requires it (line 759). It reserves Spirit (L15), so the next leg owes a Spirit line for it."
+   },
+   {
+    "order": 2,
+    "node": "Choice of Power",
+    "why": "Makes every Flame Purple: 7% of damage as extra Chaos per stack for 8 s, with 50% increased Remnant effect (about 10.5% per stack). This is the named Chaos source that feeds Unravelling (L19). It is a test-gated upside, not floor, until the stack count is measured (L18)."
+   },
+   {
+    "order": 3,
+    "node": "Unravelling",
+    "why": "Take the 1.0 option 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes' (line 761). The Purple Chaos joins The Sentry's Fire in the Ignite base. Flammability is the ignite chance, and the Sentry stack is fed by how many Ignites land, so this also raises the ignite rate."
+   },
+   {
+    "order": 4,
+    "node": "Chayula's Gift",
+    "why": "+10% maximum Chaos Resistance and Chaos Resistance doubled. 1.0 adds 20% of Physical damage taken as Chaos (line 763). This mitigation layer is never spent by the engine."
+   }
+  ],
+  "engine": "The Sentry (Gothic Quarterstaff, cached page) has no Physical damage. It adds 25–32 to 40–50 Fire, 100% increased Flammability Magnitude and 12% base crit. In 1.0 it also grants 'your ignites deal Damage 10% faster per Ignite you have inflicted recently, up to a maximum of 200%' (line 502, released). Glacial Cascade (Quarterstaff attack, 80% base attack speed in 1.0 per line 992) sends 8 Bursts at 40–125% along a 4.8 m wave, then a Final Burst at 120–374% (cached page). With a Sentry, every one of those hits is Fire, so every burst is a chance to Ignite and adds to the Sentry stack. Ignite is 20% per second of the final Fire Hit with a 5 s base duration in 1.0 (line 543), so it deals 100% of the Hit in total. At 200% faster from The Sentry plus 30% faster from Ignite III (line 1231), assumed additive, the whole Ignite lands in 5 / 3.3 ≈ 1.52 s. A Sentry swing at 1.4 × 0.8 = 1.12 per second (before tree speed) replaces the Ignite every 0.89 s, so only the strongest Ignite matters, and about 66% of the Final Burst Hit per second becomes Ignite DPS. That is about 3.3 times the 20% per second a normal Ignite gives. Searing Flame II (line 1298: 20% less Hit damage, 75% more Ignite Magnitude) is a clear gain on a sheet where nearly all the damage is Ignite. Chaos from Choice of Power's Purple Flames contributes to Ignite Magnitude through Unravelling. The Freeze consume on the Final Burst (up to 345% more at gem 20, line 992) is NOT in the engine. Sentry hits are Fire, and only quality's 20% gained as extra Cold can build Freeze, so it is an upside line until tested. All of round 5–6's self-ignite loop is cut: Fireflower, The Hollow Mask, Bijouborne, Empire's Grasp, Explosive Transmutation and Elemental Discharge. The engine never hits itself, never waits on a charm trigger, and needs no kills.",
+  "skills": [
+   {
+    "name": "Glacial Cascade",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Searing Flame II",
+     "Ignite III",
+     "Uhtred's Rite"
+    ],
+    "why": "Up to 9 Fire hits per swing feed The Sentry's 'Ignites inflicted recently' stack. The Final Burst at 374% is the Hit that sets each new Ignite. Searing Flame II is ×1.75 Ignite and ×0.8 on a Hit share that is small here. Ignite III gives 30% faster Ignite and 50% more Flammability, both priced. Uhtred's Rite gives 20% more if a Life Flask was used in the past 8 s (line 1323). That is a real ×1.2 if a flask is pressed every 8 s, so the next leg must budget the flask charges. Sockets 4–5 are open for the next builder: weigh Elemental Penetration (line 1209) against a Fire-Resistance curse, and take one, not both (L9)."
+   },
+   {
+    "name": "Into the Breach",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by Waking Dream. Its Purple Flames are the only Chaos source for Unravelling. It reserves Spirit; next leg: Spirit line and drop order (L15)."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "The Sentry (Gothic Quarterstaff), a 1.0 copy carrying the reworked Ignite-speed line",
+    "why": "The engine. 200% faster Ignite at a full stack, plus 100% increased Flammability Magnitude. Line 502 says existing items are unaffected, so only a copy carrying the new line works. Without it the build is an ordinary Ignite staff at about a third of the Ignite DPS.",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Blue Flame Bracers (1.0 rework, line 208; poe2db has no page under that name, so check the exact in-game name)",
+    "why": "Not required. 'Your Cold Damage also contributes to Flammability and Ignite magnitudes' lets Glacial Cascade's 20% gained as Cold (quality) and any added Cold count toward Ignite, and Frostflame adds Volatile Ice for the Ignite's duration. If Cold is not added on purpose this is worth very little, so the next leg should price it or drop it.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Ignite Speed / Ignites deal Damage faster",
+    "why": "1.0 added 8 Ignite Speed and Fire nodes in the Mercenary section (line 796). Far from a Monk, so price the path.",
+    "nodes": []
+   },
+   {
+    "keyword": "Flammability Magnitude",
+    "why": "Raises the chance each burst Ignites, which is what fills The Sentry's stack on a lone boss.",
+    "nodes": []
+   },
+   {
+    "keyword": "Ignite Magnitude",
+    "why": "The damage line.",
+    "nodes": []
+   },
+   {
+    "keyword": "Quarterstaff Attack Speed",
+    "why": "More swings means more Ignites recently and a shorter overwrite gap. Faster swings than the 1.52 s Ignite length are pure gain, until one Ignite's tail is never spent.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Chayula's Gift: Chaos Resistance doubled, +10% max, 20% of Physical taken as Chaos (line 763). With about 38% from gear it doubles to 76%. The engine never spends it.",
+   "Monk Evasion / Energy Shield base. Numbers left to the next leg; it owes the largest survivable hit (L5). Glacial Cascade moves at −70% while swinging (cached page), so cost what a dodge-roll does to the stack.",
+   "The Sentry: +20–30% Fire Resistance in 1.0 (line 503)."
+  ],
+  "progression": {
+   "levelling": "The Sentry needs level 11 (cached page), and Glacial Cascade is a Tier 1 gem, so the core comes online in Act 1–2 if a Sentry turns up. Until it does, use any quarterstaff with added Fire plus Glacial Cascade and Ignite I.",
+   "earlyMaps": "",
+   "endgame": ""
+  },
+  "playstyle": "Hold Glacial Cascade on the boss and press a Life Flask at least once every 8 s for Uhtred's Rite. Walk through Purple Flames when they are near. One damage button.",
+  "budget": "low",
+  "difficulty": 3,
+  "risks": [
+   "Biggest assumption: that a lone boss gets about 20 Ignites 'inflicted recently' to reach 200%. 'Recently' is 4 s, so that needs 5 Ignites a second. It also depends on whether weaker Ignites that do not replace the active one still count as inflicted. If only about 4–5 Glacial Cascade hits land on a boss at roughly 60% Flammability, that is about 3.4 Ignites/s, about 13–14 stacks and about 135% faster (×2.65 instead of ×3.3).",
+   "The ignite-speed sources are assumed to add (200% + 30% = 230% faster). If The Sentry's line is a multiplier, the total goes up instead. Not read.",
+   "The Sentry's base Fire (25–50) is low, and the whole Hit is built on it. Added flat Fire from gear carries the floor. This is the weakest part.",
+   "Freeze consume on the Final Burst: the Fire-only hits barely build Freeze, so the floor counts zero from it."
+  ],
+  "evidence": [
+   {
+    "claim": "The Sentry: ignites deal Damage 10% faster per Ignite inflicted recently, up to 200%; existing items unaffected",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 502",
+    "rank": "released"
+   },
+   {
+    "claim": "The Sentry is a Gothic Quarterstaff with no Physical damage, 25–32 to 40–50 Fire, 100% increased Flammability Magnitude, 1.4 APS, 12% crit, level 11",
+    "source": "node tools/poe2db.mjs page \"The Sentry\" (pre-1.0 page; unmentioned lines unchanged)",
+    "rank": "released"
+   },
+   {
+    "claim": "Glacial Cascade: 8 Bursts at 40–125%, Final Burst 120–374%; 1.0 sets 80% attack speed, Freeze consume up to 345% more, and 20% gained as Cold at quality",
+    "source": "poe2db Glacial Cascade page plus line 992",
+    "rank": "released"
+   },
+   {
+    "claim": "Ignite base duration is 5 s in 1.0",
+    "source": "line 543",
+    "rank": "released"
+   },
+   {
+    "claim": "Ignite III: 50% more Flammability, Ignites 30% faster; Searing Flame II: 20% less Hit, 75% more Ignite Magnitude; Uhtred's Rite: 20% more if a Life Flask was used in the past 8 s",
+    "source": "lines 1231, 1298, 1323",
+    "rank": "released"
+   },
+   {
+    "claim": "Unravelling's option makes Chaos contribute to Ignite; it requires Waking Dream; Chayula's Gift adds 20% Physical taken as Chaos",
+    "source": "lines 759–763",
+    "rank": "released"
+   },
+   {
+    "claim": "Blue Flame Bracers: Cold contributes to Flammability and Ignite; grants Frostflame",
+    "source": "line 208 (exact in-game name not found on poe2db)",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L2: every socketed gem was checked against the 1.0 notes (Ignite III 1231, Searing Flame II 1298, Uhtred's Rite 1323, Glacial Cascade 992).",
+   "L9: Ignite II's untested-curse socket is now Searing Flame II and Uhtred's Rite. Penetration or curse is left to the next leg, with the rule to take only one.",
+   "L17: Ignite is priced as 20% per second of the final Fire Hit with a 5 s base, so every Hit modifier counts once. Searing Flame II's ×0.8 is in the Hit, not applied again.",
+   "L19: the Unravelling Chaos option is paired with Choice of Power's Purple Flames as its named source.",
+   "L20: the first day-one test is the ignite count on a lone boss, before anything is priced on a full stack.",
+   "L18: the Freeze consume and the Purple Chaos stacks are upside, not floor.",
+   "L7: The Sentry is required (the build cannot exist without it). Blue Flame Bracers is marked optional."
+  ],
+  "inCharacter": "What kills this build is not a slam. It is a boss that stands in one burst radius and lets the Ignite count fall below twenty. So the first number I want on day one is how long an Ignite lasts on a lone pinnacle target. If it reads 1.5 s, the ledger balances. Everything else is arithmetic for the next clerk."
+ },
+ "handoff": {
+  "kept": [
+   "From the brief's proven synergies: Ignite that is overwritten every cycle, so Ignite speed is pure damage. It is the whole engine now, through The Sentry.",
+   "Unravelling's Chaos-into-Ignite option fed by Choice of Power's Purple Flames: the named Chaos source.",
+   "Chayula's Gift as the layer the engine never spends."
+  ],
+  "changed": [
+   {
+    "what": "The main skill went from Firestorm/Flameblast spells to the Glacial Cascade quarterstaff attack on The Sentry",
+    "why": "The Sentry's 1.0 line gives up to 200% faster Ignite, the biggest Ignite multiplier available. A multi-burst attack is what fills its 'inflicted recently' stack on a lone boss."
+   }
+  ],
+  "added": [
+   "The Sentry (required)",
+   "Glacial Cascade with Searing Flame II, Ignite III and Uhtred's Rite",
+   "Blue Flame Bracers as an optional Cold-to-Ignite piece"
+  ],
+  "cut": [
+   {
+    "what": "Fireflower, The Hollow Mask, Bijouborne, Empire's Grasp, Explosive Transmutation, Elemental Discharge (the self-ignite loop)",
+    "why": "The engine never needs to hit itself or trigger on charms. Each piece only fed loops that rounds 5–6 priced at or near zero."
+   },
+   {
+    "what": "Living Bomb's Fire Infusion into Firestorm",
+    "why": "There is no Firestorm. It would be a second damage skill on the same timeline for a small share (L3)."
+   }
+  ],
+  "forNext": "The weakest part is the Hit: The Sentry's 25–50 base Fire behind a 374% Final Burst is small, so the floor rests on added flat Fire from rings, amulet and gloves and on Ignite Magnitude. Price that Hit, then give the timeline floor with the Sentry stack at the measured-ignite-count fallback (about 135% faster) as well as at 200%. Also give the Spirit line for Into the Breach, the flask budget for Uhtred's Rite, and the largest survivable hit while swinging at −70% speed."
+ },
+ "run": {
+  "secs": 135,
+  "lookups": 7,
+  "cost": 0.7944374000000001,
+  "agent": "claude"
+ }
+}

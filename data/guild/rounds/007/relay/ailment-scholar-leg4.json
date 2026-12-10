@@ -1,0 +1,358 @@
+{
+ "leg": 4,
+ "stage": "Finish",
+ "persona": "guide-writer",
+ "personaName": "The League-Start Guide Writer",
+ "build": {
+  "title": "The Kindling Clock: Mana-Metered Fireball Ignite Chayula",
+  "pitch": "A walking Fireball caster who keeps one heavy Ignite on the boss at a beat set by the Mana globe. Living Bomb seeds come off the charm loop and arm Fireball's firebolt ring. The player's Fireflower, Ruby Charm and Explosive Transmutation engine is back in the build, and the Fireflower amulet's Mana Regeneration now pays for the clock.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Waking Dream, Choice of Power, Unravelling (option: Chaos contributes to Flammability and Ignite Magnitudes), Chayula's Gift",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Waking Dream",
+    "why": "Grants Skill: Into the Breach. A Flame of Chayula appears within 8.5 m every 1.4 s at gem level 1 (1.21 s at level 20, cached page). Uncollected Flames last 25 s. Every Flame you pick up is also an Explosive Transmutation trigger. Waking Dream is the prerequisite for Unravelling (line 759)."
+   },
+   {
+    "order": 2,
+    "node": "Choice of Power",
+    "why": "Every Flame is Purple, with 50% increased Remnant effect (read): 7% becomes 10.5% extra Chaos per stack. Floor: 8 s ÷ 1.4 s = 5.7 Flames, × 60% pickup = 3.4 stacks, × 10.5% = 36% extra Chaos. Legs 1 to 3 left this 50% out of the floor and counted it only in the endgame. The cost is Red and Blue Flame leech, and it is paid knowingly."
+   },
+   {
+    "order": 3,
+    "node": "Unravelling",
+    "why": "Line 761: Chaos also contributes to Flammability and Ignite Magnitudes. The 36% Purple Chaos (311 per cast) goes into the Ignite base. It also lets Explosive Transmutation's Chaos explosion inflict Ignite, which is what feeds Fireflower in the player's engine."
+   },
+   {
+    "order": 4,
+    "node": "Chayula's Gift",
+    "why": "Chaos resistance is doubled, with +10% to its maximum, so 43% raw caps at 85%. 20% of Physical damage taken becomes Chaos (line 763), so a physical hit takes 0.8 + 0.2 × 0.15 = ×0.83. Never take Embrace the Darkness: having no Spirit would delete Into the Breach and Explosive Transmutation."
+   }
+  ],
+  "engine": "WHAT DEALS IT: Fireball (cached: 1.20 s cast, castable while moving). 1.0 damage at gem 20 is 266–399 (line 902). HIT: 332.5 × 2.5 (assumed +150% increased) × 1.30 Controlled Destruction (line 1172) × 0.8 Searing Flame II (line 1298) = 865 Fire. Add 36% Purple Chaos (311) for 1,176 per cast. IGNITE (cached Ignite page: 20% of the final Hit per second): 0.2 × 1,176 × 1.75 Searing Flame II × 1.30 Ignite III (line 1231) = 535 DPS while up, over a 5 s ÷ 1.3 = 3.85 s run. THE METER: 104 Mana at gem 20 × 120% Ignite III = 125 per cast. Income: 1,050 maximum Mana (Bijouborne's +50 at the low roll) × 4% base regeneration (memory) × (1 + 100% assumed tree and gear + 30% Fireflower, low roll, read) = 96.6 Mana/s. Steady rate: 96.6 ÷ 125 = 0.77 casts/s, one every 1.29 s. FLOOR, one timeline, lone pinnacle: Hit 0.77 × 1,176 = 909. Ignite: 3.85 × 0.773 = 2.98 casts per run, so at a 1-in-3 Ignite chance uptime is 1 − (2/3)^2.98 = 70%, and 0.70 × 535 = 375. FLOOR DPS = 1,284. BURN PHASE: the cast cap is 1 ÷ 1.20 × 1.15 (Arcane Surge Cast Speed) = 0.96/s. The deficit is 0.96 × 125 − 96.6 = 23 Mana/s, so the 1,050-Mana bank lasts 45 s. Burn phase: 0.96 × 1,176 + (1 − (2/3)^3.70 = 78%) × 535 = 1,129 + 416 = 1,545 DPS. THE PLAYER'S ENGINE, restored: picking up a Purple Flame triggers Explosive Transmutation's Chaos explosion (139–259 at gem 20, 0.5 s cooldown with 5 uses, Ward cost). Elemental Discharge in its socket consumes the Ignite under it. Through Unravelling the explosion's Chaos re-Ignites. Every new Ignite, Fireball's or the explosion's, makes Fireflower hit you for 100 Fire. That uses the Ruby Charm, and Bijouborne's Cast on Charm Use fires Living Bomb. Living Bomb's Fire Infusion is auto-collected (line 895) and arms Fireball's firebolt ring. PRICING: the whole charm and explosion loop is 0 in the floor. Its Ignite is weaker than Fireball's, Elemental Discharge's 1.0 damage is unread (line 1193), and a lone boss gives the charms an unread number of charges. The floor's pickup rule is to take Flames away from the boss, so nothing consumes the 535 Ignite. The upside play is to step into a Flame beside the boss in the last 0.5 s of a run, so Elemental Discharge cashes a tail that is ending anyway.",
+  "skills": [
+   {
+    "name": "Fireball",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Searing Flame II",
+     "Ignite III",
+     "Controlled Destruction",
+     "Arcane Surge"
+    ],
+    "why": "The only button. Ignite III's 120% cost is kept because its 50% more Flammability holds the 1-in-3 Ignite chance and its 30% speed is ×1.3 Ignite DPS. Arcane Surge now earns a read number: after 420 Mana spent (40%, line 1135) it gives 8 s of 15% Cast Speed (line 545). That lifts the burn cap from 0.83/s to 0.96/s, about +190 burn-phase DPS. It is worth 0 at the steady beat, where Mana is the limit. Socket 5 stays empty until a read Cost Efficiency support exists. Uhtred's Rite needs a cooldown, which Fireball has not got."
+   },
+   {
+    "name": "Explosive Transmutation",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Elemental Discharge"
+    ],
+    "why": "The player's engine and a bar requirement. Purple Flame pickups trigger a Chaos explosion (139–259, 1.8 m), and Unravelling lets it Ignite. That drives Fireflower, then the Ruby Charm, then Living Bomb. It reserves 30 Spirit (read) and costs 7–30 Ward per explosion. Elemental Discharge consumes the Ignite, so take boss-side pickups only on a dying Ignite tail. The floor counts this at 0."
+   },
+   {
+    "name": "Remnants of Kalguur",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Pays Explosive Transmutation's Ward cost; without Ward the explosion cannot fire. This is the player's own tech, used and not sold as the pitch. Its Spirit cost is unread and it takes no supports."
+   },
+   {
+    "name": "Cast on Charm Use",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Living Bomb"
+    ],
+    "why": "Granted by Bijouborne at level 11. A Ruby Charm used on Fireflower's self-hit casts Living Bomb. Leg 1's Cast on Elemental Ailment is cut: it cost 100 Spirit and was worth zero on a pinnacle, and this trigger carries the same Living Bomb inside the player's loop. Whether it reserves Spirit is unread."
+   },
+   {
+    "name": "Living Bomb",
+    "role": "clear",
+    "set": 1,
+    "supports": [],
+    "why": "340–510 Fire seed, one active per enemy (line 908). Its Fire Infusion is collected wherever you stand (line 895) and arms Fireball's firebolt ring. That is the clear, and a boss upside whose damage is unread. Its Mana cost when triggered is unread (risk)."
+   },
+   {
+    "name": "Into the Breach",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Feeds both Unravelling's Chaos and Explosive Transmutation's pickups. It reserves Spirit (HasReservation tag) at an unread amount, and has no supports so the cost stays at base. Spirit drop order: (1) Remnants of Kalguur and Explosive Transmutation come off on a pinnacle first, since both are 0 in the floor, but stay on while mapping; (2) Atziri's Communion on the Breach, reserving Life instead (the Life cost is unread and comes off the hit ceiling); (3) the Breach itself never comes off."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Staff: +# to Level of all Fire Spell Skills (or all Spell Skills), % increased Spell Damage, % increased Fire Damage, +# to maximum Mana, % increased Mana Regeneration Rate",
+    "why": "Levels improve damage per Mana (0.37 Mana per point at gem 20 against 0.40 at gem 17, cached). Mana Regeneration outranks Cast Speed while the steady beat (1.29 s) is slower than the cast (1.20 s).",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "Fireflower",
+    "why": "The engine's link (100 Fire taken per Ignite inflicted, which uses the Ruby Charm). It is also the floor's best Mana item: 30–40% increased Mana Regeneration (+12 Mana/s at the low roll, +0.10 casts/s, about +150 floor DPS), +10–15 Spirit and +1–4 Fire skill levels (taken as +0 in the floor). Not in the 1.0 notes, so unchanged. The self-damage is 0.26 Ignites/s × 100 = 26 Fire/s, which is trivial.",
+    "required": true
+   },
+   {
+    "slot": "belt",
+    "name": "Bijouborne",
+    "why": "Grants Cast on Charm Use (level 11), +50–100 maximum Mana (counted at 50) and 2 extra charm slots. Its 10–50% reduced Charm duration only shortens the Ruby's resistance buff. Not in the 1.0 notes, so unchanged.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Ruby Charm",
+    "why": "Used when you take Fire damage from a Hit: Fireflower's self-hit. It holds 40 charges and uses 20, so two uses per refill, and gives +25% Fire Resistance for up to 4 s. A second Ruby on the same event only adds overflow (L16). Fill the other slots with charms that fire on different events.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "The Hollow Mask (upgrade). Rare stand-in: Evasion/Energy Shield helmet with Energy Shield, +# Life, Elemental and Chaos Resistances",
+    "why": "Wildwood's Gifts and Ancient Blooms refill charms on a lone boss, which is the Ruby loop's only charge source there. Its rate is unread, so it is an upgrade and the floor does not depend on it.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Evasion/Energy Shield body armour: +# Energy Shield, % increased Evasion and Energy Shield, +# maximum Life, Chaos Resistance",
+    "why": "Target 2,800 ES across slots plus 3,000 Life.",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Rare Evasion/Energy Shield gloves: Energy Shield, +# Life, resistances. Upgrade: Blue Flame Bracers (line 207)",
+    "why": "The Bracers give 120–160% increased Armour and ES, plus Frostflame's Volatile Ice on Ignited enemies (value unread). Unpriced upside.",
+    "required": true
+   },
+   {
+    "slot": "boots",
+    "name": "Rare Evasion/Energy Shield boots: % increased Movement Speed, Energy Shield, +# Life, resistances",
+    "why": "Walking is the dodge layer and the way you collect Flames.",
+    "required": true
+   },
+   {
+    "slot": "ring1",
+    "name": "The Sentry (upgrade, line 502). Rare stand-in: % increased Mana Regeneration Rate, Fire and Chaos Resistance",
+    "why": "Up to 200% faster Ignite. At the 1.29 s beat, speed is pure DPS until the run falls below 1.29 s, which is about +100% on top of Ignite III. Above that the tail is wasted.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare Ring: % increased Mana Regeneration Rate, Chaos Resistance, Elemental Resistances, +# Life",
+    "why": "43% raw Chaos for Chayula's Gift, and regeneration for the meter.",
+    "required": true
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask (highest base)",
+    "why": "Physical recovery on a lone boss; Choice of Power removes Red Flame leech.",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask (highest base)",
+    "why": "Burn-phase fuel: drink at half globe while bursting.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Mana Regeneration Rate",
+    "why": "The binding limit. Each +10% is +4.2 Mana/s, +0.034 casts/s, about +55 floor DPS, until the beat reaches the 1.20 s cast (about +125% more).",
+    "nodes": []
+   },
+   {
+    "keyword": "maximum Mana",
+    "why": "Raises regeneration and the burst bank together: +100 Mana is +9 Mana/s and about +4 s of burst.",
+    "nodes": []
+   },
+   {
+    "keyword": "Mana Cost Efficiency",
+    "why": "10% off the 125 cost is about +11% casts at the steady beat.",
+    "nodes": []
+   },
+   {
+    "keyword": "Ignite Magnitude / Flammability Magnitude",
+    "why": "Ignite DPS, and the Ignite chance that sets the 70% uptime.",
+    "nodes": []
+   },
+   {
+    "keyword": "Ignites deal damage faster",
+    "why": "Pure DPS up to about +100% more speed at the steady beat.",
+    "nodes": [
+     "8 new Ignite Speed and Fire nodes in the Mercenary section (line 796), names unread; needs a 1.0 tree import"
+    ]
+   },
+   {
+    "keyword": "Charm Charges gained",
+    "why": "More Ruby uses mean more Living Bombs and more Fire resistance uptime. Upside only.",
+    "nodes": []
+   },
+   {
+    "keyword": "Energy Shield / maximum Life",
+    "why": "Pool, and with it the physical hit ceiling.",
+    "nodes": []
+   },
+   {
+    "keyword": "Spirit",
+    "why": "Breach, Explosive Transmutation (30), Remnants of Kalguur and Cast on Charm Use: three of the four are unread.",
+    "nodes": []
+   },
+   {
+    "keyword": "Chaos Resistance",
+    "why": "Stop at 43% raw.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Chayula's Gift: Chaos resistance capped at 85%, and physical hits taken at ×0.83 (line 763).",
+   "Pool: 3,000 Life + 2,800 ES = 5,800 (assumed gear budget).",
+   "Largest survivable raw hit (L5): Physical 5,800 ÷ 0.83 = about 7,000. Elemental at 75%: 23,200. Chaos at 85%: about 38,700. A physical slam above 7k is the killer, so roll it.",
+   "Price of a dodge: the beat is 1.29 s against a 1.20 s cast, so a roll costs about one cast (1,176 Hit, a 2.6% recast delay on the Ignite). One roll every 10 s costs about 90 DPS. The unspent Mana stays banked, so the burn phase gets it back.",
+   "Ruby Charm: +25% Fire Resistance for up to 4 s after each Fireflower self-hit, while charges last (rate unread, not counted).",
+   "Evasion of about 8,000 on hybrid bases. Its avoidance against pinnacle accuracy is unread and not in the ceiling.",
+   "Lone-boss recovery: ES recharge (memory, about 350/s after the delay), assumed 45 Life/s regeneration, and the Life Flask."
+  ],
+  "progression": {
+   "levelling": "Act 1: Fireball (gem 10 costs 35 Mana, so Mana is loose early), then Searing Flame II. Add Ignite III once you have about 40 Mana/s; if the globe empties, take it out again. Ascendancy: Waking Dream, then Choice of Power. Pick up every Purple Flame for stacks.",
+   "earlyMaps": "Unravelling, then Chayula's Gift. Path Mana Regeneration and maximum Mana before raw damage (gem 15 costs 62, gem 20 costs 104). Cap Chaos at 43%. Add Arcane Surge. At level 44, Bijouborne with a Ruby Charm. At level 52, Fireflower with Explosive Transmutation, Elemental Discharge and Remnants of Kalguur. The full engine is online by level 52. Rare stand-ins before then: a Mana Regeneration amulet and a Life belt.",
+   "endgame": "Regeneration toward +225% total (the beat reaches the 1.20 s cast, about 1,450 floor). Into the Breach level 20 (1.21 s). Fireflower's Fire levels (gem 21–24, extrapolated). The Hollow Mask for charm charges, The Sentry, the Mercenary Ignite nodes and Blue Flame Bracers."
+  },
+  "playstyle": "What you press: Fireball at the boss, about one every 1.3 s, while walking. That is the only damage button. Everything else fires itself. When the boss is open, cast back to back (about 1 a second with Arcane Surge lit) and drink the Mana Flask at half globe. Under a quarter, go back to the slow beat. Pick up Purple Flames on the far side of the boss. One step into a Flame beside the boss just before your next Fireball cashes the old Ignite and sets off the charm chain, which is why it feels alive. On screen (memory): the blue Mana globe is the meter, the Arcane Surge buff icon, a Purple Flame counter of 3 or more, and the Ruby icon flashing as Living Bombs drop. Roll out of slams; a roll costs about one cast.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "Ignite chance per cast against a pinnacle's threshold from a 1,176 Hit is unread (L20, test 1). Below 1 in 3 the floor falls toward 909 (Hit only).",
+   "Movement penalty while casting Fireball is unread (memory: skill use slows movement). Casting fills 93% of the beat (1.20 ÷ 1.29), so if the penalty is above 30% the build fails the walking bar. Test 2. Cast Speed then moves back up the gear list to open gaps.",
+   "Fireflower's 100 Fire must count as a Hit for the Ruby Charm ('from a Hit'). It is the player's established loop, but read it on day one (test 3). If it fails, the charm chain is dead and the floor is unchanged (it is priced at 0).",
+   "Spirit: Into the Breach, Remnants of Kalguur and Cast on Charm Use are unread. The drop order sheds Remnants of Kalguur and Explosive Transmutation first, at 0 floor loss.",
+   "Searing Flame II's and Controlled Destruction's Cost Multipliers are unread. At 110% each the cost is 151, the beat is 0.64/s and the floor is about 1,070. Base 4% Mana regeneration is memory.",
+   "Living Bomb's Mana cost when triggered is unread (line 839 removes costs only from skills that had none).",
+   "Ignite stacking (only the strongest deals damage) is memory. Boss Fire resistance is taken as 0% (memory). The +150% increased-damage budget is assumed."
+  ],
+  "evidence": [
+   {
+    "claim": "Fireball 266–399 at gem 20; cost 104 at gem 20 (35 at gem 10)",
+    "source": "Version_1.0.0.txt line 902; data/poe2db/pre/Fireball.txt level table",
+    "rank": "released"
+   },
+   {
+    "claim": "Fireflower: Take 100 Fire Damage when you Ignite an Enemy; 30–40% increased Mana Regeneration; +10–15 Spirit; +1–4 Fire skill levels; not in the 1.0 notes",
+    "source": "data/poe2db/pre/Fireflower.txt; Version_1.0.0.txt search",
+    "rank": "released"
+   },
+   {
+    "claim": "Bijouborne grants Cast on Charm Use (level 11), +50–100 maximum Mana, +2 charm slots; not in the 1.0 notes",
+    "source": "data/poe2db/pre/Bijouborne.txt",
+    "rank": "released"
+   },
+   {
+    "claim": "Ruby Charm: used when you take Fire damage from a Hit, 20 of 40 charges, +25% Fire Resistance for 4 s",
+    "source": "data/poe2db/pre/Ruby_Charm.txt",
+    "rank": "released"
+   },
+   {
+    "claim": "Explosive Transmutation: 30 Spirit, Ward cost, 0.5 s cooldown with 5 uses, Chaos explosion 139–259 at gem 20; not in the 1.0 notes",
+    "source": "data/poe2db/pre/Explosive_Transmutation.txt",
+    "rank": "released"
+   },
+   {
+    "claim": "Living Bomb Infusions auto-collected at any distance; one seed per enemy",
+    "source": "Version_1.0.0.txt lines 895, 908",
+    "rank": "released"
+   },
+   {
+    "claim": "Elemental Discharge now scales from its gem level, not Intelligence",
+    "source": "Version_1.0.0.txt line 1193",
+    "rank": "released"
+   },
+   {
+    "claim": "Searing Flame II ×0.8 Hit, ×1.75 Ignite; Controlled Destruction 30%; Ignite III 30% faster; Arcane Surge 40% of Mana spent, 8 s",
+    "source": "Version_1.0.0.txt lines 1298, 1172, 1231, 1135, 545",
+    "rank": "released"
+   },
+   {
+    "claim": "Unravelling's Chaos-into-Ignite option; Chayula's Gift 20% Physical as Chaos; Waking Dream gates Unravelling",
+    "source": "Version_1.0.0.txt lines 759–763",
+    "rank": "released"
+   },
+   {
+    "claim": "Base Mana regeneration 4%; movement slowed while casting; ES recharge rate; only the strongest Ignite deals damage",
+    "source": "memory",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "Player's bar, engine rule: legs 1 to 3 had cut Fireflower, the Ruby Charm, Bijouborne and Explosive Transmutation with Elemental Discharge without a side-by-side comparison, which fails the bar. All are restored, and Fireflower also pays the Mana ledger.",
+   "L3 and L10: one timeline. 332.5 × 2.5 × 1.3 × 0.8 = 865; + 311 Chaos = 1,176; Ignite 0.2 × 1,176 × 1.75 × 1.3 = 535; 1,050 × 0.04 × 2.3 = 96.6; ÷ 125 = 0.773; 0.773 × 1,176 = 909; 1 − (2/3)^2.98 = 0.70; 0.70 × 535 = 375; floor 1,284. The burn phase is shown apart (1,545 for 45 s). Fixed: leg 3's 1.0 casts/s exceeded the 1.20 s cast without Cast Speed, so it is now 0.96/s.",
+   "L19: Choice of Power's 50% Remnant effect is now counted in the floor (36%, not 24%).",
+   "L14: Elemental Discharge consumes the Ignite, so the floor's pickups stay away from the boss. The boss-side pickup is timed on the tail.",
+   "L16 and L18: the charm loop is priced at 0 because charge income is unread. One Ruby only.",
+   "L9: Cast on Elemental Ailment cut (100 Spirit, 0 on a boss). Arcane Surge now earns a read burst number.",
+   "L15: every Persistent skill has a Spirit line and a drop order.",
+   "L5: largest hit 7,000 physical; the dodge is priced at about one cast.",
+   "L2: every gem and unique was searched in the 1.0 notes.",
+   "L20: Ignite chance is test 1."
+  ],
+  "playerBar": {
+   "onTheMove": "Fireball is cast while walking (cached page). The beat is one cast every 1.29 s. The movement penalty number is unread (memory says casting slows you), so it is day-one test 2. Above 30% this fails the bar.",
+   "buttons": [
+    "Fireball"
+   ],
+   "newToPlayer": "A walking self-cast Fireball applicator, replacing Flame Breath, run on a written Mana meter with a steady beat and a banked burst. Living Bomb seeds come off the charm loop, and their auto-collected Infusions arm Fireball's firebolt ring. The Fireflower and Ruby loop, Explosive Transmutation and Unravelling are the player's own and are used here, not sold as the pitch."
+  },
+  "inCharacter": "Right, this is the finished version, step by step. You get one button and a globe to watch, and the player's charm engine is back where it belongs. Better still, Fireflower's regeneration now pays for the clock. The floor of 1,284 needs no unique past level 52, and every upgrade after that has a place in the queue."
+ },
+ "handoff": {
+  "kept": [
+   "Fireball as the single walking applicator, priced from line 902",
+   "The Mana ledger and the globe rule (leg 3's best work)",
+   "The Chayula ascendancy path and the Chayula's Gift defence",
+   "Arcane Surge, Searing Flame II, Ignite III and Controlled Destruction on Fireball",
+   "The Into the Breach Spirit drop order, now extended"
+  ],
+  "changed": [
+   {
+    "what": "Floor DPS from 994 to 1,284",
+    "why": "Fireflower's read 30% Mana Regeneration and Bijouborne's Mana give a beat of 0.77/s, and Choice of Power's 50% effect is now counted (36% Chaos)."
+   },
+   {
+    "what": "Burn phase from 1.0/s to 0.96/s, and from 1,459 to 1,545 DPS for 45 s",
+    "why": "A 1.20 s cast cannot reach 1.0/s without Arcane Surge's 15%."
+   },
+   {
+    "what": "Living Bomb now triggered by Cast on Charm Use, not Cast on Elemental Ailment",
+    "why": "It puts Living Bomb inside the player's charm loop and frees 100 Spirit."
+   },
+   {
+    "what": "Amulet and belt from rares to Fireflower and Bijouborne",
+    "why": "Both are required by the player's engine, and both add Mana."
+   }
+  ],
+  "added": [
+   "Explosive Transmutation with Elemental Discharge, Remnants of Kalguur, a Ruby Charm, and The Hollow Mask as an upgrade",
+   "A pickup rule protecting the Ignite, and a tail-cash play",
+   "The movement-penalty test against the 30% bar"
+  ],
+  "cut": [
+   {
+    "what": "Cast on Elemental Ailment",
+    "why": "100 Spirit for 0 on a pinnacle; Cast on Charm Use carries Living Bomb instead."
+   },
+   {
+    "what": "Overwhelming Presence swap rule",
+    "why": "It depended on Cast on Elemental Ailment."
+   }
+  ],
+  "forNext": "Three day-one reads decide this build: Ignite chance per cast against a pinnacle, Fireball's movement penalty while casting (bar: 30%), and whether Fireflower's 100 Fire counts as a Hit for the Ruby Charm. Spirit for the Breach, Remnants of Kalguur and Cast on Charm Use is still unread."
+ },
+ "run": {
+  "secs": 186,
+  "lookups": 9,
+  "cost": 0.8560532,
+  "agent": "claude"
+ }
+}

@@ -1,0 +1,279 @@
+{
+ "id": "002-fresh",
+ "round": 2,
+ "persona": "fresh",
+ "personaName": "Fresh Exile",
+ "kind": "noob",
+ "revisedFrom": "Sky Hammer: the Big Rock Sorceress",
+ "build": {
+  "title": "Sky Hammer II: the Big Rock Sorceress (now with a shield)",
+  "pitch": "A Stormweaver Sorceress who drops one giant Comet out of the sky, and every crit sets off a free Elemental Storm on top of it. This time she has real defences: capped resistances, a charm that stops me being frozen, and two Chills that slow everything down while the rock falls.",
+  "class": "Sorceress",
+  "ascendancy": "Stormweaver: Tempest Caller (spell crits trigger Elemental Storm, so I get free storms), then Constant Gale ('You have Arcane Surge', so I always cast a bit faster), then Heavy Snows (my Chills can stack twice and slow enemies by up to 35%, so they move slower), then Force of Will last (20% of damage taken from Mana before Life, plus a stronger Arcane Surge the more Mana I'm missing). I dropped Multiplying Squalls because the critics said +2 Limit does almost nothing for storms that come from crits.",
+  "engine": "BUTTONS: in maps I hold Frostbolt and press Comet on big packs. On bosses I press Frost Bomb, then Living Bomb, then Comet. That's 4 buttons in total, and Elemental Storm is free. Comet does the big damage: 212-787 to 318-1181 per hit on pre-1.0 poe2db numbers, 13% base crit. In 1.0 it has a 2.4 s base cast time and the old '+1 second to Total Cast Time' that cast speed couldn't touch is gone (line 899), so ALL of the cast time now shrinks with cast speed. The critics were right that I had this backwards. Spell Echo makes it fall twice: Comet is on Spell Echo's poe2db list of supported gems. Frost Bomb adds Exposure first. Plain words: Exposure = the boss's resistances go down, so every element hurts it more. It also leaves a Cold Infusion. Living Bomb leaves a Fire Infusion. Plain words: an Infusion is a little power-up Comet eats to get stronger. Both are picked up automatically in 1.0 (line 895). Comet eats the Fire Infusion and becomes the bigger 3.4 m blast. SURPRISE I only found this round: the Fire-Infused Comet deals FIRE damage, not cold (poe2db Comet page). So my old Cold Penetration didn't even help the boss version! Good thing Cold Penetration can no longer be obtained in 1.0 anyway and has been converted into the new Elemental Penetration support (line 1168), which should cover both. Plain words: penetration = my hits ignore some of their resistance. Every crit from Comet OR Frostbolt triggers Elemental Storm through Tempest Caller. Frostbolt has a 12% base crit, so storms happen while mapping too. Rough cast-time maths (speculative, my own sums): 2.4 s base, Spell Echo's 30% less cast speed, Rapid Casting III's 10% increased per different spell cast in the last 8 s (on bosses I've cast Frost Bomb, Living Bomb and Frostbolt, so about +30%), about +30% from gear and tree, and Arcane Surge (I don't know its exact size, I guessed about 10%). That comes to 2.4 / (1.6 × 1.1) / 0.7 ≈ 1.9 s for TWO rocks, so about 1 s per rock. Hitting things with Comet can now Freeze them again, because I took Elemental Focus off. Plain words: Freeze = they stop moving and can't hit me.",
+  "skills": [
+   {
+    "name": "Comet",
+    "role": "single-target",
+    "set": 1,
+    "supports": [
+     "Spell Echo",
+     "Elemental Penetration",
+     "Rapid Casting III"
+    ],
+    "why": "It's the big rock! Spell Echo = it falls twice (Comet is on Spell Echo's list, so that question is answered). Elemental Penetration helps both the cold rock and the fire-infused rock. Rapid Casting III makes Comet faster for every different spell I cast before it, so my boss combo now speeds up the rock. I didn't use Supercritical (20% less crit chance = fewer free storms) or Controlled Destruction ('cannot deal Critical Hits' = NO free storms at all). I learned to read the bad line!"
+   },
+   {
+    "name": "Frostbolt",
+    "role": "clear",
+    "set": 1,
+    "supports": [
+     "Magnified Area II"
+    ],
+    "why": "My map button. A slow ball that pierces and explodes, chills a LOT ((120-195)% more Chill magnitude), can be cast while moving, and has a 12% base crit, so it also sets off free Elemental Storms. In 1.0 it has a 10% chance to fire 8 more projectiles in a circle (line 642), which sounds amazing. Magnified Area II makes the explosion bigger. I hope that support is a real one for it; it's on Comet's recommended list, so I know the gem exists."
+   },
+   {
+    "name": "Frost Bomb",
+    "role": "utility",
+    "set": 1,
+    "supports": [],
+    "why": "Bosses and rares only. Exposure (their resistances go down), Chill, and a Cold Infusion collected automatically. No support so I don't double up on anything."
+   },
+   {
+    "name": "Living Bomb",
+    "role": "utility",
+    "set": 1,
+    "supports": [],
+    "why": "Bosses only. It leaves the Fire Infusion for the big fire-and-ice Comet. In 1.0 the 1-seed limit is per enemy instead of global (line 908), but for one boss that's the same."
+   },
+   {
+    "name": "Elemental Storm",
+    "role": "trigger",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by Tempest Caller and triggered on spell crits. Free, no button."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Wand or Staff: + to Level of all Spell Skills, increased Cast Speed, increased Critical Hit Chance for Spells",
+    "why": "Cast speed is the most important thing now, because it shrinks the whole 2.4 s. Then gem levels, then crit for storms.",
+    "required": true
+   },
+   {
+    "slot": "offhand",
+    "name": "Rare Focus: + to maximum Energy Shield, + to maximum Mana, a resistance",
+    "why": "Shield first this time. A critic told me to put Energy Shield and Mana together for Force of Will.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Robe: high Energy Shield, + to maximum Mana, a resistance",
+    "why": "Biggest Energy Shield slot. Mana feeds Force of Will.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "Rare: Energy Shield, resistances, + to maximum Mana",
+    "why": "Resistances to 75%. Now I know why: every point below the cap means taking more damage from that element.",
+    "required": false
+   },
+   {
+    "slot": "gloves",
+    "name": "Rare: Energy Shield, resistances, Chaos Resistance if I can find it",
+    "why": "I forgot gloves last time! Chaos resistance goes here.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare: Movement Speed, Energy Shield, resistances",
+    "why": "Run out of the pack between rocks.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare: + to Level of all Spell Skills or Cold Spell Skills, increased Cast Speed, Energy Shield",
+    "why": "Bigger rock, faster rock.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare: resistances, Cast Speed, + to maximum Mana",
+    "why": "Resistances first.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare: resistances, Chaos Resistance, Critical Hit Chance for Spells",
+    "why": "More resistances, plus a bit of crit for storms.",
+    "required": false
+   },
+   {
+    "slot": "belt",
+    "name": "Rare belt: Energy Shield or Life, resistances, Mana Flask charges or recovery",
+    "why": "Belts give charm slots, and the mana flask is how I keep Comet and Force of Will both fed.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Mana Flask",
+    "why": "Comet costs up to 173 mana, and Spell Echo's 150% cost multiplier makes that more. 1.0 multiplies Mana Flask recovery passives by about 2.5 (line 813) and adds 23 new Mana Flask passives near the Sorceress start (line 792).",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Life Flask",
+    "why": "For when the shield breaks.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm",
+    "why": "'All Freeze has been removed from you, and you cannot be Frozen.' Getting frozen in the middle of a 2-second cast is how I'd die, so this is my answer to that.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Cast Speed",
+    "why": "It now scales the whole 2.4 s cast (the critics showed me). This is the No. 1 thing to take.",
+    "nodes": []
+   },
+   {
+    "keyword": "maximum Energy Shield",
+    "why": "Defence first. Aiming for 3,000+ by early maps.",
+    "nodes": []
+   },
+   {
+    "keyword": "Energy Shield Recharge",
+    "why": "So the shield comes back after a fight. This is my recovery.",
+    "nodes": []
+   },
+   {
+    "keyword": "Mana Flask Recovery",
+    "why": "Feeds both Comet's cost and Force of Will. Boosted in 1.0.",
+    "nodes": []
+   },
+   {
+    "keyword": "Penetrates Cold Resistance",
+    "why": "I found a notable called Glaciation (Damage Penetrates 18% Cold Resistance, Gain 6% of Elemental Damage as Extra Cold Damage), but its page is pre-1.0 data.",
+    "nodes": [
+     "Glaciation"
+    ]
+   },
+   {
+    "keyword": "Critical Hit Chance for Spells",
+    "why": "More crits means more free storms. This comes AFTER defence this time, as I was told.",
+    "nodes": []
+   },
+   {
+    "keyword": "Stun Threshold",
+    "why": "The Hardcore critic said to take it so I don't get knocked out of the cast. There's a new 1.0 keystone called Indomitable Will near the Sorceress start that adds a percentage of maximum Mana or Energy Shield to Stun or Ailment Threshold (line 801). I think that's for me?",
+    "nodes": [
+     "Indomitable Will"
+    ]
+   }
+  ],
+  "defences": [
+   "Energy Shield: about 3,000 by early maps, 4,500+ later. Still my guess, but now it's a target I'm building to, with ES on every armour slot.",
+   "Elemental resistances capped at 75% (fire, cold, lightning), filled from the helmet, gloves, boots, rings and belt",
+   "Chaos resistance: aim for +20% early and 0% or more by red maps, from gloves and a ring",
+   "Force of Will: 20% of damage taken from Mana before Life. With about 1,200-1,500 Mana (a guess) and Mana Flasks it soaks part of each hit. Comet drains the same pool, so I lean on the flask.",
+   "Heavy Snows + Frostbolt's big Chill: two Chills at once slow enemies by up to 35%, so they get to me later. It's a slowdown, not a wall.",
+   "Freeze from Comet is back, now that Elemental Focus is gone: frozen enemies can't hit me",
+   "Recovery: Energy Shield Recharge nodes, Mana Flask, Life Flask",
+   "Ailment answer: Thawing Charm (cannot be Frozen)"
+  ],
+  "progression": {
+   "levelling": "Frost Bomb from the start (tier 1), then Frostbolt from level 14 as my main button. Frostbolt crits trigger Elemental Storm once Tempest Caller is in. Take Tempest Caller first, then Constant Gale. Pick up Living Bomb when it appears. Comet comes at about level 41 (gem tier 11). Until I have some cast speed, use it on rares and bosses only, not on packs.",
+   "earlyMaps": "All rares. Resistances to 75% first, ES on every slot, Thawing Charm, then cast speed. Add Heavy Snows. Frostbolt clears; Comet goes on big packs from outside them, never inside. Full Frost Bomb, Living Bomb, Comet combo on rares and bosses only.",
+   "endgame": "Force of Will with a bigger Mana pool, + levels on the weapon and amulet, more cast speed, then spell crit for more storms. Still no uniques needed."
+  },
+  "playstyle": "Maps: hold Frostbolt while walking, and the chilled packs slow down and pop with free storms. When a big pack lines up, drop a Comet on it from a distance. That's 2 buttons. Bosses: Frost Bomb, Living Bomb, then the double Comet (about 1.9 s for two rocks if my maths is right). Each spell I cast first makes Comet faster through Rapid Casting III, so the combo pays off. 4 buttons in total, plus the flasks.",
+  "budget": "low",
+  "difficulty": 2,
+  "risks": [
+   "Elemental Penetration is a new 1.0 support (line 1068), and I don't know its numbers yet",
+   "My 1.9 s for two rocks is my own maths with a guessed Arcane Surge value: speculative",
+   "Stormweaver numbers are from the pre-1.0 poe2db page; I found no Stormweaver lines in the 1.0 notes",
+   "Force of Will and Comet still share the same Mana pool, so if I run out of Mana Flask charges in a long boss fight I lose a layer",
+   "I'm not sure Rapid Casting III counts the free Elemental Storm as 'a spell I cast' (I've assumed it doesn't)",
+   "Living Bomb's 1-seed limit is now per enemy, which might act differently with lots of enemies around"
+  ],
+  "evidence": [
+   {
+    "claim": "Comet has a 2.4 s base cast time and no longer has +1 s to Total Cast Time",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 899",
+    "rank": "released"
+   },
+   {
+    "claim": "Living Bomb and Frost Bomb Infusions are collected automatically, wherever they are",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 895",
+    "rank": "released"
+   },
+   {
+    "claim": "Cold Penetration can no longer be obtained and has been converted into the new Elemental Penetration Support",
+    "source": "data/poe2db/pre/Version_1.0.0.txt lines 1068, 1168",
+    "rank": "released"
+   },
+   {
+    "claim": "Frostbolt now has +10% chance to fire 8 additional Projectiles in a circle",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 642",
+    "rank": "released"
+   },
+   {
+    "claim": "Mana Flask Recovery Rate passives are about 2.5x stronger; 23 new Mana Flask passives near Witch/Sorceress",
+    "source": "data/poe2db/pre/Version_1.0.0.txt lines 792, 813",
+    "rank": "released"
+   },
+   {
+    "claim": "New keystone Indomitable Will adds a percentage of maximum Mana or Energy Shield to Stun or Ailment Threshold",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 801",
+    "rank": "released"
+   },
+   {
+    "claim": "Spell Echo supports Comet (Comet is in its Skill Gems list); 30% less Cast Speed, 150% cost multiplier",
+    "source": "poe2db Spell Echo page (pre-1.0)",
+    "rank": "memory"
+   },
+   {
+    "claim": "Fire-Infused Comet deals Fire Damage in a 3.4 m radius (cold version 2.8 m)",
+    "source": "poe2db Comet page (pre-1.0)",
+    "rank": "memory"
+   },
+   {
+    "claim": "Supercritical has 20% less Crit chance (crit damage bonus cut to 75% in 1.0, line 1313); Controlled Destruction 'cannot deal Critical Hits'",
+    "source": "poe2db pages plus Version_1.0.0.txt lines 1172, 1313",
+    "rank": "released"
+   },
+   {
+    "claim": "Heavy Snows: two Chills at once, up to 35% slow; Tempest Caller, Constant Gale, Force of Will wording",
+    "source": "poe2db Stormweaver page (pre-1.0)",
+    "rank": "memory"
+   },
+   {
+    "claim": "Thawing Charm: cannot be Frozen",
+    "source": "poe2db Thawing Charm page (pre-1.0)",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "L1: each support is on one skill only (Spell Echo, Elemental Penetration and Rapid Casting III on Comet; Magnified Area II on Frostbolt). The bombs have none rather than repeats.",
+   "L2: I read whole lines. Supercritical carries 20% less crit chance and Controlled Destruction says 'cannot deal Critical Hits', so I kept both off. The Living Bomb per-enemy limit is listed as a risk.",
+   "L3: the cast-time figure is worked out step by step, and Rapid Casting III is counted as additive ('10% increased per spell', so +30%, not compounding). Marked speculative.",
+   "L4: dropped Elemental Focus so Comet can Freeze again. Avoided supports that cut crit, because crits are what trigger Elemental Storm. Swapped Cold Penetration (it would have missed the Fire-Infused Comet) for Elemental Penetration.",
+   "L5: ES 3,000+, capped resistances, a chaos resistance target, Force of Will, Heavy Snows chill and Freeze. Recovery from ES Recharge and flasks. Ailment answer: Thawing Charm. Defence now comes before crit, as I was told.",
+   "L6: Comet doesn't need a state, but the Fire Infusion comes from Living Bomb and Exposure from Frost Bomb. Both are named, with boss-only timing, and Comet is called single-target, not clear.",
+   "L7: all rares from level 1 to endgame; no uniques anywhere.",
+   "L8: the engine opens with the map button and the boss buttons, gives an honest total of 4, and glosses Exposure, Infusion, penetration and Freeze in plain words."
+  ],
+  "inCharacter": "OK, I learned SO much. My second support was making the boss rock worse, because the fire rock isn't even cold! And cast speed works on the whole 2.4 seconds now, so more speed means more rocks. I still don't really get Arcane Surge, but I have a charm so I can't be frozen, my resistances are at 75%, and I hold Frostbolt like a normal person in maps. Is it good now?? Please say the giant rock is good now."
+ },
+ "run": {
+  "secs": 134,
+  "lookups": 13,
+  "cost": 0.7950568,
+  "agent": "claude"
+ }
+}

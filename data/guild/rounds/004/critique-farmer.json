@@ -1,0 +1,200 @@
+{
+ "round": 4,
+ "persona": "farmer",
+ "personaName": "The Juiced Farmer",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "004-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "The best new idea this round. Rathpith's 7% Life cost, Vitality Siphon's leech and Blood Reservoir really are the same loop. Rathpith's numbers check out against lines 469 and 472, including the 7% that now counts as one modifier.",
+    "On packs it's a real farming tool. Exsanguinate can be cast while moving (poe2db: −70% movement while casting, not a channel), so you sweep the cone while walking and arrive at the next pack with the bank already full.",
+    "It's honest about the Life deficit on a single target: about −130 per second, with the flask and regeneration named as cover. The rate-based Reservoir model (fill time plus burn time) is the right shape."
+   ],
+   "criticisms": [
+    "The supports contradict the maths. Controlled Destruction says no Critical Hits, yet the DPS line multiplies crit by ×1.16, and Rathpith's 1% Spell Critical Hit Chance per 100 Life is sold as a perk. Pick one. Keeping Controlled Destruction removes the ×1.16 and adds ×1.25 more Hit damage.",
+    "Brutality I is not 'no Elemental damage' and is not about ×1.2. Line 1157 says gain 25% of damage as extra Physical and deal 50% less Elemental. On a pure Physical spell that is ×1.25, so the number is off and the gloss is wrong.",
+    "The ascendancy order disagrees with progression. Early maps fills the bank 'from boss hits (Grasping Wounds turns them into Life you leech back)', but Grasping Wounds only arrives in the endgame step. The early-maps bank therefore runs on Vulnerability's cost alone on a boss, which is close to nothing. On a boss the early-maps DPS is really just Exsanguinate.",
+    "The Reservoir at a 3 m radius means standing in melee range of the boss for 8 s, in a build with roughly 5k Life and no Armour, Evasion or block. That is the shakiest part for juiced maps, where everything hits hard.",
+    "It runs on Rathpith from level 75 onwards, and the 15,257 cap and 300% are datamined. The pitch's 'nobody is building it' is fine, but the build's headline DPS stands on the one unverified number."
+   ],
+   "suggestions": [
+    "Drop Controlled Destruction for a Physical or crit-agnostic support, or keep it and delete every crit line. Rerun the per-hit figure once with consistent multipliers.",
+    "Move Grasping Wounds to third, before or together with Sanguine Tides, so the early-maps bank has a boss-side feed. Or state plainly that the early-maps Reservoir is pack-only.",
+    "Add a real mitigation layer: an Energy Shield body with Crimson Power, or Armour and Evasion on the body. Life alone does not let you stand in a 3 m cloud on T15+ juice.",
+    "For mapping, put a movement skill on the bar and treat the Reservoir as walk-through clear. That is the farming pitch, so lead with it."
+   ],
+   "factcheck": [
+    {
+     "claim": "Rathpith Globe: Non-Channelling Spells cost an additional 7% of maximum Life; 7% increased Spell Damage and 1% increased Spell Critical Hit Chance per 100 maximum Life",
+     "verdict": "ok",
+     "note": "Lines 469 and 472 of Version_1.0.0.txt: 7% Spell Damage per 100 Life (was 6%), 1% crit (was 3%), and the 7% Life cost now counts as one modifier."
+    },
+    {
+     "claim": "Blood Reservoir stores 300% of Life Leeched up to 15,257, 3 m radius, 4 s, up to 100% more duration",
+     "verdict": "ok",
+     "note": "The cached poe2db page shows exactly this: Persistent, AoE, Physical, Duration, gem level 20. It is pre-launch datamined, and correctly ranked 'leaked'. Line 727 confirms the shape."
+    },
+    {
+     "claim": "Exsanguinate is held and recast, 0 Mana, not channelling, so Rathpith's cost applies",
+     "verdict": "ok",
+     "note": "The poe2db page lists Spell, Physical, Duration, Chaining, Repeatable, with a 1.00 s cast, 0 Mana and 'can perform skill while moving'. There is no Channelling tag, so the Non-Channelling cost applies. The page says Bleeding, while line 726 says Corrupted Blood."
+    }
+   ],
+   "comment": "Love the ledger, and on packs it's a free walking blood cloud, which is maps-per-hour gold. But fix the crit-versus-Controlled Destruction contradiction and give me something better than 5k raw Life before I park in a 3 m puddle on juiced bosses."
+  },
+  {
+   "build": "004-bosser",
+   "scores": {
+    "fun": 2,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "The cleanest number in the round. Every multiplier is listed, the Pact figures match the cached level-13 page (4% per 100 current Mana, 6.8% of maximum Mana, doubled on High Mana), and the floor DPS is built from Mana regeneration with no kills needed. That is lesson L13 done right.",
+    "All rares, one held button, and a named fallback for the High Mana uncertainty (−32%) and the Spirit squeeze (drop the Magus).",
+    "Rejecting Spell Echo after reading its 'Supports' line, and refusing Mind Over Matter and Eldritch Battery because they drain the engine, show good discipline."
+   ],
+   "criticisms": [
+    "The two hits per cast are counted straight into the headline. If the explosion does not hit the target the projectile struck, or the shot only explodes at the end of its path, the per-cast base loses 43%. That is the biggest unknown and it sits inside the 9,950.",
+    "It's a farming non-starter as written. Fireball is single-target-shaped, with a 1.7 m explosion that Concentrated Area halves, and 70% slower movement while casting. That is a boss cannon pretending to map. No clear plan is given: no chain, fork or pierce, and nothing for packs.",
+    "The DPS rests on 'High Mana', which is undefined. If it means near-full, then spending 13.6% of maximum Mana per cast knocks you out of it on the first cast, and the 'sustained' 7,570 is really the undoubled ×2.01 figure.",
+    "Energy Shield at about 3,000 with only 'Energy Shield recharge' as recovery is thin for juiced content. The Hounds are a cushion, as the build admits."
+   ],
+   "suggestions": [
+    "Run a second setup for maps: a projectile multiplier or chaining spell, or drop Concentrated Area for a clear-side area support on map runs. Then give clear-speed numbers.",
+    "Write the floor assuming only one Fireball hit, and treat the explosion as a bonus until tested.",
+    "Add a sustain layer that does not cost Mana, such as Life regeneration or the Energy Shield recharge-delay keywords, and give the Energy Shield recharge rate as a number."
+   ],
+   "factcheck": [
+    {
+     "claim": "Pyromantic Pact: 4% of Damage as extra Fire per 100 current Mana, +6.8% of maximum Mana cost, doubled on High Mana, level 13, needs level 52",
+     "verdict": "ok",
+     "note": "The cached poe2db page matches word for word. Line 730 confirms the shape plus 5% of Damage as Extra Fire. 'High Mana' is not defined anywhere I can see."
+    },
+    {
+     "claim": "Fireball deals 266–399 Fire at gem level 20 in 1.0",
+     "verdict": "ok",
+     "note": "Line 902: 266–399 (previously 224–336)."
+    },
+    {
+     "claim": "Fireball's projectile and explosion both hit a single boss (2 hits per cast)",
+     "verdict": "unverified",
+     "note": "Not shown on any cached page I checked. It is correctly flagged as a day-one test, but it is folded into every headline figure."
+    }
+   ],
+   "comment": "Solid boss arithmetic and a real no-kills floor. But this is a sniper rifle in a build that has to clear a map, and I'm not watching a blue orb while the juice despawns."
+  },
+  {
+   "build": "004-guide-writer",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "Vendor rares only, and the whole loop (catch, hop, stab) exists from Act 1 with Explosive Spear. Only the spear and buckler are required, which is consistent.",
+    "Recounting maximum Frenzy Charges after line 806 (3+1=4) and putting Heightened Charges on the gem that actually consumes charges are both right.",
+    "Disengage's jump and the 10 m thrust line are good movement and good corridor clear for maps."
+   ],
+   "criticisms": [
+    "The Parried ×1.5 is double-counted. Disengage 'Consumes the Parried Debuff on Hitting enemies' (poe2db page), and the build's own text says so. By the time Wind Serpent's Fury lands, Parried is gone, so the 15,600 and 102,000 figures drop by a third: about 10,400 early and 68,000 per press at endgame, or roughly 4k and 27–30k DPS.",
+    "Perpetual Charge was left 'unread', but it is a clean fit. Its line says 'Supports skills that consume Power, Frenzy or Endurance Charges… 25% chance to not remove Charges but still count as consuming them', and poe2db lists Wind Serpent's Fury among its gems. It deserves a place in the maths, or at least a 'keeps charges' note. Its 130% cost multiplier also matters for a 69-Mana thrust.",
+    "The DPS needs the boss to hit you. The floor of about 11k on a boss that doesn't melee is honest, but that's the boss you farm in juiced maps.",
+    "For mapping it's 4 buttons per pack, with a 40%-speed thrust that knocks enemies out of the line. Clear is a single 10 m line, which is fine in corridors and weak in open maps."
+   ],
+   "suggestions": [
+    "Remove Parried from the WSF multiplier, or reorder the loop so WSF lands before Disengage consumes Parried. Disengage 'can be used while using other skills', so test thrust-then-Disengage and see whether the charges still come in time.",
+    "Count Perpetual Charge: 25% of charges kept on average stretches Sniper's Mark refills on the no-Parry floor.",
+    "Give a map clear plan with a second area skill, or rely on Disengage's shockwave, so a pack does not need the full Parry dance."
+   ],
+   "factcheck": [
+    {
+     "claim": "Parry's Parried ×1.5 still applies to Wind Serpent's Fury after Disengage",
+     "verdict": "wrong",
+     "note": "The poe2db Disengage page says it 'Consumes the Parried Debuff on Hitting enemies to release a shockwave and grant you a Frenzy Charge'. The debuff is gone before the thrust."
+    },
+    {
+     "claim": "Wind Serpent's Fury serpent deals 258–398% at gem levels 13–20 (was 129–199%)",
+     "verdict": "ok",
+     "note": "Line 987 matches."
+    },
+    {
+     "claim": "Perpetual Charge's effect is unknown",
+     "verdict": "wrong",
+     "note": "The cached page reads '25% chance to not remove Charges but still count as consuming them', with a 130% cost multiplier, and lists Wind Serpent's Fury as a supported gem."
+    }
+   ],
+   "comment": "Cheapest league starter on the board and it actually moves, but your big multiplier gets eaten by your own Disengage. Fix that number and I'd still start it, though I'd want a second clear button for open maps."
+  },
+  {
+   "build": "004-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 5,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "Seven defence layers with real numbers, including 560 Stun and Ailment Threshold from four Stone Runes. Avoiding Dance with Death because of line 805 is smart.",
+    "The 1.0 reworks are used correctly: Retaliate II is a flat 40% (line 1291), Retaliate I is a flat 35% (cached page), Targes grant Parry (line 1390), and Armour Breaker's 0.15 s added time is carried into every stage's seconds-per-use.",
+    "Retaliate I and II sit on different skills, and the floor figure on a ranged boss is shown at every stage. That is honest."
+   ],
+   "criticisms": [
+    "The power is far too low for farming. About 1.9k boss DPS in early maps and 7k at Stage 4 means juiced bosses take forever.",
+    "Pack clear depends on Armour Explosion firing per enemy, but each enemy has to be Fully Broken by Armour Breaker first. On white mobs with a little armour that may take more than one swing each, and on juiced packs with stacked HP you get a slow, swing-by-swing clear.",
+    "It has no movement skill, a melee strike, and a parry rhythm. It's a fortress, not a mapper.",
+    "Smith's Masterwork is from memory and sits first in the order, with no stated fallback beyond 'pick from the screen'."
+   ],
+   "suggestions": [
+    "Name a mapping setup: a mace slam with area and Armour Break, such as a slam that breaks armour across a pack, or an area support on Armour Breaker for maps.",
+    "Add a movement skill and Movement Speed on the tree, because Parry plus a strike is slow between packs.",
+    "Put a crit or Physical-scaling stage into the numbers once a tree is imported. Stage 5 is where the build needs to reach at least 15k for juiced content."
+   ],
+   "factcheck": [
+    {
+     "claim": "Retaliate II: 40% more Attack Damage while you have Stun Buildup, now flat",
+     "verdict": "ok",
+     "note": "Line 1291 matches. Retaliate I is 35% more on the same terms (version note on the cached Retaliate I page)."
+    },
+    {
+     "claim": "Targes grant Parry in 1.0",
+     "verdict": "ok",
+     "note": "Line 1390: 'Targes now grant Parry instead of Raise Shield.' The build is right to flag the old 'Requires: Bucklers' text as a day-one check."
+    },
+    {
+     "claim": "Armour Breaker: 100% of base attack speed plus 0.15 s added attack time",
+     "verdict": "ok",
+     "note": "Line 916 matches (was 80%), and the 30% more while Dual Wielding no longer matters with a Targe."
+    }
+   ],
+   "comment": "You'll never die, and you'll never finish the map either. 1.9k boss DPS on juice is a loss on maps per hour, so give it a slam for clear and a dash, and the fortress becomes a farmer."
+  }
+ ],
+ "run": {
+  "secs": 86,
+  "lookups": 4,
+  "cost": 0.7394966000000001,
+  "agent": "claude"
+ }
+}

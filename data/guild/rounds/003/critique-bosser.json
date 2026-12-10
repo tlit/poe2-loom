@@ -1,0 +1,310 @@
+{
+ "round": 3,
+ "persona": "bosser",
+ "personaName": "The Pinnacle Bosser",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "003-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "It reads line 1118 correctly. Supports placed in Hollow Form's sockets are passed to the socketed Whirling Assault, so Heavy Swing and Brutality I do work on the copies. Several other builds got this wrong.",
+    "Brutality I is quoted with its 1.0 wording (line 1157), and the 50% less Elemental is checked against a pure Physical payoff, so L4 is applied properly.",
+    "Powertread's Power Leylines (line 293) is the only real answer in this round to charge starvation on bosses with no adds, and it is correctly marked as an upgrade because existing items are not affected.",
+    "The boss DPS line is a full chain from weapon damage to copies per second to time spent channelling (0.8). That is the shape I asked for.",
+    "Rejecting Redflare Conduit because its 'lose all power charges at maximum' mod can no longer be removed (line 461) shows real reading of the notes."
+   ],
+   "criticisms": [
+    "The DPS chain hides its most important input. It assumes '2.5 copies per second' with '4 strikes per copy', but Whirling Assault now has 1.5 s of added attack time (line 1001). If a copy performs the skill once and then vanishes, 2.5 copies per second means 2.5 full 1.5 s+ spins starting every second. That only works if copies overlap without limit. Show how many copies are alive at once, or this 18k is a guess.",
+    "'×3.0 tree increases' and '×1.6 crit' have no source. With Blindside gone and no crit support in the set, 1.6 is generous: on a 13% base staff you need about 40% crit chance at +150% bonus to get there.",
+    "Heightened Charges sits in a socket that line 1118 says passes supports to the socketed skill. Whirling Assault does not consume Power Charges, Hollow Form does. If the gem only applies to Whirling Assault, its 25% doubling never fires. This is the build's whole 'bank' premise, and it has no day-one test.",
+    "Stage 3 test 2, Elemental Penetration versus Brutality I, is a wasted test on a pure Physical build, which the write-up itself admits.",
+    "Ghost Dance is 'rank: memory' with no 1.0 check. Its sockets are empty and it is your Evasion-to-ES layer, so if it is gone a stated defence disappears."
+   ],
+   "suggestions": [
+    "Add day-one test 0: fill charges, channel Hollow Form, and compare copy counts with and without Heightened Charges socketed. If nothing changes, put Concentrated Area in that socket for a guaranteed more-multiplier against single targets.",
+    "Rewrite the DPS line as: copies alive at once × hits per copy spin ÷ seconds per spin (1.5 s + base attack time ÷ speed) × channel uptime. Then show 0, 3 and 5 charges.",
+    "Take 'Critical Damage Bonus if you've consumed a Power Charge Recently' (Well of Power) as an explicit crit multiplier to back up the ×1.6."
+   ],
+   "factcheck": [
+    {
+     "claim": "Line 1118: supports still apply to skills socketed into Hollow Form",
+     "verdict": "ok",
+     "note": "Line 1118: attacks that do not hit (Hollow Form) lose many supports, but 'These gems will still support skills socketed into Hollow Form'."
+    },
+    {
+     "claim": "Powertread grants Power Leylines that give Power Charges; existing items not affected",
+     "verdict": "ok",
+     "note": "Lines 291–295 confirm both, plus a 20% Power Charge Remnants chance that the build does not mention."
+    },
+    {
+     "claim": "Brutality I: 25% of Damage as Extra Physical, 50% less Elemental",
+     "verdict": "ok",
+     "note": "Line 1157, word for word."
+    }
+   ],
+   "comment": "The best-sourced chassis this round, but '2.5 copies per second × 4 strikes' is where the whole number lives, and it is a guess. Prove Heightened Charges fires through the socketed skill before you call it a bank."
+  },
+  {
+   "build": "003-diablo",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 2,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "The Body Rune leech is checked (line 1371: 5/6/7/8% in martial weapons). It is the only recovery source this round that keeps working while you channel and stand still.",
+    "It carries over the quarterstaff base changes (Gothic and Runemastered at 13% crit) and is the only build to account for the 1.5 s added attack time inside the whirl duration (2.1 s).",
+    "Swapping in Supercritical is a real crit multiplier, and its value (75%, line 1313) is correct."
+   ],
+   "criticisms": [
+    "The 40k figure models three permanent illusions each spinning every 2.1 s. The Hollow Form text quoted by other builds says images 'perform a Socketed Melee Attack once then vanish', so you have a rate of images, not three standing illusions. The model is the wrong shape, and its ×1.3 'from consuming charges' is pulled from thin air.",
+    "Leech is credited to the illusions' hits with no test. Another build cites a report that image hits do not leech. If they do not, your boss recovery is zero while channelling.",
+    "Supercritical also carries 20% less Critical Hit chance (cached page line 15). Your ×1.6 crit average ignores it.",
+    "Lochtonial Caress is required: false but sits at the centre of the engine description, and the gloves get no stage-by-stage loss figure.",
+    "Chaos resistance at 30–50% on a stand-still channeller is low for pinnacle bosses."
+   ],
+   "suggestions": [
+    "Remodel the damage as images per second × hits per image × average hit, and add a test that counts images per 4 s channel at 0 and 3 charges.",
+    "Add day-one test 3: hold Hollow Form on a dummy with a Body Rune at low Life and watch whether Life rises. Fallback: Life Flask timing plus Stone Runes for threshold.",
+    "Put the 20% less crit chance into the crit average, or swap to Concentrated Area for a multiplier with no condition."
+   ],
+   "factcheck": [
+    {
+     "claim": "Supercritical gives 75% increased Critical Damage Bonus",
+     "verdict": "ok",
+     "note": "Line 1313. The cached page also shows 'Supported Skills have 20% less Critical Hit chance', which the build leaves out."
+    },
+    {
+     "claim": "Body Rune leeches 5–8% of Physical Damage as Life in martial weapons",
+     "verdict": "ok",
+     "note": "Line 1371 confirms 5/6/7/8% (was 3/4/5/6%)."
+    }
+   ],
+   "comment": "Good catches on the rune and the base types, but three permanent illusions is the wrong model for a skill whose images attack once and vanish. 40k is built on that."
+  },
+  {
+   "build": "003-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "Stun Threshold as an explicit layer with a 3k target is the right instinct for a channel that a slam can break.",
+    "Honest about Herald of Ice: it flags its own anti-synergy with Brutality I and lists it as the first thing to drop.",
+    "The day-one test, with a fallback threshold (below 6k, drop Hollow Form) and the expected loss, is cleanly stated."
+   ],
+   "criticisms": [
+    "The boss DPS maths is hidden in lessonsApplied instead of the build. It also contradicts itself: 31k per channel on a 2.5 s cycle, then 70% channel uptime, gives about 9k. That is the weakest number this round, and you never say so in the build text.",
+    "'750 base' damage per hit has no derivation, and ×1.15 for Rage III is unsourced.",
+    "Herald of Ice costs Spirit for nothing on a Brutality build. Cut it, don't hedge it.",
+    "Way of the Mountain's '15% more' is stated as fact, but you also admit you could not read the tree. Mark it speculative.",
+    "Blink is named as a skill with no check that it exists for Monk in 1.0, and you already have a dodge roll."
+   ],
+   "suggestions": [
+    "Move the DPS line into progression and give one figure per stage (rares, Caress, endgame).",
+    "Replace Herald of Ice with a defensive Spirit skill or leave the Spirit spare. Turn Way of the Mountain into a dummy test.",
+    "Since the farm loop is Palm-first, take 'Culling Strike' threshold nodes as a keyword."
+   ],
+   "factcheck": [
+    {
+     "claim": "Fist of Stone mods cut: +2% crit, 22% AoE, 33% ES recharge, per-level now per 2 levels",
+     "verdict": "ok",
+     "note": "Lines 770–774, all confirmed."
+    },
+    {
+     "claim": "Way of the Mountain gives 15% more damage to the next Hollow Form",
+     "verdict": "unverified",
+     "note": "No line in the 1.0 notes and no cached page. The build itself says it could not read the tree."
+    }
+   ],
+   "comment": "Fine map loop, but 9k boss DPS tucked into a lessons list is not a boss answer. Put the number where the reader sees it and own how low it is."
+  },
+  {
+   "build": "003-fresh",
+   "scores": {
+    "fun": 5,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 2,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "The button plan and on-screen tells are clear: purple orbs, the buff counter, 'when the number stops going up'.",
+    "Flags a real L4 risk: if Stonefist converts damage to fire, Brutality I's 50% less Elemental would bite.",
+    "Day-one test 4 ('does Allies in your Presence give ME a charge') is exactly the right question."
+   ],
+   "criticisms": [
+    "Supports are shown on Whirling Assault with Hollow Form empty. In game they are Hollow Form's sockets, routed to Whirling Assault by line 1118. The result is the same, but newcomers will look for sockets on a gem that has none.",
+    "The DPS line models '2 ghosts' each doing a full 6-hit spin per 1.7 s. It cannot be 1.7 s: line 1001 adds 1.5 s to base attack time, so the real figure is at least 2.1 s with Heavy Swing's less speed. The 14k is overstated before you start.",
+    "A chaos resistance target of 0% in early maps fails L5's spirit for a stand-still channeller.",
+    "'Hold Killing Palm' and 'press Hollow Form once' contradict 'hold Hollow Form' elsewhere. Hollow Form is a channel.",
+    "Rage III and Ancestral Call II are carried over unchecked, and the Ancestral Call 50% less line is guessed at."
+   ],
+   "suggestions": [
+    "Fix the spin time: 1.5 s + (1 ÷ (base APS × speed modifiers)), then redo the 14k.",
+    "Raise chaos resistance to +30% by early maps, from rings and runes.",
+    "Show Hollow Form with five sockets (Whirling Assault plus four supports) so the layout matches the game."
+   ],
+   "factcheck": [
+    {
+     "claim": "Whirling Assault 'about 1.5 s plus whatever speed I have, call it 1.7 s'",
+     "verdict": "wrong",
+     "note": "Line 1001: 1.5 s ADDED attack time on top of the base swing. With Heavy Swing's 10% less speed and a 1.3–1.4 APS staff, one use takes at least 2.1 s."
+    }
+   ],
+   "comment": "Lovely on-screen language, but the maths understates the swing time, so the 14k is soft. Count the seconds properly and it is about 11k."
+  },
+  {
+   "build": "003-guide-writer",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 4,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "The best damage model this round. It counts images per second, adds +1 image per charge, uses strikes per image and an average hit, and gives cycle time with the fill phase and Killing Palm's damage during the fill. That is the correct shape for Hollow Form.",
+    "Day-one test 2 targets exactly the Heightened Charges routing problem from line 1118. Nobody else spotted it.",
+    "Stone Runes for Stun and Ailment Threshold (line 1377, 140 each) are a concrete, numbered answer to channel interruption.",
+    "Notes that attack speed only shortens the base part of Whirling Assault, not the 1.5 s."
+   ],
+   "criticisms": [
+    "The jump from Stage 1 to Stage 2 is unexplained. 1,800 rises to 6,000 per strike, a 3.3× hit gain from a staff upgrade and a glove reroll. Show the multipliers.",
+    "'Hit with Killing Palm for 2–3 s to fill charges through the gloves': the boss is not Cullable, so on a boss with no adds Killing Palm grants charges only through the 5–10% glove roll. Three charges in 3 s is not plausible at about 1.5 APS.",
+    "Budget 'low' does not fit runeforging Lochtonial Caress until it rolls 8–10%, with a post-launch Powertread on top.",
+    "Ghost Dance and Wind Dancer's '15–25% more effective evasion' is from memory and props up defence layer 4.",
+    "Gloves are marked required: true, but the levelling text says Hollow Form works without them. That is an L10 mismatch."
+   ],
+   "suggestions": [
+    "Write out the Stage 1 → 2 hit multiplier by multiplier: staff tier, crit, tree.",
+    "For bosses with no adds, model charge refill as gloves only: hits per second × 8% × seconds. Reprice the cycle, then name Powertread as the fix.",
+    "Set the gloves to required: false to match the stated fallback, and call the budget mid."
+   ],
+   "factcheck": [
+    {
+     "claim": "Stone Runes: +140 Stun and Ailment Threshold in armour at top tier",
+     "verdict": "ok",
+     "note": "Line 1377: +50/80/110/140 Stun and Ailment Threshold (was Stun only)."
+    },
+    {
+     "claim": "Heightened Charges may not apply through Hollow Form (Test 2)",
+     "verdict": "unverified",
+     "note": "Line 1118 says supports apply to the socketed skill 'if possible'. Hollow Form, not Whirling Assault, consumes the charges, so the risk is real and the test is right."
+    }
+   ],
+   "comment": "The only model here that counts images the way the skill works. Show me where the 3.3× between stages comes from, and price boss refill on the gloves alone."
+  },
+  {
+   "build": "003-returner",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "The ascendancy and keyword notables are pulled from real tree data in Loom (the 0.5 PoB2 tree) and the source is labelled. That is the most concrete tree advice this round.",
+    "Supercritical is quoted with both halves (75% bonus, 20% less chance), checked against L4, and Well of Power's mana per consumed charge is spotted as the channel's sustain.",
+    "Honest maths: separates base copy damage from the charge burst, then averages over a re-bank cycle, and admits the result is low and sensitive to copy rate."
+   ],
+   "criticisms": [
+    "A chaos resistance target of 0% in early maps and 20% at endgame is far below what a stand-still channeller needs at pinnacle level. It is the weakest chaos target this round.",
+    "No layer works against a physical slam that lands. Wind Dancer depends on not being hit, and Evasion is guessed at 'about half'.",
+    "The Well of Power and max-charge notable names come from the 0.5 tree. The notes cut max charges (line 806), so 'about 5–6 charges' is optimistic before 1.0 is checked.",
+    "10,800 DPS 'while channelling' assumes 2 copies per second, each landing 3 hits, with no seconds per spin. It is the same omission I was called out for last round."
+   ],
+   "suggestions": [
+    "Raise the chaos target to +30% early and +60% at endgame, using tattooed runes.",
+    "Add Deflection or Stone Runes as a numbered physical layer that works while you are being hit.",
+    "Rebase the copy maths on spin time (1.5 s + base) and copy lifetime."
+   ],
+   "factcheck": [
+    {
+     "claim": "Supercritical: 75% increased Critical Damage Bonus, 20% less Critical Hit chance",
+     "verdict": "ok",
+     "note": "Line 1313 for the 75%. The cached Supercritical page line 15 shows 'Supported Skills have 20% less Critical Hit chance'."
+    },
+    {
+     "claim": "Max-charge notables become +1; other sources removed",
+     "verdict": "ok",
+     "note": "Line 806 confirms it. 5–6 total charges is therefore doubtful."
+    }
+   ],
+   "comment": "Best tree grounding of the lot and the maths is honest, but 0% chaos and an Evasion guess will not stand in front of a pinnacle boss."
+  },
+  {
+   "build": "003-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 4,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "The cleanest seconds-per-use derivation this round: 1.35 APS, +30% speed and Heavy Swing's 10% less give 0.63 s, plus the fixed 1.5 s, for 2.13 s. It also gives the pre-patch comparison.",
+    "Brutality II is correctly in its 1.0 form (line 1158, 30% extra Physical), and its 'Supports' fit with Whirling Assault is checked against a cached page.",
+    "Owns the charge starvation on bosses with no adds, with a fallback and an expected loss.",
+    "Four numbered layers, all on the character, with charms for Freeze and Bleed."
+   ],
+   "criticisms": [
+    "The model is 2 illusions on a 2.13 s loop, but Hollow Form images attack once and spawn at a rate. Your Stage 3 '+ full charges through Heightened Charges' never adds any images, so charges contribute nothing to the number.",
+    "4.5k, 9.4k and 15k are honest but low. At 15k endgame, a pinnacle with 60M+ health is a minutes-long fight, and you are standing still to channel it.",
+    "Supports drawn on Whirling Assault with Hollow Form 'empty on purpose' reverses how the sockets work in game (line 1118: Hollow Form's sockets support the socketed skill).",
+    "Runic Ward at '1–2k' has no source. The returner found 23 base on the runemastered mitts."
+   ],
+   "suggestions": [
+    "Add images per charge consumed to the Stage 2 and 3 lines so the charge economy shows up in DPS.",
+    "Replace Magnified Area II with Concentrated Area for bosses. Single target does not need a wider spin.",
+    "Lower the Runic Ward estimate, or source it."
+   ],
+   "factcheck": [
+    {
+     "claim": "Brutality II: 30% of Damage as Extra Physical, 50% less Elemental",
+     "verdict": "ok",
+     "note": "Line 1158, exact."
+    },
+    {
+     "claim": "Stage 1 seconds per use 2.13 s from 1.5 s fixed plus 0.63 s",
+     "verdict": "ok",
+     "note": "Consistent with line 1001 ('1.5 seconds added attack time'). The arithmetic checks out: 1 ÷ (1.35 × 1.3 × 0.9) = 0.63."
+    }
+   ],
+   "comment": "Finally, seconds per release on the page, and the numbers add up. But the charges you bank never show up in the damage, and at 15k a pinnacle boss is a long fight."
+  }
+ ],
+ "run": {
+  "secs": 87,
+  "lookups": 3,
+  "cost": 0.8813079000000001,
+  "agent": "claude"
+ }
+}

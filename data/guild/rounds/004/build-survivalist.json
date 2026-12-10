@@ -1,0 +1,267 @@
+{
+ "id": "004-survivalist",
+ "round": 4,
+ "persona": "survivalist",
+ "personaName": "The Hardcore Survivalist",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "The Counterweight: Parry-and-Retaliate Smith of Kitava",
+  "pitch": "A Warrior with a one-hand mace and a Targe who lets the enemy swing first. The Targe's Parry blocks the hit and marks the enemy Parried (50% more Attack Damage taken), and the small stun build-up from being hit turns on Retaliate II's flat 40% more. Armour Breaker then fully breaks the target, and Armour Explosion sets off a fire blast on each enemy it fully breaks. It is exciting because two 1.0 reworks turn the most dangerous idea in the game, fighting with a stun bar that is not empty, into a safe one: Retaliate no longer asks you to sit near a full stun bar, and Targes now come with Parry.",
+  "class": "Warrior",
+  "ascendancy": "Smith of Kitava. Order: (1) Smith's Masterwork. From memory, unconfirmed for 1.0: your body armour gains extra modifiers from the Smith. Here it is meant to add maximum resistance or more armour, and the layer is not counted until the 1.0 ascendancy screen shows it. (2) Living Weapon (confirmed in the 1.0 notes, line 602). It grants Manifest Weapon, a floating copy of your weapon that fights beside you, and its damage is 50% more in 1.0. Here it is a second target for enemy aggro and a small extra source of hits; it is not counted in the DPS figures. (3) and (4): defensive picks made on day one from the 1.0 ascendancy screen. Heat of the Forge is skipped on purpose: it triggers a socketed fire spell, and this build has no fire spell to put in it.",
+  "engine": "Armour Breaker does the damage. It is a mace Strike for 181% attack damage at gem level 20 that Breaks Armour on every hit. In 1.0 its attack speed is 100% of base plus 0.15 s added time (line 916), so seconds per use = 1 / (1.4 × (1 + increased attack speed)) + 0.15. Armour Explosion on Armour Breaker sets off a fire explosion each time an enemy's armour becomes Fully Broken: 75–365% attack damage in a 1.6 m radius (line 1136). In packs that means one explosion per enemy, which clears the pack. Fully Broken Armour makes the enemy take 25% increased Physical damage (line 552) for 15 s (line 551). Two banked states multiply this. (a) Parried: Parry is granted by the Targe (line 1390) and scales with the Targe's Armour and Evasion (line 1032). It blocks the next hit within 1 m, or a projectile within 1.5 m, and makes the enemy take 50% more Attack Damage for 2 s. (b) Your own stun build-up: since 1.0, Retaliate II gives a flat 40% more Attack Damage while you have any Stun Buildup (line 1291). Before 1.0 the bonus grew as the bar filled. Any hit you take, and Parry itself, adds build-up; Parry holds off decay for 2 s after the action (Parry page). So the build wants a sliver of stun bar and a very high threshold. Stone Runes in every armour piece give that (line 1377). Shattering Parry adds an armour break each time Parried is applied, so the break starts before your first swing.",
+  "skills": [
+   {
+    "name": "Armour Breaker",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Retaliate II",
+     "Armour Explosion",
+     "Armour Demolisher I"
+    ],
+    "why": "Your damage button. It is a Strike, a Melee Attack you use yourself, so Retaliate II's 'Supports Melee Attack Skills you use yourself' matches it. Armour Explosion supports attacks that Fully Break armour, which is all this skill does. Armour Demolisher I is on poe2db's recommended list for this gem, but its 1.0 numbers are unchecked, so it adds nothing to the maths until tested."
+   },
+   {
+    "name": "Parry",
+    "role": "utility",
+    "set": 1,
+    "supports": [
+     "Shattering Parry",
+     "Retaliate I"
+    ],
+    "why": "Granted by the Targe, so it needs no gem slot of its own. You hold it as a hit is about to land. It blocks the hit and applies Parried (50% more Attack Damage taken for 2 s) to what it sweeps. Shattering Parry 'Supports Skills which apply Parried' and breaks armour when Parried is applied. Parry is a Melee Attack you use yourself, so Retaliate I (35% more while you have stun build-up) works on its counter-sweep. That sweep's damage depends on the 1.0 Targe numbers and is left out of the DPS."
+   },
+   {
+    "name": "Manifest Weapon",
+    "role": "minion",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by Living Weapon. It costs Spirit and you do not press it. Its sockets stay empty on day one, and are filled only once the 1.0 page shows which minion supports it accepts. It pulls enemy attention off you, and that counts as a defence here."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Morning Star (one-hand mace): % increased Physical Damage, Adds Physical Damage, increased Attack Speed",
+    "why": "Armour Breaker needs a mace. Morning Star's new implicit has a 15–20% chance to Sunder Fully Broken Armour on Hit (line 1458), and since 1.0, Sundered refreshes the Fully Broken duration (line 852). Any rare one-hand mace works.",
+    "required": true
+   },
+   {
+    "slot": "offhand",
+    "name": "Rare Targe (Stratified Targe from level 45, line 1452): high Armour and Evasion, +% Block chance, +Life, resistances",
+    "why": "Targes grant Parry in 1.0, and Parry's added damage comes from the shield's Armour and Evasion. This slot is the off-meta key, so it is required in that sense. Any Targe will do; no unique is needed.",
+    "required": true
+   },
+   {
+    "slot": "body",
+    "name": "Rare Armour/Evasion chest: +Life, resistances, Stone Rune",
+    "why": "Smith's Masterwork works on this slot (from memory). The Stone Rune adds +140 Stun and Ailment Threshold at top tier (line 1377).",
+    "required": false
+   },
+   {
+    "slot": "helmet",
+    "name": "Rare Armour/Evasion helmet: +Life, resistances, Stone Rune",
+    "why": "A second Stone Rune.",
+    "required": false
+   },
+   {
+    "slot": "gloves",
+    "name": "Rare gloves: +Life, Attack Speed, resistances, Stone Rune",
+    "why": "A third Stone Rune, plus speed for the 0.15 s formula.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare boots: Movement Speed, +Life, resistances, Stone Rune",
+    "why": "A fourth Stone Rune. Four of them give about +560 Stun and Ailment Threshold.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: Chaos Resistance, Life, resistances",
+    "why": "Chaos resistance is the plan's weak layer; rings carry it.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: Chaos Resistance, Life, Attack Speed",
+    "why": "Same job as the first ring.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: Life, Strength, Chaos Resistance or % increased Physical Damage",
+    "why": "Fills resistances first, then adds damage.",
+    "required": false
+   },
+   {
+    "slot": "belt",
+    "name": "Rare belt: Life, Armour, resistances, Life Flask recovery",
+    "why": "Pool and recovery.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Recovery after a burst.",
+    "required": false
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Armour Breaker costs up to 38 mana per use at gem level 20.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm (or whichever ailment you meet most)",
+    "why": "Backs up the Stone Runes' Ailment Threshold.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Stun Threshold",
+    "why": "Retaliate needs a sliver of stun bar, never a full one. Every point of threshold makes that safer. No 1.0 tree is imported, so all node names here are speculative.",
+    "nodes": []
+   },
+   {
+    "keyword": "Block chance",
+    "why": "The small block nodes are 8% each in 1.0 (line 599). Block stacks with Parry: blocked hits do not reach you.",
+    "nodes": []
+   },
+   {
+    "keyword": "Armour and Evasion Rating",
+    "why": "Raises both your mitigation and Parry's damage, because Parry scales with the shield's Armour and Evasion. Evasion also gives a chance to avoid Parry's stun build-up, so take hybrid nodes and do not stack pure Evasion.",
+    "nodes": []
+   },
+   {
+    "keyword": "Physical Damage with Maces",
+    "why": "The main damage scaling.",
+    "nodes": []
+   },
+   {
+    "keyword": "Attack Speed with Maces",
+    "why": "Shortens the 1/(1.4 × speed) part only. The 0.15 s added time stays, so stop at about +45%.",
+    "nodes": []
+   },
+   {
+    "keyword": "Armour Break",
+    "why": "Fully Broken sooner means the explosion comes sooner and the 25% increased Physical damage taken applies sooner.",
+    "nodes": []
+   },
+   {
+    "keyword": "Life Regeneration",
+    "why": "Recovery that needs no kills on a single boss.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Layer 1, block: Targe base block plus 8% small nodes. Aim for 35% by early maps and 50% at endgame. Parry blocks the one hit you watch for on top of that.",
+   "Layer 2, armour and evasion: hybrid gear and Targe. Aim for about 8k Armour and 5k Evasion by early maps, and 15k and 10k at endgame.",
+   "Layer 3, life pool: 3,500 Life in early maps, 4,500+ at endgame. No reservation of Life.",
+   "Layer 4, resistances: 75% fire, cold and lightning by early maps. Chaos +30% by early maps from two rings and the amulet, +50% at endgame.",
+   "Layer 5, stun answer: 4 Stone Runes at +140 each gives +560 Stun and Ailment Threshold (line 1377). The Dance with Death keystone is NOT taken, because its reworked text says 'Hits taken while using Parry Heavily Stun you' (line 805).",
+   "Layer 6, ailment answer: the same +560 Ailment Threshold, plus a Thawing Charm.",
+   "Layer 7, recovery: a life regeneration target of 2%/s (about 90 Life/s at 4,500 Life) from the tree, plus the Life Flask. Regeneration works on a boss with no adds.",
+   "Self-damage check: nothing here drains Life or Mana. The only 'cost' is stun build-up, and it is kept as a sliver by a threshold above 1,000 by endgame (base plus runes plus tree; the tree share is speculative)."
+  ],
+  "progression": {
+   "levelling": "Act 1: Warrior with a mace. Use Armour Breaker as soon as it drops (it is a tier 3 gem, from level 6), with Armour Explosion as its first support. The primer is Armour Breaker itself: it breaks the armour that Armour Explosion pays off, so there is no gap. Until a Targe drops, Parried has no source. The stand-in is to take Retaliate II's partner, Retaliate I, on Armour Breaker as soon as it is available: any hit you take turns it on. Equip any Targe the moment you find one. Stage figure, end of campaign (weapon average 60, +100% increased, 10% attack speed: 0.65 + 0.15 = 0.80 s per use, 1.25 uses/s): 225 base DPS → ×1.25 Fully Broken → ×1.4 Retaliate → ×1.33 average Parried uptime ≈ 525 boss DPS, plus one 365% explosion each time armour is fully broken.",
+   "earlyMaps": "All rares. Stone Runes in all four armour pieces, chaos resistance at +30%, 3,500 Life. Weapon average 110, gem level 20 (181%), +200% increased, 25% attack speed: 0.57 + 0.15 = 0.72 s, 1.39 uses/s, 597 per hit, 830 base DPS. Fully Broken (×1.25) gives 1,040. Retaliate's banked stun build-up (×1.4) adds 410 to reach 1,450. Parried at 2 s uptime out of every 3 s (×1.33) adds 480 to reach about 1,930 boss DPS. Floor on a ranged boss that never swings into Parry range and never hits you: 1,040.",
+   "endgame": "Damage ladder past early maps. Stage 3 (good rare mace, average 180, +300% increased, 35% speed): 0.53 + 0.15 = 0.68 s, 1.47 uses/s, 1,303 per hit, 1,915 base DPS → 2,394 Fully Broken → 3,352 with Retaliate → about 4,460 with Parried. Floor 2,394. Stage 4 (high-end mace, average 240, +350% increased, 45% speed): 0.49 + 0.15 = 0.64 s, 1.56 uses/s, 1,955 per hit, 3,045 base DPS → 3,806 → 5,330 → about 7,090 with Parried. Floor 3,806. Stage 5 (speculative): a crit-chance mace and crit nodes. Not counted until the 1.0 tree is imported. Parry's own hits, Manifest Weapon and the explosions are left out of every figure, so all of them are upside."
+  },
+  "playstyle": "Buttons: two, plus dodge roll and flasks. Hold Armour Breaker to attack. When a big hit is about to land, hold Parry. It counters, the enemy is Parried for 2 s, and you swing into that window. In maps it feels like a shield-bash slugger: packs get knocked back, armour breaks and the pack goes up in fire explosions one after another. On bosses it is a rhythm game: take the swing on the Targe, then hit back for 2 s. Nothing is channelled for long and nothing needs kills.",
+  "budget": "low",
+  "difficulty": 3,
+  "risks": [
+   "The pre-1.0 Parry page still says 'Requires: Bucklers'. Line 1390 says Targes grant Parry. Day-one test: equip a Targe and check that Parry appears. If it does not, the build needs a buckler (a pure Evasion shield), and armour drops by about a third.",
+   "Evasion gives a chance to avoid Parry's stun build-up. With high Evasion, Parry might not feed Retaliate. Day-one test: does Retaliate II's 'more' show on the sheet right after a Parry? If not, boss hits are the only feed, and only the floor figure is certain on bosses.",
+   "The decay rate of stun build-up after the 2 s delay is unknown. If it is fast, Retaliate's uptime falls, and the 'with Retaliate' figures shrink towards the Fully Broken figures (−29%).",
+   "Smith of Kitava notables other than Living Weapon and Heat of the Forge are from memory. If Smith's Masterwork does not give a defensive body-armour mod in 1.0, swap the order to Living Weapon first and pick defence from whatever the screen offers.",
+   "Armour Explosion fires only when armour becomes Fully Broken. On a boss that happens once per 15 s break (longer if Morning Star's Sunder keeps refreshing it), so the explosion is a map tool and adds almost nothing on a boss.",
+   "Armour Demolisher I and Shattering Parry's 1.0 numbers are unchecked; neither is in the maths."
+  ],
+  "evidence": [
+   {
+    "claim": "Retaliate II: 40% more Attack Damage while you have Stun Buildup (flat, no longer scaling with the bar)",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 1291",
+    "rank": "released"
+   },
+   {
+    "claim": "Targes grant Parry; Parry scales 65–171% by gem level and adds Physical damage from the shield's Armour and Evasion",
+    "source": "Version_1.0.0.txt lines 1390, 1031, 1032",
+    "rank": "released"
+   },
+   {
+    "claim": "Parried makes targets take 50% more Attack Damage for 2 s; blocks within 1 m (projectiles 1.5 m); Parrying adds stun build-up on you, and Evasion gives a chance to avoid it",
+    "source": "node tools/poe2db.mjs page \"Parry\" (pre-1.0 numbers)",
+    "rank": "released"
+   },
+   {
+    "claim": "Armour Breaker: 181% at gem level 20, Breaks Armour, attack speed 100% of base plus 0.15 s added attack time",
+    "source": "poe2db page \"Armour Breaker\" (pre-1.0) plus Version_1.0.0.txt line 916",
+    "rank": "released"
+   },
+   {
+    "claim": "Armour Explosion: 75–365% Attack Damage, 1.6 m radius, triggers when an enemy's armour becomes Fully Broken",
+    "source": "Version_1.0.0.txt line 1136; trigger condition from poe2db page \"Armour Explosion\"",
+    "rank": "released"
+   },
+   {
+    "claim": "Fully Broken Armour: 25% increased Physical damage taken, 15 s duration",
+    "source": "Version_1.0.0.txt lines 551–552",
+    "rank": "released"
+   },
+   {
+    "claim": "Stone Runes: +50/80/110/140 Stun and Ailment Threshold in armour items",
+    "source": "Version_1.0.0.txt line 1377",
+    "rank": "released"
+   },
+   {
+    "claim": "The reworked Dance with Death makes hits taken while using Parry Heavily Stun you, so it is avoided",
+    "source": "Version_1.0.0.txt line 805",
+    "rank": "released"
+   },
+   {
+    "claim": "Shattering Parry supports skills that apply Parried and breaks armour on applying it",
+    "source": "poe2db page \"Shattering Parry\" (number pre-1.0)",
+    "rank": "released"
+   },
+   {
+    "claim": "Off-meta check: poe.ninja's open index has no class breakdown, so off-meta is judged by the theme's exclusion list and the Guild's own history (no Parry, Targe or Smith of Kitava build so far)",
+    "source": "node tools/poeninja.mjs meta (Standard, pre-1.0)",
+    "rank": "released"
+   },
+   {
+    "claim": "Smith's Masterwork gives the body armour extra modifiers",
+    "source": "memory; not in the cached 1.0 notes",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "L2: every stat is cited to a patch line or a cached page; the Retaliate rework and the Armour Breaker added time are carried into the totals.",
+   "L3: seconds per use = 1/(1.4 × speed) + 0.15 at each stage, with one absolute figure per stage inside the progression text.",
+   "L5: block, armour/evasion, life, resistances with chaos at +30% by early maps, +560 Stun and Ailment Threshold from Stone Runes, and regeneration as named recovery; nothing drains the engine.",
+   "L6: every primer is named per stage: Armour Breaker primes its own explosion; before a Targe drops, any hit taken primes Retaliate.",
+   "L8: buttons first in the playstyle (two plus dodge); each ascendancy notable has a 'what it does here'; jargon is explained (Parried, Fully Broken, Stone Rune).",
+   "L10: only the mace and the Targe are marked required; flasks and the charm are not; Heat of the Forge is skipped because its socket would be empty.",
+   "L11: no dropped skills are listed; every day-one test (Targe grants Parry, Parry feeds Retaliate under Evasion, decay rate) could change the plan.",
+   "L1: every support is used once. Retaliate I and II are different gems, each on its own skill.",
+   "L4: Armour Explosion converts to Fire, but the build's payoff states (Parried 'Attack Damage', Retaliate 'Attack Damage') still apply to it; only Fully Broken's Physical bonus misses it, so the explosion is treated as clear, not boss damage.",
+   "L9: Retaliate ('Melee Attack Skills you use yourself') is matched to Armour Breaker (Strike) and Parry (Melee Attack); Shattering Parry ('Skills which apply Parried') is matched to Parry.",
+   "L12: Parry's counter-sweep and Manifest Weapon are left out of the maths until tested.",
+   "L13: the resources are your own stun build-up and Parried, and both refill from the boss's own swings, so no kills are needed. The floor with neither is given at each stage.",
+   "Personal feedback: the banked resources (stun build-up ×1.4, Parried ×1.33) each show as an added figure; the damage ladder runs to Stage 4; 'required' is kept to the two items the build cannot exist without."
+  ],
+  "inCharacter": "Count them: block, armour, evasion, 4,500 Life, capped resistances, +30% chaos, 560 threshold, regeneration. Eight layers before the first swing. Everyone else spends 1.0 running from the stun bar. I keep a sliver of it on purpose, because Retaliate pays the same 40% for a sliver as for a full bar now, and a sliver never killed anyone."
+ },
+ "run": {
+  "secs": 168,
+  "lookups": 8,
+  "cost": 0.8441346,
+  "agent": "claude"
+ }
+}

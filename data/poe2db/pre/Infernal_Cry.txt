@@ -1,0 +1,664 @@
+# poe2db: Infernal_Cry
+# source: https://poe2db.tw/us/Infernal_Cry
+# fetched: 2026-12-09T18:18:32.038Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
+
+- Infernal Cry SkillGemInfernalCry
+- Supported By /174
+- Microtransactions /2
+- infernal_cry buff
+Infernal Cry
+Warcry
+AoE, Trigger, Fire, Duration, Nova
+Tier: 3
+Level: (3—20)
+Cost: (24—85) Mana
+Cooldown Time: 8.00 s
+Use Time: 0.80 sec
+Requires: Level (6—90), (14—157) Str
+Perform a Warcry, Empowering subsequent Melee Attacks if there are enemies nearby. Enemies in the warcry's area are destabilised and will Combust on death. This Skill's cooldown can be bypassed by expending an Endurance Charge.
+Infernal Cry
+Empowers one Attack per 10 enemy Power in
+range, counting up to 50 Power
+Empowered Attacks Gain (32—49)% of damage as extra Fire damage
+Warcry radius is 4 metres
+Destabilises Enemies for 8 seconds
+can perform skill while moving [1]
+cannot cancel skill before contact point [1]
+display statset no hit damage [1]
+infernal cry explosion delay ms [200]
+movement speed +% final while performing action [-70]
+movement speed acceleration +% per second while performing action [160]
+movement speed while performing action locked duration % [50]
+warcry count power from enemies [1]
+warcry minimum benefit if monster power present [1]
+Additional Effects From Quality:
+Empowered Attacks Gain (0—10)% of damage as extra Fire damage
+Warcry radius is (0—3) metres
+Combust
+Use Time: 1.00 sec
+Critical Hit Chance: 7.00%
+The enemy's Corpse violently explodes, dealing Fire damage in an area around it.
+Deals (6—112) to (9—167) Fire Damage
+Deals 10% more Fire Damage per 1 Power of exploding Corpse
+Explosion radius is 1.6 metres
+base skill show average damage instead of dps [1]
+damage cannot be reflected [1]
+display skill deals secondary damage [1]
+display statset hide usage stats [1]
+is area damage [1]
+triggerable in any set [1]
+triggered by infernal cry [1]
+Skills can be managed in the Skills Panel.
+- Infernal Cry: Now has 20% more Area of Effect (previously +3m to Radius).
+- Infernal Cry:Combust now deals Attack Damage based on your Weapon Damage, dealing 61-181% Attack Damage at gem levels 3-20 (previously base Fire Attack Damage).
+- Fixed a visual bug where effects from Infernal Cry and Fortifying Cry could persist after using up their Empowerments.
+Show hidden stats Open Video
+## Recommended Support Gems /5
+Tier | Gems
+1 | Battershout, Tireless
+2 | Second Wind I, Lifetap, Raging Cry
+3 | Corrupting Cry I, Cooldown Recovery I, Astral Projection
+4 | Efficiency II, Enraged Warcry I, Cooldown Recovery II
+5 | Enraged Warcry II, Corrupting Cry II, Fire Mastery
+## From /1
+Uncut Skill Gem (Level 3)
+## Level Effect /38
+Level | Requires Level | Str | Mana | Empowered Attacks Gain 30% of damage as extra Fire damage | Deals 3 to 5 Fire Damage
+3 | 6 | 14 | 24 | 32 | 6, 9
+4 | 10 | 21 | 27 | 33 | 8, 12
+5 | 14 | 28 | 30 | 34 | 10, 15
+6 | 18 | 35 | 33 | 35 | 12, 19
+7 | 22 | 41 | 36 | 36 | 15, 23
+8 | 26 | 48 | 39 | 37 | 18, 27
+9 | 31 | 57 | 42 | 38 | 22, 32
+10 | 36 | 65 | 46 | 39 | 26, 38
+11 | 41 | 74 | 49 | 40 | 30, 45
+12 | 46 | 82 | 52 | 41 | 35, 53
+13 | 52 | 92 | 56 | 42 | 41, 61
+14 | 58 | 103 | 60 | 43 | 47, 71
+15 | 64 | 113 | 64 | 44 | 55, 82
+16 | 66 | 116 | 68 | 45 | 64, 95
+17 | 72 | 126 | 72 | 46 | 73, 110
+18 | 78 | 137 | 76 | 47 | 84, 127
+19 | 84 | 147 | 80 | 48 | 97, 146
+20 | 90 | 157 | 85 | 49 | 112, 167
+21 | | | 90 | 50 | 128, 192
+22 | | | 94 | 51 | 147, 221
+23 | | | 99 | 52 | 169, 254
+24 | | | 104 | 53 | 194, 291
+25 | | | 110 | 54 | 223, 335
+26 | | | 115 | 55 | 256, 385
+27 | | | 120 | 56 | 295, 442
+28 | | | 126 | 57 | 339, 508
+29 | | | 132 | 58 | 390, 585
+30 | | | 138 | 59 | 449, 674
+31 | | | 144 | 60 | 518, 777
+32 | | | 151 | 61 | 597, 896
+33 | | | 157 | 62 | 690, 1035
+34 | | | 164 | 63 | 797, 1196
+35 | | | 171 | 64 | 923, 1384
+36 | | | 178 | 65 | 1069, 1603
+37 | | | 185 | 66 | 1239, 1859
+38 | | | 193 | 67 | 1439, 2159
+39 | | | 201 | 68 | 1673, 2510
+40 | | | 208 | 69 | 1948, 2922
+Acronym
+Melee, Warcry, Fire damage, Gain, Empower
+Id
+InfernallCry
+BaseType
+Infernal Cry
+Class
+Skill Gems
+TargetTypes
+Any
+Type
+Warcry, Area, Duration, Fire, Cooldown, ConsumesCharges, EmpowersOtherSkill, UsableWhileMoving, SkillConsumesEnduranceChargesOnUse, Nova
+BuffIcon
+ItemType
+Metadata/Items/Gems/SkillGemInfernalCry
+ActiveSkillsCode
+infernal_cry
+## Version history /3
+Version | Changes
+1.0.0 | - Infernal Cry: Now has 20% more Area of Effect (previously +3m to Radius).
+- Infernal Cry:Combust now deals Attack Damage based on your Weapon Damage, dealing 61-181% Attack Damage at gem levels 3-20 (previously base Fire Attack Damage).
+- Fixed a visual bug where effects from Infernal Cry and Fortifying Cry could persist after using up their Empowerments.
+0.3.0b | * Clarified the Skill Description for Infernal Cry to indicate that it only Empowers Melee Attacks.
+0.3.0 | - Infernal Cry: Now empowers one Attack per 10 enemy Power in range, counting up to 50 power (previously one Attack, plus an additional Attack per Endurance Charge consumed). It no longer has 4-38% increased Warcry Speed, while Empowered Attacks now gain 32-49% of Damage as Fire Damage (previously 5% per 5 Power of enemies in range, up to 100%). Infernal Cry's Combust now deals 6-9 to 112-167 Fire Damage at Gem levels 3-20 (previously 11-17 to 120-180), though it now deals significantly more Damage at Gem levels past 20. Now allows you to expend an endurance charge to bypass the cooldown, rather than consuming endurance charges to empower additional attacks. Quality now provides Empowered Attacks gain 0-10% of Damage as Fire Damage (previously gained +0-10% of Damage as Fire Damage per 5 Power of enemies in range, up to +0-50%).
+## Supported By /174
+Fire AttunementSupports any skill that deals damage, causing them to Gain Fire Damage but deal less Cold and Lightning Damage.
+Infernal Cry
+Combust
+Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+KnockbackSupports any skill that Hits enemies, causing it to Knock Back enemies.
+Infernal Cry
+Combust
+Fire Penetration ISupports any skill that Hits enemies, making those Hits Penetrate enemy Fire resistance.
+Infernal Cry
+Combust
+Fire Penetration IISupports any skill that Hits enemies, making those Hits ignore enemy Fire resistance.
+Infernal Cry
+Combust
+Bleed ISupports any skill that Hits enemies, giving it a chance to inflict Bleeding.
+Infernal Cry
+Combust
+Bleed IISupports any skill that Hits enemies, giving it a chance to inflict Bleeding.
+Infernal Cry
+Combust
+Bleed IIISupports any skill that Hits enemies, causing it to inflict Bleeding.
+Infernal Cry
+Combust
+Bleed IVSupports any skill that Hits enemies, causing it to deal more Melee Physical Damage to Bleeding Enemies, but be unable to inflict Bleeding itself. Supported Skills also inflict Incision on Hit.
+Infernal Cry
+Combust
+Brutality ISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types.
+Infernal Cry
+Combust
+Brutality IISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types.
+Infernal Cry
+Combust
+Brutality IIISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types, as well as giving Hits from that skill a chance to ignore Physical Damage reduction.
+Infernal Cry
+Combust
+LifetapSupports any Skill, turning its Mana cost into a Life cost. Does not support Skills which reserve Spirit.
+Atalui's BloodlettingSupports any Skill, turning a portion of its Mana cost into a Life cost. Does not support Skills which reserve Spirit. Supported Skills Gain a portion of their Life cost as extra Physical Damage.
+Execute ISupports any skill that Hits enemies, causing it to deal more damage against enemies on Low Life.
+Infernal Cry
+Combust
+Execute IISupports any skill that Hits enemies, causing it to deal more damage against enemies on Low Life.
+Infernal Cry
+Combust
+Execute IIISupports any skill that Hits enemies, causing it to deal more damage against enemies on Low Life, as well as dealing more damage while you are on Low Life.
+Infernal Cry
+Combust
+Compressed Duration ISupports any skill that has a duration making that duration shorter.
+Infernal Cry
+Combust
+Compressed Duration IISupports any skill that has a duration making that duration shorter.
+Infernal Cry
+Combust
+Prolonged Duration ISupports any skill that has a duration, making that duration longer.
+Infernal Cry
+Combust
+Prolonged Duration IISupports any skill that has a duration, making that duration longer.
+Infernal Cry
+Combust
+Ignite ISupports any skill that Hits enemies, making it more likely to Ignite.
+Infernal Cry
+Combust
+Ignite IISupports any skill that Hits enemies, making it more likely to Ignite.
+Infernal Cry
+Combust
+Ignite IIISupports any skill that Hits enemies, making it more likely to Ignite and causing inflicted Ignites to deal their damage more quickly.
+Infernal Cry
+Combust
+Searing Flame ISupports any skill that Hits enemies, causing inflicted Ignites to deal more damage but its Hits to deal less damage.
+Infernal Cry
+Combust
+Searing Flame IISupports any skill that Hits enemies, causing inflicted Ignites to deal more damage but its Hits to deal less damage.
+Infernal Cry
+Combust
+Eternal Flame ISupports any skill that Hits enemies, causing its Ignites to be inflicted less often but last longer.
+Infernal Cry
+Combust
+Eternal Flame IISupports any skill that Hits enemies, causing its Ignites to last longer.
+Infernal Cry
+Combust
+Eternal Flame IIISupports any skill that Hits enemies, causing it to refresh Ignites on Critical Hit.
+Infernal Cry
+Combust
+Exploit WeaknessSupports any skill that Hits enemies, causing them to deal more Damage against enemies with Broken Armour but preventing them from Breaking Armour themselves. Cannot support skills that Consume Broken Armour.
+Infernal Cry
+Combust
+Enraged Warcry ISupports Warcries, causing them to spend Rage to bypass their usual Cooldown.
+Infernal Cry
+Combust
+Enraged Warcry IISupports Warcries, causing them to spend Rage to bypass their usual Cooldown.
+Infernal Cry
+Combust
+Stun ISupports any skill that Hits Enemies, causing it to build up Stun more quickly.
+Infernal Cry
+Combust
+Stun IISupports any skill that Hits Enemies, causing it to build up Stun more quickly.
+Infernal Cry
+Combust
+Stun IIISupports any skill that Hits Enemies, causing it to build up Stun significantly more quickly, at the cost of Damage.
+Infernal Cry
+Combust
+Raging CrySupports Warcry skills, causing them to grant you Rage on use depending on counted monster Power.
+Infernal Cry
+Combust
+Rageforged ISupports any damaging skill that you use or Trigger yourself, causing it to spend Rage to deal more damage. If you don't have enough Rage to spend, the damage bonus will not apply.
+Infernal Cry
+Combust
+Rageforged IISupports any damaging skill that you use or Trigger yourself, causing it to spend Rage to deal more damage, with a chance to skip spending Rage while still benefitting as though it had. If you don't have enough Rage to spend, the damage bonus will not apply.
+Infernal Cry
+Combust
+Armour ExplosionSupports Attacks and Warcries, causing them to trigger a Fiery explosion when they Fully Break an enemy's Armour.
+Infernal Cry
+Combust
+Fire ExposureSupports any skill that Hits enemies, causing it to inflict Exposure when Igniting.
+Infernal Cry
+Combust
+Deep Cuts ISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Bleeding.
+Infernal Cry
+Combust
+Deep Cuts IISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Bleeding.
+Infernal Cry
+Combust
+Corrupting Cry ISupports Warcries, Triggering Corrupted Cry to inflict Corrupted Blood on enemies in their area of effect.
+Infernal Cry
+Combust
+Corrupting Cry IISupports Warcries, Triggering Corrupted Cry to inflict Corrupted Blood on enemies in their area of effect.
+Infernal Cry
+Combust
+Paquate's PactSupports Warcries, Triggering Twisted Pact to inflict Corrupted Blood on enemies in their area of effect., at the cost of your Life.
+Infernal Cry
+Combust
+RuptureSupports skills that Hit Enemies. Supported skills Aggravate Bleeding on Hitting Heavily Stunned Enemies.
+Infernal Cry
+Combust
+Armour Break ISupports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt.
+Infernal Cry
+Combust
+Armour Break IISupports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt. On Fully Breaking Armour with Supported Skills, you have a chance to gain an Endurance Charge.
+Infernal Cry
+Combust
+Armour Break IIISupports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt. On Fully Breaking Armour with Supported Skills, you have a chance to gain an Endurance Charge.
+Infernal Cry
+Combust
+HeftSupports Skills which deal Damage, increasing the maximum Physical Damage of their Hits.
+Infernal Cry
+Combust
+BattershoutSupports Warcry Skills. Supported Skills Consume Fully Broken Armour to trigger Physical Damage explosions on Enemies within their range but cannot themselves Break Armour.
+Infernal Cry
+Combust
+Rusted SpikesSupports Skills which deal Damage with Hits. When Supported Skills Pin an Enemy, they also Aggravate Bleeding on that Enemy.
+Infernal Cry
+Combust
+TirelessSupports Warcry Skills. Attacks Empowered by Supported Skills have a chance not to lower the Empowerment count of Supported Skills when they are used.
+Infernal Cry
+Combust
+Enduring Impact ISupports any skill that Hits enemies, giving it a chance to gain an Endurance Charge when causing a Heavy Stun.
+Infernal Cry
+Combust
+Enduring Impact IISupports any skill that Hits enemies, giving it a chance to gain an Endurance Charge when causing a Heavy Stun.
+Infernal Cry
+Combust
+Xoph's PyreSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Contribute to Ignites.
+Infernal Cry
+Combust
+Uul-Netol's EmbraceSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Break Armour.
+Infernal Cry
+Combust
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+Exposing CrySupports Warcries. Supported Skills apply Exposure on Hitting enemies.
+Infernal Cry
+Combust
+Zerphi's InfamySupports Attacks and Warcries you use yourself. Supported Skills gain a Glory requirement, and build Glory when you spend Life on Skills. Supported Skills deal more damage and have significantly
+increased area of effect.
+Infernal Cry
+Combust
+Echoing CrySupports Warcries. Supported Skills Echo twice, and their area grows larger each time, but are less effective and require you to have travelled a certain distance before use.
+Infernal Cry
+Combust
+Lightning AttunementSupports any skill that deals damage, causing them to Gain Lightning Damage but deal less Cold and Fire Damage.
+Infernal Cry
+Combust
+Blind ISupports any skill that Hits enemies, causing them to Blind on Hit.
+Infernal Cry
+Combust
+Blind IISupports any skill that Hits enemies, causing them to Blind on Hit with increased effect.
+Infernal Cry
+Combust
+Lightning PenetrationSupports any skill that Hits enemies, making those Hits Penetrate enemy Lightning resistance.
+Infernal Cry
+Combust
+ShockSupports any skill that Hits enemies, making it more likely to Shock.
+Infernal Cry
+Combust
+Poison ISupports any skill that Hits enemies, giving it a chance to Poison enemies.
+Infernal Cry
+Combust
+Poison IISupports any skill that Hits enemies, giving it a chance to Poison enemies.
+Infernal Cry
+Combust
+Poison IIISupports any skill that Hits enemies, giving it a chance to Poison enemies and causing it to inflict more powerful Poisons against Bleeding Enemies.
+Infernal Cry
+Combust
+Lasting ShockSupports any skill that Hits enemies or inflicts Shock, causing its Shocks to be inflicted less often but last longer.
+Infernal Cry
+Combust
+Second Wind ISupports Skills which have a cooldown, giving them extra uses of that cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+Infernal Cry
+Combust
+Second Wind IISupports Skills which have a cooldown, giving them extra uses of that cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+Infernal Cry
+Combust
+Second Wind IIISupports Skills which have a cooldown, giving them extra uses of that cooldown and causing them to recover your Life when a Skill is used and goes on cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+Infernal Cry
+Combust
+OverchargeSupports any skill that Hits enemies, making its Shocks more effective but reflecting them back to you as well.
+Infernal Cry
+Combust
+Neural OverloadSupports any skill that Hits enemies. Nearby enemies are marked when they are Primed for Electrocution, and hitting a marked enemy with a supported skill will Electrocute them.
+Infernal Cry
+Combust
+CorrosionSupports any skill that Hits enemies, causing Poison it applies to also Break enemy Armour. Cannot support skills that Consume Fully Broken Armour.
+Infernal Cry
+Combust
+Bursting PlagueSupports skills that can Poison enemies, causing Poisoned enemies to gain Plague over time and explode in a Plague Burst on death. Cannot support the skills of Minions.
+Infernal Cry
+Combust
+ElectrocuteSupports any Skill which can deal Damage. Lightning Damage from Supported Skills can inflict Electrocute, but Supported Skills cannot inflict Shock.
+Infernal Cry
+Combust
+Eonyr's ThunderSupports any Skill which can deal damage. Lightning damage from Supported Skills can inflict Electrocute, but Supported Skills cannot inflict Shock. Enemies slain while Electrocuted by Supported Skills explode, dealing a percentage of their maximum Life as Lightning damage.
+Infernal Cry
+Combust
+LockdownSupports any skill that Hits enemies, causing any Pin buildup it inflicts to be stronger the closer the enemy is to you.
+Infernal Cry
+Combust
+MobilitySupports skills that can be used while moving, allowing you to move faster while using them.
+Infernal Cry
+Combust
+Pin ISupports any skill that Hits enemies, allowing its Physical damage to Pin enemies but making it unable to Stun.
+Infernal Cry
+Combust
+Pin IISupports any skill that Hits enemies, allowing its Physical damage to Pin enemies but making it unable to Stun, as well as granting Critial Hit Chance against Immobilised enemies.
+Infernal Cry
+Combust
+Pin IIISupports any skill that Hits enemies, allowing its Physical damage to Pin enemies but making it unable to Stun. Pin buildup caused by Supported Skill is lessened, but Pin duration is significantly longer.
+Infernal Cry
+Combust
+Bounty ISupports any Skill that Hits Enemies, causing Enemies it kills to grant more Flask and Charm charges.
+Infernal Cry
+Combust
+Bounty IISupports any Skill that Hits Enemies, causing Enemies it kills to grant more Flask and Charm charges.
+Infernal Cry
+Combust
+Mana BountySupports any skill that Hits enemies, causing enemies it kills to grant more Mana Flask charges.
+Infernal Cry
+Combust
+Life BountySupports any skill that Hits enemies, causing enemies it kills to grant more Life Flask charges.
+Infernal Cry
+Combust
+Life DrainSupports any skill that Hits enemies, causing you to recover Life when it Culls an enemy.
+Infernal Cry
+Combust
+Soul DrainSupports any skill that Hits enemies, causing you to recover Mana when it Culls an enemy.
+Infernal Cry
+Combust
+Escalating PoisonSupports any skill that Hits enemies, allowing it to inflict an extra Poison on enemies but shortening the duration of those Poisons.
+Infernal Cry
+Combust
+Murderous IntentSupports skills that can Empower skills other than themselves, causing skills they Empower to Cull enemies.
+Infernal Cry
+Combust
+Lightning ExposureSupports any skill that Hits enemies, causing it to inflict Exposure when inflicting Shock.
+Infernal Cry
+Combust
+Deadly Poison ISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Poison.
+Infernal Cry
+Combust
+Deadly Poison IISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Poison.
+Infernal Cry
+Combust
+Swift Affliction ISupports any skill that deals damage, causing it to deal more non-Ailment damage over time but have a shorter duration.
+Infernal Cry
+Combust
+Swift Affliction IISupports any skill that deals damage, causing it to deal more non-Ailment damage over time but have a shorter duration.
+Infernal Cry
+Combust
+Swift Affliction IIISupports any skill that deals damage, causing effects with a duration of one second or less to deal more non-Ailment damage over time.
+Infernal Cry
+Combust
+Slow PotencySupports any skill, causing inflicted Slows to be more powerful.
+Infernal Cry
+Combust
+Cooldown Recovery ISupports skills with Cooldowns, increasing the rate at which those Cooldowns Recover. Cannot modify the skills of minions.
+Infernal Cry
+Combust
+Cooldown Recovery IISupports skills with Cooldowns, increasing the rate at which those Cooldowns Recover. Cannot modify the skills of minions.
+Infernal Cry
+Combust
+MaladySupports Skills which can cause Damaging Hits, causing base chance to inflict Bleeding with Supported Skills to instead apply to base chance to Poison, and causing base chance to Poison to instead apply to Bleeding.
+Infernal Cry
+Combust
+CommiserateSupports Skills you use or Trigger yourself, which can cause Damaging Hits. Supported Skills inflict more powerful Ailments if you are afflicted with those Ailments when you inflict them, while also removing from you any Ailment that they inflict.
+Infernal Cry
+Combust
+BlindsideSupports Skills which can cause Damaging Hits. Supported Skills are more likely to Critically Hit Blinded Enemies, and deal more Damage with Critical Hits against Blinded Enemies, but cannot themselves inflict Blind.
+Infernal Cry
+Combust
+Heightened ChargesSupports any Skill that Consumes Charges, granting a chance for benefits of that Consumption to be doubled.
+Infernal Cry
+Combust
+DeliberationSupports skills that can be used while moving, causing you to move slower while using them, but granting more damage in exchange.
+Infernal Cry
+Combust
+AdmixtureSupports Skills which can cause Damaging Hits. Bleeding inflicted by those Hits is more effective against Poisoned Enemies, and Poison inflicted by Supported Skills is more effective against Bleeding Enemies.
+Infernal Cry
+Combust
+InhibitorSupports any Skill you use or Trigger yourself. Supported Skills cannot consume Charges or Infusion by any means. Cannot Support Skills which require Charges or Infusion to be used.
+Infernal Cry
+Combust
+Tul's StillnessSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Contribute to Freeze Buildup.
+Infernal Cry
+Combust
+Rakiata's FlowSupports Skills that can cause Damaging Hits, causing those Hits to treat Enemy Elemental Resistances as inverted.
+Infernal Cry
+Combust
+Atziri's ImpatienceSupports Skills you use yourself that have Cooldowns, dramatically increasing the rate at which those Cooldowns Recover, but causing you to lose Life, Mana, and Energy Shield when they are used. Cannot Support Meta Skills or Persistent Skills, or modify the Skills of Minions.
+Infernal Cry
+Combust
+Tacati's IreSupports Skills which can cause Damaging Hits. Poison inflicted with Supported Skills deals Damage faster the higher your Rage.
+Infernal Cry
+Combust
+Arakaali's LustSupports any Skill that Hits Enemies, causing it to deal increasingly higher damage the more Poisons are on the target.
+Infernal Cry
+Combust
+Cold AttunementSupports any skill that deals damage, causing them to Gain Cold Damage but deal less Fire and Lightning Damage.
+Infernal Cry
+Combust
+Magnified Area ISupports any skill with an area of effect, making it larger.
+Magnified Area IISupports any skill with an area of effect, making it larger.
+SupercriticalSupports any skill that Hits enemies, causing it to deal more damage with Critical Hits but have less Critical Hit chance.
+Infernal Cry
+Combust
+Oisín's OathSupports Skills which Hit enemies, causing their Mana Leech to recover based on Elemental damage instead of Physical damage.
+Infernal Cry
+Combust
+Chaos AttunementSupports any skill that deals damage, causing them to Gain Chaos Damage but deal less Damage of other Types.
+Infernal Cry
+Combust
+Concentrated AreaSupports any skill with an area of effect, causing that area to be smaller but any area damage it deals to be higher.
+Cold PenetrationSupports any skill that Hits enemies, making those Hits Penetrate enemy Cold resistance.
+Infernal Cry
+Combust
+Ice Bite ISupports damaging skills and Warcries you use yourself. Freezing an enemy with supported skills infuses your damage with Cold damage for a short time.
+Infernal Cry
+Combust
+Ice Bite IISupports damaging skills and Warcries you use yourself. Freezing an enemy with supported skills infuses your damage with Cold damage for a short time.
+Infernal Cry
+Combust
+Bhatair's VengeanceSupports Attacks and Warcries you use yourself. Freezing an enemy with Supported Skills infuses you and your allies with Cold damage for a short time.
+Infernal Cry
+Combust
+FreezeSupports any skill that Hits enemies, making it more effective at Freezing enemies.
+Infernal Cry
+Combust
+Elemental FocusSupports any skill that Hits enemies, causing it to deal more Elemental Damage but be unable to inflict Elemental Ailments.
+Infernal Cry
+Combust
+WildfireSupports any skill that Hits enemies, Spreading Ignites it inflicts to nearby enemies after a delay.
+Infernal Cry
+Combust
+Withering TouchSupports any skill that Hits enemies, giving it a chance to Wither enemies on Hit.
+Infernal Cry
+Combust
+Frost NexusSupports any skill that Hits enemies, causing it to create patches of Chilled Ground around Frozen enemies.
+Infernal Cry
+Combust
+Shock SiphonSupports any skill that Hits enemies, causing you to recover Energy Shield when it kills a Shocked enemy.
+Infernal Cry
+Combust
+Shock ConductionSupports any skill that Hits enemies, giving it a chance to also Shock nearby enemies when you Shock an enemy.
+Infernal Cry
+Combust
+Shock Conduction IISupports any skill that Hits enemies, giving it a chance to also Shock nearby enemies when you Shock an enemy. Always Shocks enemies which are Drenched.
+Infernal Cry
+Combust
+Deep FreezeSupports any skill that Hits enemies, causing Freeze it inflicts to last longer.
+Infernal Cry
+Combust
+Pinpoint CriticalSupports any skill that Hits Enemies, causing it to Critically Hit more often but deal less damage with Critical Hits.
+Infernal Cry
+Combust
+Perpetual ChargeSupports skills that consume Power, Frenzy or Endurance Charges on use, giving them a chance not to remove each Charge while still gaining the benefits of consuming them.
+Infernal Cry
+Combust
+FrostfireSupports any skill that Hits enemies, causing it to Consume Freeze on Igniting a Frozen enemy to boost the effect of the Ignite. Cannot support skills that Consume Freeze or Ignite.
+Infernal Cry
+Combust
+StormfireSupports any skill that Hits enemies. Enemies Shocked by Supported Skills take a percentage of damage from Ignite as Lightning damage as well as Fire damage.
+Infernal Cry
+Combust
+Biting Frost ISupports any skill that Hits enemies, causing them to deal more damage to Frozen enemies but consume their Freeze. Cannot support skills that Consume Freeze.
+Infernal Cry
+Combust
+Biting Frost IISupports any skill that Hits enemies, causing them to deal more damage to Frozen enemies but consume their Freeze, leaving them Chilled. Cannot support skills that Consume Freeze.
+Infernal Cry
+Combust
+Fiery DeathSupports any skill that Hits enemies, causing enemies it Ignites to have a chance to explode on death.
+Infernal Cry
+Combust
+AmbushSupports any skill that Hits enemies, making it more likely to Critically Hit enemies on full life.
+Infernal Cry
+Combust
+Cold ExposureSupports any skill that Hits enemies, causing it to inflict Exposure when it inflicts Freeze.
+Infernal Cry
+Combust
+Fire MasterySupports Fire skills, granting them an additional level. Does not support skills which do not have levels.
+Potent ExposureSupports Skills which apply Exposure to Enemies, increasing the effect of applied Exposure.
+Infernal Cry
+Combust
+Rising TempestSupports Skills which deal Damage, raising Elemental Damage dealt for each Skill used Recently of a different Elemental type. Cannot support Minion Skills.
+Infernal Cry
+Combust
+Astral ProjectionSupports Nova Skills, causing those Skills to take place at the targeted location when used instead of around you.
+Infernal Cry
+Combust
+Bone Shrapnel Infernal Cry
+Combust
+Profanity ISupports Skills you use yourself. Supported Skills consume a Corpse on use, dealing more Chaos Damage if they do.
+Infernal Cry
+Combust
+Profanity IISupports Skills you use yourself. Supported Skills consume many Corpses on use, dealing more Chaos Damage per Corpse consumed.
+Infernal Cry
+Combust
+EmbitterSupports Skills which can Damage Enemies with Hits, causing all sources of Damage Gained to instead be treated as Damage Gained as extra Cold for Supported Skills.
+Infernal Cry
+Combust
+CatharsisSupports any Skill you use yourself, causing supported Skill to detonate Volatility that is present on you. Supported Skill can only be used while you have a certain amount of Volatility and cannot support Skills which already have another Condition.
+Infernal Cry
+Combust
+Static ShocksSupports Skills which can Hit enemies. Shocking an enemy with Hits from Supported Skills Triggers Static Shocks, causing that enemy to become a source of Lightning damage sending pulses towards nearby enemies.
+Infernal Cry
+Combust
+Living LightningSupports Skills which cause Damaging Hits. Living Lightning Minions are created when dealing Lightning damage with Supported Skills - bundles of living electricity that target nearby enemies with Chaining Attacks. Enemies will not directly engage these Minions, and can pass through them. Does not modify skills used by Minions.
+Infernal Cry
+Combust
+Living Lightning IISupports Skills which cause Damaging Hits. Living Lightning Minions are created when dealing Lightning damage with Supported Skills - bundles of living electricity that target nearby enemies with Chaining Attacks. Enemies will not directly engage these Minions, and can pass through them. Does not modify skills used by Minions.
+Infernal Cry
+Combust
+ElectromagnetismSupports Skills that Hit enemies. When Supported Skills Shock an enemy that is nearby other Shocked enemies, trigger Electromagnetism, sucking in nearby enemies, Hindering them, and dealing Lightning damage at an interval.
+Infernal Cry
+Combust
+Esh's RadianceSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Contribute to Shock.
+Infernal Cry
+Combust
+Varashta's BlessingSupports any Skill that can deal damage, causing it to deal more damage for each different Command Skill you have used in the past few seconds. Cannot modify the Skills of Minions.
+Infernal Cry
+Combust
+Coursing CurrentSupports Skills which Hit enemies. Shocking an enemy with Supported Skills Triggers Coursing Current, which sends Chaining Lightning Projectiles to nearby Drenched enemies.
+Infernal Cry
+Combust
+Brittle ArmourSupports Skills which can Hit enemies. Hits with Supported Skills which Freeze enemies cause Physical damage against them to Break their Armour while they remain Frozen.
+Infernal Cry
+Combust
+Practical Magic ISupports Skills which Hit enemies. Heavy Stunning an enemy with Supported Skills increases your Spell damage for a duration.
+Infernal Cry
+Combust
+Practical Magic IISupports Skills which Hit enemies. Heavy Stunning an enemy with Supported Skills increases your Spell damage for a duration.
+Infernal Cry
+Combust
+Concussive SpellsSupports Spells which Hit enemies. Supported Skills Daze on Critically Hitting enemies with Physical damage.
+Infernal Cry
+Combust
+Uhtred's RiteSupports skills with Cooldowns, causing them to grant Overflowing Chalice when used. Supported skills deal more damage during the effect of your Life Flask and have increased Mana Cost Efficiency during the effect of your Mana Flask.
+Infernal Cry
+Combust
+Esh's ProwessSupports Lightning Skills that Hit, granting them an additional level and causing them to only roll the minimum or maximum value for Lightning damage. Does not Support Skills which do not have levels.
+Infernal Cry
+Combust
+Vruun's AftermathSupports Warcries, causing them to destroy Ice Crystals and Ice Fragments. Supported Skills empower additional Attacks if they destroy enough Ice Crystals and Ice Fragments.
+Infernal Cry
+Combust
+Uhtred's ConstellationSupports non-instant skills which have a cooldown, granting them two additional cooldown uses and more damage per different skill with a cooldown you have used recently.
+Infernal Cry
+Combust
+Vorana's SiegeSupports skills which Hit targets and have an area of effect, increasing the affected area and causing it to Hit Isolated targets harder.
+Infernal Cry
+Combust
+Mórrigan's InsightSupports any skill that Hits enemies, causing them to deal more damage and trigger Nature's Exchange when consuming Freeze on enemies. Cannot support skills that Consume Freeze.
+Infernal Cry
+Combust
+Runic ExtractionSupports any Skill that deals damage. Enemies you kill with supported Skills have a chance to drop a Verisium Infusion Remnant.
+Infernal Cry
+Combust
+Scouring FlameSupports any skill that Hits enemies, causing inflicted Ignites to deal more damage but the skill to gain a Runic Ward cost.
+Infernal Cry
+Combust
+Olroth's ConvictionSupports skills that can Empower a specific number of other skills, causing them to apply to more skill uses.
+Infernal Cry
+Combust
+## Microtransactions /2
+Wolf Howl Warcry Effect
+Warcry Skin, Animal
+Cost: 120
+Your Warcry becomes a Wolf Howl Effect.
+Celestial Warcry Effect
+Warcry Skin, Celestial
+Cost: 135
+Your Warcry becomes a Celestial Effect.
+Infernal Cry
+You will explode if you die with this debuff.
+BuffGroupsID
+31
+IsBuffDefinition
+1
+BuffMergeModesID
+3
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

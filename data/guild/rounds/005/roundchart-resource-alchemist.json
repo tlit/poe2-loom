@@ -1,0 +1,592 @@
+{
+ "nodes": [
+  {
+   "id": "hand-of-chayula",
+   "label": "Hand of Chayula",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "The only attack: dashes in, applies Despair, deposits 10 Decay a hit",
+   "detail": [
+    "20% of damage as extra Chaos in 1.0 (line 652)",
+    "Attack time 100% of base plus 0.5 s (line 993), about 1.2 s",
+    "Pressed about every 8 s on a boss, so its Decay is small"
+   ],
+   "supports": [
+    "Withering Touch"
+   ]
+  },
+  {
+   "id": "despair",
+   "label": "Despair",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Curse socketed in Hand of Chayula; the only Chaos penetration layer",
+   "detail": [
+    "−41% to −49% Chaos Resistance, 20% more area in 1.0 (line 631)",
+    "Heightened Curse +25% magnitude",
+    "Counted as a flat ×1.25 to allow for boss curse reduction"
+   ],
+   "supports": [
+    "Heightened Curse"
+   ]
+  },
+  {
+   "id": "essence-drain",
+   "label": "Essence Drain",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "The depositor: 227.4 Decay/s and 454.8 Chaos DoT/s for 4 s",
+   "detail": [
+    "Gem 20, 0.8 s cast (line 945)",
+    "Socketed in Cast on Charm Use; also self-cast to open",
+    "DoT worth about 1.25k DPS in the floor"
+   ],
+   "supports": [
+    "Efficiency II"
+   ]
+  },
+  {
+   "id": "decay",
+   "label": "Decay",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "The bank: Decay held on the boss, cashed at 13 Chaos each",
+   "detail": [
+    "Reading A (a level): about 247 Decay per Wrath, 6.2k floor",
+    "Reading B (accumulates over 4 s): about 930 Decay, about 20k DPS",
+    "Day-one test 1 decides which"
+   ]
+  },
+  {
+   "id": "herald-of-chayula",
+   "label": "Herald of Chayula",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Attack hits inflict 10 Decay; killing blows explode",
+   "detail": [
+    "Granted by Herald of the Dreamer (line 767)",
+    "13 Chaos per Decay, 2.8 m, 50% more from a Unique (datamined page)",
+    "Page says 'Using this Skill Consumes Decay to explode a target'",
+    "Concentrated Area left out of the floor"
+   ],
+   "supports": [
+    "Concentrated Area"
+   ]
+  },
+  {
+   "id": "dreamers-wrath",
+   "label": "Dreamer's Wrath",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Withdrawal button, but missing: no page, cost or cooldown",
+   "detail": [
+    "Granted by Herald of the Dreamer (line 767)",
+    "Assumed to be pressed once per 4 s cycle",
+    "Whether it takes supports is unknown"
+   ],
+   "supports": []
+  },
+  {
+   "id": "decay-explosion",
+   "label": "Decay explosion",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Boss blast: Decay × 13 Chaos; 6.2k floor, about 20k on Reading B",
+   "detail": [
+    "(227 + ~20) × 13 × 1.9 × 1.735 × 1.5 × 1.25 ≈ 19.8k per 4 s",
+    "Plus Essence Drain DoT about 1.25k",
+    "Excludes Concentrated Area, the Ignite and Explosive Transmutation"
+   ]
+  },
+  {
+   "id": "unravelling",
+   "label": "Unravelling",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Chaos contributes to Flammability and Ignite: closes the loop",
+   "detail": [
+    "1.0 option, requires Waking Dream (lines 759–761)",
+    "Taken third, before Choice of Power",
+    "Without it a pure Chaos build never Ignites"
+   ]
+  },
+  {
+   "id": "ignite",
+   "label": "Ignite",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Chaos hits Ignite; may only happen once per Wrath on a boss",
+   "detail": [
+    "Essence Drain's projectile may not deal a Hit, or may not beat a boss's threshold",
+    "Wrath almost certainly Ignites",
+    "Ignite damage not in the floor"
+   ]
+  },
+  {
+   "id": "fireflower",
+   "label": "Fireflower",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Take 100 Fire when you Ignite: the self-hit that fires the Rubies",
+   "detail": [
+    "About 25 Life per Ignite at 75% Fire resistance",
+    "Must count as 'from a Hit' for the Ruby; not re-checked for 1.0"
+   ]
+  },
+  {
+   "id": "ruby-charms",
+   "label": "Ruby Charm",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Two Rubies, 20 charges each, used on a Fire hit",
+   "detail": [
+    "40 charges, 4 s duration",
+    "Re-arm about every 3.6 s if Blooms refill each charm",
+    "Shared Bloom pool would force one Ruby"
+   ]
+  },
+  {
+   "id": "bijouborne",
+   "label": "Bijouborne",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Extra Charm slots; grants Cast on Charm Use",
+   "detail": [
+    "+2 Charm Slots, about +50% Charm Charges gained",
+    "Lowest reduced Charm Effect Duration roll preferred"
+   ]
+  },
+  {
+   "id": "cast-on-charm-use",
+   "label": "Cast on Charm Use",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "2 Energy per charge; recasts Essence Drain for free",
+   "detail": [
+    "Level 11 from Bijouborne",
+    "Cap 10 Energy per 0.1 s base cast: 80 for Essence Drain",
+    "Level 11 already adds about +30% Energy gained"
+   ],
+   "supports": [
+    "Essence Drain"
+   ]
+  },
+  {
+   "id": "hollow-mask",
+   "label": "The Hollow Mask",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Grants Wildwood's Gifts; Life, 15% Phys DR, Remnant efficiency",
+   "detail": [
+    "−10% to all Elemental Resistances to repay",
+    "Runemastered version adds +54 Runic Ward"
+   ]
+  },
+  {
+   "id": "wildwoods-gifts",
+   "label": "Wildwood's Gifts",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Drops an Ancient Bloom every 1.21–1.4 s",
+   "detail": [
+    "Granted by The Hollow Mask"
+   ],
+   "supports": [
+    "Harmonic Remnants I"
+   ]
+  },
+  {
+   "id": "ancient-blooms",
+   "label": "Ancient Blooms",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Each Bloom restores 5 charm and flask charges: the fuel line",
+   "detail": [
+    "Hidden stats on the cached page",
+    "Per-charm or shared pool is unread (test 4)"
+   ]
+  },
+  {
+   "id": "into-the-breach",
+   "label": "Into the Breach",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Purple Flames: 6 stacks of 12.25% extra Chaos, ×1.735",
+   "detail": [
+    "Granted by Waking Dream",
+    "Choice of Power makes every Flame Purple, +50% Remnant effect",
+    "Stacks capped at 6 by arrival rate, not 10"
+   ],
+   "supports": [
+    "Remnant Potency I"
+   ]
+  },
+  {
+   "id": "explosive-transmutation",
+   "label": "Explosive Transmutation",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Remnant pickups explode for Runic Ward; map clear only",
+   "detail": [
+    "7–30 Ward, 0.5 s cooldown",
+    "Elemental Discharge consumes pack Ignites",
+    "Counted at zero on bosses; spends the last defence layer"
+   ],
+   "supports": [
+    "Elemental Discharge"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "hand-of-chayula",
+   "to": "despair",
+   "kind": "enables",
+   "label": "applies curse"
+  },
+  {
+   "from": "hand-of-chayula",
+   "to": "decay",
+   "kind": "sustains",
+   "label": "10 Decay a hit"
+  },
+  {
+   "from": "herald-of-chayula",
+   "to": "decay",
+   "kind": "enables",
+   "label": "hits inflict Decay"
+  },
+  {
+   "from": "essence-drain",
+   "to": "decay",
+   "kind": "sustains",
+   "label": "227 Decay/s"
+  },
+  {
+   "from": "herald-of-chayula",
+   "to": "dreamers-wrath",
+   "kind": "enables",
+   "label": "same ascendancy"
+  },
+  {
+   "from": "decay",
+   "to": "dreamers-wrath",
+   "kind": "enables",
+   "label": "banked balance"
+  },
+  {
+   "from": "dreamers-wrath",
+   "to": "decay-explosion",
+   "kind": "triggers",
+   "label": "13 Chaos per Decay"
+  },
+  {
+   "from": "despair",
+   "to": "decay-explosion",
+   "kind": "scales",
+   "label": "×1.25"
+  },
+  {
+   "from": "into-the-breach",
+   "to": "decay-explosion",
+   "kind": "scales",
+   "label": "×1.735 Chaos"
+  },
+  {
+   "from": "essence-drain",
+   "to": "decay-explosion",
+   "kind": "scales",
+   "label": "DoT 1.25k"
+  },
+  {
+   "from": "unravelling",
+   "to": "ignite",
+   "kind": "enables",
+   "label": "Chaos ignites"
+  },
+  {
+   "from": "decay-explosion",
+   "to": "ignite",
+   "kind": "enables",
+   "label": "big Chaos hit"
+  },
+  {
+   "from": "essence-drain",
+   "to": "ignite",
+   "kind": "enables",
+   "label": "projectile, if a hit"
+  },
+  {
+   "from": "ignite",
+   "to": "fireflower",
+   "kind": "triggers",
+   "label": "100 Fire self-hit"
+  },
+  {
+   "from": "fireflower",
+   "to": "ruby-charms",
+   "kind": "triggers",
+   "label": "Fire from a Hit"
+  },
+  {
+   "from": "bijouborne",
+   "to": "cast-on-charm-use",
+   "kind": "enables",
+   "label": "grants"
+  },
+  {
+   "from": "ruby-charms",
+   "to": "cast-on-charm-use",
+   "kind": "triggers",
+   "label": "80 Energy"
+  },
+  {
+   "from": "cast-on-charm-use",
+   "to": "essence-drain",
+   "kind": "triggers",
+   "label": "free recast"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "wildwoods-gifts",
+   "kind": "enables",
+   "label": "grants"
+  },
+  {
+   "from": "wildwoods-gifts",
+   "to": "ancient-blooms",
+   "kind": "enables",
+   "label": "Bloom every 1.2 s"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "ruby-charms",
+   "kind": "sustains",
+   "label": "5 charges each"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "explosive-transmutation",
+   "kind": "triggers",
+   "label": "pickup"
+  },
+  {
+   "from": "into-the-breach",
+   "to": "explosive-transmutation",
+   "kind": "triggers",
+   "label": "pickup"
+  },
+  {
+   "from": "explosive-transmutation",
+   "to": "ignite",
+   "kind": "conflicts",
+   "label": "consumes Ignite"
+  }
+ ],
+ "groups": [
+  {
+   "id": "decay-bank",
+   "label": "The Decay bank",
+   "note": "",
+   "nodes": [
+    "hand-of-chayula",
+    "despair",
+    "essence-drain",
+    "decay",
+    "herald-of-chayula",
+    "dreamers-wrath",
+    "decay-explosion"
+   ]
+  },
+  {
+   "id": "self-ignite-loop",
+   "label": "Self-ignite loop",
+   "note": "",
+   "nodes": [
+    "unravelling",
+    "ignite",
+    "fireflower",
+    "ruby-charms",
+    "bijouborne",
+    "cast-on-charm-use"
+   ]
+  },
+  {
+   "id": "remnant-fuel",
+   "label": "Remnant fuel",
+   "note": "",
+   "nodes": [
+    "hollow-mask",
+    "wildwoods-gifts",
+    "ancient-blooms",
+    "into-the-breach",
+    "explosive-transmutation"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Withdrawal button is unread",
+   "detail": "Every number cashes out through Dreamer's Wrath, which has no page, so its cost, cooldown and supports are unknown and the 4 s rhythm is an assumption. The Crit Engineer, Minion Conductor and Trigger Architect add that the Herald of Chayula page says using that skill consumes Decay, so Herald may be the real detonator and Concentrated Area may belong in the floor.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Racer",
+    "The Trigger Architect",
+    "The Crit Engineer",
+    "The Minion Conductor",
+    "The Ailment Scholar",
+    "The Defence Auditor"
+   ],
+   "nodes": [
+    "dreamers-wrath",
+    "herald-of-chayula"
+   ]
+  },
+  {
+   "title": "Floor reading too pessimistic",
+   "detail": "Line 945 says '227.4 Decay Per Second', a rate that reads naturally as building up over the 4 s debuff, so Reading B (about 20k) is the likelier one. The Ailment Scholar, Attack Savant, Crit Engineer and Trigger Architect all say to keep 6.2k as the floor but explain why Reading A is plausible at all.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "decay",
+    "decay-explosion"
+   ]
+  },
+  {
+   "title": "Loop may fire once per Wrath",
+   "detail": "If Essence Drain's projectile does not Hit, or cannot Ignite past a pinnacle's threshold, only the Wrath lights Fireflower, so the 3.6 s Ruby cycle misses the 4 s Wrath and the free Drains drift. The Ailment Scholar, Crit Engineer and Trigger Architect want that slower cadence counted.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Crit Engineer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "ignite",
+    "ruby-charms",
+    "essence-drain"
+   ]
+  },
+  {
+   "title": "Weakest defences this round",
+   "detail": "The Defence Auditor sums it up: about 4,500 Life, 1,100–1,400 Armour, 15% PDR and a 40–140 Ward pool that Explosive Transmutation spends, while you stand still to press Wrath. The Minion Conductor adds that the Spirit bill for five persistent skills is unpriced against about 112.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Defence Auditor",
+    "The Minion Conductor"
+   ],
+   "nodes": [
+    "explosive-transmutation",
+    "hollow-mask",
+    "dreamers-wrath"
+   ]
+  },
+  {
+   "title": "Energy maths ignores level 11",
+   "detail": "The Attack Savant points out that Bijouborne's level 11 Cast on Charm Use already has increased Energy gained, so one Ruby gives about 52 and two overshoot 80. It still works, but free Essence Drains fire more often and the Mana ledger is off.",
+   "severity": "low",
+   "factcheck": true,
+   "by": [
+    "The Attack Savant",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "cast-on-charm-use",
+    "ruby-charms"
+   ]
+  },
+  {
+   "title": "Curse inside an attack?",
+   "detail": "The Ailment Scholar and Defence Auditor question whether Hand of Chayula carries a socketed curse and whether Heightened Curse reaches it there, so the ×1.25 may be zero. The Defence Auditor also notes that one Essence Drain cannot be both in Cast on Charm Use and self-cast to open.",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Defence Auditor",
+    "The Minion Conductor"
+   ],
+   "nodes": [
+    "despair",
+    "hand-of-chayula"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Decay as a bank account",
+   "detail": "Every critic called it the most original engine in the round. Essence Drain's 227.4 Decay/s deposits, Herald of Chayula withdraws at 13 Chaos per Decay with 50% more on Uniques, and the Trigger Architect called the self-ignite re-deposit 'the machine of the round'.",
+   "value": "high",
+   "by": [
+    "The Trigger Architect",
+    "The Ailment Scholar",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Minion Conductor",
+    "The Pinnacle Racer"
+   ],
+   "nodes": [
+    "essence-drain",
+    "decay",
+    "decay-explosion"
+   ]
+  },
+  {
+   "title": "Exact Cast on Charm Use sizing",
+   "detail": "The Ailment Scholar, Crit Engineer and Defence Auditor praised two Rubies × 20 × 2 = 80 matching Essence Drain's 0.8 s cap with no Energy bonus assumed, so both charms firing together is a strength rather than waste.",
+   "value": "high",
+   "by": [
+    "The Ailment Scholar",
+    "The Crit Engineer",
+    "The Defence Auditor",
+    "The Minion Conductor",
+    "The Pinnacle Racer"
+   ],
+   "nodes": [
+    "ruby-charms",
+    "cast-on-charm-use"
+   ]
+  },
+  {
+   "title": "Unravelling really closes the loop",
+   "detail": "The Pinnacle Racer and Attack Savant liked that Unravelling is used where it matters: without it a pure Chaos build never Ignites. Taking it third means the loop runs before Choice of Power, and Purple stacks are honestly capped at 6.",
+   "value": "medium",
+   "by": [
+    "The Pinnacle Racer",
+    "The Attack Savant",
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "unravelling",
+    "ignite",
+    "into-the-breach"
+   ]
+  }
+ ]
+}
