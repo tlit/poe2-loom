@@ -10,7 +10,7 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { normaliseTree, parseTreeText, fetchText, pobTreeUrl, listPobVersions, summariseAllocation, slug } from './lib/tree.mjs';
 import { analysisPrompt, chatPrompt, pasteChatPrompt, aboutCard } from './lib/prompts.mjs';
-import { KINDS, itemOf, resolveDisplay, resolvePrompt, parseProposal, applyProposal, applySuggestion } from './lib/loose-ends.mjs';
+import { KINDS, itemOf, resolveDisplay, resolvePrompt, parseProposal, applyProposal, applySuggestion, guardSuggestions } from './lib/loose-ends.mjs';
 import { promoteBuild } from './lib/guild.mjs';
 import { AGENTS, available, resolveAgent, runAgent, stopChild, signInStatus, openSignIn } from './lib/agents.mjs';
 
@@ -259,6 +259,8 @@ function saveAnalysis(text, allText, board, readings, cost, opts = {}) {
     if (card?.src) readings[path.basename(card.src)] = { name: rd.name, type: rd.type, text: rd.text };
   }
   writeJson(F.readings, readings);
+  const guarded = guardSuggestions(readAnalysis(), parsed); // picks wait for the player's Add
+  if (opts.notes) opts.notes.push(...guarded);
   parsed.at = Date.now();
   if (cost) parsed.cost = cost;
   if (fs.existsSync(F.analysis)) fs.copyFileSync(F.analysis, F.analysis.replace(/analysis\.json$/, 'analysis.prev.json'));
@@ -315,7 +317,9 @@ async function doAnalyse() {
     if (before && before !== appFingerprint()) runEvent(kind, { type: 'text', text: 'Warning: app files changed during this Analyse run. Check git status before trusting them.' });
     if (run?.stopped) return runEvent(kind, { type: 'error', text: 'Stopped.' });
     if (r.isError) return runEvent(kind, { type: 'error', text: r.text || `${AGENTS[agent].label} returned an error.` });
-    const err = saveAnalysis(r.text, r.allText, board, readings, r.cost);
+    const notes = [];
+    const err = saveAnalysis(r.text, r.allText, board, readings, r.cost, { notes });
+    if (!err && notes.length) runEvent(kind, { type: 'text', text: notes.join(' ') });
     runEvent(kind, err ? { type: 'error', text: err } : { type: 'done' });
   } catch (e) {
     runEvent(kind, { type: 'error', text: e.message });

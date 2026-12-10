@@ -99,7 +99,7 @@ chat, the Flow view and its panels, into a link to the poe2db page with the card
   `{ title, detail, value, status: open|added|declined, nodes, add: { nodes[], edges[], supports: [{ node, name }],
   gear[] } }`. Additions only for now (changes and removals go in `next`). Nothing in `add` goes into the chart or
   the Gear panel until the player presses Add (`/api/suggestion`, `applySuggestion()` in `lib/loose-ends.mjs`);
-  Not now marks it declined, Undo takes the last one added back out. Never offer a declined one again unchanged,
+  Not now marks it declined, Undo takes the last one added back out. Every Analyse reply passes through `guardSuggestions()` (same file): suggestions it dropped come back, Added and Not now statuses stand, and any open suggestion's pieces it wrote into the build are taken back out. Never offer a declined one again unchanged,
   and do not write a pick straight into the build unless the player asks.
 - **Resolve requests.** Each loose end has an Ask Counsel button; the player may add a note. That run gets no
   Edit or Write, and must end its reply with one ```` ```loom-change ```` JSON block (format in
