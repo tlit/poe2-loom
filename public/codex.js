@@ -1,6 +1,6 @@
 // The Codex: every skill, support, unique and mechanic snapshotted from poe2db (data/codex.json).
 // Any mention of one, anywhere on the page, becomes a link to its poe2db page with a tooltip card on hover.
-import { api, esc, clamp, emit } from './core.js';
+import { api, esc, clamp, emit, toast } from './core.js';
 
 let entries = [];          // [{ name, slug, url, kind, icon, eras }]
 let bySlug = new Map();
@@ -74,13 +74,15 @@ function relink() {
 }
 
 // ---------- tooltip card ----------
-const val = (t) => esc(t).replace(/\{\{(.*?)\}\}/g, '<b>$1</b>');
+// poe2db sometimes hands over raw floats (0.57142857142857%): round them to two places for reading
+const tidy = (t) => String(t ?? '').replace(/\d+\.\d{3,}/g, (m) => String(+(+m).toFixed(2)));
+const val = (t) => esc(tidy(t)).replace(/\{\{(.*?)\}\}/g, '<b>$1</b>');
 function lineHtml(l, fresh) {
   if (l.c === 'sep') return '<div class="tip-sep"></div>';
   const mark = fresh ? ' is-new' : '';
   if (l.c === 'prop') {
     const i = l.t.indexOf(': ');
-    return `<div class="cx-prop${mark}">${i > 0 ? `${esc(l.t.slice(0, i))}: <b>${esc(l.t.slice(i + 2))}</b>` : esc(l.t)}</div>`;
+    return `<div class="cx-prop${mark}">${i > 0 ? `${esc(tidy(l.t.slice(0, i)))}: <b>${esc(tidy(l.t.slice(i + 2)))}</b>` : esc(tidy(l.t))}</div>`;
   }
   if (l.c === 'req') return `<div class="cx-prop">${esc(l.t)}</div>`;
   if (l.c === 'desc') return `<div class="cx-desc">${val(l.t)}</div>`;
@@ -133,10 +135,59 @@ function show(e, link) {
 }
 function hide() { clearTimeout(showTimer); shownFor = null; if (pop) pop.hidden = true; }
 
-export async function loadCodex() {
-  try { index(await api('/api/codex')); } catch { index(null); }
+// A fetch that fails (Loom restarting as the page loads) is tried again, rather than leaving the chart without
+// its art and links until the next reload.
+let retry = null;
+export async function loadCodex(tries = 0) {
+  clearTimeout(retry);
+  try { index(await api('/api/codex')); } catch (err) {
+    if (!byName.size) index(null);
+    console.error('Codex did not load', err);
+    // say so once, so a chart without its art is never a mystery
+    if (tries === 2) toast(`The Codex did not load (${err.message}). Retrying; icons and poe2db links are missing until it does.`, 'bad');
+    if (tries < 20) retry = setTimeout(() => loadCodex(tries + 1), Math.min(500 * 2 ** tries, 10000));
+    return;
+  }
   relink();
   emit('codex-loaded');
+}
+
+// Every Codex entry, for pickers
+export const codexEntries = () => [...byName.values()];
+export const codexByName = (name) => byName.get(String(name || '').trim().toLowerCase()) || null;
+const cardLines = (e) => (e?.eras?.one || e?.eras?.pre)?.lines || [];
+
+// Skills an item grants, read off its card ("Grants Skill: Level 2 Wildwood's Gifts").
+export function grantsOf(e) {
+  return cardLines(e).map((l) => /^Grants Skill:\s*(?:Level\s+(\d+)\s+)?(.+?)\s*$/i.exec(l.t || '')).filter(Boolean)
+    .map((m) => ({ skill: m[2], level: m[1] ? Number(m[1]) : null, entry: codexByName(m[2]) }));
+}
+
+// Chart nodes a granted skill shows up as: nodes named after the skill, or nodes whose name its card
+// describes (Wildwood's Gifts' card is all about "Ancient Blooms"). Short or generic names are skipped.
+export function grantTargets(grant, nodes, itemNode) {
+  const skill = grant.skill.toLowerCase();
+  const text = cardLines(grant.entry).map((l) => l.t || '').join(' ').toLowerCase().replace(/\{\{|\}\}/g, '');
+  const stem = (s) => s.toLowerCase().replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim().replace(/s$/, '');
+  return nodes.filter((n) => {
+    if (!n?.label || n === itemNode || n.type === 'payoff' || n.type === 'gap') return false;
+    const l = n.label.toLowerCase();
+    if (l.includes(skill)) return true;
+    const st = stem(n.label);
+    return st.length >= 6 && st.includes(' ') && text.includes(st);
+  });
+}
+
+// Every item-to-skill grant in a chart: [{ item, entry, grant, targets }]
+export function grantLinks(nodes) {
+  const out = [];
+  for (const n of nodes || []) {
+    if (!n?.label) continue;
+    for (const e of codexIn(n.label).filter((x) => x.kind === 'unique' || x.kind === 'item')) {
+      for (const g of grantsOf(e)) out.push({ item: n, entry: e, grant: g, targets: grantTargets(g, nodes, n) });
+    }
+  }
+  return out;
 }
 
 // Codex entries named in a piece of text, in the order they appear (longest name wins where names overlap).
@@ -167,6 +218,24 @@ export async function initCodex() {
     const [, link] = entryFor(ev.target);
     if (link && !link.contains(ev.relatedTarget)) hide();
   });
+  // the keyboard gets the same card: tabbing onto a Codex link shows it, tabbing away hides it
+  let touchAt = 0;
+  document.addEventListener('pointerdown', (ev) => { if (ev.pointerType !== 'mouse') touchAt = Date.now(); }, true);
+  document.addEventListener('focusin', (ev) => {
+    if (Date.now() - touchAt < 800) return;
+    const [e, link] = entryFor(ev.target);
+    if (e && link !== shownFor) show(e, link);
+  });
+  document.addEventListener('focusout', (ev) => {
+    const [, link] = entryFor(ev.target);
+    if (link && link === shownFor) hide();
+  });
+  document.addEventListener('click', (ev) => {
+    if (!matchMedia('(hover: none)').matches) return;
+    const [e, link] = entryFor(ev.target);
+    if (!e || link === shownFor) return;
+    ev.preventDefault(); show(e, link);
+  }, true);
   document.addEventListener('scroll', hide, true);
   document.addEventListener('mousedown', hide, true);
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') hide(); });

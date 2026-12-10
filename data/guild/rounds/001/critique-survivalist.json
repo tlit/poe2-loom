@@ -1,0 +1,351 @@
+{
+ "round": 1,
+ "persona": "survivalist",
+ "personaName": "The Hardcore Survivalist",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "001-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 5,
+    "budget": 2
+   },
+   "overall": 6,
+   "plaudits": [
+    "The core claim holds up. The 1.0 notes say The Pandemonius makes Hits against Frozen enemies treat Monster Elemental Resistances as inverted, and the 2.33x and 7x figures are correct for the stated resistances.",
+    "Snap is a smart find. Its cooldown is removed in 1.0, which makes it eligible for the Idle Hands Puppets, and it can consume Freeze several times on Rares and Uniques.",
+    "Honest about what it doesn't know. The build flags Puppet hits, Heavy Frost and the order of penetration and inversion as untested, and doesn't count them as damage.",
+    "Turning 'monsters have +% Elemental Resistances' from a map mod you reroll into one you want is real lateral thinking."
+   ],
+   "criticisms": [
+    "You missed the best defensive line on your own amulet. The 1.0 Pandemonius also has 'Blind Chilled enemies on Hit', and Heart of Ice chills everything in your Presence. That is a free Blind layer the defences list never mentions.",
+    "Count the layers. There is one pool (Energy Shield, 4–6k, unsourced), no mitigation layer, no recovery listed and no ailment protection. Chill and 'stay at range' are not layers. That is one and a half layers, which is not enough for Hardcore.",
+    "All the boss damage depends on keeping a pinnacle boss Frozen. Bosses build up Freeze slowly and get Freeze resistance after each one. When the boss is not Frozen there is no inversion, and the build is a cold caster with no penetration on purpose: a weak one.",
+    "Snap consumes Freeze. 'Multiple times' on Uniques does not say the Freeze stays on after the first Snap. If it doesn't, your boss button ends your own multiplier.",
+    "Staying on Full Mana for Idle Hands conflicts with casting four spells nonstop, and nothing is planned for mana sustain beyond one ring.",
+    "Two chase uniques, both new 1.0 copies, are required before the build works at all. That is not reachable in SSF."
+   ],
+   "suggestions": [
+    "Write the Pandemonius Blind into the defences, and aim for 'Blind effect' or 'chance to evade Blinded enemies' keywords if the 1.0 tree has them.",
+    "Add a real mitigation layer: Evasion/ES hybrid bases for Deflection, or Mind over Matter-style Mana buffering if it exists in 1.0, since you already stack Mana.",
+    "Keep a cold penetration support in reserve for non-Frozen phases, and test whether penetration is applied after inversion before you commit to removing all of it.",
+    "Plan a levelling defence with ES recharge and a Thawing Charm. Freeze on you is the classic Hardcore death for casters."
+   ],
+   "factcheck": [
+    {
+     "claim": "The Pandemonius makes Frozen enemies' Elemental Resistances count as inverted, and grants Heart of Ice",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt lines 287–289. The same line also grants 'Blind Chilled enemies on Hit' and 50–100% Cold Resistance; the build left out the Blind."
+    },
+    {
+     "claim": "Snap's cooldown is removed and it can consume Freeze multiple times on Rare and Unique enemies",
+     "verdict": "ok",
+     "note": "Lines 896 and 910. Its cast time also rises to 0.75 s. The notes do not say whether the Freeze stays on between consumes."
+    },
+    {
+     "claim": "Idle Hands Puppets cast damaging, non-Channelling, non-Buff, no-cooldown spells from the first Weapon Set, with a Skill Speed stack per different spell",
+     "verdict": "ok",
+     "note": "Line 250. Whether Puppet hits count as your Hits for the inversion is not stated anywhere."
+    }
+   ],
+   "comment": "Clever maths and a thin shell. One pool, no mitigation, and the best defence on the amulet was left out. Find the Blind, add a second layer, and I'll stand next to it."
+  },
+  {
+   "build": "001-bosser",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "The 1.0 claims check out: Earthbreaker's 35% Surpassing chance, Hrimnor's Hymn's extra Aftershock now stacking with chance, Supercharged Slam charging while moving, and Brutality II as 30% extra Physical.",
+    "The hit count is laid out openly, and the additive-or-multiplicative uncertainty is named, not hidden.",
+    "Titanrot Cataphract's Cannot be Light Stunned is the right answer for a channel that must not break.",
+    "Offering Mysterious Lineage as the swap when you are dying is the right instinct."
+   ],
+   "criticisms": [
+    "Boneshatter cannot cause Stun buildup (poe2db). It is not a pack clearer that 'charges up'. It only pays out its Endurance Charges and Shockwave on enemies that something else has Primed.",
+    "Brutality II is socketed on both Supercharged Slam and Boneshatter. Pre-1.0 rules allow each support gem in only one skill. Unless 1.0 changed that, one of those sockets is empty.",
+    "Counting layers: Armour (unsourced 20–30k), Life (5k only with Lineage), 0.5% regen, and Guard from a body that must be a new copy. There is no ailment protection apart from a vague charm line, and no leech or life on hit while you channel. A long channel facing a big telegraph is how Titans die.",
+    "Titanrot only stops Light Stuns. A Heavy Stun or Freeze still eats the whole release, and nothing addresses Freeze.",
+    "Runemastering the Hymn is required and unconfirmed for 1.0. If it falls through, the required weapon is a level-4 mace.",
+    "Mountain Splitter's +0.33 on a single boss is optimistic accounting."
+   ],
+   "suggestions": [
+    "Replace Boneshatter's Brutality II with a different support, and drop Boneshatter as a 'clear' skill. Let Rolling Slam clear, and save Boneshatter for primed bosses.",
+    "Take Mysterious Lineage by default in Hardcore, and treat Mountain Splitter as the luxury.",
+    "Add a Thawing Charm specifically, plus 'Stun Threshold' and 'Freeze Threshold' tree keywords.",
+    "Find a recovery layer that works while channelling: life leech on the slam, or a flask with recovery-rate investment."
+   ],
+   "factcheck": [
+    {
+     "claim": "Hrimnor's Hymn's additional Aftershock now stacks with chance-based Aftershock stats",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt line 1721."
+    },
+    {
+     "claim": "Boneshatter clears packs and charges up Endurance Charges before the boss",
+     "verdict": "wrong",
+     "note": "The poe2db page says 'Cannot cause Stun buildup' and that it only Heavy Stuns enemies already Primed. Line 918 grants charges only when it Stuns."
+    },
+    {
+     "claim": "Titanrot Cataphract grants Cannot be Light Stunned and Stone Ward",
+     "verdict": "ok",
+     "note": "Line 336. Existing items are not affected, so it needs a newly dropped copy."
+    }
+   ],
+   "comment": "Six and a half hits per press, and one Freeze ends the whole channel. Take the Lineage, sort out the charm, and stop listing Boneshatter as a clear skill."
+  },
+  {
+   "build": "001-diablo",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 2,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "Found and admitted the key problem itself: Boneshatter 'Cannot cause Stun buildup', so something else has to Prime. That is the most honest risk section here.",
+    "Stone Skin, then Hulking Form as Titan points is a defence-first order I approve of.",
+    "Cheap. No required uniques, and the rare mace fallback is listed as the required item.",
+    "Spotted that Hammer of the Gods' Hammerfall duration is unscalable in 1.0."
+   ],
+   "criticisms": [
+    "Supports are reused across skills: Brutality I and Heft on three skills, Concentrated Area on two. Pre-1.0 rules allow each support in one skill only. As written, the gem setup cannot be built.",
+    "Supercharged Slam is listed as 'clear' while doing the priming. In practice you channel to prime, then switch to Boneshatter, so the 'one button' Barbarian loop is a two-step combo with a channel in the middle.",
+    "Layers: Armour (8–12k, unsourced), Life (5k), Endurance Charges (from memory), and stun-lock as defence. There is no ailment protection, no recovery beyond a Life Flask, and no charm. Stun-lock does nothing against bosses that resist it.",
+    "Hammer of the Gods builds Glory from Heavy Stuns, which are rare on bosses. The 'ultimate' may show up when you least need it."
+   ],
+   "suggestions": [
+    "Give each skill its own supports. Put Stun I or Stun II on Supercharged Slam, since priming is its job.",
+    "Add a charm (Thawing or Stone), a life-regen or leech keyword, and Stun Threshold to the tree list.",
+    "Consider Earthquake or Rolling Slam as the primer for a cheaper, faster loop than a channel."
+   ],
+   "factcheck": [
+    {
+     "claim": "Boneshatter cannot cause Stun buildup itself",
+     "verdict": "ok",
+     "note": "Confirmed on the poe2db Boneshatter page (pre-1.0). The 1.0 notes don't change it."
+    },
+    {
+     "claim": "Brutality I is 25% of damage as extra Physical and 50% less Elemental",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt line 1157."
+    },
+    {
+     "claim": "Hammer of the Gods' Hammerfall duration is now unscalable",
+     "verdict": "ok",
+     "note": "Line 922. Line 651 also cuts its chance to not consume Glory to 20%, from 50%, which slows the ultimate further."
+    }
+   ],
+   "comment": "Honest about the stun problem, which is more than most. But four layers listed, one of them hope, and the same support socketed three times. Fix the gems and add a charm."
+  },
+  {
+   "build": "001-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "The Spiral Volley numbers are right: 60% more per Frenzy Charge, 2 chains per charge, and Added Attack Time.",
+    "The charge supply is costed out to seconds per charge, and the build admits that white packs won't feed it fast enough.",
+    "Briskwrap gives two real layers in one slot: Deflection from Evasion, plus flask charges from corpses.",
+    "Escape Shot is honestly marked as an escape, not travel."
+   ],
+   "criticisms": [
+    "Layers: Evasion, Deflection, 4.5–5k Life and flasks. That is a decent start, but there is no answer to big hits that get past Evasion, and no ailment protection beyond a charm 'for whatever juice brings'.",
+    "Tailwind and speed are listed as defences. They are not: they are speed you lose when you get hit.",
+    "The build needs a newly dropped Briskwrap, and Briskwrap is the whole recovery plan.",
+    "The Lightning Arrow supports come from memory and were not checked."
+   ],
+   "suggestions": [
+    "Add a Life recovery layer that doesn't depend on corpses, such as Life on Hit or leech, for boss rooms with no corpses.",
+    "Aim for 'Deflection' and 'Evasion' notables, and a chaos resistance target. Juiced maps kill evasion builds through chaos damage over time.",
+    "Plan an ailment answer by name: a Thawing Charm and a 'Freeze/Stun Threshold' keyword."
+   ],
+   "factcheck": [
+    {
+     "claim": "Spiral Volley: 60% more damage per Frenzy Charge, 2 chains per charge, +0.4 s is now Added Attack Time",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt line 867."
+    },
+    {
+     "claim": "Briskwrap: Deflection 20–30% of Evasion, eats a corpse every 3 s, 25% Frenzy Charge chance, flask charges",
+     "verdict": "ok",
+     "note": "Lines 213–214. Existing items are not affected."
+    },
+    {
+     "claim": "Combat Frenzy: one Frenzy Charge every 6.1–7.3 s",
+     "verdict": "unverified",
+     "note": "Pre-1.0 number, not mentioned in the 1.0 notes."
+    }
+   ],
+   "comment": "Evasion plus Deflection plus flasks is three layers, which I'll allow for a farmer. Stop counting movement speed as one, and get a chaos resistance target before juicing."
+  },
+  {
+   "build": "001-fresh",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 1,
+    "clarity": 3,
+    "originality": 2,
+    "budget": 5
+   },
+   "overall": 4,
+   "plaudits": [
+    "The 1.0 facts are right: Comet's 2.4 s base cast with the +1 s removed, and Living Bomb and Frost Bomb Infusions collected automatically.",
+    "Frost Bomb's Exposure before Comet is a sound combo: the boss is slowed and takes more damage.",
+    "The risks are asked as honest questions, which is exactly how to learn.",
+    "Cheap and SSF-friendly: no uniques."
+   ],
+   "criticisms": [
+    "Defence: 2–3k ES (a guess), Force of Will, and the reverse-jump as a 'dodge'. That is less than one real layer. A 2.4 s cast standing still with 2k ES will not survive Hardcore.",
+    "Force of Will takes damage from the same Mana pool that Comet's 173 cost drains. The two compete, so the layer is empty just when you need it.",
+    "Elemental Focus stops Comet from Chilling or Freezing anything. Frost Bomb's own Chill is unaffected, but you give up Freeze from the biggest cold hit you have.",
+    "Spell Echo on Comet is unconfirmed. Check it in game before you build around it."
+   ],
+   "suggestions": [
+    "Get Chaos resistance on your list, and treat 75% elemental resistances as the first job, not a rumour.",
+    "Defence first: aim for 'Energy Shield', 'Energy Shield Recharge' and 'Stun Threshold' on the tree. Use a Thawing Charm.",
+    "Replace Elemental Focus with a damage support that keeps ailments, so Comet can Freeze. Freeze is a defence: Frozen enemies don't hit you.",
+    "Use Frost Bomb's Chill and keep your distance. Cast Comet from outside the pack, never inside it."
+   ],
+   "factcheck": [
+    {
+     "claim": "Comet has a 2.4 s base cast time and no longer has +1 s to Total Cast Time",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt line 899."
+    },
+    {
+     "claim": "Infusions from Living Bomb and Frost Bomb are collected automatically",
+     "verdict": "ok",
+     "note": "Line 895, which adds Orb of Storms."
+    },
+    {
+     "claim": "Spell Echo works on Comet",
+     "verdict": "unverified",
+     "note": "Neither poe2db page as cached mentions 'Cascadable' or 'Repeatable'. Test it in game."
+    }
+   ],
+   "comment": "Lovely rock. You'll be standing under it for 2.4 seconds with two thousand shield, though. Cap resistances, then come back and talk about crits."
+  },
+  {
+   "build": "001-guide-writer",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 4,
+    "clarity": 5,
+    "originality": 2,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "Every important 1.0 claim is cited and checks out: Earthquake stacking patches, Earthbreaker at 35%, Hrimnor's fix, Boneshatter charges, the 25%/25% Armour Break values.",
+    "No required uniques, and a clear upgrade order. This is reachable in SSF.",
+    "Defence is costed: Armour, Life with Mysterious Lineage, Endurance Charges, the Jagged Ground slow and regen. That's five layers, more than anyone else here.",
+    "It caught that only one Brutality I can be socketed. Someone in this round read the rules."
+   ],
+   "criticisms": [
+    "Boneshatter 'finishes Heavy Stunned bosses', but it cannot build stun itself. Earthquake has to do the priming, and that is not said outright.",
+    "Ailment protection is a single charm. Freeze or a heavy stun in a stacked boss patch still kills.",
+    "Mysterious Lineage is the conditional pick here. In Hardcore it should come before Mountain Splitter by default.",
+    "Whether the Titan's extra Aftershocks trigger Earthquake's eruptions is unknown, and the boss damage depends on it."
+   ],
+   "suggestions": [
+    "Take Mysterious Lineage as standard; move Mountain Splitter last.",
+    "Put Stun I or Stun II somewhere so the Boneshatter finisher has primed targets.",
+    "Add 'Stun Threshold', 'Freeze Threshold' and 'Chaos Resistance' to the keywords."
+   ],
+   "factcheck": [
+    {
+     "claim": "Earthquake can lay Jagged Ground on top of an existing patch and has 100% base attack speed plus 0.2 s added attack time",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt line 919. The eruption delay is also now a detonation time."
+    },
+    {
+     "claim": "Boneshatter grants 1/2/3 Endurance Charges by rarity on stun",
+     "verdict": "ok",
+     "note": "Line 918. It still cannot cause Stun buildup, per the poe2db page."
+    },
+    {
+     "claim": "Earthbreaker now gives 35% Surpassing Aftershock chance",
+     "verdict": "ok",
+     "note": "Line 604."
+    }
+   ],
+   "comment": "Armour, Life, charges, slow, regen: five layers, all in the plan. Make Lineage the default and I'd run it in Hardcore SSF on day one."
+  },
+  {
+   "build": "001-returner",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "The 1.0 notes are read well: the Brute's 20% more damage, Roar's 3 s cooldown, Frost Mage's 6 s Ice Armour, and Bone Offering's 5% trigger.",
+    "It spots its own Brutality II problem: 50% less Elemental halves the Roar's Cold damage.",
+    "Low budget and self-found. The gear list is all rares.",
+    "Reviving minions as a wall is a fair part of a summoner's defence."
+   ],
+   "criticisms": [
+    "Layers: the minion wall, about 4–5k Life (a guess), resistances, and distance. There is no personal mitigation, no recovery beyond one flask, and no ailment protection. When the wall breaks, you are a naked Witch.",
+    "Feeding Frenzy II makes the wall take 30% more damage, which undermines the build's main defence.",
+    "Ice Armour making allies count as Frozen for the Roar is plausible but untested. The bug fix line says 'treated as Frozen for other effects'; it doesn't name Shattering Roar.",
+    "Spirit is the real limit, and the plan may fit only 1–2 Brutes. The damage depends on how many."
+   ],
+   "suggestions": [
+    "Drop Brutality II from the Brute. Use a support that doesn't cut the Roar's Cold damage.",
+    "Swap Feeding Frenzy II for a minion-life or minion-defence support until the army is stable.",
+    "Add a personal layer: Armour or Evasion on the body, plus a Life recovery keyword. Pick up Chaos resistance.",
+    "Take a Thawing Charm. A Frozen summoner can't recast Bone Offering."
+   ],
+   "factcheck": [
+    {
+     "claim": "Skeletal Brute deals 20% more damage; Shattering Roar 326–489 Cold at gem level 20; 3 s cooldown",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt line 950."
+    },
+    {
+     "claim": "Ice Armour makes allies count as Frozen, so the Brute's Roar can consume it",
+     "verdict": "unverified",
+     "note": "Line 1662 fixes Ice Armour 'treated as Frozen for other effects'. The Brute's Roar consumes Freeze 'on enemies and allies' (poe2db). Each half is confirmed; the combination is untested."
+    },
+    {
+     "claim": "Covenant of K'Tash drains Energy Shield and stops ES Recharge",
+     "verdict": "ok",
+     "note": "Line 737. On a Life build the drain costs nothing; it also grants ES recovery on kill, which a Life build doesn't use."
+    }
+   ],
+   "comment": "The army is a layer, but it's the only one you've got. Give the Witch something of her own to stand behind, and stop making the wall softer with Feeding Frenzy."
+  }
+ ],
+ "run": {
+  "secs": 98,
+  "lookups": 6,
+  "cost": 0.7505353,
+  "agent": "claude"
+ }
+}

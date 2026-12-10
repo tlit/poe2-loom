@@ -1,0 +1,487 @@
+{
+ "nodes": [
+  {
+   "id": "killing-palm",
+   "label": "Killing Palm",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Dashes, Culls and banks a Power Charge per kill; more for rarer monsters",
+   "detail": [
+    "Strike you use yourself, so Ancestral Call II's tags match (lesson L9)",
+    "1.0: dash chains to 2–4 extra targets (patch line 995)",
+    "Rapid Attacks II is 20% increased Attack Speed in 1.0 (was 25%)",
+    "It is also the build's only movement"
+   ],
+   "supports": [
+    "Rapid Attacks II",
+    "Charge Profusion II",
+    "Rage III",
+    "Ancestral Call II"
+   ]
+  },
+  {
+   "id": "lochtonial-caress",
+   "label": "Lochtonial Caress",
+   "type": "gear",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "5–10% on hit to grant Power Charges to Allies in Presence; runeforged for Runic Ward",
+   "detail": [
+    "Look for 8% or more on the Power Charge roll",
+    "Unverified: whether 'Allies in your Presence' includes you",
+    "If it does not, the gloves are Ward only and you lose about 25% of boss images",
+    "Runic Ward is about 800–1,200 (speculative)"
+   ]
+  },
+  {
+   "id": "way-of-the-stone",
+   "label": "Way of the Stone",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Turns gloves into Fist of Stone; nerfed in 1.0",
+   "detail": [
+    "The guide calls it 'Way of the Stonefist'",
+    "1.0: +2% crit (was 3%), 22% Attack AoE (was 32%), 33% faster ES recharge start (was 55%)",
+    "Per-level mods now per 2 levels (patch lines 770–774)"
+   ]
+  },
+  {
+   "id": "power-charges",
+   "label": "Power Charges",
+   "type": "resource",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Banked before the channel; each one consumed adds images",
+   "detail": [
+    "Aim for 3–4 on the buff bar before you hold Hollow Form",
+    "1.0: you cannot gain Power Charges while using Hollow Form (patch line 769)",
+    "Tree: only Overflowing Power keeps its +1 (line 806)"
+   ]
+  },
+  {
+   "id": "hollow-form-technique",
+   "label": "Hollow Form Technique",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "First Martial Artist pick; grants the Hollow Form channel",
+   "detail": [
+    "Second ascendancy trial while levelling"
+   ]
+  },
+  {
+   "id": "hollow-form",
+   "label": "Hollow Form",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Channel that spawns astral images; spends charges for more",
+   "detail": [
+    "Socketed attack: Whirling Assault",
+    "Brutality I replaces Blindside, which 'Can no longer be obtained' (line 1149)",
+    "Supports apply to the socketed skill 'if possible' (line 1118)",
+    "Heightened Charges: 25% chance a consume counts twice. It may not act on the socketed attack"
+   ],
+   "supports": [
+    "Heavy Swing",
+    "Heightened Charges",
+    "Magnified Area II",
+    "Brutality I"
+   ]
+  },
+  {
+   "id": "whirling-assault",
+   "label": "Whirling Assault",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Socketed Melee Attack each image performs once",
+   "detail": [
+    "1.0: 1.5 s added attack time, no Area per level (line 1001)",
+    "Quality is now 30% more Stun Buildup",
+    "About 0.7 effectiveness per spin (memory, speculative)"
+   ]
+  },
+  {
+   "id": "astral-images",
+   "label": "Astral images",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "About 2.5 per second, plus about 1.25 per charge consumed",
+   "detail": [
+    "Image rate is modelled, not looked up (day-one test 1)",
+    "The images are offence only; no defence rests on them"
+   ]
+  },
+  {
+   "id": "well-of-power",
+   "label": "Well of Power",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "5% max Mana per charge consumed; +20% Crit Damage Bonus after consume",
+   "detail": [
+    "Instilled on a rare ES/Evasion amulet",
+    "Pays for the channel during a burst",
+    "No 1.0 line found; pre-1.0 wording"
+   ]
+  },
+  {
+   "id": "gothic-quarterstaff",
+   "label": "Gothic Quarterstaff",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "13% base crit in 1.0; every image rolls its damage",
+   "detail": [
+    "Patch lines 1415–1417",
+    "Runemastered Gothic: 1.5 attacks per second",
+    "About 250 average physical early, about 330 at endgame"
+   ]
+  },
+  {
+   "id": "image-burst",
+   "label": "Image burst",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "About 24k boss DPS at mid gear: bank, then spend in 3 s bursts",
+   "detail": [
+    "About 1,620 per spin, about 8,100 per image",
+    "12.5 images per 5 s cycle ≈ 101k, plus Palm ≈ 18k",
+    "Stage 1 about 13k, stage 3 about 45k (no breakdown given)"
+   ]
+  },
+  {
+   "id": "wind-dancer",
+   "label": "Wind Dancer",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Evasion buff when enemies are close; from memory",
+   "detail": [
+    "Check its 1.0 Spirit cost",
+    "Sockets left empty on purpose"
+   ],
+   "supports": []
+  },
+  {
+   "id": "ghost-dance",
+   "label": "Ghost Dance",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Recovers ES on Evade; from memory",
+   "detail": [
+    "Check that it exists under this name at launch"
+   ],
+   "supports": []
+  },
+  {
+   "id": "evasion-es",
+   "label": "Evasion and ES",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "12–15k Evasion, 4.5k ES over 1.5k Life, Runic Ward on top",
+   "detail": [
+    "About 55–60% chance to Evade (pre-1.0 formula)",
+    "Chaos resistance +30% early, +50% for pinnacle bosses",
+    "Stun only answered by swapping in a Stone Charm"
+   ]
+  },
+  {
+   "id": "way-of-the-mountain",
+   "label": "Way of the Mountain",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Pays out on Immobilise; the build makes little Immobilise",
+   "detail": [
+    "Third pick; fourth is Martial Master (speculative)",
+    "Backed only by a wiki search",
+    "Judge: worse than the guide's Hollow Focus and Runic Meridians"
+   ]
+  },
+  {
+   "id": "hollow-focus",
+   "label": "Hollow Focus Technique",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Guide's pick, missing here along with Runic Meridians",
+   "detail": [
+    "Its Ghost (Tempest) Bells are missing from the build",
+    "The build names it only as the fallback for pick four"
+   ]
+  },
+  {
+   "id": "rend",
+   "label": "Rend",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Guide skill missing from this build",
+   "detail": [
+    "Its role in the guide was not captured here"
+   ],
+   "supports": []
+  },
+  {
+   "id": "pounce",
+   "label": "Pounce and Predator's Mark",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Guide's movement and mark, missing; a boss with no adds has no reposition",
+   "detail": [
+    "Also missing: Charge Regulation and the weapon-set split"
+   ],
+   "supports": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "killing-palm",
+   "to": "power-charges",
+   "kind": "sustains",
+   "label": "banks on kill"
+  },
+  {
+   "from": "way-of-the-stone",
+   "to": "lochtonial-caress",
+   "kind": "converts",
+   "label": "Stone-Fist version"
+  },
+  {
+   "from": "lochtonial-caress",
+   "to": "power-charges",
+   "kind": "sustains",
+   "label": "ally charge on hit?"
+  },
+  {
+   "from": "hollow-form-technique",
+   "to": "hollow-form",
+   "kind": "enables",
+   "label": "grants the channel"
+  },
+  {
+   "from": "power-charges",
+   "to": "hollow-form",
+   "kind": "scales",
+   "label": "consumed for images"
+  },
+  {
+   "from": "hollow-form",
+   "to": "power-charges",
+   "kind": "conflicts",
+   "label": "blocks charge gain"
+  },
+  {
+   "from": "well-of-power",
+   "to": "hollow-form",
+   "kind": "sustains",
+   "label": "mana per charge"
+  },
+  {
+   "from": "hollow-form",
+   "to": "astral-images",
+   "kind": "triggers",
+   "label": "spawns images"
+  },
+  {
+   "from": "whirling-assault",
+   "to": "astral-images",
+   "kind": "enables",
+   "label": "socketed attack"
+  },
+  {
+   "from": "astral-images",
+   "to": "image-burst",
+   "kind": "triggers",
+   "label": "one spin each"
+  },
+  {
+   "from": "gothic-quarterstaff",
+   "to": "image-burst",
+   "kind": "scales",
+   "label": "weapon damage, crit"
+  },
+  {
+   "from": "well-of-power",
+   "to": "image-burst",
+   "kind": "scales",
+   "label": "crit bonus after consume"
+  },
+  {
+   "from": "whirling-assault",
+   "to": "way-of-the-mountain",
+   "kind": "enables",
+   "label": "stun to Immobilise"
+  },
+  {
+   "from": "hollow-focus",
+   "to": "hollow-form",
+   "kind": "scales",
+   "label": "Ghost Bells"
+  },
+  {
+   "from": "wind-dancer",
+   "to": "evasion-es",
+   "kind": "scales",
+   "label": "evasion buff"
+  },
+  {
+   "from": "ghost-dance",
+   "to": "evasion-es",
+   "kind": "sustains",
+   "label": "ES on Evade"
+  },
+  {
+   "from": "lochtonial-caress",
+   "to": "evasion-es",
+   "kind": "scales",
+   "label": "Runic Ward"
+  },
+  {
+   "from": "pounce",
+   "to": "killing-palm",
+   "kind": "enables",
+   "label": "reach the boss"
+  },
+  {
+   "from": "rend",
+   "to": "image-burst",
+   "kind": "scales",
+   "label": "guide's extra skill"
+  }
+ ],
+ "groups": [
+  {
+   "id": "from-screenshots",
+   "label": "From the screenshots",
+   "note": "Both socket sets (Blindside swapped out), Lochtonial Caress at 8%+, Well of Power",
+   "nodes": [
+    "hollow-form",
+    "whirling-assault",
+    "killing-palm",
+    "lochtonial-caress",
+    "well-of-power"
+   ]
+  },
+  {
+   "id": "martial-artist",
+   "label": "Martial Artist picks",
+   "note": "Picks 3 and 4 differ from the guide",
+   "nodes": [
+    "hollow-form-technique",
+    "way-of-the-stone",
+    "way-of-the-mountain",
+    "hollow-focus"
+   ]
+  },
+  {
+   "id": "defence-layer",
+   "label": "Evasion and ES",
+   "note": "Both buffs come from memory",
+   "nodes": [
+    "wind-dancer",
+    "ghost-dance",
+    "evasion-es"
+   ]
+  },
+  {
+   "id": "guide-missing",
+   "label": "Guide skills missing",
+   "note": "",
+   "nodes": [
+    "rend",
+    "pounce"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Lone bosses give no charges",
+   "detail": "Killing Palm only grants charges on kills, so a boss with no adds leaves nothing to bank unless the unverified glove roll feeds you. The Juiced Farmer, the Hardcore Survivalist, the Off-Meta Alchemist and the League-Start Guide Writer all say the 101k burst falls apart there.",
+   "severity": "high",
+   "source": "critics",
+   "factcheck": false,
+   "nodes": [
+    "killing-palm",
+    "power-charges",
+    "lochtonial-caress"
+   ]
+  },
+  {
+   "title": "Heightened Charges may do nothing",
+   "detail": "The Off-Meta Alchemist notes that Whirling Assault never consumes a charge; Hollow Form does, and line 1118 says supports apply only 'if possible'. The 1.25 per charge factor may be zero, yet it is counted in the 24k.",
+   "severity": "high",
+   "source": "critics",
+   "factcheck": false,
+   "nodes": [
+    "hollow-form",
+    "image-burst"
+   ]
+  },
+  {
+   "title": "Brutality I was in notes",
+   "detail": "Every critic who fact-checked found its 1.0 wording at line 1157: 25% of Damage as Extra Physical, 50% less Elemental. Day-one test 3 is unneeded, and the League-Start Guide Writer puts the multiplier nearer 1.25 than 1.2.",
+   "severity": "medium",
+   "source": "critics",
+   "factcheck": true,
+   "nodes": [
+    "hollow-form"
+   ]
+  },
+  {
+   "title": "Weaker ascendancy picks",
+   "detail": "The judge rates Way of the Mountain and Martial Master as worse than the guide's Hollow Focus and Runic Meridians, because the build makes little Immobilise or Combo. The Returning Casual and the Hardcore Survivalist could not see what either pick does here.",
+   "severity": "medium",
+   "source": "both",
+   "factcheck": false,
+   "nodes": [
+    "way-of-the-mountain",
+    "hollow-focus"
+   ]
+  },
+  {
+   "title": "Missing Rend and Pounce",
+   "detail": "The judge lists Rend, Pounce with Predator's Mark, Charge Regulation and the weapon-set split as guide pieces this build lacks. The Off-Meta Alchemist adds that, with no movement beyond Palm's dash, you cannot reposition on a boss with no adds.",
+   "severity": "medium",
+   "source": "both",
+   "factcheck": false,
+   "nodes": [
+    "pounce",
+    "rend",
+    "killing-palm"
+   ]
+  },
+  {
+   "title": "Two buffs from memory",
+   "detail": "The Diablo Convert, Fresh Exile and the Hardcore Survivalist note that Wind Dancer and Ghost Dance both rest on pre-1.0 memory with no Spirit total. The only Stun answer for a channeller is a charm swap.",
+   "severity": "low",
+   "source": "critics",
+   "factcheck": false,
+   "nodes": [
+    "wind-dancer",
+    "ghost-dance",
+    "evasion-es"
+   ]
+  }
+ ],
+ "beyond": [
+  {
+   "title": "Test the ally charge roll",
+   "detail": "The guide assumes Lochtonial Caress feeds your own charges. This build makes it a day-one dummy test: Palm a dummy and watch your Power Charge count. That one check decides whether boss bursts are possible at all in 1.0, where Hollow Form blocks charge gain.",
+   "value": "high",
+   "nodes": [
+    "lochtonial-caress",
+    "power-charges"
+   ]
+  }
+ ]
+}

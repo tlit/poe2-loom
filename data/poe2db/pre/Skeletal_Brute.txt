@@ -1,0 +1,1525 @@
+# poe2db: Skeletal_Brute
+# source: https://poe2db.tw/us/Skeletal_Brute
+# fetched: 2026-12-09T18:18:23.722Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
+
+- Skeletal Brute SkillGemSkeletalBrute
+- Supported By /291
+- Skeletal Brute SkeletonBrutePlayerSummoned_
+Skeletal Brute
+Minion
+Warcry, Persistent, Physical, Payoff
+Tier: 13
+Level: (13—20)
+Reservation: (51—48) Spirit
+Requires: Level (52—90), (92—157) Int
+Activate to summon hard-hitting, Reviving Skeletal Brutes that can Stun Primed enemies and Warcry on Command. This Warcry Intimidates nearby enemies and Consumes Freeze on enemies and allies to deal damage in an Area around them.
+Minion Info
+display minion monster type [2]
+display statset no hit damage [1]
+is resummoning minion [1]
+minion base resummon time ms [12000]
+skeletal graft buff effect magnitude [60]
+Additional Effects From Quality:
+Minions cause (0—40)% more Stun buildup
+Minions have (0—30)% more Maximum Life
+Command
+Cost: (40—83) Mana
+base deal no damage [1]
+can perform skill while moving [1]
+command skill no command marker [1]
+minions do not move to skill target [1]
+movement speed +% final while performing action [-50]
+movement speed acceleration +% per second while performing action [160]
+movement speed while performing action locked duration % [50]
+skill is command [1]
+Initial Strike
+Cooldown Time: 4.00 s
+Attack Speed: 120% of base
+Attack Damage: 180% of base
+A Strike that causes a Heavy Stun on enemies that are Primed for Stun. Upon causing a Heavy Stun it will also create a Shockwave, dealing a large amount of damage in an area.
+Shockwave
++0.2 metres to Melee Strike Range
+active skill base area of effect radius [20]
+crushing blow [1]
+is area damage [1]
+melee conditional step distance [3]
+Skills can be managed in the Skills Panel.
+- Skeletal Brutes now grant 25% increased Immobilisation buildup (previously 60% increased Stun buildup).
+- Skeletal Brute: Now deals 20% more damage in general, and Command: Shattering Roar now deals 125-187 Cold Damage at Gem level 13 (previously 79-118), scaling up to 326-489 damage at Gem level 20 (previously 188-282). Additionally, its Cooldown is now 3 seconds (previously 8 seconds).
+Show hidden stats Open Video
+## Recommended Support Gems /5
+Tier | Gems
+1 | Magnified Area I, Bleed I, Impact Shockwave
+2 | Behead I, Minion Instability, Bidding I
+3 | Meat Shield II, Behead II, Muster
+4 | Hulking Minions, Impale
+5 | Culling Strike II, Heft, Bidding III
+## From /1
+Uncut Skill Gem (Level 13)
+## Level Effect /28
+Level | Requires Level | Int | Mana | Minion Level
+13 | 52 | 92 | 51 | 26
+14 | 58 | 103 | 51 | 28
+15 | 64 | 113 | 51 | 30
+16 | 66 | 116 | 51 | 32
+17 | 72 | 126 | 48 | 34
+18 | 78 | 137 | 48 | 36
+19 | 84 | 147 | 48 | 38
+20 | 90 | 157 | 48 | 40
+21 | | | 46 | 42
+22 | | | 46 | 44
+23 | | | 46 | 46
+24 | | | 46 | 48
+25 | | | 46 | 50
+26 | | | 45 | 52
+27 | | | 45 | 54
+28 | | | 45 | 56
+29 | | | 45 | 58
+30 | | | 45 | 60
+31 | | | 44 | 62
+32 | | | 44 | 64
+33 | | | 44 | 66
+34 | | | 44 | 68
+35 | | | 44 | 70
+36 | | | 43 | 72
+37 | | | 43 | 74
+38 | | | 43 | 76
+39 | | | 43 | 78
+40 | | | 43 | 80
+Acronym
+Stun, Melee, Warcry, Freeze, Shock, Consume, Heavy Stun, Command, Intimidate
+Id
+SkeletalBrute
+BaseType
+Skeletal Brute
+Class
+Skill Gems
+TargetTypes
+Any
+Type
+Minion, MinionsCanExplode, CreatesMinion, CreatesUndeadMinion, CreatesSkeletonMinion, HasReservation, Persistent, MultipleReservation, Physical, CommandableMinion
+ItemType
+Metadata/Items/Gems/SkillGemSkeletalBrute
+ActiveSkillsCode
+summon_skeleton_brute
+## Version history /4
+Version | Changes
+1.0.0 | - Skeletal Brutes now grant 25% increased Immobilisation buildup (previously 60% increased Stun buildup).
+- Skeletal Brute: Now deals 20% more damage in general, and Command: Shattering Roar now deals 125-187 Cold Damage at Gem level 13 (previously 79-118), scaling up to 326-489 damage at Gem level 20 (previously 188-282). Additionally, its Cooldown is now 3 seconds (previously 8 seconds).
+0.5.2 | * Fixed a bug where the Skeletal Brute's Shattering Roar command skill did not intimidate enemies.
+0.3.0 | - Skeletal Brute: Has a new Command Skill: Shattering Roar. Shattering Roar is a Warcry that Intimidates nearby enemies and Consumes Freeze on enemies and allies to deal damage in an area around those targets. Boneshatter attack now deals 50% more Damage on the initial Strike and 100% more Damage on the Shockwave. Quality now provides Minions cause 0-40% more Stun buildup (previously 0-20%).
+- Skeletal Brute: Has a new Command Skill: Shattering Roar. Shattering Roar is a Warcry that Intimidates nearby enemies and Consumes Freeze on enemies and allies to deal damage in an area around those targets. Boneshatter attack now deals 50% more Damage on the initial Strike and 100% more Damage on the Shockwave. Quality now provides Minions cause 0-40% more Stun buildup (previously 0-20%).
+0.2.0 | - Skeletal Brute Quality now causes Brutes to inflict more Stun Buildup instead of having increased maximum Life.
+## Supported By /291
+Fire AttunementSupports any skill that deals damage, causing them to Gain Fire Damage but deal less Cold and Lightning Damage.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+KnockbackSupports any skill that Hits enemies, causing it to Knock Back enemies.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Life Leech ISupports Attacks, causing their Physical damage to Leech Life.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Life Leech IISupports Attacks, causing their Physical damage to Leech Life.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Life Leech IIISupports Attacks, causing their Physical damage to Leech Life and preventing Leech gained this way from being removed at full Life.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Heavy SwingSupports Melee Attacks, boosting their Physical damage at the cost of Attack Speed.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+BloodlustSupports Melee Attacks, causing them to deal more damage against Bleeding enemies, but preventing them from inflicting Bleeding.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Fire Penetration ISupports any skill that Hits enemies, making those Hits Penetrate enemy Fire resistance.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Fire Penetration IISupports any skill that Hits enemies, making those Hits ignore enemy Fire resistance.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Bleed ISupports any skill that Hits enemies, giving it a chance to inflict Bleeding.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Bleed IISupports any skill that Hits enemies, giving it a chance to inflict Bleeding.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Bleed IIISupports any skill that Hits enemies, causing it to inflict Bleeding.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Bleed IVSupports any skill that Hits enemies, causing it to deal more Melee Physical Damage to Bleeding Enemies, but be unable to inflict Bleeding itself. Supported Skills also inflict Incision on Hit.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+ImmolateSupports Attacks, granting them extra Fire damage against Ignited enemies but making them unable to Ignite enemies themselves.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Brutality ISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Brutality IISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Brutality IIISupports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types, as well as giving Hits from that skill a chance to ignore Physical Damage reduction.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Rage ISupports Melee Attacks, causing them to grant Rage on Hit.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Rage IISupports Melee Attacks, causing them to grant Rage on Hit.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Rage IIISupports Melee Attacks, causing them to grant Rage on Hit. Supported Skills have signficantly higher Attack speed while you or supported minion are not at maximum Rage.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Meat Shield ISupports skills which create Minions, granting them less damage taken but making them deal less damage. Cannot support skills which create undamageable Minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Meat Shield IISupports skills which create Minions, granting them less damage taken but making them deal less damage.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Brutus' BrainSupports skills which create Minions, causing those Minions to be unable to deal or take Damage. Cannot support skills which create undamageable Minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Infernal Legion ISupports skills which create Minions which can be damaged, causing them and enemies near them to Ignite. The damage of the Ignite is based on the Life of the supported Minion.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Infernal Legion IISupports skills which create Minions which can be damaged, causing them and enemies near them to Ignite. The damage of the Ignite is based on the Life of the supported Minion.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Infernal Legion IIISupports skills which create Minions which can be damaged, causing them and enemies near them to Ignite. The damage of the Ignite is based on the Life of the supported Minion.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+LifetapSupports any Skill, turning its Mana cost into a Life cost. Does not support Skills which reserve Spirit.
+Atalui's BloodlettingSupports any Skill, turning a portion of its Mana cost into a Life cost. Does not support Skills which reserve Spirit. Supported Skills Gain a portion of their Life cost as extra Physical Damage.
+Behead ISupports Strike skills, causing them to steal a Modifier from Rare monsters they kill.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Behead IISupports Strike skills, causing them to steal two Modifiers from Rare monsters they kill.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Einhar's BeastriteSupports Melee Strike skills, causing them to steal a Modifier from Rare monsters they kill for a lengthy duration, while being unable to damage enemies not on low Life. Does not modify skills used by Minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Execute ISupports any skill that Hits enemies, causing it to deal more damage against enemies on Low Life.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Execute IISupports any skill that Hits enemies, causing it to deal more damage against enemies on Low Life.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Execute IIISupports any skill that Hits enemies, causing it to deal more damage against enemies on Low Life, as well as dealing more damage while you are on Low Life.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Compressed Duration ISupports any skill that has a duration making that duration shorter.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Compressed Duration IISupports any skill that has a duration making that duration shorter.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Prolonged Duration ISupports any skill that has a duration, making that duration longer.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Prolonged Duration IISupports any skill that has a duration, making that duration longer.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Impact ShockwaveSupports Melee Strike Skills and Wind Attack Skills, causing them to create an Aftershock that damages enemies around the target when they Heavy Stun an enemy.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Ignite ISupports any skill that Hits enemies, making it more likely to Ignite.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Ignite IISupports any skill that Hits enemies, making it more likely to Ignite.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Ignite IIISupports any skill that Hits enemies, making it more likely to Ignite and causing inflicted Ignites to deal their damage more quickly.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Searing Flame ISupports any skill that Hits enemies, causing inflicted Ignites to deal more damage but its Hits to deal less damage.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Searing Flame IISupports any skill that Hits enemies, causing inflicted Ignites to deal more damage but its Hits to deal less damage.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Eternal Flame ISupports any skill that Hits enemies, causing its Ignites to be inflicted less often but last longer.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Eternal Flame IISupports any skill that Hits enemies, causing its Ignites to last longer.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Eternal Flame IIISupports any skill that Hits enemies, causing it to refresh Ignites on Critical Hit.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Exploit WeaknessSupports any skill that Hits enemies, causing them to deal more Damage against enemies with Broken Armour but preventing them from Breaking Armour themselves. Cannot support skills that Consume Broken Armour.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Enraged Warcry ISupports Warcries, causing them to spend Rage to bypass their usual Cooldown.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Enraged Warcry IISupports Warcries, causing them to spend Rage to bypass their usual Cooldown.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Stun ISupports any skill that Hits Enemies, causing it to build up Stun more quickly.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Stun IISupports any skill that Hits Enemies, causing it to build up Stun more quickly.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Stun IIISupports any skill that Hits Enemies, causing it to build up Stun significantly more quickly, at the cost of Damage.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Raging CrySupports Warcry skills, causing them to grant you Rage on use depending on counted monster Power.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Rageforged ISupports any damaging skill that you use or Trigger yourself, causing it to spend Rage to deal more damage. If you don't have enough Rage to spend, the damage bonus will not apply.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Rageforged IISupports any damaging skill that you use or Trigger yourself, causing it to spend Rage to deal more damage, with a chance to skip spending Rage while still benefitting as though it had. If you don't have enough Rage to spend, the damage bonus will not apply.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Armour ExplosionSupports Attacks and Warcries, causing them to trigger a Fiery explosion when they Fully Break an enemy's Armour.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Fire ExposureSupports any skill that Hits enemies, causing it to inflict Exposure when Igniting.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Deep Cuts ISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Bleeding.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Deep Cuts IISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Bleeding.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Corrupting Cry ISupports Warcries, Triggering Corrupted Cry to inflict Corrupted Blood on enemies in their area of effect.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Corrupting Cry IISupports Warcries, Triggering Corrupted Cry to inflict Corrupted Blood on enemies in their area of effect.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Paquate's PactSupports Warcries, Triggering Twisted Pact to inflict Corrupted Blood on enemies in their area of effect., at the cost of your Life.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+RuptureSupports skills that Hit Enemies. Supported skills Aggravate Bleeding on Hitting Heavily Stunned Enemies.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Armour Break ISupports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Armour Break IISupports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt. On Fully Breaking Armour with Supported Skills, you have a chance to gain an Endurance Charge.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Armour Break IIISupports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt. On Fully Breaking Armour with Supported Skills, you have a chance to gain an Endurance Charge.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Elemental Armament ISupports Attacks, causing them to deal more Elemental damage.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Elemental Armament IISupports Attacks, causing them to deal more Elemental damage.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Elemental Armament IIISupports Attacks, causing them to deal more Damage for each Elemental Ailment on Enemies they Hit. Supported Skills cannot themselves inflict Elemental Ailments.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+HeftSupports Skills which deal Damage, increasing the maximum Physical Damage of their Hits.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Retaliate ISupports Melee Attack Skills you use yourself. Supported Skills gain much more damage the closer you are to being Heavily Stunned.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Retaliate IISupports Melee Attack Skills you use yourself. Supported Skills gain much more damage and are more capable of Stunning Enemies the closer you are to being Heavily Stunned.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+BattershoutSupports Warcry Skills. Supported Skills Consume Fully Broken Armour to trigger Physical Damage explosions on Enemies within their range but cannot themselves Break Armour.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Rusted SpikesSupports Skills which deal Damage with Hits. When Supported Skills Pin an Enemy, they also Aggravate Bleeding on that Enemy.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Concoct ISupports Skills you use yourself which Damage enemies with Hits. Supported Skills consume a percentage of your maximum Life Flask charges, inflicting more powerful Bleeding based on Life Flask charges consumed.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Concoct IISupports Skills you use yourself which Damage enemies with Hits. Supported Skills consume a percentage of your maximum Life Flask charges, inflicting more powerful Bleeding based on Life Flask charges consumed.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+ClashSupports Melee Attack Skills. Supported Skills deal more Damage while you have a lower percentage of your Life remaining than the target struck, but less Damage when the reverse is true.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Defy ISupports Attack Skills you use yourself. Hit Damage from Supported Skills is Lucky if you are Surrounded.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Defy IISupports Attack Skills you use yourself. Hit Damage from Supported Skills is Lucky and Insufficient Mana doesn't prevent Supported Skills from being used if you are Surrounded.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+HaemocrystalsSupports Attack Skills you use yourself which can cause Damaging Hits. Supported Skills Consume Bleeding on Hit to create explosive blood-filled crystals, but cannot themselves inflict Bleeding. Cannot Support Skills which already Consume Bleeding.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+SparSupports Melee Attack Skills. Supported Skills are more capable of Stunning Enemies the closer you are to being Heavily Stunned.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+DauntlessSupports Skills you use yourself which can cause Damaging Hits. Supported Skills cannot be used unless you have been stationary for a certain duration, but deal increasingly more damage the longer you are stationary. Cannot support Skills which have a cooldown or another usage Condition.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Ancestral Call ISupports Strikes you use yourself, providing a powerful Ancestral Boost every few seconds. Cannot Support Channelled Skills and does not modify Skills used by Minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Ancestral Call IISupports Strikes you use yourself, providing a powerful Ancestral Boost every few seconds. Cannot Support Channelled Skills and does not modify Skills used by Minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Quill BurstSupports Melee Attack Skills. Supported Skills trigger Quill Burst, which deals your Thorns Damage in an Area around the target struck. Quill Burst can only be triggered on Hit after you've
+Retaliated with Thorns Damage.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Barbs ISupports Melee Strike Skills. After you Retaliate with Thorns Damage, you also deal your Thorns damage to enemies you Hit with Supported Skills.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Barbs IISupports Melee Strike Skills. After you Retaliate with Thorns Damage, you also deal your Thorns damage to enemies you Hit with Supported Skills.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Barbs IIISupports Melee Strike Skills. After you Retaliate with Thorns Damage, you also deal your Thorns damage twice to enemies you Hit with Supported Skills.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+RipSupports Melee Attack Skills you use or Trigger yourself. Killing Blows with Supported Skills on Bleeding enemies create a Blood Remnant. Blood Remnants increase your Life regeneration rate for a short while after being collected.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+TearSupports Melee Attacks you use or Trigger yourself. On-Kill effects caused by Killing Blows with Supported Skills on Bleeding enemies have a chance to occur twice.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Brink ISupports Melee Attack Skills. Supported Skills build up Heavy Stun more quickly, but cannot themselves Heavy Stun.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Brink IISupports Melee Attack Skills. Supported Skills build up Stun more quickly, but cannot themselves Stun.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+TirelessSupports Warcry Skills. Attacks Empowered by Supported Skills have a chance not to lower the Empowerment count of Supported Skills when they are used.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Volcanic EruptionSupports Melee Strike Skills you use yourself. Supported Skills trigger Volcanic Eruption on Hit against Ignited Enemies.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+IncisionSupports Attack Skills. Supported Skills inflict Incision on Hit, which causes Enemies to be increasingly more likely to be inflicted with Bleeding. All Incision is removed from a target on inflicting it with Bleeding.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Stoicism ISupports Attack Skills you use yourself. Supported Skills steadily gain more Damage, up to a cap. This Damage bonus is reset if you Dodge Roll or use a Travel Skill.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Stoicism IISupports Attack Skills you use yourself. Supported Skills steadily gain more Damage, up to a cap. This Damage bonus is reset if you Dodge Roll or use a Travel Skill.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Enduring Impact ISupports any skill that Hits enemies, giving it a chance to gain an Endurance Charge when causing a Heavy Stun.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Enduring Impact IISupports any skill that Hits enemies, giving it a chance to gain an Endurance Charge when causing a Heavy Stun.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Xoph's PyreSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Contribute to Ignites.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Uul-Netol's EmbraceSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Break Armour.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+Amanamu's TitheSupports Persistent Minion Skills, granting a chance when Supported Minions die for you to gain an Abyssal Monster Modifier.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Exposing CrySupports Warcries. Supported Skills apply Exposure on Hitting enemies.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Zerphi's InfamySupports Attacks and Warcries you use yourself. Supported Skills gain a Glory requirement, and build Glory when you spend Life on Skills. Supported Skills deal more damage and have significantly
+increased area of effect.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Echoing CrySupports Warcries. Supported Skills Echo twice, and their area grows larger each time, but are less effective and require you to have travelled a certain distance before use.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Vruun's InevitabilitySupports Melee Attack Skills. Supported Skills gain Combo when you successfully Strike Enemies with other Melee Attacks. Supported Skills expend their Combo when used, gaining more area of effect the higher Combo they had. Cannot support skills which already gain Combo. Cannot modify the Skills of Minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Rapid Attacks ISupports Attacks, causing them to Attack faster.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Rapid Attacks IISupports Attacks, causing them to Attack faster.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Rapid Attacks IIISupports Attacks, causing them to Attack faster at the cost of Damage.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Heightened Accuracy ISupports Attacks, causing them to gain Accuracy.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Heightened Accuracy IISupports Attacks, causing them to gain Accuracy, and never miss against Enemies on full Life.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Lightning AttunementSupports any skill that deals damage, causing them to Gain Lightning Damage but deal less Cold and Fire Damage.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Blind ISupports any skill that Hits enemies, causing them to Blind on Hit.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Blind IISupports any skill that Hits enemies, causing them to Blind on Hit with increased effect.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Lightning PenetrationSupports any skill that Hits enemies, making those Hits Penetrate enemy Lightning resistance.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+ShockSupports any skill that Hits enemies, making it more likely to Shock.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Poison ISupports any skill that Hits enemies, giving it a chance to Poison enemies.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Poison IISupports any skill that Hits enemies, giving it a chance to Poison enemies.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Poison IIISupports any skill that Hits enemies, giving it a chance to Poison enemies and causing it to inflict more powerful Poisons against Bleeding Enemies.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+MaimSupports Attacks, causing them to Maim enemies.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Lasting ShockSupports any skill that Hits enemies or inflicts Shock, causing its Shocks to be inflicted less often but last longer.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+MomentumSupports any damaging skill that you use yourself, causing it to deal more damage if you move a sufficient distance while using the skill. Teleportation does not count towards the distance travelled.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Close Combat ISupports Attacks, causing them to deal more damage to enemies based on how close they are to you.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Close Combat IISupports Attacks, causing them to deal more damage to enemies based on how close they are to you.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Second Wind ISupports Skills which have a cooldown, giving them extra uses of that cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Second Wind IISupports Skills which have a cooldown, giving them extra uses of that cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Second Wind IIISupports Skills which have a cooldown, giving them extra uses of that cooldown and causing them to recover your Life when a Skill is used and goes on cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+OverchargeSupports any skill that Hits enemies, making its Shocks more effective but reflecting them back to you as well.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Neural OverloadSupports any skill that Hits enemies. Nearby enemies are marked when they are Primed for Electrocution, and hitting a marked enemy with a supported skill will Electrocute them.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+CorrosionSupports any skill that Hits enemies, causing Poison it applies to also Break enemy Armour. Cannot support skills that Consume Fully Broken Armour.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Bursting PlagueSupports skills that can Poison enemies, causing Poisoned enemies to gain Plague over time and explode in a Plague Burst on death. Cannot support the skills of Minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+ElectrocuteSupports any Skill which can deal Damage. Lightning Damage from Supported Skills can inflict Electrocute, but Supported Skills cannot inflict Shock.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Eonyr's ThunderSupports any Skill which can deal damage. Lightning damage from Supported Skills can inflict Electrocute, but Supported Skills cannot inflict Shock. Enemies slain while Electrocuted by Supported Skills explode, dealing a percentage of their maximum Life as Lightning damage.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+LockdownSupports any skill that Hits enemies, causing any Pin buildup it inflicts to be stronger the closer the enemy is to you.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+MobilitySupports skills that can be used while moving, allowing you to move faster while using them.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Pin ISupports any skill that Hits enemies, allowing its Physical damage to Pin enemies but making it unable to Stun.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Pin IISupports any skill that Hits enemies, allowing its Physical damage to Pin enemies but making it unable to Stun, as well as granting Critial Hit Chance against Immobilised enemies.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Pin IIISupports any skill that Hits enemies, allowing its Physical damage to Pin enemies but making it unable to Stun. Pin buildup caused by Supported Skill is lessened, but Pin duration is significantly longer.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Bounty ISupports any Skill that Hits Enemies, causing Enemies it kills to grant more Flask and Charm charges.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Bounty IISupports any Skill that Hits Enemies, causing Enemies it kills to grant more Flask and Charm charges.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Mana BountySupports any skill that Hits enemies, causing enemies it kills to grant more Mana Flask charges.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Life BountySupports any skill that Hits enemies, causing enemies it kills to grant more Life Flask charges.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Life DrainSupports any skill that Hits enemies, causing you to recover Life when it Culls an enemy.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Soul DrainSupports any skill that Hits enemies, causing you to recover Mana when it Culls an enemy.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+InnervateSupports damaging skills you use yourself. Killing a Shocked enemy with supported skills imbues your damage with Lightning damage for a short time.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Escalating PoisonSupports any skill that Hits enemies, allowing it to inflict an extra Poison on enemies but shortening the duration of those Poisons.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Lightning ExposureSupports any skill that Hits enemies, causing it to inflict Exposure when inflicting Shock.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Deadly Poison ISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Poison.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Deadly Poison IISupports any skill that Hits enemies, causing it to deal less damage but inflict more potent Poison.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Swift Affliction ISupports any skill that deals damage, causing it to deal more non-Ailment damage over time but have a shorter duration.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Swift Affliction IISupports any skill that deals damage, causing it to deal more non-Ailment damage over time but have a shorter duration.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Swift Affliction IIISupports any skill that deals damage, causing effects with a duration of one second or less to deal more non-Ailment damage over time.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Combo Finisher ISupports Melee Attacks you use yourself. Supported Skills cannot be used until enough Combo has been built up, but deal more damage. Cannot support skills which already Combo.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Combo Finisher IISupports Melee Attacks you use yourself. Supported Skills cannot be used until enough Combo has been built up, but deal massively more damage. Cannot support skills which already Combo.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Slow PotencySupports any skill, causing inflicted Slows to be more powerful.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Culling Strike ISupports Attack Skills, causing them to Cull Rare and Unique Enemies on Hit.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Culling Strike IISupports Attack Skills, causing them to Cull Rare and Unique Enemies on Hit, and increasing the threshold at which they will Cull Enemies.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Longshot ISupports Attacks, causing them to deal more damage from farther away.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Longshot IISupports Attacks, causing them to deal more damage from farther away.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Cooldown Recovery ISupports skills with Cooldowns, increasing the rate at which those Cooldowns Recover. Cannot modify the skills of minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Cooldown Recovery IISupports skills with Cooldowns, increasing the rate at which those Cooldowns Recover. Cannot modify the skills of minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Practiced ComboSupports Strike Skills. Supported Skills have a chance to build additional Combo on Hit. Cannot support Skills used by Minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Culmination ISupports Melee Attack Skills. Supported Skills gain Combo when you successfully Strike Enemies with other Melee Attacks. Supported Skills reset their Combo on use, dealing more Damage the higher Combo you had on use. Cannot support skills which already gain Combo. Cannot modify the Skills of Minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Culmination IISupports Melee Attack Skills. Supported Skills gain Combo when you successfully Strike Enemies with other Melee Attacks. Supported Skills reset their Combo on use, dealing more Damage the higher Combo you had on use. Cannot support skills which already gain Combo. Cannot modify the Skills of Minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+FerocitySupports Skills that you use yourself. Supported Skills will consume a Frenzy Charge on use if possible, and will gain significant Skill Speed if they do, but cannot generate Frenzy Charges. Cannot Support Skills which consume Frenzy Charges.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+CadenceSupports Attacks you use yourself. Supported Skills gain more Attack speed each time you use them, but will become unusable if used too frequently in a short time frame. Sustained Skills will instead gain Attack speed periodically while being used.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+MaladySupports Skills which can cause Damaging Hits, causing base chance to inflict Bleeding with Supported Skills to instead apply to base chance to Poison, and causing base chance to Poison to instead apply to Bleeding.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+OverextendSupports Attack Skills you use yourself. Supported Skills deal more Damage with Critical Hits, but Critically Hitting an Enemy with them will Daze you for a short time.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Pursuit ISupports Melee Attacks. Supported Skills deal more Melee damage if you have struck with a Projectile Attack Hit in the last eight seconds, but cannot themselves deal Projectile Damage.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Pursuit IISupports Melee Attacks. Supported Skills deal more Melee damage if you have struck with a Projectile Attack Hit in the last eight seconds, but cannot themselves deal Projectile Damage.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Pursuit IIISupports Melee Attacks. Supported Skills deal more Melee damage if you have struck with a Projectile Attack Hit in the last two seconds, but cannot themselves deal Projectile Damage.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+OverreachSupports Attack Skills which deal Damage in an Area. Supported Skills have significantly increased Area of Effect, but are less Accurate against nearby targets.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+CommiserateSupports Skills you use or Trigger yourself, which can cause Damaging Hits. Supported Skills inflict more powerful Ailments if you are afflicted with those Ailments when you inflict them, while also removing from you any Ailment that they inflict.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+BlindsideSupports Skills which can cause Damaging Hits. Supported Skills are more likely to Critically Hit Blinded Enemies, and deal more Damage with Critical Hits against Blinded Enemies, but cannot themselves inflict Blind.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Hit and RunSupports Attack Skills you use yourself which do not already have some Condition for use. Supported Skills can only be used after you have moved a certain distance, but have massively increased Skill Speed. Cannot support Skills which have a cooldown.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Punch ThroughSupports Melee Attack Skills. Supported Skills apply Easy Target when Knocking Back Enemies, causing the next Projectile Attack Hit they take to deal increased Damage.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Frenzied RiposteSupports Attacks you use or Trigger yourself, causing them to Consume the Parried Debuff on Hit to grant you a Frenzy Charge. Cannot support Skills which already Consume the Parried Debuff.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+ImpaleSupports Attacks, causing them to Impale on Hit but making them unable to Extract Impale themselves.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+DeliberationSupports skills that can be used while moving, causing you to move slower while using them, but granting more damage in exchange.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+AdmixtureSupports Skills which can cause Damaging Hits. Bleeding inflicted by those Hits is more effective against Poisoned Enemies, and Poison inflicted by Supported Skills is more effective against Bleeding Enemies.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+InhibitorSupports any Skill you use or Trigger yourself. Supported Skills cannot consume Charges or Infusion by any means. Cannot Support Skills which require Charges or Infusion to be used.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Frozen SpiteSupports Skills that Hit enemies, causing them to create Ice Fragments on killing Frozen Enemies. Cannot Support Totem Skills and does not modify Skills used by Minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Tul's StillnessSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Contribute to Freeze Buildup.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Rakiata's FlowSupports Skills that can cause Damaging Hits, causing those Hits to treat Enemy Elemental Resistances as inverted.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Rigwald's FerocitySupports Attack skills, granting them Attack Speed at the cost of Damage or Damage at the cost of Attack Speed depending on Weapon Set they are used in. Does not modify skills used by Minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Atziri's ImpatienceSupports Skills you use yourself that have Cooldowns, dramatically increasing the rate at which those Cooldowns Recover, but causing you to lose Life, Mana, and Energy Shield when they are used. Cannot Support Meta Skills or Persistent Skills, or modify the Skills of Minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Tacati's IreSupports Skills which can cause Damaging Hits. Poison inflicted with Supported Skills deals Damage faster the higher your Rage.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Garukhan's ResolveSupports Attack Skills you use yourself which do not already have some Condition for use. Supported Skills have a maximum Critical Hit chance, but will Bifurcate Critical Hit Chance.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Arakaali's LustSupports any Skill that Hits Enemies, causing it to deal increasingly higher damage the more Poisons are on the target.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Cold AttunementSupports any skill that deals damage, causing them to Gain Cold Damage but deal less Fire and Lightning Damage.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Magnified Area ISupports any skill with an area of effect, making it larger.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Magnified Area IISupports any skill with an area of effect, making it larger.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+SupercriticalSupports any skill that Hits enemies, causing it to deal more damage with Critical Hits but have less Critical Hit chance.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Mana LeechSupports Attacks, causing their Physical damage to Leech Mana.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Oisín's OathSupports Skills which Hit enemies, causing their Mana Leech to recover based on Elemental damage instead of Physical damage.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Chaos AttunementSupports any skill that deals damage, causing them to Gain Chaos Damage but deal less Damage of other Types.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Concentrated AreaSupports any skill with an area of effect, causing that area to be smaller but any area damage it deals to be higher.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Cold PenetrationSupports any skill that Hits enemies, making those Hits Penetrate enemy Cold resistance.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Elemental ArmySupports skills which create Minions, bolstering the Elemental Resistances of those Minions. Cannot support skills which create undamageable Minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Ice Bite ISupports damaging skills and Warcries you use yourself. Freezing an enemy with supported skills infuses your damage with Cold damage for a short time.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Ice Bite IISupports damaging skills and Warcries you use yourself. Freezing an enemy with supported skills infuses your damage with Cold damage for a short time.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Bhatair's VengeanceSupports Attacks and Warcries you use yourself. Freezing an enemy with Supported Skills infuses you and your allies with Cold damage for a short time.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+FreezeSupports any skill that Hits enemies, making it more effective at Freezing enemies.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Elemental FocusSupports any skill that Hits enemies, causing it to deal more Elemental Damage but be unable to inflict Elemental Ailments.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+WildfireSupports any skill that Hits enemies, Spreading Ignites it inflicts to nearby enemies after a delay.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Withering TouchSupports any skill that Hits enemies, giving it a chance to Wither enemies on Hit.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Feeding Frenzy ISupports skills which create Minions, making them deal and take more damage. Cannot support skills which create undamageable Minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Feeding Frenzy II Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Inexorable Critical ISupports any skill you use yourself that Hits enemies, causing it to accumulate Critical Hit chance over time.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Inexorable Critical IISupports any skill you use yourself that Hits enemies, causing it to accumulate Critical Hit chance over time, but also reduce your Critical Damage Bonus.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Frost NexusSupports any skill that Hits enemies, causing it to create patches of Chilled Ground around Frozen enemies.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Shock SiphonSupports any skill that Hits enemies, causing you to recover Energy Shield when it kills a Shocked enemy.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Shock ConductionSupports any skill that Hits enemies, giving it a chance to also Shock nearby enemies when you Shock an enemy.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Shock Conduction IISupports any skill that Hits enemies, giving it a chance to also Shock nearby enemies when you Shock an enemy. Always Shocks enemies which are Drenched.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Deep FreezeSupports any skill that Hits enemies, causing Freeze it inflicts to last longer.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Essence HarvestSupports Skills which create Reviving Persistent Minions. When those Minions die, you Recoup a percentage of your maximum Mana.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Pinpoint CriticalSupports any skill that Hits Enemies, causing it to Critically Hit more often but deal less damage with Critical Hits.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+FrostfireSupports any skill that Hits enemies, causing it to Consume Freeze on Igniting a Frozen enemy to boost the effect of the Ignite. Cannot support skills that Consume Freeze or Ignite.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+StormfireSupports any skill that Hits enemies. Enemies Shocked by Supported Skills take a percentage of damage from Ignite as Lightning damage as well as Fire damage.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Biting Frost ISupports any skill that Hits enemies, causing them to deal more damage to Frozen enemies but consume their Freeze. Cannot support skills that Consume Freeze.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Biting Frost IISupports any skill that Hits enemies, causing them to deal more damage to Frozen enemies but consume their Freeze, leaving them Chilled. Cannot support skills that Consume Freeze.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+HourglassSupports any damaging skill that you use yourself, causing it to deal significantly more damage but gain a long cooldown. Cannot support Skills which already have a cooldown.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Fiery DeathSupports any skill that Hits enemies, causing enemies it Ignites to have a chance to explode on death.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+AmbushSupports any skill that Hits enemies, making it more likely to Critically Hit enemies on full life.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Minion InstabilitySupports skills which create Minions, causing them to violently explode when reduced to Low Life.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Minion Pact ISupports damaging skills you use yourself, draining the life from one of your Minions on use in order to boost the skill's damage. Only takes effect if you have a Minion with enough life to drain the full amount.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Minion Pact IISupports damaging skills you use yourself, draining the life from one of your Minions on use in order to boost the skill's damage. Only takes effect if you have a Minion with enough life to drain the full amount.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Last GaspSupports Skills that create Persistent Minions, causing those Minions to fight on when they are fatally wounded, dying after a short duration.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Tecrod's RevengeSupports Skills that create Persistent Minions, causing those Minions to fight on when they are fatally wounded, dying after a duration. Minions from Supported Skills gain Soul Eater and a burst of speed on entering this state.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Cold ExposureSupports any skill that Hits enemies, causing it to inflict Exposure when it inflicts Freeze.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Cold MasterySupports Cold skills, granting them an additional level. Does not support skills which do not have levels.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Physical MasterySupports Physical skills, granting them an additional level. Does not support skills which do not have levels.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Minion MasterySupports Minion skills, granting them an additional level. Does not support skills which do not have levels.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Sacrificial Lamb ISupports Skills which create Minions, causing your Skills which can target Minions to prioritise targeting Minions from the Supported Skill before your other Minions where possible.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Sacrificial Lamb IISupports Skills which create Minions, causing your Skills which can target Minions to prioritise targeting Minions from the Supported Skill before your other Minions where possible, as well as causing them to always be considered Detonatable.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Potent ExposureSupports Skills which apply Exposure to Enemies, increasing the effect of applied Exposure.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Rising TempestSupports Skills which deal Damage, raising Elemental Damage dealt for each Skill used Recently of a different Elemental type. Cannot support Minion Skills.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+ExpanseSupports any Skill that you use yourself, granting it significantly higher Area of Effect but causing it to gain a long cooldown. Cannot support Skills which already have a cooldown.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+ExciseSupports any damaging Skill that you use yourself, granting it significantly higher chance to Critically Hit, but causing it to gain a long cooldown. Cannot support Skills which already have a cooldown.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+ExecrateSupports any damaging Skill that you use yourself, granting it significantly higher chance to inflict Ailments on hit, but causing it to gain a long cooldown. Cannot support Skills which already have a cooldown.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Bidding ISupports Minion Skills. Supported Minions deal more damage and have increased Cooldown Recovery Rate with Command Skills.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Bidding IISupports Minion Skills. Supported Minions deal more damage and have increased Cooldown Recovery Rate with Command Skills.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Bidding IIISupports Minion Skills. Supported Minions have significantly increased Cooldown Recovery Rate with Command Skills.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+CommandmentSupports Minions which have Command Skills. Supported Minions have massively increased cooldown recovery speed for Command Skills they use, but deal no damage with non-Command Skills.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Bone Shrapnel Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+DerangeSupports Skills which you use yourself which can deal damage. Supported Skills gain an Energy Shield cost equal to your Intelligence, while also dealing more non-Ailment Damage over time based off of your Intelligence. Cannot support Channelling Skills.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Profanity ISupports Skills you use yourself. Supported Skills consume a Corpse on use, dealing more Chaos Damage if they do.
+Profanity IISupports Skills you use yourself. Supported Skills consume many Corpses on use, dealing more Chaos Damage per Corpse consumed.
+VerglasSupports Skills you use yourself which can Hit Enemies. Supported Skills Gain a percentage of their Damage as Cold Damage when you destroy Ice Crystals.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+EmbitterSupports Skills which can Damage Enemies with Hits, causing all sources of Damage Gained to instead be treated as Damage Gained as extra Cold for Supported Skills.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Crazed MinionsSupports Minion Skills which summon Reviving Minions. Supported Minions deal significantly more Damage if they have Revived Recently.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+DeathmarchSupports Skills which create Persistent Minions. Supported Minions will restore Life to nearby Allied Minions on death, as well as removing Ailments from those Minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+AmbrosiaSupports Skills you use yourself which damage enemies with Hits. Supported Skills consume a percentage of your maximum Mana Flask charges, Gaining a percentage of damage as extra Lightning damage per Mana Flask charge consumed.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Ambrosia IISupports Skills you use yourself which damage enemies with Hits. Supported Skills consume a percentage of your maximum Mana Flask charges, Gaining a percentage of damage as extra Lightning damage per Mana Flask charge consumed.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+VolatilitySupports Skills you use yourself which can cause Damaging Hits. Supported Skills grant Volatility on Critical Hit.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+MusterSupports Skills which summon Minions. Supported Minions deal more Damage the more different kinds of Reviving Minions you have summoned.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Hulking MinionsSupports Skills which summon Persistent Minions. Supported Minions are larger, have more Life, and deal more Damage, but cost significantly more Spirit.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+CatharsisSupports any Skill you use yourself, causing supported Skill to detonate Volatility that is present on you. Supported Skill can only be used while you have a certain amount of Volatility and cannot support Skills which already have another Condition.
+Static ShocksSupports Skills which can Hit enemies. Shocking an enemy with Hits from Supported Skills Triggers Static Shocks, causing that enemy to become a source of Lightning damage sending pulses towards nearby enemies.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Living LightningSupports Skills which cause Damaging Hits. Living Lightning Minions are created when dealing Lightning damage with Supported Skills - bundles of living electricity that target nearby enemies with Chaining Attacks. Enemies will not directly engage these Minions, and can pass through them. Does not modify skills used by Minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Living Lightning IISupports Skills which cause Damaging Hits. Living Lightning Minions are created when dealing Lightning damage with Supported Skills - bundles of living electricity that target nearby enemies with Chaining Attacks. Enemies will not directly engage these Minions, and can pass through them. Does not modify skills used by Minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+ElectromagnetismSupports Skills that Hit enemies. When Supported Skills Shock an enemy that is nearby other Shocked enemies, trigger Electromagnetism, sucking in nearby enemies, Hindering them, and dealing Lightning damage at an interval.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Esh's RadianceSupports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Contribute to Shock.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Kurgal's LeashSupports Commandable Minions causing you and the Supported Minion to gain Unholy Might when you Command them.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Varashta's BlessingSupports any Skill that can deal damage, causing it to deal more damage for each different Command Skill you have used in the past few seconds. Cannot modify the Skills of Minions.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Thrill of the KillSupports Skills you use yourself which Hit enemies. Culling a Shocked enemy with Supported Skills infuses all of your Attacks with Lightning damage for a short time.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Thrill of the Kill IISupports Skills you use yourself which Hit enemies. Culling a Shocked enemy with Supported Skills infuses all of your Attacks with Lightning damage and grants an increased chance to Shock for a short time.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Coursing CurrentSupports Skills which Hit enemies. Shocking an enemy with Supported Skills Triggers Coursing Current, which sends Chaining Lightning Projectiles to nearby Drenched enemies.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Brittle ArmourSupports Skills which can Hit enemies. Hits with Supported Skills which Freeze enemies cause Physical damage against them to Break their Armour while they remain Frozen.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Practical Magic ISupports Skills which Hit enemies. Heavy Stunning an enemy with Supported Skills increases your Spell damage for a duration.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Practical Magic IISupports Skills which Hit enemies. Heavy Stunning an enemy with Supported Skills increases your Spell damage for a duration.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Blazing CriticalSupports Skills you use yourself which Hit enemies. Critical Hits with Supported Skills imbue all of your Attacks with Fire damage for a duration.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Prototype SeventeenSupports non-Channelling skill you use yourself that Hits enemies, causing it to gain Critical Hit chance based on Rage, but also remove all Rage upon Critically Hitting.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Uhtred's RiteSupports skills with Cooldowns, causing them to grant Overflowing Chalice when used. Supported skills deal more damage during the effect of your Life Flask and have increased Mana Cost Efficiency during the effect of your Mana Flask.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Vruun's AftermathSupports Warcries, causing them to destroy Ice Crystals and Ice Fragments. Supported Skills empower additional Attacks if they destroy enough Ice Crystals and Ice Fragments.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Uhtred's ConstellationSupports non-instant skills which have a cooldown, granting them two additional cooldown uses and more damage per different skill with a cooldown you have used recently.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Medved's FellingSupports Melee Attacks you use yourself, causing them to attack faster the more Rage you have and grant Rage on Hit, but also making you lose Life based on your Rage when using them.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Vorana's SiegeSupports skills which Hit targets and have an area of effect, increasing the affected area and causing it to Hit Isolated targets harder.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Mórrigan's InsightSupports any skill that Hits enemies, causing them to deal more damage and trigger Nature's Exchange when consuming Freeze on enemies. Cannot support skills that Consume Freeze.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Concussive RunesSupports Attacks, causing a Runic Shockwave to erupt under enemies they Heavy Stun. The Shockwave costs Runic Ward, and will not Trigger if you do not have enough Runic Ward.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Runic InfusionSupports Attacks you use or Trigger yourself, causing them to cost Runic Ward to use but deal additional Physical damage based on their Runic Ward cost. Cannot Support Channelling Skills, Sustained Skills, or Skills without a cost.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Runeforged BladesSupports Attacks you use yourself, causing them to Consume Fully Broken Armour on enemies to fire a nova of runic Projectiles at the cost of Runic Ward. The Projectiles cannot Hit the enemy from which they originated. Cannot support skills that Consume Broken Armour.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Runic ExtractionSupports any Skill that deals damage. Enemies you kill with supported Skills have a chance to drop a Verisium Infusion Remnant.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Scouring FlameSupports any skill that Hits enemies, causing inflicted Ignites to deal more damage but the skill to gain a Runic Ward cost.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Olroth's HubrisSupports Attacks you use or Trigger yourself, causing them to cost Runic Ward to use but deal additional Physical and Cold damage based on their Runic Ward cost, in addition to causing Physical damage to Contribute to Freeze buildup. Cannot Support Channelling Skills, Sustained Skills, or Skills without a cost.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+Skeletal Brute
+Undead
+monster no drops or experience [1]
+SkeletonBrutePlayerSummoned_" data-category="MonsterVarieties">SpectreTagsbone_armour, bones, fast_movement, has_one_hand_sword, has_one_handed_melee, Mace2HMetal_onhit_audio, medium_height, melee, not_dex, not_int, physical_affinity, skeleton, slashing_weapon, undead
+Life
+120%
+Armour
++70%
+Resistance
+0%
+Damage
+200%
+Accuracy
+100%
+Critical Hits Chance
+5%
+Critical Damage Bonus
++30%
+Attack Distance
+8 ~ 16
+Attack Time
+1.75 Second
+Damage Spread
+±30%
+Experience
+100%
+Model Size
+120%
+Type
+SkeletonBrutePlayerSummoned
+Metadata
+SkeletonBrutePlayerSummoned_
+IsSummoned
+Y
+Reservation
+50
+Resistance
+0%
+Reservation
+30%
+Resistance
+0%
+The following values do not include map affix bonuses, monster buff bonuses, altar bonuses, atlas skill bonuses.
+Level
+68
+Life
+9,908
+Armour
+4,102
+Evasion Rating
+708
+Damage
+466
+Spell Damage
+466
+Accuracy
+2,502
+Attack Time
+1.75
+Experience
+28,634
+Minion Life
+8,316
+Minion Damage
+1,938
+Minion Armour
+7,480
+The following values are skill base values and do not include map affix bonuses, monster buff bonuses, altar bonuses, atlas skill bonuses, monster base damage(ex: The Maven 150% multiplier), monster rarity bonuses (ex: unique 70% more, unique attack 33% less).
+MinionMeleeStep
+Attack, RangedAttack, MirageArcherCanUse, Projectile, MeleeSingleTarget, Melee, ProjectilesFromUser, AttackInPlace
+Basic Attack
+Base Damage: 326—606
+Critical Hit Chance: 5%
+Attack Time: 1.75 sec
+melee conditional step distance [10]
+projectile uses contact position [1]
+skill can fire wand projectiles [1]
+use scaled contact offset [1]
+BoneshatterBruteMinion
+Attack, MeleeSingleTarget, Melee, Area, Cooldown, AttackInPlace
+Bonebreaker
+Base Damage: 326—606
+Critical Hit Chance: 5%
+Attack Damage: 180%
+Attack Time: 1.75 sec
+Cooldown Time: 4 sec
+A Strike that causes a Heavy Stun on enemies that are Primed for Stun. Upon causing a Heavy Stun it will also create a Shockwave, dealing a large amount of damage in an area.
+Deals 80% more Attack damage
++0.2 metres to Melee Strike Range
+crushing blow [1]
+is area damage [1]
+melee conditional step distance [3]
+ShatteringRoarSkeletalBruteMinion
+Warcry, Area, Duration, Cold, Damage, Cooldown, UsableWhileMoving, Nova, Minion, AttackInPlace, SkillConsumesFreeze
+Shattering Roar
+Cooldown Time: 8 sec
+Command a Skeletal Brute to use a Warcry, Intimidating nearby enemies and Consuming Freeze on enemies and allies to deal damage in an Area around them.
+Deals 803 to 1205 Cold Damage
+Warcry radius is 4 metres
+Frozen explosion radius is 2.4 metres
+Indimidation duration is 4 seconds
+is commandable skill [1]
+Show AI Script
+## Object Type
+version 2
+extends "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonPlayerSummoned"
+BaseEvents
+{
+set_minion_formation_frontline = true
+set_minion_formation_order = 3
+}
+Stats
+{
+melee_conditional_step_distance = 14
+active_skill_hit_damage_stun_multiplier_+%_final = 50
+}
+Show Path of Building Spectre.lua -- src\Data\Spectres.lua
+minions["Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonBrutePlayerSummoned_"] = {
+fireResist = 0,
+coldResist = 0,
+lightningResist = 0,
+chaosResist = 0,
+name = "Skeletal Brute",
+life = 1.2,
+damage = 2,
+damageSpread = 0.3,
+attackTime = 1.75,
+attackRange = 16,
+accuracy = 1,
+weaponType1 = "Two Hand Mace",
+skillList = {
+"MinionMeleeStep",
+"BoneshatterBruteMinion",
+"ShatteringRoarSkeletalBruteMinion",
+},
+modList = {
+},
+}
+-- src\Data\Skills\spectre.lua
+skills["MinionMeleeStep"] = {
+name = "Basic Attack",
+hidden = true,
+color = 4,
+baseEffectiveness = 0,
+incrementalEffectiveness = 0,
+skillTypes = {
+[SkillType.Attack] = true,
+[SkillType.RangedAttack] = true,
+[SkillType.MirageArcherCanUse] = true,
+[SkillType.Projectile] = true,
+[SkillType.MeleeSingleTarget] = true,
+[SkillType.Melee] = true,
+[SkillType.ProjectilesFromUser] = true,
+[SkillType.AttackInPlace] = true,
+},
+statDescriptionScope = "skill_stat_descriptions",
+castTime = 1,
+baseFlags = {
+attack = true,
+melee = true,
+projectile = true,
+},
+baseMods = {
+},
+qualityStats = {
+},
+stats = {
+"melee_conditional_step_distance",
+"skill_can_fire_arrows",
+"skill_can_fire_wand_projectiles",
+"projectile_uses_contact_position",
+"use_scaled_contact_offset",
+},
+levels = {
+[1] = {10, levelRequirement = 1, statInterpolation = {}, cost = { }, },
+},
+}
+-- src\Data\Skills\spectre.lua
+skills["BoneshatterBruteMinion"] = {
+name = "Bonebreaker",
+hidden = true,
+color = 4,
+baseEffectiveness = 0,
+incrementalEffectiveness = 0,
+description = "A [Strike|Strike] that causes a [HeavyStun|Heavy Stun] on enemies that are [PrimedStun|Primed for Stun]. Upon causing a [HeavyStun|Heavy Stun] it will also create a Shockwave, dealing a large amount of damage in an area.",
+skillTypes = {
+[SkillType.Attack] = true,
+[SkillType.MeleeSingleTarget] = true,
+[SkillType.Melee] = true,
+[SkillType.Area] = true,
+[SkillType.Cooldown] = true,
+[SkillType.AttackInPlace] = true,
+},
+statDescriptionScope = "skill_stat_descriptions",
+castTime = 1,
+baseFlags = {
+attack = true,
+area = true,
+melee = true,
+},
+baseMods = {
+},
+qualityStats = {
+},
+stats = {
+"melee_range_+",
+"melee_conditional_step_distance",
+"crushing_blow",
+"is_area_damage",
+},
+levels = {
+[1] = {2, 3, baseMultiplier = 1.8, levelRequirement = 1, statInterpolation = {}, cost = { }, },
+},
+}
+-- src\Data\Skills\spectre.lua
+skills["ShatteringRoarSkeletalBruteMinion"] = {
+name = "Shattering Roar",
+hidden = true,
+color = 4,
+baseEffectiveness = 0,
+incrementalEffectiveness = 0,
+description = "[Command] a Skeletal Brute to use a [Warcry], [Intimidate|Intimidating] nearby enemies and [Consume|Consuming] [Freeze] on enemies and allies to deal damage in an Area around them.",
+skillTypes = {
+[SkillType.Warcry] = true,
+[SkillType.Area] = true,
+[SkillType.Duration] = true,
+[SkillType.Cold] = true,
+[SkillType.Damage] = true,
+[SkillType.Cooldown] = true,
+[SkillType.UsableWhileMoving] = true,
+[SkillType.Nova] = true,
+[SkillType.Minion] = true,
+[SkillType.AttackInPlace] = true,
+[SkillType.SkillConsumesFreeze] = true,
+},
+statDescriptionScope = "brute_warcry",
+castTime = 1,
+baseFlags = {
+area = true,
+duration = true,
+},
+baseMods = {
+},
+qualityStats = {
+},
+stats = {
+"secondary_minimum_base_cold_damage",
+"secondary_maximum_base_cold_damage",
+"base_skill_effect_duration",
+"active_skill_base_area_of_effect_radius",
+"active_skill_base_secondary_area_of_effect_radius",
+"is_commandable_skill",
+},
+levels = {
+[1] = {0.80000001192093, 1.2000000476837, 4000, 40, 24, critChance = 12, levelRequirement = 1, statInterpolation = {3, 3}, cost = { }, },
+},
+}
+## monster no drops or experience [1]
+FamilyMonsterNoDropsOrExperienceDomainsMonster (3)GenerationTypeUnique (3)Stats
+- monster no drops or experience 1 — 1 Global — Unscalable Value
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

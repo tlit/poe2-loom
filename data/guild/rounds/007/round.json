@@ -1,0 +1,62 @@
+{
+ "round": 7,
+ "startedAt": "2026-12-10T02:49:14.168Z",
+ "agent": "claude",
+ "mode": "relay",
+ "legs": 4,
+ "theme": "",
+ "builders": [
+  "guide-writer",
+  "ailment-scholar",
+  "defence-auditor",
+  "resource-alchemist"
+ ],
+ "chains": [
+  [
+   "guide-writer",
+   "ailment-scholar",
+   "defence-auditor",
+   "resource-alchemist"
+  ],
+  [
+   "ailment-scholar",
+   "defence-auditor",
+   "resource-alchemist",
+   "guide-writer"
+  ],
+  [
+   "defence-auditor",
+   "resource-alchemist",
+   "guide-writer",
+   "ailment-scholar"
+  ],
+  [
+   "resource-alchemist",
+   "guide-writer",
+   "ailment-scholar",
+   "defence-auditor"
+  ]
+ ],
+ "lessonsSeen": [
+  "L1",
+  "L2",
+  "L3",
+  "L4",
+  "L5",
+  "L6",
+  "L7",
+  "L8",
+  "L9",
+  "L10",
+  "L11",
+  "L12",
+  "L13",
+  "L14",
+  "L15",
+  "L16",
+  "L17",
+  "L18",
+  "L19",
+  "L20"
+ ]
+}

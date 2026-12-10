@@ -1,0 +1,239 @@
+{
+ "id": "003-alchemist",
+ "round": 3,
+ "persona": "alchemist",
+ "personaName": "The Off-Meta Alchemist",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "Bank and Burst: The Hollow Mint",
+  "pitch": "A Martial Artist who saves up Power Charges with Killing Palm, then channels Hollow Form to spend them on a crowd of astral copies that each perform a Whirling Assault. In 1.0 you can no longer gain charges while Hollow Form is channelling, so the build turns that weakness into its timing: collect charges, then cash them in all at once, with Powertread's Power Leylines as an unusual way to refill on bosses.",
+  "class": "Monk",
+  "ascendancy": "Martial Artist, taken in this order. 1) Hollow Form Technique (grants Hollow Form). 2) Way of the Stonefist (the screenshot's name; the 1.0 notes call the glove-mod node 'Way of the Stone'). It turns Lochtonial Caress into its Stone-Fist version. 3) The Runic Meridian Tattoo node, for rune slots. Its exact notable name is unverified, and Legacy Runes cannot go in it in 1.0. 4) The remaining defensive or Energy Shield notable. Its name is unverified, so check it in game before taking it. Nothing below depends on nodes 3 or 4.",
+  "engine": "Hollow Form is a channelled skill. While you hold it, copies of you appear near the target, each perform the socketed melee attack (here Whirling Assault) once, and vanish. Each Power Charge consumed creates extra copies. Heightened Charges gives each consumed charge a 25% chance to count twice, so a full bank of charges becomes a burst of extra copies. Killing Palm fills the bank. It dashes in and Culls (kills outright) low-Life enemies, every kill gives a Power Charge (more from rare and unique monsters), and Charge Profusion II adds a chance of an extra charge. The Stone-Fist Lochtonial Caress also gives a 5–10% chance on Hit to grant Power Charges to allies in your Presence, and the gear note calls that roll vital. Since 1.0 you cannot gain Power Charges while channelling Hollow Form (patch line 769), so charges cannot refill mid-channel any more. The fix is a two-beat rhythm: fill the bank with Killing Palm or by standing on a Powertread leyline, then empty it with Hollow Form. All damage is melee Physical. Heavy Swing and Brutality I multiply it, and Magnified Area II widens each copy's spin.",
+  "skills": [
+   {
+    "name": "Hollow Form",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Whirling Assault (socketed attack)",
+     "Heavy Swing",
+     "Heightened Charges",
+     "Magnified Area II",
+     "Brutality I"
+    ],
+    "why": "This is the screenshot's set with one change. Blindside 'can no longer be obtained' in 1.0 (patch line 1149), so Brutality I takes its socket. In 1.0 Brutality I reads 'Gain 25% of Damage as Extra Physical, 50% less Elemental' (line 1157), and the build deals no Elemental damage, so the downside costs nothing (L4). Line 1118 says supports still apply to the skill socketed into Hollow Form, so Heavy Swing and Brutality I modify the copies' Whirling Assault. Heightened Charges modifies Hollow Form's own charge spending."
+   },
+   {
+    "name": "Killing Palm",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Rapid Attacks II",
+     "Charge Profusion II",
+     "Rage III",
+     "Ancestral Call II"
+    ],
+    "why": "This is the screenshot's set, unchanged. It is the charge generator, your mapping movement (each Cull chains 2–4 more dashes in 1.0, line 995) and the boss filler that builds Rage. Rapid Attacks II is now 20% increased Attack Speed, down from 25% (line 1278). Ancestral Call II 'Supports Strikes you use yourself', and Killing Palm is a Strike you use yourself, so the socket works (L9)."
+   },
+   {
+    "name": "Whirling Assault",
+    "role": "clear",
+    "set": 1,
+    "supports": [
+     "(socketed in Hollow Form, see above)"
+    ],
+    "why": "Before Hollow Form exists (levels 1–30) you press this yourself as the main skill. In 1.0 it has 1.5 s of added attack time (line 1001). That hurts when you press it, but each copy only performs it once, so for the copies it matters less (speculative)."
+   },
+   {
+    "name": "Ghost Dance",
+    "role": "buff",
+    "set": 1,
+    "supports": [
+     "left empty on purpose: unverified 1.0 support pool, and I reuse no support gem (L1)"
+    ],
+    "why": "An evasion-to-Energy Shield buff that keeps the Energy Shield and Evasion defences topped up between hits. Rank: memory. If it is gone in 1.0, put the Spirit into a Herald or aura instead."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "gloves",
+    "name": "Lochtonial Caress, upgraded at the Verisium Anvil and turned to its Stone-Fist version by Way of the Stonefist. Target 8%+ on '5–10% chance to grant a Power Charge to Allies in your Presence on Hit'",
+    "why": "This is the screenshot's item, and the charge roll is the only one that matters after the upgrade. It is a second charge source for bosses, which give few Culls. The upgrade also adds Runic Ward. In 1.0 the Stone-Fist mods are weaker: +2% crit (from +3%), 22% Attack Area of Effect (from 32%) and 33% faster Energy Shield Recharge start (from 55%) (line 770–773).",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare Energy Shield/Evasion amulet with Well of Power instilled (Spirit, crit, resistances)",
+    "why": "The screenshot says Well of Power mostly covers Mana sustain, so no defensive layer has to drain Mana (L5).",
+    "required": false
+   },
+   {
+    "slot": "weapon",
+    "name": "Rare Quarterstaff: % increased Physical Damage, added Physical, Attack Speed, Critical Hit Chance",
+    "why": "Every copy hits with your weapon. Physical damage per hit is the whole multiplier base.",
+    "required": true
+   },
+   {
+    "slot": "boots",
+    "name": "Powertread (reworked 1.0 version)",
+    "why": "Gains the Power Leylines skill: leylines on the ground give Power Charges while you stand on them (line 293). That refills the bank on bosses where Killing Palm cannot Cull. It is an upgrade, not a requirement, because existing items are not affected. Until then, use rare Evasion/Energy Shield boots with movement speed and chaos resistance.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Evasion/Energy Shield body armour (high Energy Shield, Life secondary)",
+    "why": "The screenshot says to put Energy Shield and Evasion first and treat Life as secondary.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Emergency recovery while Energy Shield recharge is interrupted.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm and Staunching Charm",
+    "why": "Answers to Freeze and Bleeding.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Maximum Power Charges",
+    "why": "A bigger bank means more copies per channel. In 1.0 the old +2 notables give +1 (line 806), so take every one in reach.",
+    "nodes": []
+   },
+   {
+    "keyword": "Quarterstaff / Melee Physical Damage",
+    "why": "The copies' damage base.",
+    "nodes": []
+   },
+   {
+    "keyword": "Critical Hit Chance / Critical Damage Bonus for Attacks",
+    "why": "Blindside's crit is gone, so the tree has to replace it.",
+    "nodes": []
+   },
+   {
+    "keyword": "Area of Effect",
+    "why": "Copies appear near the target. A wider spin turns one Whirling Assault into a full-screen clear.",
+    "nodes": []
+   },
+   {
+    "keyword": "Energy Shield, Evasion, Deflection",
+    "why": "The three main defensive layers.",
+    "nodes": []
+   },
+   {
+    "keyword": "Channelling Skills / Skill Speed",
+    "why": "Faster channelling spends the bank before the boss moves.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Energy Shield of about 4,500 at Stage 2, plus about 1,500 Life. Recovery is Energy Shield Recharge, with its start sped up 33% by the Stone-Fist gloves.",
+   "Evasion of about 15,000 (roughly 55–60% to Evade hits from a map boss, an estimate). Deflection from the tree takes part of the damage off physical slams that do land. This is the layer against physical hits, and it protects your own character with no charges, minions or totems needed.",
+   "Runic Ward from the Verisium-upgraded Lochtonial Caress absorbs the first hit after a lull. Size depends on the reroll, so treat it as a small cushion, not the main layer.",
+   "Ailments: Thawing Charm for Freeze, Staunching Charm for Bleeding, and Stun buildup is reduced by moving with Killing Palm.",
+   "Chaos resistance target: +40% by early maps and 75% by endgame, from rings, belt and boots. Energy Shield does not bypass chaos.",
+   "Mana sustain comes from Well of Power, so no defence spends the resource Hollow Form needs (L5)."
+  ],
+  "progression": {
+   "levelling": "Acts 1–3: Monk using Whirling Assault yourself as the main attack, with Killing Palm for movement and Culling (it is the primer from Act 1, L6). Use rare quarterstaves. Hollow Form arrives with the first ascendancy. Until you take Way of the Stonefist, Killing Palm Culls are the only charge source.",
+   "earlyMaps": "Stage 2 (the build this guide is written for, rare gear plus Lochtonial Caress). Killing Palm through packs, then channel Hollow Form on rares. Estimated boss DPS, speculative: average Whirling Assault hit about 2,200 per strike (250 weapon physical × 1.1 skill × 1.35 Heavy Swing × 1.25 Brutality I × 3.0 tree increases × 1.6 crit), × 4 strikes per copy = 8,900 per copy, × about 2.5 copies per second while channelling (assumes a 2/s base plus extra copies from 3 charges every 4 s with Heightened Charges), × 0.8 time spent channelling = about 18,000 boss DPS. All of that is unverified until it is timed on a dummy.",
+   "endgame": "Stage 3 is a timed dummy test, not a promise. (1) Put a Rare monster with resistance mods on a dummy. Time 20 s of Killing Palm then Hollow Form cycles with Powertread versus without it, and count copies per channel. (2) Repeat with and without Elemental Penetration in Brutality I's socket. It should do nothing for a Physical build, and this test proves that. (3) If Powertread adds less than 20% DPS, keep rare boots and put the extra value into a +1 Maximum Power Charge jewel or notable instead. Fallback if Hollow Form copies do not carry Heavy Swing or Brutality I in 1.0: socket them on a self-used Whirling Assault and accept about 40% less boss DPS (around 11k)."
+  },
+  "playstyle": "Two buttons do the work, and there are five in total: Killing Palm, Hollow Form, Ghost Dance, life flask, dodge roll. In maps, tap Killing Palm on a pack. You dash from kill to kill, and each kill adds a Power Charge orb around your character (shown as orbs and a buff counter). With 2–3 charges, hold Hollow Form on the next pack. Translucent blue copies of you spin through it, and you cannot gain charges while holding it, so release once the orbs are gone. On bosses, Killing Palm the boss to build Rage, stand on a glowing Power Leyline (Powertread) until the orbs fill, then hold Hollow Form and watch the copies swarm. 'Culled' means the enemy dies outright at low Life. You see a red skull flash and an instant kill. It feels like a slot machine paying out.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "The core 1.0 nerf: Hollow Form 'cannot gain Power Charges while using this Skill' (line 769). Charges now arrive in bursts between channels rather than flowing during them. The whole build is designed around this.",
+   "Blindside cannot be obtained in 1.0 (line 1149) and is replaced with Brutality I. That loses the old crit and blind synergy, so the tree has to make up the crit.",
+   "Line 1118: supports no longer assume attacks hit. Supports for Whirling Assault inside Hollow Form should still work, but whether Heavy Swing works on the copies is unverified. Fallback is in the endgame section.",
+   "Whirling Assault now has 1.5 s of added attack time (line 1001). If a copy vanishes before its spin ends, damage per copy falls sharply.",
+   "It is unverified whether 'Allies in your Presence' on Lochtonial Caress includes you or your copies, and the copies do not exist while you are gaining charges.",
+   "Powertread is a 1.0 rework and existing items are not affected, so look for a fresh drop. It is an upgrade only.",
+   "poe2db answered 522 during research, so every numeric stat beyond the patch notes is pre-1.0 memory or a cached page.",
+   "Redflare Conduit (+3 Maximum Power Charges in 1.0, line 460) was considered and rejected. Its 'lose all power charges on reaching maximum' mod can no longer be removed (line 461) and works against banking charges."
+  ],
+  "evidence": [
+   {
+    "claim": "Hollow Form: you cannot gain Power Charges while using it",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 769",
+    "rank": "released"
+   },
+   {
+    "claim": "Blindside can no longer be obtained",
+    "source": "Version_1.0.0.txt line 1149",
+    "rank": "released"
+   },
+   {
+    "claim": "Brutality I: Gain 25% of Damage as Extra Physical, 50% less Elemental",
+    "source": "Version_1.0.0.txt line 1157",
+    "rank": "released"
+   },
+   {
+    "claim": "Whirling Assault +1.5 s added attack time; Killing Palm limited to 2–4 extra targets; Rapid Attacks II 20% Attack Speed; Heightened Charges 25% chance to double",
+    "source": "Version_1.0.0.txt lines 1001, 995, 1278, 1223",
+    "rank": "released"
+   },
+   {
+    "claim": "Supports still apply to skills socketed into Hollow Form",
+    "source": "Version_1.0.0.txt line 1118",
+    "rank": "released"
+   },
+   {
+    "claim": "Powertread grants Power Leylines, which give Power Charges for standing on them",
+    "source": "Version_1.0.0.txt line 293",
+    "rank": "released"
+   },
+   {
+    "claim": "Stone-Fist glove mods cut (crit +2%, Attack Area of Effect 22%, Energy Shield Recharge start 33%); max-charge notables +2 → +1",
+    "source": "Version_1.0.0.txt lines 770–773, 806",
+    "rank": "released"
+   },
+   {
+    "claim": "Heavy Swing: 35% more Melee Physical, 10% less Attack Speed; Ancestral Call II supports Strikes you use yourself",
+    "source": "cached poe2db pages (pre-1.0; no 1.0 change line found)",
+    "rank": "released"
+   },
+   {
+    "claim": "Lochtonial Caress Stone-Fist roll '5–10% chance to grant a Power Charge to Allies in your Presence on Hit'",
+    "source": "seed screenshot (0.5.5 guide); poe2wiki base item lists 'Share Charges with Allies in your Presence'",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "L1: no support gem appears on two skills. Ghost Dance's socket is left empty on purpose.",
+   "L2: every name was searched in the 1.0 notes. Blindside was swapped out, and the nerfs to Rapid Attacks II, Whirling Assault and Killing Palm were carried over.",
+   "L3: one absolute boss DPS line (about 18k at Stage 2), marked speculative.",
+   "L4: Brutality I's Elemental downside was checked against a pure Physical build.",
+   "L5: Energy Shield, Evasion plus Deflection, and Runic Ward with numbers, Energy Shield Recharge as recovery, charms for ailments, a chaos resistance target, and a Mana source that no defence drains.",
+   "L6: a charge primer at every stage. Killing Palm from Act 1, Lochtonial Caress at Stage 2, Powertread at Stage 3.",
+   "L7: staged. The guide rests on Stage 2, and Powertread is an upgrade only.",
+   "L8: button count, plus what charges, Culls and leylines look like on screen.",
+   "L9: Ancestral Call II checked as a Strike you use yourself.",
+   "L10: the required flags match the fallbacks, and the unverified ascendancy names are flagged.",
+   "L11: Stage 3 is a numbered dummy test with a fallback and its expected loss.",
+   "Personal feedback: the guide is built on Stage 2, Stage 3 is a timed test including the Elemental Penetration comparison, a movement skill (Killing Palm) is named, and there is a layer against physical hits."
+  ],
+  "fromScreenshots": [
+   "Hollow Form — Martial Artist Ascendancy Skill: Whirling Assault, Heavy Swing, Heightened Charges, Magnified Area II, Blindside",
+   "Killing Palm — Quarterstaff Skill: Rapid Attacks II, Charge Profusion II, Rage III, Ancestral Call II",
+   "At this stage, prioritize Energy Shield and Evasion on gear; added Life is secondary.",
+   "Instill Well of Power on your Amulet to mostly cover Mana sustain.",
+   "Way of the Stonefist changes Lochtonial Caress to its Stone-Fist version.",
+   "Upgrade your Lochtonial Caress at the Verisium Anvil to gain additional Runic Ward. Be aware that this rerolls the item's numerical values, so only the Power Charge roll after the runeforging matters.",
+   "The roll of \"5-10% chance to grant a Power Charge to Allies in your Presence on Hit\" is very important to sustain Power Charges. Look for 8%"
+  ],
+  "inCharacter": "Everyone will read 'cannot gain Power Charges while using this Skill' and call Hollow Form dead, and that's exactly why I love it! Stop treating charges as a constant trickle: fill the bank with Culls and glowing leylines, then cash the whole lot in for a crowd of spinning copies. The 1.0 nerf just gave the build a rhythm."
+ },
+ "run": {
+  "secs": 258,
+  "lookups": 20,
+  "cost": 0.8360064999999999,
+  "agent": "claude"
+ }
+}

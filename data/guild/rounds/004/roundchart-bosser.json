@@ -1,0 +1,490 @@
+{
+ "nodes": [
+  {
+   "id": "fireball",
+   "label": "Fireball",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "The one held button: 266–399 Fire at level 20, 1.2 s cast, castable while moving",
+   "detail": [
+    "266–399 Fire at gem level 20 (1.0 notes line 902)",
+    "1.2 s cast; 70% slower movement while casting (pre-1.0 page)",
+    "Counted as 2 hits per cast on a boss: projectile plus explosion (untested)",
+    "Fire Penetration is a name from memory and is left out of the maths"
+   ],
+   "supports": [
+    "Controlled Destruction",
+    "Concentrated Area",
+    "Fire Penetration"
+   ]
+  },
+  {
+   "id": "two-hits",
+   "label": "Projectile + Explosion",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Assumes both hits land on one boss: 1,247 + 1,621 = 2,868 per cast",
+   "detail": [
+    "Projectile hit: 1,247 after +200% increased and Controlled Destruction",
+    "Explosion: 1,621 with Concentrated Area (×1.30)",
+    "If only one hit lands, the base falls to 1,621 (−43%)"
+   ]
+  },
+  {
+   "id": "pyromantic-pact",
+   "label": "Pyromantic Pact",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "4% extra Fire per 100 current Mana, doubled on High Mana; +5% from the node",
+   "detail": [
+    "Shape from 1.0 notes line 730 (released)",
+    "Values from poe2db level-13 skill text (datamined)",
+    "Extra cost 6.8% of maximum Mana per cast, 13.6% on High Mana",
+    "Needs character level 52; Spirit cost unknown"
+   ]
+  },
+  {
+   "id": "high-mana",
+   "label": "High Mana",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Undefined threshold that doubles the Pact: ×2.97 vs ×2.01 (−32%)",
+   "detail": [
+    "Not defined in the cached notes or any cached page",
+    "If it means near-full, one 450-Mana cast drops you below it",
+    "Fallback: cast at regeneration rate on the undoubled Pact"
+   ]
+  },
+  {
+   "id": "max-mana",
+   "label": "Maximum Mana",
+   "type": "resource",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "The multiplier: target 2,500 at endgame from rare gear and the tree",
+   "detail": [
+    "24 × 8% = +192% extra Fire at 2,400 current Mana on High Mana",
+    "Also raises cost per cast in step (13.6% of maximum)"
+   ]
+  },
+  {
+   "id": "mana-regen",
+   "label": "Mana Regeneration Rate",
+   "type": "resource",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Sets the sustained cast rate: about 400 Mana per second at +300%",
+   "detail": [
+    "Base 4% of maximum per second is from memory",
+    "Floor 400 / 450 = 0.89 casts per second"
+   ]
+  },
+  {
+   "id": "mana-flask",
+   "label": "Mana Flask",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Burst refill back above the High Mana line after each burst",
+   "detail": [
+    "Burst drains about 125 Mana per second net, about 10 s"
+   ]
+  },
+  {
+   "id": "vassal-of-ktash",
+   "label": "Vassal of K'Tash",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Grants Summon Demon Magus, a reviving minion that casts socketed spells",
+   "detail": [
+    "1.0 notes line 733",
+    "Spirit cost with the Pact unknown"
+   ]
+  },
+  {
+   "id": "summon-demon-magus",
+   "label": "Summon Demon Magus",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Casts Flammability for you; cast rate unknown, left out of the maths",
+   "detail": [
+    "Flammability is socketed in the Magus, not on your bar"
+   ],
+   "supports": [
+    "Flammability"
+   ]
+  },
+  {
+   "id": "flammability",
+   "label": "Flammability",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Fire resistance curse on the boss; name from memory, not counted",
+   "detail": [
+    "Self-cast before Vassal of K'Tash"
+   ]
+  },
+  {
+   "id": "infernal-hounds",
+   "label": "Summon Infernal Hound",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Three Hounds (Loyal Hellhound + Loyal Pack) as decoys; not a layer",
+   "detail": [
+    "1.0 notes lines 731–732: no longer a Companion; charge-and-explode Command",
+    "Command not counted in DPS"
+   ]
+  },
+  {
+   "id": "energy-shield",
+   "label": "Energy Shield",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "About 3,000 ES, the only pool; recharge plus a Life Flask",
+   "detail": [
+    "No Life figure, no armour or evasion",
+    "No Mind Over Matter or Eldritch Battery: they drain the engine"
+   ]
+  },
+  {
+   "id": "spirit-budget",
+   "label": "Spirit budget",
+   "type": "resource",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: Pact, Magus and Hounds all reserve Spirit; never counted",
+   "detail": [
+    "A two-handed staff gives up the Sceptre Spirit source",
+    "Fallback: drop the Magus and self-cast Flammability"
+   ]
+  },
+  {
+   "id": "levelling-dps",
+   "label": "Campaign Fireball",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: no DPS figure before the Pact at level 52",
+   "detail": [
+    "Acts 1–3 are plain Fireball with Controlled Destruction",
+    "Early maps 'about 4,500 per cast' is a guess, not a model"
+   ]
+  },
+  {
+   "id": "boss-dps",
+   "label": "Boss DPS",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "About 9,950 burst, 7,570 floor from regeneration; before resistance",
+   "detail": [
+    "8,518 per cast × 1.17 casts per second burst",
+    "Floor 0.89 × 8,518; about 5,100 if High Mana is near-full",
+    "No pack plan: 1.7 m explosion halved by Concentrated Area"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "fireball",
+   "to": "two-hits",
+   "kind": "enables",
+   "label": "hit and explode"
+  },
+  {
+   "from": "two-hits",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "2,868 per cast"
+  },
+  {
+   "from": "max-mana",
+   "to": "pyromantic-pact",
+   "kind": "scales",
+   "label": "per 100 Mana"
+  },
+  {
+   "from": "high-mana",
+   "to": "pyromantic-pact",
+   "kind": "scales",
+   "label": "doubles effect"
+  },
+  {
+   "from": "pyromantic-pact",
+   "to": "fireball",
+   "kind": "scales",
+   "label": "extra Fire"
+  },
+  {
+   "from": "pyromantic-pact",
+   "to": "max-mana",
+   "kind": "conflicts",
+   "label": "cost drains pool"
+  },
+  {
+   "from": "mana-regen",
+   "to": "max-mana",
+   "kind": "sustains",
+   "label": "refills"
+  },
+  {
+   "from": "mana-flask",
+   "to": "high-mana",
+   "kind": "sustains",
+   "label": "back above line"
+  },
+  {
+   "from": "mana-regen",
+   "to": "boss-dps",
+   "kind": "sustains",
+   "label": "sets floor rate"
+  },
+  {
+   "from": "vassal-of-ktash",
+   "to": "summon-demon-magus",
+   "kind": "enables",
+   "label": "grants"
+  },
+  {
+   "from": "summon-demon-magus",
+   "to": "flammability",
+   "kind": "triggers",
+   "label": "casts socketed"
+  },
+  {
+   "from": "flammability",
+   "to": "fireball",
+   "kind": "scales",
+   "label": "lowers Fire res"
+  },
+  {
+   "from": "spirit-budget",
+   "to": "pyromantic-pact",
+   "kind": "requires",
+   "label": "reserves Spirit"
+  },
+  {
+   "from": "spirit-budget",
+   "to": "summon-demon-magus",
+   "kind": "requires",
+   "label": "reserves Spirit"
+  },
+  {
+   "from": "spirit-budget",
+   "to": "infernal-hounds",
+   "kind": "requires",
+   "label": "reserves Spirit"
+  },
+  {
+   "from": "infernal-hounds",
+   "to": "energy-shield",
+   "kind": "sustains",
+   "label": "draw aggro"
+  },
+  {
+   "from": "levelling-dps",
+   "to": "fireball",
+   "kind": "requires",
+   "label": "before level 52"
+  }
+ ],
+ "groups": [
+  {
+   "id": "mana-engine",
+   "label": "Mana engine",
+   "note": "",
+   "nodes": [
+    "pyromantic-pact",
+    "high-mana",
+    "max-mana",
+    "mana-regen",
+    "mana-flask"
+   ]
+  },
+  {
+   "id": "fireball-hits",
+   "label": "Fireball hits",
+   "note": "",
+   "nodes": [
+    "fireball",
+    "two-hits",
+    "levelling-dps",
+    "boss-dps"
+   ]
+  },
+  {
+   "id": "minions",
+   "label": "Infernalist minions",
+   "note": "",
+   "nodes": [
+    "vassal-of-ktash",
+    "summon-demon-magus",
+    "flammability",
+    "infernal-hounds",
+    "spirit-budget"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defences",
+   "note": "",
+   "nodes": [
+    "energy-shield"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "High Mana undefined vs cost",
+   "detail": "Each cast spends about 450 Mana, 18% of the pool, so if High Mana means near-full one cast drops you out and the floor is nearer 5,100 than 7,570. The Off-Meta Alchemist, Juiced Farmer and Hardcore Survivalist all showed the sustain model contradicts itself, and the Diablo Convert, Fresh Exile and Returning Casual found orb-watching a chore.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Juiced Farmer",
+    "The Hardcore Survivalist",
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "high-mana",
+    "pyromantic-pact",
+    "boss-dps"
+   ]
+  },
+  {
+   "title": "Two hits per cast untested",
+   "detail": "The headline counts projectile plus explosion on one boss, and losing either costs 43% of base damage. The Off-Meta Alchemist, Juiced Farmer and Diablo Convert want it as the first day-one test.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Juiced Farmer",
+    "The Diablo Convert"
+   ],
+   "nodes": [
+    "two-hits",
+    "fireball"
+   ]
+  },
+  {
+   "title": "Thin defence: 3,000 ES",
+   "detail": "One pool with no Life, armour or evasion, recharge-only recovery, on a caster slowed 70% while casting. The Hardcore Survivalist, Off-Meta Alchemist, Juiced Farmer and Returning Casual call it one slam from death.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Hardcore Survivalist",
+    "The Off-Meta Alchemist",
+    "The Juiced Farmer",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "energy-shield",
+    "infernal-hounds"
+   ]
+  },
+  {
+   "title": "Spirit never counted",
+   "detail": "The Pact, the Demon Magus and three Hounds all reserve Spirit, and a staff gives up the Sceptre's Spirit. The League-Start Guide Writer and Hardcore Survivalist fear half the ascendancy will not run.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The League-Start Guide Writer",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "spirit-budget",
+    "vassal-of-ktash"
+   ]
+  },
+  {
+   "title": "Missing campaign DPS",
+   "detail": "The Pact needs level 52, so most of the campaign is plain Fireball with no figure, and the early-maps 4,500 is a guess. Raised by the League-Start Guide Writer, Returning Casual and Fresh Exile.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The League-Start Guide Writer",
+    "The Returning Casual",
+    "Fresh Exile"
+   ],
+   "nodes": [
+    "levelling-dps"
+   ]
+  },
+  {
+   "title": "Names and regen from memory",
+   "detail": "Fire Penetration takes a socket for nothing, Flammability and Thawing Charm are unchecked names, and the 4% base regeneration under the whole floor is from memory. The Off-Meta Alchemist, Hardcore Survivalist and Diablo Convert want them checked or swapped.",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Hardcore Survivalist",
+    "The Diablo Convert",
+    "The League-Start Guide Writer"
+   ],
+   "nodes": [
+    "flammability",
+    "mana-regen",
+    "fireball"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Mana is fuel and damage",
+   "detail": "The Off-Meta Alchemist loved that one stat is both the resource and the multiplier, paid with rares, and the Hardcore Survivalist and League-Start Guide Writer praised the floor DPS from regeneration with no kills (L13).",
+   "value": "high",
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Hardcore Survivalist",
+    "The League-Start Guide Writer",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "pyromantic-pact",
+    "mana-regen",
+    "boss-dps"
+   ]
+  },
+  {
+   "title": "A maths ladder to follow",
+   "detail": "Every critic could trace 332 → 1,247 → 2,868 → 8,518, with honest fallbacks for High Mana (−32%) and Spirit; Fresh Exile said it was the first they could follow.",
+   "value": "high",
+   "by": [
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The Returning Casual",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "two-hits",
+    "boss-dps"
+   ]
+  },
+  {
+   "title": "One button, minions self-run",
+   "detail": "The Diablo Convert and Returning Casual liked holding Fireball while the Magus casts the curse and the Hounds tank, with self-cast Flammability as a clear stand-in.",
+   "value": "medium",
+   "by": [
+    "The Diablo Convert",
+    "The Returning Casual",
+    "The League-Start Guide Writer"
+   ],
+   "nodes": [
+    "fireball",
+    "summon-demon-magus",
+    "flammability"
+   ]
+  }
+ ]
+}

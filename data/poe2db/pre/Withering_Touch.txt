@@ -1,10 +1,10 @@
 # poe2db: Withering_Touch
 # source: https://poe2db.tw/us/Withering_Touch
-# fetched: 2026-12-06T17:33:00.491Z
-# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+# fetched: 2026-12-10T01:46:29.140Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
 
 - Withering Touch SupportGemWitheringTouch
-- Supported Gem /268
+- Supported Gem /298
 Withering Touch
 Support
 Chaos, Duration
@@ -20,6 +20,7 @@ Supported Skills have 1% chance to inflict
 Withered on Hit for every 0.57142857142857% of enemy
 Ailment Threshold dealt as Chaos damage
 Place into a Skill's Support Gem socket in the Skills Panel to apply its effects to that Skill. You cannot have multiple Support Gems of the same Category socketed within one Skill.
+- Withering Touch:No longer has Supported Skills deal 25% less Damage.
 Show hidden stats
 ## Skill Gems /2
 Tier | Gems
@@ -38,16 +39,22 @@ Class
 Support Gems
 ItemType
 Metadata/Items/Gems/SupportGemWitheringTouch
-## Version history /2
+## Version history /3
 Version | Changes
+1.0.0 | - Withering Touch:No longer has Supported Skills deal 25% less Damage.
 0.2.0 | - Withering Touch now has a chance to apply Withered based on the amount of chaos damage dealt by the hit (from always applying a single stack), and allows that chance to roll over beyond 100% to potentially apply multiple stacks with large hits.
 0.1.0e | * The Withering Touch Support now has 25% less Damage (from 50%).
-## Supported Gem /268
-- Allow Type: Damage, Attack, CrossbowAmmoSkill
+## Supported Gem /298
 Leap SlamJump into the air, damaging and Knocking Back enemies with your mace where you land. Enemies you would land on are
 pushed out of the way.
 Shield ChargeChannel to charge in the target direction. You will crash into enemies on your path, stopping your charge and dealing damage to enemies in an area, and extra damage to the enemies you collided with. While charging, your Shield is raised and you will Block all incoming Blockable hits.
 Armour BreakerStrike with a forceful blow, knocking enemies back and weakening their Armour.
+Shockwave TotemRaise a Totem that Slams the ground around it, repeatedly damaging nearby enemies. Jagged Ground erupts when hit by this Slam, damaging enemies standing on it. The Totem cannot create Jagged Ground. This Skill can be used while Shapeshifted.
+Shockwave Totem
+Shockwave Slam
+Infernal CryPerform a Warcry, Empowering subsequent Melee Attacks if there are enemies nearby. Enemies in the warcry's area are destabilised and will Combust on death. This Skill's cooldown can be bypassed by expending an Endurance Charge.
+Infernal Cry
+Combust
 EarthquakeSmash the ground, dealing damage in an area and leaving behind Jagged Ground that slows enemies. The Jagged Ground erupts in a powerful Aftershock after a duration. Cannot create Jagged Ground on top of an existing patch, or if you already have the maximum number of active patches.
 SunderSlam the ground, creating a roiling fissure that damages enemies in a sequence of areas in front of you. A number of enemies hit by the wave will release a shockwave, damaging other enemies. Hitting an enemy with Fully Broken Armour applies Sundered Armour, making it take additional increased Physical damage.
 Seismic CryPerform a damaging Warcry, Knocking Back nearby enemies and Heavy Stunning enemies that are Primed for Stun. If an enemy is Heavy Stunned or a currently Heavy Stunned enemy is Hit, this Skill Empowers subsequent Slams to perform an additional Aftershock. This Skill's cooldown can be bypassed by expending an Endurance Charge.
@@ -58,15 +65,26 @@ Rolling SlamSlam the ground to Stun enemies and knock them away, then continue f
 Supercharged SlamChannel to charge up a heavy swing, drawing earth from the ground to enlarge your mace. Release to Slam the ground, dealing damage in an area around the impact, followed by Aftershocks dealing damage in a larger area. This Skill has its own Attack time, which is not affected by your weapon's attack speed and cannot be modified.
 Perfect StrikeChannel to charge up your weapon with Fire. Releasing with Perfect Timing will create a damaging wave of intense Fire.
 Resonating ShieldRepeatedly hammer your Shield with your weapon causing damaging shockwaves in an area around you. Enemies hit by the shockwave lose Armour for a duration. While Channelling Resonating Shield, your Shield is raised and you will Block all incoming Blockable hits.
+Magma BarrierWhile active, increases your Block Chance passively and imbues your Shield with lava over time. When fully imbued, your next Block with your Shield raised will expend the lava to Trigger the Magma Spray skill and grant you an Endurance Charge.
+Magma Barrier
+Magma Spray
 Molten BlastGouge molten rock from the ground and fling it at the target. The Projectile explodes on collision, damaging enemies and scattering shrapnel in a cone behind it.
 Hammer of the GodsBuild Glory by Heavy Stunning enemies. When you have maximum Glory you may entreat the Ancestors to crush your enemies, manifesting a massive hammer that falls from the sky onto your target, Slamming into the ground after a short duration and dealing immense damage based on your weapon.
 StampedeCharges forward, cracking the earth and leaving a patch of Jagged Ground with every footstep. At the end of your charge, a massive leaping Slam damages enemies and causes all nearby patches of Jagged Ground to explode, damaging enemies standing on them. Once you begin your charge, the use speed of this Skill is affected by movement speed instead of Attack speed.
 Shield WallRam your Shield into the ground, throwing up a wall of earth. Enemies can attack your wall segments, and your Slams, Warcries, and Shield Charge will instantly shatter them all. The segments explode when shattered, damaging enemies in front of and around them.
 Fortifying CryPerform a Warcry that grants Guard and Triggers Shield Wave when subsequent Shield Attacks deal damage. This Skill's cooldown can be bypassed by expending an Endurance Charge.
+Iron WardWhile active, stores a percentage of the Physical damage that is prevented by your Armour or other sources of damage reduction. Using this Skill releases the stored damage as a nova of spikes.
+Iron Ward
 Forge HammerHurl a fiery hammer that Slams into the ground and lodges there. While the hammer is lodged in the ground, reusing this Skill recalls the hammer and resets the Skill's cooldown. Alternatively, using a Warcry near the lodged hammer causes it to shatter, releasing a number of Molten Fissures in a spiral.
+Ancestral CryPerform a Warcry using Glory gained by Igniting enemies to turn you into an embodiment of Kaom. While embodying Kaom, you Trigger Volcanic Steps while travelling, Melee Strikes and Slams are Ancestrally Boosted, and your Melee Strikes Trigger Volcanic Eruption.
+Ancestral Cry
+Volcanic Steps
+Volcanic Eruption
 Rain of ArrowsFire a hail of arrows into the air, causing them to rain from above. Consumes a Frenzy Charge to fire more arrows.
 Lightning ArrowFire a charged arrow at the target. On hitting an enemy or wall, the arrow will fire Chaining Lightning beams at nearby enemies.
 Herald of ThunderWhile active, killing Shocked enemies with a non-Herald Attack Hit will cause subsequent Attack Hits to release lightning bolts which dealAttack damage to all surrounding enemies.
+Plague BearerWhile active, stores a portion of the Poison Damage you deal. Using this Skill unleashes the stored Poison to damage and Poison enemies around you.
+Plague Bearer
 Rapid AssaultPerform a series of six rapid stabs. The final stab inflicts Bleeding and leaves a spearhead stuck in the target, Maiming them for a duration. Detonator Skills will cause the stuck spearheads to explode, dealing further damage to the target and other nearby enemies.
 DisengageJump back as you rupture the earth in front of you with spearpoints, damaging enemies. Consumes the Parried Debuff on Hitting enemies to release a shockwave and grant you a Frenzy Charge. This skill can be used while using other skills, and causes Strikes and Projectiles to miss you while jumping. This skill cannot be Ancestrally Boosted.
 Blood HuntLunge at a target and skewers them. Hitting an enemy that has suffered Blood Loss will cause a blood explosion and also Consume Bleeding. This skill cannot be Ancestrally Boosted.
@@ -89,6 +107,9 @@ Rhoa MountHarnesses a Companion Rhoa you can mount while you're wielding a Bow o
 TwisterWhip up a twister with a flick of your Spear. The twister moves forward erratically, Blinding and repeatedly Hitting enemies within. If a twister touches a Whirlwind from your other skills, it Consumes the Whirlwind to create additional twisters that deal more damage. Passing over Elemental Ground Surfaces or Consuming an elemental Whirlwind will grant twisters extra damage of that element.
 Explosive SpearHurl a single payload Spear that pierces through enemies and lodges in terrain where it lands. The Spear will explode at the end of its Detonation Time or if Detonated. Consumes a Frenzy Charge if you have one to explode immediately, dealing more damage in a cross-shaped area and creating Ignited Ground.
 Thunderous LeapLeap into the air and plunge your Spear into the ground at the target location, emitting a Lightning-charged shockwave.
+Wind DancerWhile active, periodically grants stages of a buff that gives you more Evasion per stage. Being Hit by an Enemy while you have this buff consumes all stages to damage and Knock Back enemies around you.
+Wind Dancer
+Gale Force
 Shockchain ArrowFire a Lightning-charged arrow that homes in on enemies afflicted by Lightning Ailments. Hitting such an enemy will cause your arrow to release a damaging shockwave and Chain towards nearby targets, with those Chaining Hits also releasing a shockwave. After the final Chain, the arrow lodges into the ground as a Lightning Rod. Consumes Shock from enemies it Hits, but not Electrocution.
 Ice ShotFire an icy arrow that sprays a cone of ice shards when it hits a target.
 Tornado ShotFire a skyward shot that whips up a Tornado where it lands, dealing Physical damage over time and Hindering enemies standing in it. Arrows, thrown Spears and Crossbow bolts fired at the Tornado are sucked into it, causing the Tornado to spit out a ring of copied Projectiles. Copied Projectiles cannot be copied again, even by further Tornados.
@@ -100,10 +121,19 @@ Cull The WeakDash to an enemy and run them through, Culling enemies if their lif
 Fangs of FrostPerform an icy stab that exploits enemies who are already off balance. Hitting a Parried target Consumes the Debuff to cause an explosion of frost and leave Chilled Ground.
 Wind Serpent's FuryConsume all Frenzy Charges to perform a gigantic spear thrust that Knocks Back enemies. For each Frenzy Charge consumed, a Wind Serpent follows in the spear's wake. Each Serpent also damages and Knocks Back enemies.
 RakeDash towards an enemy and perform a lacerating slash, inflicting Bleeding on all enemies struck.
+Bloodhound's MarkMark a target, making them suffer Heavy Stun build up from Blood Loss. The Mark will Activate, Consuming itself to Trigger Blood Explosion, when they are Heavy Stunned, or when they are killed if they suffered enough Blood Loss. The Mark's duration does not expire while the Marked target is suffering Blood Loss.
+Bloodhound's Mark
+Blood Explosion
 Spear of SolarisBuild Glory by inflicting Freeze, Shock or Ignite on enemies. When you have maximum Glory you may call forth the Azmeri goddess Solaris, jumping backwards and throwing your Spear in the air. On landing the spear deals heavy damage in an area, then calls a divine skybeam that pulses periodically and creates expanding Ignited Ground. Modifiers to number of Projectiles fired do not apply to this skill.
 Storm LanceThrow an electrified Spear that lodges in the ground and periodically zaps nearby enemies with Lightning bolts. If the Spear is Detonated by another Skill, it immediately unleashes a volley of bolts and expires. Consumes a Frenzy Charge if possible to fire bolts more frequently for a shorter duration, automatically Detonate at the end of its duration, and create Shocked Ground on Detonation.
 Elemental SunderingPlunge your Spear into the ground to emit a pulse that Consumes Freeze, Shock and Ignite on a number of nearby enemies, Allies and Corpses. The pulse itself deals no damage, but each Ailment Consumed causes an explosion of the corresponding elemental damage type.
+Trail of CaltropsWhile active, scatters caltrops in your wake when you dodge.
+Trail of Caltrops
+Caltrops
 Toxic DomainCreate an area of Toxic Bloom on the ground around you. While in the Bloom, you have increased Skill costs, Regenerate Life, and your Projectile Attacks attach a Toxic Pustule, which can be Poisoned. Pustules will Detonate after a duration or when enough Poison has been applied, dealing more damage based on the stored Poison damage and applying Poison in an area around it.
+Ice-Tipped ArrowsReady your active Bow or Spear, Empowering your next Repeatable Bow or Projectile Spear Attacks to Convert Physical Damage to Cold Damage and Trigger Ice Fragments on Hit. This Skill's cooldown can be bypassed by expending a Frenzy Charge. Cannot Empower Sustained Skills.
+Ice-Tipped Arrows
+Ice Fragments
 FireboltLaunch a fiery Projectile towards a target. The Projectile explodes on impact, damaging foes in a small area.
 Ice NovaConjure a wave of ice in all directions, Knocking Back enemies based on how close they are to you. Casting Ice Nova targeting near a Frostbolt Projectile will cause it to originate from the Frostbolt instead of you. Consumes a Cold Infusion if possible to leave a patch of Chilled Ground.
 Detonate DeadCause a Corpse to violently explode, damaging surrounding enemies.
@@ -129,12 +159,32 @@ Dark PactSacrifice the life of a Minion to deal Chaos damage in an area around i
 Abyssal PactSacrifice some of a damageable Minion's life to deal Physical damage in an area around it.
 Skeletal WarriorActivate to summon Reviving Skeletal Warriors.
 Skeletal ReaverActivate to summon aggressive, Reviving Skeletal Reavers that can enrage on Command. Skeletal Reavers do more Attack Damage and gain increased Attack speed based on their Rage
+Skeletal Reaver Minion
+Command: {0}
+Enrage
 Skeletal BruteActivate to summon hard-hitting, Reviving Skeletal Brutes that can Stun Primed enemies and Warcry on Command. This Warcry Intimidates nearby enemies and Consumes Freeze on enemies and allies to deal damage in an Area around them.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
 Skeletal SniperActivate to summon long-ranged, Reviving Skeletal Snipers that can fire a gas arrow on Command.
+Skeletal Sniper Minion
+Command: {0}
+Gas Arrow
 Skeletal Frost MageActivate to summon Reviving Skeletal Frost Mages that can envelop your Minions in an icy shield on Command.
+Skeletal Frost Mage Minion
+Command: {0}
+Ice Bomb
 Skeletal Storm MageActivate to summon Reviving Skeletal Storm Mages that can call down a lightning strike on dead Skeletons on Command.
+Skeletal Storm Mage Minion
+Command: {0}
+Death Storm
 Skeletal ArsonistActivate to summon bomb-throwing, Reviving Skeletal Arsonists that can detonate other Minions on Command.
+Skeletal Arsonist Minion
+Command: {0}
+Explosive Demise
 Spiraling ConspiracyA flock of mist ravens circle you, dealing damage over time in an area. Their numbers are bolstered by slain foes, or in the Presence of dangerous enemies, but the flock as a whole is considered a single minion. You can Command some of them to take flight, leaving the flock to assail your enemies.
+Spiraling Conspiracy
+Command: {0}
 SoulrendFire a Piercing Projectile that seeks out enemies. Enemies hit are inflicted with a Debuff that Hinders them and deals Chaos damage over time for a short duration.
 Flame WallCreate a wall of Fire in front of you, which Ignites everything within its area. Any Projectiles fired through the wall by you and Allies deal added Fire damage. Consumes a Lightning Infusion if possible to also add Lightning damage to the Projectiles.
 HexblastDetonate a Curse on every enemy in an area, causing explosions of Chaos damage but removing the Curse. Can only detonate Curses for which at least half of the duration has expired.
@@ -157,6 +207,9 @@ SnapConsume the elemental energy from a Frozen, Shocked or Ignited enemy, creati
 Freezing ShardsLaunch icy Projectiles in a sweeping arc. Multiple Projectiles can hit the same enemy.
 DecomposeConsume a Corpse to create a cloud of flammable Poisonous gas. Any Burning effects or Detonator skills will explode the gas cloud, creating a fiery explosion.
 Raging SpiritsWhile active, Fire Spells you use yourself will also summon Raging Spirits, which are short-lived flaming skulls that rush at nearby enemies and rapidly Attack them, ignoring commands. Enemies will not directly engage these Minions, and can pass through them.
+Dark EffigyRaise a Totem that bombards enemies afflicted by Chaos damage over time Debuffs.
+Dark Effigy
+Vile Effusion
 Bone BlastConjure a circle of ritual inscriptions that last for a short duration. When the duration ends, spikes of bone erupt from enemies in the area, damaging them and potentially causing Bleeding.
 Living BombPlant a seed of Fire inside an enemy. Dealing enough damage to the enemy, or killing it outright, causes the seed to explode, dealing damage in an area and leaving behind a Fire Infusion Remnant.
 UntetherPlant a seed of Abyssal Energy on the enemy's heart. Dealing enough damage to the enemy, or killing it outright, causes their heart to explode, dealing Physical damage in an area.
@@ -174,12 +227,22 @@ Valako's ChargeWhile active, taking Lightning damage builds up charge on you. Re
 Herald of IceWhile active, Shattering an enemy with a non-Herald Attack Hit will cause an icy explosion that deals Attack damage to surrounding enemies.
 Rolling MagmaShapeshift into a Wyvern and lob a ball of magma that deals area damage as it hits the ground. The skillChains, bouncing forward to deal damage multiple times. Impacts on Molten Fissures or Volcanos will activate them as though they were Slammed.
 Azmerian WolfSummons an ancient Reviving Azmerian Wolf that can howl, calling to spirits convening an Eternal Hunt on Command. It Maims when attacking foes, and can lunge to bite and inflict Bleeding, or howl to inspire nearby allies.
+Azmerian Wolf
+Command: {0}
 Mist RavenSummons a mysterious undamageable Mist Raven that can be Commanded to dive at target location, crashing through an otherworldly mirror and damaging enemies in an area. The raven grants you a Frenzy Charge for each enemy it Culls.
+Mist Raven
+Command: {0}
+Siege BallistaDeploy a Ballista Totem that fires bolts skyward, to explode a short time after landing.
+Siege Ballista
+Artillery
 Whirling AssaultAdvance while hitting enemies around you with a series of spinning Strikes.
 Wind BlastBatter enemies at range by generating a gust of wind as you swing. Enemies will be Dazed and Knocked Back based on how close they are to you.
 Wave of FrostFlip backwards and send forth a Freezing wave in front of you, immediately Freezing enemies which are Primed for Freeze.
 Ice StrikePerform a fast icy Strike. Using this Attack three times in quick succession causes a final strike that is slower and more powerful.
 Glacial CascadeSweep your Quarterstaff upwards, releasing an icy fissure which deals damage in a series of bursts culminating in a large spike. Frozen enemies hit by the final spike are dealt heavy damage but the Freeze is Consumed. Ice Crystals hit by the final spike explode.
+Artillery BallistaDeploy a Ballista Totem that rains down a salvo of Pinning, Maiming bolts.
+Artillery Ballista
+Bolts
 Killing PalmDash to an enemy and Strike them, Culling enemies if their life is low enough and performing additional dashing Strikes to other Cullable targets in range if your target was Culled. Each enemy killed by this strike grants a Power Charge, with higher Rarity monsters granting additional Charges. Enemies around you that can be Culled will be highlighted.
 Crushing FearDash to an enemy and Strike them, Culling enemies if their life is low enough. When this skill kills an enemy you draw out their final fears, crushing them to create a shockwave. Enemies around you that can be Culled will be highlighted.
 Shattering PalmDash to an enemy and Strike them with an Attack that manifests a wave of cold, coating nearby enemies in shards of ice. Dealing enough damage to these enemies will shatter the shards, causing an icy explosion that deals Attack damage.
@@ -189,6 +252,9 @@ Cackling CompanionsActivate to summon a cackle of Hyena Companions. The cackle i
 MaulShapeshift into a Bear and rake enemies with your claws, generating Rage on Hit.
 RendShapeshift into a Wyvern and perform a wide slash with your wingtip claws. Consumes a Power Charge if possible to grant you a Buff that gives you extra Lightning damage. While you have the Buff, Rend covers a much larger area but is slower.
 PounceShapeshift into a Werewolf and leap to a target location, damaging enemies in an area around where you land. Predator's Mark will be Triggered targeting the highest Rarity enemy Hit, or if a Mark gem is socketed into this Skill, that Mark will be Triggered instead. Using this Skill allows any Wolf Minions you have to leap immediately.
+Pounce
+Predator's Mark
+Summon Wolf
 RampageShapeshift into a Bear and charge forward, Slamming the ground as you run. Channelling ends after a short amount of time but can be prolonged by spending Rage.
 ThunderstormConjure a thunderstorm which causes lightning strikes and torrential rain in an area. Enemies in the area are Drenched, causing them to become Shocked or Frozen more easily. Plants in the area become Overgrown.
 Furious SlamShapeshift into a Bear and Slam the ground with great force, causing a pair of shockwaves. Can spend Rage to create larger shockwaves that leave behind Jagged Ground.
@@ -199,11 +265,16 @@ Oil GrenadeFire a bouncing Grenade that bursts in a spray of Oil when the fuse e
 Voltaic GrenadeFire a bouncing Grenade that discharges an Electrocuting Lightning blast when its fuse expires, causing all Lightning Hits against enemies to contribute to Electrocution buildup for a duration.
 Tempest FlurryPerform a series of aggressive Strikes. When used in quick succession, the third use Strikes three times, and the fourth use performs a Final Strike that calls down a powerful Shocking bolt.
 Staggering PalmDash to an enemy and Strike them, instantly Heavily Stunning enemies which are Primed for Stun and performing additional dashing Strikes to other Primed targets in range if your first target was Stunned. Heavy Stunning an enemy with this Skill grants you a Buff that causes your Quarterstaff Attacks to also fire Projectiles for a short duration. Heavy Stunning additional enemies adds to the Buff's duration.
+Charged StaffConsume all Power Charges to charge your Quarterstaff with electricity, adding Lightning damage and a Lightning shockwave to your Quarterstaff Attacks. Reusing this skill while the Buff is active adds to the Buff's duration and damage.
+Charged Staff
+Charged Shockwave
 Siphoning StrikeDash to a target and Strike them with your Quarterstaff. If the target is Shocked, Consume their Shock to release a Lightning shockwave around the target and grant you a Power Charge. This skill cannot be Ancestrally Boosted.
 Tempest BellBuild Combo by successfully Striking Enemies with other skills. After reaching maximum Combo, use this skill to cause the Bell on your staff to grow to massive size as you drop it on the ground. The Bell damages enemies on impact and can be Hit by your skills, creating a damaging shockwave. Elemental Ailments applied to the Bell cause its shockwaves to deal extra damage of the corresponding type, and Hits which would have caused Knockback increase the area of effect of the shockwaves.
 Frozen LocusLeap backward and crack the ground with your staff to call forth an Ice Crystal which can be damaged by you and enemies. If the Crystal is destroyed it causes an icy explosion. This skill can be used while using other skills.
 Phantasmal ArrowFires an arrow that embeds where it lands for a short duration. At the end of the duration, the arrow explodes in spectral flame, turning it to ashes and damaging enemies, with a high chance to Ignite. Igniting any enemy with the Explosion also applies Ignite to enemies within range.
 Raise ShieldRaise your Shield to Block all incoming Blockable hits. Release immediately after Blocking when an enemy is close to perform a Shield Bash, damaging and Stunning enemies. While your Shield is raised you cannot be Light Stunned by hits you Block, but Blocking too much damage may Heavy Stun you. You cannot Evade while your Shield is raised, but Evasion instead grants an equal chance to avoid this Heavy Stun buildup.
+Black Powder BlitzReplaces your dodge roll with an explosive-assisted leap, firing off a round from your prosthetic cannon leg that Blinds and Ignites enemies in the area you escape from. The explosion will cause any Grenades in its area of effect to also explode.
+Black Powder Blitz
 High Velocity RoundsLoad your Crossbow with Piercing bolts that apply Riven Armour to enemies with Fully Broken Armour, causing any Hits against those enemies to deal extra damage.
 Fragmentation RoundsLoad your Crossbow with Piercing bolts that fragment in flight. Bolts that hit a Frozen enemy Consume the Freeze and cause an explosion of shrapnel. Bolts that hit an Ice Crystal cause it to explode. These fragments can Merge.
 Siege CascadeLoad your Crossbow with enemy-seeking payloads which are fired into the air, dropping a bolt near every enemy in the target area. These bolts lodge in the ground and explode after a short delay.
@@ -252,9 +323,29 @@ Elemental ExpressionCreate a fiery explosion, an arcing bolt of lightning, or an
 Hand of ChayulaDash to an enemy and Strike them, triggering socketed Marks with increased effect and applying socketed Curses with increased duration.
 Summon Infernal HoundActivate to summon a Reviving Infernal Hound which Ignites enemies near it.
 Navira, the Last MirageSummon Navira, an invulnerable Water Djinn Minion to do your bidding. Navira will only act when you Command her to do so, bestowing restorative blessings upon you and your Allies with her Spells.
+Navira, the Last Mirage
+Command: {0}
+Navira's Fracturing Command: {0}
+Navira's Fracturing
 Ruzhan, the Blazing SwordSummon Ruzhan, an invulnerable Flame Djinn Minion, to do your bidding. Ruzhan emerges to Strike enemies with his greatsword whenever you use a damaging Skill, and casts devastating Fire Spells when Commanded to do so.
+Ruzhan, the Blazing Sword
+Command: {0}
+Ruzhan's Trap Command: {0}
+Ruzhan's Trap
+Ruzhan's Reckoning Command: {0}
+Ruzhan's Reckoning
+Ruzhan's Fury Command: {0}
+Ruzhan's Fury
 Kelari, the Tainted SandsSummon Kelari, an invulnerable Sand Djinn Minion, to do your bidding. Kelari will only act when you Command him to do so. Kelari delivers swift Hits with massive Critical Hit potential.
+Kelari, the Tainted Sands
+Command: {0}
+Kelari's Deception Command: {0}
+Kelari's Deception
+Kelari's Judgment Command: {0}
+Kelari's Judgment
 Kelari's MaledictionHarness Kelari's power to passively Consume Corpses in your Presence, causing Corpse Beetle Minions to burst forth. The Beetles passively follow you until Commanded. On your Command, they rush the target and explode.
+Kelari's Malediction
+Command: {0}
 Moment of VulnerabilitySend out a temporal Nova to take advantage of enemies' moment of vulnerability. Hitting enemies that are Primed for Stun, Electrocution, or Freeze causes a visage of them to appear, lasting as long as the original target would have been affected by the form of Immobilisation used to create the visage. A portion of the damage dealt to visages is also dealt to the original.
 Ancestral SpiritsThis skill is Triggered each time you summon a Totem, summoning an Ancestral Spirit Minion to fight for you. If the Totem dies then the Ancestral Spirit triggered by it's summoning will die too.
 Cluster GrenadeFire a bouncing Grenade that explodes when its fuse expires, throwing out a ring of mini Grenades that explode when they come to a stop.
@@ -274,6 +365,13 @@ Elemental SurgeGrants your weapon Surges. Non-Melee Projectile Attacks with that
 Chaotic SurgeGrants your weapon Surges. Non-Melee Projectile Attacks with that weapon Consume Surges to cause the Projectiles fired to explode at the end of their flight.
 Manifest WeaponManifest a copy of your main hand Melee Martial Weapon as an immortal Companion to fight by your side. In addition to its standard Strikes, the Manifested Weapon gains an additional Attack depending on its weapon type.
 Supporting FireRecruit artillery Minions that take up positions behind you. They will lie in wait for your Command, then fire volleys of arrows at the target location.
+Supporting Fire
+Command: {0}
+Temper WeaponChannel to temper your main hand Melee Martial Weapon. Each hit of the hammer against the anvil Empowers subsequent Attacks to Combust when Hitting enemies.
+Temper Weapon
+Combust
+Void IllusionWhile active, creates a short-lived illusory copy of yourself whenever you dodge roll. The copy can be damaged by enemies, and copies that are destroyed by an enemy will cause damaging explosions. Copies created this way have 1 Life.
+Void Illusion
 Gemini SurgeGrants your weapon Surges. Non-Melee Projectile Attacks with that weapon Consume Surges to cause the Projectiles fired to explode at the end of their flight.
 Wing BlastShapeshift into a Wyvern and launch yourself backwards with a powerful wingbeat that Knocks Back enemies. Enemies Primed for Heavy Stun will be stunned, release a shockwave, and have a chance to grant you a Power Charge. This skill can be used while using other skills to interrupt them.
 Bursting Fen ToadThis skill creates a toad that jumps around briefly, the toad then explodes, dealing Attack damage in an area and inflicting Poison. Damage you deal with this skill is not based on your Weapon.
@@ -287,11 +385,25 @@ RequiemYour weapon passively accumulates anguish from the tormented souls within
 Lunar AssaultShapeshift into a Werewolf and swipe with your claws, projecting an arc of moonlight and ice forward in a crescent.
 DevourShapeshift into a Wyvern and devour a Corpse or Cullable enemy, and additional nearby Corpses. For each enemy or corpse devoured, you regenerate life and gain a Power Charge. If the target is far enough away, you will leap to them and damage nearby enemies where you land. Targeting nearby enemies or corpses will not perform a leap or a Slam.
 Thrashing VinesSpur the growth of huge vines, which emerge randomly within the target area. The vines crash to the ground then retreat, targeting nearby enemies if possible.
+Lunar BlessingShapeshift into a Werewolf and offer your Rage to the moon to receive a blessing, gaining bonus Cold damage for yourself and any Wolf Minions you have from Wolf Pack or Predator's Mark. Spends all Rage to extend the Buff's duration. While the Buff is active, your Werewolf Melee Attacks call down Moonbeams on Hit.
+Lunar Blessing
+Moonbeam
 Arctic HowlShapeshift into a Werewolf and let out an icy howl that damages enemies and Freezes Primed enemies. If an enemy is Frozen or a Frozen enemy is Hit, this Skill Empowers your attacks with added Cold damage, causes Empowered Slams to create Chilled Ground, and grants your Allies added Cold damage. This Skill's cooldown can be bypassed by expending an Endurance Charge.
 Crackling PalmWhen you Hit with Unarmed Melee Attacks, calls down lightning bolts which deal Unarmed Attack damage to all surrounding enemies.
 Runic TemperingChannel to imbue your armour with Runic Plates. When you are Hit while you have these plates, some of the damage you would take will be prevented, and this skill will cause backlash, dealing your Thorns damage in an area around your attacker.
 BriarpatchWhile active, a portion of the Physical Attack damage you deal is stored. Casting a Spell uses the stored damage to create a patch of Thorny Ground that deals Spell damage to moving enemies.
 Walking CalamityBuild Glory by gaining Rage while already at maximum Rage. When you have maximum Glory, roar to the heavens to bring them down upon your enemies. For the duration of the Skill, meteors rain down around you and you Gain Fire damage and Rage regeneration. This Skill's effects are suppressed if you leave Bear form, but will resume if you return to Bear form before the duration expires.
+The Stars AnswerLeash the stars themselves by leveraging your vast magical power, repeatedly Triggering Starfall targeting an enemy in an area around you, or a random location in that area if no enemies can be targeted.
+The Stars Answer
+Starfall
+ApocalypseBuild Glory by Hitting enemies with Elemental damage. When you have maximum Glory, you may become the walking Apocalypse for a duration, Triggering one of multiple powerful Elemental Skills at an interval while this Buff lasts.
+Apocalypse
+Hailstorm
+Meteor
+Crash Lightning
+Archon of ChayulaBuild Glory by dealing Chaos damage to enemies. When you have maximum Glory, you can entreat the Dreamer to inhabit you, briefly becoming his Archon.
+Archon of Chayula
+Chayula's Will
 Starborn OnslaughtBuild up Glory by Freezing or Chilling enemies. When you have maximum Glory you may jump backwards loosing your Mace with the force of a falling comet onto your target. The impact releases Fissures and causes stars to fall in the area for a brief period.
 Azmerian SwarmsWhile active, summons short-lived Azmerian Swarms when you kill enemies affected by Elemental Ailments or hit Rare or Unique enemies affected by Elemental Ailments. The swarms are untargetable Minions that pursue nearby enemies to Attack them and inflict Faerie Fire on Hit.
 Harbinger of MadnessDraws out the latent fears of enemies you kill and Rare or Unique enemies you Hit, turning them into unstable apparitions which charge towards enemies and then explode.
@@ -300,6 +412,9 @@ Spirit VesselSummons a Shapeshifting Spirit Vessel Companion that uses copies of
 Midnight ZenithWhile active, Critical Hits with other skills that kill targets, or hit powerful targets cause you to gain Arctic Petals. Once you have enough Arctic Petals they will be Consumed to create Ice Crystals near the most recent target.
 Frostflame NovaUnleash a wave of volatile ice that feeds on flames. While the wave doesn't deal damage, the ice latches onto Ignited enemies, refreshing the duration of their active Ignite and rapidly Freezing them but preventing them from being Ignited further until the Ignite expires.
 Molten ShowerFires molten Projectiles from the enemy hit, which will explode when they land nearby, dealing Attack damage in an area.
+RepulsionSpend Runic Ward to Curse enemies with a Verisium Rune, inflicting them with Fragility. Hitting these enemies removes the Curse to Trigger an explosion, Knocking Back nearby enemies and causing more Stun buildup based on the Fragility on the target Hit.
+Repulsion
+Repulsion Wave
 SkyfallBuild Glory by spending Runic Ward. When you have maximum Glory, you may call down a mass of Verisium from the sky, dealing high damage at the targeted location and summoning a Temporary Minion. Targeting close to you will cause you to jump back as you cast. Consumes a Verisium Infusion, if possible, to increase the number of Minions summoned.
 Detonate LivingSpend Runic Ward to cause a destabilising Hit against an enemy under the Culling Strike Threshold, making them violently explode. Highlights enemies under the Culling Strike Threshold.
 Bitter DeadSpend Ward and target an area, transforming Corpses into bitter cores that seek out enemies and Chill enemies near them. The cores explode at the end of their duration, creating runes which deal additional Cold damage over time.
@@ -310,6 +425,12 @@ Fragments Of The PastSpend Runic Ward to create a Verisium volcano that deals da
 Conductive RunesSpend Runic Ward to create a number of Hazardous Runes in a cone in front of you, which arm after a time. After arming, these Runes will activate when enemies step on them, exploding to deal Attack damage that is not based on your Weapon's damage and apply Electrocution buildup.
 Herald of the Royal QueenKilling an enemy with Blood Loss will cause a bloody explosion that deals Physical Attack damage to surrounding enemies. This damage is not based on your Weapon Damage, but is based on their accumulated Blood Loss. The explosion destroys their Corpse if the enemy was Normal or Magic.
 Voltaic BarrierSpend Runic Ward to raise a pair of electrified pylons in front of you which project a wall of electricity between them, damaging and Electrocuting enemies caught between them. Projectiles you fire through the wall become energised, and discharge that energy on Hit as Chaining Lightning beams.
+Explosive TransmutationWhile active, picking up Remnants Triggers a deadly explosion, dealing damage at the location of the Remnant based on the type of Remnant picked up.
+Explosive Transmutation
+Transmutation Explosion
+Rain of BladesPour your Runic Ward into conjuring blades. For the duration of the Buff, these blades fall on enemies Hit by your Projectile Attacks.
+Rain of Blades
+Falling Blade
 Queen's ProcessionWhile active, Sprinting turns you into a locust swarm which deals Physical Attack damage, which is not based on your Weapon's damage, in an area around you. You take damage and gain Heavy Stun buildup if this Hits any targets, but damage you take from other sources while sprinting will not apply Heavy Stun or interrupt your sprinting.
 Edit
 Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.

@@ -1,0 +1,148 @@
+# poe2db: The_Sentry
+# source: https://poe2db.tw/us/The_Sentry
+# fetched: 2026-12-10T01:47:10.621Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
+
+- The Sentry Unique
+- Forge recipe
+## The Sentry
+The Sentry
+Gothic Quarterstaff
+Ezomyte Quarterstaves
+Quality: +20%
+Physical Damage: 16-26
+Critical Hit Chance: 12%
+Attacks per Second: 1.4
+Weapon Range: 1.4
+Fire Damage: (25-32) to (40-50)
+Requires: Level 11, 18 Dex, 9 Int
+No Physical Damage
+Adds (25—32) to (40—50) Fire Damage
++(30—50) to Accuracy Rating
++20% to Fire Resistance
+100% increased Flammability Magnitude
+30% increased Light Radius
+The night Draven attacked,
+Erian was asleep at his post.
+- Rebalanced Unique item: The Sentry.
+- No longer grants Accuracy Rating. It now grants your ignites deal Damage 10% faster per Ignite you have inflicted recently, up to a maximum of 200%. Existing items are unaffected by these changes.
+- It also now grants +20-30% Fire Resistance (previously 20%), existing items can receive the new values with a Divine Orb.
+## Unique Runeforging /2
+Runeforged Gothic QuarterstaffFire Damage: 80-134
+Critical Hit Chance: 12%
+Attacks per Second: 1.4
+Weapon Range: 1.4
+Requires: Level 38, 54 Dex, 23 Int
+local weapon implicit hidden % base damage is fire [100]
+Cost: Verisium 200, Medved's Crest of the Circle 1
+Runemastered Gothic QuarterstaffFire Damage: 118-196
+Critical Hit Chance: 12%
+Attacks per Second: 1.4
+Weapon Range: 1.4
+Requires: Level 55, 76 Dex, 31 Int
+local weapon implicit hidden % base damage is fire [100]
+Ignites you inflict deal Damage (30—40)% faster
+Cost: Verisium 3500, Uhtred's Crest of the Chalice 1
+## Vaal Orb Corrupted Enchantment /13
+111(10—20)% reduced Attribute Requirements
+Item LevelLocalWeight1(10—20)% reduced Attribute Requirements 1
+Close
+111Damage Physical Attack(15—25)% increased Physical Damage
+Item LevelLocalWeight1(15—25)% increased Physical Damage Damage Physical Attack 1
+Close
+111Damage Elemental Fire AttackAdds (13—20) to (21—31) Fire Damage
+Item LevelLocalWeight1Adds (13—20) to (21—31) Fire Damage Damage Elemental Fire Attack 1
+Close
+111Damage Elemental Cold AttackAdds (11—17) to (18—26) Cold Damage
+Item LevelLocalWeight1Adds (11—17) to (18—26) Cold Damage Damage Elemental Cold Attack 1
+Close
+111Damage Elemental Lightning AttackAdds (1—3) to (41—61) Lightning Damage
+Item LevelLocalWeight1Adds (1—3) to (41—61) Lightning Damage Damage Elemental Lightning Attack 1
+Close
+111Damage Chaos AttackAdds (10—16) to (17—25) Chaos damage
+Item LevelLocalWeight1Adds (10—16) to (17—25) Chaos damage Damage Chaos Attack 1
+Close
+111Attack Speed(6—8)% increased Attack Speed
+Item LevelLocalWeight1(6—8)% increased Attack Speed Attack Speed 1
+Close
+111Damage Attack Critical+(5—10)% to Critical Damage Bonus
+Item LevelLocalWeight1+(5—10)% to Critical Damage Bonus Damage Attack Critical 1
+Close
+111Causes (20—30)% increased Stun Buildup
+Item LevelLocalWeight1Causes (20—30)% increased Stun Buildup 1
+Close
+111Attack(10—20)% increased Melee Strike Range with this weapon
+Item LevelLocalWeight1(10—20)% increased Melee Strike Range with this weapon Attack 1
+Close
+111Chaos Attack Ailment(10—15)% chance to Poison on Hit with this weapon
+Item LevelLocalWeight1(10—15)% chance to Poison on Hit with this weapon Chaos Attack Ailment 1
+Close
+111Grants 1 Rage on Hit
+Item LevelLocalWeight1Grants 1 Rage on Hit 1
+Close
+111Damage Elemental Fire Cold Lightning(40—50)% increased Elemental Damage with Attacks
+Item LevelGlobalWeight1(40—50)% increased Elemental Damage with Attacks Damage Elemental Fire Cold Lightning 1
+Close
+131Total
+## Version history /2
+Version | Changes
+1.0.0 | - Rebalanced Unique item: The Sentry.
+- No longer grants Accuracy Rating. It now grants your ignites deal Damage 10% faster per Ignite you have inflicted recently, up to a maximum of 200%. Existing items are unaffected by these changes.
+- It also now grants +20-30% Fire Resistance (previously 20%), existing items can receive the new values with a Divine Orb.
+0.1.1 | * The Sentry Unique Quarterstaff now has 25-32 to 40-50 added Fire Damage (previously 8-2 to 16-20). It now has no Physical Damage, and adds +30-50 to Accuracy Rating.
+The Market
+Acronym
+Accuracy, Resistance, Magnitude
+Icon
+Art/2DItems/Weapons/TwoHandWeapons/WarStaves/Uniques/TheSentry
+Release Version
+Version 0.1.0
+BaseType
+Gothic Quarterstaff
+## Adds (25—32) to (40—50) Fire Damage
+FamilyFireDamageDomainsItem (1)GenerationTypeUnique (3)Stats
+- local maximum added fire damage 40 — 50 Local
+- local minimum added fire damage 25 — 32 Local
+Craft Tagselemental_damage Damage Elemental Fire Attack
+## 100% increased Flammability Magnitude
+FamilyIgniteChanceIncreaseDomainsItem (1)GenerationTypeUnique (3)Stats
+- ignite chance +% 100 — 100 Global
+Adds Tagsno_cold_spell_mods no_lightning_spell_mods no_chaos_spell_mods Craft TagsElemental Fire Ailment
+## 30% increased Light Radius
+FamilyLightRadiusDomainsItem (1)GenerationTypeUnique (3)Stats
+- light radius +% 30 — 30 Global
+## +20% to Fire Resistance
+FamilyFireResistanceDomainsItem (1)GenerationTypeUnique (3)Stats
+- base fire damage resistance % 20 — 20 Global
+Craft Tagselemental_resistance fire_resistance Elemental Fire Resistance
+## No Physical Damage
+FamilyLocalPhysicalDamagePercentDomainsItem (1)GenerationTypeUnique (3)Stats
+- local weapon no physical damage 1 — 1 Local — Unscalable Value
+Craft Tagsphysical_damage Damage Physical Attack
+## +(30—50) to Accuracy Rating
+FamilyIncreasedAccuracyDomainsItem (1)GenerationTypeUnique (3)Stats
+- local accuracy rating 30 — 50 Local
+Craft TagsAttack
+## Forge recipe
+## Equip Recipe /1
+Offer | Your Offer | Note
+Legacy of The Sentry
+| 1x Aldur's Legacy
+1x The Sentry
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

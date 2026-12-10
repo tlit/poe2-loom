@@ -1,0 +1,307 @@
+{
+ "id": "006-ailment-scholar",
+ "round": 6,
+ "persona": "ailment-scholar",
+ "personaName": "The Ailment Scholar",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "The Tempo Ledger: Ignite-Speed Flameblast Chayula",
+  "pitch": "Flameblast has no cooldown in 1.0, so you channel one 10-stage fire nova after another. Each release sets a huge Ignite, and Choice of Power's Purple Flames add Chaos that Unravelling folds into the Ignite. The new reading is that a 3.85 s Ignite on a 2.27 s release cycle throws away 41% of every Ignite when the next release overwrites it. So every point of Ignite Speed is pure damage until the Ignite's length matches the cycle (about ×1.69 of headroom), and the build is tuned for that rather than for consumption tricks.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Waking Dream, then Choice of Power, then Unravelling (option: Your Chaos Damage also contributes to Flammability and Ignite Magnitudes), then Chayula's Gift",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Waking Dream",
+    "why": "Grants Into the Breach: a Flame of Chayula appears within 8.5 m every 1.21–1.4 s, and it fades after 25 s if not picked up (cached Into the Breach page). In 1.0 Waking Dream is required before Unravelling (line 759). A Flame is a Remnant, meaning a pickup you walk over to collect."
+   },
+   {
+    "order": 2,
+    "node": "Choice of Power",
+    "why": "All Flames are Purple. Each one picked up gives a stack of 7% of damage as extra Chaos, lasting 8 s (Into the Breach page history: Purple Flames last 8 s). It also gives 50% increased Remnant effect, so 10.5% per stack, and 13.3% with Remnant Resonance (see skills). The +50% pickup range used to be a liability because of Elemental Discharge. With that gone, it simply makes stacks easier to collect."
+   },
+   {
+    "order": 3,
+    "node": "Unravelling",
+    "why": "The 1.0 multi-choice (lines 759–761). Take 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes'. The Purple Chaos then joins the Fire in the Ignite base: +2,198 base at 4 stacks in the floor and +3,481 at 5 stacks in the expected line. That is ×1.10 to ×1.17 on the Ignite before gem levels. The Chaos source is named and counted (L19)."
+   },
+   {
+    "order": 4,
+    "node": "Chayula's Gift",
+    "why": "+10% maximum Chaos Resistance and Chaos Resistance doubled, and 1.0 adds 20% of Physical damage taken as Chaos (line 763). About 41% Chaos Resistance from gear and tree doubles to 82%, so a fifth of every physical slam is taken at 82% resistance. Nothing in the engine ever spends this layer."
+   }
+  ],
+  "engine": "DAMAGE. Flameblast (cached page: 0.25 s per stage, 10 stages, 75% more damage per stage, 600 ms end animation, castable while moving at −70% speed) is the only button. At gem 23 (gem 20, +2 from a mid-tier staff, +1 from a minimum-roll Fireflower) a release deals 370–556 base Fire (cached level table). Each 10-stage release is one big Hit. Its Fire plus the Purple extra Chaos sets one Ignite (Unravelling). THE TEMPO RULE. Ignite lasts 5 s in 1.0 (line 543). Ignite III makes it deal damage 30% faster (line 1231), so it lasts 3.85 s. The release cycle is 2.27 s (2.5 s ÷ 1.2 quality cast speed ÷ 1.25 tree cast speed, plus 0.6 s release). Each new release overwrites the old Ignite with 1.58 s still left on it, so about 41% of every Ignite is never dealt. Ignite DPS = magnitude × speed for as long as duration ≥ cycle, so every 'Ignites deal damage faster' stat is a straight DPS multiplier up to speed 5 ÷ 2.27 = 2.2, which is +69% over Ignite III alone. That is why the tree goes for Ignite Speed (line 796) and never for Ignite duration. The same overlap means one failed Ignite costs almost nothing, because the last one is still burning (see risks). THE LOOP, FORWARD. Each release Ignites the boss, and Fireflower then hits you for 100 Fire. That Fire Hit uses the Ruby Charm ('used when you take Fire damage from a Hit', 20 of 40 charges). Each charm use gives Bijouborne's level-11 Cast on Charm Use 2 Energy per charge used, ×1.30 = 52 Energy. Its maximum is 10 per 0.1 s of the socketed spell's base cast time, and Flammability's 0.7 s cast makes that 70 (cached pages). So every second charm use casts Flammability: −23% to −29% Fire Resistance for 6–7.4 s. The Amethyst Charm fires on boss physical hits, because Chayula's Gift turns 20% of them into Chaos. That is a second, unsynced charm event, so the curse does not wait for Ruby charges alone. THE LOOP, BACK. Ancient Blooms (The Hollow Mask's Wildwood's Gifts, one every 1.21–1.4 s) restore 5 charm, 5 life-flask and 5 mana-flask charges each (hidden stats on the cached page). They pay for both charms, the Mana Flask that covers the channel's mana deficit, and the Life Flask. Purple Flames pay for the Chaos in the Ignite. Every Remnant is now safe to collect: nothing consumes the Ignite, so the stack count and the pickup rule no longer pull against each other (L14 settled by design).",
+  "skills": [
+   {
+    "name": "Flameblast",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Searing Flame II",
+     "Ignite III",
+     "Burgeon II",
+     "Steadfast II"
+    ],
+    "why": "Searing Flame II: 20% less Hit damage, 75% more Ignite Magnitude (line 1298). The less-Hit applies to the Hit line only and is in the Hit sum. Ignite III: 50% more Flammability Magnitude, which is the pinnacle Ignite chance, and Ignites deal damage 30% faster (line 1231). That is the start of the tempo rule. Burgeon II: 20% more damage per second channelled, up to 40% (cached page), so ×1.33 at a 1.67 s channel, on Hit and Ignite alike. Steadfast II: 100% more Ailment Threshold and 50% more Stun Threshold while channelling (cached page, 110% cost multiplier). It is the answer for a build that stands rooted for 74% of the fight. Each support is socketed only here (L1)."
+   },
+   {
+    "name": "Into the Breach",
+    "role": "buff",
+    "set": 1,
+    "supports": [
+     "Remnant Resonance"
+    ],
+    "why": "Granted by Waking Dream. It makes the Purple Flames. Remnant Resonance (Remnant Potency II renamed in 1.0): 40% increased Remnant effect, with the effect landing 5 s after pickup. With Choice of Power's 50% that is 7% × 1.9 = 13.3% Chaos per stack. The 5 s delay only shifts the steady state: the first stack lands 5 s into each fight or phase. Only the 10.5% value is in the floor until a day-one test reads the buff."
+   },
+   {
+    "name": "Wildwood's Gifts",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by The Hollow Mask. It makes Ancient Blooms: the charm and flask engine on a lone boss. No support I have read improves it: Remnant Resonance is already used, and whether 'effect' scales the 5 charges is unread. So the socket is left empty on purpose, and the reason is stated."
+   },
+   {
+    "name": "Cast on Charm Use",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Flammability"
+    ],
+    "why": "Granted by Bijouborne at level 11: +30% Energy gained (cached level table), 2 Energy per charge used, maximum 70 with Flammability socketed. Every charm use gives 52 Energy, so every second use casts the curse."
+   },
+   {
+    "name": "Flammability",
+    "role": "utility",
+    "set": 1,
+    "supports": [
+     "Efficiency II"
+    ],
+    "why": "Socketed in Cast on Charm Use. −23% to −29% Fire Resistance for 6–7.4 s (cached page). Efficiency II (40% less cost, read on its cached page in round 5) keeps the triggered casts from eating the mana budget. Fallback if the Spirit runs out: cast it by hand every 7 s. That 0.7 s cast costs about 9% of the timeline, against about ×1.3 on all Fire damage."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Ashen Staff (base from memory): +2 to Level of all Fire Spell Skills, 60–80% increased Fire Damage, 15–20% increased Cast Speed, +Mana",
+    "why": "The named mid-tier floor weapon (L18). +2 levels takes Flameblast from 305.5 to 463 average base (×1.52, cached level table). A +3 roll is the upgrade. Any staff with +2 Fire Spell levels is enough.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Fireflower",
+    "why": "'Take 100 Fire Damage when you Ignite an Enemy': the self-hit that uses the Ruby Charm, and a visible Ignite counter (day-one test 1). Also +1–4 to Level of all Fire Skills (the floor counts +1, and the +4 roll is ×1.52 more upside), 30–40% increased Mana Regeneration Rate and +10–15 Spirit.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "The Hollow Mask",
+    "why": "Grants Wildwood's Gifts (Blooms: charm and flask charges) and 80–100% increased Reservation Efficiency of Remnant skills, which also covers Into the Breach. Also +60–80 Life, 15% additional Physical Damage Reduction and +13% Chaos Resistance (doubled by Chayula's Gift). Its −10% to all Elemental Resistances is covered by the rings and gloves.",
+    "required": true
+   },
+   {
+    "slot": "belt",
+    "name": "Bijouborne",
+    "why": "Cast on Charm Use (level 11), +2 Charm Slots, and 20–30% increased Charm Charges gained on each of two lines (the floor counts 40%, so 7 charges per Bloom). The 'reduced Charm Effect Duration' roll does not matter here: the Ruby is limited by charges (one use per 4 s), not by its 4 s buff.",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Rare Armour/Energy Shield gloves: +Life, Fire and Lightning Resistance, +Armour",
+    "why": "This replaces Empire's Grasp. Flameblast never knocks back, so the reversed knockback did nothing, and 1.0 strips its Global Physical Damage (line 395). The build gains about 70% resistance and life, which the Hollow Mask's −10% needed.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Armour/Energy Shield body armour with two Stone Runes: +Life, % increased Armour, Fire Resistance",
+    "why": "Stone Runes give +140 Stun and Ailment Threshold each (line 1377), stacking with Steadfast II's 50% more Stun Threshold while channelling. This piece provides most of the build's Armour.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare boots: 25–30% Movement Speed, Life, Cold Resistance",
+    "why": "Reaching Flames between releases. The channel itself moves at −70%.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare Amethyst Ring: Chaos Resistance implicit, +Chaos Resistance, Life, Mana",
+    "why": "Gets Chaos Resistance to about 41% before Chayula's Gift doubles it.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare Ruby Ring: Fire Resistance implicit, increased Mana Regeneration Rate (about 30%), Life, Lightning Resistance",
+    "why": "Mana regeneration is a third of the channel budget.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Ruby Charm",
+    "why": "Used when you take Fire damage from a Hit (Fireflower), 20 of 40 charges, 52 Energy per use.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Amethyst Charm (trigger from memory: used when you take Chaos damage from a Hit)",
+    "why": "Chayula's Gift makes every physical boss hit partly Chaos, so this charm fires on a different event from the Ruby. Its Energy is not wasted by landing on the same hit, and it gives a little extra Chaos Resistance.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm (memory: used when Frozen)",
+    "why": "Third Bijouborne slot. It breaks Freeze, the one ailment that stops a channel outright, and any use also adds Energy.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Ultimate Life Flask",
+    "why": "Bloom-fed lone-boss recovery: 3.6 charges/s.",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Ultimate Mana Flask",
+    "why": "Covers the channel's −39/s mana deficit; Bloom-fed.",
+    "required": true
+   },
+   {
+    "slot": "jewel",
+    "name": "Rare Ruby jewel: increased Ignite Magnitude, increased Fire Damage, increased Cast Speed",
+    "why": "Each mod is a priced term.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Ignites deal Damage faster / Ignite Speed",
+    "why": "The headline stat, by the tempo rule. It is pure DPS until speed reaches 2.2 (now 1.3), so up to ×1.69 on the Ignite. 1.0 adds 8 Ignite Speed and Fire notables in the Mercenary area (line 796). Names unread; take them all.",
+    "nodes": []
+   },
+   {
+    "keyword": "increased Magnitude of Ignite",
+    "why": "60% from the tree and jewels is priced in.",
+    "nodes": []
+   },
+   {
+    "keyword": "increased Fire Damage",
+    "why": "Applies to the Hit and to the Ignite base; 100% priced in. Spell Damage (50%) is priced on the Hit only.",
+    "nodes": []
+   },
+   {
+    "keyword": "increased Cast Speed",
+    "why": "25% priced in. It shortens the cycle, which raises Hit DPS and the Ignite-speed ceiling (5 ÷ cycle), and raises mana per second.",
+    "nodes": []
+   },
+   {
+    "keyword": "increased Mana Regeneration Rate",
+    "why": "80% from the tree is in the mana line.",
+    "nodes": []
+   },
+   {
+    "keyword": "Chaos Resistance, increased Armour, Stun Threshold",
+    "why": "Chaos Resistance is doubled by Chayula's Gift. Armour and Stun Threshold are the rooted-channel layers.",
+    "nodes": []
+   },
+   {
+    "keyword": "AVOID: increased Ignite Duration",
+    "why": "Worthless here: overwriting already wastes 41% of each Ignite.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "POOL: about 5,000 Life (tree, Hollow Mask 60–80, rares). Estimated, not asserted.",
+   "NEVER SPENT, LAYER 1: 15% additional Physical Damage Reduction (Hollow Mask base mod) plus Armour from body (the bulk), gloves and boots, with about 60% increased Armour from the tree. My estimate is about 2,500, from those sources, not a claimed total.",
+   "NEVER SPENT, LAYER 2: Chayula's Gift moves 20% of physical damage to Chaos (line 763), taken at 82% Chaos Resistance (Hollow Mask 13% + Amethyst Ring about 20% + tree 8% = 41%, doubled, under an 85% cap). That fifth of a slam is cut to 3.6% of its size.",
+   "ROOTED-SLAM ANSWER: Steadfast II gives 50% more Stun Threshold and 100% more Ailment Threshold while channelling, and two Stone Runes give +280 to both (line 1377). A slam you cannot dodge should not also cancel your stages.",
+   "RESISTANCES: 75% Fire, Cold and Lightning after the Hollow Mask's −10%. Fireflower's 100 self-hit lands as 25.",
+   "LONE-BOSS RECOVERY: Blooms give 3.6 life-flask charges/s. At about 10 charges and about 330 Life per use (memory), that is about 120 Life/s. Add tree regeneration of about 1% (50/s), for about 170 Life/s, against Fireflower's −11/s. Life on kill is not counted."
+  ],
+  "progression": {
+   "levelling": "Acts 1–3: Incinerate is the Ignite primer from the first gem (L6). It Ignites on its own and is channelled, so the same support types work. Supports: Searing Flame I, Ignite I, Burgeon II as they drop, and Steadfast I from Act 2. First trial: Waking Dream. Second trial: Choice of Power. Third: Unravelling, before maps, so the Purple Chaos already feeds Incinerate's Ignites. The Hollow Mask from level 5 gives the flask charges. Fireflower and Bijouborne go on at 44–52, which starts the Ruby and Cast on Charm Use. Until then, cast Flammability by hand once per boss.",
+   "earlyMaps": "Level 52: Flameblast replaces Incinerate. GEM MOVE: Searing Flame (I, then II), Ignite (I, then III), Burgeon II and Steadfast move in the same order, and Incinerate leaves the bar. At gem 16 + 2 (gem 18: 185–277, average 231) with about 60% increased Fire, no Chayula's Gift yet, 0 stacks and no curse: about 4–5k boss DPS. Chayula's Gift comes with the fourth trial. Rare staff with +1 to +2 Fire Spell levels.",
+   "endgame": "Gem 20 Flameblast with 20% quality on a +2 Ashen Staff with Fireflower +1 (gem 23). Floor about 10k and expected about 14.5k (see playstyle). Upgrades, in DPS order: Mercenary Ignite Speed notables (up to ×1.69 on the Ignite), Fireflower re-rolled to +4 (×1.52), a +3 staff, and a 21% corrupted gem."
+  },
+  "playstyle": "WHAT YOU PRESS: hold Flameblast for about 1.7 s, release at 10 stages, repeat. That is one button, plus dodge roll and two flasks. Charms and the curse fire on their own. In maps, release at 4–6 stages (about 0.7 s) for fast novas. ON SCREEN (memory): Flameblast's stage counter climbs on the buff bar, so release at 10. The Purple Flame stack count sits beside it; aim for 4–5 on a boss. Every Fireflower self-hit is a small fire splash on you, and that means an Ignite landed. PICKUPS: collect every Purple Flame and Bloom. Nothing consumes the Ignite any more, so there is no 'wait for the last stage' rule. You can walk the channel onto a Flame at −70% speed. Default: stand 3–5 m from the boss so the 6 m nova still reaches it and Flames spawn around you. FLASK RULE: Life at 60%; Mana whenever the orb drops below a third mid-channel. Blooms refill both. ONE TIMELINE, BOSS (floor: gem 23, quality term ×1.1, 4 stacks at 10.5%, no curse, boss Fire Resistance 30% (memory), ×0.9 movement tax). Cycle 2.27 s, all of it Flameblast. Fire base per release = 463 × 8.5 (75% per stage, read as adding up: memory) × 1.33 Burgeon II = 5,234. Purple Chaos = 5,234 × 0.42 = 2,198. IGNITE (Fire and generic increases only, L17) = 20%/s base (memory) × (5,234 × 2.0 Fire increases + 2,198) = 2,533 × 1.75 Searing × 1.6 magnitude × 1.1 quality × 1.3 Ignite III speed = 10,143/s, and the Ignite outlives the cycle (3.85 s against 2.27 s), so uptime is 100%. HIT = (5,234 × 2.5 Fire and Spell + 2,198 × 1.5 Spell) × 0.8 Searing = 13,106 per release ÷ 2.27 = 5,773/s. With resistance ×0.7: Ignite 7,100 + Hit 4,041 = 11,141, ×0.9 = FLOOR ABOUT 10.0k. EXPECTED (5 stacks at 13.3%, curse up about 85% of the time so average resistance about 9%): Ignite 10,194 + Hit 5,887, ×0.9 = ABOUT 14.5k. TEST-GATED UPSIDE: quality read as adding up (×2.0) about 22k. Fireflower +4: ×1.52. Ignite Speed notables to 2.2: up to ×1.69 on the Ignite. RESOURCES, LONE BOSS. Mana: 77/s at gem 23 × 1.2 Burgeon × 1.1 Steadfast × 1.3 Ignite III (unread, assumed) × 1.2 Searing (unread, assumed) × 1.5 (cast speed raises cost) = 238/s while channelling, × 74% = 176/s average. Regeneration: 1,400 Mana × 4% (memory) × (1 + 0.35 Fireflower + 0.8 tree + 0.3 ring) = 137/s, so −39/s. Covered by the Bloom-fed Mana Flask (3.6 charges/s, about +90/s, memory): net about +51/s. With no flask, the pool lasts about 36 s. Charm charges: 7 per Bloom (40% Bijouborne) every 1.4 s = 5/s per charm, so one Ruby use per 4 s, which lands on every second release (13.2/min). Ruby alone: 6.6 curses/min × 7.4 s = 81% uptime. Amethyst uses on boss hits push it to about 85–100%. Life: Fireflower −11/s against about +170/s recovery. Ward: none spent (Explosive Transmutation cut). Spirit: see risks. FEEL: a metronome caster, breathe in and burst out, stepping onto purple sparks between bursts while the boss stays on fire through every dodge.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "Pinnacle Ignite chance (L20): one 10-stage Hit of about 13k against an unknown pinnacle Ailment Threshold, with Ignite III's 50% more Flammability. If only 70% of releases Ignite, the overlap still gives about 85% uptime: 0.7 + 0.3 × 0.7 × (1.58 ÷ 2.27). At 50% it is about 68%, and the floor falls to about 7.5k. This is day-one test 1.",
+   "Base Ignite at 20% of the Hit per second, and ×8.5 for '75% more per Stage' read as adding up, are both memory and sit under every Ignite figure. This is day-one test 2.",
+   "Flameblast's 1.0 quality line ('10% more Magnitude of Damaging Ailments per Stage', line 639) is ×1.1 in the floor. If it adds up per stage (×2.0) the Ignite is ×1.82; if it compounds (×2.59) it is higher. Upside only.",
+   "Spirit: about 100 from the campaign plus 10–15 from Fireflower (memory). Into the Breach (about 30?) and Wildwood's Gifts are both halved or better by the Hollow Mask's 80–100% Remnant efficiency, and Cast on Charm Use is perhaps 60 (all unread guesses). Cutting Explosive Transmutation freed its 30. Drop order: Cast on Charm Use first (hand-cast Flammability, about −9% timeline), never Into the Breach.",
+   "Ignite III's and Searing Flame II's cost multipliers are unread. The mana line assumes 1.3 and 1.2; if both are 1.0, the deficit vanishes.",
+   "Remnant Resonance's 40% (1.0 rename note) may not scale the Purple buff's Chaos value. The floor already excludes it.",
+   "Fireflower's self-damage counting as 'Fire damage from a Hit' for the Ruby is untested. If it does not, the Amethyst Charm alone feeds the curse, or you cast it by hand."
+  ],
+  "evidence": [
+   {
+    "claim": "Flameblast's cooldown is removed; its quality line is now 10% more Magnitude of Damaging Ailments per Stage",
+    "source": "data/poe2db/pre/Version_1.0.0.txt lines 896 and 639",
+    "rank": "released"
+   },
+   {
+    "claim": "Flameblast gem 23: 370–556 Fire, 77 Mana/s; 75% more damage per stage, 10 stages, 600 ms end animation, castable while moving at −70%",
+    "source": "node tools/poe2db.mjs page \"Flameblast\" (pre-1.0 page; damage untouched in the 1.0 notes)",
+    "rank": "released"
+   },
+   {
+    "claim": "Unravelling's 1.0 option lets Chaos Damage contribute to Ignite Magnitude, it requires Waking Dream, and Chayula's Gift adds 20% of Physical taken as Chaos",
+    "source": "Version_1.0.0.txt lines 759–763",
+    "rank": "released"
+   },
+   {
+    "claim": "Ignite's base duration is 5 s; Ignite III gives 50% more Flammability Magnitude and Ignites 30% faster; Searing Flame II gives 20% less Hit and 75% more Ignite Magnitude; 8 new Ignite Speed notables",
+    "source": "Version_1.0.0.txt lines 543, 1231, 1298, 796",
+    "rank": "released"
+   },
+   {
+    "claim": "Steadfast II: 100% more Ailment Threshold and 50% more Stun Threshold while channelling, 110% cost; Stone Runes +140 Stun and Ailment Threshold",
+    "source": "node tools/poe2db.mjs page \"Steadfast II\"; Version_1.0.0.txt line 1377",
+    "rank": "released"
+   },
+   {
+    "claim": "Cast on Charm Use: 2 Energy per charge used, +30% Energy at level 11, maximum 10 Energy per 0.1 s of socketed base cast time; Flammability: 0.7 s cast, −23% to −29% Fire Resistance, 6–7.4 s",
+    "source": "node tools/poe2db.mjs page \"Cast on Charm Use\" and \"Flammability\"",
+    "rank": "released"
+   },
+   {
+    "claim": "Into the Breach makes a Flame every 1.21–1.4 s and takes Remnant supports; Remnant Potency II is renamed Remnant Resonance with 40% increased effect after 5 s; Purple Flames last 8 s",
+    "source": "node tools/poe2db.mjs page \"Into the Breach\" and \"Remnant Potency II\" (1.0 note on page)",
+    "rank": "released"
+   },
+   {
+    "claim": "Wildwood's Gifts: a Bloom every 1.21–1.4 s restoring 5 charm, life-flask and mana-flask charges; The Hollow Mask gives 80–100% Remnant reservation efficiency",
+    "source": "node tools/poe2db.mjs page \"Wildwood's Gifts\"",
+    "rank": "released"
+   },
+   {
+    "claim": "Base Ignite deals 20% of the Hit per second; Amethyst Charm triggers on Chaos damage from a Hit; 4% base Mana regeneration; Ashen Staff base",
+    "source": "my memory of pre-1.0",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "L18: the headline is the 10k floor (×1.1 quality, 4 stacks, no curse, boss resistance applied, a named +2 Ashen Staff, Fireflower at minimum roll). 14.5k is expected and 22k+ is gated by tests.",
+   "L20 and test order: day-one test 1 is the pinnacle Ignite rate, counted with Fireflower self-hits per 10 releases (fewer than 7 means the floor is 7.5k, so re-plan toward Flammability nodes). Test 2: on a dummy, release at 1 and at 10 stages with 0% and 20% quality, and read the Ignite. That settles the 20%/s base, ×8.5 and the quality reading. Test 3: the Purple buff value with and without Remnant Resonance. Test 4: Spirit fit.",
+   "L14: settled by design. Elemental Discharge is cut, nothing consumes the Ignite, so the stack farming and the pickup rule no longer conflict, and no walking is costed against them.",
+   "L17: the Ignite base is rebuilt from Fire and generic increases only (Spell on the Hit only, Searing's less-Hit kept out of the Ignite). Every number is from the cached level table at gem 23, and the 5 s Ignite comes from line 543.",
+   "L3: one timeline. Flameblast fills 100% of it, and the curse costs no time while it is triggered. The Ignite is priced by the overwrite tempo, not added on as a second full-time rate.",
+   "L16: Cast on Charm Use is priced at level 11 (52 Energy against a 70 cap, so every second use casts the curse). The Ruby and Amethyst fire on different events, so their Energy is not lost to overflow.",
+   "L5 and L13: two numbered layers that are never spent (15% PDR plus Armour; Chayula's Gift Chaos shift), a rooted-slam answer, and recovery of about 170/s. Mana, charm charges, Life and Spirit each have a net figure, with what covers the deficit and how long the pool lasts if nothing does.",
+   "L9 and L1: every damage skill has read supports, each support appears once, and Wildwood's empty socket is explained.",
+   "L19: Choice of Power's Purple Chaos is the counted source for Unravelling, and Chayula's Gift's Chaos shift is counted as defence.",
+   "L6 and L8: Incinerate primes Ignite from Act 1, the gem move is given, on-screen counters are named, and the flask rule is stated.",
+   "L11: nothing listed is then dropped. Incinerate appears only in levelling.",
+   "L7: Fireflower, Hollow Mask and Bijouborne are kept because each earns its slot. Empire's Grasp, Explosive Transmutation and Elemental Discharge are cut, and what each cut gains is stated."
+  ],
+  "inCharacter": "I read line 543 and line 1231 together. A 5 s Ignite running 30% faster lasts 3.85 s, and my next release lands at 2.27 s, so two-fifths of every burn I set was being thrown away unseen. The cure is not to consume the leftover, which I had to police last round. It is to burn faster, until the Ignite ends just as the next one begins. So Elemental Discharge goes, every Purple Flame is collected freely, and the ledger starts at an honest 10k."
+ },
+ "run": {
+  "secs": 421,
+  "lookups": 29,
+  "cost": 2.1075644,
+  "agent": "claude"
+ }
+}

@@ -12,6 +12,7 @@
 </head>
 <body>
 
+<a class="skip-link" href="#flow-canvas">Skip to the chart</a>
 <header id="top">
   <div class="brand">
     <svg viewBox="0 0 40 40" class="sigil" aria-hidden="true">
@@ -28,11 +29,19 @@
 
   <input id="build-name" class="build-name" spellcheck="false" placeholder="Name this build" aria-label="Build name">
 
+  <div class="variant-wrap" title="Variants: branches of the build that leave the original alone">
+    <label class="variant-face" title="Switch to another variant of this build"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="3.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="4" cy="12.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="6" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M4 5.1v5.8M12 7.6c0 2.4-3 2.4-7 3.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span id="variant-face-label">Main</span><i aria-hidden="true">▾</i>
+      <select id="variant-pick" class="variant-pick" aria-label="Which variant of the build"></select></label>
+    <button id="variant-branch" class="btn-mini" title="Branch off a copy of this build to try an idea without touching it">Branch</button>
+    <a class="btn-mini" href="guild.html" target="_blank" rel="noopener" title="The Guild library: every build the Guild's personas have made, with what the critics said">Guild</a>
+  </div>
+
   <nav class="tabs" role="tablist">
-    <button data-view="board" class="tab">Board</button>
-    <button data-view="flow" class="tab">Flow</button>
-    <button data-view="tree" class="tab">Passive Tree</button>
-    <button data-view="range" class="tab">Range</button>
+    <button data-view="board" class="tab"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13V1.5h7l3 3V13l-1.25-1.1-1.25 1.1-1.25-1.1-1.25 1.1-1.25-1.1-1.25 1.1-1.25-1.1z"/><path d="M10 1.5v3h3M5 6h6M5 8.5h4.5"/></svg><span>Scrapbook</span></button>
+    <span class="tab-sep" aria-hidden="true"></span>
+    <button data-view="flow" class="tab"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2.5" width="4.5" height="3.5" rx=".6"/><rect x="1" y="10" width="4.5" height="3.5" rx=".6"/><rect x="10.5" y="6.25" width="4.5" height="3.5" rx=".6"/><path d="M5.5 4.25c2.5 0 2.5 3.75 5 3.75M5.5 11.75c2.5 0 2.5-3.75 5-3.75"/></svg><span>Flow</span></button>
+    <span class="tab-sep" aria-hidden="true"></span>
+    <button data-view="tree" class="tab"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="1.8"/><circle cx="8" cy="2.2" r="1.2"/><circle cx="13.2" cy="11" r="1.2"/><circle cx="2.8" cy="11" r="1.2"/><circle cx="13" cy="4.2" r=".9"/><path d="M8 6.2V3.4M9.6 8.9l2.6 1.5M6.4 8.9 3.8 10.4M12.1 5l-.9 .8"/></svg><span>Passive Tree</span></button>
   </nav>
 
   <div class="top-right">
@@ -47,84 +56,101 @@
 <main id="main">
   <div id="stage-col">
 
-  <!-- READING: the build description and 1.0 gotchas, above every view -->
+  <!-- READING: the build description and its loose ends (1.0 gotchas, gaps, untapped resources), above every view -->
   <section id="reading" class="reading">
     <div class="reading-head">
-      <h2 id="reading-title" class="reading-title">No reading yet</h2>
-      <div class="seg" id="reading-tabs">
-        <button data-tab="build" class="on">Build</button>
-        <button data-tab="gotchas">Gotchas</button>
+      <button id="reading-title" class="reading-title" type="button" title="Read the build description">No reading yet</button>
+      <div class="warn-badges" id="reading-tabs" aria-label="Loose ends">
+        <button data-tab="gotchas" type="button">Gotchas</button>
+        <button data-tab="gaps" type="button">Gaps</button>
+        <button data-tab="untapped" type="button">Untapped</button>
+        <button data-tab="suggestions" type="button">Suggestions</button>
       </div>
       <span class="spacer"></span>
-      <button class="btn-mini" id="reading-toggle">Hide</button>
+      <button class="btn-mini reading-toggle" id="reading-toggle" type="button">▾</button>
     </div>
     <div id="reading-body" class="reading-body"></div>
   </section>
 
   <div id="stage">
 
-    <!-- BOARD -->
+    <!-- SCRAPBOOK: every screenshot and note about the build, today's and 1.0's, on one surface -->
     <section id="view-board" class="view">
-      <div class="zone" data-zone="pre">
+      <div class="zone scrap">
         <div class="zone-head">
           <div>
-            <h2>As It Stands</h2>
-            <p>pre-1.0 · the game and your character today</p>
+            <h2>Scrapbook</h2>
+            <p>screenshots and notes about the build</p>
           </div>
           <div class="zone-tools">
-            <span class="zone-count" data-count="pre"></span>
-            <button class="btn-mini" data-note="pre">+ Note</button>
-            <button class="btn-mini" data-tidy="pre" title="Arrange cards in a neat grid">Tidy</button>
+            <span class="zone-count" id="scrap-count"></span>
+            <button class="btn-mini" id="scrap-pick" title="Choose screenshots from your computer (you can also paste or drag them in)">+ Image</button>
+            <button class="btn-mini" id="scrap-note">+ Note</button>
+            <button class="btn-mini" id="scrap-tidy" title="Arrange cards in a neat grid">Tidy</button>
+            <button class="btn-mini" id="scrap-help-toggle" title="How to use the Scrapbook">? How to use</button>
           </div>
         </div>
-        <div class="zone-canvas" data-canvas="pre">
-          <div class="zone-plane" data-plane="pre"></div>
-          <div class="zone-empty">Drop screenshots here<br><span>or hover and press Ctrl+V to paste</span></div>
+        <div class="scrap-body">
+        <div class="zone-canvas" id="scrap-canvas">
+          <div class="zone-plane" id="scrap-plane"></div>
+          <div class="zone-empty">Paste or drop screenshots here<br><span>hover here and press Ctrl+V · double-click for a note</span></div>
         </div>
-      </div>
-      <div id="zone-split" class="zone-split" title="Drag to resize"></div>
-      <div class="zone" data-zone="one">
-        <div class="zone-head">
-          <div>
-            <h2>1.0</h2>
-            <p>released · confirmed · leaked</p>
-          </div>
-          <div class="zone-tools">
-            <span class="zone-count" data-count="one"></span>
-            <button class="btn-mini" data-note="one">+ Note</button>
-            <button class="btn-mini" data-tidy="one" title="Arrange cards in a neat grid">Tidy</button>
-          </div>
-        </div>
-        <div class="zone-canvas" data-canvas="one">
-          <div class="zone-plane" data-plane="one"></div>
-          <div class="zone-empty">Drop 1.0 reveals here<br><span>patch notes, leaks, new gems, the new tree</span></div>
+        <aside class="scrap-help" id="scrap-help" hidden>
+          <button class="scrap-help-x" id="scrap-help-x" title="Hide (the ? How to use button brings it back)" aria-label="Hide the guide">×</button>
+          <h3>How to use the Scrapbook</h3>
+          <ol>
+            <li><b>Collect.</b> Screenshot anything about the build: skill and support gems, gear, passives, ascendancy, patch notes, leaks, a Path of Building panel. Hover here and press <kbd>Ctrl</kbd>+<kbd>V</kbd>, drag files in, or use <b>+ Image</b>.</li>
+            <li><b>Write it down.</b> Double-click empty space (or <b>+ Note</b>) for a note: a plan, a question, a patch-note line. Pasted text becomes a note too.</li>
+            <li><b>Analyse.</b> Press <b>Analyse</b> and Claude reads every card and draws how the build fits together on the <b>Flow</b> view. Counsel sees the Scrapbook too, so you can ask about any card.</li>
+          </ol>
+          <p class="scrap-help-keys">Drag to move · drag the corner to resize · double-click an image to enlarge · <kbd>Delete</kbd> removes, <kbd>Ctrl</kbd>+<kbd>Z</kbd> brings it back</p>
+        </aside>
         </div>
       </div>
     </section>
 
     <!-- FLOW -->
     <section id="view-flow" class="view">
+      <aside id="gear-panel" class="gear-panel"></aside>
       <div class="flow-main">
         <div class="flow-head">
-          <div class="flow-title-wrap">
-            <h2 id="flow-title">No reading yet</h2>
-          </div>
-          <div class="flow-tools">
+          <h2 id="flow-title" class="sr-only">No reading yet</h2>
+          <div class="flow-tools flow-tools-view">
             <div class="seg" id="flow-era">
               <button data-era="all" class="on">All</button>
               <button data-era="pre">Today</button>
               <button data-era="one">1.0</button>
             </div>
             <button class="btn-mini flow-orient" id="flow-orient"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h4v3H3zM9 10h4v3H9zM5 6v3h6v1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span id="flow-orient-label">Left to right</span></button>
-            <button class="btn-mini" id="flow-fit">Fit</button>
+          </div>
+          <div class="flow-tools flow-tools-panels">
+            <span class="flow-tools-key">Show</span>
+            <button class="btn-mini flow-gear" id="flow-gear"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2.5 3 4 1.5 7l2 1 .8-1.4V13.5h7.4V6.6l.8 1.4 2-1L13 4l-2-1.5H9.5a1.5 1.5 0 0 1-3 0Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Gear</span></button>
+            <button class="btn-mini flow-notes" id="flow-notes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 11.5c2-.6 3.2-2.6 4.6-4.4 1.2-1.6 2.7-3.3 5.6-3.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M10.2 1.9l2.6 1.4-1.6 2.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Notes</span></button>
+            <button class="btn-mini flow-rings" id="flow-rings"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 1.6"/><circle cx="5.5" cy="8" r="1.6" fill="currentColor"/><circle cx="10.5" cy="8" r="1.6" fill="currentColor"/></svg><span>Groups</span></button>
+            <button class="btn-mini flow-details" id="flow-details"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10 2.5v11M11.8 5.5h1M11.8 8h1M11.8 10.5h1" stroke="currentColor" stroke-width="1.2"/></svg><span>Details</span></button>
+            <button class="btn-mini flow-fit" id="flow-fit" title="Fit the chart to the window"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>Fit</span></button>
+            <button class="btn-mini flow-present" id="flow-present" title="Present: only the chart, full screen (Escape to leave)"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 11.5v2.5M5 14h6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>Present</span></button>
+            <details class="flow-export" id="flow-export">
+              <summary class="btn-mini" title="Save the whole chart as a file"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.8 8 10.3l3.5-3.5M2.5 11v2.5h11V11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg><span>Export</span></summary>
+              <div class="flow-export-menu" role="menu">
+                <button type="button" role="menuitem" data-export="png"><b>Picture</b><span>PNG, for Discord, a video or a forum post</span></button>
+                <button type="button" role="menuitem" data-export="svg"><b>Drawing</b><span>SVG, sharp at any size, opens in a browser</span></button>
+              </div>
+            </details>
           </div>
         </div>
         <div id="flow-canvas" class="flow-canvas">
+          <button class="btn-mini present-exit" id="present-exit" type="button">Leave presentation</button>
+          <div class="present-title" id="present-title" aria-hidden="true"></div>
+          <div class="present-caption" id="present-caption" aria-live="polite" hidden></div>
+          <div class="present-hint" id="present-hint" aria-hidden="true">← → step through the cards · Home: whole chart · Esc: leave</div>
+          <div class="flow-zoom" role="group" aria-label="Zoom"><button class="btn-mini" id="flow-zoom-in" type="button" aria-label="Zoom in">+</button><button class="btn-mini" id="flow-zoom-out" type="button" aria-label="Zoom out">−</button></div>
           <div id="flow-world" class="flow-world">
             <svg id="flow-edges" class="flow-edges" width="10" height="10"></svg>
             <div id="flow-nodes"></div>
           </div>
-          <div id="flow-legend" class="flow-legend"></div>
+          <details id="flow-legend" class="flow-legend"></details>
           <div id="flow-progress" class="flow-progress" hidden>
             <div class="progress-card">
               <div class="progress-orb"></div>
@@ -163,14 +189,6 @@
       </div>
     </section>
 
-    <!-- RANGE -->
-    <section id="view-range" class="view">
-      <div class="range-wrap">
-        <canvas id="range-canvas"></canvas>
-        <div class="range-hint">Drag minions, enemies and the target · drag empty space to pan · scroll to zoom</div>
-      </div>
-      <aside id="range-panel" class="range-panel"></aside>
-    </section>
   </div>
   </div>
 
@@ -183,6 +201,7 @@
       </div>
       <div class="counsel-tools">
         <select id="agent-pick" class="agent-pick" aria-label="Who runs Analyse and Counsel"></select>
+        <button class="btn-mini counsel-close" id="counsel-close" type="button" aria-label="Close Counsel" title="Close (Escape)">×</button>
         <button class="btn-mini" id="chat-reset" title="Forget this conversation and start a new one">New thread</button>
       </div>
     </div>
@@ -227,6 +246,20 @@
     <div class="dlg-actions">
       <button type="button" class="btn-mini" id="imp-cancel">Cancel</button>
       <button type="submit" class="btn-gold small" id="imp-go">Import</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-branch" class="dlg">
+  <form method="dialog" id="branch-form">
+    <h3>Branch this build</h3>
+    <p class="dlg-msg">A variant copies the board, the reading and the Counsel thread, then goes its own way. The original is left alone. Screenshots, the Codex and trees are shared.</p>
+    <label class="field"><span>Name the variant</span><input id="branch-name" placeholder="e.g. Int-stack Ember caster" autocomplete="off"></label>
+    <div class="dlg-actions">
+      <button type="button" class="btn-mini danger" id="branch-delete" hidden>Delete this variant</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn-mini" id="branch-cancel">Cancel</button>
+      <button type="submit" class="btn-gold small" id="branch-go">Branch</button>
     </div>
   </form>
 </dialog>

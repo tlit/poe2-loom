@@ -1,0 +1,588 @@
+{
+ "nodes": [
+  {
+   "id": "flammability",
+   "label": "Flammability",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Fuel bank and curse: 178 Mana per 0.7 s cast, −29% Fire Resistance",
+   "detail": [
+    "Cast 3 times before each channel: 534 Mana, 2.1 s",
+    "−29% Fire Resistance for 7.4 s at gem 20, after a 1.5 s delay",
+    "Counted as ×1.29 in the totals, with no boss base resistance chosen"
+   ],
+   "supports": []
+  },
+  {
+   "id": "mana-flask",
+   "label": "Mana Flask",
+   "type": "resource",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Second fuel tap, about 90 Mana/s, refilled by Ancient Blooms",
+   "detail": [
+    "Flask values are from memory",
+    "Without it Mana runs at −49/s: the 1,100 pool lasts about 22 s, then DPS falls to about 5.6k"
+   ]
+  },
+  {
+   "id": "fuel",
+   "label": "Incinerate fuel",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Mana spent on other skills becomes channel time, capped at 5 s",
+   "detail": [
+    "Build assumes 7 ms per Mana, so 534 Mana gives 4.5 s",
+    "The level table drops to 2 ms per Mana from gem 20, which gives about 1.07 s (Pinnacle Racer)",
+    "No fuel is gained while channelling"
+   ]
+  },
+  {
+   "id": "incinerate",
+   "label": "Incinerate",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Main damage: channelled ignites every 0.075 s that compound into one stack",
+   "detail": [
+    "201.4 Fire DPS at gem 20 in 1.0 (line 905); 50% movement penalty while channelling",
+    "Ignites as though dealing 83–124 at gem 20 (pre-1.0 page)",
+    "−98% Energy generated, which is why Cast on Ignite is left out",
+    "Its page says 'The flames grow stronger the longer you Channel'"
+   ],
+   "supports": [
+    "Eternal Flame I",
+    "Burgeon II"
+   ]
+  },
+  {
+   "id": "fireflower",
+   "label": "Fireflower",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Take 100 Fire per ignite: the Fire Hit that uses the Ruby Charms",
+   "detail": [
+    "+1–4 to Level of all Fire Skills",
+    "Worst case 13.3 ignites/s: 1,333 raw Fire/s, about 280/s after resistance",
+    "No 1.0 change listed"
+   ]
+  },
+  {
+   "id": "ruby-charm",
+   "label": "Ruby Charm",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "3–4 charms, used on a Fire Hit: 20 of 40 charges, 4 s",
+   "detail": [
+    "Each use gives Cast on Charm Use 52 Energy",
+    "Every ready charm fires on the same Fireflower hit, so they stay synchronised (Ailment Scholar)",
+    "Whether one Bloom fills every charm or 5 charges in total is a day-one test"
+   ]
+  },
+  {
+   "id": "bijouborne",
+   "label": "Bijouborne",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Belt: grants Cast on Charm Use at level 11, plus extra Charm slots",
+   "detail": [
+    "+2 Charm Slots on top of an implicit that line 1492 likely cuts to 1–2",
+    "20–30% increased Charm Charges gained"
+   ]
+  },
+  {
+   "id": "cast-on-charm-use",
+   "label": "Cast on Charm Use",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "2 Energy per charge used, +30%; Fireball socketed, 120 Energy cap",
+   "detail": [
+    "Granted by Bijouborne at level 11",
+    "Spirit cost is borrowed from Cast on Ignite ('up to 60'), not read from its own page"
+   ],
+   "supports": []
+  },
+  {
+   "id": "fireball",
+   "label": "Fireball",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Triggered spell: hits without consuming the stack; its Mana may become fuel",
+   "detail": [
+    "266–399 Fire at gem 20 (line 902)",
+    "Claimed every 2.14 s and about 730 DPS; synchronised charms give about one per 3.7 s and about 420 DPS",
+    "Whether triggered casts pay Mana is untested"
+   ],
+   "supports": []
+  },
+  {
+   "id": "hollow-mask",
+   "label": "The Hollow Mask",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Helmet: grants Wildwood's Gifts, Remnant reservation efficiency",
+   "detail": [
+    "+60–80 Life, 15% additional Physical Damage Reduction",
+    "−10% to all Elemental Resistances"
+   ]
+  },
+  {
+   "id": "wildwoods-gifts",
+   "label": "Wildwood's Gifts",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Granted at level 2: one Ancient Bloom every 1.39 s",
+   "detail": [
+    "The source of every charm and flask charge in the loop"
+   ],
+   "supports": []
+  },
+  {
+   "id": "ancient-blooms",
+   "label": "Ancient Blooms",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Each restores 5 Charm, Life and Mana Flask charges; pick-up fires Transmutation",
+   "detail": [
+    "Appear within 8.5 m of you",
+    "Boss rule: only pick up Blooms on your side, at least 2 m behind the cone",
+    "Choice of Mana's +50% pick-up range makes an accidental boss-side pick-up more likely"
+   ]
+  },
+  {
+   "id": "living-bomb",
+   "label": "Living Bomb",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Maps only: one seed per enemy, chain explosions, auto-collected Infusions",
+   "detail": [
+    "Lines 895 and 908",
+    "85 Mana per cast, so it is fuel too",
+    "Never cast on a boss: its Infusion would wipe the stack"
+   ],
+   "supports": []
+  },
+  {
+   "id": "explosive-transmutation",
+   "label": "Explosive Transmutation",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Fires on every Remnant pick-up; Discharge consumes Ignite for a Fire burst",
+   "detail": [
+    "30 Spirit; 0.5 s cooldown with 5 uses",
+    "Costs 7–30 Runic Ward, and the build has no Ward source",
+    "Elemental Discharge: 1 s cooldown, scales with gem level in 1.0 (line 1193)"
+   ],
+   "supports": [
+    "Elemental Discharge"
+   ]
+  },
+  {
+   "id": "ignite-stack",
+   "label": "Compounded Ignite stack",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Boss payoff: claimed 11.8k DPS from a long compounded Ignite",
+   "detail": [
+    "Claimed 60 applications per 4.5 s channel, each lasting 8.8 s",
+    "Line 543 makes the base duration 5 s, so 11 s, if nothing else changed",
+    "Burgeon II on Ignite, the ×1.3 gem-level figure and the full-compound reading are all untested",
+    "Corrected fuel gives about 5k (Pinnacle Racer)"
+   ]
+  },
+  {
+   "id": "pack-burst",
+   "label": "Pack burst",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Map payoff: chain seeds plus Discharge bursts on every pick-up",
+   "detail": [
+    "Kept off bosses on purpose: 0 boss DPS counted"
+   ]
+  },
+  {
+   "id": "empires-grasp",
+   "label": "Empire's Grasp",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Defensive gloves: Armour that Heatproof turns against Fireflower hits",
+   "detail": [
+    "150–200% increased Armour; about 3,000 Armour in total",
+    "Loses Global Physical Damage in 1.0; its Sundered Armour on knockback does nothing here (lines 394–396)"
+   ]
+  },
+  {
+   "id": "self-hit-budget",
+   "label": "Rooted self-hit defence",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: a costed layer for 280 Fire/s while rooted in a channel",
+   "detail": [
+    "5,000 Life, Armour as the only unspent layer, Energy Shield not given a number",
+    "Recovery nets +85/s only with Heatproof and flask values from memory"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "mana-flask",
+   "to": "flammability",
+   "kind": "sustains",
+   "label": "pays the bank"
+  },
+  {
+   "from": "flammability",
+   "to": "fuel",
+   "kind": "converts",
+   "label": "Mana becomes fuel"
+  },
+  {
+   "from": "fuel",
+   "to": "incinerate",
+   "kind": "enables",
+   "label": "powers the channel"
+  },
+  {
+   "from": "incinerate",
+   "to": "ignite-stack",
+   "kind": "enables",
+   "label": "ignite every 0.075 s"
+  },
+  {
+   "from": "flammability",
+   "to": "ignite-stack",
+   "kind": "scales",
+   "label": "−29% Fire Res"
+  },
+  {
+   "from": "incinerate",
+   "to": "fireflower",
+   "kind": "triggers",
+   "label": "each ignite self-hits"
+  },
+  {
+   "from": "fireflower",
+   "to": "ruby-charm",
+   "kind": "triggers",
+   "label": "Fire Hit uses charm"
+  },
+  {
+   "from": "bijouborne",
+   "to": "cast-on-charm-use",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "ruby-charm",
+   "to": "cast-on-charm-use",
+   "kind": "triggers",
+   "label": "52 Energy per use"
+  },
+  {
+   "from": "cast-on-charm-use",
+   "to": "fireball",
+   "kind": "triggers",
+   "label": "at 120 Energy"
+  },
+  {
+   "from": "fireball",
+   "to": "fuel",
+   "kind": "converts",
+   "label": "104 Mana if paid"
+  },
+  {
+   "from": "fireball",
+   "to": "ignite-stack",
+   "kind": "scales",
+   "label": "hits, no consume"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "wildwoods-gifts",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "wildwoods-gifts",
+   "to": "ancient-blooms",
+   "kind": "enables",
+   "label": "Bloom every 1.39 s"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "ruby-charm",
+   "kind": "sustains",
+   "label": "5 charm charges"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "mana-flask",
+   "kind": "sustains",
+   "label": "5 flask charges"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "explosive-transmutation",
+   "kind": "triggers",
+   "label": "on pick-up"
+  },
+  {
+   "from": "incinerate",
+   "to": "living-bomb",
+   "kind": "triggers",
+   "label": "sets seeds off"
+  },
+  {
+   "from": "living-bomb",
+   "to": "fuel",
+   "kind": "converts",
+   "label": "85 Mana"
+  },
+  {
+   "from": "living-bomb",
+   "to": "explosive-transmutation",
+   "kind": "triggers",
+   "label": "Infusion pick-up"
+  },
+  {
+   "from": "incinerate",
+   "to": "explosive-transmutation",
+   "kind": "enables",
+   "label": "Ignite to consume"
+  },
+  {
+   "from": "explosive-transmutation",
+   "to": "pack-burst",
+   "kind": "enables",
+   "label": "Discharge bursts"
+  },
+  {
+   "from": "explosive-transmutation",
+   "to": "ignite-stack",
+   "kind": "conflicts",
+   "label": "wipes boss stack"
+  },
+  {
+   "from": "empires-grasp",
+   "to": "fireflower",
+   "kind": "sustains",
+   "label": "Armour vs self-hits"
+  },
+  {
+   "from": "fireflower",
+   "to": "self-hit-budget",
+   "kind": "requires",
+   "label": "280 Fire/s rooted"
+  }
+ ],
+ "groups": [
+  {
+   "id": "fuel-engine",
+   "label": "Fuel engine",
+   "note": "",
+   "nodes": [
+    "mana-flask",
+    "flammability",
+    "fuel",
+    "incinerate"
+   ]
+  },
+  {
+   "id": "self-ignite-loop",
+   "label": "Self-ignite loop",
+   "note": "",
+   "nodes": [
+    "fireflower",
+    "ruby-charm",
+    "bijouborne",
+    "cast-on-charm-use",
+    "fireball",
+    "hollow-mask",
+    "wildwoods-gifts",
+    "ancient-blooms"
+   ]
+  },
+  {
+   "id": "map-clear",
+   "label": "Map clear",
+   "note": "",
+   "nodes": [
+    "living-bomb",
+    "explosive-transmutation",
+    "pack-burst"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defences",
+   "note": "",
+   "nodes": [
+    "empires-grasp",
+    "self-hit-budget"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Fuel maths 4× too high",
+   "detail": "The Pinnacle Racer read the level table: fuel per Mana falls to 2 ms from gem 20, so 534 Mana banks about 1.07 s, not 4.5 s, and Incinerate is up 34% of the time, not 68%, for about 5k boss DPS. The Crit Engineer and Resource Alchemist add that even at 7 ms it is 3.74 s, with the rest resting on untested Fireball Mana.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Pinnacle Racer",
+    "The Crit Engineer",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "fuel",
+    "flammability",
+    "ignite-stack"
+   ]
+  },
+  {
+   "title": "Rubies fire together",
+   "detail": "The Ailment Scholar points out that every ready Ruby Charm is used by the same Fireflower hit, so 208 Energy lands at once against a 120 cap and you get one Fireball per refill. Fireball falls from about 730 to about 420 DPS, and its fuel falls with it; the Defence Auditor and Minion Conductor add that it also hangs on Blooms filling every charm.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Ailment Scholar",
+    "The Defence Auditor",
+    "The Minion Conductor"
+   ],
+   "nodes": [
+    "ruby-charm",
+    "fireball",
+    "cast-on-charm-use"
+   ]
+  },
+  {
+   "title": "Untested multipliers in headline",
+   "detail": "Burgeon II reaching the Ignite, the full-compound reading of 60 applications, the gem 23 ×1.3 guess and Flammability's ×1.29 with no boss resistance all sit inside the 11.8k. The Ailment Scholar also notes that '×2.8 increased' mixes Ignite Magnitude into the hit, and the Minion Conductor asks for the conservative compound reading first.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Minion Conductor",
+    "The Crit Engineer",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "ignite-stack",
+    "incinerate"
+   ]
+  },
+  {
+   "title": "Ignite base is 5 s",
+   "detail": "Line 543 makes Ignite's base duration 5 s, so the stack lasts 11 s, not 8.8 s, and every figure that depends on duration is out of date. The Crit Engineer, Defence Auditor and Resource Alchemist all flagged it; it likely errs in the build's favour, unless 1.0 lowered the per-second rate.",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The Crit Engineer",
+    "The Defence Auditor",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "ignite-stack"
+   ]
+  },
+  {
+   "title": "Rooted under self-hits",
+   "detail": "The Attack Savant and Defence Auditor say Fireflower's 280 Fire/s while rooted in a 4.5 s channel is the real killer, with only Armour as an unspent layer and Energy Shield never given a number. The +85/s net recovery rests on Heatproof and flask values from memory.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Attack Savant",
+    "The Defence Auditor",
+    "The Ailment Scholar",
+    "The Pinnacle Racer"
+   ],
+   "nodes": [
+    "self-hit-budget",
+    "fireflower",
+    "empires-grasp"
+   ]
+  },
+  {
+   "title": "Channel scaling misread",
+   "detail": "The Attack Savant notes that the base Incinerate page does say 'The flames grow stronger the longer you Channel', contrary to the build's claim. Channel scaling may be missing from the sheet.",
+   "severity": "low",
+   "factcheck": true,
+   "by": [
+    "The Attack Savant"
+   ],
+   "nodes": [
+    "incinerate"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Cast on Ignite trap spotted",
+   "detail": "Every critic praised reading Incinerate's −98% Energy generated and leaving Cast on Ignite out. The Crit Engineer called it the best trap-spotting in the round, and Cast on Charm Use is a working trigger in its place.",
+   "value": "high",
+   "by": [
+    "The Ailment Scholar",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Defence Auditor",
+    "The Minion Conductor",
+    "The Pinnacle Racer",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "incinerate",
+    "cast-on-charm-use"
+   ]
+  },
+  {
+   "title": "Mana spent becomes fuel",
+   "detail": "The Resource Alchemist called it the purest cost-into-fuel engine in the round, and the Attack Savant and Minion Conductor a genuinely new reading of the loop. Flammability does two jobs: it is the Mana dump and the boss debuff.",
+   "value": "high",
+   "by": [
+    "The Resource Alchemist",
+    "The Attack Savant",
+    "The Minion Conductor",
+    "The Crit Engineer",
+    "The Ailment Scholar"
+   ],
+   "nodes": [
+    "fuel",
+    "flammability"
+   ]
+  },
+  {
+   "title": "Bloom rule guards stack",
+   "detail": "Several critics praised lesson 14 being applied: Blooms are only picked up away from the boss and Living Bomb is banned on bosses, so Elemental Discharge cannot wipe the long Ignite stack.",
+   "value": "medium",
+   "by": [
+    "The Ailment Scholar",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Minion Conductor",
+    "The Resource Alchemist",
+    "The Pinnacle Racer"
+   ],
+   "nodes": [
+    "ancient-blooms",
+    "explosive-transmutation",
+    "ignite-stack"
+   ]
+  }
+ ]
+}

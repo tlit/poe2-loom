@@ -1,0 +1,990 @@
+{
+ "before": {
+  "nodes": [
+   {
+    "id": "idle-hands",
+    "label": "Idle Hands",
+    "type": "gear",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "1.0 gloves: grant the Idle Hands Skill, 12% Skill Speed on Full Mana",
+    "detail": [
+     "Sectioned Bracers, must be a 1.0 copy",
+     "12% increased Skill Speed on Full Mana",
+     "Marked required"
+    ]
+   },
+   {
+    "id": "idle-hands-skill",
+    "label": "Idle Hands Skill",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Keeps creating Puppets that cast your set 1 spells",
+    "detail": [
+     "Damaging, non-Channelling, non-Buff, no-cooldown Spells",
+     "From your first valid Weapon Set"
+    ],
+    "supports": []
+   },
+   {
+    "id": "puppets",
+    "label": "Puppets",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Cast one set 1 spell each; a Skill Speed stack per different spell",
+    "detail": [
+     "Four different spells: four stacks",
+     "Whether Puppet hits count as yours is unconfirmed",
+     "Can cast Snap and consume Freeze"
+    ]
+   },
+   {
+    "id": "frostbolt",
+    "label": "Frostbolt",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Slow piercing bolt that builds Freeze; target for Ice Nova and Snap",
+    "detail": [
+     "1.0: +10% chance for 8 more projectiles in a circle",
+     "Set 1, Puppet spell stack"
+    ],
+    "supports": [
+     "Controlled Destruction",
+     "Glaciation"
+    ]
+   },
+   {
+    "id": "ice-nova",
+    "label": "Ice Nova",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Cast on a Frostbolt to clear packs, fed by Infusion Remnants",
+    "detail": [
+     "Set 1, second Puppet stack"
+    ],
+    "supports": [
+     "Controlled Destruction",
+     "Magnified Area"
+    ]
+   },
+   {
+    "id": "freezing-shards",
+    "label": "Freezing Shards",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Cheap spray for Freeze Buildup, there to fill the third stack",
+    "detail": [
+     "Set 1"
+    ],
+    "supports": [
+     "Glaciation"
+    ]
+   },
+   {
+    "id": "snap",
+    "label": "Snap",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "No cooldown in 1.0; consumes Freeze for a cold blast",
+    "detail": [
+     "Set 1, so Puppets cast it too",
+     "1.0: consumes Freeze multiple times on Rares/Uniques",
+     "1.0: lost 50% more vs Uniques (not accounted for)"
+    ],
+    "supports": [
+     "Controlled Destruction"
+    ]
+   },
+   {
+    "id": "arctic-armour",
+    "label": "Arctic Armour",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "1.0: 200% more Freeze Buildup, 300% more Chill magnitude",
+    "detail": [
+     "Buff, so Puppets skip it",
+     "Costs Spirit"
+    ],
+    "supports": []
+   },
+   {
+    "id": "infusion-remnant",
+    "label": "Infusion Remnant",
+    "type": "resource",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Dropped by Snap, picked up to empower Ice Nova",
+    "detail": [
+     "From memory of pre-1.0 text"
+    ]
+   },
+   {
+    "id": "pandemonius",
+    "label": "The Pandemonius",
+    "type": "gear",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "1.0 amulet: grants Heart of Ice, inverts Frozen enemies' resistances",
+    "detail": [
+     "Must be a 1.0 copy",
+     "+50–100% Cold Resistance",
+     "Blind Chilled enemies on Hit (unused here)"
+    ]
+   },
+   {
+    "id": "heart-of-ice",
+    "label": "Heart of Ice",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Chills every enemy in your Presence",
+    "detail": [
+     "Chill only, not Freeze"
+    ],
+    "supports": []
+   },
+   {
+    "id": "freeze",
+    "label": "Freeze",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "The window that switches the inversion on",
+    "detail": [
+     "No uptime figure given",
+     "Bosses gain Freeze resistance after each Freeze"
+    ]
+   },
+   {
+    "id": "inverted-resistance",
+    "label": "Inverted resistance",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "+40% res reads as -40%: 2.33x; +75% gives 7x",
+    "detail": [
+     "Only against Frozen enemies",
+     "Peak, not average",
+     "Trash sits at 0%: no gain"
+    ]
+   },
+   {
+    "id": "no-penetration",
+    "label": "No penetration",
+    "type": "passive",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Drop all penetration, Exposure and Deep Freeze",
+    "detail": [
+     "Order of inversion vs penetration unknown",
+     "Heavy Frost may set res to 0"
+    ]
+   },
+   {
+    "id": "energy-shield",
+    "label": "Energy Shield",
+    "type": "defence",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "4–6k ES, the only real defence layer",
+    "detail": [
+     "Rough estimate",
+     "No recovery, mitigation or ailment answer"
+    ]
+   },
+   {
+    "id": "boss-damage",
+    "label": "Boss damage",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Resistant bosses melt while Frozen",
+    "detail": [
+     "No single-target number given"
+    ]
+   },
+   {
+    "id": "clear",
+    "label": "Map clear",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Frostbolt + Ice Nova; a normal cold caster on trash",
+    "detail": []
+   }
+  ],
+  "edges": [
+   {
+    "from": "idle-hands",
+    "to": "idle-hands-skill",
+    "kind": "enables",
+    "label": "grants skill"
+   },
+   {
+    "from": "idle-hands-skill",
+    "to": "puppets",
+    "kind": "triggers",
+    "label": "creates"
+   },
+   {
+    "from": "puppets",
+    "to": "frostbolt",
+    "kind": "scales",
+    "label": "Skill Speed stacks"
+   },
+   {
+    "from": "puppets",
+    "to": "freeze",
+    "kind": "scales",
+    "label": "extra buildup?"
+   },
+   {
+    "from": "puppets",
+    "to": "snap",
+    "kind": "triggers",
+    "label": "may cast Snap"
+   },
+   {
+    "from": "frostbolt",
+    "to": "ice-nova",
+    "kind": "enables",
+    "label": "cast on bolt"
+   },
+   {
+    "from": "frostbolt",
+    "to": "freeze",
+    "kind": "scales",
+    "label": "builds Freeze"
+   },
+   {
+    "from": "freezing-shards",
+    "to": "freeze",
+    "kind": "scales",
+    "label": "builds Freeze"
+   },
+   {
+    "from": "arctic-armour",
+    "to": "freeze",
+    "kind": "scales",
+    "label": "200% more buildup"
+   },
+   {
+    "from": "pandemonius",
+    "to": "heart-of-ice",
+    "kind": "enables",
+    "label": "grants skill"
+   },
+   {
+    "from": "heart-of-ice",
+    "to": "freeze",
+    "kind": "scales",
+    "label": "chills Presence"
+   },
+   {
+    "from": "pandemonius",
+    "to": "inverted-resistance",
+    "kind": "enables",
+    "label": "inverts res"
+   },
+   {
+    "from": "freeze",
+    "to": "inverted-resistance",
+    "kind": "requires",
+    "label": "only while Frozen"
+   },
+   {
+    "from": "no-penetration",
+    "to": "inverted-resistance",
+    "kind": "sustains",
+    "label": "keeps res high"
+   },
+   {
+    "from": "snap",
+    "to": "freeze",
+    "kind": "conflicts",
+    "label": "consumes Freeze"
+   },
+   {
+    "from": "snap",
+    "to": "infusion-remnant",
+    "kind": "triggers",
+    "label": "drops"
+   },
+   {
+    "from": "infusion-remnant",
+    "to": "ice-nova",
+    "kind": "scales",
+    "label": "empowers"
+   },
+   {
+    "from": "inverted-resistance",
+    "to": "boss-damage",
+    "kind": "scales",
+    "label": "2.33x–7x peak"
+   },
+   {
+    "from": "snap",
+    "to": "boss-damage",
+    "kind": "enables",
+    "label": "boss button"
+   },
+   {
+    "from": "ice-nova",
+    "to": "clear",
+    "kind": "enables",
+    "label": "pack clear"
+   },
+   {
+    "from": "energy-shield",
+    "to": "boss-damage",
+    "kind": "sustains",
+    "label": "survive in Presence"
+   }
+  ],
+  "groups": [
+   {
+    "id": "puppet-engine",
+    "label": "Puppet engine",
+    "note": "Gloves make Puppets that cast set 1 spells",
+    "nodes": [
+     "idle-hands",
+     "idle-hands-skill",
+     "puppets"
+    ]
+   },
+   {
+    "id": "set1-spells",
+    "label": "Weapon set 1",
+    "note": "Four cold spells, a buff and the Remnant loop",
+    "nodes": [
+     "frostbolt",
+     "ice-nova",
+     "freezing-shards",
+     "snap",
+     "arctic-armour",
+     "infusion-remnant"
+    ]
+   },
+   {
+    "id": "inversion",
+    "label": "Inversion",
+    "note": "Frozen enemies' resistance works in reverse",
+    "nodes": [
+     "pandemonius",
+     "heart-of-ice",
+     "freeze",
+     "inverted-resistance",
+     "no-penetration"
+    ]
+   }
+  ]
+ },
+ "after": {
+  "nodes": [
+   {
+    "id": "idle-hands",
+    "label": "Idle Hands",
+    "type": "gear",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Stage 2 upgrade: Puppets plus 12% Skill Speed on Full Mana",
+    "detail": [
+     "Now required: false",
+     "Replaces the old 25% Attack Speed"
+    ]
+   },
+   {
+    "id": "idle-hands-skill",
+    "label": "Idle Hands Skill",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Keeps creating Puppets that cast your set 1 spells",
+    "detail": [
+     "Damaging, non-Channelling, non-Buff, no-cooldown Spells"
+    ],
+    "supports": []
+   },
+   {
+    "id": "puppets",
+    "label": "Puppets",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Cast four set 1 spells; a Skill Speed stack per different spell",
+    "detail": [
+     "Snap is off their list, so they never consume Freeze",
+     "Stack value not published",
+     "Whether their hits count as yours is unconfirmed"
+    ]
+   },
+   {
+    "id": "frostbolt",
+    "label": "Frostbolt",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Your map button and Freeze primer at every stage",
+    "detail": [
+     "Controlled Destruction: 30% more Hit damage in 1.0",
+     "Set 1"
+    ],
+    "supports": [
+     "Controlled Destruction"
+    ]
+   },
+   {
+    "id": "ice-nova",
+    "label": "Ice Nova",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Cast on your Frostbolt to clear; Infusions now optional",
+    "detail": [
+     "Set 1",
+     "Support name from memory"
+    ],
+    "supports": [
+     "Magnified Area"
+    ]
+   },
+   {
+    "id": "eye-of-winter",
+    "label": "Eye of Winter",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "No cooldown in 1.0; replaces Snap in the Puppet pool",
+    "detail": [
+     "400% more first Hit per enemy",
+     "Missed nerfs: 22–32 base, 20 shards/s, 2 s cast",
+     "No supports listed"
+    ],
+    "supports": []
+   },
+   {
+    "id": "freezing-shards",
+    "label": "Freezing Shards",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Optional fourth Puppet stack; drop it if mana slips",
+    "detail": [
+     "Set 1",
+     "No supports listed"
+    ],
+    "supports": []
+   },
+   {
+    "id": "snap",
+    "label": "Snap",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Set 2 boss button, yours only; press inside Freeze windows",
+    "detail": [
+     "0.75 s cast, lost 50% more vs Uniques",
+     "Auto weapon-set swap is from memory",
+     "No damage figure given"
+    ],
+    "supports": [
+     "Concentrated Area"
+    ]
+   },
+   {
+    "id": "arctic-armour",
+    "label": "Arctic Armour",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Persistent buff: 200% more Freeze Buildup, 300% more Chill",
+    "detail": [
+     "Armour per Stage cut to 5%"
+    ],
+    "supports": []
+   },
+   {
+    "id": "pandemonius",
+    "label": "The Pandemonius",
+    "type": "gear",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Stage 3: Heart of Ice, inversion, Blind Chilled enemies on Hit",
+    "detail": [
+     "1.0 copy only",
+     "Still required: true despite the Stage 2 fallback",
+     "+50–100% Cold Resistance"
+    ]
+   },
+   {
+    "id": "heart-of-ice",
+    "label": "Heart of Ice",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Chills every enemy in your Presence",
+    "detail": [
+     "Chilled enemies are Blinded on Hit via the amulet"
+    ],
+    "supports": []
+   },
+   {
+    "id": "freeze",
+    "label": "Freeze",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "About 15% uptime on pinnacles, about 50% on Rares (assumed)",
+    "detail": [
+     "Uptime asserted, not derived",
+     "No buildup or threshold figure"
+    ]
+   },
+   {
+    "id": "inverted-resistance",
+    "label": "Inverted resistance",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Costed: ~1.2x pinnacle, ~1.67x +40% Rare, ~4x +75% Rare",
+    "detail": [
+     "Assumes the sign flips after reductions",
+     "1.0x on 0% bosses"
+    ]
+   },
+   {
+    "id": "no-penetration",
+    "label": "No penetration",
+    "type": "passive",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Stage 3 respec: Glaciation, Deep Freeze, Brain Freeze, Elemental Penetration",
+    "detail": [
+     "Penetration allowed in Stages 1–2",
+     "Rests on an untested flip order"
+    ]
+   },
+   {
+    "id": "energy-shield",
+    "label": "Energy Shield",
+    "type": "defence",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "4–5k ES with recharge, Thawing Charm and Icebreaker",
+    "detail": [
+     "Estimate, not calculated",
+     "No armour or evasion",
+     "+30% chaos res target"
+    ]
+   },
+   {
+    "id": "force-of-will",
+    "label": "Force of Will",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "20% of damage taken from Mana before Life",
+    "detail": [
+     "About 1,500 Mana buffer",
+     "Knocks you off Full Mana when hit"
+    ]
+   },
+   {
+    "id": "boss-damage",
+    "label": "Boss damage",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Snap two or three times per Freeze window",
+    "detail": [
+     "Still no Snap damage figure"
+    ]
+   },
+   {
+    "id": "clear",
+    "label": "Map clear",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Frostbolt, Ice Nova on it; Puppets add the rest",
+    "detail": [
+     "No movement skill"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "idle-hands",
+    "to": "idle-hands-skill",
+    "kind": "enables",
+    "label": "grants skill"
+   },
+   {
+    "from": "idle-hands-skill",
+    "to": "puppets",
+    "kind": "triggers",
+    "label": "creates"
+   },
+   {
+    "from": "eye-of-winter",
+    "to": "puppets",
+    "kind": "enables",
+    "label": "Puppet stack"
+   },
+   {
+    "from": "freezing-shards",
+    "to": "puppets",
+    "kind": "enables",
+    "label": "Puppet stack"
+   },
+   {
+    "from": "puppets",
+    "to": "frostbolt",
+    "kind": "scales",
+    "label": "Skill Speed stacks"
+   },
+   {
+    "from": "puppets",
+    "to": "clear",
+    "kind": "scales",
+    "label": "extra casts"
+   },
+   {
+    "from": "frostbolt",
+    "to": "ice-nova",
+    "kind": "enables",
+    "label": "cast on bolt"
+   },
+   {
+    "from": "frostbolt",
+    "to": "freeze",
+    "kind": "scales",
+    "label": "Freeze primer"
+   },
+   {
+    "from": "arctic-armour",
+    "to": "freeze",
+    "kind": "scales",
+    "label": "200% more buildup"
+   },
+   {
+    "from": "pandemonius",
+    "to": "heart-of-ice",
+    "kind": "enables",
+    "label": "grants skill"
+   },
+   {
+    "from": "heart-of-ice",
+    "to": "freeze",
+    "kind": "scales",
+    "label": "chills Presence"
+   },
+   {
+    "from": "pandemonius",
+    "to": "inverted-resistance",
+    "kind": "enables",
+    "label": "inverts res"
+   },
+   {
+    "from": "pandemonius",
+    "to": "energy-shield",
+    "kind": "sustains",
+    "label": "Blinds Chilled foes"
+   },
+   {
+    "from": "freeze",
+    "to": "inverted-resistance",
+    "kind": "requires",
+    "label": "only while Frozen"
+   },
+   {
+    "from": "no-penetration",
+    "to": "inverted-resistance",
+    "kind": "sustains",
+    "label": "keeps res high"
+   },
+   {
+    "from": "freeze",
+    "to": "snap",
+    "kind": "enables",
+    "label": "press in window"
+   },
+   {
+    "from": "inverted-resistance",
+    "to": "boss-damage",
+    "kind": "scales",
+    "label": "~1.2x to ~4x"
+   },
+   {
+    "from": "snap",
+    "to": "boss-damage",
+    "kind": "enables",
+    "label": "boss button"
+   },
+   {
+    "from": "ice-nova",
+    "to": "clear",
+    "kind": "enables",
+    "label": "pack clear"
+   },
+   {
+    "from": "force-of-will",
+    "to": "energy-shield",
+    "kind": "sustains",
+    "label": "mana buffer"
+   },
+   {
+    "from": "force-of-will",
+    "to": "idle-hands-skill",
+    "kind": "conflicts",
+    "label": "breaks Full Mana"
+   },
+   {
+    "from": "energy-shield",
+    "to": "boss-damage",
+    "kind": "sustains",
+    "label": "survive in Presence"
+   }
+  ],
+  "groups": [
+   {
+    "id": "puppet-engine",
+    "label": "Puppet engine",
+    "note": "Puppets cast the spells you never press",
+    "nodes": [
+     "idle-hands",
+     "idle-hands-skill",
+     "puppets",
+     "eye-of-winter",
+     "freezing-shards"
+    ]
+   },
+   {
+    "id": "set1-spells",
+    "label": "Your buttons",
+    "note": "Frostbolt and Ice Nova in maps, Snap on bosses",
+    "nodes": [
+     "frostbolt",
+     "ice-nova",
+     "snap",
+     "arctic-armour"
+    ]
+   },
+   {
+    "id": "inversion",
+    "label": "Inversion",
+    "note": "Stage 3: Frozen enemies' resistance works in reverse",
+    "nodes": [
+     "pandemonius",
+     "heart-of-ice",
+     "freeze",
+     "inverted-resistance",
+     "no-penetration"
+    ]
+   },
+   {
+    "id": "defences",
+    "label": "Defence layers",
+    "note": "ES pool plus a Mana buffer",
+    "nodes": [
+     "energy-shield",
+     "force-of-will"
+    ]
+   }
+  ]
+ },
+ "bugs": [
+  {
+   "title": "Freeze uptime never costed",
+   "detail": "The 2.33x–7x figure only applies inside a Freeze window, and pinnacles Freeze rarely and build Freeze resistance, so the average could be close to 1.9x or less. The Pinnacle Bosser, League-Start Guide Writer and Hardcore Survivalist all asked for an uptime figure and an averaged multiplier.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The Pinnacle Bosser",
+    "The League-Start Guide Writer",
+    "The Hardcore Survivalist"
+   ],
+   "before": [
+    "freeze",
+    "inverted-resistance",
+    "boss-damage"
+   ],
+   "status": "partly",
+   "fix": "Averaged multipliers are now given (~1.2x pinnacle, ~1.67x and ~4x on modded Rares), but the 15% and 50% uptimes are assumed, with no buildup or threshold maths and no Snap damage number.",
+   "after": [
+    "freeze",
+    "inverted-resistance",
+    "boss-damage"
+   ]
+  },
+  {
+   "title": "Snap eats its own Freeze",
+   "detail": "Snap consumes the Freeze that the inversion needs, and because it sat on set 1 the Puppets could cast it at random and pop Freeze on packs before your hits landed. The Juiced Farmer, League-Start Guide Writer, Hardcore Survivalist and Diablo Convert all flagged it.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The Juiced Farmer",
+    "The League-Start Guide Writer",
+    "The Hardcore Survivalist",
+    "The Diablo Convert"
+   ],
+   "before": [
+    "snap",
+    "puppets",
+    "freeze"
+   ],
+   "status": "partly",
+   "fix": "Snap moved to set 2 and Eye of Winter took its Puppet slot, but whether Freeze survives the first consume on Uniques is still unclear, and the automatic set swap is from memory.",
+   "after": [
+    "snap",
+    "eye-of-winter",
+    "freeze"
+   ]
+  },
+  {
+   "title": "One thin defence layer",
+   "detail": "There was only an estimated 4–6k Energy Shield, with no recovery, no mitigation and no ailment answer, and the free Blind on The Pandemonius was never mentioned. Five critics raised it, led by the Hardcore Survivalist and the Juiced Farmer.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The Hardcore Survivalist",
+    "The Juiced Farmer",
+    "The Pinnacle Bosser",
+    "The Diablo Convert",
+    "The League-Start Guide Writer"
+   ],
+   "before": [
+    "energy-shield",
+    "pandemonius"
+   ],
+   "status": "partly",
+   "fix": "Revision 2 adds Force of Will, the Blind, ES recharge, Thawing Charm with Icebreaker, and a chaos resistance target, but ES is still a guess, it has no armour or evasion, and the Blind only arrives in Stage 3.",
+   "after": [
+    "energy-shield",
+    "force-of-will",
+    "pandemonius"
+   ]
+  },
+  {
+   "title": "Payoff only on resistant targets",
+   "detail": "Trash sits at 0% resistance, so inversion does nothing for most of a map, and pinnacles may also be at 0%. The Juiced Farmer, Pinnacle Bosser, Fresh Exile and Returning Casual all saw it as a plain cold caster most of the time.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Juiced Farmer",
+    "The Pinnacle Bosser",
+    "Fresh Exile",
+    "The Returning Casual"
+   ],
+   "before": [
+    "inverted-resistance",
+    "clear"
+   ],
+   "status": "partly",
+   "fix": "Revision 2 says this openly and aims the build at Rares with resistance mods through two atlas setups, but the mechanic still does nothing on trash or 0% bosses.",
+   "after": [
+    "inverted-resistance",
+    "clear"
+   ]
+  },
+  {
+   "title": "Two 1.0 uniques required",
+   "detail": "Both Idle Hands and The Pandemonius had to be fresh 1.0 copies, with no stage in between, which puts the build out of reach in SSF and for casual players. The League-Start Guide Writer, Hardcore Survivalist, Returning Casual and Fresh Exile raised it.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The League-Start Guide Writer",
+    "The Hardcore Survivalist",
+    "The Returning Casual",
+    "Fresh Exile"
+   ],
+   "before": [
+    "idle-hands",
+    "pandemonius"
+   ],
+   "status": "partly",
+   "fix": "Revision 2 splits the build into three stages and makes Idle Hands optional, but The Pandemonius is still marked required while the text calls Stage 2 a complete build.",
+   "after": [
+    "idle-hands",
+    "pandemonius"
+   ]
+  },
+  {
+   "title": "Too many buttons, too much jargon",
+   "detail": "Frostbolt, Ice Nova on it, Snap, Arctic Armour and Remnant pickups, plus undefined terms such as Presence, Full Mana and inversion, left the newcomers unsure what to press. The Diablo Convert, Fresh Exile, Returning Casual and Juiced Farmer raised it.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The Returning Casual",
+    "The Juiced Farmer"
+   ],
+   "before": [
+    "frostbolt",
+    "snap",
+    "infusion-remnant"
+   ],
+   "status": "partly",
+   "fix": "Revision 2 adds a glossary, a one-line map and boss rotation, three buttons, and drops the Infusion loop, but the engine is now a long block of maths that the newcomers still stopped reading.",
+   "after": [
+    "frostbolt",
+    "ice-nova",
+    "snap"
+   ]
+  }
+ ],
+ "newBugs": [
+  {
+   "title": "Eye of Winter nerfs missed",
+   "detail": "Line 901 also cuts Eye of Winter to 22–32 base damage and 20 shards per second with a 2 s cast, and line 636 cuts its return chance, so a Puppet's cast is a Skill Speed stack, not damage. The Pinnacle Bosser fact-checked this as wrong, and the Juiced Farmer and League-Start Guide Writer agreed.",
+   "severity": "medium",
+   "factcheck": true,
+   "critics": [
+    "The Pinnacle Bosser",
+    "The Juiced Farmer",
+    "The League-Start Guide Writer"
+   ],
+   "after": [
+    "eye-of-winter",
+    "puppets"
+   ]
+  },
+  {
+   "title": "Force of Will drains Full Mana",
+   "detail": "Every hit taken through Force of Will spends the mana that Idle Hands needs full for its 12% Skill Speed, so one defence layer switches off the engine. The League-Start Guide Writer and Hardcore Survivalist both raised it.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The League-Start Guide Writer",
+    "The Hardcore Survivalist"
+   ],
+   "after": [
+    "force-of-will",
+    "idle-hands-skill"
+   ]
+  },
+  {
+   "title": "Snap set swap unverified",
+   "detail": "Keeping Puppets off Snap depends on set-2 skills swapping weapon sets automatically, which is from memory, and there is no fallback or controller binding. The Diablo Convert, Fresh Exile and Returning Casual all called it the core piece they would get wrong.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The Returning Casual"
+   ],
+   "after": [
+    "snap",
+    "puppets"
+   ]
+  }
+ ]
+}

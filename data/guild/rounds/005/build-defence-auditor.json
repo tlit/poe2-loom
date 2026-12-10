@@ -1,0 +1,308 @@
+{
+ "id": "005-defence-auditor",
+ "round": 5,
+ "persona": "defence-auditor",
+ "personaName": "The Defence Auditor",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "The Ember Ledger: Infused Firestorm Chayula",
+  "pitch": "An Acolyte of Chayula Monk who stands still and drops a shrunken, Fire-Infused Firestorm on the boss. The self-ignite loop is what makes the Infusions: Living Bomb seeds pop inside the storm and leave Fire Infusion Remnants, and in 1.0 those come straight to you, double the next storm and may set off Explosive Transmutation where the boss stands. It is exciting because every piece of the loop has a counted job and a counted cost, and the defence sheet says what kills you before you ask.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Waking Dream, Chayula's Gift, Choice of Power, Unravelling (Chaos contributes to Ignite option; the fourth point is an open question)",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Waking Dream",
+    "why": "Grants Into the Breach: a Flame of Chayula appears within 8.5 m every 1.21–1.4 s (cached Into the Breach page). That is a second Remnant stream for Explosive Transmutation alongside the Ancient Blooms. 1.0 line 760 also makes it the prerequisite for Unravelling."
+   },
+   {
+    "order": 2,
+    "node": "Chayula's Gift",
+    "why": "+10% to maximum Chaos Resistance and Chaos Resistance is doubled (cached page). 1.0 line 763 adds 20% of Physical Damage taken as Chaos. With 38% Chaos Resistance from gear (Hollow Mask +13%, plus 25% from rares) doubled to 76%, a fifth of every pinnacle slam lands at 76% resistance. This is the build's biggest single cut to slams."
+   },
+   {
+    "order": 3,
+    "node": "Choice of Power",
+    "why": "Remnants you create have 50% increased effect and can be collected from 50% further away (cached page). Blooms and Flames come to you without stepping out of the storm, so Explosive Transmutation fires more often and you keep your position. Whether 'effect' also scales the Bloom's 5 charm charges is unread, so the charge budget below leaves it out."
+   },
+   {
+    "order": 4,
+    "node": "Unravelling",
+    "why": "OPEN QUESTION, the weakest point. Take the 1.0 option 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes' (line 761). Its only chaos source is the Flames of Chayula 'chaos addition 7' (meaning unread), which is worth about ×1.07 on an Ignite that is under 2% of damage. Swap it for Sap of Nightmares if a day-one test shows Flame leech counts as Chaos leech."
+   }
+  ],
+  "engine": "Firestorm (1.0 line 903: 133–200 Fire at gem 20) does about 92% of boss damage. It has a 1.4 s cast and rains one bolt every 0.2 s for 6 s, and it 'Can hit each enemy only once every 0.15 s' (cached page). Concentrated Area halves its area, which shrinks the 3 m storm to 2.12 m, so nearly every bolt lands on a pinnacle-sized hitbox. THE LOOP, FORWARD. (1) Firestorm bolts Ignite (Ignite II: 40% more Flammability Magnitude, line 1230). (2) Each Ignite makes Fireflower deal 'Take 100 Fire Damage' to you. (3) That self-hit sets off the Ruby Charm ('Used when you take Fire damage from a Hit'; it consumes 20 of 40 charges). (4) Bijouborne's Cast on Charm Use gains 2 Energy per charge used, so 40 × ~1.3 at gem level 11 ≈ 52 Energy. Living Bomb has a 0.6 s base cast, so its cap is 60 Energy, and only every second Ruby use triggers a Living Bomb (lesson 16). (5) The seed explodes once the boss has taken 200% of its Ailment Threshold, which Firestorm supplies. It leaves a Fire Infusion Remnant, and line 895 says Living Bomb Infusions are now collected automatically from any distance. THE LOOP, BACK. (6) The Infusion makes the next Firestorm deal 100% MORE damage (line 903), bolt twice as often and grow 1.5 m. (7) If automatic collection counts as 'picking up a Remnant' (UNTESTED, day-one test 1), Explosive Transmutation explodes where the Remnant was, which is on the boss. Elemental Discharge then consumes the boss's Ignite and triggers a Discharge, and the next Firestorm bolt re-ignites the boss, which fires Fireflower again and refills the chain. Ancient Blooms (The Hollow Mask's Wildwood's Gifts) and Flames of Chayula drop near you. They set off near-side Explosive Transmutation (counted as clear) and restore charm, life-flask and mana-flask charges, which keeps the Ruby, the flasks and so the loop running on a lone boss. Explosive Transmutation spends Runic Ward, never Mana. The Ward comes from runeforged uniques plus 5% regeneration per second (cached Runic Ward page).",
+  "skills": [
+   {
+    "name": "Firestorm",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Concentrated Area",
+     "Controlled Destruction",
+     "Ignite II"
+    ],
+    "why": "Main damage. Concentrated Area: 30% more Area Damage and 50% less area, so the storm fits the boss. Controlled Destruction: 30% more Hit Damage in 1.0 and no crits, which costs nothing because Firestorm has 7% base crit and no crit investment. Ignite II: 40% more Flammability Magnitude and Ignites deal damage 25% faster (line 1230), with a 120% cost multiplier counted in the Mana budget. These three pages are read. A fourth socket stays empty until a read support earns it (lesson 9)."
+   },
+   {
+    "name": "Living Bomb",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Elemental Focus"
+    ],
+    "why": "Fire Infusion primer and a 601-average explosion (cached page, gem 20). Socket it in Cast on Charm Use and also keep it on a key to hand-cast on bosses. Elemental Focus: 25% more Elemental Damage, cannot inflict ailments. The bomb never needs to Ignite, because Firestorm does that, so the downside costs nothing (lesson 4). In 1.0 the seed limit is 1 per enemy (line 908), so each boss holds only one seed."
+   },
+   {
+    "name": "Cast on Charm Use",
+    "role": "trigger",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by Bijouborne at level 11, with Living Bomb socketed. 2 Energy per charge used. Its Spirit cost is unread (see the budget)."
+   },
+   {
+    "name": "Explosive Transmutation",
+    "role": "clear",
+    "set": 1,
+    "supports": [
+     "Elemental Discharge"
+    ],
+    "why": "30 Spirit; costs 7–30 Runic Ward per explosion; cooldown 0.5 s with 5 uses (cached page). Elemental Discharge consumes Ignite on hit and triggers a Discharge on a 1 s cooldown. In 1.0 it scales with the level of the supported gem (line 1193), but no numbers are published, so the floor counts it as 0."
+   },
+   {
+    "name": "Wildwood's Gifts",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by The Hollow Mask at level 2. An Ancient Bloom appears within 8.5 m every ~1.38 s and restores 5 charm, life-flask or mana-flask charges (hidden stats on the cached page). This is the lone-boss income for the Ruby and the flasks."
+   },
+   {
+    "name": "Into the Breach",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by Waking Dream. Its Flames of Chayula are a second Remnant stream for Explosive Transmutation. Its Spirit cost is unread, and it is first in the drop order."
+   },
+   {
+    "name": "Flammability",
+    "role": "utility",
+    "set": 1,
+    "supports": [
+     "Efficiency II"
+    ],
+    "why": "−23% to −29% Fire Resistance on the boss (cached page; the floor uses −23%). Efficiency II (40% less Cost) brings its 178 Mana down to 107, which is what keeps the Mana budget positive."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "amulet",
+    "name": "Fireflower",
+    "why": "Take 100 Fire Damage when you Ignite an Enemy, which is the self-hit that drives the Ruby. Also +1–4 to all Fire Skills, 30–40% increased Mana Regeneration Rate and +10–15 Spirit. The floor leaves the gem levels out (lesson 18). The 1.0 patch notes do not mention Fireflower (text search: no hit).",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "The Hollow Mask (Runemastered Hewn Mask if runeforging keeps the unique text)",
+    "why": "Grants Wildwood's Gifts. Also +60–80 Life, 15% additional Physical Damage Reduction, +13% Chaos Resistance and −10% to all Elemental Resistances, which gear must cover. The cached page lists a Unique Runeforging that adds 54 Runic Ward (330 Verisium plus Vorana's Crest of the Scythe), one of the two Ward sources for Explosive Transmutation. The base mask does not appear in the 1.0 notes.",
+    "required": true
+   },
+   {
+    "slot": "belt",
+    "name": "Bijouborne",
+    "why": "Cast on Charm Use, +2 Charm Slots (3–5 in total), 20–30% increased Charm Charges gained and 10–50% reduced Charm Effect Duration. A 50% roll halves the Ruby's 4 s duration to 2 s, so it can trigger again sooner.",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Empire's Grasp (Runemastered Titan Mitts)",
+    "why": "STAT STICK, stated plainly (lesson 19). The build has no knockback, so 'Knockback direction is reversed' and the 1.0 Sundered Armour line (line 394) never fire. It is here for 396–475 Armour and the runeforged +49 Runic Ward. 1.0 removes its Global Physical Damage, which this build never used. Old copies keep the old text.",
+    "required": true
+   },
+   {
+    "slot": "weapon",
+    "name": "Rare Quarterstaff: + maximum Runic Ward, + level of Spell or Fire skills, increased Cast Speed",
+    "why": "The cached Runic Ward page lists Quarterstaves as a Ward slot, so this is the third Ward source. Upgrade: any + Fire skill levels.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Armour/Evasion body armour (Maji Platemail class as the upgrade): Life, Chaos Resistance, Stone Runes",
+    "why": "The second Armour source. Stone Runes add +140 Stun and Ailment Threshold each (lesson 5, line 1377), which is the stun answer for a caster who stands in the storm.",
+    "required": true
+   },
+   {
+    "slot": "boots",
+    "name": "Rare boots: Movement Speed, Life, Resistances",
+    "why": "Resistance fill for the mask's −10%.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: Life, Fire Resistance, Chaos Resistance",
+    "why": "Chaos Resistance is doubled by Chayula's Gift, so each point counts twice.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: Life, Mana, Resistances",
+    "why": "Mana pool for the regeneration budget.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Ruby Charm",
+    "why": "The Cast on Charm Use trigger: 'Used when you take Fire damage from a Hit', 20 of 40 charges. Its +25% Fire Resistance adds nothing at the cap, so it is not counted as defence (lesson 19).",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm",
+    "why": "Freeze answer. Each use also adds Energy to Cast on Charm Use.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Refilled by Ancient Blooms on a lone boss.",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Covers the Mana dip during the opening cast sequence.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "increased Fire Damage / increased Spell Damage",
+    "why": "The floor assumes +60% generic, +80% Spell and +60% Fire from tree and gear. No 1.0 tree is imported, so notable names are not given.",
+    "nodes": []
+   },
+   {
+    "keyword": "increased Cast Speed",
+    "why": "The opener (Flammability, Living Bomb, Firestorm) takes 2.25 s at +20% Cast Speed. Faster casting means more time standing in the storm.",
+    "nodes": []
+   },
+   {
+    "keyword": "Charm Charges gained / Charm Effect Duration",
+    "why": "Charm charges limit Cast on Charm Use. Reduced duration helps here, because the Ruby has to end before it can trigger again.",
+    "nodes": []
+   },
+   {
+    "keyword": "maximum Fire Resistance",
+    "why": "Fireflower's self-hit is the main source of incoming damage in packs. Each point of maximum Fire Resistance cuts it.",
+    "nodes": []
+   },
+   {
+    "keyword": "Life Regeneration",
+    "why": "Recovery on a lone boss that needs no kills.",
+    "nodes": []
+   },
+   {
+    "keyword": "increased Armour / Physical Damage Reduction",
+    "why": "The layer the engine never spends.",
+    "nodes": []
+   },
+   {
+    "keyword": "Runic Ward / Ward regeneration",
+    "why": "The Explosive Transmutation budget, now 103 Ward at 5% a second.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "WHAT KILLS YOU, 1: your own amulet. Fireflower deals 100 Fire per Ignite. At 75% Fire Resistance that is 25 per Ignite; at 78% it is 22. On a boss, about 5 Ignites a second cost ~125 Life a second. In a 10-monster pack inside the storm it can reach ~1,000 a second. Answers: Concentrated Area keeps fewer enemies inside the storm; push maximum Fire Resistance to 78% (+1% Fireflower corruption, +2% tree); Life Regeneration; Blooms refill the Life Flask.",
+   "WHAT KILLS YOU, 2: a 10,000 Physical pinnacle slam. Chayula's Gift turns 20% (2,000) into Chaos, which takes 480 at 76% Chaos Resistance. The 8,000 Physical meets ~7,000 Armour (Empire's Grasp, body, tree): 7,000/(7,000 + 80,000) ≈ 8%, plus 15% additional reduction from The Hollow Mask, so about 23% off, leaving 6,160. Total taken ≈ 6,640 from 10,000. A 4,500 Life pool survives one slam with margin and not two: dodge roll the second.",
+   "Pool: ~4,500 Life (assumed; Hollow Mask +70, rings, body, tree).",
+   "Layer the engine never spends: Armour ~7,000 plus 15% additional Physical Damage Reduction from The Hollow Mask (lesson 5).",
+   "Second layer: Chaos Resistance 76% (38% from gear doubled) on 20% of Physical damage, plus 75% elemental resistances, Fire at 78%.",
+   "Runic Ward ~103 (54 mask + 49 gloves) plus the staff roll. It absorbs the damage that would kill you, but Explosive Transmutation spends it, so it is NOT counted as a layer. Treat it as a buffer only when it is full.",
+   "Stun and ailments: Stone Runes, +140 Stun and Ailment Threshold each, in body armour. Thawing Charm for Freeze.",
+   "Recovery on a lone boss: Life Regeneration (assume 2.5% of 4,500 = ~112/s) against Fireflower's ~125/s, roughly even. The Life Flask covers the gap and Blooms refill it at 0.72 Blooms a second with no kills. Net ≈ −13/s before flasks, so the flask is a scheduled press, not a panic button."
+  ],
+  "progression": {
+   "levelling": "Acts 1–3: hand-cast Living Bomb (level 6) with Concentrated Area, plus Flammability. Wear The Hollow Mask from level 5: Blooms refill your flasks from Act 1. Leave Explosive Transmutation out: with no Ward it has no source, so it counts as 0 (lesson 13). At level 41, socket Firestorm. GEM MOVE: Concentrated Area goes from Living Bomb to Firestorm, and Living Bomb takes Elemental Focus. Living Bomb is now the primer, and the Fire Infusion is on from the first Firestorm (lesson 6). First and second ascendancy: Waking Dream, then Chayula's Gift.",
+   "earlyMaps": "Level 44: Bijouborne. Move Living Bomb into Cast on Charm Use and add the Ruby Charm. Level 52: Fireflower and Empire's Grasp. The loop runs from here. Once Ward is on the staff and the runeforged mask, add Explosive Transmutation with Elemental Discharge. Third ascendancy: Choice of Power.",
+   "endgame": "Runeforge Empire's Grasp. Push maximum Fire Resistance to 78%, Armour to 7,000 and Chaos Resistance on gear to 38%. Fourth ascendancy: Unravelling (open question). Upgrades in order: Fire skill levels on the staff, a 4-level Fireflower, a Bijouborne with 50% reduced duration."
+  },
+  "playstyle": "WHAT YOU PRESS. Bosses: Flammability, then Living Bomb, then Firestorm, all on the boss, then stand and dodge. Recast Firestorm when the Fire Infusion buff icon appears or the storm runs out (6 s). Maps: Firestorm on each pack; Living Bomb is free from charm triggers. That is 3 buttons, plus Life and Mana flasks. ON SCREEN: Ward is the overlay on the Life globe (from memory, unseen in 1.0). The Ruby Charm shows its charges in the charm bar; under 20 means no trigger. The Fire Infusion appears as a buff icon (memory). FLASK RULE: on a boss, press Life when the globe is under 70% and the Ruby is not active. Blooms refill it, so never hoard. It feels slow, deliberate and grounded: you plant a storm and stand in your own smoke.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "DAY-ONE TEST 1 (the highest stakes): does automatic Infusion collection (line 895) count as 'picking up a Remnant' for Explosive Transmutation? If not, the boss-side Explosive Transmutation and Elemental Discharge are lost. That costs about 81 DPS in the floor, and the loop back to the boss becomes Firestorm infusion only.",
+   "DAY-ONE TEST 2: is Fireflower's 'Take 100 Fire Damage' a Hit for the Ruby Charm? If it is not, the Ruby never fires and Cast on Charm Use is dead. Fallback: hand-cast Living Bomb in maps too (one more button). The floor DPS is unchanged, because it already prices hand-cast seeds on bosses.",
+   "DAY-ONE TEST 3: how long does the seed take to pop on a pinnacle boss (200% of Ailment Threshold)? The floor assumes Infusion on 50% of storms. If the seed needs more than one storm, Firestorm falls toward its uninfused ~3.9k and the floor toward ~4.4k.",
+   "Spirit is unpriced for Cast on Charm Use and Into the Breach (lesson 15). Known: Explosive Transmutation 30; Wildwood's Gifts has 80–100% increased efficiency from the mask. Drop order: Into the Breach first (costs about one Remnant stream of Explosive Transmutation, clear only), then Explosive Transmutation. Spirit upgrades: a Hollow Mask Vaal corruption of +20–30 Spirit (cached page; it may conflict with runeforging), or a Spirit body armour.",
+   "The two runeforged Ward sources come from pre-1.0 poe2db data. Whether runeforging survives into 1.0 and keeps the unique text is speculative.",
+   "Boss Fire Resistance of 30% is from memory.",
+   "Fireflower damage in packs is the real killer. If Ignite events count every refresh, a 10-pack could drain 1,000 Life a second, and the fallback is to drop Ignite II for less self-damage, at a cost of ~85 Ignite DPS, about 1%."
+  ],
+  "evidence": [
+   {
+    "claim": "Firestorm 133–200 Fire at gem 20; Fire Infusion grants 100% MORE Damage",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 903",
+    "rank": "released"
+   },
+   {
+    "claim": "Living Bomb, Frost Bomb and Orb of Storms Infusions are collected automatically from any distance; the seed limit is 1 per enemy",
+    "source": "Version_1.0.0.txt lines 895, 908; cached Living Bomb page says it leaves 'a Fire Infusion Remnant'",
+    "rank": "released"
+   },
+   {
+    "claim": "Elemental Discharge now scales with the level of the gem it supports, not Intelligence; it consumes Ignite on hit; cooldown 1 s",
+    "source": "Version_1.0.0.txt line 1193; cached Elemental Discharge page",
+    "rank": "released"
+   },
+   {
+    "claim": "Ignite II: 40% more Flammability Magnitude, Ignites deal damage 25% faster",
+    "source": "Version_1.0.0.txt line 1230",
+    "rank": "released"
+   },
+   {
+    "claim": "Chayula's Gift adds 20% of Physical Damage taken as Chaos; Unravelling requires Waking Dream and has a 'Chaos contributes to Ignite' option",
+    "source": "Version_1.0.0.txt lines 760–763",
+    "rank": "released"
+   },
+   {
+    "claim": "Empire's Grasp loses Global Physical Damage and gains Sundered Armour on knockback; existing items unchanged",
+    "source": "Version_1.0.0.txt line 394; poe2db Empire's Grasp page",
+    "rank": "released"
+   },
+   {
+    "claim": "Explosive Transmutation costs 7–30 Ward with a 0.5 s × 5 cooldown; Runic Ward regenerates 5% per second; runeforged Hollow Mask +54 Ward and Empire's Grasp +49 Ward",
+    "source": "cached poe2db pages Explosive Transmutation, Runic Ward, The Hollow Mask, Empire's Grasp (pre-1.0 stats)",
+    "rank": "released"
+   },
+   {
+    "claim": "Cast on Charm Use gains 2 Energy per charge, 10 maximum per 0.1 s of base cast; Ruby Charm consumes 20 of 40; Living Bomb has a 0.6 s cast",
+    "source": "cached poe2db pages Cast on Charm Use, Ruby Charm, Living Bomb (pre-1.0 stats; no 1.0 changes found by search)",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L3: FLOOR DPS, defined once, ≈ 6.2k. Firestorm 166.5 average × 3.0 (assumed +200% increased) × 1.30 Controlled Destruction × 1.30 Concentrated Area × 0.93 (boss 30% Fire Resistance minus 23% Flammability) = 785 per hit. Uninfused: 5 hits a second (0.2 s cadence; every bolt lands in the 2.12 m storm) = 3,925 DPS. Infused: 10 bolts a second over a 3.18 m storm, ~48% land, 4.8 hits a second under the 6.67 cap, × 2 = 7,536 DPS. With Infusion on 50% of storms, Firestorm gives 5,730. Ignite: 85 (166.5 × 2.2, generic plus Fire only, no crit; 20% a second × 1.25 faster × 0.93; hit-only reading of the Infusion). Living Bomb: 601 × 3.0 × 1.25 × 0.93 = 2,096 per 6 s, so 350. Explosive Transmutation: 405 at 0.2 a second (Ward-limited) = 81. Elemental Discharge: 0. Total ≈ 6,246. Optimistic, with Infusion on every storm: ≈ 8.1k.",
+   "L13: Mana per 6 s cycle is Firestorm 176 (× 1.2 from Ignite II), Flammability 107 (Efficiency II) and Living Bomb 85, or 368 (61 a second). Income is ~1,500 Mana × 4% × 1.35 from Fireflower ≈ 81 a second, so the net is +20 a second. Ward: 103 × 5% = 5.15 a second against 25 per explosion (30 less 20% quality efficiency), so one Explosive Transmutation every ~4.9 s. Charm charges: 0.72 Blooms a second × 5 × 1.25 ≈ 4.5 a second, so one Ruby use per 4.4 s and one triggered Living Bomb per ~8.9 s. That counts no kills.",
+   "L16: 20 charges × 2 × ~1.3 = 52 Energy against Living Bomb's cap of 60, so only every second Ruby use triggers a bomb, and that is how it is priced.",
+   "L19: Empire's Grasp is called a stat stick (there is no knockback source). The Ruby's Fire Resistance is not counted at the cap. Blooms drop near you, so their Explosive Transmutation is clear only; only Infusion Remnants are treated as boss-side, and only if test 1 passes.",
+   "L17: the Ignite is built from the pre-resistance hit, with generic and Fire increases only and no Spell increases or 'more Hit Damage'. There is no crit. Resistance is applied once.",
+   "L18: the headline uses 50% Infusion uptime and leaves out Fireflower gem levels and Elemental Discharge. Test 1 is the one that settles the loop.",
+   "L9: every socketed support page was read (Controlled Destruction, Concentrated Area, Ignite II, Elemental Focus, Efficiency II, Elemental Discharge). Firestorm's fourth socket is left empty rather than filled unread.",
+   "L1: no support is socketed twice. Concentrated Area moves from Living Bomb to Firestorm at level 41.",
+   "L5: Armour plus 15% additional Physical Damage Reduction is the layer the engine never spends. Ward is excluded because Explosive Transmutation spends it. Boss recovery is regeneration plus a Bloom-fed flask.",
+   "L6: Living Bomb is the Infusion primer from level 6, and Firestorm never waits for a primer.",
+   "L8: on-screen tells and a flask rule are given; on-screen details are marked as memory.",
+   "L10: one ascendancy order matches the stages.",
+   "L15: Spirit unknowns are listed with a drop order and an upgrade.",
+   "L11: buttons come before maths, and every test could change the plan.",
+   "L2: every 1.0 claim is cited to its patch line."
+  ],
+  "inCharacter": "First question, as always: what kills you? Here it is your own amulet in a dense pack, and a second slam you did not dodge. Both are written down with their numbers. The storm does six thousand a second on the conservative sheet, and I would rather show you six I can prove than twelve I cannot. The rest is ledger work: Ward in, Ward out, charges in, charges out, and not one line that needs a kill to balance."
+ },
+ "run": {
+  "secs": 292,
+  "lookups": 12,
+  "cost": 1.2790484,
+  "agent": "claude"
+ }
+}

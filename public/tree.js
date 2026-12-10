@@ -1,12 +1,13 @@
 // The Passive Tree view: draws an imported tree on a canvas, with search,
 // click-to-allocate (shortest path) and per-tree allocations saved on the board.
-import { state, api, saveBoard, on, h, $, esc, clamp, toast } from './core.js';
+import { state, api, saveBoard, on, h, $, esc, clamp, toast, pinch } from './core.js';
 
 const cv = $('#tree-canvas'), ctx = cv.getContext('2d'), tip = $('#tree-tip');
 const sel = $('#tree-select'), selClass = $('#tree-class'), selAsc = $('#tree-asc'), search = $('#tree-search');
 const RADIUS = { small: 30, attribute: 26, notable: 50, keystone: 74, socket: 50, start: 90, ascStart: 60, mastery: 40 };
 const cache = new Map();
 const view = { x: 0, y: 0, k: 0.03 };
+let needFit = false; // a fit asked for while the view was hidden waits until it shows
 let tree = null, byId = new Map(), edges = [], alloc = new Set(), matches = null, hover = null, preview = [], raf = 0;
 
 const conf = () => {
@@ -25,6 +26,8 @@ function fit(nodes = tree?.nodes.filter(visible)) {
   const xs = nodes.map((n) => n.x), ys = nodes.map((n) => n.y);
   const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
   const w = cv.clientWidth, ht = cv.clientHeight, pad = 60;
+  if (!w || !ht) { needFit = true; return; }
+  needFit = false;
   view.k = clamp(Math.min((w - pad * 2) / Math.max(maxX - minX, 600), (ht - pad * 2) / Math.max(maxY - minY, 600)), 0.008, 0.6);
   view.x = w / 2 - ((minX + maxX) / 2) * view.k;
   view.y = ht / 2 - ((minY + maxY) / 2) * view.k;
@@ -145,7 +148,7 @@ function showTip(n, cx, cy) {
   tip.innerHTML = `<div class="tip-head"><div class="tip-name">${esc(n.name || kind)}</div><div class="tip-kind">${kind}${n.asc ? ` · ${esc(n.asc)}` : ''}</div></div>` +
     (n.stats.length ? `<div class="tip-sep"></div>${n.stats.map((s) => `<div class="tip-line">${esc(s)}</div>`).join('')}` : '') +
     (n.options?.length ? `<div class="tip-sep"></div>${n.options.map((o) => `<div class="tip-line dim">${esc(o.name)}: ${esc(o.stats.join(', '))}</div>`).join('')}` : '') +
-    (n.flavour ? `<div class="tip-sep"></div><div class="tip-flavour">${esc(n.flavour)}</div>` : '') + cost;
+    (n.flavour ? `<div class="tip-sep"></div><div class="tip-flavour">${esc(String(n.flavour).replace(/\\n/g, '\n'))}</div>` : '') + cost;
   tip.hidden = false;
   const wrap = cv.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
   tip.style.left = `${clamp(cx + 18, 8, wrap.width - tw - 8)}px`;
@@ -226,7 +229,8 @@ function initImport() {
 }
 
 export function initTree() {
-  let drag = null;
+  let drag = null, armed = null;
+  pinch(cv, { get: () => ({ ...view }), set: (v) => { drag = null; Object.assign(view, v); tip.hidden = true; schedule(); }, min: 0.006, max: 1.2 });
   cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX - view.x, y: e.clientY - view.y, sx: e.clientX, sy: e.clientY, moved: false }; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', (e) => {
     const r = cv.getBoundingClientRect(), cx = e.clientX - r.left, cy = e.clientY - r.top;
@@ -244,8 +248,18 @@ export function initTree() {
     }
     showTip(n, cx, cy);
   });
-  cv.addEventListener('pointerup', () => {
+  cv.addEventListener('pointerup', (e) => {
     const wasClick = drag && !drag.moved; drag = null;
+    const touch = e.pointerType !== 'mouse';
+    if (wasClick && tree && touch) {
+      const r = cv.getBoundingClientRect(); hover = nodeAt(e.clientX - r.left, e.clientY - r.top);
+      if (hover) showTip(hover, e.clientX - r.left, e.clientY - r.top);
+      preview = hover && !alloc.has(hover.id) && conf().cls ? pathTo(hover) || [] : [];
+      schedule();
+      // a first tap on a node that costs more than one point only shows the path
+      if (hover && preview.length > 2 && armed !== hover.id) { armed = hover.id; toast(`Tap again to take this path (${preview.filter((p) => p.kind !== 'start' && p.kind !== 'ascStart').length} points).`); return; }
+    }
+    armed = null;
     if (!wasClick || !tree || !hover) return;
     const n = hover;
     if (n.kind === 'start' || n.kind === 'ascStart') return;
@@ -259,9 +273,17 @@ export function initTree() {
     }
     preview = []; hover = null; tip.hidden = true; commit();
   });
-  cv.addEventListener('pointerleave', () => { hover = null; preview = []; tip.hidden = true; schedule(); });
+  cv.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse') return; hover = null; preview = []; tip.hidden = true; schedule(); });
   cv.addEventListener('wheel', (e) => {
     e.preventDefault();
+    // a trackpad's scroll (or shift+wheel) pans; a pinch or a mouse wheel's notches zoom
+    {
+      const line = e.deltaMode === 1, notch = line || (Math.abs(e.deltaY) >= 50 && Number.isInteger(e.deltaY) && !e.deltaX);
+      if (!e.ctrlKey && (e.shiftKey || e.deltaX || !notch)) {
+        const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX, dy = e.shiftKey && !e.deltaX ? 0 : e.deltaY;
+        view.x -= dx * (line ? 16 : 1); view.y -= dy * (line ? 16 : 1); schedule(); return;
+      }
+    }
     const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
     const k = clamp(view.k * Math.exp(-e.deltaY * 0.0016), 0.006, 1.2);
     view.x = px - ((px - view.x) / view.k) * k; view.y = py - ((py - view.y) / view.k) * k; view.k = k;
@@ -283,7 +305,7 @@ export function initTree() {
   };
   initImport();
 
-  on('view', (v) => { if (v === 'tree') { requestAnimationFrame(() => { if (tree && view.k === 0.03) fit(); else schedule(); }); } });
+  on('view', (v) => { if (v === 'tree') { requestAnimationFrame(() => { if (tree && (needFit || view.k === 0.03)) fit(); else schedule(); }); } });
   on('tree-search', (q) => { search.value = q; if (!tree) return; runSearch(); requestAnimationFrame(() => { if (matches?.size) fit([...matches].map((id) => byId.get(id))); }); });
   on('trees-changed', () => refreshList().catch(() => {}));
   on('board', () => { if (tree) { alloc = new Set((conf().allocated || []).map(String).filter((x) => byId.has(x))); fillSelectors(); info(); schedule(); } });

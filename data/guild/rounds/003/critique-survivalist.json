@@ -1,0 +1,335 @@
+{
+ "round": 3,
+ "persona": "survivalist",
+ "personaName": "The Hardcore Survivalist",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "003-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "It reads the patch line properly. The note at line 769 stops you gaining charges during the channel, so the build banks first and spends later. That is the only honest way to play it, and the build is designed around it.",
+    "Powertread is correctly checked against lines 291–295 and marked as an upgrade, because existing copies are unchanged. The leyline is a real way to refill charges on bosses that have no adds.",
+    "The physical defence protects your own character without charges, and the Mana source does not draw on anything the engine needs.",
+    "Rejecting Redflare Conduit for its 'lose all charges at maximum' mod shows good judgement."
+   ],
+   "criticisms": [
+    "I count the layers and get two and a half. There are 4.5k Energy Shield and 1.5k Life. Evasion comes with no evasion chance worked out. 'Deflection from the tree' has no number and no node. Runic Ward is admitted to be a cushion. One unlucky slam through a 6k pool and you are back in town.",
+    "There is no answer to Stun while you stand still channelling Hollow Form. In hardcore, a channel that gets interrupted is a dead monk. A Stone Charm, Stun Threshold or Stone Runes do not appear anywhere.",
+    "A chaos resistance target of 75% from rings, belt and boots is not reachable in SSF. Give a target someone could actually hit, such as +30% then +50%.",
+    "Ghost Dance is from memory and has no 1.0 check. It is the only 'buff' layer.",
+    "The DPS line assumes 2 copies a second and 4 strikes per copy, even though 1.5 s of the attack time cannot be shortened. Nothing has been measured. The dummy tests are fine, but 18k is a hope, not a figure."
+   ],
+   "suggestions": [
+    "Add Stun Threshold as a tree keyword, put Stone Runes in the armour (1.0 gives +140 Stun and Ailment Threshold each), and carry a Stone Charm. Then a slam cannot break the channel.",
+    "Name an actual Deflection source and give it a number, or take it off the defence list.",
+    "Set the chaos resistance target at +30% for early maps and +50% for pinnacle bosses."
+   ],
+   "factcheck": [
+    {
+     "claim": "Powertread grants Power Leylines that give Power Charges, and existing items are not affected",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt lines 291–295 say this, and add that it no longer gives 12% Critical Damage Bonus per Power Charge."
+    },
+    {
+     "claim": "Supports still apply to skills socketed into Hollow Form",
+     "verdict": "ok",
+     "note": "Line 1118 says 'will still support skills socketed into Hollow Form ... if possible'. The words 'if possible' mean it is still worth testing."
+    },
+    {
+     "claim": "Brutality I: Gain 25% as Extra Physical, 50% less Elemental",
+     "verdict": "ok",
+     "note": "Line 1157 matches."
+    }
+   ],
+   "comment": "Banking the charges is clever, and I respect a build that reads its own nerf. I count two layers and a cushion, though, and nothing to stop a slam breaking the channel. Add stun protection before you take this into hardcore."
+  },
+  {
+   "build": "003-bosser",
+   "scores": {
+    "fun": 3,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "The DPS maths is the most complete in the round: average hit, images per cycle and seconds per cycle, with the Killing Palm phase counted. It gives 24k at mid gear and states the method.",
+    "The four day-one tests are in the right order. Test 2, whether the gloves' charge reaches you, is exactly the question the build depends on.",
+    "The fallback has a stated loss of about 40%, down to roughly 14k, and the fallback build is actually playable.",
+    "It notes that the images are offence only, and that every defence sits on the character."
+   ],
+   "criticisms": [
+    "It calls Brutality I's 1.0 wording unverified and makes it day-one test 3, but the wording is at line 1157 of the cached notes. That was an easy check, and it was missed.",
+    "Way of the Mountain and Martial Master go in the ascendancy order with nothing to back them except a wiki search. The Immobilise ailment answer that rests on Way of the Mountain is marked speculative.",
+    "There is no layer against Stun for a channelling character, only a Stone Charm 'per boss', which means swapping charms. Stun Threshold should be permanent.",
+    "On bosses with no adds, Killing Palm cannot cull, so the bank depends on the glove roll, and the build itself says that roll is unverified. The 3–4 charge assumption in the cycle may not hold on pinnacle bosses.",
+    "Ghost Dance and Wind Dancer both come from memory, and Ghost Dance's recovery is counted as a layer."
+   ],
+   "suggestions": [
+    "Read line 1157 and drop test 3.",
+    "Add Stun Threshold as a tree keyword and on the belt, and put Stone Runes in the armour so the channel holds without a charm swap.",
+    "Model a version of the boss cycle with zero adds and 0–1 charges, so the floor number is honest."
+   ],
+   "factcheck": [
+    {
+     "claim": "Brutality I's 1.0 wording is unverified",
+     "verdict": "wrong",
+     "note": "Line 1157 gives it: 25% of Damage as Extra Physical, 50% less Elemental."
+    },
+    {
+     "claim": "Heightened Charges gives a 25% chance to double",
+     "verdict": "ok",
+     "note": "Line 1223, up from 20%."
+    },
+    {
+     "claim": "Hit-based supports no longer support Hollow Form itself, but still support the socketed skill",
+     "verdict": "ok",
+     "note": "Line 1118 matches."
+    }
+   ],
+   "comment": "Proper numbers and proper tests, which I like. The defence is still a 6k pool and a hope that you evade, and I would like Stun Threshold on the character before I stand still in front of a pinnacle boss."
+  },
+  {
+   "build": "003-diablo",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "Body Rune leech is a real recovery source on the character, checked at line 1371 (5–8%). It is the only build here that gives recovery while you hit, beyond recharge.",
+    "The button plan is clear, and the on-screen cues (purple orbs, a shatter on cull) help newcomers.",
+    "The quarterstaff base data is quoted from the 1.0 notes rather than from memory."
+   ],
+   "criticisms": [
+    "The leech depends on the illusions' hits counting as yours. No test covers that, and another build cites a report that the images do not leech. If they don't, recovery on bosses is Killing Palm hits only, and you are not pressing Palm while you hold Hollow Form.",
+    "Supercritical is quoted with only its 75% Critical Damage Bonus. It has a reduced-crit-chance downside that the build never weighs, and its 'Supports' line was never read.",
+    "The endgame maths fixes the count at 3 illusions, then adds 1.3x for charges. Three is from memory, and the cycle leaves out the refill time with Palm, so 40k is too high.",
+    "Martial Master and Way of the Mountain are unverified and fill ascendancy points.",
+    "There is no stun layer for the channel. Chaos resistance of 'at least +30%' is fine."
+   ],
+   "suggestions": [
+    "Add day-one test 3: hold Hollow Form on a dummy while below full Life and watch whether the Body Rune leech fills your Life. If it doesn't, plan for a Life Flask as the boss recovery.",
+    "Count the Palm refill seconds in the boss cycle.",
+    "Use Brutality I instead of Supercritical unless crit is built on purpose. It has a verified wording, and its downside does not touch a physical build."
+   ],
+   "factcheck": [
+    {
+     "claim": "Body Runes leech 5–8% of Physical Damage as Life in martial weapons",
+     "verdict": "ok",
+     "note": "Line 1371, up from 3–6%."
+    },
+    {
+     "claim": "Supercritical gives 75% increased Critical Damage Bonus",
+     "verdict": "ok",
+     "note": "Line 1313, down from 100%. The downside is not on that line and the build doesn't weigh it."
+    },
+    {
+     "claim": "The illusions' hits leech Life to you",
+     "verdict": "unverified",
+     "note": "Nothing in the notes. It needs a dummy test."
+    }
+   ],
+   "comment": "A Diablo army of yourself is fine, but the leech that keeps you alive might belong to the ghosts, not to you. Test it before you trust it, and in hardcore you test it before you take it into a map."
+  },
+  {
+   "build": "003-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 4,
+    "clarity": 3,
+    "originality": 2,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "Stun Threshold at 3k+ from the belt and tree, with a Stone Charm as backup, is the only build here that plans to stop a slam breaking the channel. That is a real fourth layer.",
+    "It is honest that the endless loop is gone, and the 9k boss figure is low but candid.",
+    "Wind Dancer is framed as a layer that needs no charges."
+   ],
+   "criticisms": [
+    "Herald of Ice next to Brutality I's 50% less Elemental breaks L4, and the build says itself that it is a weak fit. Do not list it.",
+    "Lochtonial Caress is marked required: true, but the early-maps stage says the build works without it. That is a contradiction (L10).",
+    "The boss DPS line is hidden in lessonsApplied instead of the progression section, and it uses '750 base' with no source.",
+    "Blink and Second Wind I on Wind Dancer have no 1.0 check and no 'Supports' check (L9).",
+    "The 'base' value of Whirling Assault comes out of nowhere. The 4 illusions per channel contradicts other builds' images-per-second model."
+   ],
+   "suggestions": [
+    "Drop Herald of Ice and spend the Spirit on a defensive buff, or leave it unspent.",
+    "Set Lochtonial Caress to required: false.",
+    "Move the DPS maths into earlyMaps and endgame, with a figure for each stage."
+   ],
+   "factcheck": [
+    {
+     "claim": "Brutality I halves elemental damage, so Herald of Ice is a weak fit",
+     "verdict": "ok",
+     "note": "Line 1157: 50% less Elemental Damage."
+    },
+    {
+     "claim": "Fist of Stone mods lowered (crit +2%, Area 22%, ES recharge start 33%)",
+     "verdict": "ok",
+     "note": "Lines 770–774."
+    }
+   ],
+   "comment": "Stun Threshold on a channeller: finally someone thought of it. The rest is a herald fighting its own support and 9k DPS, which is safe and slow. I'd accept the slow."
+  },
+  {
+   "build": "003-fresh",
+   "scores": {
+    "fun": 5,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 2,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "Enthusiasm and plain words: it explains what Power Charges look like and what 'channel' means.",
+    "Lochtonial Caress is correctly marked as an upgrade, and the build says it works on Palm alone.",
+    "It flags a real risk: if Stonefist converts to fire, Brutality I's downside would hurt."
+   ],
+   "criticisms": [
+    "A chaos resistance of 0% in early maps is not a target. It is a death notice in hardcore.",
+    "The 60–70% evade chance from 15k Evasion is a guess, and Evasion plus Energy Shield with no Stun answer is two layers for a character who stands still.",
+    "Hollow Form is listed with no supports, and Whirling Assault is listed separately with the supports. Players will socket them wrongly. Show them as one socket group, as the screenshot does.",
+    "The maths uses 2 ghosts and 6 hits per use from nowhere, and the build admits there is no baseline."
+   ],
+   "suggestions": [
+    "Raise chaos resistance to +30% for early maps.",
+    "Add a Stone Charm and Stun Threshold as a third layer.",
+    "Put the supports under Hollow Form with Whirling Assault as its socketed skill, so the build matches line 1118."
+   ],
+   "factcheck": [
+    {
+     "claim": "Lochtonial Caress Stone-Fist has a 5–10% chance to grant charges to Allies in your Presence on Hit",
+     "verdict": "ok",
+     "note": "The cached Presence page lists Endurance and Frenzy versions alongside it at 5–10%, a pre-1.0 page. Whether 'allies' includes you is still untested."
+    },
+    {
+     "claim": "Runic Meridians: Legacy Runes can't be tattooed in 1.0",
+     "verdict": "unverified",
+     "note": "I didn't open line 1356. Several builds quote it."
+    }
+   ],
+   "comment": "Lovely energy, and the ghosts will be fun right up to the first chaos-damage boss with 0% resistance. Get to 30% chaos resistance and a stun answer, and then we can talk."
+  },
+  {
+   "build": "003-guide-writer",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 4,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "This is the best defence write-up in the round. Four numbered layers, three of them on the character, and Stone Runes for Stun and Ailment Threshold (1.0 values) so the channel holds. It says plainly which layers survive with no images or charges.",
+    "It gives an early-maps and an endgame target for Energy Shield and Evasion, which is the kind of plan an SSF player can follow.",
+    "There is a DPS figure for each stage with channel and fill time, and it notes that attack speed cannot shorten the 1.5 s added time.",
+    "It raises the doubt over Heightened Charges with a test, rather than claiming it."
+   ],
+   "criticisms": [
+    "A Mind Rune for mana leech, with Lochtonial Caress on your hands, does nothing: the cached Fists of Stone item reads 'Cannot Leech Mana'. Your mana plan falls back to Well of Power and a flask.",
+    "Lochtonial Caress is marked required: true, but the levelling and earlyMaps text say Hollow Form works without it. That breaks L10.",
+    "Wind Dancer and Ghost Dance are counted as 'about 15–25% more effective evasion' from memory. Fine as a fourth layer, but don't put a number on it.",
+    "The third and fourth ascendancy picks are open, so the defences rest on gear alone. That is acceptable, and the build says so."
+   ],
+   "suggestions": [
+    "Swap the Mind Rune for a Body Rune or any damage rune, and rest mana on Well of Power plus the Mana Flask.",
+    "Set Lochtonial Caress to required: false, to match the text.",
+    "Keep the Stone Rune plan. It is the right answer for a channeller."
+   ],
+   "factcheck": [
+    {
+     "claim": "A Mind Rune leeches mana for this character",
+     "verdict": "wrong",
+     "note": "The cached Presence.txt Lochtonial Caress Fists of Stone lists 'Cannot Leech Mana'. That is the pre-1.0 page, but the 1.0 notes have no line changing it."
+    },
+    {
+     "claim": "Powertread rework applies only to new copies",
+     "verdict": "ok",
+     "note": "Line 295: 'Existing items will not be affected by these changes.'"
+    },
+    {
+     "claim": "Supports apply to the socketed skill, not to Hollow Form itself, where they need a hit",
+     "verdict": "ok",
+     "note": "Line 1118."
+    }
+   ],
+   "comment": "Three layers on the character, stun-proof runes and a staged plan: this is the one I'd take into hardcore. Your Mind Rune is leeching into gloves that refuse mana, so take it out."
+  },
+  {
+   "build": "003-returner",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "It names real tree nodes from the imported 0.5 tree and accounts for all 8 ascendancy points. That is more grounded than everyone else's blank keyword lists.",
+    "It reads the Lochtonial Caress Stone-Fist mods properly, including Frenzy and Endurance as well as Power, with a test for whether you count as an ally.",
+    "The boss DPS figure is honest at 12–14k with re-bank time, and it states plainly how sensitive the number is to the copy rate.",
+    "The controller-friendly button plan and the Heavy Stun cue on the boss bar are helpful."
+   ],
+   "criticisms": [
+    "Chaos resistance of 0% early and 20% at endgame is too low for a build whose main pool is Energy Shield.",
+    "Life of 1,800 under 2.5–3k Energy Shield is a 5k total pool. With evasion 'very rough, maybe around half', that is one and a half layers in practice. Ward with 23 base is a rounding error.",
+    "Supercritical's '20% less crit chance' is not on the 1.0 line (1313), which only gives the 75% bonus. Cite the cached page for the downside separately.",
+    "Tree nodes come from the 0.5 tree, and line 806 removed loose max-charge sources, so 'about 5–6 charges' may not exist in 1.0.",
+    "There is no stun protection during the channel beyond 'Stun Threshold from the tree' with no number."
+   ],
+   "suggestions": [
+    "Raise chaos resistance to +30% then +50%, using tattooed runes and rings.",
+    "Push Life to 2,500+ or Energy Shield to 4k+ before red maps.",
+    "Recheck the max-charge notables against line 806 once a 1.0 tree is imported, and plan on 4 charges until then."
+   ],
+   "factcheck": [
+    {
+     "claim": "Supercritical: 75% increased Critical Damage Bonus, 20% less Critical Hit chance (line 1313)",
+     "verdict": "unverified",
+     "note": "Line 1313 gives only the 75% figure (was 100%). The less-crit-chance part is not on that line."
+    },
+    {
+     "claim": "Tree max-charge notables become +1 and other sources are removed",
+     "verdict": "ok",
+     "note": "Line 806 matches, which also undercuts the 5–6 charge target."
+    },
+    {
+     "claim": "Lochtonial Fists of Stone grants Power, Frenzy and Endurance charges to Allies in your Presence",
+     "verdict": "ok",
+     "note": "The cached Presence.txt lists the Endurance and Frenzy lines at 5–10%. The Power line is in the same block (pre-1.0)."
+    }
+   ],
+   "comment": "Cosy and well sourced, but 0% chaos resistance and a 5k pool is how sofa monks end up as ghosts themselves. Raise the floor first, and the cuppa can wait."
+  }
+ ],
+ "run": {
+  "secs": 95,
+  "lookups": 5,
+  "cost": 0.9118338999999999,
+  "agent": "claude"
+ }
+}

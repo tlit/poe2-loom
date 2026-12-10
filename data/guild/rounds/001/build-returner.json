@@ -1,0 +1,224 @@
+{
+ "id": "001-returner",
+ "round": 1,
+ "persona": "returner",
+ "personaName": "The Returning Casual",
+ "kind": "noob",
+ "revisedFrom": null,
+ "build": {
+  "title": "Hellhound Kennel: the Lazy Necro Comeback",
+  "pitch": "An Infernalist Witch who keeps a standing army of Skeletal Warriors, Skeletal Brutes and a pack of three Infernal Hounds, and does little herself apart from planting a bone spike and standing in a Covenant of K'Tash. This is the PoE1 'summoner, sit back and watch' fantasy rebuilt for 1.0: the minions revive themselves, so it plays fine on a controller with one thumb and a cup of tea.",
+  "class": "Witch",
+  "ascendancy": "Infernalist: Loyal Hellhound, then Loyal Pack, then Infernal Covenant (choose Covenant of K'Tash), then Vassal of K'Tash. I will skip Pyromantic Pact because I am not a caster",
+  "engine": "The Skeletal Brutes do the real hitting. They are heavy Physical melee that can Stun Primed enemies, and their Command Warcry (Shattering Roar) Consumes Freeze on enemies and on allies to deal Cold damage in an area. The 1.0 notes give Brutes 20% more damage, Roar about 326–489 Cold at gem level 20, and a 3 s cooldown (previously 8 s). Skeletal Frost Mages feed the Roar: their Ice Armour Command now has a 6 s cooldown, and the 1.0 bug fix means allies with Ice Armour count as Frozen. So, as far as I can tell, the Brute's Roar can 'consume' my own armoured skeletons to set off cold blasts with no enemy freeze needed (speculative, I could not test it pre-launch). Skeletal Warriors stand in front as a meat wall. The three Infernal Hounds from Loyal Hellhound and Loyal Pack are no longer Companions in 1.0. They get a Command to charge in and explode for Fire, and that is my 'nuke the rare' button. Covenant of K'Tash is a buff area that gives more Minion Damage, and every Allied Minion inside gains a Soul when any ally there kills, so the army snowballs on packs. Bone Offering shields the whole army; in 1.0 the shield pops on any Hit over 5% of a minion's life (previously 25%) and then they take 30% less damage for 1 s.",
+  "skills": [
+   {
+    "name": "Skeletal Brute",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Brutality II",
+     "Feeding Frenzy II",
+     "Minion Mastery"
+    ],
+    "why": "The damage. In 1.0 Brutality II is 'Gain 25–30% of Damage as Extra Physical, 50% less Elemental', and that would cost the Roar's Cold damage, so I may be shooting myself in the foot here. Feeding Frenzy II is 35% more minion damage but they take 30% more damage."
+   },
+   {
+    "name": "Skeletal Warrior",
+    "role": "minion",
+    "set": 1,
+    "supports": [
+     "Minion Mastery"
+    ],
+    "why": "The front line, PoE1 zombie-wall style. The first 2 cost no base Spirit."
+   },
+   {
+    "name": "Skeletal Frost Mage",
+    "role": "minion",
+    "set": 1,
+    "supports": [
+     "Minion Mastery"
+    ],
+    "why": "Ice Armour on Command (6 s cooldown in 1.0) makes allies count as Frozen, and that feeds the Brute's Shattering Roar."
+   },
+   {
+    "name": "Bone Offering",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Army-wide shield. It is much easier to trigger in 1.0. It is the only thing I recast, roughly every spike's lifetime."
+   },
+   {
+    "name": "Covenant of K'Tash",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "From Infernal Covenant: more Minion Damage and Souls on kill inside the area. I drop it on a big pack or a boss."
+   },
+   {
+    "name": "Raise Zombie",
+    "role": "utility",
+    "set": 1,
+    "supports": [],
+    "why": "Nostalgia slot. In 1.0 zombies are 20 s temporary minions from corpses or Power Charges, not the permanent PoE1 horde. I use it for extra bodies on bosses."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Wand or Sceptre: +# to Level of all Minion Skills, increased Minion Damage, + Spirit if a sceptre",
+    "why": "Minion levels are the PoE1 '+2 helm' equivalent. Spirit pays for Brutes and Frost Mages.",
+    "required": true
+   },
+   {
+    "slot": "offhand",
+    "name": "Rare Focus: +# to Level of all Minion Skills, Energy Shield",
+    "why": "More minion levels.",
+    "required": false
+   },
+   {
+    "slot": "helmet",
+    "name": "Rare helmet: Life, resistances, Minion Life if it rolls",
+    "why": "Keep me alive while the army works.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare body armour: + Spirit, Life, resistances",
+    "why": "Spirit is the real limit on army size.",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: + Spirit, + Level of Minion Skills if available, resistances",
+    "why": "More Spirit or more levels.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: Life, resistances",
+    "why": "Resistance cap. Nothing fancy, so I can self-find it.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: Life, resistances",
+    "why": "As above.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare boots: Movement Speed, Life, resistances",
+    "why": "Running is half the game on controller.",
+    "required": true
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Panic button.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Minion Damage",
+    "why": "Main scaling for Brutes and Hounds.",
+    "nodes": []
+   },
+   {
+    "keyword": "Minion Life",
+    "why": "Feeding Frenzy II makes them squishier. Revives are free, but dead Brutes deal no damage.",
+    "nodes": []
+   },
+   {
+    "keyword": "Spirit",
+    "why": "Every point is another skeleton.",
+    "nodes": []
+   },
+   {
+    "keyword": "Command",
+    "why": "Shorter cooldowns on Roar, Ice Armour and the Hound charge if the tree has them (speculative).",
+    "nodes": []
+   },
+   {
+    "keyword": "maximum Life",
+    "why": "I am not running ES on purpose, because K'Tash drains ES (see risks).",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "The minion wall (Skeletal Warriors plus Bone Offering shields) keeps things off me. That is the main layer, PoE1 style",
+   "Life around 4,000–5,000 by endgame from rares and the tree (my guess, not calculated)",
+   "Resistances capped at 75% from rares",
+   "Distance: I stand behind the pack and let the Hounds charge"
+  ],
+  "progression": {
+   "levelling": "Skeletal Warrior from the start, Raise Zombie from level 14, Bone Offering at 41, Skeletal Brute at 52. I take Loyal Hellhound in the first Labyrinth equivalent, so the Hound tanks the acts.",
+   "earlyMaps": "Loyal Pack for three Hounds, then Covenant of K'Tash. I chase +Minion Levels on the weapon and Spirit on the body.",
+   "endgame": "Vassal of K'Tash for the Demon Magus, which needs a spell to socket (I have not worked out which yet). Push minion gem levels with Minion Mastery, and test whether Brutality II is worth its loss of Elemental damage to the Roar."
+  },
+  "playstyle": "Walk forward. Tap Bone Offering when the army shimmer fades. Tap the Covenant on big packs and bosses. Press the Brute and Frost Mage Commands (or the Hound charge) on rares. Everything else revives on its own. That is four buttons on a controller, no flasks to babysit and no aiming.",
+  "budget": "low",
+  "difficulty": 2,
+  "risks": [
+   "Covenant of K'Tash drains Energy Shield and stops ES Recharge while active, so on a life build it may do nothing for me or may need some ES to run at all. Unclear (released notes, wording not tested)",
+   "Brutality II's '50% less Elemental Damage' would gut the Brute's Cold Shattering Roar. I may need to drop it for something else",
+   "The Ice Armour → 'treated as Frozen' → Shattering Roar consumes it chain is my reading of two separate notes. If Roar only consumes real Freeze, the Frost Mage is dead weight",
+   "Raise Zombie is temporary in PoE2, so it is not a PoE1 permanent horde. It stays in purely for nostalgia",
+   "Spirit budget: Brutes cost about 48 each and Frost Mages more on top, so I may only fit 1–2 Brutes without big Spirit rolls",
+   "I have not looked at any passive tree notable names; no 1.0 tree checked"
+  ],
+  "evidence": [
+   {
+    "claim": "Skeletal Brute deals 20% more damage; Shattering Roar 326–489 Cold at gem level 20; cooldown 3 s (previously 8 s)",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 950",
+    "rank": "released"
+   },
+   {
+    "claim": "Skeletal Frost Mage Ice Armour cooldown 6 s; Ice Armour now makes affected targets treated as Frozen (bug fix)",
+    "source": "Version_1.0.0.txt lines 951 and 1662",
+    "rank": "released"
+   },
+   {
+    "claim": "Brute's Warcry Consumes Freeze on enemies and allies",
+    "source": "node tools/poe2db.mjs page \"Skeletal Brute\" (pre-1.0 gem text)",
+    "rank": "released"
+   },
+   {
+    "claim": "Infernal Hound no longer a Companion, gets a charge-and-explode Command; Loyal Pack adds 2 more Hounds",
+    "source": "Version_1.0.0.txt lines 731–732",
+    "rank": "released"
+   },
+   {
+    "claim": "Covenant of K'Tash: more Minion Damage, minions gain Souls on ally kills, drains ES",
+    "source": "Version_1.0.0.txt line 737",
+    "rank": "released"
+   },
+   {
+    "claim": "Bone Offering shield triggers on hits over 5% of minion life; 30% less damage for 1 s after",
+    "source": "Version_1.0.0.txt line 940",
+    "rank": "released"
+   },
+   {
+    "claim": "Feeding Frenzy II: 35% more minion damage, minions take 30% more damage",
+    "source": "Version_1.0.0.txt line 1208",
+    "rank": "released"
+   },
+   {
+    "claim": "Raise Zombie is a 20 s temporary minion, limit 10",
+    "source": "node tools/poe2db.mjs page \"Raise Zombie\" (pre-1.0 numbers)",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "none yet: first round"
+  ],
+  "inCharacter": "Back in my day you raised twenty zombies, put on a +2 helm and went to make a sandwich. Now the zombies time out and everything has a 'Command' button, but fine: skeletons that get back up and three fire dogs I can throw at a boss is close enough. If it needs a spreadsheet to work out whether my own frozen skeletons count as Freeze, I'm going back to Kitava."
+ },
+ "run": {
+  "secs": 91,
+  "lookups": 10,
+  "cost": 0.4938132,
+  "agent": "claude"
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "summary": "Round 6 came together around the same toolkit: Acolyte of Chayula, Purple Flames feeding Unravelling, and Explosive Transmutation, Elemental Discharge and Empire's Grasp cut. Ideas now beat bookkeeping. The Ailment Scholar's Ignite-overwrite tempo rule and the Guide Writer's Flameblast-pops-seed-for-Firestorm loop scored highest. The Firestorm builds signed weak floors of 4.4k to 4.8k and spent sockets and gear on curse loops their own floors priced at zero. The fact-checks that were proved wrong were all about reading the source. The cached Ignite page builds Ignite from the final Hit. Fire Penetration no longer exists (line 1209). Controlled Destruction is 30% (line 1172). Into the Breach reserves Spirit.",
+ "lessons": [
+  {
+   "id": "L17",
+   "text": "Build every derived mechanic from its own cached page's formula: Ignite is 20% per second of the final Fire Hit (cached Ignite page), so every Hit modifier, including Spell increases and less-Hit multipliers such as Searing Flame II's ×0.8, flows into it and nothing is applied a second time. Mark gem figures above level 20 as extrapolated, not 'cached'.",
+   "why": "All four critics marked the Ailment Scholar's 'Fire and generic increases only' Ignite base wrong against the cached Ignite page. The Guide Writer was praised for reading it correctly. The Attack Savant noted that the gem 23 numbers were extrapolated beyond the cached table.",
+   "evidence": [
+    "006-ailment-scholar",
+    "006-guide-writer"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L2",
+   "text": "Before socketing any gem, search the cached 1.0 patch notes for its name to catch removals, conversions and changed values: Fire Penetration is gone and became Elemental Penetration (line 1209), and Controlled Destruction is 30% (line 1172). Price at the 1.0 value, never at the pre-1.0 page.",
+   "why": "Every critic fact-checked the Guide Writer's Fire Penetration on Living Bomb as wrong, and its Controlled Destruction at 25% as a citation slip on a searchable line.",
+   "evidence": [
+    "006-guide-writer"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L15",
+   "text": "Treat every Persistent skill as reserving Spirit unless its page says otherwise, and remember that socketed supports raise that cost. Give each one, granted Remnant skills included, a Spirit line with its supports and a drop order that sheds utility supports before the skill itself.",
+   "why": "Three critics proved 'Into the Breach has no Spirit reservation' wrong: the cached page carries the HasReservation tag and a fix note about supports changing its Spirit cost. The build also put three supports on it.",
+   "evidence": [
+    "006-resource-alchemist",
+    "006-ailment-scholar"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L16",
+   "text": "When charm charges limit a trigger, a second charm that fires on the same event adds overflow, not casts per minute. Only a charm on a different event adds rate. Price the event rate with Bloom charges split across every charm and at the pickup rate the character really achieves (about 60% while channelling at −70% speed), unless a page says otherwise.",
+   "why": "The Trigger Architect showed that two Rubies on one Fireflower hit spend 40 charges per curse either way. Critics found the Bloom split unread and assumed full collection by a rooted channeller, which cut curse uptime from 81% to about 40–55%.",
+   "evidence": [
+    "006-defence-auditor",
+    "006-resource-alchemist",
+    "006-ailment-scholar"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L9",
+   "text": "Every socket and required item must earn something the floor counts. Replace any support or gear chain that only feeds a loop the floor prices at zero (Ignite II driving an untested curse, Rapid Casting III saving 0.2 s per cycle) with a priced multiplier such as Uhtred's Rite on Bloom-fed flasks. Never buy two answers to one problem (Elemental Penetration plus a Fire Resistance curse) unless you show that they stack.",
+   "why": "All four critics told the Defence Auditor to swap Ignite II for a real ×1.2 and to choose between penetration and the curse. The Guide Writer's Rapid Casting III and the Alchemist's three range supports were called near-worthless sockets.",
+   "evidence": [
+    "006-defence-auditor",
+    "006-guide-writer",
+    "006-resource-alchemist"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L18",
+   "text": "Build the floor only from read data: leave pre-1.0 tree notables, charm triggers from memory, speculative additive stacking of Remnant effect, and the optimistic reading of an ambiguous line (×8.5 against ×7.75 stages) out of it. Put each one in a test-gated upside line with the floor shown without it.",
+   "why": "Critics flagged the Alchemist's Life ledger resting on Vigorous Remnants and Arcane Remnants from the 0.5 tree (−29/s without them). They also flagged the Scholar's Amethyst Charm trigger from memory carrying the 85–100% curse uptime, the ×8.5 stage reading going unchallenged, and the Auditor's 15.5% Purple stack (3.9k floor without it).",
+   "evidence": [
+    "006-resource-alchemist",
+    "006-ailment-scholar",
+    "006-defence-auditor"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L10",
+   "text": "Recheck the sheet's arithmetic before submitting: sum the cycle from its own parts, make every label match the multiplier beside it ('generic only' must not include Spell), and apply type-limited multipliers such as Elemental Focus only to the matching damage share.",
+   "why": "The Trigger Architect found the Guide Writer's cycle sums to 6.56 s, not 6.70 s, and that Elemental Focus was applied to Chaos. Two critics found the Alchemist's 'generic only ×2.1' included 90% Spell. The Crit Engineer found the Guide Writer's ×0.85 implied a boss resistance stated nowhere.",
+   "evidence": [
+    "006-guide-writer",
+    "006-resource-alchemist"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "L5",
+   "text": "Builds that channel or stand rooted must give the largest raw hit they survive (pool ÷ fraction taken). Stun and Ailment Threshold stop interruption, not damage. If the answer is to dodge-roll, price the stages or uptime each dodge costs.",
+   "why": "The Defence Auditor's 'largest survivable hit about 7,700' was praised as the clearest defence. Critics said Steadfast II and Stone Runes on the Scholar's build stop stuns, not a 10k slam, and that the Guide Writer's dodge-rolling cancels channels without that cost being priced.",
+   "evidence": [
+    "006-ailment-scholar",
+    "006-guide-writer",
+    "006-defence-auditor"
+   ],
+   "scope": "all"
+  }
+ ],
+ "retire": [],
+ "personaNotes": {
+  "ailment-scholar": "Keep the tempo rule: it was the round's best idea. Rebuild the Ignite as 0.2 × the final Hit, carry ×7.75 stages into the floor until tested, read or drop the guessed cost multipliers, and add a largest-survivable-hit figure for the rooted channel.",
+  "defence-auditor": "Your defence sheet is the model, but the engine is a quarter built. Pick penetration or the curse, turn Ignite II's socket into a priced multiplier, and drop gear the floor values at zero.",
+  "guide-writer": "Check every gem name against the 1.0 notes (Fire Penetration is gone) and use the 1.0 values. Then fix the cycle sum, keep Elemental Focus on the Fire share only, and price the dodge cost of the rooted channel.",
+  "resource-alchemist": "Keep the Uhtred's Rite conversion. Book Into the Breach's Spirit with its supports, make the Life ledger positive without pre-1.0 tree notables, and spend Remnant support sockets on damage or penetration instead of pickup range."
+ },
+ "newcomerConfusions": [
+  "No newcomers scored this round. Write-ups should still explain in plain words how Cast on Charm Use Energy builds and what happens to overflow above the cap.",
+  "Explain why a new Ignite overwrites the old one and what Ignite Speed changes, before giving the tempo maths.",
+  "Say what '75% more per stage' means at 10 stages, and that the reading is still to be tested."
+ ],
+ "playerTakeaways": [
+  "Uhtred's Rite on a skill whose Life Flask is refilled by Ancient Blooms is about 20% more damage at no cost (line 1323). Try it on Flame Breath in the main build or the repulsion-chayula-1-0 variant (from 006-resource-alchemist).",
+  "The repulsion-chayula-1-0 variant fires Ruby Charms from one Fireflower hit. If charm charges are the limit, a second Ruby on the same event adds no casts per minute. Consider one Ruby plus a charm on a different event (from 006-defence-auditor critiques).",
+  "The repulsion-chayula-1-0 variant keeps Explosive Transmutation. Check its Ward budget: about 2.7 Ward/s from a runeforged mask against about 39/s of demand meant it fired on about 7% of pickups (from 006-resource-alchemist).",
+  "Into the Breach reserves Spirit, and its supports raise the cost. Recheck the Spirit line in every Chayula build (fact-checks on 006-resource-alchemist).",
+  "Steadfast II gives 100% more Ailment Threshold and 50% more Stun Threshold while channelling (cached page), for a held Flame Breath. Pair it with Stone Runes (line 1377), and note that neither reduces slam damage (from 006-ailment-scholar).",
+  "If any Ignite in the player's builds is overwritten rather than stacked, Ignite Speed is pure DPS up to duration ÷ reapply interval, and Ignite duration is worthless. Check how Flame Breath's compounding Ignites behave in 1.0 (from 006-ailment-scholar)."
+ ],
+ "themeIdea": "Off Chayula: an attack or minion build on a different ascendancy, with Fireflower and Bijouborne banned. It must use one trigger or holder gem and one minion or Persistent buff. That tests Spirit lines (L15), supports on holder gems (L12), the ailment chance against a pinnacle (L20), converter sources (L19) and support downsides (L4) on new ground."
+}

@@ -1,0 +1,347 @@
+{
+ "round": 2,
+ "persona": "guide-writer",
+ "personaName": "The League-Start Guide Writer",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "002-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "This is the most honest costing in the round. The 7x figure is now a peak, and the averages are written out: about 1.2x on a pinnacle, 1.67x and about 4x on resistance-modded Rares. That is exactly the boring maths a guide has to print.",
+    "The three stages are clear. Stage 1 is a plain cold caster, Stage 2 adds Idle Hands, Stage 3 adds The Pandemonius, and Stage 2 is the stated permanent build if the amulet never drops.",
+    "The Stage 3 respec list (Glaciation, Deep Freeze, Brain Freeze, Heavy Frost, Elemental Penetration, Cold Exposure, any 'Penetrates' wand mod) is concrete and easy to follow.",
+    "Finding that The Pandemonius Blinds Chilled enemies, and pairing it with Heart of Ice, turns a damage gimmick into a defence."
+   ],
+   "criticisms": [
+    "Eye of Winter is a weak Puppet spell in 1.0. Line 901 cuts it to 22–32 Cold at gem 20 (from 40–59), 20 shards per second and 400% more on the first hit (from 900%). It belongs in the pool as a Skill Speed stack, not as a damage source, and the build should say so.",
+    "Defences rest on an estimated 4–5k Energy Shield. Force of Will fights Idle Hands: every hit you take knocks you off Full Mana and its 12% Skill Speed. That is the build's own engine draining its own layer.",
+    "Neither the inversion's order (does penetration apply before or after the flip?) nor whether Puppet hits count as your Hits is knowable before launch. Both decide whether Stage 3 is a gain at all, so it is a test plan, not a guide stage.",
+    "Gear says The Pandemonius is 'required: true', while the text calls Stage 2 a complete build. Pick one: under L7 it is an upgrade.",
+    "The boss rotation has no real primer number. Snap needs Freeze, but no pinnacle Freeze buildup figure is given, only an assumed 15% uptime."
+   ],
+   "suggestions": [
+    "Mark The Pandemonius 'required: false', and present Stage 2 as the guide with Stage 3 as a 'try it on a dummy' appendix.",
+    "Swap Eye of Winter for a stronger no-cooldown cold spell, or keep it but say it is there for the Skill Speed stack only.",
+    "Replace Force of Will in the ascendancy order with an Energy Shield or Freeze-buildup node at Stage 2, so taking hits does not switch off the gloves.",
+    "Give a day-one test: a resistance-modded Rare with and without the Elemental Penetration gem, timed. That one test settles the flip order."
+   ],
+   "factcheck": [
+    {
+     "claim": "The Pandemonius: Heart of Ice, inverted Monster Elemental Resistances against Frozen enemies, Blind Chilled enemies on Hit, 50–100% Cold Resistance",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt lines 288–289 say exactly this. The order in which penetration and inversion apply is not stated anywhere."
+    },
+    {
+     "claim": "Eye of Winter lost its cooldown and its first hit deals 400% more",
+     "verdict": "ok",
+     "note": "Lines 896 and 901 confirm it. The same line also cuts its damage roughly in half and its cast time is now 2 s, which the build does not carry over (L2)."
+    },
+    {
+     "claim": "Snap consumes Freeze multiple times on Rare and Unique enemies, has a 0.75 s cast and loses its 50% more against Uniques",
+     "verdict": "ok",
+     "note": "Line 910 confirms all three and also moves Snap to a Tier 3 gem. Line 673 confirms the 20% more Area."
+    }
+   ],
+   "comment": "I can follow every step of this now, and I thank you for the honest pinnacle number. But a guide should be built on Stage 2 and offer Stage 3 as a test, because I can't hand a reader an endgame that might do nothing on a pinnacle."
+  },
+  {
+   "build": "002-bosser",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 4,
+    "clarity": 3,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "The rare Two Hand Mace comes first. Hrimnor's Hymn and Titanrot are true upgrades, each with a stated gain (+1 hit per release, about +18% if the stage bonus carries).",
+    "The boss chain is finally written out: 2.6 from stages × 1.3 Brutality II × 1.1 averaged Crushing Impacts ≈ 3.7x gem base per hit. A first-hour dummy test is named for the open variable.",
+    "Steadfast II, Stone Runes and a Thawing Charm make a real answer to Freeze during the channel.",
+    "The levelling primer is named: Rolling Slam from level 1, with Boneshatter as the finisher, never a clearer."
+   ],
+   "criticisms": [
+    "The engine text has a draft fragment ('about 4.65 + 5×2.6 ... precisely:'). Readers stop at sentences like that. Clean it up.",
+    "Mana is the weak link. Supercharged Slam costs 25–53 Mana per second while channelling, and Mind Rune leech only lands on release. Two flasks cover it for now, but there is no tree keyword for Mana sustain.",
+    "Five buttons plus flasks is a fair count, but Infernal Cry 'once per boss phase' is one more thing to remember. Say what you lose if you skip it.",
+    "The Aftershock I / Aftershock II family clash is a real risk. The substitute is named (Concentrated Area), which is good, but it should be the default until the rule is confirmed."
+   ],
+   "suggestions": [
+    "Add 'Mana Regeneration' or 'Mana Leech' as a tree keyword, so the Mana Flask can leave once the build is settled.",
+    "Default Rolling Slam to Concentrated Area and promote Aftershock I to a launch-day check.",
+    "Rewrite the per-release damage sentence as two clean lines: if the extra Aftershocks carry the stage bonus, 14.7 / 17.3 units; if not, 13.65 / 14.65.",
+    "Add a levelling checkpoint between level 1 and 41 with a target number (for example, Primes act bosses in under 10 s)."
+   ],
+   "factcheck": [
+    {
+     "claim": "Hrimnor's Hymn's additional Aftershock now stacks with chance stats",
+     "verdict": "ok",
+     "note": "Line 1721 is a bug fix confirming it now stacks."
+    },
+    {
+     "claim": "Supercharged Slam quality stun buildup cut to 100% more, and it charges while moving",
+     "verdict": "ok",
+     "note": "Lines 679 and 931 confirm both."
+    },
+    {
+     "claim": "Brutality II: 30% of damage as extra Physical, 50% less Elemental",
+     "verdict": "ok",
+     "note": "Line 1158 confirms it. It is now 'gain as extra', not 'more', so ×1.3 on pure Physical holds."
+    }
+   ],
+   "comment": "This is nearly a publishable guide. Tidy the half-finished maths sentence, give the reader a Mana plan, and I'd put it on the front page."
+  },
+  {
+   "build": "002-diablo",
+   "scores": {
+    "fun": 5,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "It works from Act 1 with no channelling and no gap: Rolling Slam primes, and Boneshatter pops. That is the smoothest levelling in the round.",
+    "Four buttons with a generator / spender / ultimate / dash glossary is very newcomer-friendly.",
+    "It is cheap: a level-4 Hymn as an optional early weapon, then a rare mace, with no unique required.",
+    "Every support is on one skill, and dropping Supercharged Slam after its stun nerf shows the whole lines were read."
+   ],
+   "criticisms": [
+    "Brutality II is described as '30% more Physical with no Elemental'. In 1.0 it is 'Gain 30% of Damage as Extra Physical, 50% less Elemental' (line 1158). The conclusion is about the same, but the wording is wrong.",
+    "The boss damage figure (350–450% of weapon damage per second) assumes priming a pinnacle in 8 s and one Heavy Stun filling 20 Glory. Both are unverified, and the Hammer could easily be one per 20 s.",
+    "Defences are all 'speculative, not calculated'. 10k Armour and 4.5–5k Life are fine targets, but there is no Block or Evasion beside them.",
+    "The Hymn line lists it as 'required: false', but its 20–40% increased Stun Buildup quietly carries the Act-1 priming. Say what replaces it in the tree when you swap it out."
+   ],
+   "suggestions": [
+    "Correct the Brutality II wording, and keep it only if Hammer of the Gods is confirmed Physical.",
+    "Add a staged boss number: 'without Hammer' (Shockwave plus strike every 8–10 s) as the floor, and the Hammer as the bonus.",
+    "Name a Stun Buildup tree keyword target for the moment the Hymn leaves, for example 'replace the Hymn's 30% with at least 30% from the tree first'.",
+    "Consider a Plated or Crown Mace only if you add a warcry. Otherwise drop the mention to keep the guide tight."
+   ],
+   "factcheck": [
+    {
+     "claim": "Hammer of the Gods: 20% chance not to consume Glory, Hammerfall duration unscalable",
+     "verdict": "ok",
+     "note": "Lines 651 and 922 confirm both."
+    },
+    {
+     "claim": "Boneshatter grants 1/2/3 Endurance Charges on stun, 100% base attack speed plus 0.45 s added time",
+     "verdict": "ok",
+     "note": "Line 918 confirms it, including the loss of +0.2 m strike range."
+    },
+    {
+     "claim": "Brutality II is 30% more Physical with no Elemental",
+     "verdict": "wrong",
+     "note": "Line 1158: it is now 'Gain 30% of Damage as Extra Physical' and '50% less Elemental'."
+    }
+   ],
+   "comment": "This is the build I'd hand a friend on day one: a rare mace, two buttons in Act 1, and it never stalls. Fix the Brutality wording, and be honest that the pinnacle Hammer timing is a guess."
+  },
+  {
+   "build": "002-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "Moving the whole build to one physical bow is a smart fix: Lightning Arrow converts it, Spiral Volley keeps it, and Brutality I no longer fights the gear.",
+    "The Body Rune leech is a recovery that needs no corpses, with the line cited and its weakness while clearing with Lightning Arrow admitted.",
+    "Briskwrap is optional, and the cost of skipping it is given as a number (about 30% fewer spins, no Deflection).",
+    "The Sniper's Mark pop maths by crit chance is exactly the 'how reliable is this' detail a guide needs."
+   ],
+   "criticisms": [
+    "Lightning Penetration no longer exists in 1.0. Line 1240 ('Lighting Penetration: Can no longer be obtained') converts it to Elemental Penetration. Lightning Arrow's levelling support is wrong.",
+    "Lightning Arrow's third socket is left 'open'. A guide never leaves a socket blank: name it.",
+    "Combat Frenzy and Herald of Thunder are both pre-1.0 numbers, and charge income depends on them, so the spin frequency is speculative.",
+    "Evasion at 60–65% and Life at 5k are estimates, and without Briskwrap there is no second avoidance layer. That is thin for juiced breach."
+   ],
+   "suggestions": [
+    "Swap Lightning Penetration for Elemental Penetration on Lightning Arrow, and keep it off Spiral Volley.",
+    "Name the third Lightning Arrow socket, for example an area or attack-speed support you have checked.",
+    "Add a Wind Dancer-free evasion layer before Briskwrap: Evasion with Ghost Dance-type Energy Shield, or 'Deflection Rating' on the tree.",
+    "Give a spin-frequency figure without Combat Frenzy, so the floor is known if the skill changed."
+   ],
+   "factcheck": [
+    {
+     "claim": "Spiral Volley: 60% more damage and 2 chains per Frenzy Charge; +0.4 s is Added Attack Time",
+     "verdict": "ok",
+     "note": "Line 867 confirms it. Line 676 cuts the doubled-charge chance to 10%, and the build carries that over."
+    },
+    {
+     "claim": "Lightning Penetration support is used on Lightning Arrow",
+     "verdict": "wrong",
+     "note": "Line 1240: Lightning Penetration can no longer be obtained and has been converted into Elemental Penetration (line 1068)."
+    },
+    {
+     "claim": "Body Runes in martial weapons leech 5–8% of Physical as Life",
+     "verdict": "ok",
+     "note": "Line 1371 confirms 5/6/7/8%."
+    }
+   ],
+   "comment": "Lovely, tidy farming guide, and the one-damage-type fix is exactly right. Correct the dead Penetration gem, fill that empty socket, and it's ready to print."
+  },
+  {
+   "build": "002-fresh",
+   "scores": {
+    "fun": 5,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 5,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "No uniques from level 1 to endgame, with a clear order of gear priorities: resistances, Energy Shield, the charm, then cast speed.",
+    "Spotting that the Fire-Infused Comet deals Fire damage, and switching to Elemental Penetration, is a real learning moment that improves the boss combo.",
+    "It reads supports' downsides properly: no Supercritical, no Controlled Destruction, because crits feed Elemental Storm.",
+    "The cast-time maths is shown step by step, with Rapid Casting III treated as additive. That is the L3 standard."
+   ],
+   "criticisms": [
+    "Force of Will and Comet share one Mana pool. Spell Echo's 150% cost on a 173-Mana Comet is about 260 per cast, so the mitigation layer drains exactly when you fight bosses.",
+    "Energy Shield at 3,000 by early maps is a low guess, and Heavy Snows (slow) and Comet's Freeze are control, not layers. Honest layers are ES, resistances and Force of Will.",
+    "The Glaciation keyword only penetrates Cold, which misses the Fire-Infused boss Comet the build just learned about.",
+    "Levelling from Frost Bomb at level 1 to Frostbolt at 14 has no clear button in Act 1. Say what you press before Frostbolt."
+   ],
+   "suggestions": [
+    "Take Indomitable Will only after checking its downside. Otherwise get Stun Threshold from Energy Shield nodes.",
+    "Drop Glaciation and put 'Energy Shield Recharge' or 'Mana Regeneration' in its place, or a cast-speed node.",
+    "Name an Act-1 clear skill before Frostbolt, and a level when you switch.",
+    "Add a Mana cost line: Comet with Spell Echo costs about 260 Mana; Mana Flask recovery and Mana Regeneration must cover one combo per flask."
+   ],
+   "factcheck": [
+    {
+     "claim": "Comet has a 2.4 s base cast time and no longer has +1 s to Total Cast Time",
+     "verdict": "ok",
+     "note": "Line 899 confirms it, so cast speed now scales the whole cast."
+    },
+    {
+     "claim": "Cold Penetration has been converted into the new Elemental Penetration support",
+     "verdict": "ok",
+     "note": "Line 1168 confirms it, and lines 1209 and 1240 do the same for Fire and Lightning."
+    }
+   ],
+   "comment": "Yes, the giant rock is good now, and you built it the way I'd write a starter guide: all rares, resistances first, a charm against Freeze. Next, sort out the Mana, because Comet and Force of Will are drinking from the same cup."
+  },
+  {
+   "build": "002-returner",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 5,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "Brutality II and Feeding Frenzy II are dropped for the right reasons (L4), and the Ice Armour uptime is worked out.",
+    "The Spirit table at each stage is exactly what a minion guide needs.",
+    "The levelling gap is stated openly rather than hidden.",
+    "It is low budget with all rares, and Spirit is clearly the upgrade at every stage."
+   ],
+   "criticisms": [
+    "The signature combo depends on two released texts working together: Ice Armour making allies 'treated as Frozen' and Shattering Roar consuming Freeze on allies. Untested. Without it, about half the burst is lost.",
+    "Levelling to about level 60 has no Roar primer. A guide that only comes online in maps is the thing I dislike most.",
+    "Personal defences are thin: about 4–4.5k Life, about 1,500 Armour, no Energy Shield layer, one flask. The minion wall is real, but on a pinnacle one slam to you is death.",
+    "The first risk paragraph ends mid-thought ('swap Commandment for Minion Mastery's place... no'). Readers need a clean fallback.",
+    "The Hounds' and the Demon Magus's Spirit costs are unknown, and they may break the endgame Spirit table."
+   ],
+   "suggestions": [
+    "Close the levelling gap by freezing enemies yourself: self-cast Frostbolt or Freezing Shards from early levels, since Shattering Roar consumes Freeze on enemies too. That is a primer from the moment the Brute arrives.",
+    "Write the fallback as one clean line: no Frost Mage, a second Brute, Minion Mastery stays on the Brute.",
+    "Add a real personal layer: 'maximum Life' and Armour notables, or an Energy Shield-hybrid body big enough to count, plus a Chaos resistance number per stage.",
+    "Mark the Hounds' and the Demon Magus's Spirit as launch-day checks inside the table, not after it."
+   ],
+   "factcheck": [
+    {
+     "claim": "Ice Armour makes affected targets treated as Frozen (bug fix)",
+     "verdict": "ok",
+     "note": "Line 1662 confirms it for Ice Armour applied by Skeletal Frost Mages."
+    },
+    {
+     "claim": "Shattering Roar consumes Freeze on enemies and allies",
+     "verdict": "ok",
+     "note": "The Skeletal Brute gem text (poe2db, pre-1.0) says 'Consuming Freeze on enemies and allies'."
+    },
+    {
+     "claim": "Ice Armour cooldown 6 s and duration 4 s",
+     "verdict": "ok",
+     "note": "Line 951 confirms it (from 12 s and 6 s). Commandment's 100% increased cooldown recovery brings it to 3 s."
+    }
+   ],
+   "comment": "Frozen skeletons going pop is a gorgeous idea, but I can't hand it to a reader who spends sixty levels waiting for it. Freeze things yourself with a cold spell while levelling, and give your Witch one more layer of her own."
+  },
+  {
+   "build": "002-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 5,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "Three layers that need no charges (Block, Armour, Wooden Wall), each with a number, and the expected damage at 60% Block worked out (49%). That is how you write a Hardcore guide.",
+    "The Biting Gale and Molten Tenet are proper upgrades, with an early-maps rare checklist (50% Block, 8k Armour, 4,500 Life, 20% Chaos) and the instruction not to push tier until all four are met.",
+    "Rolling Slam is the primer at every stage, and Boneshatter is never called a clearer.",
+    "Four buttons that fit a controller, with every mechanic glossed."
+   ],
+   "criticisms": [
+    "Boss damage of about 4–6k DPS is honest but low, and there is no plan to raise it beyond 'plain increases'.",
+    "Getting the Turtle from Ancestral Spirits is unconfirmed. If it is random, the Deflection layer runs only on Boneshatter.",
+    "The Deflection value is from pre-1.0 community sources, so layer 4 is speculative.",
+    "Heft's 1.0 text and the fourth ascendancy notable are unchecked, and the charm names are 'from memory'."
+   ],
+   "suggestions": [
+    "Since you already wield a one-hand mace, check the 1.0 Plated or Crown Mace Empowered-Aftershock implicit. Paired with a warcry, it is a cheap boss-damage step.",
+    "Add a damage stage: 'Stun Buildup' and 'damage against Heavy Stunned enemies' keywords once the defence targets are met.",
+    "Confirm the charm names with poe2db before publishing (Thawing Charm and the stun charm).",
+    "If Enduring Impact I and II clash, put Concentrated Area on Rolling Slam by default."
+   ],
+   "factcheck": [
+    {
+     "claim": "The Biting Gale: Deflect all Hits while you have Endurance Charges, −10% Deflection, lose a charge per damaging deflected hit",
+     "verdict": "ok",
+     "note": "Line 265 confirms it word for word, including the 70–100% Armour, Life and resistances."
+    },
+    {
+     "claim": "Turtle Charm: blocked hits deal 15% damage",
+     "verdict": "ok",
+     "note": "Line 592 confirms it (from 20%)."
+    },
+    {
+     "claim": "Enduring Impact I/II: +10%/+15% Surpassing charge chance per enemy Power on Heavy Stun",
+     "verdict": "ok",
+     "note": "Lines 1198 and 1199 confirm both."
+    }
+   ],
+   "comment": "This is the safest guide in the room, and the rare-gear checkpoint before pushing tiers is exactly what I'd write. Now give the reader a damage stage so a pinnacle's enrage timer isn't the thing that kills them."
+  }
+ ],
+ "run": {
+  "secs": 117,
+  "lookups": 6,
+  "cost": 0.9997774000000003,
+  "agent": "claude"
+ }
+}

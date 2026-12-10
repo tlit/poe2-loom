@@ -9,8 +9,10 @@ import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { normaliseTree, parseTreeText, fetchText, pobTreeUrl, listPobVersions, summariseAllocation, slug } from './lib/tree.mjs';
-import { analysisPrompt, chatPrompt, pasteChatPrompt } from './lib/prompts.mjs';
-import { AGENTS, available, resolveAgent, runAgent, stopChild } from './lib/agents.mjs';
+import { analysisPrompt, chatPrompt, pasteChatPrompt, aboutCard } from './lib/prompts.mjs';
+import { KINDS, itemOf, resolveDisplay, resolvePrompt, parseProposal, applyProposal, applySuggestion } from './lib/loose-ends.mjs';
+import { promoteBuild } from './lib/guild.mjs';
+import { AGENTS, available, resolveAgent, runAgent, stopChild, signInStatus, openSignIn } from './lib/agents.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
@@ -20,20 +22,36 @@ const TREES = path.join(DATA, 'trees');
 let PORT = Number(process.env.PORT || 4712);
 const APP = process.argv.includes('--app'); // standalone: own window, quits when it closes
 const BOOT = crypto.randomUUID();
-for (const d of [DATA, IMAGES, TREES]) fs.mkdirSync(d, { recursive: true });
+// Build variants: a branch of the build keeps its own board, analysis and Counsel thread under
+// data/variants/<id>/. Images, readings, the Codex, trees and settings are shared. "main" is data/ itself.
+const VARIANTS = path.join(DATA, 'variants');
+for (const d of [DATA, IMAGES, TREES, VARIANTS]) fs.mkdirSync(d, { recursive: true });
 
+const SETTINGS = path.join(DATA, 'settings.json');
+const readSettings = () => { try { return { agent: 'auto', variant: 'main', ...JSON.parse(fs.readFileSync(SETTINGS, 'utf8')) }; } catch { return { agent: 'auto', variant: 'main' }; } };
+const VARIANT_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const variantDir = (id) => (!id || id === 'main' || !VARIANT_ID.test(String(id)) ? DATA : path.join(VARIANTS, id));
+function activeVariant() {
+  const v = readSettings().variant;
+  return v && v !== 'main' && VARIANT_ID.test(String(v)) && fs.existsSync(path.join(VARIANTS, v, 'board.json')) ? v : 'main';
+}
 const F = {
-  board: path.join(DATA, 'board.json'),
-  analysis: path.join(DATA, 'analysis.json'),
+  get board() { return path.join(variantDir(activeVariant()), 'board.json'); },
+  get analysis() { return path.join(variantDir(activeVariant()), 'analysis.json'); },
+  get chat() { return path.join(variantDir(activeVariant()), 'chat.json'); },
   readings: path.join(DATA, 'readings.json'),
-  chat: path.join(DATA, 'chat.json'),
   codex: path.join(DATA, 'codex.json'),
-  settings: path.join(DATA, 'settings.json'),
+  settings: SETTINGS,
 };
 const CODEX_ICONS = path.join(DATA, 'codex-icons');
-const DEFAULT_BOARD = { name: 'Untitled build', cards: [], split: 0.5, trees: {}, activeTree: null };
+const DEFAULT_BOARD = { name: 'Untitled build', cards: [], trees: {}, activeTree: null };
+// The Guild's lessons (tools/guild.mjs rewrites this after every round), read fresh for each run so a new round's
+// lessons reach Analyse and Counsel with no restart.
+const readLessons = () => readJson(path.join(DATA, 'guild', 'lessons.json'), null);
 
 const ANALYSE_TOOLS = ['Read', 'Glob', 'Grep', 'WebSearch', 'WebFetch', 'Bash(node tools/tree-search.mjs:*)', 'Bash(node tools/poe2db.mjs:*)', 'Bash(node tools/poeninja.mjs:*)'];
+// a resolve run researches and proposes; the player applies, so it gets no Edit or Write
+const RESOLVE_TOOLS = ANALYSE_TOOLS;
 const CHAT_TOOLS = ['Read', 'Glob', 'Grep', 'Edit', 'Write', 'WebSearch', 'WebFetch', 'Bash(node tools/tree-ingest.mjs:*)', 'Bash(node tools/tree-search.mjs:*)', 'Bash(node tools/poe2db.mjs:*)', 'Bash(node tools/poeninja.mjs:*)'];
 
 // ---------- small helpers ----------
@@ -59,7 +77,15 @@ function readBody(req, limit = 40 * 1024 * 1024) {
     req.on('error', reject);
   });
 }
-const jsonBody = async (req) => { const b = await readBody(req); return b.length ? JSON.parse(b.toString('utf8')) : {}; };
+class BadRequest extends Error {}
+const jsonBody = async (req) => {
+  const b = await readBody(req);
+  if (!b.length) return {};
+  let v;
+  try { v = JSON.parse(b.toString('utf8')); } catch { throw new BadRequest('The request body is not valid JSON.'); }
+  if (!v || typeof v !== 'object' || Array.isArray(v)) throw new BadRequest('The request body must be a JSON object.');
+  return v;
+};
 
 // ---------- live events (SSE) ----------
 const clients = new Set();
@@ -72,26 +98,73 @@ let lastBoardHash = fs.existsSync(F.board) ? sha(fs.readFileSync(F.board, 'utf8'
 const debounced = new Map();
 const soon = (key, fn, ms = 150) => { clearTimeout(debounced.get(key)); debounced.set(key, setTimeout(fn, ms)); };
 
-fs.watch(PUBLIC, { recursive: true }, () => soon('reload', () => broadcast({ type: 'reload' })));
-fs.watch(DATA, (_, name) => {
+fs.watch(PUBLIC, { recursive: true }, () => soon('reload', () => broadcast({ type: 'reload' }), 450));
+// Recursive, so edits inside the active variant's folder are seen too; only the active files matter.
+fs.watch(DATA, { recursive: true }, (_, name) => {
   if (!name || name.endsWith('.tmp')) return;
-  if (name === 'board.json') soon('board', () => {
+  const full = path.join(DATA, name);
+  if (full === F.board) soon('board', () => {
     try {
       const h = sha(fs.readFileSync(F.board, 'utf8'));
       if (h !== lastBoardHash) { lastBoardHash = h; broadcast({ type: 'board' }); } // edited outside the page
     } catch { /* mid-write */ }
   });
-  if (name === 'analysis.json' || name === 'readings.json') soon('analysis', () => broadcast({ type: 'analysis' }));
-  if (name === 'codex.json') soon('codex', () => broadcast({ type: 'codex' }), 400);
+  if (full === F.analysis || full === F.readings) soon('analysis', () => broadcast({ type: 'analysis' }));
+  if (full === F.codex) soon('codex', () => broadcast({ type: 'codex' }), 400);
 });
+
+// ---------- variants ----------
+function listVariants() {
+  const main = readJson(path.join(DATA, 'board.json'), DEFAULT_BOARD);
+  const out = [{ id: 'main', name: main.name || 'Untitled build', from: null, createdAt: null }];
+  for (const id of fs.readdirSync(VARIANTS).sort()) {
+    const dir = path.join(VARIANTS, id);
+    if (!fs.existsSync(path.join(dir, 'board.json'))) continue;
+    const meta = readJson(path.join(dir, 'variant.json'), {});
+    out.push({ id, name: readJson(path.join(dir, 'board.json'), {}).name || id, from: meta.from || 'main', createdAt: meta.createdAt || null });
+  }
+  return { active: activeVariant(), variants: out };
+}
+function setVariant(id) {
+  writeJson(F.settings, { ...readSettings(), variant: id });
+  lastBoardHash = fs.existsSync(F.board) ? sha(fs.readFileSync(F.board, 'utf8')) : '';
+  broadcast({ type: 'variant', active: activeVariant() });
+}
+// Copy the board, the reading and the Counsel thread (as text, not the agent session) into a new folder.
+function branchVariant(name, from) {
+  const src = variantDir(from);
+  const base = slug(name) === 'main' ? 'main-2' : slug(name) || 'variant';
+  let id = base, n = 2;
+  while (fs.existsSync(path.join(VARIANTS, id))) id = `${base}-${n++}`;
+  const dir = path.join(VARIANTS, id);
+  fs.mkdirSync(dir, { recursive: true });
+  writeJson(path.join(dir, 'board.json'), { ...DEFAULT_BOARD, ...readJson(path.join(src, 'board.json'), {}), name });
+  const analysis = readJson(path.join(src, 'analysis.json'), null);
+  if (analysis) writeJson(path.join(dir, 'analysis.json'), { ...analysis, branchedFrom: from || 'main', branchedAt: Date.now() });
+  const chat = readJson(path.join(src, 'chat.json'), { messages: [] });
+  writeJson(path.join(dir, 'chat.json'), { sessionId: null, sessionAgent: null, messages: chat.messages || [] });
+  writeJson(path.join(dir, 'variant.json'), { id, name, from: from || 'main', createdAt: Date.now() });
+  return id;
+}
 fs.watch(TREES, () => soon('trees', () => broadcast({ type: 'trees' }), 400));
 
 // ---------- the agent (Claude Code, Codex, or copy-and-paste) ----------
-const settings = () => ({ agent: 'auto', ...readJson(F.settings, {}) });
+const settings = readSettings;
 const currentAgent = () => resolveAgent(settings().agent);
 function agentStatus() {
   const have = available();
   return { choice: settings().agent, agent: currentAgent(), claude: !!have.claude, codex: !!have.codex, labels: AGENTS };
+}
+
+// Loom is no use without someone to do the thinking: the page holds everything back until the player has signed
+// in to Claude Code or Codex, or chosen copy-and-paste. "connected" says which of those the player confirmed.
+let signIn = null, signInAt = 0;
+async function connectStatus(fresh = false) {
+  if (fresh || !signIn || Date.now() - signInAt > 30000) { signIn = await signInStatus(); signInAt = Date.now(); }
+  const s = settings();
+  const ok = { claude: signIn.claude.signedIn, codex: signIn.codex.signedIn, paste: s.connected === 'paste' };
+  const agent = s.agent === 'auto' ? (ok.claude ? 'claude' : ok.codex ? 'codex' : null) : s.agent;
+  return { ...signIn, choice: s.agent, connected: s.connected || null, ready: !!agent && !!ok[agent], agent };
 }
 
 let run = null; // { kind, child, log, startedAt, stopped }
@@ -132,7 +205,7 @@ const listTrees = () => fs.readdirSync(TREES).filter((f) => f.endsWith('.json'))
 }).filter(Boolean).sort((a, b) => String(a.importedAt).localeCompare(String(b.importedAt)));
 
 function chatTail(chat, n = 10) {
-  return chat.messages.slice(-n).map((m) => `${m.role === 'user' ? 'Player' : 'Claude'}: ${m.text.slice(0, 700)}`).join('\n');
+  return chat.messages.slice(-n).map((m) => `${m.role === 'user' ? 'Player' : 'Claude'}: ${m.about ? `[about the card "${m.about.label}"] ` : ''}${m.text.slice(0, 700)}`).join('\n');
 }
 
 // Image cards to attach for agents that cannot open files themselves: unread ones first, at most 12.
@@ -142,12 +215,42 @@ function boardImages(board, readings) {
   return [...new Set(order)].slice(0, 12).map((f) => path.join(IMAGES, f)).filter((f) => fs.existsSync(f));
 }
 
+// Drop what the Flow view cannot draw: entries that are not objects, nodes without an id, links to nowhere.
+// A node with no label takes its id as one.
+function cleanAnalysis(a) {
+  a.nodes = a.nodes.filter((n) => n && typeof n === 'object' && (typeof n.id === 'string' || typeof n.id === 'number'))
+    .map((n) => ({ ...n, id: String(n.id), label: typeof n.label === 'string' && n.label.trim() ? n.label : typeof n.name === 'string' && n.name.trim() ? n.name : String(n.id) }));
+  if (Array.isArray(a.edges)) a.edges = a.edges.map((e) => (e && typeof e === 'object' && e.from == null && e.source != null ? { ...e, from: e.source, to: e.target } : e));
+  if (!Array.isArray(a.edges) && Array.isArray(a.links)) a.edges = a.links.map((e) => (e && typeof e === 'object' ? { ...e, from: e.from ?? e.source, to: e.to ?? e.target } : e));
+  const ids = new Set(a.nodes.map((n) => n.id));
+  a.edges = (Array.isArray(a.edges) ? a.edges : []).filter((e) => e && typeof e === 'object' && ids.has(String(e.from)) && ids.has(String(e.to)))
+    .map((e) => ({ ...e, from: String(e.from), to: String(e.to) }));
+  for (const k of ['groups', 'keywords', 'avoid', 'gaps', 'changes', 'gotchas', 'untapped', 'suggestions', 'next', 'questions', 'readings']) if (k in a && !Array.isArray(a[k])) delete a[k];
+  for (const k of ['groups', 'gaps', 'gotchas', 'untapped', 'suggestions', 'keywords']) if (a[k]) a[k] = a[k].filter((x) => x && (typeof x === 'object' || typeof x === 'string'));
+  return a;
+}
+
+// The analysis on disk, cleaned (it may have been edited by hand or by an agent).
+function readAnalysis() { const a = readJson(F.analysis, null); return a && Array.isArray(a.nodes) ? cleanAnalysis(a) : a; }
+
 // Parse a reply into data/analysis.json. Returns an error message, or null when saved.
-function saveAnalysis(text, allText, board, readings, cost) {
+const MAX_NODES = 250;
+function saveAnalysis(text, allText, board, readings, cost, opts = {}) {
   const parsed = extractJson(text) || (allText || []).map(extractJson).filter(Boolean).pop();
-  if (!parsed || !Array.isArray(parsed.nodes)) {
-    fs.writeFileSync(path.join(DATA, 'analysis.raw.txt'), text || '', 'utf8');
-    return 'The analysis came back in a shape I could not read. The raw reply is saved in data/analysis.raw.txt.';
+  if (parsed && Array.isArray(parsed.nodes)) cleanAnalysis(parsed);
+  if (parsed && Array.isArray(parsed.nodes) && parsed.nodes.length > MAX_NODES) return `That reply has ${parsed.nodes.length} cards; Loom draws up to ${MAX_NODES}. Ask for a tighter reading (merge minor supports into their skill's card).`;
+  if (opts.check && parsed && Array.isArray(parsed.nodes) && parsed.nodes.length) {
+    const old = readAnalysis();
+    const lost = [];
+    if (old?.nodes?.length && parsed.nodes.length < old.nodes.length * 0.5) lost.push(`${old.nodes.length - parsed.nodes.length} of ${old.nodes.length} cards`);
+    for (const k of ['gotchas', 'keywords', 'gaps', 'untapped', 'next']) if (old?.[k]?.length && !parsed[k]?.length) lost.push(`all ${old[k].length} ${k === 'next' ? 'next steps' : k}`);
+    if (old?.nodes && JSON.stringify(parsed.nodes) === JSON.stringify(old.nodes) && JSON.stringify(parsed.gotchas || []) === JSON.stringify(old.gotchas || [])) return { confirm: 'This reply is the same reading you already have.' };
+    if (lost.length) return { confirm: `This reply would drop ${lost.join(', ')}.` };
+  }
+  if (!parsed || !Array.isArray(parsed.nodes) || !parsed.nodes.length) {
+    const raw = path.join(variantDir(activeVariant()), 'analysis.raw.txt'); // beside the analysis it was meant to replace
+    fs.writeFileSync(raw, text || '', 'utf8');
+    return `The analysis came back in a shape I could not read, so the chart is unchanged. The raw reply is saved in ${(path.relative(ROOT, raw).startsWith('..') ? raw : path.relative(ROOT, raw)).split(path.sep).join('/')}. Try Analyse again; in copy-and-paste mode, paste only the reply's JSON.`;
   }
   // remember what each image says, so the next pass is faster
   const byId = new Map(board.cards.map((c) => [c.id, c]));
@@ -158,6 +261,7 @@ function saveAnalysis(text, allText, board, readings, cost) {
   writeJson(F.readings, readings);
   parsed.at = Date.now();
   if (cost) parsed.cost = cost;
+  if (fs.existsSync(F.analysis)) fs.copyFileSync(F.analysis, F.analysis.replace(/analysis\.json$/, 'analysis.prev.json'));
   writeJson(F.analysis, parsed);
   return null;
 }
@@ -187,13 +291,13 @@ function pastePrompt(kind, message) {
   const board = readJson(F.board, DEFAULT_BOARD);
   const readings = readJson(F.readings, {});
   const chat = readJson(F.chat, { messages: [] });
-  const analysis = readJson(F.analysis, null);
+  const analysis = readAnalysis();
   const images = board.cards.filter((c) => c.type === 'image' && c.src).map((c) => ({ card: c.id, src: c.src, label: c.label || readings[path.basename(c.src)]?.name || '', file: path.basename(c.src) }));
   const known = JSON.stringify([board.cards.map((c) => `${c.label || ''} ${c.text || ''}`), readings, analysis?.nodes?.map((n) => n.label), message || '', chatTail(chat)]);
   const reference = codexFor(known);
   const prompt = kind === 'analyse'
-    ? analysisPrompt({ board, readings, imagesDir: IMAGES, treeSummaries: treeSummariesFor(board), chatTail: chatTail(chat), agent: 'paste', reference })
-    : pasteChatPrompt({ message, board, readings, analysis, chatTail: chatTail(chat), reference });
+    ? analysisPrompt({ board, readings, imagesDir: IMAGES, treeSummaries: treeSummariesFor(board), chatTail: chatTail(chat), agent: 'paste', reference, lessons: readLessons() })
+    : pasteChatPrompt({ message, board, readings, analysis, chatTail: chatTail(chat), reference, lessons: readLessons() });
   return { prompt, images };
 }
 
@@ -205,7 +309,7 @@ async function doAnalyse() {
     const readings = readJson(F.readings, {});
     const treeSummaries = treeSummariesFor(board);
     const agent = run.agent;
-    const prompt = analysisPrompt({ board, readings, imagesDir: IMAGES, treeSummaries, chatTail: chatTail(readJson(F.chat, { messages: [] })), agent });
+    const prompt = analysisPrompt({ board, readings, imagesDir: IMAGES, treeSummaries, chatTail: chatTail(readJson(F.chat, { messages: [] })), agent, lessons: readLessons() });
     const before = agent === 'codex' ? appFingerprint() : null;
     const r = await agentRun({ kind, agent, prompt, tools: ANALYSE_TOOLS, images: agent === 'codex' ? boardImages(board, readings) : [] });
     if (before && before !== appFingerprint()) runEvent(kind, { type: 'text', text: 'Warning: app files changed during this Analyse run. Check git status before trusting them.' });
@@ -218,29 +322,72 @@ async function doAnalyse() {
   } finally { run = null; }
 }
 
-async function doChat(message) {
+// A reply that ends with a loom-change block keeps the proposal beside its text, with what Apply would do.
+function withProposal(msg) {
+  const { text, proposal, error } = parseProposal(msg.text);
+  if (!proposal && !error) return msg;
+  msg.text = text + (error ? `\n\n*${error}*` : '');
+  if (proposal) {
+    msg.proposal = proposal;
+    msg.proposalState = 'pending';
+    try { msg.proposalLines = applyProposal(readAnalysis(), readJson(F.board, DEFAULT_BOARD), proposal).lines; } catch (e) { msg.proposalLines = [`Loom could not read this change: ${e.message}`]; }
+  }
+  return msg;
+}
+
+// The resolve request for loose end <kind, index> of the current reading.
+function resolveRequest(b, paste) {
+  const kind = String(b.kind || '');
+  if (!KINDS[kind]) throw new BadRequest('Unknown kind of loose end.');
+  const analysis = readAnalysis();
+  const item = itemOf(analysis, kind, Number(b.index));
+  const note = String(b.note || '').trim().slice(0, 4000);
+  return { kind, title: String(item.title || ''), display: resolveDisplay(kind, item, note), prompt: resolvePrompt({ kind, item, note, analysis, paste }) };
+}
+
+const aboutTag = (a) => ({ id: a.id, label: a.label, type: a.type });
+
+const RESOLUTION_PREV = () => F.analysis.replace(/analysis\.json$/, 'resolution.prev.json');
+const SUGGESTION_PREV = () => F.analysis.replace(/analysis\.json$/, 'suggestion.prev.json');
+
+// opts.about: the Flow card or Gear item the message was written under (aboutCard): the agent is told which, the thread tags it.
+// opts.resolve: { kind, index, title, prompt } for a resolve request: the thread shows the short message, the agent
+// gets the full prompt and no Edit or Write, and the reply's proposed change waits for the player.
+async function doChat(message, opts = {}) {
   const kind = 'chat';
   const chat = readJson(F.chat, { sessionId: null, messages: [] });
-  chat.messages.push({ role: 'user', text: message, ts: Date.now() });
+  const rs = opts.resolve, about = opts.about;
+  chat.messages.push({ role: 'user', text: message, ts: Date.now(), ...(rs ? { resolve: { kind: rs.kind, title: rs.title } } : {}), ...(about ? { about: aboutTag(about) } : {}) });
   writeJson(F.chat, chat);
   runEvent(kind, { type: 'start', text: message });
   try {
-    const prompt = chatPrompt({ message, board: readJson(F.board, DEFAULT_BOARD), analysis: readJson(F.analysis, null), trees: listTrees(), dataDir: path.relative(ROOT, DATA) || 'data' });
+    const variant = activeVariant();
+    // Guild lessons go with a session's first message, every resolve request, and the first message after a new round
+    const store = readLessons();
+    const sendLessons = !!(store?.lessons?.length || store?.takeaways?.length) && (!chat.sessionId || !!rs || chat.lessonsAt !== store.updatedAt);
+    if (sendLessons) { chat.lessonsAt = store.updatedAt; writeJson(F.chat, chat); }
+    const prompt = chatPrompt({ lessons: sendLessons ? store : null, message: rs ? rs.prompt : about ? `${about.text}\n\n${message}` : message, board: readJson(F.board, DEFAULT_BOARD), analysis: readAnalysis(), trees: listTrees(), dataDir: path.relative(ROOT, variantDir(variant)) || 'data', variant, sharedDir: path.relative(ROOT, DATA) || 'data' });
     const agent = run.agent;
+    const tools = rs ? RESOLVE_TOOLS : CHAT_TOOLS;
+    // Codex has no tool allowlist: note the build's files, so a resolve run that edits them anyway is caught
+    const buildPrint = () => [F.analysis, F.board].map((f) => { try { return sha(fs.readFileSync(f, 'utf8')); } catch { return ''; } }).join();
+    const before = rs ? buildPrint() : null;
     const earlier = chat.messages.length > 1 ? `Earlier in this conversation:\n${chatTail({ messages: chat.messages.slice(0, -1) })}\n\n` : '';
     // a saved session belongs to the agent that made it; switching agents starts fresh with the recent thread
     const resume = chat.sessionAgent === agent || (!chat.sessionAgent && agent === 'claude') ? chat.sessionId : null;
-    let r = await agentRun({ kind, agent, prompt: resume ? prompt : earlier + prompt, tools: CHAT_TOOLS, resume });
+    let r = await agentRun({ kind, agent, prompt: resume ? prompt : earlier + prompt, tools, resume });
     if (r.isError && resume && !run?.stopped && !r.allText?.length) {
       // the saved session is gone: start a fresh one, carrying the recent thread
       chat.sessionId = null;
-      r = await agentRun({ kind, agent, prompt: earlier + prompt, tools: CHAT_TOOLS });
+      r = await agentRun({ kind, agent, prompt: earlier + prompt, tools });
     }
     const stopped = !!run?.stopped;
-    chat.messages.push({
+    const reply = withProposal({
       role: 'assistant', ts: Date.now(), tools: r.toolNotes || [], error: r.isError && !stopped,
       text: (r.allText?.length ? r.allText.join('\n\n') : r.text) || (stopped ? '(stopped)' : '(no reply)'),
     });
+    if (before && before !== buildPrint()) reply.text += '\n\n**Warning:** the build files changed during this run, before you chose to apply anything. Undo the reading if that was not wanted.';
+    chat.messages.push(reply);
     if (r.sessionId && !r.isError) { chat.sessionId = r.sessionId; chat.sessionAgent = agent; }
     const last = chat.messages[chat.messages.length - 1]; last.agent = agent;
     writeJson(F.chat, chat);
@@ -266,9 +413,33 @@ function serveFile(res, base, rel) {
 
 const isOurs = (host) => host === `localhost:${PORT}` || host === `127.0.0.1:${PORT}`;
 
+// ---------- the Guild library (public/guild.html): every round's builds, what the critics said, and its report ----------
+const GUILD = path.join(DATA, 'guild');
+function guildLibrary() {
+  const roundsDir = path.join(GUILD, 'rounds');
+  const people = Object.fromEntries((readJson(path.join(GUILD, 'personas.json'), { personas: [] }).personas || []).map((p) => [p.id, p]));
+  const dirs = fs.existsSync(roundsDir) ? fs.readdirSync(roundsDir).filter((d) => /^\d{3}$/.test(d)).sort().reverse() : [];
+  return { rounds: dirs.map((d) => {
+    const dir = path.join(roundsDir, d), files = fs.readdirSync(dir), n = Number(d);
+    const meta = readJson(path.join(dir, 'round.json'), {}), learned = readJson(path.join(dir, 'learn.json'), null);
+    const critiques = files.filter((f) => /^critique-.+\.json$/.test(f)).map((f) => readJson(path.join(dir, f), null)).filter((c) => c?.reviews);
+    const builds = files.filter((f) => /^build-.+\.json$/.test(f)).map((f) => readJson(path.join(dir, f), null)).filter((b) => b?.build).map((b) => {
+      const reviews = critiques.flatMap((c) => c.reviews.filter((r) => r.build === b.id).map((r) => ({ critic: c.personaName, kind: c.kind, overall: r.overall, scores: r.scores || {}, plaudits: r.plaudits || [], criticisms: r.criticisms || [], suggestions: r.suggestions || [], wrong: (r.factcheck || []).filter((x) => x.verdict === 'wrong'), comment: r.comment || '' })));
+      const sc = reviews.map((r) => r.overall).filter(Number.isFinite);
+      const vid = `guild-r${n}-${b.persona}`;
+      return { id: b.id, round: n, persona: b.persona, personaName: b.personaName, kind: b.kind, group: people[b.persona]?.group || '', revisedFrom: b.revisedFrom || null,
+        score: sc.length ? Math.round((sc.reduce((a, c) => a + c, 0) / sc.length) * 10) / 10 : null, build: b.build, reviews,
+        variant: fs.existsSync(path.join(VARIANTS, vid, 'board.json')) ? vid : null };
+    }).sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
+    return { n, theme: meta.theme || '', seed: meta.seed || null, revise: !!meta.revise, startedAt: meta.startedAt || null, summary: learned?.summary || '', takeaways: learned?.playerTakeaways || [],
+      report: fs.existsSync(path.join(dir, 'site', 'index.html')) ? `/guild-report/${d}/index.html` : null, builds };
+  }) };
+}
+
 async function route(req, res) {
   const url = new URL(req.url, `http://${req.headers.host}`);
-  const p = decodeURIComponent(url.pathname);
+  let p;
+  try { p = decodeURIComponent(url.pathname); } catch { return send(res, 400, { error: 'Malformed address.' }); }
   const m = req.method;
 
   // Only this machine's own page may talk to the server (it can run Claude Code).
@@ -285,12 +456,41 @@ async function route(req, res) {
     req.on('close', () => { clients.delete(res); idleCheck(); });
     return;
   }
-  if (p === '/api/status') return send(res, 200, { boot: BOOT, agent: agentStatus(), run: run ? { kind: run.kind, log: run.log, startedAt: run.startedAt } : null });
+  if (p === '/api/status') return send(res, 200, { boot: BOOT, agent: agentStatus(), variants: listVariants(), run: run ? { kind: run.kind, log: run.log, startedAt: run.startedAt } : null });
+
+  if (p === '/api/variants' && m === 'GET') return send(res, 200, listVariants());
+  if (p === '/api/variants' && m === 'POST') {
+    if (run) return send(res, 409, { error: `Busy (${run.kind}).` });
+    const b = await jsonBody(req);
+    const name = String(b.name || '').trim();
+    if (!name) return send(res, 400, { error: 'Name the variant first.' });
+    if (b.from && b.from !== 'main' && !(VARIANT_ID.test(String(b.from)) && fs.existsSync(path.join(VARIANTS, String(b.from), 'board.json')))) return send(res, 404, { error: 'No such variant to branch from.' });
+    const from = b.from && b.from !== 'main' && VARIANT_ID.test(String(b.from)) && fs.existsSync(path.join(VARIANTS, String(b.from), 'board.json')) ? String(b.from) : (b.from ? 'main' : activeVariant());
+    setVariant(branchVariant(name, from));
+    return send(res, 200, listVariants());
+  }
+  if (p === '/api/variants/switch' && m === 'POST') {
+    if (run) return send(res, 409, { error: `Busy (${run.kind}).` });
+    const { id } = await jsonBody(req);
+    if (id !== 'main' && (!VARIANT_ID.test(String(id)) || !fs.existsSync(path.join(VARIANTS, String(id), 'board.json')))) return send(res, 404, { error: 'No such variant' });
+    setVariant(String(id));
+    return send(res, 200, listVariants());
+  }
+  const vm = p.match(/^\/api\/variants\/([a-z0-9-]+)$/);
+  if (vm && m === 'DELETE') {
+    if (vm[1] === 'main') return send(res, 400, { error: 'The main build cannot be deleted.' });
+    if (run) return send(res, 409, { error: `Busy (${run.kind}).` });
+    if (activeVariant() === vm[1]) setVariant('main');
+    fs.rmSync(path.join(VARIANTS, vm[1]), { recursive: true, force: true });
+    broadcast({ type: 'variant', active: activeVariant() });
+    return send(res, 200, listVariants());
+  }
 
   if (p === '/api/board' && m === 'GET') return send(res, 200, { ...DEFAULT_BOARD, ...readJson(F.board, {}) });
   if (p === '/api/board' && m === 'PUT') {
-    const { board, clientId } = await jsonBody(req);
+    const { board, clientId, variant } = await jsonBody(req);
     if (!board || !Array.isArray(board.cards)) return send(res, 400, { error: 'Bad board' });
+    if (variant && variant !== activeVariant()) return send(res, 409, { error: `That edit was for the variant "${variant}", which is no longer the one open. Reload to carry on.` });
     lastBoardHash = sha(writeJson(F.board, board));
     broadcast({ type: 'board', origin: clientId });
     return send(res, 200, { ok: true });
@@ -309,31 +509,64 @@ async function route(req, res) {
   if (p === '/api/codex' && m === 'GET') return send(res, 200, readJson(F.codex, { version: 1, entries: {} }));
   if (p.startsWith('/codex-icons/') && m === 'GET') return serveFile(res, CODEX_ICONS, p.slice('/codex-icons/'.length));
 
-  if (p === '/api/analysis' && m === 'GET') return send(res, 200, { analysis: readJson(F.analysis, null), readings: readJson(F.readings, {}) });
+  if (p === '/api/analysis/undo' && m === 'POST') {
+    const prev = F.analysis.replace(/analysis\.json$/, 'analysis.prev.json');
+    if (!fs.existsSync(prev)) return send(res, 404, { error: 'There is no earlier reading to go back to.' });
+    const now = fs.existsSync(F.analysis) ? fs.readFileSync(F.analysis) : null;
+    fs.copyFileSync(prev, F.analysis);
+    if (now) fs.writeFileSync(prev, now);
+    return send(res, 200, { ok: true });
+  }
+  if (p === '/api/analysis' && m === 'GET') return send(res, 200, { analysis: readAnalysis(), readings: readJson(F.readings, {}) });
+  if (p === '/api/connect' && m === 'GET') return send(res, 200, await connectStatus(url.searchParams.has('fresh')));
+  if (p === '/api/connect/sign-in' && m === 'POST') {
+    const b = await jsonBody(req);
+    if (b.agent !== 'claude' && b.agent !== 'codex') return send(res, 400, { error: 'Unknown agent' });
+    signInAt = 0; // check again on the next look
+    return send(res, 200, openSignIn(b.agent));
+  }
+  if (p === '/api/connect' && m === 'POST') {
+    // the player picks how Loom thinks: a signed-in CLI, or copy-and-paste
+    const b = await jsonBody(req);
+    if (!['claude', 'codex', 'paste'].includes(b.agent)) return send(res, 400, { error: 'Unknown agent' });
+    const st = await connectStatus(true);
+    if (b.agent !== 'paste' && !st[b.agent].signedIn) return send(res, 409, { error: `${AGENTS[b.agent].label} is not signed in yet.` });
+    writeJson(F.settings, { ...settings(), agent: b.agent, connected: b.agent });
+    broadcast({ type: 'settings' });
+    return send(res, 200, { ...(await connectStatus()), status: agentStatus() });
+  }
   if (p === '/api/settings' && m === 'PUT') {
     const b = await jsonBody(req);
     if (!['auto', 'claude', 'codex', 'paste'].includes(b.agent)) return send(res, 400, { error: 'Unknown agent' });
-    writeJson(F.settings, { ...settings(), agent: b.agent });
+    // choosing copy-and-paste from Counsel's picker is choosing it as the way in, too
+    writeJson(F.settings, { ...settings(), agent: b.agent, ...(b.agent === 'paste' ? { connected: 'paste' } : {}) });
     broadcast({ type: 'settings' });
     return send(res, 200, agentStatus());
   }
   if (p === '/api/paste/prompt' && m === 'POST') {
     const b = await jsonBody(req);
+    if (b.resolve) { let rq; try { rq = resolveRequest(b.resolve, true); } catch (e) { return send(res, 400, { error: e.message }); } return send(res, 200, { ...pastePrompt('chat', rq.prompt), display: rq.display }); }
     if (b.kind !== 'analyse' && !String(b.message || '').trim()) return send(res, 400, { error: 'Empty message' });
-    return send(res, 200, pastePrompt(b.kind === 'analyse' ? 'analyse' : 'chat', String(b.message || '').trim()));
+    const about = b.kind !== 'analyse' ? aboutCard(readAnalysis(), readJson(F.board, DEFAULT_BOARD), b.about) : null;
+    return send(res, 200, pastePrompt(b.kind === 'analyse' ? 'analyse' : 'chat', (about ? `${about.text}\n\n` : '') + String(b.message || '').trim()));
   }
   if (p === '/api/paste/reply' && m === 'POST') {
     const b = await jsonBody(req);
     const reply = String(b.reply || '').trim();
     if (!reply) return send(res, 400, { error: 'Paste the reply first.' });
     if (b.kind === 'analyse') {
-      const err = saveAnalysis(reply, [reply], readJson(F.board, DEFAULT_BOARD), readJson(F.readings, {}));
-      return err ? send(res, 422, { error: err }) : send(res, 200, { ok: true });
+      if (reply.length > 1_500_000) return send(res, 413, { error: 'That reply is too big to be a reading (over 1.5 MB).' });
+      const err = saveAnalysis(reply, [reply], readJson(F.board, DEFAULT_BOARD), readJson(F.readings, {}), null, { check: !b.force });
+      if (err?.confirm) return send(res, 409, { error: err.confirm, confirm: true });
+      return err ? send(res, 422, { error: err }) : send(res, 200, { ok: true, undo: true });
     }
-    const message = String(b.message || '').trim();
+    let rq = null;
+    if (b.resolve) { try { rq = resolveRequest(b.resolve, true); } catch (e) { return send(res, 400, { error: e.message }); } }
+    const message = rq ? rq.display : String(b.message || '').trim();
     if (!message) return send(res, 400, { error: 'Empty message' });
     const chat = readJson(F.chat, { sessionId: null, messages: [] });
-    chat.messages.push({ role: 'user', text: message, ts: Date.now() }, { role: 'assistant', text: reply, ts: Date.now(), tools: [], agent: 'paste' });
+    const about = rq ? null : aboutCard(readAnalysis(), readJson(F.board, DEFAULT_BOARD), b.about);
+    chat.messages.push({ role: 'user', text: message, ts: Date.now(), ...(rq ? { resolve: { kind: rq.kind, title: rq.title } } : {}), ...(about ? { about: aboutTag(about) } : {}) }, withProposal({ role: 'assistant', text: reply, ts: Date.now(), tools: [], agent: 'paste' }));
     writeJson(F.chat, chat);
     return send(res, 200, { ok: true });
   }
@@ -347,14 +580,98 @@ async function route(req, res) {
   }
   if (p === '/api/chat' && m === 'GET') return send(res, 200, { messages: readJson(F.chat, { messages: [] }).messages });
   if (p === '/api/chat' && m === 'POST') {
-    const { message } = await jsonBody(req);
-    if (!message?.trim()) return send(res, 400, { error: 'Empty message' });
+    const body = await jsonBody(req);
+    const message = typeof body.message === 'string' ? body.message : '';
+    if (!message.trim()) return send(res, 400, { error: 'Empty message' });
     if (run) return send(res, 409, { error: `Busy (${run.kind}).` });
     const agent = currentAgent();
     if (agent === 'paste') return send(res, 409, { error: 'Copy-and-paste mode: use the chat dialog.', paste: true });
+    const about = aboutCard(readAnalysis(), readJson(F.board, DEFAULT_BOARD), body.about);
     run = { kind: 'chat', agent, log: [], startedAt: Date.now() };
-    doChat(message.trim());
-    return send(res, 202, { ok: true });
+    doChat(message.trim(), { about });
+    return send(res, 202, { ok: true, ...(about ? { about: aboutTag(about) } : {}) });
+  }
+  if (p === '/api/resolve' && m === 'POST') {
+    const b = await jsonBody(req);
+    if (run) return send(res, 409, { error: `Busy (${run.kind}).` });
+    const agent = currentAgent();
+    if (agent === 'paste') return send(res, 409, { error: 'Copy-and-paste mode: use the chat dialog.', paste: true });
+    let rq; try { rq = resolveRequest(b, false); } catch (e) { return send(res, 400, { error: e.message }); }
+    run = { kind: 'chat', agent, log: [], startedAt: Date.now() };
+    doChat(rq.display, { resolve: rq });
+    return send(res, 202, { ok: true, display: rq.display });
+  }
+  // a proposed change from Counsel: apply it, set it aside, or take the last applied one back
+  if (p === '/api/proposal/apply' && m === 'POST') {
+    const b = await jsonBody(req);
+    if (run?.kind === 'analyse') return send(res, 409, { error: 'Wait for the analysis to finish.' });
+    const chat = readJson(F.chat, { messages: [] });
+    const msg = chat.messages[Number(b.index)];
+    if (!msg?.proposal) return send(res, 404, { error: 'That message has no proposed change.' });
+    if (msg.proposalState === 'applied') return send(res, 409, { error: 'Already applied.' });
+    const analysis = readAnalysis(), board = readJson(F.board, DEFAULT_BOARD);
+    if (!analysis) return send(res, 409, { error: 'There is no reading to change yet.' });
+    const out = applyProposal(analysis, board, msg.proposal);
+    writeJson(RESOLUTION_PREV(), { analysis, board, index: Number(b.index) });
+    out.analysis.at = analysis.at;
+    writeJson(F.analysis, out.analysis);
+    if (JSON.stringify(out.board.gear || []) !== JSON.stringify(board.gear || [])) { const text = writeJson(F.board, out.board); lastBoardHash = sha(text); broadcast({ type: 'board' }); }
+    msg.proposalState = 'applied'; msg.proposalLines = out.lines; msg.appliedAt = Date.now();
+    writeJson(F.chat, chat);
+    return send(res, 200, { ok: true, lines: out.lines });
+  }
+  if (p === '/api/proposal/dismiss' && m === 'POST') {
+    const b = await jsonBody(req);
+    const chat = readJson(F.chat, { messages: [] });
+    const msg = chat.messages[Number(b.index)];
+    if (!msg?.proposal || msg.proposalState === 'applied') return send(res, 409, { error: 'Nothing to set aside.' });
+    msg.proposalState = b.undo ? 'pending' : 'dismissed';
+    writeJson(F.chat, chat);
+    return send(res, 200, { ok: true });
+  }
+  if (p === '/api/proposal/undo' && m === 'POST') {
+    const prev = readJson(RESOLUTION_PREV(), null);
+    if (!prev?.analysis) return send(res, 404, { error: 'There is no applied change to take back.' });
+    writeJson(F.analysis, prev.analysis);
+    const board = readJson(F.board, DEFAULT_BOARD);
+    if (JSON.stringify(prev.board?.gear || []) !== JSON.stringify(board.gear || [])) { const text = writeJson(F.board, { ...board, gear: prev.board.gear }); lastBoardHash = sha(text); broadcast({ type: 'board' }); }
+    const chat = readJson(F.chat, { messages: [] });
+    const msg = chat.messages[prev.index];
+    if (msg?.proposal) { msg.proposalState = 'pending'; delete msg.appliedAt; writeJson(F.chat, chat); }
+    fs.unlinkSync(RESOLUTION_PREV());
+    return send(res, 200, { ok: true });
+  }
+  // a suggestion from the reading: add it to the build, set it aside (Not now) or bring it back, or take the last added one back
+  if (p === '/api/suggestion' && m === 'POST') {
+    const b = await jsonBody(req);
+    if (run?.kind === 'analyse') return send(res, 409, { error: 'Wait for the analysis to finish.' });
+    const analysis = readAnalysis(), board = readJson(F.board, DEFAULT_BOARD);
+    const i = Number(b.index), x = analysis?.suggestions?.[i];
+    if (!x || String(x.title || '') !== String(b.title || '')) return send(res, 409, { error: 'That suggestion has changed. Look again.' });
+    if (b.action === 'decline' || b.action === 'reopen') {
+      if (x.status === 'added') return send(res, 409, { error: 'It is already added: use Undo.' });
+      x.status = b.action === 'decline' ? 'declined' : 'open';
+      writeJson(F.analysis, analysis);
+      return send(res, 200, { ok: true });
+    }
+    if (b.action !== 'add') return send(res, 400, { error: 'Unknown action.' });
+    if (x.status === 'added') return send(res, 409, { error: 'Already added.' });
+    let out; try { out = applySuggestion(analysis, board, i); } catch (e) { return send(res, 400, { error: e.message }); }
+    writeJson(SUGGESTION_PREV(), { analysis, board, title: x.title });
+    writeJson(F.analysis, out.analysis);
+    if (JSON.stringify(out.board.gear || []) !== JSON.stringify(board.gear || [])) { const text = writeJson(F.board, out.board); lastBoardHash = sha(text); broadcast({ type: 'board' }); }
+    return send(res, 200, { ok: true, lines: out.lines });
+  }
+  if (p === '/api/suggestion/undo' && m === 'POST') {
+    if (run?.kind === 'analyse') return send(res, 409, { error: 'Wait for the analysis to finish.' });
+    const prev = readJson(SUGGESTION_PREV(), null);
+    if (!prev?.analysis) return send(res, 404, { error: 'There is no added suggestion to take back.' });
+    if (prev.analysis.at !== readAnalysis()?.at) { fs.unlinkSync(SUGGESTION_PREV()); return send(res, 409, { error: 'The build has been analysed again since, so Undo would lose that reading.' }); }
+    writeJson(F.analysis, prev.analysis);
+    const board = readJson(F.board, DEFAULT_BOARD);
+    if (JSON.stringify(prev.board?.gear || []) !== JSON.stringify(board.gear || [])) { const text = writeJson(F.board, { ...board, gear: prev.board.gear }); lastBoardHash = sha(text); broadcast({ type: 'board' }); }
+    fs.unlinkSync(SUGGESTION_PREV());
+    return send(res, 200, { ok: true, title: prev.title });
   }
   if (p === '/api/chat/reset' && m === 'POST') {
     if (run?.kind === 'chat') return send(res, 409, { error: 'Wait for the reply, or stop it first.' });
@@ -366,6 +683,14 @@ async function route(req, res) {
     return send(res, 200, { ok: true });
   }
 
+  if (p === '/api/guild' && m === 'GET') return send(res, 200, guildLibrary());
+  if (p === '/api/guild/promote' && m === 'POST') {
+    const { round, persona } = await jsonBody(req);
+    try { const id = promoteBuild({ dataDir: DATA, round, persona }); return send(res, 200, { id, variants: listVariants() }); }
+    catch (e) { return send(res, 400, { error: e.message }); }
+  }
+  const gr = p.match(/^\/guild-report\/(\d{3})\/(.+)$/);
+  if (gr && m === 'GET') return serveFile(res, path.join(GUILD, 'rounds', gr[1], 'site'), decodeURIComponent(gr[2]));
   if (p === '/api/trees' && m === 'GET') return send(res, 200, { trees: listTrees() });
   if (p === '/api/trees/pob-versions' && m === 'GET') return send(res, 200, { versions: await listPobVersions() });
   if (p === '/api/trees/import' && m === 'POST') {
@@ -388,7 +713,7 @@ async function route(req, res) {
 }
 
 const server = http.createServer((req, res) => {
-  route(req, res).catch((e) => { if (!res.headersSent) send(res, 500, { error: e.message }); else res.end(); });
+  route(req, res).catch((e) => { if (!res.headersSent) send(res, e instanceof BadRequest ? 400 : 500, { error: e.message }); else res.end(); });
 });
 // Open Loom. In app mode, in a window of its own (Edge or Chrome's app mode) when one is installed.
 function openBrowser(url) {

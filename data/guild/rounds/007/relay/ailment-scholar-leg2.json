@@ -1,0 +1,322 @@
+{
+ "leg": 2,
+ "stage": "Scaffold",
+ "persona": "defence-auditor",
+ "personaName": "The Defence Auditor",
+ "build": {
+  "title": "The Kindling Clock: Overwrite-Tempo Fireball Ignite Chayula",
+  "pitch": "A Fireball caster who keeps moving and refreshes one heavy Ignite with every cast. Ignite Speed is pure damage, and Chayula's Purple Flames fold extra Chaos into each burn through Unravelling. Cast on Elemental Ailment turns Ignites into Living Bombs for pack clear, and their auto-collected Fire Infusions arm Fireball's ring of firebolts.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Waking Dream, Choice of Power, Unravelling (option: Chaos contributes to Flammability and Ignite Magnitudes), Chayula's Gift",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Waking Dream",
+    "why": "Grants Skill: Into the Breach (cached Acolyte page). The leg-1 path listed Into the Breach as a notable, but it is the skill this node grants. One Flame manifests within 8.5 m every 1.4 s, and each Purple Flame gives 7% of damage as extra Chaos for 8 s, stacking to 10 (cached Into the Breach and Flame of Chayula pages). It is also the prerequisite for Unravelling (1.0 notes line 759)."
+   },
+   {
+    "order": 2,
+    "node": "Choice of Power",
+    "why": "All Flames you manifest are Purple, plus 'Remnants you create have 50% increased effect' and 50% further pickup range. Steady state for a moving caster: 8 s ÷ 1.4 s = 5.7 Flames alive at most. At a 60% pickup rate that is 3.4 stacks, or 24% extra Chaos in the floor. Whether the +50% effect applies to Flames you 'manifest' (×1.5, so 36%) is ambiguous, so it stays upside only (L18). The cost: no Red Flames, so no 20% Life leech."
+   },
+   {
+    "order": 3,
+    "node": "Unravelling",
+    "why": "Take the option 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes' (line 761). The 24% Purple Chaos (208 per cast) then enters the Ignite base and Ignite chance. In the floor that adds +24% to Ignite (+94 DPS)."
+   },
+   {
+    "order": 4,
+    "node": "Chayula's Gift",
+    "why": "The mitigation layer the engine never spends. +10% maximum Chaos Resistance and Chaos Resistance doubled (cached page): 43% raw reaches the 85% cap. 1.0 also adds 20% of Physical damage taken as Chaos (line 763), which cuts physical hits by ×0.83 at 85% Chaos resistance. Never take Embrace the Darkness: it reads 'You have no Spirit', which deletes Cast on Elemental Ailment and Into the Breach."
+   }
+  ],
+  "engine": "Fireball (cached page: 1.20 s base cast time, castable while moving, 266–399 Fire at gem 20 per line 902) is cast about once a second. FLOOR HIT: 332.5 average × 2.5 (+150% increased Fire/Spell damage from staff and tree, an assumed budget) × 1.30 Controlled Destruction (line 1172) × 0.8 Searing Flame II (line 1298) = 865 Fire, plus 24% extra Chaos from 3.4 Purple stacks = 208, for 1,073 per cast. Boss resistance is taken as 0% (memory; no penetration socketed for that reason). FLOOR IGNITE: 0.2 × 1,073 (Fire plus Chaos via Unravelling, cached Ignite formula, L17) × 1.75 Searing Flame II = 376 per second, × 1.30 Ignite III speed (line 1231) = 488 DPS while up. TEMPO CORRECTION: leg 1 valued Ignite duration at zero, but it earns twice. First, line 1016 pays Cast on Elemental Ailment Energy on the share of threshold the Ignite WILL deal, which is total damage, so duration and magnitude both feed the meter. Second, the 5 s base (line 543) ÷ 1.3 = 3.85 s run time covers three missed Ignites at a 1.0 s recast, so a 1-in-3 Ignite chance holds about 80% uptime. Speed is still pure DPS until run time falls under the recast interval (about +400% total). ONE TIMELINE: Fireball fills the whole second. Living Bomb is triggered and takes no time. FLOOR DPS = 1,073 Hit + 0.8 × 488 Ignite = 1,463 on a lone pinnacle. TRIGGER: Cast on Elemental Ailment holds Living Bomb (0.60 s base cast, so a 60 Energy meter; cached pages). It gains 1 Energy per enemy Power × the Ignite's share of the Ailment Threshold, +39–57% from the gem. On a pinnacle one Ignite totals about 1,880 damage against a threshold that is likely tens of thousands, so the meter barely moves. Living Bomb is therefore priced as CLEAR (L3), at zero on bosses. Its seed also needs 200% of the boss's threshold in damage before it pops. Each detonation leaves a Fire Infusion that is auto-collected (line 895), and Fireball's explosion 'Consumes a Fire Infusion if possible to launch a ring of smaller firebolts' (cached Fireball page, read). The firebolt damage is unread, so the ring is upside.",
+  "skills": [
+   {
+    "name": "Fireball",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Searing Flame II",
+     "Ignite III",
+     "Controlled Destruction"
+    ],
+    "why": "The only applicator, priced above. Searing Flame II (×0.8 Hit, ×1.75 Ignite) stays over Scouring Flame. On paper Scouring wins both lines (Hit 1,341 vs 1,073, Ignite 523 vs 488), but it carries a Runic Ward cost, and with the Ward chain cut this build has no Ward to pay it. Swap to Scouring only if a Ward source is added. Sockets 4 and 5 are left open on purpose: Xoph's Pyre would be a second answer to Unravelling's contribution (L9), and Elemental Penetration is worth zero at an assumed 0% boss resistance. Candidates for the next leg: a read 'more' Spell or Fire multiplier, or Deliberation once its number is read."
+   },
+   {
+    "name": "Cast on Elemental Ailment",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Living Bomb"
+    ],
+    "why": "100 Spirit (cached page). Clear engine: on packs, Power per enemy stacks up and the meter (60 Energy, set by Living Bomb's 0.6 s cast) fills fast. On a lone pinnacle it is priced at zero. Swap rule: if the day-one test shows fewer than one trigger per 8 s on a boss, swap it for Overwhelming Presence in boss fights. That gives 18–24% less Elemental Ailment Threshold (line 1025): ×1.32 Ignite chance, and the Ignite reaches a larger share of the threshold."
+   },
+   {
+    "name": "Living Bomb",
+    "role": "clear",
+    "set": 1,
+    "supports": [],
+    "why": "Triggered seed. 340–510 Fire explosion at gem 20 (cached 0.4 note), one seed per enemy (line 908), and the Fire Infusion arms Fireball's firebolt ring. No supports: any support raises Cast on Elemental Ailment's Spirit cost before it raises boss damage."
+   },
+   {
+    "name": "Into the Breach",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by Waking Dream. It is the Purple Flame source, and the Flames are the only feed for Unravelling. It reserves Spirit (L15; its own amount is unread). Drop order if Spirit is short: first socket Atziri's Communion on it (listed for it on the cached page: reserves Life instead of Spirit), then shed Cast on Elemental Ailment, never the Breach."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Staff: +# to Level of all Fire Spell Skills (or all Spell Skills), % increased Spell Damage, % increased Fire Damage, % increased Cast Speed",
+    "why": "Gem levels raise Fireball's base, and the base flows into the Ignite. The floor holds gem 20; +3 levels (gem 23) is upside and its numbers are extrapolated past the cached table (L17). Cast Speed shortens the 1.0 s recast. A staff over wand and focus: the two-hand level rolls are worth more than a focus's Energy Shield here.",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare Amulet: +# to Spirit, +# to maximum Energy Shield or Life, % increased Mana Regeneration Rate, Chaos Resistance",
+    "why": "Spirit is the gate: Cast on Elemental Ailment (100) plus Into the Breach (unread). Mana Regeneration closes the Mana line.",
+    "required": true
+   },
+   {
+    "slot": "body",
+    "name": "Rare Evasion/Energy Shield body armour: +# maximum Life, +# Energy Shield, % increased Evasion and Energy Shield, Chaos Resistance",
+    "why": "Pool for the largest-hit figure. Target 3,200 Life plus 2,000 ES across all slots.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "Rare Evasion/Energy Shield helmet: +# Life, Energy Shield, Elemental and Chaos Resistances",
+    "why": "Pool and resistances.",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Rare Evasion/Energy Shield gloves: +# Life, resistances, Cast Speed if it rolls",
+    "why": "Pool and resistances.",
+    "required": true
+   },
+   {
+    "slot": "boots",
+    "name": "Rare Evasion/Energy Shield boots: % increased Movement Speed, +# Life, resistances",
+    "why": "This is a moving caster, and movement is the dodge layer.",
+    "required": true
+   },
+   {
+    "slot": "ring1",
+    "name": "The Sentry (new 1.0 drops only: ignites deal damage 10% faster per Ignite inflicted recently, up to 200%, line 502)",
+    "why": "Upgrade, not floor (L7, L18). +200% takes speed from 1.3 to 3.3 and run time to 1.5 s, still above the 1.0 s recast, so ×2.54 on Ignite: 488 becomes 1,240, and the floor rises from 1,463 to about 2,065. Ring slot is from memory. Rare ring stand-in: Fire resistance, Chaos resistance, Mana Regeneration.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare Ring: Chaos Resistance, Elemental Resistances, +# Life, % increased Mana Regeneration Rate",
+    "why": "Chaos to 43% raw, which Chayula's Gift doubles to the 85% cap.",
+    "required": true
+   },
+   {
+    "slot": "belt",
+    "name": "Rare Belt: +# Life, resistances, flask recovery",
+    "why": "Lone-boss recovery comes from the flask, not kills.",
+    "required": true
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask (highest base)",
+    "why": "Recovery that works with no kills.",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Backstop if the Mana line reads negative.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Ignites deal damage faster / Ignite Speed",
+    "why": "Pure DPS up to about +400% total under the tempo rule.",
+    "nodes": [
+     "8 new Ignite Speed and Fire nodes in the Mercenary section (line 796): names unread, needs a 1.0 tree import"
+    ]
+   },
+   {
+    "keyword": "Ignite Magnitude",
+    "why": "Ignite DPS and Cast on Elemental Ailment Energy alike.",
+    "nodes": []
+   },
+   {
+    "keyword": "Flammability Magnitude",
+    "why": "Ignite chance against pinnacle thresholds, which holds uptime above the 1-in-3 line.",
+    "nodes": []
+   },
+   {
+    "keyword": "Ignite Duration",
+    "why": "Not zero after all: it adds Energy (line 1016) and covers missed Ignites. Take it only when it comes free with Magnitude.",
+    "nodes": []
+   },
+   {
+    "keyword": "Spell Damage / Fire Damage / Cast Speed",
+    "why": "Fills the assumed +150% increased damage and the 1.0 s recast.",
+    "nodes": []
+   },
+   {
+    "keyword": "Spirit",
+    "why": "Cast on Elemental Ailment plus Into the Breach.",
+    "nodes": []
+   },
+   {
+    "keyword": "Chaos Resistance, maximum Life, Energy Shield",
+    "why": "43% raw Chaos resistance is enough under Chayula's Gift. The pool sets the physical hit ceiling.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Chayula's Gift (the layer the engine never spends): 85% Chaos resistance cap, and 20% of Physical taken as Chaos (line 763). A physical hit takes 0.8 + 0.2 × 0.15 = ×0.83.",
+   "Pool target: 3,200 Life + 2,000 ES = 5,200 (assumed gear budget, not read).",
+   "Largest survivable raw hit (L5): Physical 5,200 ÷ 0.83 = about 6,260. Fire, Cold or Lightning at 75% resistance: 5,200 ÷ 0.25 = 20,800. Chaos at 85%: about 34,600. What kills you is a pinnacle physical slam above about 6.3k. A moving caster dodge-rolls it, and a roll costs one Fireball (about 1.07k Hit) but not the Ignite, which runs 3.85 s on its own. A physical layer (armour or deflection) is still owed.",
+   "Evasion on hybrid Evasion/ES bases: the avoidance figure against pinnacle accuracy is unread.",
+   "Lone-boss recovery, no kills: ES recharge (about 12.5% of 2,000 = 250/s after a short delay, memory), Life regeneration from the tree (about 1.5% = 48/s, assumed), and the Life Flask. Choice of Power removes Red Flame leech; that is the price of Purple."
+  ],
+  "progression": {
+   "levelling": "Fireball from the first gem, with Ignite III or Searing Flame II as soon as they are available. Cast on Elemental Ailment (Uncut Spirit Gem level 14 minimum, cached) with Living Bomb once Spirit allows. Ascendancy: Waking Dream first, then Choice of Power.",
+   "earlyMaps": "Unravelling (Ignite option), then Chayula's Gift. Rare staff with Fire levels and Cast Speed. Cap Chaos resistance at 43% raw.",
+   "endgame": "The Sentry (new drop) and the Mercenary Ignite Speed nodes. +3 gem levels. Fill Fireball sockets 4 and 5 with read multipliers."
+  },
+  "playstyle": "Press Fireball at the boss about once a second and keep walking. Roll out of big slams: the Ignite carries 3.85 s without you. Packs pop with Living Bombs by themselves. When a bomb's Infusion is collected, the next Fireball throws a ring of firebolts. On screen (memory): purple flame wisps near you, so walk through them; a buff counter for Purple stacks (aim for 3 or more); and the Cast on Elemental Ailment Energy bar on its skill icon. Mana Flask rule: drink when the globe is below a third.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "Ignite chance against a pinnacle Ailment Threshold from a 1,073 Hit is unread (L20). Below 1 in 3 per cast, uptime falls under 80% and the floor drops toward 1,073.",
+   "Cast on Elemental Ailment on a pinnacle: boss Power (memory) and threshold size are unread. Living Bomb is priced at zero there; the swap to Overwhelming Presence is named.",
+   "Into the Breach's Spirit cost is unread. Spirit from quests plus the amulet (memory) may not cover 100 plus the Breach; Atziri's Communion is the named fallback.",
+   "Fireball's Mana cost with 3 supports is unread. Assumed about 35 per cast (35/s) against about 45/s regeneration (700 Mana, 4% base plus 60% increased, memory): +10/s. If negative, the Mana Flask covers it and the pool lasts about 70 s.",
+   "Ignite stacking (only the strongest deals damage) is memory. If the most recent replaces it instead, Living Bomb's Ignite could undercut Fireball's on bosses.",
+   "Boss Fire resistance is assumed 0% (memory).",
+   "The +150% increased-damage budget is assumed, not read."
+  ],
+  "evidence": [
+   {
+    "claim": "Waking Dream grants Into the Breach; Choice of Power makes all Flames Purple with 50% Remnant effect and range; Embrace the Darkness gives no Spirit",
+    "source": "data/poe2db/pre/Acolyte_of_Chayula.txt (unchanged in 1.0 notes except lines 759–763)",
+    "rank": "released"
+   },
+   {
+    "claim": "Purple Flame: 7% damage as extra Chaos, 8 s, up to 10 stacks; a Flame manifests within 8.5 m every 1.4 s",
+    "source": "Flame_of_Chayula.txt, Into_the_Breach.txt",
+    "rank": "released"
+   },
+   {
+    "claim": "Chayula's Gift adds 20% of Physical taken as Chaos",
+    "source": "Version_1.0.0.txt line 763",
+    "rank": "released"
+   },
+   {
+    "claim": "Fireball: 1.20 s cast, usable while moving, consumes a Fire Infusion for a ring of firebolts; 266–399 at gem 20",
+    "source": "Fireball.txt; line 902",
+    "rank": "released"
+   },
+   {
+    "claim": "Living Bomb: 0.60 s cast, explodes after 200% of Ailment Threshold dealt, 340–510 at gem 20; per-enemy seed; Infusion auto-collected",
+    "source": "Living_Bomb.txt; lines 895, 908",
+    "rank": "released"
+   },
+   {
+    "claim": "Cast on Elemental Ailment: 100 Spirit, 1 Energy per Power × Ignite threshold share, 10 maximum Energy per 0.1 s of socketed cast time; duration and magnitude both add Energy",
+    "source": "Cast_on_Elemental_Ailment.txt; line 1016",
+    "rank": "released"
+   },
+   {
+    "claim": "Overwhelming Presence: 18–24% less Elemental Ailment Threshold",
+    "source": "line 1025",
+    "rank": "released"
+   },
+   {
+    "claim": "Atziri's Communion makes Persistent skills reserve Life instead of Spirit and can socket into Into the Breach",
+    "source": "Into_the_Breach.txt support list",
+    "rank": "released"
+   },
+   {
+    "claim": "Ignite base duration 5 s; Ignite III 30% faster and 50% more Flammability; Searing Flame II ×0.8 Hit and ×1.75 Ignite; Controlled Destruction 30%",
+    "source": "lines 543, 1231, 1298, 1172",
+    "rank": "released"
+   },
+   {
+    "claim": "The Sentry: ignites 10% faster per Ignite inflicted recently, up to 200%; new drops only",
+    "source": "line 502",
+    "rank": "released"
+   },
+   {
+    "claim": "Only the strongest Ignite deals damage; pinnacle Power values; base Mana regeneration 4%",
+    "source": "memory",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "L5: largest survivable hits are given per type (Physical about 6.3k is the killer), and each dodge is priced at one Fireball, not the Ignite.",
+   "L3: one timeline. Fireball fills 1.0 s; Living Bomb is triggered and counted as clear, never added to the boss rate.",
+   "L9: Fireball sockets 4 and 5 are left open rather than filled with Xoph's Pyre (a second answer to Unravelling) or Elemental Penetration (zero at 0% resistance).",
+   "L10: the sum is rechecked. 865 + 208 = 1,073; 0.2 × 1,073 × 1.75 × 1.3 = 488; 1,073 + 0.8 × 488 = 1,463.",
+   "L13: the Mana line is given with its deficit cover. No Life is spent.",
+   "L15: Into the Breach reserves Spirit, with a drop order (Atziri's Communion first, then cut Cast on Elemental Ailment).",
+   "L16 applied to Flames: 60% pickup, so 3.4 Purple stacks, not the 5.7 maximum.",
+   "L17: Purple Chaos flows into the Ignite once, through the final Hit; gem 23 is marked extrapolated.",
+   "L18: Choice of Power's ×1.5 on Flames, The Sentry, Mercenary nodes and the firebolt ring are upside lines with the floor shown without them.",
+   "L19: Choice of Power's Purple stacks are counted (24%), and Unravelling's feed is named.",
+   "L20: the first day-one test is Ignite chance against a pinnacle.",
+   "L8: the swap rule for Cast on Elemental Ailment and Overwhelming Presence is named; the Purple buff and Energy bar are described as memory.",
+   "Persona tempo note corrected rather than kept: line 1016 makes duration worth Energy, and run time covers misses."
+  ],
+  "inCharacter": "What kills you? A physical slam above 6,260, and that is the number to raise, not a feeling to have about it. The trigger the last leg was proud of fills its meter on packs and on a pinnacle mostly decorates the skill bar, so I priced it as clear and wrote down when to sell it. The floor is 1,463 and every digit of it is on the sheet."
+ },
+ "handoff": {
+  "kept": [
+   "Fireball as the one applicator: read as usable while moving with a 1.2 s cast, and it now also consumes Living Bomb's Infusions (read).",
+   "Searing Flame II, Ignite III, Controlled Destruction: all read in the 1.0 notes, all priced.",
+   "Unravelling's Ignite option fed by Choice of Power: now counted at 24% extra Chaos.",
+   "Cast on Elemental Ailment with Living Bomb, kept as clear with a named boss swap."
+  ],
+  "changed": [
+   {
+    "what": "Ascendancy path: 'Into the Breach' as a notable became Waking Dream → Choice of Power → Unravelling → Chayula's Gift",
+    "why": "Into the Breach is the skill Waking Dream grants (cached page), so the old path wasted a slot and left the defensive notable unnamed."
+   },
+   {
+    "what": "Tempo rule: Ignite duration is no longer worth zero",
+    "why": "Line 1016 pays Energy on the Ignite's total damage, and the 3.85 s run time keeps uptime at about 80% with a 1-in-3 Ignite chance."
+   },
+   {
+    "what": "Living Bomb role: trigger became clear, priced at zero on pinnacles",
+    "why": "1 Energy per Power × a tiny threshold share cannot fill a 60 Energy meter often on a single boss; the seed also needs 200% of threshold dealt."
+   },
+   {
+    "what": "Fire Infusion value: 'unread, zero' became 'read mechanic, unpriced damage'",
+    "why": "Fireball's page says its explosion consumes a Fire Infusion for a firebolt ring."
+   }
+  ],
+  "added": [
+   "Floor DPS 1,463 on one timeline, with the full chain",
+   "Chayula's Gift as the unspent mitigation layer, with largest-hit figures per damage type",
+   "Full rare gear list with bases and mods, plus flasks",
+   "Spirit drop order with Atziri's Communion; Overwhelming Presence swap rule",
+   "Mana income line",
+   "Warning: never take Embrace the Darkness (no Spirit)"
+  ],
+  "cut": [
+   {
+    "what": "Into the Breach as an ascendancy node",
+    "why": "It is not a node; Waking Dream grants it."
+   }
+  ],
+  "forNext": "The floor rests on three unread numbers: Ignite chance per cast against a pinnacle (it needs 1 in 3), Into the Breach's Spirit cost, and Fireball's Mana cost. Run test 1 first. The physical hit ceiling of about 6.3k is the weakest defence, so add a physical layer and fill Fireball sockets 4 and 5 with read multipliers."
+ },
+ "run": {
+  "secs": 203,
+  "lookups": 9,
+  "cost": 0.9088793000000001,
+  "agent": "claude"
+ }
+}

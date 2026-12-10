@@ -1,0 +1,259 @@
+{
+ "id": "001-farmer",
+ "round": 1,
+ "persona": "farmer",
+ "personaName": "The Juiced Farmer",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "Spin Cycle: Frenzy-Bank Spiral Volley Deadeye",
+  "pitch": "A Deadeye that clears with Lightning Arrow and saves Frenzy Charges, then spends them on Spiral Volley. In 1.0 each charge gives Spiral Volley 2 chains and 60% more damage, so one spin can clear a whole pack. Tailwind keeps you fast, Sniper's Mark gives 3 charges on a map boss, and you only press three buttons per pack.",
+  "class": "Ranger",
+  "ascendancy": "Deadeye: Endless Munitions, then Gathering Winds, then Far Shot, then the Frenzy Charge Duration minor nodes (charges last longer, so you can save them between packs)",
+  "engine": "Lightning Arrow is the everyday clear. It fires an extra arrow from Endless Munitions and chains through white packs. Every hit builds Electrocute, so Combat Frenzy gives you a Frenzy Charge at most every 6 to 7 seconds. Briskwrap eats a corpse every 3 seconds with a 25% chance of a charge. Sniper's Mark on a rare gives 2 charges when it is consumed, and 3 on a unique (1.0 patch notes). When you reach a dense pack, a breach or a rare, you press Spiral Volley. It fires 25+ arrows in a circle as you spin forward. Each charge it uses adds 2 chains and 60% more damage, on top of 100% more if any charge was used. With 3 charges that is 6 chains and a big multiplier. Perpetual Charge gives each charge a 25% chance to stay. Quality gives a chance to double what each charge does. Gathering Winds gives Tailwind on every skill use, so movement speed stays high as long as you avoid getting hit. Far Shot rewards Lightning Arrow chaining across the screen. Lightning Arrow kills the trash; Spiral Volley is the bomb you save for the juice.",
+  "skills": [
+   {
+    "name": "Lightning Arrow",
+    "role": "clear",
+    "set": 1,
+    "supports": [
+     "Electrocute",
+     "Chain",
+     "Primal Armament"
+    ],
+    "why": "Fast clear with chains, and it is the Electrocute source that triggers Combat Frenzy. Attack speed is 100% of base in 1.0 (was 90%). The support line-up is speculative: Chain and Primal Armament are from pre-1.0 memory, so check them in game."
+   },
+   {
+    "name": "Spiral Volley",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Perpetual Charge",
+     "Brutality I",
+     "Hourglass"
+    ],
+    "why": "The charge dump. In 1.0 each charge gives 2 chains and 60% more damage, and 100% more if any charge is used. The 0.4 s is now Added Attack Time, so attack speed shortens it. poe2db lists Perpetual Charge, Brutality I and Hourglass as its top supports."
+   },
+   {
+    "name": "Sniper's Mark",
+    "role": "single-target",
+    "set": 1,
+    "supports": [],
+    "why": "Use it on rares and bosses: 2 charges from a rare, 3 from a unique in 1.0. Then a crit consumes it and you spin straight away with a full bank."
+   },
+   {
+    "name": "Combat Frenzy",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "30 Spirit. Gives a Frenzy Charge when you Electrocute, at most every 6.1 to 7.3 seconds. This is the steady charge source while mapping."
+   },
+   {
+    "name": "Escape Shot",
+    "role": "movement",
+    "set": 1,
+    "supports": [],
+    "why": "A backwards jump that also chills and freezes. In 1.0 it travels 15% less and has a 0.5 s minimum use time, so it is for escaping, not for travel. Tailwind does the travelling."
+   },
+   {
+    "name": "Wind Dancer",
+    "role": "utility",
+    "set": 1,
+    "supports": [],
+    "why": "Speculative filler for evasion. In 1.0 it has 40% more damage per stage (was 50%). Drop it for a Herald if Spirit allows."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Bow: +1/+2 projectile skill levels, % lightning added to attacks, attack speed, crit chance",
+    "why": "Both main skills scale from the bow. Rare bows are the main damage upgrade.",
+    "required": true
+   },
+   {
+    "slot": "offhand",
+    "name": "Rare Quiver: +1 arrow, attack speed, crit",
+    "why": "Extra arrows help both clear skills.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Briskwrap",
+    "why": "Reworked in 1.0: Deflection equal to 20-30% of Evasion, and it eats a corpse every 3 s for flask charges and a 25% chance of a Frenzy Charge. That is about one free charge every 12 s, plus flask sustain with no flask upkeep. Existing copies do not get the new mods.",
+    "required": true
+   },
+   {
+    "slot": "boots",
+    "name": "Rare boots with 30-35% movement speed, resistances, evasion",
+    "why": "Maps per hour depends on movement speed. Tailwind adds on top.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "Rare evasion helmet: life, resistances, +1 Frenzy Charge if it rolls",
+    "why": "1.0 cut most maximum-charge sources from the tree, so gear has to fill that gap.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: +projectile skill levels, Spirit, crit multiplier",
+    "why": "Spirit for Combat Frenzy and a Herald; gem levels for damage.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: lightning added to attacks, resistances, rarity",
+    "why": "Damage and loot. On juiced maps, item rarity is part of the farming strategy.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: attack speed, resistances",
+    "why": "Spiral Volley now scales with attack speed.",
+    "required": false
+   },
+   {
+    "slot": "belt",
+    "name": "Rare belt: life, flask charges, resistances",
+    "why": "Briskwrap already supplies flask charges, so take life and resistances.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life flask",
+    "why": "Briskwrap refills it from corpses.",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana flask",
+    "why": "Spiral Volley costs 31-64 mana, and Briskwrap refills mana flasks too.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm or Stone Charm for whichever ailment juice brings",
+    "why": "Stops freezes and stuns, which cost the most time in juiced maps.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Projectile Damage",
+    "why": "Both main skills are projectiles.",
+    "nodes": []
+   },
+   {
+    "keyword": "Attack Speed",
+    "why": "Spiral Volley's added time now scales down with attack speed, and Lightning Arrow clears faster.",
+    "nodes": []
+   },
+   {
+    "keyword": "Maximum Frenzy Charges",
+    "why": "In 1.0 only the notables that used to give +2 still give charges, now +1 each, so path to every one you can reach. Each extra charge is 2 more chains and 60% more damage.",
+    "nodes": []
+   },
+   {
+    "keyword": "Frenzy Charge Duration",
+    "why": "Lets you keep charges between packs and spend them on the next pack.",
+    "nodes": []
+   },
+   {
+    "keyword": "Lightning Damage / Electrocute Buildup",
+    "why": "Faster Electrocute means Combat Frenzy triggers as soon as its cooldown is up.",
+    "nodes": []
+   },
+   {
+    "keyword": "Critical Hit Chance",
+    "why": "Sniper's Mark needs a crit to give its charges.",
+    "nodes": []
+   },
+   {
+    "keyword": "Movement Speed",
+    "why": "Maps per hour.",
+    "nodes": []
+   },
+   {
+    "keyword": "Evasion Rating / Deflection",
+    "why": "Gathering Winds Tailwind is lost when hit, so not getting hit keeps you fast.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Evasion as the main layer, about 60-70% chance to evade with Briskwrap and the tree (rough estimate)",
+   "Deflection from Briskwrap: 20-30% of Evasion as Deflection Rating",
+   "Life pool of about 4,500-5,000 by early red maps",
+   "Resistances capped at 75%; chaos resistance from rares",
+   "Flask uptime from Briskwrap corpses (1-3 life and mana flask charges every 3 s)",
+   "The Tailwind loop: getting hit costs speed, so the screen-wide clear is itself a defence"
+  ],
+  "progression": {
+   "levelling": "Lightning Arrow from the start; take Escape Shot early. Pick up Sniper's Mark by about level 22 so you learn the habit early. Add Spiral Volley when you can use it (gem level 52 or so). Ascend Endless Munitions first, then Gathering Winds.",
+   "earlyMaps": "Lightning Arrow for everything; Spiral Volley with 1-2 charges on rares. Run Combat Frenzy as soon as Spirit allows. Use rare body armour until Briskwrap.",
+   "endgame": "Briskwrap plus 4-5 Frenzy Charges. Play breach- or ritual-heavy maps where packs bunch up. Lightning Arrow on the way in, then one Spiral Volley in the middle of each dense pack. Add rarity and quantity juice as the clear allows."
+  },
+  "playstyle": "Hold Lightning Arrow while moving. Tailwind stacks and the screen empties as you go. Keep the frenzy counter in view: when a dense pack or a rare appears, Sniper's Mark the rare, spin Spiral Volley into the pack and keep moving. Escape Shot only when you are about to get hit. That is three buttons per pack, often two, with no channelling.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "Charge supply is the weak point: Combat Frenzy at most every 6-7 s, Briskwrap's 25% roll every 3 s, Sniper's Mark on a 6 s cooldown. On white packs you get roughly 1 charge every 3-4 s. If that feels slow, use Spiral Volley only on juiced or rare packs.",
+   "Briskwrap's new mods are on newly dropped copies only, and I have not checked whether it drops widely enough at launch.",
+   "1.0 removed most maximum Frenzy Charge sources from the tree. If the remaining +1 notables are far from the Ranger start, the bank shrinks to about 3, which still gives 6 chains.",
+   "The Lightning Arrow supports (Electrocute, Chain, Primal Armament) come from pre-1.0 memory; I have not checked the 1.0 names or numbers.",
+   "Spiral Volley's quality doubling chance is 10% per the 1.0 lists (was 20%), a small loss.",
+   "Escape Shot is clunkier in 1.0 (15% less distance, 0.5 s minimum use time). Movement depends on Tailwind and boots."
+  ],
+  "evidence": [
+   {
+    "claim": "Spiral Volley: 60% more damage per Frenzy Charge consumed (was 30%), 2 chains per charge (was 1), +0.4 s is now Added Attack Time",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 867",
+    "rank": "released"
+   },
+   {
+    "claim": "Spiral Volley: charge-benefit doubling chance is 10% (was 20%)",
+    "source": "Version_1.0.0.txt line 676; poe2db Spiral Volley page",
+    "rank": "released"
+   },
+   {
+    "claim": "Sniper's Mark gives 1/2/3 Frenzy Charges on normal-magic/rare/unique",
+    "source": "Version_1.0.0.txt line 866",
+    "rank": "released"
+   },
+   {
+    "claim": "Briskwrap rework: Deflection 20-30% of Evasion, eats a corpse every 3 s, 25% chance of a Frenzy Charge, flask charges",
+    "source": "Version_1.0.0.txt line 212-214",
+    "rank": "released"
+   },
+   {
+    "claim": "Tree maximum-charge sources removed except the former +2 notables, now +1",
+    "source": "Version_1.0.0.txt line 806",
+    "rank": "released"
+   },
+   {
+    "claim": "Lightning Arrow attack speed is 100% of base (was 90%)",
+    "source": "Version_1.0.0.txt line 861",
+    "rank": "released"
+   },
+   {
+    "claim": "Combat Frenzy: a Frenzy Charge on Freeze/Electrocute/Pin, at most every 6.1-7.3 s, 30 Spirit",
+    "source": "poe2db Combat Frenzy page (pre-1.0 numbers; not in the 1.0 notes)",
+    "rank": "memory"
+   },
+   {
+    "claim": "Deadeye has Endless Munitions (+1 projectile), Far Shot, Gathering Winds (Tailwind on skill use) and Frenzy Charge Duration nodes",
+    "source": "poe2db Deadeye page (pre-1.0); the 1.0 notes change only wording on Gathering Winds",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "none yet: first round"
+  ],
+  "inCharacter": "Three buttons and you never stop moving, which is how you get maps per hour. Lightning Arrow fills the bank, and Spiral Volley empties the breach with six chains on every arrow. You only need enough damage to delete the pack, so put the rest into Tailwind and rarity and go to the next map."
+ },
+ "run": {
+  "secs": 87,
+  "lookups": 6,
+  "cost": 0.4708388,
+  "agent": "claude"
+ }
+}

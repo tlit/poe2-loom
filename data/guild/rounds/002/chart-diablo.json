@@ -1,0 +1,970 @@
+{
+ "before": {
+  "nodes": [
+   {
+    "id": "hrimnors-hymn",
+    "label": "Hrimnor's Hymn",
+    "type": "gear",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Two-handed mace unique, taken from memory; adds an extra Aftershock to Slams",
+    "detail": [
+     "Listed as optional; a rare mace is the fallback",
+     "1.0: its Aftershock now stacks with other Aftershock chances",
+     "Base damage not checked against a rare"
+    ]
+   },
+   {
+    "id": "supercharged-slam",
+    "label": "Supercharged Slam",
+    "type": "skill",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Channelled slam meant to prime packs for stun; labelled clear",
+    "detail": [
+     "Builds stages, 40% more damage per stage",
+     "1.0: can be charged while moving",
+     "1.0: Stun Buildup cut to 100% more, from 300% (not noticed)",
+     "Level 41, so nothing primes before then"
+    ],
+    "supports": [
+     "Brutality I",
+     "Heft",
+     "Fist of War I"
+    ]
+   },
+   {
+    "id": "earthbreaker",
+    "label": "Earthbreaker",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "35% Surpassing chance for your own Slams to cause an extra Aftershock",
+    "detail": [
+     "1.0: up from 25%",
+     "Taken second, after Stone Skin"
+    ]
+   },
+   {
+    "id": "aftershock",
+    "label": "Aftershock",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "A second slam where the first landed, adding more stun buildup",
+    "detail": [
+     "Sources: Earthbreaker and Hrimnor's Hymn"
+    ]
+   },
+   {
+    "id": "primed-for-stun",
+    "label": "Primed for Stun",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Stun bar nearly full; Boneshatter can only Heavy Stun a Primed enemy",
+    "detail": [
+     "Boneshatter 'Cannot cause Stun buildup'",
+     "So something else has to prime first"
+    ]
+   },
+   {
+    "id": "boneshatter",
+    "label": "Boneshatter",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Main button: Heavy Stuns Primed enemies, which sets off a Shockwave",
+    "detail": [
+     "Cannot build stun itself",
+     "1.0: Endurance Charges on stun, 100% base + 0.45 s attack time"
+    ],
+    "supports": [
+     "Brutality I",
+     "Heft",
+     "Impact Shockwave",
+     "Concentrated Area"
+    ]
+   },
+   {
+    "id": "crushing-impacts",
+    "label": "Crushing Impacts",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Your Hits are Crushing Blows; helps stuns land",
+    "detail": [
+     "Pre-1.0 page text"
+    ]
+   },
+   {
+    "id": "heavy-stun",
+    "label": "Heavy Stun",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Enemy knocked out; sets off the Shockwave, Glory and charges",
+    "detail": [
+     "Slow to land on bosses"
+    ]
+   },
+   {
+    "id": "shockwave",
+    "label": "Boneshatter Shockwave",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Area burst worth 200–724% Attack Damage on a Heavy Stun",
+    "detail": [
+     "50% more against Unique enemies"
+    ]
+   },
+   {
+    "id": "endurance-charges",
+    "label": "Endurance Charges",
+    "type": "resource",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "1/2/3 per Boneshatter stun in 1.0; what they give is from memory",
+    "detail": [
+     "'Some damage reduction' (from memory)"
+    ]
+   },
+   {
+    "id": "glory",
+    "label": "Glory",
+    "type": "resource",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Meter filled from Heavy Stuns (100% of Monster Power); 20 to use",
+    "detail": [
+     "1.0: chance to not use up Glory cut to 20% from 50% (not noticed)"
+    ]
+   },
+   {
+    "id": "hammer-of-the-gods",
+    "label": "Hammer of the Gods",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "The ultimate: a hammer for 1196–1529% that takes 2.5 s to land",
+    "detail": [
+     "1.0: Hammerfall duration cannot be scaled",
+     "A moving boss can walk out of it",
+     "Level 52"
+    ],
+    "supports": [
+     "Brutality I",
+     "Heft",
+     "Concentrated Area"
+    ]
+   },
+   {
+    "id": "infernal-cry",
+    "label": "Infernal Cry",
+    "type": "skill",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Warcry before packs, mostly for flavour",
+    "detail": [
+     "No supports",
+     "No plan to Empower a slam with it"
+    ],
+    "supports": []
+   },
+   {
+    "id": "armour-life",
+    "label": "Armour and Life",
+    "type": "defence",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Stone Skin, Hulking Form, 8–12k Armour and 5k Life, all unsourced",
+    "detail": [
+     "No charm, no ailment answer",
+     "Recovery is one Life Flask",
+     "Stun-lock counted as a defence"
+    ]
+   },
+   {
+    "id": "clear",
+    "label": "Map clear",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Channel, slam, then pop the pack with Boneshatter",
+    "detail": [
+     "Channel before every pack",
+     "No movement skill"
+    ]
+   },
+   {
+    "id": "boss-damage",
+    "label": "Boss damage",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Shockwave each stun window plus a rare, slow Hammer",
+    "detail": [
+     "No damage figure",
+     "No Armour Break or Exposure"
+    ]
+   },
+   {
+    "id": "survival",
+    "label": "Survival",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Armour, Life, charges and stun-lock",
+    "detail": [
+     "Stun-lock does nothing against stun-resistant bosses"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "hrimnors-hymn",
+    "to": "aftershock",
+    "kind": "scales",
+    "label": "extra Aftershock"
+   },
+   {
+    "from": "earthbreaker",
+    "to": "aftershock",
+    "kind": "scales",
+    "label": "35% extra Aftershock"
+   },
+   {
+    "from": "supercharged-slam",
+    "to": "aftershock",
+    "kind": "triggers",
+    "label": "slam lands"
+   },
+   {
+    "from": "infernal-cry",
+    "to": "supercharged-slam",
+    "kind": "scales",
+    "label": "warcry first"
+   },
+   {
+    "from": "supercharged-slam",
+    "to": "primed-for-stun",
+    "kind": "enables",
+    "label": "stun buildup"
+   },
+   {
+    "from": "aftershock",
+    "to": "primed-for-stun",
+    "kind": "enables",
+    "label": "more buildup"
+   },
+   {
+    "from": "primed-for-stun",
+    "to": "boneshatter",
+    "kind": "enables",
+    "label": "ready to pop"
+   },
+   {
+    "from": "boneshatter",
+    "to": "heavy-stun",
+    "kind": "triggers",
+    "label": "strike on Primed"
+   },
+   {
+    "from": "crushing-impacts",
+    "to": "heavy-stun",
+    "kind": "scales",
+    "label": "Crushing Blows"
+   },
+   {
+    "from": "heavy-stun",
+    "to": "shockwave",
+    "kind": "triggers",
+    "label": "on Heavy Stun"
+   },
+   {
+    "from": "heavy-stun",
+    "to": "glory",
+    "kind": "converts",
+    "label": "Monster Power"
+   },
+   {
+    "from": "heavy-stun",
+    "to": "endurance-charges",
+    "kind": "triggers",
+    "label": "1/2/3 charges"
+   },
+   {
+    "from": "glory",
+    "to": "hammer-of-the-gods",
+    "kind": "enables",
+    "label": "20 Glory"
+   },
+   {
+    "from": "supercharged-slam",
+    "to": "clear",
+    "kind": "scales",
+    "label": "kills trash"
+   },
+   {
+    "from": "shockwave",
+    "to": "clear",
+    "kind": "scales",
+    "label": "pack burst"
+   },
+   {
+    "from": "shockwave",
+    "to": "boss-damage",
+    "kind": "scales",
+    "label": "per stun window"
+   },
+   {
+    "from": "hammer-of-the-gods",
+    "to": "boss-damage",
+    "kind": "scales",
+    "label": "ultimate"
+   },
+   {
+    "from": "endurance-charges",
+    "to": "armour-life",
+    "kind": "sustains",
+    "label": "damage reduction"
+   },
+   {
+    "from": "armour-life",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "tank layers"
+   },
+   {
+    "from": "heavy-stun",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "stun-lock"
+   }
+  ],
+  "groups": [
+   {
+    "id": "priming",
+    "label": "Priming",
+    "note": "Channel a slam until enemies are Primed",
+    "nodes": [
+     "supercharged-slam",
+     "infernal-cry",
+     "hrimnors-hymn",
+     "earthbreaker",
+     "aftershock",
+     "primed-for-stun"
+    ]
+   },
+   {
+    "id": "stun-pop",
+    "label": "Stun and pop",
+    "note": "Boneshatter turns Primed into Heavy Stun and a Shockwave",
+    "nodes": [
+     "boneshatter",
+     "crushing-impacts",
+     "heavy-stun",
+     "shockwave",
+     "endurance-charges"
+    ]
+   },
+   {
+    "id": "ultimate",
+    "label": "The ultimate",
+    "note": "Glory from stuns pays for the hammer",
+    "nodes": [
+     "glory",
+     "hammer-of-the-gods"
+    ]
+   }
+  ]
+ },
+ "after": {
+  "nodes": [
+   {
+    "id": "hrimnors-hymn",
+    "label": "Hrimnor's Hymn",
+    "type": "gear",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Level 4 mace: 20–40% Stun Buildup and an extra Aftershock; for levelling",
+    "detail": [
+     "35–42 to 65–79 base Physical: swapped out later",
+     "Endgame: rare high-Physical mace with +levels to Melee skills",
+     "Tree Stun Buildup has to replace its 20–40%"
+    ]
+   },
+   {
+    "id": "rolling-slam",
+    "label": "Rolling Slam",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Map button from level 1; first slam has 50% more Stun buildup",
+    "detail": [
+     "No channelling",
+     "1.0: 20% more Area in place of Break Armour",
+     "Impact Shockwave cannot support a Slam"
+    ],
+    "supports": [
+     "Stun I",
+     "Impact Shockwave",
+     "Enduring Impact I"
+    ]
+   },
+   {
+    "id": "leap-slam",
+    "label": "Leap Slam",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Movement that counts as a Slam, so it makes Aftershocks too",
+    "detail": [
+     "1.0: use time at least 0.65 s"
+    ],
+    "supports": []
+   },
+   {
+    "id": "earthbreaker",
+    "label": "Earthbreaker",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "35% Surpassing chance for your own Slams to cause an extra Aftershock",
+    "detail": [
+     "Now taken at the first lab"
+    ]
+   },
+   {
+    "id": "aftershock",
+    "label": "Aftershock",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "A free second slam; Earthbreaker and Hymn chances stack in 1.0",
+    "detail": [
+     "Each one is more stun buildup"
+    ]
+   },
+   {
+    "id": "primed-for-stun",
+    "label": "Primed for Stun",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Stun bar nearly full; the cue to press Boneshatter",
+    "detail": [
+     "What it looks like on screen is from memory: check in game",
+     "Pinnacle prime time of about 8 s is a guess"
+    ]
+   },
+   {
+    "id": "boneshatter",
+    "label": "Boneshatter",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "The pop button on Primed rares and bosses",
+    "detail": [
+     "Cannot build stun itself",
+     "1.0: Endurance Charges on stun"
+    ],
+    "supports": [
+     "Brutality I",
+     "Heft",
+     "Concentrated Area"
+    ]
+   },
+   {
+    "id": "crushing-impacts",
+    "label": "Crushing Impacts",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Hits are Crushing Blows; maybe 25% more against Heavy Stunned enemies",
+    "detail": [
+     "Taken at the second lab",
+     "The 25% more is the critics' figure and isn't costed"
+    ]
+   },
+   {
+    "id": "heavy-stun",
+    "label": "Heavy Stun",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Enemy frozen in place: Shockwave, Glory, charges and a Hammer window",
+    "detail": [
+     "Whether it lasts 2.5 s is unchecked"
+    ]
+   },
+   {
+    "id": "shockwave",
+    "label": "Boneshatter Shockwave",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "200–724% Attack Damage area burst; 50% more on Uniques",
+    "detail": []
+   },
+   {
+    "id": "endurance-charges",
+    "label": "Endurance Charges",
+    "type": "resource",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "From Boneshatter and Enduring Impact I; value per charge unchecked",
+    "detail": []
+   },
+   {
+    "id": "glory",
+    "label": "Glory",
+    "type": "resource",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "20 to use; whether one Unique stun fills it is unchecked",
+    "detail": [
+     "Only 20% chance to keep Glory in 1.0"
+    ]
+   },
+   {
+    "id": "hammer-of-the-gods",
+    "label": "Hammer of the Gods",
+    "type": "skill",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Ultimate, fired right after a Heavy Stun so the 2.5 s fall can't miss",
+    "detail": [
+     "Brutality II wording is pre-1.0: in 1.0 it is 30% of damage as extra Physical and 50% less Elemental",
+     "Damage type not checked"
+    ],
+    "supports": [
+     "Brutality II"
+    ]
+   },
+   {
+    "id": "thawing-charm",
+    "label": "Thawing Charm",
+    "type": "gear",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Freeze Immunity when used; from level 22",
+    "detail": []
+   },
+   {
+    "id": "armour-life",
+    "label": "Armour, Life, Stun Threshold",
+    "type": "defence",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "10k Armour and 4.5–5k Life (guesses), plus Stone Runes for thresholds",
+    "detail": [
+     "Stone Runes: +50 to +140 Stun and Ailment Threshold",
+     "Recovery: flask, some regeneration, Hymn life on kill",
+     "Hulking Form, not Mysterious Lineage"
+    ]
+   },
+   {
+    "id": "clear",
+    "label": "Map clear",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Hold Rolling Slam; Boneshatter whatever survives",
+    "detail": [
+     "No area scaling on Rolling Slam"
+    ]
+   },
+   {
+    "id": "boss-damage",
+    "label": "Boss damage",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Roughly 350–450% weapon damage per second, from two guesses",
+    "detail": [
+     "Still no Armour Break or Exposure"
+    ]
+   },
+   {
+    "id": "survival",
+    "label": "Survival",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Layers named but not calculated; recovery thin on bosses",
+    "detail": []
+   }
+  ],
+  "edges": [
+   {
+    "from": "hrimnors-hymn",
+    "to": "aftershock",
+    "kind": "scales",
+    "label": "extra Aftershock"
+   },
+   {
+    "from": "hrimnors-hymn",
+    "to": "primed-for-stun",
+    "kind": "scales",
+    "label": "20–40% Stun Buildup"
+   },
+   {
+    "from": "earthbreaker",
+    "to": "aftershock",
+    "kind": "scales",
+    "label": "35% extra Aftershock"
+   },
+   {
+    "from": "rolling-slam",
+    "to": "aftershock",
+    "kind": "triggers",
+    "label": "slam lands"
+   },
+   {
+    "from": "leap-slam",
+    "to": "aftershock",
+    "kind": "triggers",
+    "label": "lands as Slam"
+   },
+   {
+    "from": "rolling-slam",
+    "to": "primed-for-stun",
+    "kind": "enables",
+    "label": "50% more buildup"
+   },
+   {
+    "from": "aftershock",
+    "to": "primed-for-stun",
+    "kind": "enables",
+    "label": "more buildup"
+   },
+   {
+    "from": "primed-for-stun",
+    "to": "boneshatter",
+    "kind": "enables",
+    "label": "ready to pop"
+   },
+   {
+    "from": "boneshatter",
+    "to": "heavy-stun",
+    "kind": "triggers",
+    "label": "strike on Primed"
+   },
+   {
+    "from": "crushing-impacts",
+    "to": "heavy-stun",
+    "kind": "scales",
+    "label": "Crushing Blows"
+   },
+   {
+    "from": "heavy-stun",
+    "to": "shockwave",
+    "kind": "triggers",
+    "label": "on Heavy Stun"
+   },
+   {
+    "from": "heavy-stun",
+    "to": "glory",
+    "kind": "converts",
+    "label": "Monster Power"
+   },
+   {
+    "from": "heavy-stun",
+    "to": "endurance-charges",
+    "kind": "triggers",
+    "label": "1/2/3 charges"
+   },
+   {
+    "from": "glory",
+    "to": "hammer-of-the-gods",
+    "kind": "enables",
+    "label": "20 Glory"
+   },
+   {
+    "from": "heavy-stun",
+    "to": "hammer-of-the-gods",
+    "kind": "enables",
+    "label": "boss can't move"
+   },
+   {
+    "from": "rolling-slam",
+    "to": "clear",
+    "kind": "scales",
+    "label": "kills white packs"
+   },
+   {
+    "from": "shockwave",
+    "to": "clear",
+    "kind": "scales",
+    "label": "pops survivors"
+   },
+   {
+    "from": "shockwave",
+    "to": "boss-damage",
+    "kind": "scales",
+    "label": "per stun window"
+   },
+   {
+    "from": "hammer-of-the-gods",
+    "to": "boss-damage",
+    "kind": "scales",
+    "label": "ultimate"
+   },
+   {
+    "from": "endurance-charges",
+    "to": "armour-life",
+    "kind": "sustains",
+    "label": "damage reduction"
+   },
+   {
+    "from": "armour-life",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "tank layers"
+   },
+   {
+    "from": "thawing-charm",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "Freeze Immunity"
+   }
+  ],
+  "groups": [
+   {
+    "id": "priming",
+    "label": "Priming",
+    "note": "Rolling Slam and Aftershocks fill the stun bar from level 1",
+    "nodes": [
+     "rolling-slam",
+     "leap-slam",
+     "hrimnors-hymn",
+     "earthbreaker",
+     "aftershock",
+     "primed-for-stun"
+    ]
+   },
+   {
+    "id": "stun-pop",
+    "label": "Stun and pop",
+    "note": "Boneshatter turns Primed into Heavy Stun and a Shockwave",
+    "nodes": [
+     "boneshatter",
+     "crushing-impacts",
+     "heavy-stun",
+     "shockwave",
+     "endurance-charges"
+    ]
+   },
+   {
+    "id": "ultimate",
+    "label": "The ultimate",
+    "note": "Glory from stuns; fire the hammer while the boss is stunned",
+    "nodes": [
+     "glory",
+     "hammer-of-the-gods"
+    ]
+   },
+   {
+    "id": "defences",
+    "label": "Defences",
+    "note": "Armour, Life, Stone Runes and a charm",
+    "nodes": [
+     "armour-life",
+     "thawing-charm"
+    ]
+   }
+  ]
+ },
+ "bugs": [
+  {
+   "title": "Supports used twice",
+   "detail": "Brutality I and Heft were on three skills and Concentrated Area on two, but each support can only be socketed once, so most of the gem setup could not be built. The Off-Meta Alchemist, Pinnacle Bosser, Juiced Farmer, Guide Writer, Returning Casual and Hardcore Survivalist all raised it.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Juiced Farmer",
+    "The League-Start Guide Writer",
+    "The Returning Casual",
+    "The Hardcore Survivalist"
+   ],
+   "before": [
+    "boneshatter",
+    "supercharged-slam",
+    "hammer-of-the-gods"
+   ],
+   "status": "fixed",
+   "fix": "Each support now sits on exactly one skill: stun supports on Rolling Slam, damage supports on Boneshatter and Brutality II on the Hammer.",
+   "after": [
+    "rolling-slam",
+    "boneshatter",
+    "hammer-of-the-gods"
+   ]
+  },
+  {
+   "title": "Primer nerfed and late",
+   "detail": "Supercharged Slam's Stun Buildup was cut from 300% to 100% more in 1.0. It is also a slow channel and isn't available until about level 41, so Boneshatter has nothing to pop for most of the campaign. The Pinnacle Bosser fact-checked the primer claim as wrong; the Juiced Farmer, Guide Writer, Hardcore Survivalist and Off-Meta Alchemist pushed for Rolling Slam or Earthquake.",
+   "severity": "high",
+   "factcheck": true,
+   "critics": [
+    "The Pinnacle Bosser",
+    "The Juiced Farmer",
+    "The League-Start Guide Writer",
+    "The Hardcore Survivalist",
+    "The Off-Meta Alchemist"
+   ],
+   "before": [
+    "supercharged-slam",
+    "primed-for-stun"
+   ],
+   "status": "fixed",
+   "fix": "Supercharged Slam is gone; Rolling Slam with Stun I primes from level 1 with no channelling.",
+   "after": [
+    "rolling-slam",
+    "primed-for-stun"
+   ]
+  },
+  {
+   "title": "Ultimate slow and rare",
+   "detail": "In 1.0 Hammer of the Gods keeps its Glory only 20% of the time (was 50%), and its 2.5 s fall cannot be sped up, so a moving boss walks out of it and Glory comes slowly on bosses. Every critic raised some part of this.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Juiced Farmer",
+    "Fresh Exile",
+    "The League-Start Guide Writer",
+    "The Returning Casual",
+    "The Hardcore Survivalist"
+   ],
+   "before": [
+    "hammer-of-the-gods",
+    "glory"
+   ],
+   "status": "partly",
+   "fix": "It is now fired right after a Heavy Stun so it can't miss, but how much Glory a Unique gives per stun is still unchecked.",
+   "after": [
+    "hammer-of-the-gods",
+    "glory",
+    "heavy-stun"
+   ]
+  },
+  {
+   "title": "No boss multiplier",
+   "detail": "Boss damage had no number, no Armour Break or Exposure, and the Titan picks were all defensive. The Pinnacle Bosser and Off-Meta Alchemist called power low for a mid-budget build.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Pinnacle Bosser",
+    "The Off-Meta Alchemist"
+   ],
+   "before": [
+    "boss-damage",
+    "crushing-impacts"
+   ],
+   "status": "partly",
+   "fix": "A rough 350–450% per second estimate was added and Earthbreaker moved first, but there is still no Armour Break and Crushing Impacts isn't costed.",
+   "after": [
+    "boss-damage",
+    "crushing-impacts"
+   ]
+  },
+  {
+   "title": "Thin defence layers",
+   "detail": "Armour and Life figures were unsourced, stun-lock was counted as a defence, and there was no charm, ailment answer or recovery beyond one Life Flask. The Hardcore Survivalist and Guide Writer flagged it.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Hardcore Survivalist",
+    "The League-Start Guide Writer"
+   ],
+   "before": [
+    "armour-life",
+    "survival"
+   ],
+   "status": "partly",
+   "fix": "A Thawing Charm, Stone Runes for Stun and Ailment Threshold and a chaos resistance target were added, but the numbers are still guesses and recovery is still thin.",
+   "after": [
+    "armour-life",
+    "thawing-charm",
+    "survival"
+   ]
+  },
+  {
+   "title": "Not one button",
+   "detail": "The pitch promised one main button, but you had to channel Supercharged Slam before Boneshatter could do anything, and there was no movement skill. Fresh Exile, the Returning Casual, the Hardcore Survivalist and the Juiced Farmer all noticed.",
+   "severity": "low",
+   "factcheck": false,
+   "critics": [
+    "Fresh Exile",
+    "The Returning Casual",
+    "The Hardcore Survivalist",
+    "The Juiced Farmer"
+   ],
+   "before": [
+    "supercharged-slam",
+    "boneshatter",
+    "clear"
+   ],
+   "status": "fixed",
+   "fix": "It now says honestly that there are four buttons, Rolling Slam is the one held in maps, and Leap Slam adds movement.",
+   "after": [
+    "rolling-slam",
+    "leap-slam",
+    "clear"
+   ]
+  }
+ ],
+ "newBugs": [
+  {
+   "title": "Impact Shockwave can't fit",
+   "detail": "Impact Shockwave supports only Melee Strike and Wind Attack skills, so on Rolling Slam, a Slam, that socket is empty. The Off-Meta Alchemist fact-checked it as wrong.",
+   "severity": "medium",
+   "factcheck": true,
+   "critics": [
+    "The Off-Meta Alchemist"
+   ],
+   "after": [
+    "rolling-slam"
+   ]
+  },
+  {
+   "title": "Brutality II old wording",
+   "detail": "In 1.0, Brutality II is 30% of damage as extra Physical and 50% less Elemental, not 'more Physical, no Elemental', and the Hammer's damage type was never checked. That puts a guess on the build's biggest hit.",
+   "severity": "medium",
+   "factcheck": true,
+   "critics": [
+    "The Juiced Farmer",
+    "The League-Start Guide Writer",
+    "Fresh Exile",
+    "The Returning Casual",
+    "The Off-Meta Alchemist"
+   ],
+   "after": [
+    "hammer-of-the-gods"
+   ]
+  },
+  {
+   "title": "Boss maths rests on guesses",
+   "detail": "The boss figure assumes a pinnacle primes in 8 s and one Heavy Stun fills 20 Glory, and neither is checked. Life of 4.5–5k with Hulking Form instead of Mysterious Lineage is also thin.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The Pinnacle Bosser",
+    "The Off-Meta Alchemist",
+    "The League-Start Guide Writer",
+    "The Returning Casual",
+    "The Hardcore Survivalist"
+   ],
+   "after": [
+    "boss-damage",
+    "glory",
+    "primed-for-stun"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "name": "Int-stack Ember caster",
+ "cards": [
+  {
+   "id": "r8wvs87x",
+   "type": "image",
+   "zone": "one",
+   "src": "/images/90754375ae06cd1f.png",
+   "x": 0,
+   "y": 114,
+   "w": 689,
+   "label": "",
+   "kind": "auto",
+   "z": 7,
+   "source": "confirmed"
+  },
+  {
+   "id": "36utqcy7",
+   "type": "image",
+   "zone": "pre",
+   "src": "/images/e5b3091e2ede3643.png",
+   "x": 148,
+   "y": 66,
+   "w": 340,
+   "label": "",
+   "kind": "auto",
+   "z": 3
+  },
+  {
+   "id": "3s3gubwc",
+   "type": "image",
+   "zone": "pre",
+   "src": "/images/4ab04428476c2572.png",
+   "x": 146,
+   "y": 362,
+   "w": 340,
+   "label": "",
+   "kind": "auto",
+   "z": 5
+  },
+  {
+   "id": "ag4hmaiq",
+   "type": "image",
+   "zone": "pre",
+   "src": "/images/5f6721e22bc5dc8a.png",
+   "x": 319,
+   "y": 638,
+   "w": 203,
+   "label": "",
+   "kind": "auto",
+   "z": 9
+  },
+  {
+   "id": "nnvpb4w9",
+   "type": "image",
+   "zone": "pre",
+   "src": "/images/65ce09e0ed3f9e21.png",
+   "x": 310,
+   "y": 811,
+   "w": 202,
+   "label": "",
+   "kind": "auto",
+   "z": 11
+  },
+  {
+   "id": "z0mp72u3",
+   "type": "image",
+   "zone": "pre",
+   "src": "/images/2463136fe6752157.png",
+   "x": 78,
+   "y": 654,
+   "w": 200,
+   "label": "",
+   "kind": "auto",
+   "z": 13
+  },
+  {
+   "id": "gotchas10",
+   "type": "note",
+   "zone": "one",
+   "x": 720,
+   "y": 114,
+   "w": 300,
+   "z": 14,
+   "label": "1.0 gotchas (unconfirmed)",
+   "kind": "mechanic",
+   "source": "rumour",
+   "text": "Full list with workarounds: data/gotchas-1.0.md. Fill in when the patch notes land.\n\nWRECK\n1. Kalguuran gems / Runic Ward not core\n2. Flame Breath loses compounding, or shapeshift Druid-only\n3. Xoph's Pyre reworded AND Threads of Chaos absent\n12. Compounding ignite / Flammability rules change\n\nDENT\n4. Into the Breach / Choice of Power reshaped\n5. Fireflower stops triggering charms\n6. Living Lightning no longer a minion\n8. Hollow Mask loses ally sharing or efficiency\n\nROUGH\n7. Wither becomes DoT-only\n9. Lineage supports rebalanced\n10. Empire's Grasp / Knockback changed\n11. One-copy support rule returns"
+  },
+  {
+   "id": "varnote1",
+   "type": "note",
+   "zone": "pre",
+   "x": 720,
+   "y": 66,
+   "w": 300,
+   "z": 15,
+   "label": "Variant idea",
+   "kind": "mechanic",
+   "text": "Branch of Ignite Remnants Chayula.\n\nTurn the frame into an Intelligence-stacking caster: Ember Fusillade in Cast on Dodge, Chain / Fork / Knockback on the embers with Empire's Grasp pulling everything in, Elemental Discharge scaling off Int, and the tree specced for meta-skill Energy.\n\nKeep the remnant, Ward and charm plumbing where it still pays. Flame Breath, the talisman and the set-two Rage and Combo engine retire."
+  }
+ ],
+ "split": 0.5,
+ "trees": {
+  "0-5-live-pob2": {
+   "cls": "",
+   "asc": "",
+   "allocated": []
+  }
+ },
+ "activeTree": "0-5-live-pob2",
+ "updated": 1796580000000
+}

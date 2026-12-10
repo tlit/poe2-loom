@@ -1,0 +1,466 @@
+# poe2db: Armour_Break
+# source: https://poe2db.tw/us/Armour_Break
+# fetched: 2026-12-09T00:19:53.351Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
+
+- Skilltree
+- armour_break_tracker buff
+- ArmourBreak Ref /88
+Armour Break
+Break Armour on Critical Hit with Spells equal to 5% of Physical Damage dealt
+ID
+physical20
+Icon
+PassiveSkillsHash
+32727
+Tags
+isUsed: true
+Armour Break
+Break Armour on Critical Hit with Spells equal to 5% of Physical Damage dealt
+ID
+physical21
+Icon
+PassiveSkillsHash
+53524
+Tags
+isUsed: true
+Armour Break
+Break 20% increased Armour
+ID
+physical43
+Icon
+PassiveSkillsHash
+65498
+Tags
+isUsed: true
+Armour Break
+Break 20% increased Armour
+ID
+armour_break1
+Icon
+PassiveSkillsHash
+25300
+Tags
+isUsed: true
+Armour Break
+Break 20% increased Armour
+ID
+armour_break4
+Icon
+PassiveSkillsHash
+26437
+Tags
+isUsed: true
+Armour Break
+A portion of Armour has been Broken.
+armour_break_count
+IsShowCount
+1
+BuffGroupsID
+31
+IsBuffDefinition
+1
+BuffMergeModesID
+11
+##
+Codearmour break countIsPublic0IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable1StatSemantics3
+## ArmourBreak Ref /88
+## Armour Break
+Some Skills, Items, Support Gems and other effects can Break Armour, which lowers a target's Armour by a specified amount. If this brings the target's Armour value to 0, their Armour is Fully Broken for 12 seconds, or 4 seconds for players. On top of not benefitting from Armour, non-player targets with Fully Broken Armour take 20% increased Physical damage from Hits.
+Players Break 3 times Armour against Normal Monsters and 2 times Armour against Magic Monsters.
+Bows One Hand Maces
+Wylund's Stake Smithing Hammer
+One Hand Maces
+Requires: Level 4, 11 Str
+local weapon implicit hidden % base damage is fire [50]
+Adds (4—6) to (8—10) Physical Damage
+Adds (4—6) to (8—10) Fire Damage
++(10—20) to Strength
++(20—30)% to Fire Resistance
+Hits Break (30—50) Armour
+Inflicts Elemental Exposure when this Weapon Fully Breaks Armour
+Sculpted Suffering Warpick
+One Hand Maces
+Requires: Level 22, 41 Str
++(5—10)% to Critical Damage Bonus
+Adds (21—26) to (25—31) Physical Damage
+(10—15)% increased Attack Speed
+Breaks Armour equal to 40% of damage from Hits with this weapon
+Fully Armour Broken enemies you kill with Hits Shatter
+Ironbound Warden Bow
+Bows
+Requires: Level 11, 23 Dex
+(25—35)% chance to Chain an additional time
++(100—150) to Armour
+(5—10)% increased Attack Speed
++12% to Block chance
+(3—5)% increased Block chance per 100 total Item Armour on Equipped Armour Items
+Hits with this weapon have (1—2) to (4—5) Added Physical Damage per 1% Block Chance
+Arrows Return if they have Pierced a target which had Fully Broken Armour
+Beetle Swarm
+Minion
+Persistent, Command, Duration
+Level: 19
+Requires: Level 84
+Harness Kelari's power to passively summon Beetle Minions to your aid and Consume Corpses in your Presence to cause even more to burst forth. The Beetles rush towards enemies and explode, Breaking their Armour.
+Maximum 10 Beetles
+2 second duration between summoning Beetles
+0.9 second duration between Corpse consumptions
+Summons 2 Beetles per Corpse consumed
+Modifiers to Cooldown Recovery Rate also apply to
+Beetle summoning and Corpse Consumption frequency
+Beetlebite Threaded Shoes
+Boots
+Evasion Rating: 76
+Energy Shield: 32
+Requires: Level 16, 14 Dex, 14 Int
+Grants Skill: Level 19 Beetle Swarm
+16% increased Movement Speed
+(60-120)% increased Evasion and Energy Shield
+Adds 6 to 12 Physical Damage to Attacks
+Aggravate Bleeding on Enemies when they Enter your Presence
+50% chance to Knock Back Bleeding Enemies with Hits
+Elysium Sickle Sword
+One Hand Sword
+Physical Damage: 46-77
+Critical Hit Chance: 7.00%
+Attacks per Second: 1.60
+Requires: Level 27, 24 Str, 33 Dex
+Grants Skill: Level 20 Siege of Sands
+25% increased Melee Strike Range with this weapon
+Adds 29 to 41 Physical Damage
++239 to Accuracy Rating
+14% increased Attack Speed
+23% increased Area of Effect
+Gain [SandIngrained|Sand-Ingrained] after using a Skill from Ready Stance
+Hits Break 102 Armour
+Iron RuneStack Size: 1 / 10
+Requires: Level 15
+Martial Weapon: 16% increased Physical Damage
+Wand or Staff: 25% increased Spell Damage
+Armour: 16% increased Armour, Evasion and Energy Shield
+Bonded:
+Martial Weapon: 20% increased effect of Fully Broken Armour
+Wand or Staff: Break Armour on Critical Hit with Spells equal to 12% of Physical Damage dealt
+Armour: +20 to maximum Life, +20 to maximum Mana
+Lesser Iron RuneStack Size: 1 / 10
+Martial Weapon: 14% increased Physical Damage
+Wand or Staff: 20% increased Spell Damage
+Armour: 14% increased Armour, Evasion and Energy Shield
+Bonded:
+Martial Weapon: 20% increased effect of Fully Broken Armour
+Wand or Staff: Break Armour on Critical Hit with Spells equal to 12% of Physical Damage dealt
+Armour: +20 to maximum Life, +20 to maximum Mana
+Greater Iron RuneStack Size: 1 / 10
+Requires: Level 30
+Martial Weapon: 18% increased Physical Damage
+Wand or Staff: 30% increased Spell Damage
+Armour: 18% increased Armour, Evasion and Energy Shield
+Bonded:
+Martial Weapon: 20% increased effect of Fully Broken Armour
+Wand or Staff: Break Armour on Critical Hit with Spells equal to 12% of Physical Damage dealt
+Armour: +20 to maximum Life, +20 to maximum Mana
+Perfect Iron RuneStack Size: 1 / 10
+Requires: Level 50
+Martial Weapon: 20% increased Physical Damage
+Wand or Staff: 35% increased Spell Damage
+Armour: 20% increased Armour, Evasion and Energy Shield
+Bonded:
+Martial Weapon: 20% increased effect of Fully Broken Armour
+Wand or Staff: Break Armour on Critical Hit with Spells equal to 12% of Physical Damage dealt
+Armour: +20 to maximum Life, +20 to maximum Mana
+Emergent InstinctLimited to: 1 Ancient Augment
+Requires: Level 60
+Helmets: Targets that are Blinded, Maimed, and Bleeding cannot Evade your Hits
+Gloves: Regenerate 5% of maximum Life per Second if you have used a Command Skill Recently
+Body Armours: Thorns Damage is Lucky against targets with Fully Broken Armour
+Bonded:
+Helmets: 30% increased Immobilisation buildup
+Gloves: 20% increased Life Regeneration rate
+Body Armours: 30% increased Thorns damage
+Runeforged WarpickPhysical Damage: 75-102
+Critical Hit Chance: 7%
+Attacks per Second: 1.45
+Weapon Range: 1.3
+Requires: Level 38, 68 Str
+(30—40)% increased effect of Fully Broken Armour
+Warding Rune of DisintegrationStack Size: 1 / 10
+Requires: Level 15
+Martial Weapon: Attacks Break Armour equal to 15% of maximum Runic Ward
+Bonded:
+Martial Weapon: Break 10% increased Armour
+Ancient Rune of ShatteringStack Size: 1 / 10
+Limited to: 1
+Requires: Level 30
+One Hand Maces: 40% increased effect of Fully Broken Armour
+Bonded:
+One Hand Maces: Break 50% increased Armour
+Leap Slam
+Attack, AoE, Melee, Slam, Travel, Payoff
+Jump into the air, damaging and Knocking Back enemies with your mace where you land. Enemies you would land on are
+pushed out of the way.
+Armour Breaker
+Attack, AoE, Melee, Strike, Physical
+Strike with a forceful blow, knocking enemies back and weakening their Armour.
+Sunder
+Attack, AoE, Melee, Slam, Duration, Payoff
+Slam the ground, creating a roiling fissure that damages enemies in a sequence of areas in front of you. A number of enemies hit by the wave will release a shockwave, damaging other enemies. Hitting an enemy with Fully Broken Armour applies Sundered Armour, making it take additional increased Physical damage.
+Skeletal Reaver
+Minion, Persistent, Physical
+Activate to summon aggressive, Reviving Skeletal Reavers that can enrage on Command. Skeletal Reavers do more Attack Damage and gain increased Attack speed based on their Rage
+Rolling Slam
+Attack, AoE, Melee, Slam
+Slam the ground to Stun enemies and knock them away, then continue forward and perform a devastating second Slam.
+Wind Blast
+Attack, AoE, Melee, Wind
+Batter enemies at range by generating a gust of wind as you swing. Enemies will be Dazed and Knocked Back based on how close they are to you.
+Ferocious Roar
+Warcry, Shapeshift, Bear, AoE, Nova, Meta
+Shapeshift into a Bear and roar in defiance, immediately gaining Rage if there are enemies nearby and Empowering subsequent Attacks to Break Armour. Alternatively, socketing a human-form Warcry into this Skill triggers that Warcry instead, and augments its damage and area. This Skill's cooldown can be bypassed by expending an Endurance Charge.
+Exploit Weakness
+Support, Payoff
+Supports any skill that Hits enemies, causing them to deal more Damage against enemies with Broken Armour but preventing them from Breaking Armour themselves. Cannot support skills that Consume Broken Armour.
+Devastate
+Support
+Supports any skill that Hits enemies, causing them to apply Broken Armour to enemies when causing a Heavy Stun to enemies.
+Corrosion
+Support, Physical, Chaos
+Supports any skill that Hits enemies, causing Poison it applies to also Break enemy Armour. Cannot support skills that Consume Fully Broken Armour.
+Poisonburst Arrow
+Attack, AoE, Projectile, Chaos, Duration, Repeatable
+Fire a virulent arrow that creates a burst of Poison on hit, affecting all enemies in an area.
+Resonating Shield
+Attack, AoE, Melee, Sustained, Physical, Channelling
+Repeatedly hammer your Shield with your weapon causing damaging shockwaves in an area around you. Enemies hit by the shockwave lose Armour for a duration. While Channelling Resonating Shield, your Shield is raised and you will Block all incoming Blockable hits.
+Break Endurance
+Support
+Supports any skill that Hits enemies, giving it a chance to gain an Endurance Charge when it Fully Breaks an enemy's Armour.
+Scavenged Plating
+Buff, Persistent, Physical, Duration
+While active, uses fragments of armour scavenged from enemies to bolster your own. Fully Breaking an enemy's Armour grants you stacks of Scavenged Plating for a duration based on the enemy's Rarity, and you gain Armour and Thorns per stack. Normal enemies grant 1 stack, Magic enemies grant 2 stacks, Rare enemies grant 5 stacks and Unique enemies grant 10 stacks.
+[DNT] Hammer of Ngamahu
+Attack, AoE, Melee, Slam, Duration, Conditional
+[DNT] Build Glory by Break Armour and Igniting enemies. When you have maximum Glory you may entreat the Ancestors to crush your enemies, manifesting a massive hammer that falls from the sky onto your target, Slamming into the ground after a short duration and dealing immense damage based on your weapon.
+High Velocity Rounds
+Attack, Ammunition, Projectile, Physical, Duration, Payoff
+Load your Crossbow with Piercing bolts that apply Riven Armour to enemies with Fully Broken Armour, causing any Hits against those enemies to deal extra damage.
+Armour Piercing Rounds
+Attack, Ammunition, Projectile, Physical
+Load your Crossbow with a clip of bolts that can be fired rapidly and Break enemy Armour. Using this Skill again reloads the clip.
+Armour Demolisher I
+Support
+Supports any skill, causing Armour Break it inflicts to be stronger.
+Armour Demolisher II
+Support
+Supports any skill, causing Armour Break it inflicts to be stronger.
+Uruk's Smelting
+Support, Lineage, Physical
+Supports any skill, causing Armour Break it inflicts to be stronger. Fully Breaking Armour with Supported Skills permanently increases the Physical Damage taken by those affected, up to a cap.
+Armour Explosion
+Support, Attack, Warcry, AoE, Trigger, Fire, Payoff
+Supports Attacks and Warcries, causing them to trigger a Fiery explosion when they Fully Break an enemy's Armour.
+Armour Break I
+Support, Physical
+Supports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt.
+Armour Break II
+Support, Physical
+Supports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt. On Fully Breaking Armour with Supported Skills, you have a chance to gain an Endurance Charge.
+Armour Break III
+Support, Physical
+Supports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt. On Fully Breaking Armour with Supported Skills, you have a chance to gain an Endurance Charge.
+Break Posture
+Support, Attack
+Supports Attacks, causing them to Daze Enemies when they fully Break Armour.
+Shard Scavenger
+Buff, Persistent, Physical, Lightning, Cold, Fire, Duration
+While active, Consuming Freeze, Shock, Ignite, or Fully Broken Armour on an enemy reloads your Crossbow, restores one cooldown use for your Grenades and grants a Buff causing Crossbow Attacks to not consume bolts for a duration. This can only occur once every few seconds.
+Battershout
+Support, Warcry, AoE, Trigger, Physical, Payoff
+Supports Warcry Skills. Supported Skills Consume Fully Broken Armour to trigger Physical Damage explosions on Enemies within their range but cannot themselves Break Armour.
+Syzygy
+Support, Attack, Melee, Slam, Fire
+Supports Slam Skills you use yourself. Hits from Supported Skills are considered Crushing Blows against Enemies which are both Ignited and Fully Armour Broken. Hits with Supported Skills that Heavily Stun Ignited and Fully Armour Broken Enemies will Intimidate them.
+Undermine
+Support, Physical
+Supports Attack Skills. Supported Skills Consume Maim on hit, Breaking a percentage of the Maimed target's Armour in doing so. Supported Skills cannot themselves inflict Maim.
+Outmaneuver
+Support, Physical
+Supports Skills you use yourself which can cause Damaging Hits. Supported Skills Break Armour against Parried Enemies.
+Mark for Death
+Support, Mark, Physical
+Supports Mark Skills. Enemies affected by Supported Marks will have their Armour Broken by Physical Damage they take.
+Mark for Death II
+Support, Mark, Physical
+Supports Mark Skills. Enemies affected by Supported Marks will have their Armour Broken by Physical Damage they take.
+Tumult
+Support, Physical
+Supports Skills you use yourself which can cause Damaging Hits. Supported Skills consume a Frenzy Charge on use to powerfully Break Armour.
+Uul-Netol's Embrace
+Support, Lineage, Physical, Chaos
+Supports Skills that can cause Damaging Hits, granting extra Chaos damage and causing Chaos damage to Break Armour.
+Brittle Armour
+Support, Physical, Cold
+Supports Skills which can Hit enemies. Hits with Supported Skills which Freeze enemies cause Physical damage against them to Break their Armour while they remain Frozen.
+Rending Apex
+Support, Attack, Melee, Strike
+Supports Strikes that perform a Final Strike at the end of a combination of attacks, causing the Final Strike to Break Armour based on a portion of Attack damage dealt.
+Breachlord's Rift
+Support, Lineage, Lightning, Cold
+Supports any skill that Hits enemies, causing it to Break Armour of enemies it Freezes or Electrocutes.
+Styrn's Ferocity
+Support, Lineage, Physical
+Supports Shield Skills that Hit, causing those Hits to Crush their targets, and Physical Hits against those targets while Crushed to Break their Armour.
+Runeforged Blades
+Support, Attack, Projectile, Trigger, Payoff
+Supports Attacks you use yourself, causing them to Consume Fully Broken Armour on enemies to fire a nova of runic Projectiles at the cost of Runic Ward. The Projectiles cannot Hit the enemy from which they originated. Cannot support skills that Consume Broken Armour.
+Smash to Smithereens
+Attack, AoE, Trigger, Fire
+Blows strong enough to Heavy Stun an enemy reverberate in an area around the enemy and heavily Break Armour.
+Unbreakable
+Liquid Emotions: Ire, Isolation, Fear
+15% increased Armour
+50% reduced Armour Break taken
+10% reduced Slowing Potency of Debuffs on You
+Knight of Izaro
+Liquid Emotions: Fear, Isolation, Disgust
++12% of Armour also applies to Elemental Damage
+Gain Deflection Rating equal to 10% of Evasion Rating
+Banner Skills have 15% increased Aura Magnitudes
+25% reduced Armour Break taken
+Barrier of Venarius
+Liquid Emotions: Despair, Greed, Envy
+20% increased maximum Energy Shield
+25% reduced Armour Break taken
+Defend with 120% of Armour while not on Low Energy Shield
+Shattering Blow
+Liquid Emotions: Fear, Guilt, Guilt
+Break 50% of Armour on Heavy Stunning an Enemy
+Splintering Force
+Liquid Emotions: Envy, Paranoia, Guilt
+Minions Break Armour equal to 3% of Physical damage dealt
+Stylebender
+Liquid Emotions: Greed, Paranoia, Suffering
+Hits Break 30% increased Armour on targets with Ailments
++10 to Strength
+25% increased Physical Damage
+Cut to the Bone
+Liquid Emotions: Despair, Envy, Isolation
+Break Armour on Critical Hit with Spells equal to 10% of Physical Damage dealt
+20% increased Magnitude of Impales inflicted with Spells
+20% increased Physical Damage
+Tempered Mind
+Liquid Emotions: Isolation, Despair, Paranoia
+15% increased effect of Fully Broken Armour
++10 to Strength
+20% increased Physical Damage
+Splinters
+Liquid Emotions: Envy, Paranoia, Despair
+30% increased Stun Buildup
+Hits Break 50% increased Armour on targets with Ailments
+Material Solidification
+Liquid Emotions: Envy, Envy, Isolation
+Gain 8% of Damage as Extra Physical Damage
+15% increased effect of Fully Broken Armour
+Return to Nature
+Liquid Emotions: Fear, Guilt, Ire
+Overgrown Plant Skills Break 50% increased Armour
+Crushing Judgement
+Liquid Emotions: Greed, Isolation, Ire
+25% increased Armour Break Duration
+25% increased Attack Area Damage
+Reverberating Impact
+Break 25% increased Armour
+12% increased Area of Effect for Attacks
+The Molten One's Gift
+Liquid Emotions: Guilt, Suffering, Greed
++10% to Fire Resistance
+15% increased effect of Fully Broken Armour
+Fully Broken Armour you inflict also increases Fire Damage Taken from Hits
+Passthrough Rounds
+Liquid Emotions: Greed, Guilt, Isolation
+Projectiles Pierce enemies with Fully Broken Armour
+Breakage
+Liquid Emotions: Fear, Envy, Greed
+Break 60% increased Armour
+10% chance to Defend with 200% of Armour
+Pile On
+Liquid Emotions: Isolation, Ire, Ire
+30% increased effect of Fully Broken Armour
+Irreparable
+Liquid Emotions: Guilt, Despair, Disgust
+100% increased Armour Break Duration
+Cruel Methods
+Liquid Emotions: Suffering, Envy, Paranoia
+Break 40% increased Armour
+25% increased Physical Damage
+Eroding Chains
+Liquid Emotions: Guilt, Fear, Guilt
+Break 50% of Armour on Pinning an Enemy
+Punctured Lung
+Liquid Emotions: Fear, Guilt, Greed
+Enemies you Fully Armour Break cannot Regenerate Life
+Enemies you Fully Armour Break are Maimed
+Exposed Wounds
+15% increased chance to inflict Ailments
+Hits Break 30% increased Armour on targets with Ailments
+Storm's Rebuke
+Liquid Emotions: Melancholy, Suffering, Suffering
+Fully Broken Armour you inflict also increases Cold and Lightning Damage Taken from Hits
+Armour Break
+Ascendancy: Warbringer
+Character: Warrior
+Break 25% increased Armour
+Armour Break
+Ascendancy: Warbringer
+Character: Warrior
+Break 25% increased Armour
+Anvil's Weight
+Ascendancy: Warbringer
+Character: Warrior
+Break Armour equal to 10% of Hit Damage dealt
+Imploding Impacts
+Ascendancy: Warbringer
+Character: Warrior
+Fully Broken Armour you inflict increases all Damage Taken from Hits instead
+You can Break Enemy Armour to below 0
+Siege Mentality
+10% faster start of Energy Shield Recharge
+Break 40% increased Armour
+## Bleeding
+Bleeding is an Ailment that deals Physical damage over time, and lasts 5 seconds by default. Damage from Bleeding bypasses Energy Shield
+Bleeding deals an extra 100% damage while the target is moving, or if the Bleeding is Aggravated.
+Physical damage from Hits Contributes to Bleeding Magnitude.
+Damage does not Contribute to Bleeding chance, so it cannot be inflicted without an explicit source of Bleeding chance.
+The base Magnitude of Bleeding is Physical damage per second equal to 15% of the Pre-mitigation Physical damage of the Hit that inflicted it. This magnitude is not further affected by any modifiers to the damage you deal.
+Modifiers and Debuffs that affect the enemy's ability to mitigate damage (such as Shock) can affect the damage the enemy takes from Bleeding, but any such modifiers that specifically apply to Hit damage (such as Armour Break) do not affect Bleeding damage.
+## Armour Break below 0
+Enemies with Armour Broken below 0 have negative Armour. This means they take more Physical damage from Hits. Armour broken below 0 is capped by the enemy's base Armour.
+## Spirit Of The Wolf
+Players possessed by the Spirit Of The Wolf have 10% increased Skill Speed, 5% increased Movement Speed and Break Armour equal to 10% of Hit Damage dealt.
+Players will also periodically summon a spiritual Wolf which uses a Maiming dash attack.
+## Breaks Armour
+Monster Breaks Armour equal to 1000% of Physical Damage dealt.
+## Riven Armour
+Riven Armour is a Debuff inflicted by Hits, which stores 5% of the Pre-mitigation Physical Hit damage of the Hit that inflicts it as its Magnitude.
+The inflicter's subsequent Attack Hits against the target will gain additional unscaleable added Physical Damage equal to that magnitude.
+Enemies with Riven Armour cannot get their Armour Broken further.
+## Sundered Armour
+Sundered Armour is a Debuff that can be applied to enemies with Fully Broken Armour that increases the Physical damage they take from Hits by an additional 20%. This effect stacks with the target's normal Fully Broken Armour.
+Unless otherwise specified, modifiers to Fully Broken Armour also apply to Sundered Armour. Enemies with Sundered Armour cannot get their Armour Broken further.
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

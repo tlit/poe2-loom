@@ -1,0 +1,272 @@
+{
+ "id": "002-survivalist",
+ "round": 2,
+ "persona": "survivalist",
+ "personaName": "The Hardcore Survivalist",
+ "kind": "streamer",
+ "revisedFrom": "The Shell Game: Biting Gale Turtle Warbringer",
+ "build": {
+  "title": "The Shell Game II: Block-First Turtle Warbringer",
+  "pitch": "A one-hand mace and shield Warbringer whose defence does not depend on charges. Turtle Charm Block, tower-shield Armour and Wooden Wall's totem soak stay up whatever happens, and The Biting Gale's Deflection is a bonus layer that Boneshatter's Endurance Charges refill. It has four skill buttons and fits a controller, it can be crafted in Hardcore SSF, and when the charges run out the character is still tanky.",
+  "class": "Warrior",
+  "ascendancy": "Warbringer: Turtle Charm, then Answered Call, then Wooden Wall, then a fourth notable for stun or damage (I have not checked it against the 1.0 tree, so it is speculative). Turtle Charm now comes first because Block is the main layer and does not need charges.",
+  "engine": "In maps, hold Rolling Slam; on rares and bosses, press Boneshatter. Rolling Slam is the clear and the primer. It builds Stun on everything it hits, and once an enemy's stun bar is full it is 'Primed' (one more big hit will knock it out). Boneshatter cannot build stun itself. Instead it Heavy Stuns a Primed enemy (a long knock-out), and that sets off a Shockwave for 200 to 724% attack damage, 50% more if the enemy is Unique. In 1.0 each Boneshatter stun also gives Endurance Charges: 1 from a Normal or Magic monster, 2 from a Rare, 3 from a Unique. Enduring Impact II on Boneshatter and Enduring Impact I on Rolling Slam add 15% and 10% Surpassing chance per enemy Power to gain an extra charge on Heavy Stun. ('Surpassing' means a chance over 100% can give more than one.) The charges feed The Biting Gale: while you hold any, every hit is Deflected (it does less damage), and each deflected hit that still damages you costs one charge. Placing Ancestral Warrior Totem triggers Ancestral Spirits through Answered Call. If that spirit is the Turtle, you gain a charge every 6 s inside its aura. The totem also takes 30% of each hit through Wooden Wall and adds its own attacks. Primer for every stage: Rolling Slam from Act 1 to endgame, on packs and bosses alike. Boneshatter never clears on its own.",
+  "skills": [
+   {
+    "name": "Rolling Slam",
+    "role": "clear",
+    "set": 1,
+    "supports": [
+     "Magnified Area I",
+     "Enduring Impact I",
+     "Vanguard II"
+    ],
+    "why": "The held button in maps and the primer at every stage. It gets 20% more area in 1.0 (line 667; the same line removes its old Armour Break). Vanguard II gives 10 to 66 Guard on Stun and 15 to 300 on Heavy Stun (line 1329). Guard is a temporary shield that soaks damage before Life. Enduring Impact I adds charge income on Heavy Stun. If Enduring Impact I and II cannot both be socketed (same family), use Concentrated Area here and keep II on Boneshatter."
+   },
+   {
+    "name": "Boneshatter",
+    "role": "single-target",
+    "set": 1,
+    "supports": [
+     "Enduring Impact II",
+     "Brutality I",
+     "Concentrated Area",
+     "Heft"
+    ],
+    "why": "The payoff on Primed rares and bosses. It does the Shockwave damage and gives 1/2/3 Endurance Charges (line 918, which also gives 20% more Physical Damage at 20% quality and 0.45 s added attack time). Brutality I is now 'Gain 25% of Damage as Extra Physical, 50% less Elemental' (line 1157). The build is all Physical, so that downside costs nothing unless you wear Molten Tenet (see gear). Heft's 1.0 text is unchecked."
+   },
+   {
+    "name": "Ancestral Warrior Totem",
+    "role": "trigger",
+    "set": 1,
+    "supports": [],
+    "why": "No mana cost to place and 6% attack speed per active totem in 1.0 (lines 616, 917). Answered Call adds +1 totem, so you can have two. Each placement triggers Ancestral Spirits, and the totem is the body Wooden Wall sends damage to. I have left supports open because Escalating Totems is new and unchecked (marked speculative last round, now removed)."
+   },
+   {
+    "name": "Ancestral Spirits",
+    "role": "minion",
+    "set": 1,
+    "supports": [
+     "Meat Shield I",
+     "Magnified Area II"
+    ],
+    "why": "Not a button: it is triggered by placing the totem. The Turtle's aura scales with area since the 1.0 fix (line 1709), hence Magnified Area II (a different gem from Rolling Slam's Magnified Area I). Meat Shield I keeps the spirit alive. poe2db's own recommended list starts with these two."
+   },
+   {
+    "name": "Shield Charge",
+    "role": "movement",
+    "set": 1,
+    "supports": [],
+    "why": "Gets you about with the shield raised. Shield Wall and Resonating Shield are cut: Rolling Slam primes bosses too, and seven skills was too many."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "offhand",
+    "name": "Rare Tower Shield: high Armour, +Life, Resistances, +% Block",
+    "why": "The main layer. Block with Turtle Charm means blocked hits do 15% damage (line 592), with Block capped at 75% (poe2db Turtle Charm; no 1.0 note changes the cap).",
+    "required": true
+   },
+   {
+    "slot": "weapon",
+    "name": "Rare one-hand Mace: adds Physical Damage, % increased Physical Damage, Attack Speed, +Strength",
+    "why": "Boneshatter needs a mace. Physical only, so Brutality I's elemental downside costs nothing.",
+    "required": true
+   },
+   {
+    "slot": "body",
+    "name": "The Biting Gale (upgrade); before it, a rare Full Plate with Armour, Life and Resistances",
+    "why": "Adds 70 to 100% increased Armour, +60 to 80 Life, 10 to 15% Elemental Resistances and Deflect all Hits while you have Endurance Charges (line 265). It is the bonus layer, not the foundation: the build stands on Block, Armour and Wooden Wall without it.",
+    "required": false
+   },
+   {
+    "slot": "gloves",
+    "name": "Molten Tenet (if found) or rare Armour, Life, Resistances",
+    "why": "25 to 50% of Armour also applies to Fire, Recoup 10% of Fire damage prevented as Life, and 25 to 50% Fire Resistance (lines 255 to 259). Its 'Gain 10% of Physical as Extra Fire' is halved by Brutality I. That loss is small, and the fire armour is worth far more. Old copies are not changed, so this is an upgrade. The glove slot is from memory (it was Infernoclasp).",
+    "required": false
+   },
+   {
+    "slot": "helmet",
+    "name": "Rare: Life, Armour, Resistances, Chaos Resistance",
+    "why": "Patch resistances, with Chaos first.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare: Movement Speed, Life, Resistances",
+    "why": "Resistances and speed.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare: Strength, Life, Resistances",
+    "why": "Each point of Strength gives Ancestral Spirits 1% increased damage (poe2db).",
+    "required": false
+   },
+   {
+    "slot": "belt",
+    "name": "Rare: Life, Resistances, Life Flask charges or recovery",
+    "why": "Keeps the recovery flask going.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "The named recovery source, alongside Life Recoup from the tree.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm",
+    "why": "Freeze answer: Freeze is the death no build answered last round. The charm name is from memory.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Stone Charm or Antidote Charm",
+    "why": "Stun or Poison answer, depending on the map mods. Names are from memory.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Block chance",
+    "why": "The main layer. Warbringer's small Block nodes are 8% in 1.0 (line 599). Aim for 60% or more with the shield, up to the 75% cap.",
+    "nodes": []
+   },
+   {
+    "keyword": "Armour",
+    "why": "Physical mitigation that never runs out. It also raises Stun Threshold.",
+    "nodes": []
+   },
+   {
+    "keyword": "maximum Life",
+    "why": "The pool: 5,000 or more.",
+    "nodes": []
+   },
+   {
+    "keyword": "Recoup",
+    "why": "Recovery. The small Recoup passives are 4% in 1.0 (line 795).",
+    "nodes": []
+   },
+   {
+    "keyword": "Totem Life",
+    "why": "Wooden Wall's soak is only as good as the totem's Life, and Ancestral Spirits use totem Life modifiers too.",
+    "nodes": []
+   },
+   {
+    "keyword": "Stun Buildup",
+    "why": "Faster Priming with Rolling Slam means more Shockwaves and more charges.",
+    "nodes": []
+   },
+   {
+    "keyword": "maximum Endurance Charges",
+    "why": "A bigger bank before swarms drain Deflection.",
+    "nodes": []
+   },
+   {
+    "keyword": "Maximum Resistances / Chaos Resistance",
+    "why": "75% is the floor for Hardcore; aim for 40% or more Chaos.",
+    "nodes": []
+   },
+   {
+    "keyword": "Mace Damage / Physical Damage",
+    "why": "There is no Armour Break on the tree any more (line 811), so damage comes from plain increases.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "In plain words: Block stops most of a hit, Armour shrinks physical hits, Wooden Wall makes a totem take part of every hit, Deflection shrinks hits while you hold charges, and Guard is a temporary shield bar over your Life.",
+   "Layer 1, Block (no charges needed): 60 to 75% chance, and blocked hits do 15% damage (Turtle Charm). At 60% Block, blockable hits average 0.4 + 0.6 × 0.15 = 49% of their damage.",
+   "Layer 2, Armour (no charges needed): about 10k from a rare tower shield and Full Plate, 13 to 15k with The Biting Gale. It also applies to Fire if you find Molten Tenet.",
+   "Layer 3, Wooden Wall (needs a living totem, no charges): 30% of every hit goes to the nearest totem's Life first. You have two totems from Answered Call.",
+   "Layer 4, Deflection (bonus, needs charges): roughly 30% less damage per hit. That is about 40% base from the community wiki and pre-1.0 guides, minus The Biting Gale's 10%. Each damaging deflected hit spends one charge.",
+   "Layer 5, Guard: 15 to 300 per Heavy Stun from Vanguard II.",
+   "Pool: 5,000 to 5,500 Life, Elemental Resistances at 75%, Chaos at 40% or more.",
+   "Recovery: Life Flask, Recoup nodes, and the Molten Tenet Recoup if you have it.",
+   "Ailments: Thawing Charm for Freeze; Stone or Antidote Charm by map mod. High Armour raises your Stun Threshold.",
+   "When charges run dry in a swarm, layers 1 to 3 do not change. Recast the totem (if the spirit is the Turtle, it adds a charge every 6 s) and keep Rolling Slamming: each Normal you Boneshatter is 1 charge back."
+  ],
+  "progression": {
+   "levelling": "Rolling Slam and a mace from Act 1, a shield as soon as one drops, and Boneshatter once Rolling Slam is priming packs. Take Turtle Charm first, then Answered Call for the totem and spirits, then Wooden Wall.",
+   "earlyMaps": "Rare baseline: rare Full Plate, rare tower shield, a crafted rare mace. Aim for 50% Block, 8k Armour, 4,500 Life, capped resistances and 20% Chaos. Do not push tier until you have all four.",
+   "endgame": "Upgrades: The Biting Gale for the Deflection layer, then Molten Tenet. Push Block to 70 to 75%, Life to 5,000 or more, Chaos to 40% or more, and get a 20% quality Boneshatter with all four support sockets filled (PoE2 puts support sockets on the gem, not links on the gear)."
+  },
+  "playstyle": "Button count: 4 skills (Rolling Slam, Boneshatter, Ancestral Warrior Totem, Shield Charge) plus a Life Flask. Charms fire on their own. In maps, hold Rolling Slam and tap Boneshatter on a glowing Primed rare. On bosses, drop the totem, Rolling Slam until the stun bar fills, then Boneshatter. Boss damage is my estimate (speculative): with an endgame rare mace (~95 average Physical), +120% increased damage and the more multipliers, one Shockwave is about 4.4k on a Unique and the initial strike about 1.9k. With roughly one Heavy Stun every 6 to 8 s on a pinnacle, plus Rolling Slam and totem hits, that averages about 4 to 6k DPS. That is slow but safe, and it is the build's weak point.",
+  "budget": "low",
+  "difficulty": 2,
+  "risks": [
+   "Boss damage is low: about 4 to 6k averaged DPS by my estimate. Pinnacle enrage timers could beat it. Armour Breaker and the Armour Break supports are no help (lines 811 and 1133 remove the tree sources and turn the supports into Break Endurance).",
+   "Swarms drain Deflection quickly: three charges last about three damaging hits. Layers 1 to 3 do not depend on charges, which is why they are the base.",
+   "I cannot confirm that Ancestral Spirits always gives the Turtle. If it is random, Boneshatter is the only charge source, and Deflection lasts as long as packs do.",
+   "Deflection's 1.0 base value is unconfirmed (about 40% in community sources for pre-1.0, and one guide says 46%).",
+   "Enduring Impact I and II on two skills might be blocked as the same family; the substitute is given.",
+   "Heft and the fourth ascendancy notable are unchecked against 1.0; the charm names are from memory."
+  ],
+  "evidence": [
+   {
+    "claim": "The Biting Gale: 70-100% Armour, +60-80 Life, 10-15% Elemental Resistances, Deflect all Hits while you have Endurance Charges, -10% Deflection prevention, lose 1 charge per damaging deflected hit.",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 265",
+    "rank": "released"
+   },
+   {
+    "claim": "Boneshatter gives 1/2/3 Endurance Charges on stun by Normal or Magic/Rare/Unique, 0.45 s added attack time, 20% more Physical at 20% quality; it cannot build stun itself and Heavy Stuns Primed enemies for a 200-724% Shockwave (50% more from Uniques).",
+    "source": "Version_1.0.0.txt line 918; poe2db Boneshatter page (pre-1.0 stats)",
+    "rank": "released"
+   },
+   {
+    "claim": "Turtle Charm: 15% damage from blocked hits; maximum Block is 75%.",
+    "source": "Version_1.0.0.txt line 592; poe2db Turtle Charm page shows 'Maximum Block chance is 75%' (pre-1.0, unchanged by the notes)",
+    "rank": "released"
+   },
+   {
+    "claim": "Wooden Wall sends 30% of hit damage to the nearest totem; Warbringer small Block nodes are 8%.",
+    "source": "Version_1.0.0.txt lines 593, 599",
+    "rank": "released"
+   },
+   {
+    "claim": "The Ancestral Spirit Turtle gives an Endurance Charge every 6 s in its aura, and the aura scales with area.",
+    "source": "Version_1.0.0.txt lines 598, 1709",
+    "rank": "released"
+   },
+   {
+    "claim": "Answered Call: +1 maximum Totem, triggers Ancestral Spirits on totem summon; spirits get 1% damage per Strength and use totem Life modifiers.",
+    "source": "poe2db Answered Call and Ancestral Spirits pages",
+    "rank": "released"
+   },
+   {
+    "claim": "Enduring Impact I/II: +10%/+15% Surpassing charge chance per enemy Power on Heavy Stun; Vanguard II: 10-66 Guard on Stun, 15-300 on Heavy Stun; Brutality I: 25% of Damage as extra Physical, 50% less Elemental.",
+    "source": "Version_1.0.0.txt lines 1198, 1199, 1329, 1157",
+    "rank": "released"
+   },
+   {
+    "claim": "Deflected hits take about 40% less damage at base.",
+    "source": "Web search: poe2wiki Deflect, Sportskeeda and Mobalytics deflection guides (pre-1.0)",
+    "rank": "memory"
+   },
+   {
+    "claim": "Molten Tenet (formerly Infernoclasp): 25-50% of Armour applies to Fire, 10% of Fire prevented Recouped as Life, Gain 10% of Physical as extra Fire; existing items are unaffected.",
+    "source": "Version_1.0.0.txt lines 255-259",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L1: every support is used on one skill only. Magnified Area I is on Rolling Slam and II on the Spirits; Enduring Impact I and II are split, with a substitute named in case of a family clash.",
+   "L2: I read the whole Boneshatter line (added attack time and the quality change), Rolling Slam's line (it loses its Armour Break), Brutality I's downside, and Molten Tenet's 'existing items unaffected'.",
+   "L3: boss damage is given as an averaged figure (about 4 to 6k DPS, one Heavy Stun every 6 to 8 s), and Block is worked out as expected damage taken (49% at 60% Block).",
+   "L4: Brutality I's 50% less Elemental checked against an all-Physical payoff; the only clash is Molten Tenet's small extra Fire, and that is stated.",
+   "L5: three layers that need no charges (Block, Armour, Wooden Wall), each with a number, plus recovery (Life Flask, Recoup), ailment answers (Thawing Charm and a by-map charm) and a Chaos target of 40%.",
+   "L6: Rolling Slam is named as the primer from Act 1 to endgame; Boneshatter is listed as single-target, not clear.",
+   "L7: The Biting Gale and Molten Tenet are now upgrades, with an early-maps baseline built from rare gear.",
+   "L8: the playstyle opens with the button for maps and the one for bosses, gives a total of four buttons plus a flask, and every mechanic has a plain-words gloss.",
+   "Personal feedback: Block, Armour and Wooden Wall now come before Deflection; there is a boss damage figure; and the button count fits a controller."
+  ],
+  "inCharacter": "Count them again. Block, Armour and a totem that takes a third of every hit, and not one of those three cares how many charges you have. Deflection is the fourth layer when the charges are there, and nothing breaks when they are not. It kills slowly, and it is still alive at the end."
+ },
+ "run": {
+  "secs": 130,
+  "lookups": 10,
+  "cost": 0.7315397,
+  "agent": "claude"
+ }
+}

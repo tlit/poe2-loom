@@ -1,0 +1,1076 @@
+{
+ "title": "Tempo Ledger: Ignite-Speed Flameblast Chayula",
+ "verdict": "The build holds together. One 10-stage Flameblast release sets one big Ignite. Purple Flame Chaos joins the Ignite through Unravelling. Ancient Blooms pay for the charms, the curse and both flasks.\n\nThe power is in the overlap. A 3.85 s Ignite on a 2.27 s cycle wastes about 41% of every Ignite, so Ignite Speed is pure DPS up to ×1.69. With the Ignite worked out from the cached page (20% of the final Hit), the card's floor holds at about 10k. But that floor reads the stage multiplier one way (×8.5) and the quality line another (×1.1). Read both lines the same way and the floor is about 13.7k to 15.7k.\n\nThe biggest risks are the pinnacle Ignite chance, now that 1.0 cuts Ignite III's Flammability from 200% to 50%, and Bloom charges that may be split three ways across the charms. Either one can halve the loop. The largest slam the build survives is about 7k.",
+ "readings": [
+  {
+   "card": "guildplan",
+   "name": "Guild build plan: The Ailment Scholar",
+   "type": "other",
+   "text": "Flameblast (no cooldown in 1.0): Searing Flame II, Ignite III, Burgeon II, Steadfast II. Acolyte of Chayula: Waking Dream > Choice of Power > Unravelling (Chaos contributes to Ignite) > Chayula's Gift. Cycle 2.27 s; Ignite 5 s / 1.3 = 3.85 s. Hollow Mask Blooms feed charms and flasks; Fireflower self-hit > Ruby Charm > Bijouborne Cast on Charm Use > Flammability. Floor about 10.0k, expected about 14.5k."
+  },
+  {
+   "card": "guildfb",
+   "name": "What the Guild said",
+   "type": "other",
+   "text": "All four critics: Ignite must be 20% of the final Hit (Spell increases and Searing's ×0.8 included); the sheet gets the right number by luck. ×7.75 against ×8.5 for the stages. Bloom pickup about 60% while channelling; three charms may split the charges, giving 40-55% curse uptime. Mercenary Ignite Speed notables have not been read."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "flameblast",
+   "label": "Flameblast",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "The only button: a 10-stage channel and one big Fire nova per 2.27 s",
+   "detail": [
+    "1.0: cooldown removed (line 896); quality line is now 10% more Magnitude of Damaging Ailments per Stage (line 639), previously 40%.",
+    "75% more damage per Stage, 10 Stages, 0.25 s per Stage (cached page). 10 Stages: ×8.5 if every Stage counts, ×7.75 if the first does not.",
+    "Gem 23 average base 463 Fire (staff +2, Fireflower +1).",
+    "Burgeon II: 20% more per second channelled, up to 40% (cached), so ×1.33 at 1.67 s. Cost multiplier 120%.",
+    "Ignite III cost 120% (cached page), not the 130% the sheet assumed. Steadfast II 110%. Searing Flame II's page shows no cost multiplier.",
+    "Mana while channelling: 77 × 1.2 × 1.1 × 1.2 × 1.5 = 183/s, × 74% = 135/s against 137/s regeneration. Break-even without the flask."
+   ],
+   "supports": [
+    "Searing Flame II",
+    "Ignite III",
+    "Burgeon II",
+    "Steadfast II"
+   ],
+   "cards": [
+    "guildplan"
+   ]
+  },
+  {
+   "id": "staff",
+   "label": "Rare Ashen Staff (base from memory)",
+   "type": "gear",
+   "era": "both",
+   "confidence": "likely",
+   "summary": "+2 Fire Spell levels: ×1.52 base, plus Fire increase and Cast Speed",
+   "detail": [
+    "+2 to Level of all Fire Spell Skills takes Flameblast's average base from 305.5 to 463 (cached level table).",
+    "60–80% increased Fire Damage, 15–20% increased Cast Speed. A +3 roll is the upgrade.",
+    "The Ashen Staff base is from memory."
+   ],
+   "cards": [
+    "guildplan"
+   ]
+  },
+  {
+   "id": "fireflower",
+   "label": "Fireflower",
+   "type": "gear",
+   "era": "both",
+   "confidence": "likely",
+   "summary": "+1–4 Fire levels; 100 Fire self-hit on Ignite fires the Ruby Charm",
+   "detail": [
+    "'Take 100 Fire Damage when you Ignite an Enemy': a Fire Hit, so it meets the Ruby Charm's condition (untested whether a self-hit counts).",
+    "Each splash on you means an Ignite landed, which makes it the counter for day-one test 1.",
+    "The floor counts +1 level; +4 is ×1.52 upside. 30–40% Mana Regeneration Rate, +10–15 Spirit."
+   ],
+   "cards": [
+    "guildplan"
+   ]
+  },
+  {
+   "id": "ignite",
+   "label": "Ignite",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "20%/s of the final Hit; overwritten every 2.27 s with 1.58 s still left",
+   "detail": [
+    "Cached Ignite page: magnitude is 20% of the Hit's final damage per second, so Spell increases and Searing's ×0.8 are already in it.",
+    "Rebuilt: 0.2 × 13,106 = 2,621 × 1.75 Searing × 1.6 increased × 1.1 quality × 1.3 speed = 10,495/s before resistance (the card has 10,143).",
+    "5 s base in 1.0 (line 543) ÷ 1.3 = 3.85 s against a 2.27 s cycle: 100% uptime, 41% thrown away.",
+    "Ignite III: 50% more Flammability (cut from 200%), Ignites 30% faster (line 1231)."
+   ],
+   "cards": [
+    "guildplan",
+    "guildfb"
+   ]
+  },
+  {
+   "id": "ignite-speed",
+   "label": "Ignite Speed notables",
+   "type": "passive",
+   "era": "both",
+   "confidence": "speculative",
+   "summary": "Every 'Ignites deal damage faster' is straight DPS up to speed 2.2 (×1.69)",
+   "detail": [
+    "Pre-1.0 tree: Arsonist 18% faster, Burnout 15% faster, Searing Heat 10% faster plus 100% Flammability. Small nodes give 4% each.",
+    "1.0 adds 8 Ignite Speed and Fire nodes in the Mercenary section (line 796). None of them has been read, because no 1.0 tree is imported.",
+    "Arsonist + Burnout + Searing Heat take the speed from 1.3 to 1.73: ×1.33 Ignite DPS, and the duration (2.89 s) still covers the cycle."
+   ],
+   "cards": [
+    "guildplan"
+   ]
+  },
+  {
+   "id": "waking-dream",
+   "label": "Waking Dream",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Grants Into the Breach; required before Unravelling in 1.0",
+   "detail": [
+    "Line 759: Waking Dream is required before Unravelling."
+   ],
+   "cards": [
+    "guildplan"
+   ]
+  },
+  {
+   "id": "into-the-breach",
+   "label": "Into the Breach",
+   "type": "skill",
+   "era": "both",
+   "confidence": "likely",
+   "summary": "A Flame of Chayula every 1.21–1.4 s within 8.5 m; Persistent, reserves Spirit",
+   "detail": [
+    "Persistent with HasReservation (cached page). Socketed supports raise its Spirit cost (0.x bug fix note).",
+    "Remnant Resonance (1.0 rename of Remnant Potency II): 40% more Remnant effect, but the effect lands 5 s after pickup. The floor counts it at zero."
+   ],
+   "supports": [
+    "Remnant Resonance"
+   ],
+   "cards": [
+    "guildplan"
+   ]
+  },
+  {
+   "id": "choice-of-power",
+   "label": "Choice of Power",
+   "type": "ascendancy",
+   "era": "both",
+   "confidence": "likely",
+   "summary": "All Flames Purple: 7% of damage as extra Chaos per stack, 8 s each",
+   "detail": [
+    "Also 50% increased Remnant effect, so 10.5% per stack. The floor uses 4 stacks: +42% extra Chaos."
+   ],
+   "cards": [
+    "guildplan"
+   ]
+  },
+  {
+   "id": "purple-flames",
+   "label": "Purple Flame stacks",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "4–5 stacks on a lone boss: +2,198 Chaos per release in the floor",
+   "detail": [
+    "The only Chaos source in the build, and so the only thing Unravelling's option converts.",
+    "It reaches both the Hit and the Ignite. The Chaos share of the Hit is ×1.2 after Spell increases and Searing."
+   ],
+   "cards": [
+    "guildplan"
+   ]
+  },
+  {
+   "id": "unravelling",
+   "label": "Unravelling",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "1.0 option: your Chaos damage also contributes to Ignite magnitude",
+   "detail": [
+    "Line 761, released notes. ×1.10 to ×1.17 on the Ignite at 4 to 5 stacks."
+   ],
+   "cards": [
+    "guildplan"
+   ]
+  },
+  {
+   "id": "chayulas-gift",
+   "label": "Chayula's Gift",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Chaos Res doubled (about 82%); 20% of Physical taken as Chaos",
+   "detail": [
+    "Line 763. A fifth of every physical slam is taken at 82%, i.e. 3.6% of its size.",
+    "The Chaos part of each boss hit is what makes the Amethyst Charm fire (cached: used when you take Chaos damage from a Hit)."
+   ],
+   "cards": [
+    "guildplan"
+   ]
+  },
+  {
+   "id": "hollow-mask",
+   "label": "The Hollow Mask",
+   "type": "gear",
+   "era": "both",
+   "confidence": "solid",
+   "summary": "Grants Wildwood's Gifts; 80–100% Remnant reservation efficiency",
+   "detail": [
+    "+60–80 Life, 15% additional Physical Damage Reduction, +13% Chaos Res, −10% all Elemental Res.",
+    "The reservation efficiency also covers Into the Breach."
+   ],
+   "cards": [
+    "guildplan"
+   ]
+  },
+  {
+   "id": "wildwoods-gifts",
+   "label": "Wildwood's Gifts",
+   "type": "skill",
+   "era": "both",
+   "confidence": "solid",
+   "summary": "Granted by The Hollow Mask: an Ancient Bloom every 1.21–1.4 s",
+   "detail": [
+    "Persistent with HasReservation (cached page). Its sockets are empty on the card."
+   ],
+   "supports": [],
+   "cards": [
+    "guildplan"
+   ]
+  },
+  {
+   "id": "ancient-blooms",
+   "label": "Ancient Blooms",
+   "type": "resource",
+   "era": "both",
+   "confidence": "likely",
+   "summary": "5 charm, life-flask and mana-flask charges each; about 60% collected mid-channel",
+   "detail": [
+    "Hidden stats on the cached page. Not read: whether each charm gets 5 charges or the 5 are split across charms.",
+    "With Bijouborne's 40%: 7 charm charges per Bloom. At 60% pickup that is about 3.2 charges/s per charm."
+   ],
+   "cards": [
+    "guildplan",
+    "guildfb"
+   ]
+  },
+  {
+   "id": "bijouborne",
+   "label": "Bijouborne",
+   "type": "gear",
+   "era": "both",
+   "confidence": "solid",
+   "summary": "Grants level 11 Cast on Charm Use, +2 Charm Slots, 40–60% Charm Charges",
+   "detail": [
+    "Nothing about it in the 1.0 notes. The 'Charms cannot be used' rework is on Pragmatism, not this belt (line 284)."
+   ],
+   "cards": [
+    "guildplan"
+   ]
+  },
+  {
+   "id": "cast-on-charm-use",
+   "label": "Cast on Charm Use",
+   "type": "skill",
+   "era": "both",
+   "confidence": "likely",
+   "summary": "2 Energy per charge (×1.3), casts Flammability at 70 Energy",
+   "detail": [
+    "Ruby (20 charges) gives 52 Energy, so every second Ruby use casts. Amethyst (30 charges) gives 78 Energy, enough for a cast on its own.",
+    "Persistent; it reserves Spirit (cached page). Flammability is the socketed spell, not a support."
+   ],
+   "supports": [],
+   "cards": [
+    "guildplan"
+   ]
+  },
+  {
+   "id": "flammability",
+   "label": "Flammability",
+   "type": "skill",
+   "era": "both",
+   "confidence": "likely",
+   "summary": "−23% to −29% Fire Res for 6–7.4 s; left out of the floor",
+   "detail": [
+    "Expected line: about 85% uptime. It needs per-charm Bloom charges and 60% pickup to hold.",
+    "Efficiency II is the card's pick and earns nothing the floor counts."
+   ],
+   "supports": [
+    "Efficiency II"
+   ],
+   "cards": [
+    "guildplan"
+   ]
+  },
+  {
+   "id": "ruby-charm",
+   "label": "Ruby Charm",
+   "type": "gear",
+   "era": "both",
+   "confidence": "speculative",
+   "summary": "Used on Fire damage from a Hit: Fireflower's self-hit; 20 of 40 charges",
+   "detail": [
+    "Condition: a Fire Hit taken. Fireflower meets it. Boss physical and Chaos hits do not.",
+    "At 60% pickup, one use every 6.2 s: 4.8 curses/min × 7.4 s, about 60% uptime from the Ruby alone."
+   ],
+   "cards": [
+    "guildplan"
+   ]
+  },
+  {
+   "id": "amethyst-charm",
+   "label": "Amethyst Charm (trigger from memory: used when you take Chaos damage from a Hit)",
+   "type": "gear",
+   "era": "both",
+   "confidence": "likely",
+   "summary": "Fires on the Chaos part of boss hits: a different event from the Ruby",
+   "detail": [
+    "Cached page confirms 'Used when you take Chaos damage from a Hit', 30 of 40 charges, +18% Chaos Res buff.",
+    "It adds rate only while the boss is hitting you."
+   ],
+   "cards": [
+    "guildplan"
+   ]
+  },
+  {
+   "id": "thawing-charm",
+   "label": "Thawing Charm (memory: used when Frozen)",
+   "type": "gear",
+   "era": "both",
+   "confidence": "speculative",
+   "summary": "Breaks Freeze, which stops the channel; also takes a share of Bloom charges",
+   "detail": [
+    "If Blooms split charges across charms, this third charm takes a third of the Ruby's income."
+   ],
+   "cards": [
+    "guildplan"
+   ]
+  },
+  {
+   "id": "mana-flask",
+   "label": "Ultimate Mana Flask",
+   "type": "gear",
+   "era": "both",
+   "confidence": "likely",
+   "summary": "Bloom-fed; with the read cost multipliers the channel barely needs it",
+   "detail": [
+    "At 60% pickup, about +54/s. Channel cost (read) is about 135/s against 137/s regeneration."
+   ],
+   "cards": [
+    "guildplan"
+   ]
+  },
+  {
+   "id": "life-flask",
+   "label": "Ultimate Life Flask",
+   "type": "gear",
+   "era": "both",
+   "confidence": "likely",
+   "summary": "Bloom-fed lone-boss recovery: about 120 Life/s (memory)",
+   "detail": [
+    "Fireflower drains about 11/s, so this mostly overflows."
+   ],
+   "cards": [
+    "guildplan"
+   ]
+  },
+  {
+   "id": "channel-defence",
+   "label": "Stone Runes + Steadfast II",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Keeps the stages through slams; does not cut slam damage",
+   "detail": [
+    "Steadfast II: 100% more Ailment and 50% more Stun Threshold while channelling (cached). Two Stone Runes give +280 (line 1377).",
+    "Armour about 2,500 + 15% DR. Against a 10k slam, armour cuts about 2% (formula from memory). Largest hit survived is about 7.1k at 5,000 Life."
+   ],
+   "cards": [
+    "guildplan"
+   ]
+  },
+  {
+   "id": "boss-dps",
+   "label": "Boss DPS",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Card floor 10k; same-reading floor 13.7k to 15.7k; expected about 14.5k",
+   "detail": [
+    "Ignite 10,495 + Hit 5,773 before resistance, × 0.7 × 0.9 movement tax = 10.2k at ×8.5 and ×1.1 quality.",
+    "Low pair (×7.75 stages, ×1.9 quality): about 13.7k. High pair (×8.5, ×2.0): about 15.7k.",
+    "Ignite Speed to 2.2: up to ×1.69 more on the Ignite share."
+   ],
+   "cards": [
+    "guildplan",
+    "guildfb"
+   ]
+  },
+  {
+   "id": "survival",
+   "label": "Survival",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "About 5,000 Life, largest slam about 7k; the Ignite burns through dodges",
+   "detail": [
+    "A dodge cancels the channel. It costs the Hit share (about 35%) of one cycle, not the Ignite, which keeps burning for 3.85 s."
+   ],
+   "cards": [
+    "guildplan"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "staff",
+   "to": "flameblast",
+   "kind": "scales",
+   "label": "+2 levels, ×1.52"
+  },
+  {
+   "from": "fireflower",
+   "to": "flameblast",
+   "kind": "scales",
+   "label": "+1 level"
+  },
+  {
+   "from": "flameblast",
+   "to": "ignite",
+   "kind": "enables",
+   "label": "one big Hit per release"
+  },
+  {
+   "from": "ignite-speed",
+   "to": "ignite",
+   "kind": "scales",
+   "label": "faster up to ×1.69"
+  },
+  {
+   "from": "ignite",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "about 65% of damage"
+  },
+  {
+   "from": "flameblast",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "Hit about 35%"
+  },
+  {
+   "from": "waking-dream",
+   "to": "into-the-breach",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "waking-dream",
+   "to": "unravelling",
+   "kind": "requires",
+   "label": "needed first in 1.0"
+  },
+  {
+   "from": "into-the-breach",
+   "to": "purple-flames",
+   "kind": "enables",
+   "label": "Flame every 1.3 s"
+  },
+  {
+   "from": "choice-of-power",
+   "to": "purple-flames",
+   "kind": "converts",
+   "label": "all Flames Purple"
+  },
+  {
+   "from": "purple-flames",
+   "to": "flameblast",
+   "kind": "scales",
+   "label": "10.5% extra Chaos/stack"
+  },
+  {
+   "from": "purple-flames",
+   "to": "unravelling",
+   "kind": "enables",
+   "label": "only Chaos source"
+  },
+  {
+   "from": "unravelling",
+   "to": "ignite",
+   "kind": "converts",
+   "label": "Chaos into magnitude"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "wildwoods-gifts",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "into-the-breach",
+   "kind": "sustains",
+   "label": "Remnant reservation efficiency"
+  },
+  {
+   "from": "wildwoods-gifts",
+   "to": "ancient-blooms",
+   "kind": "enables",
+   "label": "Bloom per 1.3 s"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "ruby-charm",
+   "kind": "sustains",
+   "label": "charm charges"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "amethyst-charm",
+   "kind": "sustains",
+   "label": "charm charges"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "thawing-charm",
+   "kind": "sustains",
+   "label": "charm charges"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "mana-flask",
+   "kind": "sustains",
+   "label": "5 charges each"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "life-flask",
+   "kind": "sustains",
+   "label": "5 charges each"
+  },
+  {
+   "from": "ignite",
+   "to": "fireflower",
+   "kind": "triggers",
+   "label": "100 Fire self-hit"
+  },
+  {
+   "from": "fireflower",
+   "to": "ruby-charm",
+   "kind": "triggers",
+   "label": "Fire damage from a Hit"
+  },
+  {
+   "from": "chayulas-gift",
+   "to": "amethyst-charm",
+   "kind": "triggers",
+   "label": "Chaos damage from a Hit"
+  },
+  {
+   "from": "bijouborne",
+   "to": "cast-on-charm-use",
+   "kind": "enables",
+   "label": "level 11 skill"
+  },
+  {
+   "from": "ruby-charm",
+   "to": "cast-on-charm-use",
+   "kind": "triggers",
+   "label": "52 Energy"
+  },
+  {
+   "from": "amethyst-charm",
+   "to": "cast-on-charm-use",
+   "kind": "triggers",
+   "label": "78 Energy"
+  },
+  {
+   "from": "thawing-charm",
+   "to": "cast-on-charm-use",
+   "kind": "triggers",
+   "label": "Energy when Frozen"
+  },
+  {
+   "from": "cast-on-charm-use",
+   "to": "flammability",
+   "kind": "triggers",
+   "label": "at 70 Energy"
+  },
+  {
+   "from": "flammability",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "−23 to −29% Fire Res"
+  },
+  {
+   "from": "mana-flask",
+   "to": "flameblast",
+   "kind": "sustains",
+   "label": "channel mana"
+  },
+  {
+   "from": "life-flask",
+   "to": "survival",
+   "kind": "sustains",
+   "label": "about 120 Life/s"
+  },
+  {
+   "from": "chayulas-gift",
+   "to": "survival",
+   "kind": "sustains",
+   "label": "a fifth of slams at 82%"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "survival",
+   "kind": "sustains",
+   "label": "15% Phys DR, Life"
+  },
+  {
+   "from": "channel-defence",
+   "to": "flameblast",
+   "kind": "sustains",
+   "label": "stages survive slams"
+  },
+  {
+   "from": "channel-defence",
+   "to": "survival",
+   "kind": "sustains",
+   "label": "no stun lock"
+  }
+ ],
+ "groups": [
+  {
+   "id": "ignite-engine",
+   "label": "Ignite Tempo Engine",
+   "note": "One big release sets an Ignite that outlives the cycle; speed turns the overlap into DPS",
+   "nodes": [
+    "flameblast",
+    "staff",
+    "ignite",
+    "ignite-speed"
+   ]
+  },
+  {
+   "id": "chaos-into-ignite",
+   "label": "Purple Chaos Ignite",
+   "note": "Chayula's Flames add Chaos, and Unravelling folds it into the Ignite",
+   "nodes": [
+    "waking-dream",
+    "into-the-breach",
+    "choice-of-power",
+    "purple-flames",
+    "unravelling"
+   ]
+  },
+  {
+   "id": "bloom-economy",
+   "label": "Bloom Economy",
+   "note": "The Hollow Mask's Blooms pay for charms and both flasks",
+   "nodes": [
+    "hollow-mask",
+    "wildwoods-gifts",
+    "ancient-blooms",
+    "mana-flask",
+    "life-flask"
+   ]
+  },
+  {
+   "id": "curse-loop",
+   "label": "Charm Curse Loop",
+   "note": "Self-hits and boss Chaos hits use charms, which cast Flammability",
+   "nodes": [
+    "fireflower",
+    "ruby-charm",
+    "amethyst-charm",
+    "thawing-charm",
+    "bijouborne",
+    "cast-on-charm-use",
+    "flammability"
+   ]
+  },
+  {
+   "id": "rooted-defence",
+   "label": "Rooted Defence",
+   "note": "What keeps a held channel alive and unbroken",
+   "nodes": [
+    "chayulas-gift",
+    "channel-defence"
+   ]
+  }
+ ],
+ "keywords": [
+  {
+   "keyword": "Ignites you inflict deal Damage",
+   "why": "Pure DPS until the Ignite's duration matches the 2.27 s cycle (speed 2.2, ×1.69 over Ignite III alone)",
+   "priority": "core",
+   "era": "pre",
+   "nodes": [
+    "Arsonist",
+    "Burnout",
+    "Searing Heat"
+   ],
+   "verified": true
+  },
+  {
+   "keyword": "Ignite Speed (Mercenary section, 1.0)",
+   "why": "8 new Ignite Speed and Fire nodes (line 796). These are the headline upgrade, but none has been read yet",
+   "priority": "core",
+   "era": "one",
+   "nodes": [],
+   "verified": false
+  },
+  {
+   "keyword": "Flammability Magnitude",
+   "why": "Pinnacle Ignite chance after 1.0 cuts Ignite III to 50% more. Every missed Ignite costs uptime",
+   "priority": "core",
+   "era": "pre",
+   "nodes": [
+    "Searing Heat",
+    "Fulmination",
+    "Firestarter",
+    "Incendiary"
+   ],
+   "verified": true
+  },
+  {
+   "keyword": "Ignite Magnitude",
+   "why": "Scales the Ignite, which is about 65% of the damage. Skip the duration half of mixed nodes",
+   "priority": "strong",
+   "era": "pre",
+   "nodes": [
+    "Slow Burn"
+   ],
+   "verified": true
+  },
+  {
+   "keyword": "Cast Speed",
+   "why": "Shortens the cycle: more Hits, and the Ignite overlap holds",
+   "priority": "strong",
+   "era": "pre",
+   "nodes": [
+    "Spiral into Mania",
+    "Mental Alacrity",
+    "Wellspring"
+   ],
+   "verified": true
+  },
+  {
+   "keyword": "Chaos Resistance",
+   "why": "Chayula's Gift doubles it. Spiral into Mania also gives Cast Speed",
+   "priority": "nice",
+   "era": "pre",
+   "nodes": [
+    "Spiral into Mania"
+   ],
+   "verified": true
+  },
+  {
+   "keyword": "Mana Regeneration Rate",
+   "why": "Regeneration is most of the channel's mana budget",
+   "priority": "nice",
+   "era": "pre",
+   "nodes": [
+    "Mental Alacrity"
+   ],
+   "verified": true
+  }
+ ],
+ "avoid": [
+  {
+   "keyword": "Ignite Duration",
+   "why": "The Ignite is overwritten every 2.27 s with 1.58 s left, so extra duration is never dealt (Burning Nature, the duration half of Slow Burn)"
+  },
+  {
+   "keyword": "Uhtred's Rite",
+   "why": "It supports skills with Cooldowns only (cached page), and Flameblast has no cooldown in 1.0. The Guild's 20% idea cannot be socketed here"
+  },
+  {
+   "keyword": "Cooldown Recovery",
+   "why": "Flameblast's cooldown is removed in 1.0 (line 896)"
+  },
+  {
+   "keyword": "Blackflame Covenant",
+   "why": "It converts Fire to Chaos, so the Ignite deals Chaos and the Flammability curse lowers a resistance nothing hits"
+  },
+  {
+   "keyword": "The Sentry",
+   "why": "The 1.0 version (Ignites 10% faster per Ignite recently) is a Quarterstaff. At about 2 Ignites recently it gives +20% speed, against the staff's ×1.52"
+  },
+  {
+   "keyword": "Overzealous",
+   "why": "16% Cast Speed for 15% more Mana Cost on a channel that only just breaks even"
+  }
+ ],
+ "gaps": [
+  {
+   "title": "Floor mixes two stage readings",
+   "detail": "The floor counts 10 Stages as ×8.5 but the quality line '10% more per Stage' as ×1.1, which no reading of 10 Stages gives. Read both the same way: ×7.75 with ×1.9 gives about 13.7k, ×8.5 with ×2.0 gives about 15.7k. Test: release at 1, 5 and 10 Stages, at 0% and 20% quality.",
+   "severity": "medium",
+   "status": "open",
+   "nodes": [
+    "flameblast",
+    "boss-dps"
+   ]
+  },
+  {
+   "title": "Ignite built from pre-Hit increases",
+   "detail": "The sheet applies ×2.0 Fire increases to the raw base. The cached page says Ignite is 20% of the final Hit. Rebuilt: 0.2 × 13,106 × 1.75 × 1.6 × 1.1 × 1.3 = 10,495/s, against 10,143. Drop the L17 'Fire and generic only' wording.",
+   "severity": "low",
+   "status": "open",
+   "nodes": [
+    "ignite"
+   ]
+  },
+  {
+   "title": "Pinnacle Ignite chance untested",
+   "detail": "1.0 cuts Ignite III's Flammability from 200% to 50% more. If 50% of releases Ignite, uptime is about 68% and the floor falls to about 7.5k. Day-one test 1: count Fireflower splashes over 10 releases on a pinnacle; if under 7, take Searing Heat and Fulmination.",
+   "severity": "high",
+   "status": "open",
+   "nodes": [
+    "ignite",
+    "fireflower"
+   ]
+  },
+  {
+   "title": "Curse uptime assumes full Bloom pickup",
+   "detail": "The 81% assumes every charm gets 5 charges per Bloom and every Bloom is collected. At 60% pickup the Ruby alone gives about 60%. If Blooms split charges across three charms, about 20%. Test: watch the Ruby's charges as one Bloom is collected.",
+   "severity": "high",
+   "status": "open",
+   "nodes": [
+    "ancient-blooms",
+    "ruby-charm",
+    "flammability"
+   ]
+  },
+  {
+   "title": "Largest slam survived about 7k",
+   "detail": "At 5,000 Life you take about 70% of a physical hit: about 2% from armour against 10k, 15% DR, and a fifth at 82% Chaos Res. Steadfast II and Stone Runes stop stuns, not damage. Each dodge costs one cycle's Hit (about 13k), but the Ignite keeps burning. Aim for 6,000+ Life on the rares.",
+   "severity": "medium",
+   "status": "open",
+   "nodes": [
+    "channel-defence",
+    "survival"
+   ]
+  },
+  {
+   "title": "Spirit budget never added up",
+   "detail": "Into the Breach (plus Remnant Resonance), Wildwood's Gifts and Cast on Charm Use all reserve Spirit, and you have about 110–115. Read the reservations on day one. Drop Remnant Resonance first (the floor counts it at zero), then Cast on Charm Use (about −9%).",
+   "severity": "medium",
+   "status": "open",
+   "nodes": [
+    "into-the-breach",
+    "cast-on-charm-use",
+    "wildwoods-gifts"
+   ]
+  },
+  {
+   "title": "Efficiency II earns nothing counted",
+   "detail": "It cuts a triggered curse's cost, and the floor prices the curse at zero. The socket should earn a priced term, or be cut if the triggered cast turns out to cost nothing.",
+   "severity": "low",
+   "status": "open",
+   "nodes": [
+    "flammability"
+   ]
+  },
+  {
+   "title": "Remnant Resonance priced at zero",
+   "detail": "Its 40% applies 5 s after pickup on 8 s stacks, and it raises Into the Breach's Spirit cost. The floor counts none of it. Cut it, or move it to Wildwood's Gifts if Bloom charges scale with Remnant effect (speculative).",
+   "severity": "low",
+   "status": "open",
+   "nodes": [
+    "into-the-breach",
+    "wildwoods-gifts"
+   ]
+  }
+ ],
+ "untapped": [
+  {
+   "title": "41% of every Ignite thrown away",
+   "detail": "A 3.85 s Ignite is overwritten every 2.27 s. Every point of Ignite Speed up to 2.2 is pure DPS, up to ×1.69 on about 65% of the damage.",
+   "value": "high",
+   "status": "open",
+   "ideas": [
+    "Arsonist + Burnout + Searing Heat take the speed to 1.73: about ×1.33 Ignite DPS (pre-1.0 tree, speculative)",
+    "Read the 8 new Mercenary Ignite Speed nodes once the 1.0 tree is imported (grok-tree)"
+   ],
+   "nodes": [
+    "ignite",
+    "ignite-speed"
+   ]
+  },
+  {
+   "title": "Mana Flask nearly redundant",
+   "detail": "With the read cost multipliers (Ignite III 120%, no Searing multiplier) the channel uses 135/s against 137/s regeneration. The Bloom-fed flask's +54/s is spare.",
+   "value": "medium",
+   "status": "open",
+   "ideas": [
+    "Wellspring: 8% Cast Speed during any Mana Flask, which Blooms keep up (pre-1.0 notable, speculative)",
+    "Drop a Mana Regeneration roll from the Ruby Ring for Life (speculative)"
+   ],
+   "nodes": [
+    "mana-flask",
+    "flameblast"
+   ]
+  },
+  {
+   "title": "Life flask charges overflow",
+   "detail": "Blooms give 3.6 charges/s, about 120 Life/s, against an 11/s Fireflower drain. Uhtred's Rite cannot use this, because it supports cooldown skills only.",
+   "value": "low",
+   "status": "open",
+   "ideas": [
+    "Keep it as the emergency button after a slam; it is always full (accepted use)"
+   ],
+   "nodes": [
+    "life-flask",
+    "ancient-blooms"
+   ]
+  },
+  {
+   "title": "Wildwood's Gifts sockets empty",
+   "detail": "The skill that pays for the whole economy has no supports.",
+   "value": "low",
+   "status": "open",
+   "ideas": [
+    "Move Remnant Resonance here if Bloom charge gains count as Remnant effect: 7 to about 9.8 charges (speculative)"
+   ],
+   "nodes": [
+    "wildwoods-gifts"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Flameblast loses its cooldown",
+   "detail": "Line 896. It becomes a spammable channel, which the whole tempo rule is built on.",
+   "impact": "rework",
+   "confidence": "solid"
+  },
+  {
+   "title": "Flameblast quality line 40% to 10% per Stage",
+   "detail": "Line 639: Magnitude of Damaging Ailments per Stage. Over 10 Stages that is ×1.9 to ×2.0, not ×1.1.",
+   "impact": "nerf",
+   "confidence": "solid"
+  },
+  {
+   "title": "Ignite III: Flammability 200% to 50%, speed 15% to 30%",
+   "detail": "Line 1231. Faster Ignites, but a lower chance against pinnacle thresholds.",
+   "impact": "rework",
+   "confidence": "solid"
+  },
+  {
+   "title": "Searing Flame II: 20% less Hit, 75% more Ignite",
+   "detail": "Line 1298 (previously 30% and 100%). Searing Flame III is new and its values are unread.",
+   "impact": "nerf",
+   "confidence": "solid"
+  },
+  {
+   "title": "Ignite base duration is 5 s",
+   "detail": "Line 543.",
+   "impact": "rework",
+   "confidence": "solid"
+  },
+  {
+   "title": "Unravelling: Chaos contributes to Ignite",
+   "detail": "Lines 759–761. It requires Waking Dream.",
+   "impact": "new",
+   "confidence": "solid"
+  },
+  {
+   "title": "Chayula's Gift: 20% of Physical taken as Chaos",
+   "detail": "Line 763.",
+   "impact": "buff",
+   "confidence": "solid"
+  },
+  {
+   "title": "Remnant Potency II becomes Remnant Resonance",
+   "detail": "40% effect, applied 5 s after collection (previously 30% after 4 s).",
+   "impact": "rework",
+   "confidence": "solid"
+  },
+  {
+   "title": "8 Ignite Speed notables added (Mercenary)",
+   "detail": "Line 796. Their values are unread.",
+   "impact": "new",
+   "confidence": "solid"
+  },
+  {
+   "title": "Uhtred's Rite: flask condition is now 'used in the past 8 s'",
+   "detail": "Line 1323. It still needs a cooldown skill, so it does not fit Flameblast.",
+   "impact": "rework",
+   "confidence": "likely"
+  }
+ ],
+ "gotchas": [
+  {
+   "title": "Pinnacle Ignite chance too low",
+   "severity": "wreck",
+   "status": "unfilled",
+   "why": "Pinnacle Ailment Thresholds and the 1.0 Flammability formula are unread, and Ignite III's 200% has been cut to 50%.",
+   "confirm": "Day one: 10 ten-Stage releases on a pinnacle, counting Fireflower splashes",
+   "workaround": "Path Searing Heat, Fulmination and Firestarter; if still under 50%, swap Burgeon II for a Flammability support",
+   "knockOn": "Losing Burgeon costs ×1.33 on the Hit and Ignite; Fireflower's Ruby rate falls with the Ignite rate",
+   "nodes": [
+    "ignite",
+    "fireflower",
+    "flameblast"
+   ]
+  },
+  {
+   "title": "Bloom charges split across charms",
+   "severity": "dent",
+   "status": "unfilled",
+   "why": "The hidden stat says 5 charm charges; whether each charm gets them is unread.",
+   "confirm": "Watch every charm's charge count as one Bloom is collected",
+   "workaround": "Cut the Thawing Charm, and hand-cast Flammability every 7 s if the Ruby is still slow",
+   "knockOn": "Hand-casting costs about 9% of the timeline and frees Cast on Charm Use's Spirit",
+   "nodes": [
+    "ancient-blooms",
+    "ruby-charm",
+    "cast-on-charm-use"
+   ]
+  },
+  {
+   "title": "Fireflower self-hit may not use the Ruby",
+   "severity": "dent",
+   "status": "unfilled",
+   "why": "Whether self-damage counts as 'Fire damage from a Hit' is untested.",
+   "confirm": "Day one: Ignite a dummy and watch the Ruby's charges",
+   "workaround": "Let the Amethyst Charm feed Cast on Charm Use alone (78 Energy is a full cast)",
+   "knockOn": "Curse uptime depends on boss hits and drops in phases with no hits",
+   "nodes": [
+    "fireflower",
+    "ruby-charm"
+   ]
+  },
+  {
+   "title": "Spirit runs short for three Persistents",
+   "severity": "dent",
+   "status": "unfilled",
+   "why": "No reservation values have been read, and supports raise them.",
+   "confirm": "Read the reservations on the gem tooltips on day one",
+   "workaround": "Drop Remnant Resonance, then Cast on Charm Use",
+   "knockOn": "Without Cast on Charm Use, Bijouborne and the Ruby become optional: take a rare belt with Life and resistances",
+   "nodes": [
+    "into-the-breach",
+    "cast-on-charm-use",
+    "wildwoods-gifts"
+   ]
+  },
+  {
+   "title": "Ignites might stack instead of overwrite",
+   "severity": "rough",
+   "status": "unfilled",
+   "why": "The tempo rule assumes only the newest or strongest Ignite deals damage, as before 1.0.",
+   "confirm": "Day one: release twice within 3.85 s and read the damage on the dummy",
+   "workaround": "If they stack, Ignite Duration stops being worthless; re-weigh Slow Burn",
+   "knockOn": "The DPS would be higher; the speed notables still count",
+   "nodes": [
+    "ignite",
+    "ignite-speed"
+   ]
+  }
+ ],
+ "gotchasNote": "Checked 2026-12-10 against the cached 1.0.0 notes; 1.0 not yet live, no 1.0 tree imported.",
+ "next": [
+  "Day-one test 1: count Fireflower splashes over 10 pinnacle releases. Ignite chance decides everything.",
+  "Day-one test 2: 1, 5 and 10 Stage releases at 0% and 20% quality settle ×7.75 against ×8.5 and the quality line together. This is worth up to +57% on the Ignite.",
+  "Day-one test 3: watch every charm's charges on one Bloom pickup. Cut the Thawing Charm if they split.",
+  "Import the 1.0 tree (grok-tree) and read the 8 Mercenary Ignite Speed nodes. Until then aim for Arsonist, Burnout and Searing Heat (speculative, pre-1.0 tree).",
+  "Swap Efficiency II and Remnant Resonance for supports the floor counts, or cut them to free Spirit (speculative).",
+  "Guild idea (round 6): Uhtred's Rite does not fit, because it supports cooldown skills only and Flameblast has none in 1.0.",
+  "Snapshot Searing Flame III once it is live and compare it with Searing Flame II's 20% less and 75% more."
+ ],
+ "questions": [],
+ "at": 1796868202710,
+ "cost": 1.2404256
+}

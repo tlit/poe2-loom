@@ -1,0 +1,193 @@
+{
+ "round": 4,
+ "persona": "returner",
+ "personaName": "The Returning Casual",
+ "kind": "noob",
+ "reviews": [
+  {
+   "build": "004-alchemist",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "The idea is easy to picture: you pay Life to cast, leech it back, and your 'bank' turns it into a blood cloud. It's like Blood Magic from PoE1, but you get the money back.",
+    "There are only three buttons, and one of them is held. That suits a controller.",
+    "It says plainly that you lose about 130 Life a second on one boss, and says the flask covers it. I'd rather know that than find out by dying.",
+    "The early-maps stage runs on rares and gives its own boss figure, so I don't need Rathpith Globe on day one."
+   ],
+   "criticisms": [
+    "I still don't get how Blood Reservoir is pressed. Is it a toggle, or a buff you press once and then press again to empty? The build says this is from memory. That is the button the whole build hangs on, so the uncertainty sits right where it hurts most.",
+    "'Wait for a full bank, walk inside 3 m, then press' is a timing job on a boss that moves around. Holding a cast with one thumb while watching a bank meter isn't relaxed couch play.",
+    "The boss damage swings from 5.5k to 19k depending on three things nobody knows yet. For a few hours a week I want to know it works before I commit.",
+    "My character keeps going down by itself. On a controller with a slow flask press, 'always below full Life' makes me nervous, and the Life pool is the only real layer. Grasping Wounds only spreads damage out over time.",
+    "Exsanguinate's damage comes in a cone and chains, so 'one tendril per boss' sounds like most of the cast misses on single target. I couldn't tell whether more tendrils can hit the same boss.",
+    "The full engine waits on a level-75 unique. Before that, the early-maps boss DPS of 2–3k is low."
+   ],
+   "suggestions": [
+    "Put a 'what the bank meter looks like and when to press' line right after the buttons, and mark it as a day-one test.",
+    "Add a second real defence besides Life: armour or evasion from the tree, or an Energy Shield base with Crimson Power taken earlier, not as an afterthought.",
+    "Give one boss figure you can be confident in (the floor), and put the speculative figures under it, not mixed into the same sentence."
+   ],
+   "factcheck": [],
+   "comment": "Back in my day we just had Blood Magic and a Vaal Pact. This is clever, but a bank I have to time while my own health ticks down isn't what I want on the sofa after work."
+  },
+  {
+   "build": "004-bosser",
+   "scores": {
+    "fun": 3,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "Hold Fireball and press the Mana flask. It doesn't get simpler than that, and it works on a controller. It's the closest thing here to 'just play RF'.",
+    "Every slot is a rare and no unique is needed. Mana and Mana Regeneration are stats I'll find on almost anything.",
+    "The minions run themselves, and the Demon Magus casts the curse for me. That's the PoE1 aura-bot feeling, and I like it.",
+    "The maths is laid out one step at a time, and the floor of about 7,570 needs no kills. Even I could follow 332 → 1,247 → 2,868 → 8,518."
+   ],
+   "criticisms": [
+    "'High Mana' is the biggest multiplier, and nobody knows what it means. The build admits this, but it still makes me check the orb all fight. That's 'watch the blue orb' micro-management.",
+    "Fireball slows me by 70% while I cast. On a controller, crawling while held down feels awful in a boss arena.",
+    "Defence is about 3,000 Energy Shield and 'decoys'. That feels thin for a caster who walks slowly. I counted Energy Shield, resistances and a charm, with no armour or evasion and no block.",
+    "Flammability and Thawing Charm are both 'names from memory'. If those names are wrong, the levelling primer and the Freeze answer are both guesswork.",
+    "Pyromantic Pact needs character level 52, so for the whole campaign this is just plain Fireball. Is that strong enough to carry me there? No campaign DPS figure is given."
+   ],
+   "suggestions": [
+    "Give an Acts 1–3 damage figure for plain Fireball with Controlled Destruction, so I know levelling won't drag.",
+    "Add a second defence layer on the tree, such as evasion or armour from hybrid gear, and give the total Life plus Energy Shield.",
+    "If 'High Mana' turns out to mean near-full, give a simple rule I can follow without watching: 'release Fireball when the orb is half empty, flask, hold again'."
+   ],
+   "factcheck": [
+    {
+     "claim": "Pyromantic Pact's extra Fire and extra cost are both doubled on High Mana, and High Mana is not defined",
+     "verdict": "ok",
+     "note": "Line 730 of the cached notes says exactly this. No other line defines High Mana."
+    }
+   ],
+   "comment": "Proper old-school: one fireball button and a blue potion, like the first time I ever played a Witch. I'd play it if the High Mana thing turns out to be forgiving."
+  },
+  {
+   "build": "004-farmer",
+   "scores": {
+    "fun": 5,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "Hold one button and walk while lightning hops across the screen. That's exactly the feeling I come back to the game for, and it's great on a controller.",
+    "No uniques, a low budget, and the gem is available early (Tier 5, line 892 confirms it). It's a friendly start.",
+    "Culling Strike means I don't chase slivers of life. That's comfort for a casual player.",
+    "The day-one tests are practical: hold the button on a dummy for 10 seconds and watch the mana bar. I can actually do that."
+   ],
+   "criticisms": [
+    "The boss total adds 14k from Galvanic Rounds and 17.5k from Stormblast as if both happen at once. But while I'm firing 5 Stormblast shots, I'm not firing Galvanic Rounds. To me that looks like the same seconds counted twice, so 32k feels too high.",
+    "The offhand line, 'Rare quiver-free offhand is impossible…', confused me. Just say 'empty: the crossbow is two-handed'.",
+    "I don't know how crossbow ammo works in PoE2: clips, reloading in the background, whether 'cost on use' means per shot or per clip. A two-line explanation of what reloading looks like on screen would help a returning player a lot.",
+    "Before Tier 11 the boss plan is just 'Galvanic alone', with no figure for that stage.",
+    "Rapid Clip and Measured Ammo Conservation working against each other is a spreadsheet question I don't want to settle myself."
+   ],
+   "suggestions": [
+    "Work out the boss cycle as one timeline: X seconds laying Stormblast, Y seconds firing Galvanic. Then give one total.",
+    "Pick one of Rapid Clip or Measured Ammo Conservation as the default, and call the other an optional swap.",
+    "Add a block or evasion number to the stand-still aiming stance, and explain in one line what 'aiming stance' means for a controller player."
+   ],
+   "factcheck": [
+    {
+     "claim": "Galvanic Rounds and Stormblast Bolts DPS can simply be added (14k + 17.5k = 32k)",
+     "verdict": "unverified",
+     "note": "Both figures look like full-time rates, but laying Stormblast takes shots that aren't Galvanic shots. The time sharing isn't modelled."
+    }
+   ],
+   "comment": "This is the one that feels like PoE1 clear speed. Hold the trigger, walk, watch the fireworks. I'd start the league with it, though I'd knock a chunk off that 32k."
+  },
+  {
+   "build": "004-guide-writer",
+   "scores": {
+    "fun": 3,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "Buy any spear and buckler from the vendor and the loop works from Act 1. That's the most beginner-friendly start of the five.",
+    "Explosive Spear teaches the same loop while levelling, and the build says exactly when it leaves the bar and why. That's nice.",
+    "Jargon is explained: Parried, Open Weakness, Heavy Stun and Presence each get a line.",
+    "Sniper's Mark gives a refill when the boss isn't hitting me, and its floor DPS is stated."
+   ],
+   "criticisms": [
+    "There are four buttons in a strict order: Mark, Parry, Disengage, Thrust. Parry has to be timed to a hit landing. On a controller with a few hours a week, that's a rhythm game I'll mess up. That's the micro-management I don't want.",
+    "The big number (40k) depends on the boss hitting me so I can Parry. Against ranged bosses it drops to about 11k. That's a big gap for one play style.",
+    "Perpetual Charge sits in a socket, but the build says its text hasn't been read. Why recommend a gem nobody has read? That's a draft fragment.",
+    "Parry and Disengage have empty sockets 'until checked'. Coming from PoE1 six-links, empty sockets look unfinished to me.",
+    "The knockback might push the boss out of the serpents' line. If that happens, the payoff misses, and I'd feel cheated."
+   ],
+   "suggestions": [
+    "Give a simplified two-button version for players who can't time Parry: Sniper's Mark plus Wind Serpent's Fury, with its DPS.",
+    "Fill Disengage's sockets with something checked, or say plainly 'leave empty, nothing fits'.",
+    "Replace Perpetual Charge with a support whose text you have read, and keep Perpetual Charge as a day-one experiment."
+   ],
+   "factcheck": [],
+   "comment": "Matador with a spear sounds cool, and I love that the vendor sells me the whole build. But catch, hop, stab, every few seconds, on a pad? My thumbs are older than that."
+  },
+  {
+   "build": "004-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 5,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "Only two buttons, and eight numbered defence layers. This is the build I'd trust not to die in my short evening session.",
+    "The Stone Rune maths is easy: four runes × 140 = 560. Even I could gear for that.",
+    "Targes granting Parry is confirmed in the notes (line 1390), so the off-meta key is real.",
+    "Each stage has a DPS ladder with a floor, and it's honest that the explosions are for maps, not bosses."
+   ],
+   "criticisms": [
+    "Endgame boss DPS of about 7k on a high-end mace is low. I'd worry about bosses taking forever.",
+    "Keeping 'a sliver of stun bar' is confusing. I don't know how to watch that, and it sounds like something I'd misjudge on a controller.",
+    "Two ascendancy points are 'picked on day one' and Smith's Masterwork is from memory. Half the ascendancy is a blank page.",
+    "Parry on a Targe: I need to time it as a hit lands. That's the same controller timing problem as the spear build, just less often.",
+    "Manifest Weapon has empty sockets and adds nothing to the maths, so it's a mystery floating sword."
+   ],
+   "suggestions": [
+    "Find a damage support that's confirmed to work on Armour Breaker, or a more multiplier from the tree, to lift the endgame figure past 10k.",
+    "Explain where the stun build-up shows on screen, and give a simple rule for keeping it.",
+    "Fill the two open ascendancy picks with named options, even if they're provisional."
+   ],
+   "factcheck": [
+    {
+     "claim": "Targes grant Parry in 1.0",
+     "verdict": "ok",
+     "note": "Line 1390 of the cached notes: 'Targes now grant Parry instead of Raise Shield.'"
+    }
+   ],
+   "comment": "Feels like an old Juggernaut with a shield: hard to kill, slow to kill things. Safe for a casual like me, but I'd want a bit more punch before I'd call it fun."
+  }
+ ],
+ "run": {
+  "secs": 56,
+  "lookups": 1,
+  "cost": 0.6437384,
+  "agent": "claude"
+ }
+}

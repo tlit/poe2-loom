@@ -1,0 +1,208 @@
+{
+ "round": 4,
+ "persona": "survivalist",
+ "personaName": "The Hardcore Survivalist",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "004-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "It is the most original idea in the round. Rathpith's Life cost and Blood Reservoir really are the same transaction, and line 727 confirms that the bank feeds on Leech recovery.",
+    "The citations are clean. Rathpith's 7% is taken from line 472 and not from the stale 6% on the cached page. Bleeding's 30% and 8 s are taken from lines 541–542.",
+    "It admits that the Life cost drains the same resource the build spends, and it puts a figure on the deficit instead of hiding it.",
+    "Blood Reservoir's sockets are left empty and the reason is given. That is L12 done properly."
+   ],
+   "criticisms": [
+    "Count the layers. You have one pool, which is Life. You also spend that pool on purpose, about 350 a cast. In my game a Life build sitting at 70–80% of its pool in a boss fight is down a layer before the boss swings.",
+    "The deficit is wrong. You spend 350 a cast at 1.5 casts a second, which is 525 a second. You leech about 360 a second. That leaves about 165 a second, not 130. Your planned 75 a second of regeneration covers less than half of it, so the flask is now a layer you have to keep pressing.",
+    "The bank fills only while you are missing Life, and leech is the thing that refills you. So the bank and your Life bar compete for the same recovery. The 'full in 14 s' figure assumes you stay hurt the whole time. That works for the damage but is miserable for survival.",
+    "Blood Reservoir 'Requires: Level 90' at gem 20 (poe2db). The 15,257 cap and the 122k pop are endgame numbers. At the early-maps stage, after the third ascendancy, the cap is much lower, and your figure of 1 pop per fight does not say how much lower.",
+    "Line 726 says Exsanguinate inflicts Corrupted Blood, not Bleeding. You note that the wording differs, but you still add about 320 DPS of Bleed and keep Vulnerability for Aggravation. Leave both out of the sums until a day-one test shows them.",
+    "The ascendancy order puts Grasping Wounds fourth, but the endgame text says to 'then add Grasping Wounds' after Rathpith. Pick one. Grasping Wounds is your only mitigation-shaped layer, so it should come before Crimson Power.",
+    "The hit damage is about 1,600 DPS at endgame. Everything else depends on unconfirmed questions about the Reservoir: whether it stores while it burns, its cooldown, and what scales it. If the answers go against you, the floor is about 5.5k on a level-90 character. That is weak for Hardcore, where long fights are where people die."
+   ],
+   "suggestions": [
+    "Take Grasping Wounds second or third, ahead of Sanguine Tides, while levelling. The 'what you spend' pressure starts at the first ascendancy.",
+    "Add an Energy Shield body and Crimson Power as a real second pool, and give it a number. ES is not paid by Rathpith's Life cost, so it is a layer the engine does not drain.",
+    "Give a figure for the Reservoir at the gem level you will actually have in early maps, or say plainly that it is a level-80-plus engine.",
+    "Socket Body Runes in armour for +90 maximum Life each (line 1371). That raises your Life pool and Rathpith's damage at the same time."
+   ],
+   "factcheck": [
+    {
+     "claim": "Rathpith: Non-Channelling Spells cost an additional 7% of maximum Life; 7% increased Spell Damage and 1% Spell Crit per 100 maximum Life",
+     "verdict": "ok",
+     "note": "Lines 469 and 472 match, and they correctly replace the 6% on the cached page."
+    },
+    {
+     "claim": "Blood Reservoir stores 300% of Life Leeched up to 15,257, 3 m radius, 4 s, up to 100% more duration",
+     "verdict": "ok",
+     "note": "The poe2db page matches, but it lists the gem as 'Requires: Level 90' at gem 20. The cap is an endgame number, not an early-maps one."
+    },
+    {
+     "claim": "Exsanguinate inflicts Bleeding on Hit, adding about 320 Bleed DPS (line 541)",
+     "verdict": "unverified",
+     "note": "Line 726 says the tendrils inflict Corrupted Blood. The Bleeding wording comes only from the pre-launch page, so the Bleed DPS and the Aggravation primer are not settled."
+    }
+   ],
+   "comment": "One pool, and you spend it on purpose. Leech refills it, and leech is also what you bank. I count one and a half layers, and the half is a flask. It is clever, and I would not take it into a Hardcore map until Grasping Wounds and an ES pool are in the plan from the start."
+  },
+  {
+   "build": "004-bosser",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "The maths is a model: it multiplies the stages one by one and gives a sustained floor from regeneration with no kills. Of this round's builds, it is the one that applies L13 best.",
+    "The Pact numbers are ranked correctly. The shape comes from line 730 and the values from the datamined page, which matches what I found.",
+    "It refuses Mind Over Matter and Eldritch Battery because they would drain the engine. That is the right instinct.",
+    "It is all rares and needs no unique. Spell Echo was rejected after checking its Supports line."
+   ],
+   "criticisms": [
+    "Survival. You list about 3,000 Energy Shield and say nothing about Life. The Hounds are a cushion, not a layer, and you say so yourself. That leaves one pool, resistances and a charm. In Hardcore, 3,000 ES on a caster that walks at 70% speed while casting is one boss slam away from the death screen.",
+    "You have not tested 'High Mana' against your own cost. One cast on High Mana costs about 450 Mana, roughly 18% of a 2,500 pool. If the threshold is anything near full Mana, a single cast takes you below it. Then the 'sustained 7,570 on High Mana' is really the undoubled ×2.01, and the floor should be about 5,100, not 7,570.",
+    "The 4% base Mana regeneration is from memory, yet the whole floor figure rests on it. Mark it as speculative in the figure itself.",
+    "It is not clear what you get from Vassal of K'Tash. The curse is excluded from the maths, and the Spirit cost might push it out anyway. You are spending ascendancy points on a maybe."
+   ],
+   "suggestions": [
+    "Add a Life figure, and either Energy Shield Recharge numbers or an ES-recovery source, such as a named Recoup or Leech, that does not touch Mana.",
+    "State the floor at the undoubled Pact rate (about 5,100–5,800 per cast window) as the baseline. Treat High Mana uptime as the upside.",
+    "Socket Stone Runes in armour for +140 Stun and Ailment Threshold each (line 1377). That makes your 1,500 Stun Threshold target reachable and covers ailments too.",
+    "Consider Loyal Pack before Vassal of K'Tash. More decoys earn their place now, and the Magus is unproven."
+   ],
+   "factcheck": [
+    {
+     "claim": "Pyromantic Pact: 4% extra Fire per 100 current Mana, +6.8% of maximum Mana cost, doubled on High Mana; node also grants 5% extra Fire",
+     "verdict": "ok",
+     "note": "The poe2db page (gem level 13, requires level 52) and line 730 both match."
+    },
+    {
+     "claim": "Fireball deals 266–399 Fire at gem 20 in 1.0",
+     "verdict": "ok",
+     "note": "Line 902 matches."
+    },
+    {
+     "claim": "Base Mana regeneration is 4% of maximum per second, giving about 400 Mana per second at +300%",
+     "verdict": "unverified",
+     "note": "It is not in the cached notes and comes from memory. The build's own evidence list says so, but the floor DPS is built on it."
+    }
+   ],
+   "comment": "Five multipliers and one defensive layer. I counted twice. Put a Life number next to that 3,000 ES and prove High Mana survives a cast, and I'll take it to red maps."
+  },
+  {
+   "build": "004-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "The engine is real and sourced. Line 893 names Galvanic Rounds chains as a way to set off Stormblast Bolts, so the boss plan is not invented.",
+    "The ammo refills with no kills, and the floor without detonation (about 14k) is stated. That is L13 handled.",
+    "Stun Threshold has a number, Obsessive Rituals is skipped because of its 50% less Armour and Evasion, and chaos resistance goes from +30% to +50%. That is a proper set of layers for a stand-and-aim build.",
+    "The mana-cost risk from line 876 comes with a sharp day-one test that could change the plan."
+   ],
+   "criticisms": [
+    "Boss recovery is a Life Flask and nothing else. Life on Kill is zero on a lone boss. Under L13 your damage refills without kills, but your Life does not. That gap matters most in Hardcore.",
+    "The 'Construct Crossbow' entry is marked required, but your own text says 'or any rare crossbow until then'. The build needs a crossbow, not a Construct Crossbow. Reword it, as L10 says.",
+    "The endgame 32k assumes 10 of 15 lodged bolts are detonated every 4.5 s. It also assumes No Mercy averages ×1.2 against a pinnacle boss whose Concentration bar is 30% of its Life. Both are speculative and both are large. Present 14k as the guaranteed figure and 32k as the upside.",
+    "Whether Galvanic Rounds costs mana per shot (line 876) is a build-breaking risk. Its fallback is a single ring mod that may not cover 8 shots a second."
+   ],
+   "suggestions": [
+    "Add a boss recovery source that does not need kills: Life Leech on gloves or a ring, or a regeneration figure. Body Runes in a Martial Weapon leech 5–8% of Physical as Life (line 1371), and your bolts are part Physical.",
+    "Socket Stone Runes in armour for +140 Stun and Ailment Threshold each (line 1377). That is a solid way to reach your 2,500 Stun Threshold, and it also answers Shock and Ignite instead of relying on 'resistances reduce magnitude'.",
+    "Change the weapon line to 'any rare crossbow (required); Construct Crossbow is the upgrade'."
+   ],
+   "factcheck": [
+    {
+     "claim": "Galvanic Rounds: 30–190% attack damage, 400% more chance to Shock, beams deal the projectile's damage and chain twice, Tier 5",
+     "verdict": "ok",
+     "note": "Line 892 matches word for word."
+    },
+    {
+     "claim": "Stormblast Bolts can be detonated when chained to from Galvanic Rounds; 267–632% attack damage; 30% more from a Detonator",
+     "verdict": "ok",
+     "note": "Line 893 matches. Whether a beam picks the lodged bolts when a boss is next to them is still a fair day-one test."
+    },
+    {
+     "claim": "Crossbow ammo skills now pay their costs on skill use",
+     "verdict": "ok",
+     "note": "Line 876 confirms it. Whether 'use' means each shot is unknown, as the build says."
+    }
+   ],
+   "comment": "Life, Armour and Evasion, chaos resistance, a Stun Threshold number and a charm. That's four and a half layers, and the half is a flask on bosses. Give me leech or regeneration for the lone-boss fight and I'd play this in Hardcore SSF."
+  },
+  {
+   "build": "004-guide-writer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "Max charges are recounted from line 806 as 3 + 1. Heightened Charges sits on the gem that consumes the charges. Perpetual Charge is kept out of the maths. The lessons were applied with care.",
+    "Sniper's Mark is a genuine way to refill charges with no kills on a boss (line 866), and the floor figure is given.",
+    "The build needs only a vendor spear and buckler. Explosive Spear teaches the same loop from Act 1 and gets a clear date to leave the bar.",
+    "Heavy Stun from Parrying is named, with a 1,500 Stun Threshold target, and the build warns against Dance with Death. That is good Hardcore awareness."
+   ],
+   "criticisms": [
+    "Broken interaction. Disengage 'Consumes the Parried Debuff on Hitting enemies' (poe2db). By the time Wind Serpent's Fury lands, Parried is gone. So the ×1.5 from Parried never applies to the thrust or the serpents. The early cycle drops from about 6,000 to about 4,000 DPS, and the endgame from about 40,000 to about 27,000.",
+    "At endgame there are 4 maximum charges, but Disengage gives 3 and Sniper's Mark is on a 6 s cooldown. On a 2.3 s cycle the 4th charge is there in about one cycle in three, not every time. The 45,500-per-press figure is too high.",
+    "The damage depends on the boss hitting you. In Hardcore terms, your main damage loop needs the boss to swing at you. If you mistime a Parry, you take the full hit.",
+    "Evasion of '6,000 for about 50%' is labelled speculative, which is fair. Combined with a Life pool of about 3,500 in early maps, though, you have one hard layer and one probabilistic one."
+   ],
+   "suggestions": [
+    "Remove the Parried ×1.5 from the WSF maths, or test whether a hit can land inside Parried's 2 s before Disengage's shockwave consumes it, and reorder if so. That test decides the build's numbers.",
+    "Recount the endgame charges as 3 per Disengage plus a Sniper's Mark bonus every 6 s. Give the averaged serpents per press.",
+    "Socket Stone Runes in body armour and helmet for +140 Stun and Ailment Threshold each (line 1377). They cover the Parry Heavy Stun problem directly, and their numbers are confirmed.",
+    "Add an Armour figure, or block from the tree, so you are not relying on a Parry you must time against every slam."
+   ],
+   "factcheck": [
+    {
+     "claim": "Parry → Disengage → WSF lets WSF benefit from Parried's 50% more Attack Damage taken",
+     "verdict": "wrong",
+     "note": "The poe2db Disengage page says it 'Consumes the Parried Debuff on Hitting enemies to release a shockwave and grant you a Frenzy Charge'. Parried is gone before WSF hits."
+    },
+    {
+     "claim": "Wind Serpent's Fury serpent deals 258–398% at gem levels 13–20 (was 129–199%)",
+     "verdict": "ok",
+     "note": "Line 987 matches."
+    },
+    {
+     "claim": "Only former +2 max-charge notables remain, now +1; Heightened Charges 25% chance to double",
+     "verdict": "ok",
+     "note": "Lines 806 and 1223 match."
+    }
+   ],
+   "comment": "It's a tidy loop with clear prices and no uniques. But Disengage eats the Parried debuff that your damage is counted on. Fix that number, and remember that every serpent depends on a boss you let hit you."
+  }
+ ],
+ "run": {
+  "secs": 92,
+  "lookups": 7,
+  "cost": 0.7823853000000001,
+  "agent": "claude"
+ }
+}

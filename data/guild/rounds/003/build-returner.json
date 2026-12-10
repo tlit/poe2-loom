@@ -1,0 +1,303 @@
+{
+ "id": "003-returner",
+ "round": 3,
+ "persona": "returner",
+ "personaName": "The Returning Casual",
+ "kind": "noob",
+ "revisedFrom": null,
+ "build": {
+  "title": "Hollow Echoes: the Sofa Monk",
+  "pitch": "A Martial Artist Monk who bags Power Charges with Killing Palm's dashing finishers, then holds one button so ghost copies of himself pop out and do Whirling Assault for him. It feels like Blade Vortex and a Spectral Throw totem had a quarterstaff baby: two main buttons, works on a controller, and runs on rare gear before you ever touch the Lochtonial Caress.",
+  "fromScreenshots": [
+   "Hollow Form — Martial Artist Ascendancy Skill",
+   "Whirling Assault (socketed into Hollow Form)",
+   "Heavy Swing",
+   "Heightened Charges",
+   "Magnified Area II",
+   "Blindside",
+   "Killing Palm — Quarterstaff Skill",
+   "Rapid Attacks II",
+   "Charge Profusion II",
+   "Rage III",
+   "Ancestral Call II",
+   "At this stage, prioritize Energy Shield and Evasion on gear; added Life is secondary.",
+   "Instill Well of Power on your Amulet to mostly cover Mana sustain.",
+   "Way of the Stonefist changes Lochtonial Caress to its Stone-Fist version.",
+   "Upgrade your Lochtonial Caress at the Verisium Anvil to gain additional Runic Ward. Be aware that this rerolls the item's numerical values, so only the Power Charge roll after the runeforging matters.",
+   "The roll of \"5-10% chance to grant a Power Charge to Allies in your Presence on Hit\" is very important to sustain Power Charges. Look for 8% [crop cut off here]"
+  ],
+  "class": "Monk",
+  "ascendancy": "Martial Artist: (1) Hollow Form Technique, going through the small 'Additional Power Charge Chance' node (10% chance to gain an extra Power Charge). (2) Way of the Stonefist, going through 'Evasion and Energy Shield'. (3) Runic Meridians, going through '+5 to all Attributes'. (4) Way of the Mountain, going through 'Immobilisation Buildup'. This 4th pick is provisional: I don't know what a Mountain's Teaching actually gives. If day-one test 4 shows it does little, take Martial Adept through 'Attack Speed' instead. That costs the same 2 points and is a weak pick too, because this build makes very little Combo. All 8 points come from the 0.5 tree data in Loom (data/trees/0-5-live-pob2.json). Of these nodes, the 1.0 notes only change Hollow Form and Way of the Stonefist's glove mods.",
+  "engine": "Hollow Form is a channel. While you hold it, copies of you appear near the target, each performs the socketed Whirling Assault once, then vanishes. Consuming a Power Charge creates extra copies (that wording is from poe2db's skill list, pre-1.0). So the copies are the damage, and Power Charges are the fuel. The fuel comes from Killing Palm, a dashing quarterstaff strike that finishes off weakened enemies. Charge Profusion II gives a 30%+ chance of an extra charge whenever it makes one, the ascendancy small node adds 10%, and the Stone-Fist Lochtonial Caress adds 5–10% on Hit. The big 1.0 change: Hollow Form now says 'You cannot gain Power Charges while using this Skill' (patch notes, line 769). In 0.5 you could refill charges while channelling. In 1.0 you can't, so the rhythm is: Killing Palm until the charge counter is full, then hold Hollow Form to spend it. Heightened Charges (25% chance to double the benefit of a consumed charge in 1.0) stretches each bank. Well of Power gives back 5% of maximum Mana per charge consumed, so the channel pays for itself. Heavy Swing (35% more melee physical damage) and Supercritical scale each copy's hit, and Magnified Area II widens each spin. Blindside has been removed in 1.0, so its socket goes to Supercritical. My guess (speculative) is that supports on Hollow Form apply to the copies' Whirling Assault, because that is how the screenshot lays them out. That's day-one test 3.",
+  "skills": [
+   {
+    "name": "Hollow Form",
+    "role": "single-target",
+    "set": 1,
+    "supports": [
+     "Whirling Assault (socketed attack)",
+     "Heavy Swing",
+     "Heightened Charges",
+     "Magnified Area II",
+     "Supercritical"
+    ],
+    "why": "The boss button: hold it, and the copies do Whirling Assault for you. The first four come straight from the screenshot. Blindside 'Can no longer be obtained' in 1.0 (line 1149), so Supercritical takes its socket: 75% increased Critical Damage Bonus and 20% less Critical Hit chance, 1.0 wording from line 1313. It doesn't fight Heavy Swing, which is physical and doesn't touch crit. Whirling Assault in 1.0 has '1.5 seconds added attack time' and quality gives Stun Buildup instead of attack speed (line 1001), so each copy spins longer and slower than in the 0.5 guide."
+   },
+   {
+    "name": "Killing Palm",
+    "role": "clear",
+    "set": 1,
+    "supports": [
+     "Rapid Attacks II",
+     "Charge Profusion II",
+     "Rage III",
+     "Ancestral Call II"
+    ],
+    "why": "The map button and the charge battery, straight from the screenshot. 1.0 caps its dashes at 2–4 extra targets for gem levels 1–20 (line 995), so it no longer chains through whole packs. Rapid Attacks II drops to 20% increased Attack Speed (line 1278). Charge Profusion II is the main Power Charge generator; poe2db lists Killing Palm as a supported gem for the Charge Profusion family. Rage III and Ancestral Call II have no 1.0 lines, so I'm treating them as unchanged, but poe2db was down, so I couldn't read their 'Supports…' lines. Unverified."
+   },
+   {
+    "name": "Wind Dancer",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "A Spirit buff: extra Evasion while you aren't getting hit, plus a Gale Force gust. In 1.0 it gets 40% more damage per Stage (line 692) and the gust no longer counts as melee (line 1028). I deliberately leave its sockets empty: its damage isn't what matters, and every support gem I'd want is already used on the two main skills. From memory: what it gives depends on not getting hit, so treat it as a bonus layer, not a floor."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Quarterstaff: high flat Physical Damage, Attack Speed, Critical Hit Chance, +levels to Melee skills",
+    "why": "Both skills are quarterstaff attacks, and the copies use your weapon. This one stat line is most of your damage.",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Lochtonial Caress (Tempered Mitts), becomes Fists of Stone with Way of the Stonefist; later runeforged into Runemastered Tempered Mitts (Verisium 150 + Medved's Crest of the Circle 1)",
+    "why": "The Stone-Fist version has 13–20% increased Attack Speed, +1 Evasion and +1 Energy Shield per player level (per 2 player levels in 1.0, line 774), and 5–10% chance to grant Power, Frenzy and Endurance Charges to Allies in your Presence on Hit. As the guide says, runeforging rerolls the numbers: aim for 8% or more on the Power Charge line. I don't know if 'Allies' includes you (day-one test 1). Hits from the copies can't refill you mid-channel in 1.0 anyway. Upgrade, not requirement: a rare Evasion/ES glove with attack speed is Stage 1.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: Spirit, +Dexterity, resistances; Instilled with Well of Power",
+    "why": "From the screenshot. Well of Power: 'Recover 5% of maximum Mana when you consume a Power Charge' and 20% increased Critical Damage Bonus if you've consumed one Recently. That covers the channel's mana.",
+    "required": true
+   },
+   {
+    "slot": "body",
+    "name": "Rare Evasion/Energy Shield body armour, two extra rune slots from Runic Meridians",
+    "why": "The guide's own order: Energy Shield and Evasion first, Life second. Tattooed runes go in for resistances. Aldur's Legacy Runes can no longer be tattooed (line 1356).",
+    "required": false
+   },
+   {
+    "slot": "helmet",
+    "name": "Rare Evasion/ES helmet + one tattoo rune",
+    "why": "ES pool and resistances.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare Evasion/ES boots: 25–30% Movement Speed, resistances, + one tattoo rune",
+    "why": "On a controller you can't kite a lot, so speed matters.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: Chaos Resistance, Accuracy, Mana",
+    "why": "Gets chaos resistance to 0% or better.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: elemental resistances, flat ES or Evasion",
+    "why": "Caps resistances.",
+    "required": false
+   },
+   {
+    "slot": "belt",
+    "name": "Rare belt: Life, resistances, charm slots",
+    "why": "Filler for the defence stats.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Emergency button for when ES is gone.",
+    "required": false
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Levelling, and bosses with no adds, before charges keep the mana topped up.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm",
+    "why": "Freeze answer: a frozen channel means no copies.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Maximum Power Charges",
+    "why": "A bigger bank means more copies per channel. In 1.0 the tree's +2 notables become +1 and loose max-charge sources are removed (line 806).",
+    "nodes": [
+     "Lust for Power",
+     "The Power Within",
+     "Overflowing Power",
+     "Gift of the Plains"
+    ]
+   },
+   {
+    "keyword": "chance when you gain a Power Charge to gain an additional Power Charge",
+    "why": "Fills the bank faster between channels.",
+    "nodes": [
+     "Lust for Power"
+    ]
+   },
+   {
+    "keyword": "Critical Damage Bonus if you've consumed a Power Charge Recently",
+    "why": "Always active during a channel, and stacks with Supercritical.",
+    "nodes": [
+     "Well of Power (Instilled)"
+    ]
+   },
+   {
+    "keyword": "Quarterstaves (Accuracy, Critical Damage Bonus, Stun Buildup)",
+    "why": "Weapon notables that scale both skills.",
+    "nodes": [
+     "Martial Artistry",
+     "One with the River"
+    ]
+   },
+   {
+    "keyword": "Area of Effect for Attacks",
+    "why": "Bigger spins from each copy.",
+    "nodes": [
+     "Dizzying Sweep",
+     "Catapult"
+    ]
+   },
+   {
+    "keyword": "maximum Energy Shield / Evasion Rating",
+    "why": "The guide's defence order.",
+    "nodes": [
+     "Insightfulness"
+    ]
+   }
+  ],
+  "defences": [
+   "Energy Shield, about 2,500–3,000 in early maps (rough guess). Fists of Stone gloves add +1 ES per 2 levels, the ascendancy small node gives 15% increased ES, and the ES/Evasion bases add the rest. This layer protects you, not the copies.",
+   "Evasion, about 10,000–12,000 (very rough, maybe around half of attacks evaded), with Wind Dancer on top while you aren't being hit.",
+   "Runic Ward from the runeforged Lochtonial: the Runemastered Tempered Mitts show 23 Runic Ward on the base (Verisium cache), plus whatever the runes add. Small: a buffer, not a wall.",
+   "Life, about 1,800, kept as the backstop under ES (Life Flask on a button).",
+   "Recovery: ES recharge between packs. While channelling, Well of Power tops up Mana by 5% per charge consumed, so the defence never drains the engine's resource.",
+   "Ailment answer: Thawing Charm for Freeze, Stun Threshold from the tree. Whirling Assault's Stun Buildup quality also makes bosses stand still.",
+   "Chaos resistance target: 0% at early maps, 20%+ by endgame, from rings and tattooed runes."
+  ],
+  "progression": {
+   "levelling": "Acts 1–2: pick up a quarterstaff and use Killing Palm as soon as you have it, with Whirling Assault as a normal attack. No copies yet; you just spin. First Labyrinth: Hollow Form Technique. Second: Way of the Stonefist with any rare Evasion/ES gloves. Until the tree has max-charge nodes you hold about 3 charges, so bosses get small bursts (stand-in: channel with whatever charges you have, then go back to spinning yourself). Mana Flask on a button.",
+   "earlyMaps": "Stage 1, no uniques: rare quarterstaff, rare ES/Evasion gear, Well of Power Instilled, Runic Meridians from the third Lab. Path the max Power Charge notables to reach about 5–6 charges. You're playable here.",
+   "endgame": "Stage 2: Lochtonial Caress (Stone-Fist), then runeforged, rerolling until the Power Charge line is 8% or more. Stage 3: better quarterstaff, Supercritical swapped up, chaos resistance raised, and the fourth Lab pick decided by test 4."
+  },
+  "playstyle": "WHAT YOU PRESS: 2 main buttons, 4 total. Maps: tap Killing Palm (A); it dashes between 2–4 targets and finishes off the weak ones. Bosses: hold Hollow Form (RT) once the Power Charge counter on the buff bar is full. The orbs fill up as you hit, and the copies appear as glowing blue figures beside the boss. Extras: Life Flask, Mana Flask, dodge. Wind Dancer is set and forget (it's a Spirit buff, so nothing to press). What to watch on screen: the Power Charge number under the buff bar, which drops while you channel (you can't refill it during the channel), and the boss's stun bar under its health bar, which fills from Whirling Assault. When it's full the boss goes still: that's a Heavy Stun, so keep holding. ROUGH BOSS MATHS (my own guess, all speculative): Whirling Assault hit about 1,800 × about 3 hits per spin per copy × about 2 copies per second = about 10,800 DPS while channelling. A bank of 5 charges with Heightened Charges' 25% doubling makes about 6.25 extra copies × 5,400 = about 33,700 extra damage spread over about 3 seconds. If you have to break off and re-bank every 10 seconds (Killing Palm on adds), that averages about 12,000–14,000 boss DPS. That's low and honest, and very sensitive to the copy rate I can't verify. DAY-ONE TESTS: (1) Equip the Stone-Fist Lochtonial, use Killing Palm on a target dummy, and watch whether YOUR charge counter goes up from the glove. (2) Hold Hollow Form on a dummy for 10 seconds with 0 charges, then again with full charges, and count the copies; that replaces my '2 per second'. (3) Compare the damage numbers with Heavy Swing socketed and unsocketed to confirm that supports apply to the copies. (4) Take Way of the Mountain and see what a Mountain's Teaching does on screen. If it's little, respec to Martial Adept. FALLBACK if the copies are weak in 1.0: skip Hollow Form, take Whirling Assault as your own boss button with Heavy Swing, Magnified Area II and Supercritical, and keep Killing Palm the same. Expect roughly 40% less boss damage (speculative), but no channel to manage.",
+  "budget": "low",
+  "difficulty": 2,
+  "risks": [
+   "Hollow Form can no longer gain Power Charges while channelling (line 769). The 0.5 guide's loop of channelling and refilling at the same time is gone, so expect much lower sustained boss damage than the guide showed.",
+   "Blindside has been removed (line 1149), so I swapped in Supercritical at the 1.0 figure of 75%.",
+   "Whirling Assault: 1.5 s added attack time and no more Area of Effect per level (line 1001). Each copy spins more slowly, and Magnified Area II has to carry the area alone.",
+   "Killing Palm is capped at 2–4 extra targets (line 995): clearing is slower than in 0.5.",
+   "Way of the Stonefist's glove mods were cut (crit +2% from +3%, Area 22% from 32%, ES recharge start 33% from 55%, per-level stats halved; lines 770–774).",
+   "Unverified: whether 'Allies in your Presence' on the Lochtonial includes you; the 'Supports…' lines for Heightened Charges, Rage III and Ancestral Call II (poe2db returned 522 while I worked); the copy rate; what Mountain's Teachings gives.",
+   "Bosses with no adds: Killing Palm only finishes off weak enemies, so charges refill slowly. You fall back to base copies plus Lochtonial hits between channels."
+  ],
+  "evidence": [
+   {
+    "claim": "Hollow Form: You cannot gain Power Charges while using this Skill",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 769",
+    "rank": "released"
+   },
+   {
+    "claim": "Blindside can no longer be obtained",
+    "source": "Version_1.0.0.txt line 1149",
+    "rank": "released"
+   },
+   {
+    "claim": "Supercritical 75% increased Critical Damage Bonus, 20% less Critical Hit chance",
+    "source": "Version_1.0.0.txt line 1313 + cached poe2db Supercritical page",
+    "rank": "released"
+   },
+   {
+    "claim": "Heightened Charges 25% chance to double the benefits of consumed charges",
+    "source": "Version_1.0.0.txt line 1223",
+    "rank": "released"
+   },
+   {
+    "claim": "Whirling Assault 1.5 s added attack time, quality gives Stun Buildup",
+    "source": "Version_1.0.0.txt line 1001",
+    "rank": "released"
+   },
+   {
+    "claim": "Killing Palm 2–4 additional targets",
+    "source": "Version_1.0.0.txt line 995",
+    "rank": "released"
+   },
+   {
+    "claim": "Rapid Attacks II 20% increased Attack Speed",
+    "source": "Version_1.0.0.txt line 1278",
+    "rank": "released"
+   },
+   {
+    "claim": "Tree max-charge notables become +1; other max-charge sources removed",
+    "source": "Version_1.0.0.txt line 806",
+    "rank": "released"
+   },
+   {
+    "claim": "Stone-Fist Lochtonial Caress mods, including 5–10% chance to grant a Power Charge to Allies in your Presence on Hit",
+    "source": "cached poe2db Presence page (pre-1.0)",
+    "rank": "memory"
+   },
+   {
+    "claim": "Hollow Form copies perform the socketed melee attack once; consuming a Power Charge creates more",
+    "source": "cached poe2db Perpetual_Charge skill list (pre-1.0)",
+    "rank": "memory"
+   },
+   {
+    "claim": "Martial Artist is a Monk ascendancy; node layout and adjacency",
+    "source": "data/trees/0-5-live-pob2.json (0.5 tree, PoB2)",
+    "rank": "memory"
+   },
+   {
+    "claim": "Well of Power: 5% Mana per Power Charge consumed",
+    "source": "tree-search on the 0.5 tree",
+    "rank": "memory"
+   },
+   {
+    "claim": "Copy rate, hits per spin and the DPS figure",
+    "source": "my own estimate, untested",
+    "rank": "rumour"
+   }
+  ],
+  "lessonsApplied": [
+   "L2: searched the 1.0 notes for every name. Blindside swapped out, and the nerfs and side stats carried over for Whirling Assault, Killing Palm, Rapid Attacks II, Heightened Charges and Stonefist.",
+   "L3: gave one absolute boss DPS line (about 12–14k averaged), with every factor labelled as speculative.",
+   "L5: four layers with numbers (ES, Evasion, Runic Ward, Life), recovery (ES recharge, Well of Power), a Freeze answer, a chaos target. Well of Power gives mana back rather than draining it.",
+   "L6: the primer is Power Charges from Killing Palm, named at every stage. Levelling stand-in: self-use Whirling Assault before the copies matter.",
+   "L8: buttons up front with an honest count of 4; on-screen cues for the charge counter, the copies and the stun bar.",
+   "L1: each support used once only. Wind Dancer's sockets are left empty on purpose, with the reason.",
+   "L4: Heavy Swing (physical) matches a physical Whirling Assault; Supercritical's less crit chance is accepted because crit isn't what the build is sold on.",
+   "L7: Stage 1 is all rares; the Lochtonial is marked as an upgrade (required: false).",
+   "L9: partly applied. Heavy Swing, Magnified Area II and Charge Profusion checked against poe2db's cached supported-gem lists. Heightened Charges, Rage III and Ancestral Call II are flagged as unverified because poe2db returned 522.",
+   "L10: every ascendancy point is accounted for (8), required flags match the stated fallback, and no blank sockets are left unexplained.",
+   "L11: buttons before maths, four numbered day-one tests, and a clean no-copies fallback with about 40% expected loss."
+  ],
+  "inCharacter": "Right, so it's basically my old Spectral Throw days, except the ghosts swing a stick for me. Fill the little orbs, hold the trigger, watch blue blokes spin: I can do that with a cuppa in the other hand. Shame GGG took away refilling while you channel, mind; back in the day we'd just have slapped Power Charge on Crit in a six-link and called it a night."
+ },
+ "run": {
+  "secs": 323,
+  "lookups": 44,
+  "cost": 1.319218335,
+  "agent": "claude"
+ }
+}

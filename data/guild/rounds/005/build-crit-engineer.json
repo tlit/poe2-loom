@@ -1,0 +1,288 @@
+{
+ "id": "005-crit-engineer",
+ "round": 5,
+ "persona": "crit-engineer",
+ "personaName": "The Crit Engineer",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "Gardener's Storm: Set-and-Forget Crit Firestorm Chayula",
+  "pitch": "One Concentrated Firestorm sits on the boss's head for 6 seconds and crits five times a second, so 80% of your timeline is free to harvest Ancient Blooms. The Blooms power the ignite loop that curses the boss and refills the flasks. It is the only Chayula in this round whose main skill casts itself into place: the storm does the damage and your feet run the loop.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Waking Dream → Choice of Power → Chayula's Gift → Unravelling (4th point is an open question)",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Waking Dream",
+    "why": "Grants Into the Breach. Its Flames of Chayula are Remnants, so in maps every pickup sets off Explosive Transmutation. It is also the prerequisite for Unravelling in 1.0 (line 759). Boss value ×1.00: these remnants come from packs (memory)."
+   },
+   {
+    "order": 2,
+    "node": "Choice of Power",
+    "why": "Remnants you create get 50% increased effect and can be collected from 50% further away, and every Flame of Chayula is Purple, so each one sets off the Chaos explosion (139–259 base, the largest on the Explosive Transmutation page). If the 'further away' part also applies to Ancient Blooms (speculative, day-one test 3), boss pickups rise from about 0.5/s to about 0.65/s."
+   },
+   {
+    "order": 3,
+    "node": "Chayula's Gift",
+    "why": "Defence: +10% maximum Chaos Resistance and Chaos Resistance doubled. In 1.0 it also takes 20% of Physical damage as Chaos (line 763), which stacks with The Hollow Mask's 15% additional Physical Damage Reduction."
+   },
+   {
+    "order": 4,
+    "node": "Unravelling",
+    "why": "OPEN QUESTION, worth ×1.00 in the maths. Of the 1.0 options (line 761), 'Chaos Damage also contributes to Flammability and Ignite Magnitudes' needs a Chaos hit that can ignite, and this build has none: Elemental Discharge stops Explosive Transmutation from igniting. I take the original Unravelling option and read it in game. If it is dead, this point is a stat stick, and I say so rather than invent a partner."
+   }
+  ],
+  "engine": "Firestorm (Spell, 1.4 s cast, 133–200 Fire per bolt at gem 20 in 1.0 per line 903, 7% base crit, one impact every 0.2 s for 6 s, limit 1) is the whole damage sheet. Concentrated Area halves its area: storm radius goes from 3 m to 2.12 m and impact radius from 1 m to 0.71 m. On a boss with a ~1.5 m hitbox, every impact of a storm centred on it now lands, against about 69% without it, so the support is worth ×1.3 more damage and ×1.45 more hits. Every hit can ignite, with Ignite II adding 40% more Flammability Magnitude so ignite chance holds against boss thresholds. MAIN → LOOP: each ignite makes Fireflower deal 100 Fire damage to you. That self-hit uses the Ruby Charms. Bijouborne's Cast on Charm Use gains 2 Energy per charge spent and casts Flammability when it fills (cap 70 for a 0.7 s base cast). The storm re-ignites the boss within about 0.27 s of any consumption, so Elemental Discharge always has fuel. LOOP → MAIN: Flammability's −23% Fire Resistance multiplies every Firestorm crit. Fireflower's +1–4 to Level of all Fire Skills raises Firestorm. Each Ancient Bloom from The Hollow Mask's Wildwood's Gifts restores 5 charm, 5 life-flask and 5 mana-flask charges. The charm charges drive the curse, the mana charges pay for Firestorm's 147 Mana, and the life charges are the lone-boss recovery. Picking up any Remnant or Bloom triggers Explosive Transmutation (30 Ward). Elemental Discharge on it consumes the storm's Ignite for an extra discharge. That explosion lands where the Bloom was, so it is mainly pack clear (lesson 19). Because the storm needs no attention after the cast, the 4.6 s of every 6 s you would spend channelling or attacking on other builds goes to walking over Blooms. The storm makes the gardening free, and the gardening keeps the storm cursed.",
+  "skills": [
+   {
+    "name": "Firestorm",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Concentrated Area",
+     "Supercritical",
+     "Ignite II"
+    ],
+    "why": "Concentrated Area: 30% more Area Damage, 50% less AoE (page), so about 100% of impacts land on a boss. Supercritical: +75% increased Critical Damage Bonus (1.0 line 1313) and 20% less crit chance (page). At my 28% crit it is worth only ×1.045 (see risks), so it is the first socket I swap once Elemental Penetration (new support, line 1068) has been read. Ignite II: 40% more Flammability Magnitude and ignites deal damage 25% faster (line 1230). It keeps every hit igniting, which is the loop's input. Recast every ~5.5 s on the boss."
+   },
+   {
+    "name": "Explosive Transmutation",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Elemental Discharge"
+    ],
+    "why": "30 Spirit, 0.5 s cooldown (5 uses), 30 Runic Ward per explosion at gem 20 (page). It triggers on every Remnant or Bloom pickup. Elemental Discharge makes it consume the storm's Ignite and set off a Fire discharge. In 1.0 that discharge scales with the supported gem's level, not Intelligence (line 1193), and since its numbers are unpublished it stays out of the headline."
+   },
+   {
+    "name": "Wildwood's Gifts",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Granted at level 2 by The Hollow Mask: an Ancient Bloom within 8.5 m about every 1.4 s, each restoring 5 charm, life-flask and mana-flask charges (page). The Mask's 80–100% increased Reservation Efficiency of Remnant Skills keeps it cheap."
+   },
+   {
+    "name": "Cast on Charm Use",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Flammability"
+    ],
+    "why": "Granted at level 11 by Bijouborne: 2 Energy per charm charge used, 70 cap for Flammability (10 per 0.1 s of its 0.7 s base cast). Lesson 16 maths: one Ruby use (~20 charges, memory) gives 40 Energy, so the curse fires on every second charm use."
+   },
+   {
+    "name": "Flammability",
+    "role": "utility",
+    "set": 1,
+    "supports": [],
+    "why": "Socketed in Cast on Charm Use, never pressed: −23% Fire Resistance, 7.4 s duration at gem 20, 1.5 s delay (page)."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "amulet",
+    "name": "Fireflower",
+    "why": "+1–4 to Level of all Fire Skills (Firestorm), 30–40% increased Mana Regeneration Rate, +10–15 Spirit, and 'Take 100 Fire Damage when you Ignite an Enemy', which starts the loop. No 1.0 change found in the patch notes.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "The Hollow Mask (Runemastered Hewn Mask if the runeforge keeps the unique's mods)",
+    "why": "Grants Wildwood's Gifts; +60–80 Life, 15% additional Physical Damage Reduction, −10% all Elemental Resistances. The Runemastered base adds 54 Runic Ward (page), the build's only listed Ward source (see Ward budget in risks).",
+    "required": true
+   },
+   {
+    "slot": "belt",
+    "name": "Bijouborne",
+    "why": "Grants Cast on Charm Use; +2 Charm Slots; two 20–30% increased Charm Charges gained lines (about ×1.5 to Bloom charm income); +50–100 Mana. Its 10–50% reduced Charm Effect Duration does not matter, because the Ruby is a trigger here, not a buff.",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Empire's Grasp",
+    "why": "STAT STICK, by lesson 19. Firestorm has no knockback, so 'Knockback direction is reversed' never fires, and the 1.0 Sundered Armour version (line 396) pays only Physical hits, which this Fire build does not deal. What it does give: 396–475 base Armour at 150–200% increased (about 1,100–1,400), +20–30 Strength and 30–50 Life per kill. Worn because the theme requires it.",
+    "required": true
+   },
+   {
+    "slot": "weapon",
+    "name": "Rare Staff: + to Level of all Fire Spell Skills, increased Critical Hit Chance for Spells, Spell Damage, Mana",
+    "why": "Gem levels and crit chance are the two biggest levers on the sheet. Floor assumes no +levels; each level is upside.",
+    "required": true
+   },
+   {
+    "slot": "body",
+    "name": "Rare armour/ES body with Runic Ward if obtainable, else Life + Fire Resistance, socketed with Stone Runes",
+    "why": "Stone Runes give +140 Stun and Ailment Threshold each in armour (line 1377). A caster standing on the boss in his own storm needs this.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Ruby Charm (×2)",
+    "why": "Each use gives 40 Energy to Cast on Charm Use. Its +25% Fire Resistance does nothing at capped resistance unless something raises maximum resistance (lesson 19); the charm is here as the trigger. Only one Ruby is counted in the maths.",
+    "required": true
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Refilled by Blooms (5 charges each): lone-boss recovery.",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Refilled by Blooms; backstop for Firestorm's 147 Mana.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: Fire/Elemental Resistance, Life, Spell crit",
+    "why": "Covers the Mask's −10% Elemental Resistances, which matters because the build hits itself with Fire.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: Fire Resistance, Mana Regeneration, Life",
+    "why": "Same.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "increased Critical Hit Chance for Spells",
+    "why": "Base 7% is the weakest term. +300% gets 28% raw, 22.4% after Supercritical.",
+    "nodes": []
+   },
+   {
+    "keyword": "increased Critical Damage Bonus",
+    "why": "+80% from the tree; stacks additively with Supercritical's +75%.",
+    "nodes": []
+   },
+   {
+    "keyword": "increased Area Damage",
+    "why": "Firestorm's bolts are area damage, so it counts as fully as Spell or Fire increases.",
+    "nodes": []
+   },
+   {
+    "keyword": "increased Fire Damage",
+    "why": "Applies to both the hit and the Ignite, unlike Spell Damage, which applies only to the hit (lesson 17).",
+    "nodes": []
+   },
+   {
+    "keyword": "increased Cast Speed",
+    "why": "Cuts the 1.4 s recast, the only part of the timeline the storm occupies.",
+    "nodes": []
+   },
+   {
+    "keyword": "Runic Ward",
+    "why": "Explosive Transmutation needs about 300 maximum Ward to break even at 0.5 pickups/s.",
+    "nodes": []
+   },
+   {
+    "keyword": "Charm Charges gained",
+    "why": "Charm charges set Flammability uptime: 69% at 3.75/s, and 100% needs about 5.5/s.",
+    "nodes": []
+   },
+   {
+    "keyword": "Fire Resistance / maximum Fire Resistance",
+    "why": "Fireflower deals Fire damage to you on every ignite, and maximum resistance is the only thing that makes the Ruby's +25% count.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Pool: about 4,000 Life (Mask +60–80, Strength from Empire's Grasp), capped resistances after the Mask's −10%.",
+   "Layer 1, never spent by the engine: about 1,100–1,400 Armour from Empire's Grasp plus the body, and 15% additional Physical Damage Reduction from The Hollow Mask.",
+   "Layer 2: Chayula's Gift, +10% maximum Chaos Resistance, Chaos Resistance doubled, 20% of Physical taken as Chaos (line 763).",
+   "Ailment and stun: Stone Runes, +140 Stun and Ailment Threshold each (line 1377), for standing in the storm.",
+   "Self-damage cost: 5 ignites/s on a boss × 100 Fire × 25% (75% resistance) = 125 Fire per second taken. Mana-regen and Life-regen rolls must cover it. In packs it can be 10× that if Fireflower counts every re-ignite (day-one test 2).",
+   "Lone-boss recovery: Blooms give 5 life-flask charges each, so about 2.5 charges/s at 0.5 pickups/s, or one life flask every ~4 s (charges per use from memory). Life on Kill from Empire's Grasp does not count."
+  ],
+  "progression": {
+   "levelling": "Level 5 onward: The Hollow Mask, so Blooms and flask charges come from the start. Before level 41 (Firestorm is Tier 11), any Fire spell from the staff is both damage and ignite primer (lesson 6); I have not read a page for one, so pick one whose page shows Fire hits. Pick up Explosive Transmutation with Elemental Discharge as soon as Ward allows, as a clear bonus only. Level 41: Firestorm with Concentrated Area; add Ignite II and Supercritical when you have them. Level 44: Bijouborne, with one Ruby feeding Cast on Charm Use → Flammability. Ascendancy: Waking Dream, then Choice of Power.",
+   "earlyMaps": "Level 52: Fireflower and Empire's Grasp, so the loop is complete. Third ascendancy: Chayula's Gift. Rare staff with +1 Fire Spell levels. Floor DPS about 5.2k on the sheet below, with only the gear named. Get Ward to about 300 before relying on Explosive Transmutation.",
+   "endgame": "Fourth ascendancy point (open question, see path). Staff with +2–3 Fire Spell levels, tree crit to +300% increased, a second Ruby counted once day-one test 4 passes, and Elemental Penetration in place of Supercritical once read. Upside about 6.7k at +3 levels (level scaling from memory)."
+  },
+  "playstyle": "WHAT YOU PRESS: Firestorm on the boss's feet, then walk. Recast when the storm's bolts stop, roughly every 5.5 s; on screen you see a column of falling fire about 4 m across. Between casts, walk over the green Ancient Blooms that appear around you (you see those within 5 m). Each one pops an explosion where it stood and tops up your flasks. Charms and Flammability fire on their own; the curse shows as a fire-resistance curse icon on the boss's bar (memory, unseen). Flask rule: drink Life below 50%; the Mana flask only if the mana globe is under a third. Two buttons plus flasks and dodge roll. It feels like gardening in a thunderstorm: the boss melts at a steady rate while you dodge and pick flowers.",
+  "budget": "mid",
+  "difficulty": 2,
+  "risks": [
+   "FLOOR DPS, defined once and used everywhere: gem 20, no +levels, 0% boss Fire Resistance (memory), one Ruby, crit not carried into Ignite. Hit: 166.5 × 3.5 (Spell +120, Fire +100, Elemental +30 increased) × 1.3 Concentrated Area = 757.6. Crit: 7% × 4.0 × 0.8 = 22.4% at a 255% bonus (100 base × (1 + 0.75 + 0.8)) = ×1.571, giving 1,190. Curse: ×(1 + 0.23 × 0.69) = ×1.159, giving 1,379. Hits: 5/s × 5.5/6 storm uptime (0.5 s fall time) × 0.8 for boss movement = 3.67/s, so 5,061 hit DPS. Ignite: 166.5 × 2.3 (Fire +100, Elemental +30 only) × 20%/s (memory) × 1.25 (Ignite II) × 1.159 × 0.93 uptime = 103. Explosive Transmutation on a boss: about 0.1 explosions/s land in range, roughly 56 DPS, counted as 0. FLOOR ≈ 5.2k.",
+   "Crit carrying into Ignite (lesson 18): if crit damage carries into the Ignite, Ignite becomes 162 and the total is about 5.2k. It moves only a few percent either way, so the headline uses the no-carry reading.",
+   "Supercritical is nearly a trap: at 28% raw crit it is ×1.045 over an empty socket, (1 + 0.224 × 2.55) / (1 + 0.28 × 1.8). It only beats a flat 30% more above about 60% crit. Swap it the moment a better support has been read.",
+   "Ruby Charm trigger: whether Fireflower's '100 Fire Damage' counts as taking Fire damage from a Hit for the Ruby is unverified (the page lists only the +25% Fire Resistance buff). If it does not count, Flammability uptime falls to 0 and the floor drops to 1,190 × 3.67 + 89 = about 4.5k (−13%). Fallback: put Flammability in its own slot and cast it in the free timeline every 7 s, which costs no storm time.",
+   "Fireflower in packs: if every re-ignite counts, 20 burning enemies hit every 0.2 s could deal over 2,000 Fire per second to you. The cap is unknown.",
+   "Runic Ward budget (lesson 13): Explosive Transmutation 0.5 pickups/s × 30 = 15 Ward/s. Regeneration is 5% of maximum per second (Runic Ward page), so the build needs about 300 maximum. Listed sources: the Runemastered Mask's 54 (if the runeforge keeps the unique) and any '+50–100 to maximum Runic Ward' item mod. Short of 300, Explosive Transmutation fires at regeneration ÷ 30 per second; with 54 Ward that is 0.09/s. Boss floor unaffected because it was priced at 0.",
+   "Mana: Firestorm 147 / 5.5 s ≈ 27 Mana/s against about 43/s from 800 Mana × 4% base regeneration (memory) × 1.35 from Fireflower. Net +16/s, with Bloom mana-flask charges as backup. Flammability's own cost when triggered is unknown and not covered.",
+   "Fire Infusion (100% more Damage, 100% increased bolt frequency, line 903 and page) would be roughly ×2.7, but this build has no Infusion source. Excluded, not hinted at.",
+   "Ancient Bloom is a Remnant to Explosive Transmutation? The Hollow Mask says 'Remnants you create'; if Blooms do not trigger it, Explosive Transmutation needs Flames of Chayula and is map-only. Boss floor unaffected."
+  ],
+  "evidence": [
+   {
+    "claim": "Firestorm deals 133–200 Fire at gem 20 in 1.0; Fire Infusion grants 100% more damage",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 903; Firestorm page (1.4 s cast, 7% crit, 0.2 s impacts, 6 s, limit 1)",
+    "rank": "released"
+   },
+   {
+    "claim": "Supercritical is +75% increased Critical Damage Bonus in 1.0, with 20% less crit chance",
+    "source": "patch line 1313; Supercritical page for the 20% less",
+    "rank": "released"
+   },
+   {
+    "claim": "Ignite II: 40% more Flammability Magnitude, ignites deal damage 25% faster",
+    "source": "patch line 1230",
+    "rank": "released"
+   },
+   {
+    "claim": "Concentrated Area: 30% more Area Damage, 50% less Area of Effect",
+    "source": "poe2db page Concentrated Area (pre-1.0; no 1.0 line found)",
+    "rank": "released"
+   },
+   {
+    "claim": "Elemental Discharge now scales with the supported gem's level, not Intelligence",
+    "source": "patch line 1193",
+    "rank": "released"
+   },
+   {
+    "claim": "Explosive Transmutation costs 7–30 Runic Ward per trigger, 0.5 s cooldown ×5; Runic Ward regenerates 5%/s",
+    "source": "poe2db pages Explosive Transmutation and Runic Ward (pre-1.0)",
+    "rank": "released"
+   },
+   {
+    "claim": "Cast on Charm Use: 2 Energy per charge, cap 10 per 0.1 s base cast; Flammability 0.7 s cast, −23% Fire Resistance, 7.4 s",
+    "source": "poe2db pages Cast on Charm Use, Flammability (pre-1.0)",
+    "rank": "released"
+   },
+   {
+    "claim": "Chayula 1.0: Unravelling needs Waking Dream and has 4 options; Chayula's Gift adds 20% Physical taken as Chaos; Empire's Grasp gets Sundered Armour on knockback (existing items unchanged)",
+    "source": "patch lines 759–763, 396",
+    "rank": "released"
+   },
+   {
+    "claim": "Ruby Charm activates on Fireflower's self-damage; ~20 charges per use; ignite deals 20% of hit per second",
+    "source": "earlier Guild builds and memory; not on the cached pages",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "L3: one timeline. The storm occupies only the 1.4 s cast, plus 0.5 s fall time per 6 s; hits are capped by the 0.15 s per-enemy limit and the 0.2 s impact rate, and boss movement is ×0.8.",
+   "L5: armour and 15% PDR as an unspent layer; Bloom-fed life flask as lone-boss recovery; Stone Runes.",
+   "L8: what the storm and Blooms look like on screen, when to recast, and a flask rule.",
+   "L9: every socketed support's page or patch line read. I left out Scouring Flame (ignite is 2% of DPS and it competes for Ward) and Elemental Penetration (unread) rather than count them at ×1.0.",
+   "L10: one floor (5.2k) defined once.",
+   "L13: Ward, Mana and charm-charge net rates given, and Explosive Transmutation priced at 0 on bosses.",
+   "L16: Cast on Charm Use Energy worked out (40 per use vs 70 cap, so every second Ruby use).",
+   "L17: Ignite built from the pre-mitigation hit with only Fire and Elemental increases, no Spell or Area increases.",
+   "L18: crit-into-ignite priced both ways, the Ruby trigger made day-one test 1, and the no-Ruby fallback given.",
+   "L19: Empire's Grasp named a stat stick (no knockback, Physical-only Sundered); Ruby's resistance counted only as a trigger; Blooms land near me, so Explosive Transmutation is clear.",
+   "L19/L15 broken knowingly: the fourth Chayula point has no proven payoff for a Fire caster, so it is marked as an open question at ×1.00 rather than given an invented partner.",
+   "L1: each support on one skill only.",
+   "Day-one tests, in order: (1) does the Fireflower self-hit use a Ruby? (2) does Fireflower fire on every re-ignite in packs? (3) does Choice of Power's range reach Ancient Blooms? (4) do two Rubys each gain Bloom charges?"
+  ],
+  "inCharacter": "Sheet: 166.5 base, ×3.5 increased, ×1.3 Concentrated Area, ×1.571 crit, ×1.159 curse, 3.67 hits a second: 5.2k, every term named. Supercritical is a 100% that turned out to be ×1.045, and I have written that down rather than dressed it up. The storm takes 1.4 seconds of every 6, so the other 4.6 go to the loop: I pick flowers and the flowers curse the boss."
+ },
+ "run": {
+  "secs": 294,
+  "lookups": 10,
+  "cost": 1.1582651000000002,
+  "agent": "claude"
+ }
+}

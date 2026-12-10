@@ -1,0 +1,584 @@
+{
+ "nodes": [
+  {
+   "id": "sniper-mark",
+   "label": "Sniper's Mark",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Next crit on a Unique consumes it for 3 Frenzy Charges (6 s cooldown)",
+   "detail": [
+    "Line 866: 3 Frenzy Charges when consumed on a Unique",
+    "Pays only on a Critical Hit; Akoyan Spear's 7.5% base crit is the upgrade",
+    "Pops while 2 charges are still held, so most of its charges overflow"
+   ],
+   "supports": []
+  },
+  {
+   "id": "parry",
+   "label": "Parry",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Buckler block that applies Parried, the primer for Disengage",
+   "detail": [
+    "Needs a buckler in the off hand",
+    "Also a defensive button on boss swings"
+   ],
+   "supports": []
+  },
+  {
+   "id": "disengage",
+   "label": "Disengage",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Consumes Parried for a shockwave and 3 Frenzy Charges at gem 16+",
+   "detail": [
+    "Cached page: 1.5 s cooldown, needs Parried",
+    "Strikes and projectiles miss you during the jump",
+    "If its own hit crits, the Mark pops at full charges and all 3 are wasted"
+   ],
+   "supports": []
+  },
+  {
+   "id": "frenzy-charges",
+   "label": "Frenzy Charges",
+   "type": "resource",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Maximum 3 (4 with one notable): six blasts per cycle is really about four",
+   "detail": [
+    "Line 806: extra maximum charges removed except one +1 notable",
+    "Disengage 3 + Mark 3 overflow the cap",
+    "Critics' recount: 4 blasts per 6 s, Hit DPS ~5.5–6.5k not 8k"
+   ]
+  },
+  {
+   "id": "explosive-spear",
+   "label": "Explosive Spear",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Frenzy blast 817%, 100% Fire, 100% more Ignite Magnitude, leaves Ignited Ground",
+   "detail": [
+    "Line 977: Frenzy-Charged blast 200–817%, Ignite Magnitude now 100% MORE",
+    "Line 972: 50% movement penalty while using it",
+    "Cached page: Limit 1 lodged Spear, not 3",
+    "1.0 adds 25% of damage as extra Fire and drops the 20% chance not to remove charges (not in the sheet)",
+    "Ignite III (line 1231): 50% more Flammability Magnitude, Ignites 30% faster: counted at ×1.0 anyway"
+   ],
+   "supports": [
+    "Ignite III",
+    "Fire Penetration II",
+    "Long Fuse II"
+   ]
+  },
+  {
+   "id": "ignited-ground",
+   "label": "Ignited Ground",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "2 m, 8 s; ignites as though dealing the explosion's damage, re-lights the boss",
+   "detail": [
+    "Cached Explosive Spear page",
+    "Re-applies the Ignite after Elemental Discharge consumes it",
+    "In a big pack it may bill the Fireflower toll many times a second (~1,000 Life/s worst case)"
+   ]
+  },
+  {
+   "id": "ignite",
+   "label": "Ignite",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "~2,240/s claimed, but priced off a hit that already had crit and resistance applied",
+   "detail": [
+    "20% of hit per second is from memory",
+    "Base 6,760 already includes ×1.3 crit and ×0.85 resistance (L17)",
+    "Uptime ×0.83 for Discharge consumption"
+   ]
+  },
+  {
+   "id": "fireflower",
+   "label": "Fireflower",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Take 100 Fire Damage when you Ignite an enemy: the toll that drives the loop",
+   "detail": [
+    "+1–4 to Level of all Fire Skills, +10–15 Spirit, 30–40% increased Mana Regeneration",
+    "With 75% Fire Resistance plus Ruby Charm, about 25 Life per ignite"
+   ]
+  },
+  {
+   "id": "ruby-charm",
+   "label": "Ruby Charm",
+   "type": "gear",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Used on Fire damage from a Hit; whether the toll counts as a Hit is unproven",
+   "detail": [
+    "×3 charms, +25% Fire Resistance on use",
+    "All three fire on the same hit, so their Energy overflows Flammability's cap (L16)"
+   ]
+  },
+  {
+   "id": "bijouborne",
+   "label": "Bijouborne",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "+2 Charm Slots, level 11 Cast on Charm Use, more Charm Charges gained",
+   "detail": [
+    "Cast on Charm Use holds Flammability"
+   ]
+  },
+  {
+   "id": "flammability",
+   "label": "Flammability",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Curse cast on charm use: more ignite chance, lower boss Fire Resistance",
+   "detail": [
+    "Fallback if charms do not trigger: self-cast, a 7th key, ~8% DPS"
+   ],
+   "supports": []
+  },
+  {
+   "id": "hollow-mask",
+   "label": "The Hollow Mask",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Grants Wildwood's Gifts; 80–100% increased Reservation Efficiency of Remnants",
+   "detail": [
+    "Grants Skill: Wildwood's Gifts"
+   ]
+  },
+  {
+   "id": "wildwoods-gifts",
+   "label": "Wildwood's Gifts",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Drops an Ancient Bloom within 8.5 m every 1.21–1.4 s",
+   "detail": [
+    "Granted by The Hollow Mask",
+    "The boss-fight Remnant source"
+   ],
+   "supports": []
+  },
+  {
+   "id": "ancient-blooms",
+   "label": "Ancient Blooms",
+   "type": "resource",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Each pickup refills 5 charm, life flask and mana flask charges",
+   "detail": [
+    "~0.77 per second",
+    "Keeps the life flask running: ~350 Life/s against a ~90 Life/s toll, net about +325/s"
+   ]
+  },
+  {
+   "id": "explosive-transmutation",
+   "label": "Explosive Transmutation",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Fires on Remnant pickup, costs 7–30 Ward; build has no Ward, so 0 damage",
+   "detail": [
+    "Elemental Discharge consumes the Ignite for a fire discharge (1 s cooldown)",
+    "Line 1193: Discharge scales with gem level, values unpublished",
+    "~500/s in the total should be 0 (L13)"
+   ],
+   "supports": [
+    "Elemental Discharge"
+   ]
+  },
+  {
+   "id": "ward-source",
+   "label": "Ward source",
+   "type": "resource",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: no Ward income, so Explosive Transmutation cannot fire",
+   "detail": [
+    "The build says so itself",
+    "Ward pool is 0; a 7-Ward gem level does not help"
+   ]
+  },
+  {
+   "id": "empires-grasp",
+   "label": "Empire's Grasp",
+   "type": "gear",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Reverse knockback meant to pull packs into the ground; no knockback source",
+   "detail": [
+    "Lines 394–396: new copies lose Global Physical, gain Sundered Armour on Fully Broken enemies",
+    "Nothing in the build knocks back (L19): a stat stick"
+   ]
+  },
+  {
+   "id": "chayula-ascendancy",
+   "label": "Acolyte of Chayula",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Waking Dream → Herald of the Dreamer → Unravelling → Choice of Life → Chayula's Gift",
+   "detail": [
+    "Into the Breach makes Flames on a 1.21–1.4 s timer, not on kills",
+    "Herald of the Dreamer and Unravelling count 0 on bosses",
+    "Fifth notable unverified for the 1.0 point count"
+   ]
+  },
+  {
+   "id": "boss-dps",
+   "label": "Boss DPS",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Claimed ~10.7k; critics recount ~5.5–8.5k after charge cap and Ward",
+   "detail": [
+    "Hit 8,000 + Ignite 2,240 + ET/Discharge 500 as claimed",
+    "Four blasts not six, ET at 0, Ignite rebuilt from the raw hit"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "parry",
+   "to": "disengage",
+   "kind": "enables",
+   "label": "applies Parried"
+  },
+  {
+   "from": "disengage",
+   "to": "frenzy-charges",
+   "kind": "sustains",
+   "label": "3 charges"
+  },
+  {
+   "from": "sniper-mark",
+   "to": "frenzy-charges",
+   "kind": "sustains",
+   "label": "3 on crit"
+  },
+  {
+   "from": "frenzy-charges",
+   "to": "explosive-spear",
+   "kind": "enables",
+   "label": "instant blast"
+  },
+  {
+   "from": "explosive-spear",
+   "to": "ignited-ground",
+   "kind": "triggers",
+   "label": "leaves ground"
+  },
+  {
+   "from": "explosive-spear",
+   "to": "ignite",
+   "kind": "triggers",
+   "label": "100% more"
+  },
+  {
+   "from": "ignited-ground",
+   "to": "ignite",
+   "kind": "sustains",
+   "label": "re-ignites"
+  },
+  {
+   "from": "ignite",
+   "to": "fireflower",
+   "kind": "triggers",
+   "label": "100 Fire toll"
+  },
+  {
+   "from": "fireflower",
+   "to": "ruby-charm",
+   "kind": "triggers",
+   "label": "Fire hit?"
+  },
+  {
+   "from": "bijouborne",
+   "to": "flammability",
+   "kind": "enables",
+   "label": "Cast on Charm Use"
+  },
+  {
+   "from": "ruby-charm",
+   "to": "flammability",
+   "kind": "triggers",
+   "label": "charm use"
+  },
+  {
+   "from": "flammability",
+   "to": "explosive-spear",
+   "kind": "scales",
+   "label": "less Fire res"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "wildwoods-gifts",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "wildwoods-gifts",
+   "to": "ancient-blooms",
+   "kind": "triggers",
+   "label": "Bloom every 1.3 s"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "ruby-charm",
+   "kind": "sustains",
+   "label": "5 charm charges"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "explosive-transmutation",
+   "kind": "triggers",
+   "label": "pickup"
+  },
+  {
+   "from": "chayula-ascendancy",
+   "to": "explosive-transmutation",
+   "kind": "triggers",
+   "label": "Flames pickup"
+  },
+  {
+   "from": "ward-source",
+   "to": "explosive-transmutation",
+   "kind": "requires",
+   "label": "Ward cost"
+  },
+  {
+   "from": "explosive-transmutation",
+   "to": "ignite",
+   "kind": "converts",
+   "label": "consumes Ignite"
+  },
+  {
+   "from": "empires-grasp",
+   "to": "ignited-ground",
+   "kind": "scales",
+   "label": "pull into ground"
+  },
+  {
+   "from": "explosive-spear",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "hit DPS"
+  },
+  {
+   "from": "ignite",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "ignite DPS"
+  },
+  {
+   "from": "explosive-transmutation",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "discharge"
+  }
+ ],
+ "groups": [
+  {
+   "id": "frenzy-chain",
+   "label": "Frenzy primers",
+   "note": "",
+   "nodes": [
+    "parry",
+    "disengage",
+    "sniper-mark",
+    "frenzy-charges"
+   ]
+  },
+  {
+   "id": "fire-loop",
+   "label": "Self-ignite loop",
+   "note": "",
+   "nodes": [
+    "ignited-ground",
+    "ignite",
+    "fireflower",
+    "ruby-charm",
+    "bijouborne",
+    "flammability"
+   ]
+  },
+  {
+   "id": "remnant-engine",
+   "label": "Remnant engine",
+   "note": "",
+   "nodes": [
+    "hollow-mask",
+    "wildwoods-gifts",
+    "ancient-blooms",
+    "explosive-transmutation",
+    "ward-source",
+    "chayula-ascendancy"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Frenzy cap: four blasts, not six",
+   "detail": "Disengage fills 3 charges and the Mark pops on the first crit while 2 are held, so on a 3-charge maximum most of its charges are lost. All seven critics raised it as lesson 3 repeated; Hit DPS falls from 8k to roughly 5.5–6.5k.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Ailment Scholar",
+    "The Crit Engineer",
+    "The Defence Auditor",
+    "The Minion Conductor",
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "frenzy-charges",
+    "sniper-mark",
+    "boss-dps"
+   ]
+  },
+  {
+   "title": "No Ward, no Transmutation",
+   "detail": "The build admits it has no Ward source but still counts ~500/s of Explosive Transmutation with Elemental Discharge. Every critic said lesson 13 makes that zero, and the Trigger Architect noted a 7-Ward gem still needs a pool.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Ailment Scholar",
+    "The Crit Engineer",
+    "The Defence Auditor",
+    "The Minion Conductor",
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "ward-source",
+    "explosive-transmutation"
+   ]
+  },
+  {
+   "title": "Supports left unread",
+   "detail": "Ignite III is in the notes at line 1231 (50% more Flammability Magnitude, Ignites 30% faster) yet all three supports were counted at ×1.0. The Crit Engineer, Defence Auditor and others flagged it; the Trigger Architect added that Long Fuse II may do nothing for the Frenzy blast.",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The Crit Engineer",
+    "The Defence Auditor",
+    "The Minion Conductor",
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "explosive-spear"
+   ]
+  },
+  {
+   "title": "Ignite priced off mitigated hit",
+   "detail": "The Ignite starts from 6,760, which already includes crit and boss resistance, and is then doubled. The Ailment Scholar and Crit Engineer want it rebuilt from the raw hit with resistance applied once (lesson 17).",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "ignite"
+   ]
+  },
+  {
+   "title": "Empire's Grasp has no knockback",
+   "detail": "The pull into Ignited Ground needs a knockback source, and Explosive Spear's text has none. Five critics called it a stat stick (lesson 19).",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Crit Engineer",
+    "The Minion Conductor",
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "empires-grasp"
+   ]
+  },
+  {
+   "title": "Flames are timed, one spear",
+   "detail": "The Minion Conductor showed that Into the Breach makes Flames on a timer, not on kills, so Choice of Life gives up boss value; the Ailment Scholar found 'Limit 1 lodged Spears', not 3. Two of the five notables also pay only for clear.",
+   "severity": "low",
+   "factcheck": true,
+   "by": [
+    "The Minion Conductor",
+    "The Ailment Scholar",
+    "The Pinnacle Racer",
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "chayula-ascendancy",
+    "explosive-spear"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Real attack-side primer chain",
+   "detail": "Parry into Disengage plus Sniper's Mark on a Unique (line 866) is the round's only attack-side Frenzy chain, each source cited. The Pinnacle Racer, Resource Alchemist and Trigger Architect praised it, and the Ailment Scholar liked the levelling stand-in.",
+   "value": "high",
+   "by": [
+    "The Pinnacle Racer",
+    "The Resource Alchemist",
+    "The Trigger Architect",
+    "The Ailment Scholar"
+   ],
+   "nodes": [
+    "parry",
+    "disengage",
+    "sniper-mark"
+   ]
+  },
+  {
+   "title": "Ground re-ignites the loop",
+   "detail": "Ignited Ground re-applies the Ignite after Discharge consumes it, which makes a real consume-and-refill loop that keeps paying the Fireflower toll. The Ailment Scholar, Defence Auditor and Trigger Architect all singled it out, alongside line 977's 100% more Ignite Magnitude.",
+   "value": "high",
+   "by": [
+    "The Ailment Scholar",
+    "The Defence Auditor",
+    "The Trigger Architect",
+    "The Resource Alchemist"
+   ],
+   "nodes": [
+    "ignited-ground",
+    "explosive-spear",
+    "ignite"
+   ]
+  },
+  {
+   "title": "Honest Life ledger",
+   "detail": "A Bloom-fed flask against the toll, net about +325 Life/s, with a no-Bloom survival time and a 1,000 Life/s pack-drain test. The Defence Auditor and Crit Engineer called it the right question asked the right way.",
+   "value": "medium",
+   "by": [
+    "The Defence Auditor",
+    "The Crit Engineer",
+    "The Ailment Scholar",
+    "The Pinnacle Racer"
+   ],
+   "nodes": [
+    "ancient-blooms",
+    "fireflower"
+   ]
+  }
+ ]
+}

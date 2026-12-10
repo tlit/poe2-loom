@@ -1,0 +1,359 @@
+{
+ "id": "005-resource-alchemist",
+ "round": 5,
+ "persona": "resource-alchemist",
+ "personaName": "The Resource Alchemist",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "The Rot Ledger: Decay-Bank Herald of the Dreamer Chayula",
+  "pitch": "An Acolyte of Chayula who treats the boss as a bank account: Essence Drain pays Decay in at about 227 per second, and Herald of the Dreamer's new Dreamer's Wrath cashes the whole balance out at 13 Chaos per Decay. The self-ignite loop is the paymaster. Chaos hits Ignite through 1.0's new Unravelling option, the Fireflower burn fires the Ruby Charms, and Cast on Charm Use recasts Essence Drain for free, so the deposit never stops.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Herald of the Dreamer, then Waking Dream, then Unravelling (Chaos contributes to Flammability and Ignite Magnitudes), then Choice of Power. Fifth point, if 1.0 allows one: Sap of Nightmares (open question).",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Herald of the Dreamer",
+    "why": "The engine (new in 1.0, line 767). It grants Herald of Chayula, so every non-Herald Attack Hit inflicts 10 Decay and attack killing blows explode for 13 Chaos per Decay in a 2.8 m radius, with 50% more from Unique enemies (datamined poe2db page). It also grants Dreamer's Wrath, which sets off that explosion on a living boss. Every number in the build cashes out here."
+   },
+   {
+    "order": 2,
+    "node": "Waking Dream",
+    "why": "Grants Into the Breach: a Flame of Chayula (a Remnant) appears within 8.5 m of you every 1.21–1.4 s. It is also the prerequisite for Unravelling in 1.0 (line 759). Each Flame is a second Remnant stream, so Explosive Transmutation has two kinds of pickup to fire on (Flames and Ancient Blooms)."
+   },
+   {
+    "order": 3,
+    "node": "Unravelling",
+    "why": "Take the 1.0 option 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes' (line 761). This is the joint that closes the loop. Without it a pure Chaos build never Ignites, so Fireflower never burns you and the Rubies and Cast on Charm Use never fire. It is taken before Choice of Power so the loop runs from the third Trial (lesson 10)."
+   },
+   {
+    "order": 4,
+    "node": "Choice of Power",
+    "why": "Every Flame of Chayula is Purple: a stacking 7% of Damage as extra Chaos for 8 s, up to 10 stacks. Remnants also get 50% increased effect and can be collected from 50% further away. With Remnant Potency I it is 12.25% a stack. On one timeline a Flame arrives every ~1.21 s and each stack lasts 8 s, so I count 6 stacks (73.5%, ×1.735), not 10."
+   }
+  ],
+  "engine": "Ledger first. DEPOSITS: Essence Drain inflicts 227.4 Decay per second at gem level 20 for its 4 s debuff (line 945), and Hand of Chayula adds 10 Decay per hit through Herald of Chayula. WITHDRAWAL: Dreamer's Wrath explodes the boss for 13 Chaos per Decay held (datamined page). Herald killing blows do the same on trash. THE LOOP THAT PAYS THE DEPOSITS: every big Chaos hit (Wrath, Hand of Chayula, Essence Drain's projectile) can now Ignite through Unravelling. Each Ignite costs me 100 Fire through Fireflower (25 after 75% resistance). That Fire hit uses both Ruby Charms ('Used when you take Fire damage from a Hit'), each spending 20 charges for 2 Energy apiece, so 80 Energy. Cast on Charm Use (from Bijouborne) caps at 10 Energy per 0.1 s of base cast time, and Essence Drain casts in 0.8 s, so the cap is 80 and one double-Ruby use triggers it exactly, with no reliance on 'increased Energy gained' (lesson 16). With the Rubies re-arming every ~3.6 s, that free Essence Drain refreshes its 4 s Decay debuff before it lapses. In short, main damage → Ignite → self-burn → charms → Essence Drain → Decay → bigger main damage. THE FUEL LINE: Wildwood's Gifts (The Hollow Mask) drops an Ancient Bloom every 1.21 s, and each Bloom restores 5 charges to charms, the Life flask and the Mana flask (hidden stats on the cached page). That is what keeps the Rubies loaded on a lone boss. Purple Flames from Into the Breach add 73.5% of damage as extra Chaos to every withdrawal. THE OVERFLOW: picking up any Remnant fires Explosive Transmutation, paid in Runic Ward. Its Elemental Discharge support consumes the pack Ignites my Chaos left behind, so in maps the ignites I paid life for are cashed a second time. On bosses I count Explosive Transmutation and Elemental Discharge at zero.",
+  "skills": [
+   {
+    "name": "Dreamer's Wrath",
+    "role": "single-target",
+    "set": 1,
+    "supports": [],
+    "why": "The withdrawal button: it explodes the boss for 13 Chaos per Decay. I treat its explosion as Herald of Chayula's, so its supports sit on Herald of Chayula. Its cost, cooldown and whether it takes supports are unread (no poe2db page yet), so the floor assumes one press per 4 s cycle."
+   },
+   {
+    "name": "Herald of Chayula",
+    "role": "aura",
+    "set": 1,
+    "supports": [
+     "Concentrated Area"
+    ],
+    "why": "Turns every attack hit into a 10-Decay deposit and every attack kill into an explosion that chains through packs. Concentrated Area: 30% more Area Damage, 50% less area (cached page). It is left OUT of the floor until a day-one test shows it reaches Dreamer's Wrath's blast (lesson 12)."
+   },
+   {
+    "name": "Hand of Chayula",
+    "role": "utility",
+    "set": 1,
+    "supports": [
+     "Withering Touch"
+    ],
+    "why": "The only attack, and the primer. It dashes in, deals 20% of damage as extra Chaos in 1.0 (line 652), deposits 10 Decay, and applies its socketed curse with 100% increased duration. Attack time is 100% of base plus 0.5 s (line 993), so about 1.2 s with a quarterstaff. Withering Touch lost its 25% less damage in 1.0 (line 1336); Withered stays out of the maths."
+   },
+   {
+    "name": "Despair",
+    "role": "utility",
+    "set": 1,
+    "supports": [
+     "Heightened Curse"
+    ],
+    "why": "Socketed in Hand of Chayula, so the dash applies it. It gives −41% to −49% Chaos Resistance (cached page), +25% magnitude from Heightened Curse, and 20% more area in 1.0 (line 631). On paper that is about −56%; I count only ×1.25 to allow for boss curse reduction and base Chaos resistance (from memory)."
+   },
+   {
+    "name": "Essence Drain",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Efficiency II"
+    ],
+    "why": "The depositor, socketed in Cast on Charm Use and also self-cast to open a fight. Gem 20 in 1.0: 454.8 Chaos DoT per second and 227.4 Decay per second, 4 s debuff, 0.8 s cast (line 945, cached page). Efficiency II gives 40% less cost, which matters because the free recasts happen every 3.6 s. Its damage is DoT, so a Hit-damage support would be dead weight."
+   },
+   {
+    "name": "Cast on Charm Use",
+    "role": "trigger",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by Bijouborne (level 11). 2 Energy per charge used, max Energy 10 per 0.1 s of base cast time: two Rubies × 20 charges × 2 = 80, which matches Essence Drain's 80 cap with no increased Energy needed."
+   },
+   {
+    "name": "Explosive Transmutation",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Elemental Discharge"
+    ],
+    "why": "Spends overflow Remnants. Each pickup gives an explosion (0.5 s cooldown, 5 uses) that costs 7–30 Runic Ward. Elemental Discharge consumes the Ignites my Chaos laid on packs. In 1.0 Discharge scales with the supported gem's level, not Intelligence (line 1193), so it is counted at zero on bosses and as clear in maps."
+   },
+   {
+    "name": "Wildwood's Gifts",
+    "role": "buff",
+    "set": 1,
+    "supports": [
+     "Harmonic Remnants I"
+    ],
+    "why": "Granted by The Hollow Mask: an Ancient Bloom every 1.21–1.4 s, each restoring 5 charm, Life flask and Mana flask charges. Harmonic Remnants I: collect from 40% further away (line 1221)."
+   },
+   {
+    "name": "Into the Breach",
+    "role": "buff",
+    "set": 1,
+    "supports": [
+     "Remnant Potency I"
+    ],
+    "why": "Granted by Waking Dream: Purple Flames of Chayula. Remnant Potency I gives 25% increased Remnant effect (line 1286), so each stack is 7% × 1.75 = 12.25% extra Chaos."
+   },
+   {
+    "name": "Contagion",
+    "role": "clear",
+    "set": 1,
+    "supports": [
+     "Magnified Area II"
+    ],
+    "why": "Map deposit: in 1.0 it inflicts 1–47 Decay per second and spreads (line 941). A pack carrying Decay chains Herald kill-explosions. Magnified Area II: 45% increased area. Not used on bosses."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "amulet",
+    "name": "Fireflower",
+    "why": "Take 100 Fire Damage when you Ignite an Enemy: the self-hit that uses the Rubies. Also +1–4 to Level of all Fire Skills (inert here), +10–15 Spirit and 30–40% increased Mana Regeneration Rate. No 1.0 change found in the cached notes.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "The Hollow Mask",
+    "why": "Wildwood's Gifts (the charge income), +60–80 Life, 15% additional Physical Damage Reduction, and 80–100% increased Reservation Efficiency of Remnant Skills (Explosive Transmutation's 30 Spirit becomes about 16). Upgrade: the runemastered version (+54 Runic Ward) or a Vaal corruption for +20–30 Spirit.",
+    "required": true
+   },
+   {
+    "slot": "belt",
+    "name": "Bijouborne",
+    "why": "Cast on Charm Use, +2 Charm Slots and 20–30% increased Charm Charges gained, twice (≈+50%). Prefer the lowest '10–50% reduced Charm Effect Duration' roll: shorter Rubies spend charges faster, and the ledger shows 10% is the break-even comfort zone.",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Empire's Grasp",
+    "why": "Taken because the theme requires it. Honestly it is a stat stick here (lesson 19): nothing in the build knocks back, and new copies' Sundered Armour needs Fully Broken Armour, which I never apply. It pays in armour (150–200% increased) and 30–50 Life per kill, which covers Fireflower's tax in maps. Upgrade: the runemastered version for +49 Runic Ward.",
+    "required": true
+   },
+   {
+    "slot": "weapon",
+    "name": "Rare Quarterstaff (Duality Warding base if it carries +30–50 Runic Ward, per the cached Runic Ward page); then attack speed, +levels to Chaos skills, and added Fire for levelling",
+    "why": "Hand of Chayula requires a quarterstaff. Before the runemastered uniques, this is the Ward that pays for Explosive Transmutation.",
+    "required": true
+   },
+   {
+    "slot": "body",
+    "name": "Rare body armour with +Spirit and Life, socketed with Stone Runes",
+    "why": "Spirit for Herald of Chayula and Cast on Charm Use. Stone Runes give +140 Stun and Ailment Threshold each (line 1377) while I stand still to cast Wrath.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Ruby Charm",
+    "why": "Used when you take Fire damage from a Hit: 20 of 40 charges, 4 s. It is the first half of the 80-Energy trigger.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Ruby Charm",
+    "why": "Second half of the 80 Energy. If Blooms turn out to restore a shared pool, drop to one Ruby (see risks).",
+    "required": true
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask (rare, increased recovery)",
+    "why": "Boss recovery, refilled by Blooms at about 4 charges a second.",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Also refilled by Blooms. It covers the mana gap before Efficiency II and quality on Hand of Chayula.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: resistances, Life, Mana",
+    "why": "The Hollow Mask's −10% to all Elemental Resistances must be repaid.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: resistances, Life, Chaos Resistance",
+    "why": "Same; Chaos Resistance for the Decay-heavy endgame.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare boots: Movement Speed, Life, resistances",
+    "why": "Remnant collection is walking.",
+    "required": false
+   },
+   {
+    "slot": "jewel",
+    "name": "Rare jewel: increased Chaos Damage, increased Damage over Time",
+    "why": "Feeds both the Wrath and Essence Drain.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Decay",
+    "why": "1.0 added 12 Decay passives to the Witch and Sorceress section (line 794), next door to Monk. Each '% increased Decay inflicted' raises the bank directly. No 1.0 tree is imported yet, so these need confirming once it is.",
+    "nodes": []
+   },
+   {
+    "keyword": "increased Chaos Damage",
+    "why": "Applies to both Dreamer's Wrath's explosion and Essence Drain. My floor assumes +90% in total.",
+    "nodes": []
+   },
+   {
+    "keyword": "Damage over Time",
+    "why": "Essence Drain's 454.8/s DoT.",
+    "nodes": []
+   },
+   {
+    "keyword": "Curse Effect / Curse Magnitude",
+    "why": "Despair is the only penetration layer.",
+    "nodes": []
+   },
+   {
+    "keyword": "Charm Charges gained",
+    "why": "The one deficit risk in the ledger (two Rubies on a shared Bloom pool).",
+    "nodes": []
+   },
+   {
+    "keyword": "Remnant effect / Remnants can be collected from further away",
+    "why": "Each 10% is +0.7% extra Chaos per Purple stack, and easier pickups.",
+    "nodes": []
+   },
+   {
+    "keyword": "maximum Runic Ward / Runic Ward Regeneration",
+    "why": "Explosive Transmutation runs only as often as Ward regenerates.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Life pool ~4,500 at endgame (no Energy Shield): Hollow Mask +60–80, Empire's Grasp life on kill in maps.",
+   "Armour from Empire's Grasp, (396–475) base at 150–200% increased, about 1,100–1,400. The engine never spends it, plus 15% additional Physical Damage Reduction from The Hollow Mask.",
+   "Runic Ward ~40 at the rare baseline (staff), ~140 with runemastered mask and gloves: the last line against a killing blow. Explosive Transmutation spends it, so it is thinnest just after a pickup burst. Rule: stop collecting Remnants when you are low on life.",
+   "Boss recovery: Blooms put about 4 charges a second into the Life flask. Fireflower's tax is about 25 Life per Ignite at 75% Fire resistance, so roughly 25–50 Life/s on a boss.",
+   "Stone Runes in body armour: +140 Stun and Ailment Threshold each (line 1377), for standing still while you Wrath.",
+   "Elemental resistances capped at 75% with rares. The Ruby's +25% Fire Resistance only matters while The Hollow Mask's −10% leaves you uncapped; at cap it is not a layer (lesson 19)."
+  ],
+  "progression": {
+   "levelling": "Acts 1–2: self-cast Essence Drain (gem from level 6) and Contagion with a quarterstaff, no uniques. The Hollow Mask from level 5 if found (Blooms keep flasks full). First Trial: Herald of the Dreamer. Hand of Chayula hits deposit Decay and killing blows explode. Hand of Chayula at 31. Second Trial: Waking Dream. Stand-in primer until Unravelling (lesson 6): a quarterstaff with added Fire damage, so Hand's hits Ignite and the Fireflower–Ruby path can be learnt early. Third Trial: Unravelling (Chaos contributes to Ignite), and the Chaos hits now Ignite on their own.",
+   "earlyMaps": "Fireflower (52), Bijouborne (44), two Ruby Charms, Essence Drain socketed in Cast on Charm Use. Fourth Trial: Choice of Power. Floor ~6.2k boss DPS on Reading A (defined in risks). Explosive Transmutation runs on the staff's Ward only, about one explosion every 11 s, so it is a garnish.",
+   "endgame": "Runemastered Hollow Mask and Empire's Grasp (+103 Ward: one explosion every ~3.2 s), a corrupted Hollow Mask for Spirit, Decay nodes, and Chaos/DoT jewels. Floor 6.2k on Reading A, about 20k on Reading B, and about 25k if Concentrated Area reaches the Wrath."
+  },
+  "playstyle": "WHAT YOU PRESS. Bosses: Hand of Chayula once, to dash in and curse with Despair (again every ~8 s). Essence Drain once to open. Then every ~4 s press Dreamer's Wrath. Between presses, walk over the purple flames and green blooms near you. Maps: Contagion on a pack, Hand of Chayula into it, and kills chain-explode. Buttons: Hand of Chayula, Essence Drain, Contagion, Dreamer's Wrath, dodge roll, two flasks. Charms fire themselves. WHAT YOU SEE (from memory, unseen in 1.0): Decay should show as a debuff with a count on the boss's bar. The Ruby buff icon appears when you take your own Fireflower burn, and seconds later a free Essence Drain flies out on its own. Wrath at the 4 s mark is the 'bank is full' moment. FLASK RULE: Life flask under 60% or after a burst of self-Ignites; Mana flask under 30%. It feels like a slow, rhythmic banker: four seconds of shuffling over orbs, then one fat purple cheque.",
+  "budget": "mid",
+  "difficulty": 4,
+  "risks": [
+   "FLOOR, defined once: Reading A (Decay is a level, not a running total), Wrath pressed once per 4 s, 6 Purple stacks, +90% increased Chaos (assumed; no 1.0 tree imported), Despair ×1.25, ×1.5 Unique-blast bonus. It excludes Concentrated Area, the Wrath Ignite, Explosive Transmutation and Elemental Discharge. Wrath = (227 + ~20) Decay × 13 × 1.9 × 1.735 × 1.5 × 1.25 ≈ 19.8k per 4 s = 4.95k DPS. Essence Drain DoT 454.8 × 2.2 × 1.25 ≈ 1.25k. FLOOR ≈ 6.2k DPS. Reading B (Decay accumulates over the 4 s debuff, ~930 Decay): 74.7k per Wrath ≈ 18.7k + 1.25k ≈ 20k DPS. Day-one test 1 decides which reading holds.",
+   "Dreamer's Wrath has no page: cost, cooldown, Spirit and whether it takes supports are unknown. If it has a short cooldown and Reading A is true, pressing it more often could raise the floor. I have not counted that.",
+   "Herald of Chayula's text is datamined (poe2db page), not patch-note numbers. Its 10 Decay per hit and 13 per Decay could change at launch.",
+   "Spirit is unpriced: Herald of Chayula, Cast on Charm Use, Wildwood's Gifts and Into the Breach have no 1.0 reservation figures. Budget ≈ 112 (quest Spirit from memory + Fireflower). Drop order if short: first Cast on Charm Use (self-cast Essence Drain every 4 s: one more press, no DPS lost), then Explosive Transmutation (0 boss DPS lost, map clear weaker). Never Herald. Upgrade: corrupted Hollow Mask +20–30 Spirit, and a Spirit body armour.",
+   "Charm ledger depends on how Blooms restore charges. If each charm gets 5 (×1.5 = 7.5 per Bloom), the income is 6.2/s per charm against 5.6/s spent (20 per 3.6 s), so +0.6/s. If it is a shared 5, two Rubies spend 11.1/s against 6.2/s. Fallback: one Ruby gives 40 Energy, so Essence Drain triggers every second use (7.2 s), and I self-cast Essence Drain once per gap. Loss: one press per 7 s and no DPS.",
+   "Fireflower's 100 Fire must count as 'from a Hit' for the Ruby. The player's main build relies on this; I have not re-checked it for 1.0.",
+   "Ignite chance: Unravelling lets Chaos count for Flammability, but a boss's Ailment Threshold may keep the Essence Drain projectile from Igniting. The Wrath (a ~20k–75k hit) almost certainly Ignites, so at worst the loop fires once per Wrath.",
+   "Elemental Discharge on Explosive Transmutation will consume the boss's Ignite when a Remnant explodes near it. The Ignite's damage is not in the floor, so nothing is lost on paper. Re-igniting is what fires Fireflower, so consumption does not break the loop.",
+   "Empire's Grasp does nothing build-specific (no knockback source). It is a theme stat stick."
+  ],
+  "evidence": [
+   {
+    "claim": "Herald of the Dreamer grants Herald of Chayula (non-Herald Attack Hits inflict Decay; Killing Blows explode) and the active Dreamer's Wrath",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 767",
+    "rank": "released"
+   },
+   {
+    "claim": "Herald of Chayula: 10 Decay per non-Herald Attack Hit, 13 Chaos per Decay, 2.8 m, not based on weapon damage, 50% more for blasts from a Unique enemy",
+    "source": "node tools/poe2db.mjs page \"Herald of Chayula\" (fetched 2026-12-10, datamined)",
+    "rank": "leaked"
+   },
+   {
+    "claim": "Essence Drain at gem 20: 454.8 Chaos DoT per second and 227.4 Decay per second; 4 s debuff, 0.8 s cast",
+    "source": "Version_1.0.0.txt line 945 and the Essence Drain poe2db page",
+    "rank": "released"
+   },
+   {
+    "claim": "Unravelling requires Waking Dream and has an option 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes'",
+    "source": "Version_1.0.0.txt lines 759–761",
+    "rank": "released"
+   },
+   {
+    "claim": "Hand of Chayula gains 20% of damage as Chaos; attack speed 100% of base plus 0.5 s added time",
+    "source": "Version_1.0.0.txt lines 652 and 993",
+    "rank": "released"
+   },
+   {
+    "claim": "Elemental Discharge now scales from the supported gem's level, not Intelligence; Withering Touch lost its 25% less damage; Remnant Potency I is 25% increased Remnant effect; Harmonic Remnants I 40% further collection",
+    "source": "Version_1.0.0.txt lines 1193, 1336, 1286, 1221",
+    "rank": "released"
+   },
+   {
+    "claim": "Ruby Charm: 20 of 40 charges, 4 s, used on Fire damage from a Hit. Cast on Charm Use: 2 Energy per charge, max 10 Energy per 0.1 s of base cast time",
+    "source": "cached Ruby_Charm.txt and Cast_on_Charm_Use.txt (pre-1.0 pages, no 1.0 line found)",
+    "rank": "released"
+   },
+   {
+    "claim": "Explosive Transmutation costs 7–30 Runic Ward, 0.5 s cooldown (5 uses); Runic Ward regenerates 5% per second by default",
+    "source": "cached Explosive_Transmutation.txt and Runic_Ward.txt (pre-1.0; no 1.0 line found)",
+    "rank": "released"
+   },
+   {
+    "claim": "Purple Flames of Chayula: 7% of damage as extra Chaos for 8 s, stacking to 10; Choice of Power makes all Flames Purple with 50% increased Remnant effect",
+    "source": "cached Flame_of_Chayula.txt and Acolyte_of_Chayula.txt (pre-1.0)",
+    "rank": "released"
+   },
+   {
+    "claim": "Wildwood's Gifts: an Ancient Bloom every 1.21–1.4 s, restoring 5 charm, Life flask and Mana flask charges",
+    "source": "cached Wildwood's_Gifts.txt hidden stats; per-charm vs shared is my reading (speculative)",
+    "rank": "leaked"
+   },
+   {
+    "claim": "Empire's Grasp new copies: lose 10–20% global Physical, gain Sundered Armour on knocking back enemies with Fully Broken Armour; existing items unaffected",
+    "source": "cached Empire's_Grasp.txt",
+    "rank": "released"
+   },
+   {
+    "claim": "Despair −41% to −49% Chaos Resistance, 20% more area in 1.0; Heightened Curse +25% magnitude",
+    "source": "cached Despair.txt and Heightened_Curse.txt; Version_1.0.0.txt line 631",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L3: one 4 s boss timeline. Wrath once per cycle, Hand of Chayula every ~8 s, Purple stacks capped at 6 by arrival rate, not 10. Map-only Herald kill-explosions and Explosive Transmutation count as clear.",
+   "L13: every resource has a ledger. Decay: +227/s from Essence Drain, cashed every 4 s. Mana: ~54/s regen against ~27/s spend. Charm charges: +6.2/s against 5.6/s per Ruby. Runic Ward: 2–7 regen/s against ~23 per explosion, so Explosive Transmutation counts at zero on bosses. Life: ~25–50/s Fireflower tax against flask charges from Blooms.",
+   "L16: Cast on Charm Use priced from the gem pages. 2 Rubies × 20 × 2 = 80 matches Essence Drain's 80 cap, with no increased Energy assumed.",
+   "L18: Decay accumulation priced both ways. I lead with the 6.2k floor (Reading A), and test 1 decides it. Concentrated Area and the Wrath Ignite are left out of the headline.",
+   "L17: the Wrath Ignite is not priced into the floor because whether Chaos-into-Ignite takes Chaos increases is unread. Only the Essence Drain DoT, which gets spell/Chaos/DoT increases, is counted.",
+   "L19: Empire's Grasp called a stat stick (no knockback). The Ruby's Fire Resistance is not claimed as a layer at cap. Remnants spawn near me, so Explosive Transmutation counts at zero on bosses.",
+   "L1 and L9: each support appears once and each one was read from a cached page or patch line. Dreamer's Wrath is listed without supports because it has no page; its supports go on Herald of Chayula.",
+   "L15: four notables, with the fifth (Sap of Nightmares) open. Spirit drop order and upgrades named.",
+   "L5: armour plus 15% additional Physical Damage Reduction are never spent. Boss recovery comes from Bloom-fed flasks. Stone Runes included.",
+   "L6 and L10: Unravelling is taken third so the loop runs before Choice of Power. A Fire-damage quarterstaff is the stand-in primer before that.",
+   "L8: on-screen cues, flask rule and the 4 s Wrath rhythm given. 'What you press' comes before the maths.",
+   "L11: day-one tests, in order: (1) Wrath after 1 s versus 4 s of Essence Drain, which picks Reading A (6.2k) or B (20k); (2) Wrath with and without Concentrated Area on Herald; (3) Rubies firing from Fireflower and Essence Drain auto-casting every ~3.6 s; (4) per-charm or shared Bloom charges, which decides one or two Rubies.",
+   "L7: the theme makes four uniques required, but all are cheap. The runemastered versions are marked as upgrades."
+  ],
+  "inCharacter": "Every other Chayula pays for its explosions and calls the bill 'flavour'; I opened an account. Essence Drain pays in 227 a second, Fireflower charges me 25 Life per Ignite and the Rubies give it straight back as free Drains, and once every four seconds I draw the whole balance out at thirteen Chaos to the coin. On the conservative reading the books show a 6.2k floor and 20k if Decay compounds; whichever it is, no resource sits idle."
+ },
+ "run": {
+  "secs": 408,
+  "lookups": 20,
+  "cost": 1.6957641000000003,
+  "agent": "claude"
+ }
+}

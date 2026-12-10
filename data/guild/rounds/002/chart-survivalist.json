@@ -1,0 +1,1000 @@
+{
+ "before": {
+  "nodes": [
+   {
+    "id": "rolling-slam",
+    "label": "Rolling Slam",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Builds stun on packs until they are Primed; 20% more area in 1.0",
+    "detail": [
+     "Clear and primer",
+     "Vanguard II: 15-300 Guard on Heavy Stun"
+    ],
+    "supports": [
+     "Magnified Area I",
+     "Vanguard II"
+    ]
+   },
+   {
+    "id": "resonating-shield",
+    "label": "Resonating Shield",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Builds stun on bosses from behind the shield",
+    "detail": [
+     "Second primer, for single target",
+     "Heavy Swing is a placeholder support"
+    ],
+    "supports": [
+     "Heavy Swing"
+    ]
+   },
+   {
+    "id": "primed",
+    "label": "Primed / Heavy Stun",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Full stun bar: the next big hit Heavy Stuns",
+    "detail": [
+     "Boneshatter cannot build stun itself",
+     "It needs another skill to prime the target"
+    ]
+   },
+   {
+    "id": "boneshatter",
+    "label": "Boneshatter",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Heavy Stuns Primed enemies: Shockwave plus 1/2/3 Endurance Charges",
+    "detail": [
+     "Shockwave 200-724% attack damage, 50% more from a Unique",
+     "0.45 s added attack time in 1.0",
+     "Supports after Enduring Impact II unchecked"
+    ],
+    "supports": [
+     "Enduring Impact II",
+     "Concentrated Area",
+     "Brutality I",
+     "Heft"
+    ]
+   },
+   {
+    "id": "boss-damage",
+    "label": "Shockwave damage",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Clear and boss damage; described only as 'fine'",
+    "detail": [
+     "Two primers come before every payoff",
+     "No damage figure given"
+    ]
+   },
+   {
+    "id": "endurance-charges",
+    "label": "Endurance Charge",
+    "type": "resource",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Gained on Heavy Stun and from the Turtle; spent by deflected hits",
+    "detail": [
+     "1 per Normal/Magic, 2 per Rare, 3 per Unique",
+     "Lose 1 per damaging deflected hit"
+    ]
+   },
+   {
+    "id": "biting-gale",
+    "label": "The Biting Gale",
+    "type": "gear",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Body armour: Deflect all Hits while you have Endurance Charges",
+    "detail": [
+     "70-100% increased Armour, +60-80 Life, 10-15% Elemental Resistances",
+     "-10% Deflection prevention",
+     "Required: the whole engine"
+    ]
+   },
+   {
+    "id": "deflection",
+    "label": "Deflection",
+    "type": "defence",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Layer 1: every hit Deflected while charges last",
+    "detail": [
+     "Base prevention from memory, about 30-40%",
+     "Each damaging deflected hit costs a charge"
+    ]
+   },
+   {
+    "id": "answered-call",
+    "label": "Answered Call",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "+1 totem; summoning a totem triggers Ancestral Spirits",
+    "detail": [
+     "First Warbringer notable"
+    ]
+   },
+   {
+    "id": "ancestral-warrior-totem",
+    "label": "Ancestral Warrior Totem",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "No mana cost to place; the body Wooden Wall sends damage to",
+    "detail": [
+     "6% attack speed per active totem in 1.0",
+     "Escalating Totems text unchecked"
+    ],
+    "supports": [
+     "Escalating Totems"
+    ]
+   },
+   {
+    "id": "ancestral-spirits",
+    "label": "Ancestral Spirits",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Spirits triggered on totem placement",
+    "detail": [
+     "Aura area scales with area of effect",
+     "Magnified Area I is also on Rolling Slam"
+    ],
+    "supports": [
+     "Meat Shield I",
+     "Magnified Area I"
+    ]
+   },
+   {
+    "id": "turtle-spirit",
+    "label": "Turtle spirit",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Gives an Endurance Charge every 6 s in its aura, if it is the one you get",
+    "detail": [
+     "Whether you always get the Turtle is unconfirmed"
+    ]
+   },
+   {
+    "id": "wooden-wall",
+    "label": "Wooden Wall",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Layer 2: 30% of hit damage taken from the nearest totem first",
+    "detail": [
+     "Only as good as the totem's Life"
+    ]
+   },
+   {
+    "id": "turtle-charm",
+    "label": "Turtle Charm",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Layer 3: blocked hits do 15% damage",
+    "detail": [
+     "75% Block cap is not in the cited line",
+     "'Cannot be Heavy Stunned while blocking' unchecked"
+    ]
+   },
+   {
+    "id": "tower-shield",
+    "label": "Rare Tower Shield",
+    "type": "gear",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Armour, Life, Resistances and Block",
+    "detail": [
+     "Scales Resonating Shield and Shield Wall"
+    ]
+   },
+   {
+    "id": "shield-wall",
+    "label": "Shield Wall",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "An instant wall to break line of sight while charges rebuild",
+    "detail": [
+     "Sixth of seven buttons"
+    ],
+    "supports": []
+   },
+   {
+    "id": "shield-charge",
+    "label": "Shield Charge",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Movement with the shield raised; staggers the pack you land in",
+    "detail": [
+     "Seventh button"
+    ],
+    "supports": []
+   },
+   {
+    "id": "survival",
+    "label": "Survival",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Five layers over 4,500-5,500 Life; Deflection is the main one",
+    "detail": [
+     "Deflection, Wooden Wall, Block, Armour, Guard",
+     "Layer 1 depends on charges"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "rolling-slam",
+    "to": "primed",
+    "kind": "enables",
+    "label": "builds stun"
+   },
+   {
+    "from": "resonating-shield",
+    "to": "primed",
+    "kind": "enables",
+    "label": "primes bosses"
+   },
+   {
+    "from": "shield-charge",
+    "to": "primed",
+    "kind": "enables",
+    "label": "staggers pack"
+   },
+   {
+    "from": "primed",
+    "to": "boneshatter",
+    "kind": "enables",
+    "label": "Heavy Stun"
+   },
+   {
+    "from": "boneshatter",
+    "to": "boss-damage",
+    "kind": "enables",
+    "label": "Shockwave"
+   },
+   {
+    "from": "boneshatter",
+    "to": "endurance-charges",
+    "kind": "sustains",
+    "label": "1/2/3 per stun"
+   },
+   {
+    "from": "answered-call",
+    "to": "ancestral-warrior-totem",
+    "kind": "enables",
+    "label": "+1 totem"
+   },
+   {
+    "from": "ancestral-warrior-totem",
+    "to": "ancestral-spirits",
+    "kind": "triggers",
+    "label": "on placement"
+   },
+   {
+    "from": "ancestral-spirits",
+    "to": "turtle-spirit",
+    "kind": "enables",
+    "label": "if Turtle"
+   },
+   {
+    "from": "turtle-spirit",
+    "to": "endurance-charges",
+    "kind": "sustains",
+    "label": "charge every 6 s"
+   },
+   {
+    "from": "endurance-charges",
+    "to": "deflection",
+    "kind": "requires",
+    "label": "needs charges"
+   },
+   {
+    "from": "biting-gale",
+    "to": "deflection",
+    "kind": "enables",
+    "label": "Deflect all Hits"
+   },
+   {
+    "from": "deflection",
+    "to": "endurance-charges",
+    "kind": "conflicts",
+    "label": "costs a charge"
+   },
+   {
+    "from": "deflection",
+    "to": "survival",
+    "kind": "scales",
+    "label": "layer 1"
+   },
+   {
+    "from": "wooden-wall",
+    "to": "ancestral-warrior-totem",
+    "kind": "requires",
+    "label": "soaks into totem"
+   },
+   {
+    "from": "wooden-wall",
+    "to": "survival",
+    "kind": "scales",
+    "label": "30% to totem"
+   },
+   {
+    "from": "turtle-charm",
+    "to": "tower-shield",
+    "kind": "scales",
+    "label": "blocked hits 15%"
+   },
+   {
+    "from": "tower-shield",
+    "to": "survival",
+    "kind": "scales",
+    "label": "Block and Armour"
+   },
+   {
+    "from": "shield-wall",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "breaks line of sight"
+   }
+  ],
+  "groups": [
+   {
+    "id": "stun-loop",
+    "label": "Stun loop",
+    "note": "Two primers, then Boneshatter pays out",
+    "nodes": [
+     "rolling-slam",
+     "resonating-shield",
+     "primed",
+     "boneshatter",
+     "boss-damage"
+    ]
+   },
+   {
+    "id": "charge-bank",
+    "label": "Charge bank",
+    "note": "Charges buy Deflection; every hit spends one",
+    "nodes": [
+     "endurance-charges",
+     "biting-gale",
+     "deflection"
+    ]
+   },
+   {
+    "id": "totem-camp",
+    "label": "Totems and spirits",
+    "note": "Totem placement triggers spirits; Wooden Wall soaks into it",
+    "nodes": [
+     "answered-call",
+     "ancestral-warrior-totem",
+     "ancestral-spirits",
+     "turtle-spirit",
+     "wooden-wall"
+    ]
+   },
+   {
+    "id": "shield-defence",
+    "label": "Shield layers",
+    "note": "Block, Armour and a wall",
+    "nodes": [
+     "turtle-charm",
+     "tower-shield",
+     "shield-wall"
+    ]
+   }
+  ]
+ },
+ "after": {
+  "nodes": [
+   {
+    "id": "rolling-slam",
+    "label": "Rolling Slam",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "The held button in maps and the primer at every stage",
+    "detail": [
+     "20% more area in 1.0; loses its old Armour Break",
+     "Vanguard II: 10-66 Guard on Stun, 15-300 on Heavy Stun",
+     "If Enduring Impact I clashes with II, use Concentrated Area"
+    ],
+    "supports": [
+     "Magnified Area I",
+     "Enduring Impact I",
+     "Vanguard II"
+    ]
+   },
+   {
+    "id": "primed",
+    "label": "Primed / Heavy Stun",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Full stun bar: the next big hit knocks the enemy out",
+    "detail": [
+     "Rolling Slam primes packs and bosses alike"
+    ]
+   },
+   {
+    "id": "boneshatter",
+    "label": "Boneshatter",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Single-target payoff on Primed rares and bosses; 1/2/3 charges",
+    "detail": [
+     "Shockwave 200-724%, 50% more from a Unique",
+     "0.45 s added attack time; 20% more Physical at 20% quality",
+     "Brutality I's less Elemental costs nothing on all-Physical",
+     "Heft unchecked"
+    ],
+    "supports": [
+     "Enduring Impact II",
+     "Brutality I",
+     "Concentrated Area",
+     "Heft"
+    ]
+   },
+   {
+    "id": "boss-damage",
+    "label": "Shockwave damage",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "About 4-6k averaged DPS on bosses by the author's estimate",
+    "detail": [
+     "About 4.4k per Shockwave on a Unique",
+     "One Heavy Stun every 6-8 s on a pinnacle",
+     "The build's stated weak point"
+    ]
+   },
+   {
+    "id": "endurance-charges",
+    "label": "Endurance Charge",
+    "type": "resource",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "From Boneshatter, Enduring Impact and (maybe) the Turtle",
+    "detail": [
+     "Enduring Impact I/II: 10%/15% Surpassing per enemy Power",
+     "Lose 1 per damaging deflected hit"
+    ]
+   },
+   {
+    "id": "biting-gale",
+    "label": "The Biting Gale",
+    "type": "gear",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Upgrade body armour; before it, a rare Full Plate",
+    "detail": [
+     "Deflect all Hits while you have Endurance Charges",
+     "-10% Deflection prevention",
+     "No longer required"
+    ]
+   },
+   {
+    "id": "deflection",
+    "label": "Deflection",
+    "type": "defence",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Bonus layer 4: roughly 30% less per hit while charges last",
+    "detail": [
+     "About 40% base from pre-1.0 community sources, minus 10%",
+     "Each damaging deflected hit costs a charge"
+    ]
+   },
+   {
+    "id": "answered-call",
+    "label": "Answered Call",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "+1 totem; summoning a totem triggers Ancestral Spirits",
+    "detail": [
+     "Second Warbringer notable now"
+    ]
+   },
+   {
+    "id": "ancestral-warrior-totem",
+    "label": "Ancestral Warrior Totem",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Two totems; each triggers spirits and soaks for Wooden Wall",
+    "detail": [
+     "No mana cost to place, 6% attack speed per totem",
+     "Supports left open: Escalating Totems removed"
+    ],
+    "supports": []
+   },
+   {
+    "id": "ancestral-spirits",
+    "label": "Ancestral Spirits",
+    "type": "skill",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Not a button: triggered by placing the totem",
+    "detail": [
+     "Magnified Area II, a different gem from Rolling Slam's I",
+     "Aura scales with area since the 1.0 fix"
+    ],
+    "supports": [
+     "Meat Shield I",
+     "Magnified Area II"
+    ]
+   },
+   {
+    "id": "turtle-spirit",
+    "label": "Turtle spirit",
+    "type": "mechanic",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "A charge every 6 s in its aura, if the spirit is the Turtle",
+    "detail": [
+     "Lines 594-598 list four spirits",
+     "Still unconfirmed whether you can pick it"
+    ]
+   },
+   {
+    "id": "wooden-wall",
+    "label": "Wooden Wall",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Layer 3: 30% of every hit taken from the nearest totem first",
+    "detail": [
+     "Needs a living totem, no charges"
+    ]
+   },
+   {
+    "id": "turtle-charm",
+    "label": "Turtle Charm",
+    "type": "ascendancy",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Layer 1, taken first: blocked hits do 15% damage",
+    "detail": [
+     "75% Block cap from poe2db's pre-1.0 page",
+     "At 60% Block, hits average 49% of their damage"
+    ]
+   },
+   {
+    "id": "tower-shield",
+    "label": "Rare Tower Shield",
+    "type": "gear",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "The main layer: Block, Armour, Life, Resistances",
+    "detail": [
+     "Aim for 60-75% Block"
+    ]
+   },
+   {
+    "id": "armour",
+    "label": "Armour",
+    "type": "defence",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Layer 2: about 10k on rares, 13-15k with The Biting Gale",
+    "detail": [
+     "Never runs out; raises Stun Threshold",
+     "Applies to Fire with Molten Tenet"
+    ]
+   },
+   {
+    "id": "shield-charge",
+    "label": "Shield Charge",
+    "type": "skill",
+    "era": "one",
+    "confidence": "solid",
+    "summary": "Movement; one of four buttons",
+    "detail": [
+     "Shield Wall and Resonating Shield cut"
+    ],
+    "supports": []
+   },
+   {
+    "id": "charms-flask",
+    "label": "Life Flask and charms",
+    "type": "gear",
+    "era": "one",
+    "confidence": "speculative",
+    "summary": "Life Flask, Recoup, Thawing Charm, then Stone or Antidote Charm",
+    "detail": [
+     "Charm names from memory",
+     "Recoup small passives are 4% in 1.0"
+    ]
+   },
+   {
+    "id": "survival",
+    "label": "Survival",
+    "type": "payoff",
+    "era": "one",
+    "confidence": "likely",
+    "summary": "Three layers that need no charges, over 5,000-5,500 Life",
+    "detail": [
+     "Block, Armour, Wooden Wall first",
+     "Deflection and Guard on top",
+     "Chaos 40% or more"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "rolling-slam",
+    "to": "primed",
+    "kind": "enables",
+    "label": "builds stun"
+   },
+   {
+    "from": "primed",
+    "to": "boneshatter",
+    "kind": "enables",
+    "label": "Heavy Stun"
+   },
+   {
+    "from": "boneshatter",
+    "to": "boss-damage",
+    "kind": "enables",
+    "label": "Shockwave"
+   },
+   {
+    "from": "boneshatter",
+    "to": "endurance-charges",
+    "kind": "sustains",
+    "label": "1/2/3 per stun"
+   },
+   {
+    "from": "rolling-slam",
+    "to": "endurance-charges",
+    "kind": "sustains",
+    "label": "Enduring Impact I"
+   },
+   {
+    "from": "answered-call",
+    "to": "ancestral-warrior-totem",
+    "kind": "enables",
+    "label": "+1 totem"
+   },
+   {
+    "from": "ancestral-warrior-totem",
+    "to": "ancestral-spirits",
+    "kind": "triggers",
+    "label": "on placement"
+   },
+   {
+    "from": "ancestral-spirits",
+    "to": "turtle-spirit",
+    "kind": "enables",
+    "label": "if Turtle"
+   },
+   {
+    "from": "turtle-spirit",
+    "to": "endurance-charges",
+    "kind": "sustains",
+    "label": "charge every 6 s"
+   },
+   {
+    "from": "endurance-charges",
+    "to": "deflection",
+    "kind": "requires",
+    "label": "needs charges"
+   },
+   {
+    "from": "biting-gale",
+    "to": "deflection",
+    "kind": "enables",
+    "label": "Deflect all Hits"
+   },
+   {
+    "from": "biting-gale",
+    "to": "armour",
+    "kind": "scales",
+    "label": "70-100% Armour"
+   },
+   {
+    "from": "deflection",
+    "to": "endurance-charges",
+    "kind": "conflicts",
+    "label": "costs a charge"
+   },
+   {
+    "from": "turtle-charm",
+    "to": "tower-shield",
+    "kind": "scales",
+    "label": "blocked hits 15%"
+   },
+   {
+    "from": "tower-shield",
+    "to": "armour",
+    "kind": "scales",
+    "label": "shield Armour"
+   },
+   {
+    "from": "tower-shield",
+    "to": "survival",
+    "kind": "scales",
+    "label": "layer 1 Block"
+   },
+   {
+    "from": "armour",
+    "to": "survival",
+    "kind": "scales",
+    "label": "layer 2"
+   },
+   {
+    "from": "wooden-wall",
+    "to": "ancestral-warrior-totem",
+    "kind": "requires",
+    "label": "soaks into totem"
+   },
+   {
+    "from": "wooden-wall",
+    "to": "survival",
+    "kind": "scales",
+    "label": "layer 3"
+   },
+   {
+    "from": "deflection",
+    "to": "survival",
+    "kind": "scales",
+    "label": "bonus layer 4"
+   },
+   {
+    "from": "charms-flask",
+    "to": "survival",
+    "kind": "sustains",
+    "label": "recovery, ailments"
+   },
+   {
+    "from": "shield-charge",
+    "to": "rolling-slam",
+    "kind": "enables",
+    "label": "into the pack"
+   }
+  ],
+  "groups": [
+   {
+    "id": "shield-defence",
+    "label": "Block first",
+    "note": "Layers that never need charges",
+    "nodes": [
+     "turtle-charm",
+     "tower-shield",
+     "armour"
+    ]
+   },
+   {
+    "id": "stun-loop",
+    "label": "Stun loop",
+    "note": "Rolling Slam primes, Boneshatter pays out",
+    "nodes": [
+     "rolling-slam",
+     "primed",
+     "boneshatter",
+     "boss-damage"
+    ]
+   },
+   {
+    "id": "charge-bank",
+    "label": "Charge bank",
+    "note": "Deflection is now a bonus on top",
+    "nodes": [
+     "endurance-charges",
+     "biting-gale",
+     "deflection"
+    ]
+   },
+   {
+    "id": "totem-camp",
+    "label": "Totems and spirits",
+    "note": "Two totems, spirits on placement, Wooden Wall soak",
+    "nodes": [
+     "answered-call",
+     "ancestral-warrior-totem",
+     "ancestral-spirits",
+     "turtle-spirit",
+     "wooden-wall"
+    ]
+   }
+  ]
+ },
+ "bugs": [
+  {
+   "title": "Hits drain the charges",
+   "detail": "Every damaging deflected hit costs a charge, so a swarm or a multi-hit boss strips a three-charge bank in about three hits, and Boneshatter and the Turtle cannot refill it fast enough. The main defence vanishes exactly when it is needed, according to the Off-Meta Alchemist, the Pinnacle Bosser, the Juiced Farmer, Fresh Exile, the Returning Casual and the Guide Writer.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Juiced Farmer",
+    "Fresh Exile",
+    "The Returning Casual",
+    "The League-Start Guide Writer"
+   ],
+   "before": [
+    "deflection",
+    "endurance-charges",
+    "biting-gale"
+   ],
+   "status": "fixed",
+   "fix": "Block, Armour and Wooden Wall now come first and need no charges, and Deflection is a bonus layer with a plan for when it runs dry.",
+   "after": [
+    "turtle-charm",
+    "armour",
+    "deflection"
+   ]
+  },
+  {
+   "title": "Seven buttons",
+   "detail": "Totem, spirits, slam, shield skill, wall, Boneshatter and a charge are far too many buttons per pack, and too many for a controller. The Diablo Convert, the Juiced Farmer, Fresh Exile and the Returning Casual all asked for cuts.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Diablo Convert",
+    "The Juiced Farmer",
+    "Fresh Exile",
+    "The Returning Casual"
+   ],
+   "before": [
+    "shield-wall",
+    "resonating-shield",
+    "shield-charge"
+   ],
+   "status": "fixed",
+   "fix": "Shield Wall and Resonating Shield are cut, so four buttons and a flask remain, and Rolling Slam primes bosses too.",
+   "after": [
+    "rolling-slam",
+    "shield-charge"
+   ]
+  },
+  {
+   "title": "Boss damage too low",
+   "detail": "A one-hand Boneshatter with placeholder supports, behind two primers, is slow and barely scales, and pinnacle enrage timers still apply in Hardcore. The Pinnacle Bosser, the Off-Meta Alchemist, the Diablo Convert, Fresh Exile and the Guide Writer all flagged it.",
+   "severity": "high",
+   "factcheck": false,
+   "critics": [
+    "The Pinnacle Bosser",
+    "The Off-Meta Alchemist",
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The League-Start Guide Writer"
+   ],
+   "before": [
+    "boneshatter",
+    "boss-damage"
+   ],
+   "status": "still",
+   "fix": "The revision only puts a number on it (about 4-6k averaged DPS) and admits that enrage timers could beat it; no damage was added.",
+   "after": [
+    "boneshatter",
+    "boss-damage"
+   ]
+  },
+  {
+   "title": "Deflection value unknown",
+   "detail": "The size of layer 1 was a guess from memory (30-40%), and The Biting Gale takes another 10% off it. The Alchemist, the Bosser, the Diablo Convert, the Juiced Farmer and the Guide Writer said its main layer was unproven.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Diablo Convert",
+    "The Juiced Farmer",
+    "The League-Start Guide Writer"
+   ],
+   "before": [
+    "deflection"
+   ],
+   "status": "partly",
+   "fix": "It is now estimated at about 30% from pre-1.0 community sources and demoted to a bonus layer, but there is still no 1.0 figure.",
+   "after": [
+    "deflection"
+   ]
+  },
+  {
+   "title": "Turtle may not show",
+   "detail": "Whether Ancestral Spirits gives the Turtle every time is unconfirmed, yet it is half the charge supply between packs. The Diablo Convert, Fresh Exile and the Returning Casual all raised it.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The Returning Casual"
+   ],
+   "before": [
+    "turtle-spirit",
+    "ancestral-spirits"
+   ],
+   "status": "still",
+   "fix": "The revision says the Turtle is conditional but never checks, and the swarm plan still counts on recasting the totem for it.",
+   "after": [
+    "turtle-spirit",
+    "ancestral-spirits"
+   ]
+  },
+  {
+   "title": "Doubled and unchecked supports",
+   "detail": "Magnified Area I was socketed on two skills, which the rules do not allow, and Escalating Totems, Heft and the fourth notable were unchecked. The Off-Meta Alchemist and the Guide Writer noted it, and the Guide Writer added that the 75% Block cap is not in the cited line.",
+   "severity": "low",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The League-Start Guide Writer"
+   ],
+   "before": [
+    "ancestral-spirits",
+    "ancestral-warrior-totem",
+    "boneshatter"
+   ],
+   "status": "partly",
+   "fix": "Magnified Area is split into I and II and Escalating Totems is removed, but Heft and the fourth notable are still unchecked.",
+   "after": [
+    "ancestral-spirits",
+    "boneshatter"
+   ]
+  }
+ ],
+ "newBugs": [
+  {
+   "title": "Totem has no supports",
+   "detail": "Ancestral Warrior Totem now has no supports, so its damage and its Life (Wooden Wall's whole pool) are unscaled, and if it dies the layer goes with it. The Off-Meta Alchemist and the Returning Casual raised this.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The Returning Casual"
+   ],
+   "after": [
+    "ancestral-warrior-totem",
+    "wooden-wall"
+   ]
+  },
+  {
+   "title": "Concentrated Area wastes a slot",
+   "detail": "Concentrated Area on Boneshatter is a socket that could hold a damage support such as Heavy Swing, and the Shockwave is the build's only burst. The Off-Meta Alchemist and the Juiced Farmer both asked for the swap.",
+   "severity": "medium",
+   "factcheck": false,
+   "critics": [
+    "The Off-Meta Alchemist",
+    "The Juiced Farmer"
+   ],
+   "after": [
+    "boneshatter",
+    "boss-damage"
+   ]
+  },
+  {
+   "title": "Charm names unchecked",
+   "detail": "Thawing, Stone and Antidote Charm are named from memory, and the Freeze answer is now marked required. The Diablo Convert, the Guide Writer and the Returning Casual want them confirmed on poe2db so a newcomer knows what to pick up.",
+   "severity": "low",
+   "factcheck": false,
+   "critics": [
+    "The Diablo Convert",
+    "The League-Start Guide Writer",
+    "The Returning Casual"
+   ],
+   "after": [
+    "charms-flask"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,351 @@
+{
+ "round": 5,
+ "persona": "minion-conductor",
+ "personaName": "The Minion Conductor",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "005-ailment-scholar",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "This is the cleanest use of Unravelling in the round. Choice of Power's Purple Flames supply the Chaos, and the Chaos lands in the Ignite base. Two notables work as one unit.",
+    "The rule for when to consume is real tactics: Elemental Discharge may only spend the Ignite that the next release is about to overwrite anyway, and the ×0.93 cost of that is counted (L14 done properly).",
+    "The resource ledger is complete: Mana (124/s while channelling, net +11/s), Ward (about 3 explosions per bar), Life (−13/s) and charm charges (5.4/s in against 8.8/s out, so the second Ruby is justified).",
+    "Flameblast losing its cooldown is real (line 896), and building the whole engine on it is a good read of the patch."
+   ],
+   "criticisms": [
+    "The headline breaks L18. The 16.5k uses the ×2.0 additive reading of the quality line. The ×1.1 reading, which the build itself admits gives about 10k, should be the headline, with the ×2.0 dummy test as day-one test 1.",
+    "The Ignite base breaks L17. It is 20% of the 9,450 hit, and that hit already has Searing Flame II's 20% less Hit damage (which does not touch ailments) and the Spell share of the 2.5× increases (which does not apply to Ignite). Rebuild it from the pre-mitigation Fire plus Chaos with Fire and generic increases only. The two errors pull in opposite directions, but the figure as given cannot be audited.",
+    "Spirit is not costed, and that worries me as the officer who counts Spirit. Into the Breach and Cast on Charm Use are still 'unknown', with four persistent skills on about 110–115 Spirit. The drop order is good, but put a number on the worst case.",
+    "The Flame rate is called 'from memory', but it is on the cached Into the Breach page: one Flame within 8.5 m every 1.21–1.4 s, and each stack lasts 8 s. That supports about 6 boss stacks, so the 4-stack figure is conservative and can be stated as sourced.",
+    "The Ruby lasts 4 s and the release cycle is 2.27 s. Whether a charm can be used again while its buff is still active is not covered, and the Bijouborne duration roll decides it. Name the roll you need."
+   ],
+   "suggestions": [
+    "Lead with the ×1.1 quality reading, about 10k, and show ×2.0 as the upside once the dummy test passes.",
+    "Cite Into the Breach's 1.21–1.4 s timer and re-price the boss figure at 5–6 Purple stacks. That is better for you, and it is now sourced.",
+    "Ask for a Bijouborne with 40–50% reduced Charm Effect Duration so the Ruby is free again within the 2.27 s release cycle.",
+    "Put a Spirit figure against each of the four persistent skills, using pages where they exist and marking each guess as a guess, and name the corrupted Hollow Mask (+20–30 Spirit) as the fix."
+   ],
+   "factcheck": [
+    {
+     "claim": "Flameblast's cooldown is removed in 1.0",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt line 896 lists Flameblast, Eye of Winter, Snap and Lightning Conduit."
+    },
+    {
+     "claim": "Flameblast quality gives 10% more Magnitude of Damaging Ailments per Stage",
+     "verdict": "ok",
+     "note": "Line 639 (previously 40%). The cached page lists it as the (0–40)% quality line. Whether it is additive or compounds across stages is not stated, so the ×2.0 reading is speculative, as the build itself says."
+    },
+    {
+     "claim": "Searing Flame II: 20% less Hit damage, 75% more Ignite Magnitude",
+     "verdict": "ok",
+     "note": "Line 1298 matches exactly."
+    },
+    {
+     "claim": "The rate at which Flames of Chayula appear on a lone boss is from memory",
+     "verdict": "wrong",
+     "note": "The cached Into_the_Breach.txt says 'A Flame of Chayula manifests within 8.5m of you every (1.21–1.4) seconds'. It is a timer, not a kill effect, so it is sourced, not memory."
+    }
+   ],
+   "comment": "A disciplined formation. Every unit has a role and the Discharge only fires on ground already lost. Rebuild the Ignite from the clean hit, lead with the cautious quality figure, and I would march with this one."
+  },
+  {
+   "build": "005-attack-savant",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "Mark, Parry, Disengage, then throw is a real rotation with real buttons, and the on-screen tells are given (L8).",
+    "The 1.0 numbers are cited well: 817% frenzy blast with 100% more Ignite Magnitude (line 977), and 3 Frenzy Charges from Sniper's Mark on a Unique (line 866).",
+    "Herald of the Dreamer is counted as clear and given 0 on bosses, which is the honest call."
+   ],
+   "criticisms": [
+    "This repeats the exact mistake behind L3. Disengage grants 3 Frenzy Charges, and the first throw spends one. If that throw crits, the mark pops 3 charges while you still hold 2, and on a 3-charge maximum one is lost at once. Without a charge-maximum node, 'six blasts per 6 s' is four or five, and the 8k Hit DPS falls accordingly.",
+    "L9 is broken a second round running. Ignite III, Fire Penetration II and Long Fuse II are socketed on the main skill and counted at ×1.0 'until read'. Snap them now. A support you have not read is a unit with no orders.",
+    "L13: the build says it has no Ward source, yet about 500/s of Explosive Transmutation and Elemental Discharge is in the 10.7k total. By the lesson that is zero.",
+    "'Kills inside the Breach manifest Flames of Chayula' is wrong. Into the Breach creates a Flame every 1.21–1.4 s on a timer (cached page), so the boss gets Flames too. Taking Choice of Life over Choice of Power then gives up Purple Chaos on every throw.",
+    "L19: Empire's Grasp's 'drags packs into the Ignited Ground' needs a knockback source, and none is named. Explosive Spear's page shows no knockback.",
+    "L15: five ascendancy notables are planned, with the fifth called 'unverified'. Herald of Chayula's Spirit is guessed at about 30 and Into the Breach's is not priced at all."
+   ],
+   "suggestions": [
+    "Re-time the cycle: Mark, then one uncharged throw to pop the crit, then Parry and Disengage, so the two sources of 3 charges never overlap. Or find a '+1 maximum Frenzy Charges' node and count it.",
+    "Read and snap Ignite III, Fire Penetration II and Long Fuse II, or socket supports already read this round (Searing Flame II, Ignite II).",
+    "Remove the 500/s Explosive Transmutation figure from the headline. Restate it as about 10.2k before the charge fix and about 8k after it.",
+    "Swap Choice of Life for Choice of Power, now that Flames come on a timer near you on bosses. Then Unravelling has real Chaos to work with."
+   ],
+   "factcheck": [
+    {
+     "claim": "The Frenzy-Charged variant of Explosive Spear deals 200–817% with 100% more Ignite Magnitude",
+     "verdict": "ok",
+     "note": "Line 977 matches. Line 635 also adds 'Gain 25% of damage as Extra Fire', which the sheet does not count."
+    },
+    {
+     "claim": "Sniper's Mark grants 3 Frenzy Charges when consumed on a Unique",
+     "verdict": "ok",
+     "note": "Line 866 matches."
+    },
+    {
+     "claim": "Into the Breach makes Flames of Chayula from kills",
+     "verdict": "wrong",
+     "note": "The cached Into_the_Breach.txt says a Flame manifests within 8.5 m every 1.21–1.4 s, on a timer, not on kills."
+    }
+   ],
+   "comment": "Fine troops and a strong opening move, but two charge sources are arriving at a full camp at the same moment, and three of your soldiers have never been briefed. Re-time the charge order and read those supports."
+  },
+  {
+   "build": "005-crit-engineer",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 5,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "This is the clearest damage sheet in the round: every term is named, the floor is defined once, and Supercritical's ×1.045 is admitted rather than dressed up.",
+    "The Cast on Charm Use Energy is worked out correctly (40 Energy against a cap of 70, so every second Ruby use triggers), and Empire's Grasp is called a stat stick (L16, L19).",
+    "It fits my own creed: the storm acts on its own while you work the field. Spending 4.6 s of every 6 s on picking up Blooms is good use of the commander's time."
+   ],
+   "criticisms": [
+    "The build takes Choice of Power and never counts it. Every Purple Flame adds 7% × 1.5 = 10.5% of damage as extra Chaos to Firestorm's hits. At about 6 stacks (one Flame every 1.21–1.4 s, each stack lasting 8 s) that is roughly +60% on every bolt, missing from a 5.2k sheet.",
+    "It follows that 'this build has no Chaos hit that can ignite' is wrong. The Purple Chaos sits on every Firestorm bolt, so Unravelling's Ignite option has fuel, and the 'open question' fourth point does have a partner.",
+    "Waking Dream says its Flames 'come from packs (memory)'. The cached page says they appear on a timer within 8.5 m, so the boss gets them too.",
+    "Into the Breach is not on the skill list at all, so its Spirit is not costed, and Cast on Charm Use's Spirit is not listed either. Two persistent skills are reserving Spirit with no line in the budget.",
+    "Supercritical is a socket you call nearly dead, yet it stays. Controlled Destruction (30% more Hit damage, no crits) was read elsewhere this round and might beat a ×1.045 at 28% crit."
+   ],
+   "suggestions": [
+    "Add Purple stacks to the sheet: about 6 stacks × 10.5% as extra Chaos, scaled by generic and Chaos increases only. That should move the floor from 5.2k towards 7–8k.",
+    "Take Unravelling's Ignite option on purpose and price the Chaos-fed Ignite both ways (L18).",
+    "List Into the Breach and Cast on Charm Use in the Spirit budget with a drop order.",
+    "Compare the whole crit package against Controlled Destruction plus Purple stacks. The crit investment may not pay at 28%."
+   ],
+   "factcheck": [
+    {
+     "claim": "Supercritical: +75% increased Critical Damage Bonus in 1.0",
+     "verdict": "ok",
+     "note": "Line 1313 matches (previously 100%)."
+    },
+    {
+     "claim": "Into the Breach's Flames on a boss are pack-only (×1.00 boss value)",
+     "verdict": "wrong",
+     "note": "The cached Into_the_Breach.txt says a Flame manifests every 1.21–1.4 s within 8.5 m of you, on a timer. That is boss-side income."
+    },
+    {
+     "claim": "Firestorm deals 133–200 at gem 20 in 1.0",
+     "verdict": "unverified",
+     "note": "Line 903 matches Firestorm but was too long for my search output to show in full. Other builds cite the same figure."
+    }
+   ],
+   "comment": "Your storm is a good sentry and your books are spotless, but a regiment of purple Flames stands on the parade ground uncounted. Put them on the sheet and this becomes a contender."
+  },
+  {
+   "build": "005-defence-auditor",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 4,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "'What kills you' is the best defence section in the round: the Fireflower toll in packs and a counted 10,000 slam (6,640 taken), with a dodge rule for the second slam.",
+    "The loop is original. Living Bomb's Infusions are collected from any distance (line 895), which may make Explosive Transmutation fire on the boss, and it is honestly made day-one test 1.",
+    "Ward is excluded as a defence layer because the engine spends it. That is exactly right (L5).",
+    "Elemental Focus on a bomb that never needs to Ignite is a correct, costless downside (L4)."
+   ],
+   "criticisms": [
+    "Choice of Power is taken, yet its Purple stacks are left out of Firestorm's damage as 'meaning unread'. On the cached pages it is 7% of damage as extra Chaos per stack, ×1.5 from Choice of Power. At about 6 stacks that is roughly +60% on the main hit, the biggest multiplier left unspent in your own ledger.",
+    "As a result Unravelling is priced off an Ignite worth 2% of damage. With Purple Chaos on every bolt, Unravelling's Chaos also enters the Ignite and is worth more than ×1.07. It is undervalued, not dead.",
+    "The 50% Infusion uptime depends on how fast a pinnacle reaches 200% of its Ailment Threshold. This is test 3, but the floor already leans on it, and only half a second separates a 4.4k floor from 6.2k.",
+    "Cast on Charm Use and Into the Breach Spirit are both unpriced, alongside Explosive Transmutation and Wildwood's Gifts. The drop order is given, but there is no total."
+   ],
+   "suggestions": [
+    "Add Purple Chaos to the Firestorm hit, and re-price Unravelling once that Chaos is in the Ignite.",
+    "Run test 3 (seed pop time on a pinnacle dummy) first. It decides whether the Infusion is a 50% or a 100% factor.",
+    "Write out the Spirit total with ranges, and say which persistent skill gives way first when you are short."
+   ],
+   "factcheck": [
+    {
+     "claim": "Living Bomb, Frost Bomb and Orb of Storms Infusions are collected automatically from any distance",
+     "verdict": "ok",
+     "note": "Line 895 matches word for word. Whether that counts as 'picking up a Remnant' is rightly left untested."
+    },
+    {
+     "claim": "A Flame of Chayula appears within 8.5 m every 1.21–1.4 s",
+     "verdict": "ok",
+     "note": "The cached Into_the_Breach.txt matches."
+    },
+    {
+     "claim": "Cast on Charm Use: 2 Energy per charge, cap of 10 per 0.1 s of base cast time",
+     "verdict": "ok",
+     "note": "Cast_on_Charm_Use.txt lines 16 and 25 match."
+    }
+   ],
+   "comment": "The best-fortified camp on the field. You know what kills you and you have written it down. But you have a purple cavalry wing on the books and never send it in. Count those stacks."
+  },
+  {
+   "build": "005-pinnacle-racer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 3
+   },
+   "overall": 5,
+   "plaudits": [
+    "Powertread turning remnants into Power Charges is a real 1.0 synergy (line 291), and it is correctly marked as an upgrade with the loss priced (L7).",
+    "Empire's Grasp has a real knockback source this time (the Knockback support). This is the only build in the round that uses the reversal (L19).",
+    "The charge bank is ordered so nothing overflows, and the 68.8-against-70 Energy shortfall is worked out honestly."
+   ],
+   "criticisms": [
+    "The 140k floor is 10–20 times every other build in the round, and it rests on a 450-average quarterstaff, +400% increased and 40% crit at +200%, all asserted rather than sourced. One cone hit of 23k needs proof before anything else is multiplied by 6.",
+    "There is no Choice of Power, so Flames of Chayula are not all Purple. Yet a '25% chaos addition' is priced into every slam. The page's 'chaos addition 7' applies to Purple Flames only, so without Choice of Power most of that Chaos, and with it the Ignite feeding the whole loop, shrinks.",
+    "The loop's only path into Ignite is a small Chaos share passing a pinnacle's Flammability threshold. At about 1.2 Ignites per second the Ruby to Conductivity chain is thin, and a missed window costs the curse that the floor assumes keeps Lightning Resistance at about 0%.",
+    "There are five persistent or Spirit skills (Into the Breach, Wildwood's Gifts, Remnants of Kalguur, Explosive Transmutation, Cast on Charm Use), with only two priced. On my count that overspends Spirit."
+   ],
+   "suggestions": [
+    "Rebuild the cone hit from a sourced endgame quarterstaff roll and a tree budget that matches the other builds (about +200–250%). I expect the floor to fall by a factor of 3–5, and it would then be credible.",
+    "Take Choice of Power instead of Sap of Nightmares so every Flame is Purple, and count about 6 stacks × 10.5% as the Ignite's Chaos source.",
+    "Make the Ruby-uses-per-minute count (test 1) the gate for Conductivity. Price the floor with the boss at 25% Lightning Resistance as the fallback."
+   ],
+   "factcheck": [
+    {
+     "claim": "Falling Thunder: 30% more damage per Power Charge at 20% quality in 1.0",
+     "verdict": "ok",
+     "note": "Line 989 matches. The cached page also has 50% more per charge, 100% more if any charge is consumed, and 3 projectiles per charge."
+    },
+    {
+     "claim": "Powertread is reworked to turn remnants into Power Charge remnants",
+     "verdict": "ok",
+     "note": "Line 291 confirms the rework. The 20% figure comes from the poe2db page the build cites."
+    },
+    {
+     "claim": "Flames of Chayula add 25% chaos to each slam without Choice of Power",
+     "verdict": "unverified",
+     "note": "Into_the_Breach.txt shows 'breach flame chaos addition % [7]' on Purple Flames. Without Choice of Power the colours are mixed, so the 25% has no support."
+    }
+   ],
+   "comment": "A bold charge with a good relay, but the scouts are reporting an army ten times the size of anyone else's. Recount the weapon, make every Flame purple, and then tell me the kill time."
+  },
+  {
+   "build": "005-resource-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "This is the most original engine in the round: Essence Drain deposits Decay (line 945), and Herald of the Dreamer's Dreamer's Wrath withdraws it (line 767).",
+    "Cast on Charm Use is matched exactly: two Rubies × 20 charges × 2 Energy = 80, which is Essence Drain's 0.8 s cap, with no increased Energy assumed (L16 done well).",
+    "The Decay reading is priced both ways: Reading A gives a 6.2k floor and Reading B about 20k. The floor leads and the test settles it (L18).",
+    "It holds 6 Purple stacks capped by arrival rate, not 10 (L3)."
+   ],
+   "criticisms": [
+    "The cached Herald of Chayula page says 'Using this Skill Consumes Decay to explode a target'. The Herald itself may be the detonator, not a separate Dreamer's Wrath press. That changes what supports go where, and Concentrated Area may or may not reach the blast.",
+    "On Spirit, my department, the bill is heavy: Herald of Chayula, Into the Breach, Wildwood's Gifts, Cast on Charm Use and Explosive Transmutation are all persistent, against about 112. Herald of Chayula is the one that must never be dropped, and it is the least known.",
+    "The 4 s rhythm assumes the Rubies re-arm every 3.6 s. If Blooms restore a shared pool, the free Essence Drain stops landing every cycle and the bank stops filling. That is fine as a fallback, but it is your test 4, and it should be test 2.",
+    "Despair at a flat ×1.25 is a placeholder, not a reading. Pinnacle curse effectiveness is a 1.0 number nobody has yet."
+   ],
+   "suggestions": [
+    "Read Herald of Chayula's activation line closely, and on day one check whether pressing it replaces Dreamer's Wrath. If so, give the supports to that one button.",
+    "Price Spirit with ranges for all five persistent skills, and name the corrupted Hollow Mask and a Spirit body as the fixes.",
+    "Move the shared-or-per-charm Bloom test up the list, because the whole deposit rhythm depends on it."
+   ],
+   "factcheck": [
+    {
+     "claim": "Herald of Chayula: 10 Decay per non-Herald Attack Hit, 13 Chaos per Decay, 50% more from Unique enemies",
+     "verdict": "ok",
+     "note": "Herald_of_Chayula.txt lines 15, 19 and 22 match (datamined, as the build says)."
+    },
+    {
+     "claim": "Essence Drain at gem 20 inflicts 227.4 Decay per second",
+     "verdict": "ok",
+     "note": "Line 945 matches: 8.3–227.4 Decay per second at gem levels 3–20."
+    },
+    {
+     "claim": "Cast on Charm Use caps at 10 Energy per 0.1 s of base cast time",
+     "verdict": "ok",
+     "note": "Cast_on_Charm_Use.txt line 25 matches."
+    }
+   ],
+   "comment": "The quartermaster's dream: every coin deposited, every coin withdrawn. Settle who actually pulls the trigger, Herald or Wrath, and audit the Spirit barracks before you open the bank."
+  },
+  {
+   "build": "005-trigger-architect",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "Turning the loop's Mana spending into Incinerate fuel is a genuinely new use of Cast on Charm Use, and the -98% energy reason for skipping Cast on Ignite is correct and well spotted.",
+    "The rule for picking up Blooms keeps Elemental Discharge away from an 8.8 s Ignite stack (L14), and Living Bomb is banned on bosses for the same reason.",
+    "The Mana floor is given as a fallback without the Mana Flask: −49/s, about 22 s of uptime, then about 5.6k DPS (L13)."
+   ],
+   "criticisms": [
+    "L15 is broken in exactly the way the lesson's 'why' records: Cast on Charm Use is priced at 'up to 60 if it reserves like Cast on Ignite'. That is borrowing another gem's number again.",
+    "L18: the 10.2k Ignite figure lets all 60 applications run their full 8.8 s each. The page says Ignites from one use 'Compound if not…', which may mean they merge into a refreshed single Ignite rather than stacking. Price the conservative reading first.",
+    "Fireball's 1.2 s base cast, and so its 120 Energy cap, is not cited to a page. The trigger rate, the fuel and the Fireball DPS all depend on it.",
+    "Four Rubies need Bijouborne's implicit to roll 2 (line 1492), and whether one Bloom restores every charm is still open. Without both, Fireball falls from 730 to about 200, as the build itself says."
+   ],
+   "suggestions": [
+    "Read Cast on Charm Use's own reservation from its page or in game, and give a drop order with a numbered Spirit upgrade.",
+    "Price Incinerate both ways: merged Compound magnitude refreshed every tick (conservative) against fully stacked applications. Make the 1 s against 3 s dummy test the one that decides between them.",
+    "Snap Fireball's page for its cast time before counting 120 Energy."
+   ],
+   "factcheck": [
+    {
+     "claim": "Incinerate gains fuel per Mana spent (up to 5 s stored) and has −98% energy generated",
+     "verdict": "ok",
+     "note": "Incinerate.txt lines 26, 27 and 30: 2–7 ms per Mana, 5 s stored, 'active skill energy generated +% final [-98]'."
+    },
+    {
+     "claim": "Ignites from one use compound into a stack where every application runs its full duration",
+     "verdict": "unverified",
+     "note": "Line 23 reads 'Ignites from a single use of this Skill Compound if not…'. The mechanism is not spelled out, so the full-stack reading is optimistic."
+    },
+    {
+     "claim": "Cast on Charm Use reserves up to 60 Spirit like Cast on Ignite",
+     "verdict": "unverified",
+     "note": "Cast_on_Charm_Use.txt shows HasReservation but no figure. The number is borrowed, which L15 forbids."
+    }
+   ],
+   "comment": "A clever supply line, Mana turned into fuel for the front. But you have requisitioned Spirit on another unit's papers and booked every ember as a full soldier. Price the cautious Compound reading and this engine earns its rank."
+  }
+ ],
+ "run": {
+  "secs": 165,
+  "lookups": 7,
+  "cost": 1.4082698999999999,
+  "agent": "claude"
+ }
+}

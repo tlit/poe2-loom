@@ -1,576 +1,79 @@
 {
- "sessionId": "ddaaaf6b-4df2-4a1a-8dc4-4dd5448000c2",
+ "sessionId": "63eba0bd-c971-464d-bc38-d937355f82f3",
  "messages": [
   {
    "role": "user",
-   "text": "what do you think about the leaked asc",
-   "ts": 1796572603140
+   "text": "https://pathofexile2.com/community/post/683#new-class-the-shadow\n\n1.0 patch notes are out. how do they relate to my build? any gotchas?",
+   "ts": 1796694184443
   },
   {
    "role": "assistant",
-   "ts": 1796572710582,
+   "ts": 1796694437336,
    "tools": [
-    "Reading board.json",
-    "Reading readings.json",
-    "Reading 90754375ae06cd1f.png",
+    "Reading build-ignite-remnants-chayula.md",
+    "Reading gotchas-1.0.md",
+    "Running node tools/poe2db.mjs status; node tools/poe2db.mjs codex | head -80",
+    "Agent",
+    "Fetching pathofexile2.com",
+    "Running mkdir -p /tmp/poe2notes && cd /tmp/poe2notes && curl -sL -A \"Mozilla/5.0 (Window",
+    "Running node tools/poe2db.mjs patch 1.0.0 2>&1 | head -60",
+    "Running cd /c/repos/poe2-loom/data/poe2db/pre && wc -l Version_1.0.0.txt && grep -n \"^##",
+    "Reading Version_1.0.0.txt",
+    "Reading Version_1.0.0.txt",
+    "Searching for \"(?i)kalguur|runic ward|verisium|transmutation|repulsion|scou\"",
+    "Reading Version_1.0.0.txt",
+    "Reading Version_1.0.0.txt",
+    "Reading Version_1.0.0.txt",
+    "Reading Version_1.0.0.txt",
+    "Searching for \"(?i)into the breach|choice of power|waking dream|threads of \"",
+    "Reading Version_1.0.0.txt",
+    "Searching for \"(?i)melee|threads of chaos|inner turmoil|unravelling|olroth|\"",
+    "Running cd \"/c/repos/poe2-loom/data/poe2db/pre\" && for f in \"Remnants_of_Kalguur\" \"Culmi",
+    "Searching for \"(?i)remnant|combo|culminat|power charge|cooldown|stun|unrave\"",
+    "Searching for \"(?i)combo|melee|culminat\"",
+    "Searching for \"\"gotchas\"|\"changes\"|\"verdict\"\"",
+    "Reading analysis.json",
+    "Reading analysis.json",
+    "Searching for \"status\"",
+    "Running cd /c/repos/poe2-loom && node - <<'EOF'\nconst fs = require('fs');\nconst p = 'dat",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Editing analysis.json",
+    "Running cd /c/repos/poe2-loom && node -e \"JSON.parse(require('fs').readFileSync('data/an",
     "PowerShell",
-    "PowerShell",
-    "Reading chat.json",
-    "Running node tools/poe2db.mjs status && echo --- && node tools/poe2db.mjs page \"Acolyte ",
-    "Running node tools/poe2db.mjs v1 --grep \"Acolyte|Chayula|chaos|Keeper|ascendanc\" 2>&1 | ",
-    "ToolSearch",
-    "Running node tools/poe2db.mjs page \"Acolyte of Chayula\" 2>&1 | sed -n '80,140p'",
-    "Searching the web: Path of Exile 2 1.0 Acolyte of Chayula leak \"Keeper of the Flame\" \"Threads of Ch",
-    "Agent",
-    "Fetching poecaddy.com",
-    "Agent",
-    "Fetching www.elyxir.gg",
-    "Fetching outputlag.com"
-   ],
-   "error": false,
-   "text": "I'll read the board and the card's image first.\n\nThat's the Acolyte of Chayula 1.0 leak. Let me check it against what's live and what the developers have said, then give my take.\n\n**Short version:** the shape of it is confirmed, the numbers are not. Treat the card as developer-statement rank for the three new nodes and leak rank for everything with a figure on it.\n\n**What is confirmed.** Jonathan Rogers showed this rework at ExileCon 2026 on 6 November. Confirmed there: Herald of Chayula (hits apply Decay, kills explode scaled by Decay), Keeper of the Flame (a quarterstaff clone minion), Shared Teachings with Dreamer's Path (blow yourself up and carry on in the clone), and Darkness leaving the ascendancy for a tree keystone. Patch notes are promised a week before the 11 December launch, so nothing is shipped yet.\n\n**What is leak or annotation only.** The 20% more damage per socketed skill on the Keeper, Flame Training at 4% per stack to 5, the 20% physical taken as chaos on Gift, and the whole Threads of Chaos node. No outlet or the ExileCon summary mentions Threads at all. The annotator's own \"Unchanged?\" marks on Waking Dream and Grasp of the Void tell you they were reading an unlabelled tree too. Your card is tagged confirmed. I would retag it leaked, or split it.\n\n**My take on the build, if it ships like this.**\n\n- **Threads of Chaos is the node that matters.** Live Acolyte's problem is that going chaos divorces you from Monk's freeze and shock loops. Chaos hits feeding shock buildup gives you a 20% more multiplier from shock on a pure chaos build. Freeze buildup is the clear and safety pick. Take shock for bossing unless the Herald explosions already handle clear.\n- **Herald plus Threads is the engine.** Decay stacks, pop, chain. Scale chaos damage, attack speed and area. Avoid the Unravelling option unless the rotation turns out to be controllable, since you cannot build around a stat that changes every two seconds.\n- **Gift is better than it looks.** Doubled chaos resistance with 10 max is already live. Adding 20% of physical taken as chaos at roughly 85% to 90% chaos resistance removes about 17% of incoming physical before armour. Cheap two points.\n- **Keeper and Shared Teachings are a four point package.** Flame Training at 5 stacks is 20% added chaos for both of you, and the Keeper's per-socket multiplier wants a fully linked skill. Dreamer's Path is a cheat death. It is a strong package but it competes with Threads plus Gift for the same points, so it is the slot for a melee-only build.\n- **Losses.** Darkness is gone from the ascendancy for certain. Volatility, Inner Turmoil, Deepening Shadows and Archon of Chayula do not appear in the annotations. I would call them speculative removals, not confirmed.\n\n**Tree keywords to search once a 1.0 tree is in:** chaos damage, damage as extra chaos, chaos resistance, and shock or freeze buildup depending on your Threads pick. Only the 0.5 tree is imported today, so I cannot ground that in 1.0 data yet. Say the word and I will pull the 1.0 tree with `grok-tree`.\n\nSources: [Outputlag ExileCon report](https://outputlag.com/news/path-of-exile-2-1-0-reworks-infernalist-blood-mage-and-acolyte-of-chayula-adds-molten-forge/), [Elyxir rework write-up](https://www.elyxir.gg/news/path-of-exile-2/path-of-exile-2-acolyte-rework-chaos-explosions-clones-and-darkness), [poecaddy Acolyte tree, 1.0 marked not final](https://poecaddy.com/classes/monk/acolyte-of-chayula)."
-  },
-  {
-   "role": "user",
-   "text": "im planning to use hollow mask and bijouborne, explosive transmutation with a support taht consumes ignites, kalguuran remamnts, fireflower to hit me with fire dmg when ignite and enemy. The working loop is that I ignite the enemy with a hit, that hit generates a kalguuran remnant, i instantly consume taht with an explosion (ET), the support of which consumes the ignite back off the enemy with another explosion, setting them up to be reignited",
-   "ts": 1796572920825
-  },
-  {
-   "role": "assistant",
-   "ts": 1796573205953,
-   "tools": [
-    "Reading board.json",
-    "Reading e5b3091e2ede3643.png",
-    "Reading 4ab04428476c2572.png",
-    "Running node tools/poe2db.mjs page \"Hollow Mask\" 2>&1 | head -60; echo ======; node tool",
-    "Running node tools/poe2db.mjs page \"Explosive Transmutation\" 2>&1 | head -80; echo =====",
-    "Running node tools/poe2db.mjs page \"Kalguuran Remnant\" 2>&1 | head -60; echo ======; nod",
-    "Running node tools/poe2db.mjs page \"The Hollow Mask\" 2>&1 | head -40; echo ======; node ",
-    "Running node tools/poe2db.mjs page \"Explosive Transmutation\" --full --grep \"Ignite|onsum",
-    "Running for n in \"Remnant\" \"Remnants\" \"Remnant_Skills\" \"Kalguuran_Remnants\" \"Kalguuran\";",
-    "Searching the web: Path of Exile 2 0.5 Kalguuran remnant skills \"Explosive Transmutation\" remnants ",
-    "Searching the web: Path of Exile 2 support gem consumes ignite explosion \"Consumes\" Ignite support ",
-    "Running node tools/poe2db.mjs page \"Flame Pillar\" 2>&1 | head -70",
-    "Running node tools/poe2db.mjs page \"Harmonic Remnants\" 2>&1 | head -40; echo ======; nod",
-    "Agent",
-    "Fetching www.destructoid.com",
-    "Fetching www.sportskeeda.com",
-    "Running node tools/poe2db.mjs page \"Elemental Discharge\" 2>&1 | head -45",
-    "Running node tools/poe2db.mjs page \"Remnant\" 2>&1 | head -60; echo ======; node tools/po",
-    "Agent",
-    "Fetching www.poe2wiki.net",
-    "Fetching www.poe2wiki.net",
-    "Running node tools/poe2db.mjs page \"Remnants\" --full 2>&1 | sed -n '58,200p'",
-    "Running node tools/poe2db.mjs page \"Elemental Discharge\" --full --grep \"Allow Type|Exclu",
-    "Running node tools/poe2db.mjs page \"Ruby Charm\" 2>&1 | head -25; echo ======; node tools",
-    "Agent",
-    "Fetching poe2path.com",
-    "Fetching exileindex.com",
-    "Running node tools/poe2db.mjs page \"Explosive Transmutation\" --full 2>&1 | grep -n -i -E",
-    "Running node tools/poe2db.mjs page \"Ruby Charm\" --full 2>&1 | grep -n -i -E \"used when|w",
-    "Running node tools/poe2db.mjs page \"Siphon Elements\" 2>&1 | head -45; echo ======; node ",
-    "Running node tools/poe2db.mjs page \"Snap\" 2>&1 | head -60",
-    "Running echo \"== ED supports ET?\"; node tools/poe2db.mjs page \"Elemental Discharge\" --fu",
-    "Running node tools/poe2db.mjs page \"Snap\" --full 2>&1 | sed -n '60,80p'",
-    "Running echo \"== ET supported-by list\"; node tools/poe2db.mjs page \"Explosive Transmutat",
-    "Running node tools/poe2db.mjs page \"Explosive Transmutation\" --full 2>&1 | sed -n '133,1"
-   ],
-   "error": false,
-   "text": "I'll read the two new cards, then check each named item and skill on poe2db before judging the loop.\n\nNext I need the helmet's actual page, what the typed remnants come from, and which support eats ignites. All independent, so fetching together.\n\n**Verdict:** the loop has two broken links and one weak one, all checkable on poe2db today (0.5.5e data). Nothing here is 1.0 information, and none of these gems or items appear in the 1.0 notes yet.\n\n**Broken link 1: the remnant.** Remnants of Kalguur does not spawn on hit or on ignite. It spawns on Stun (50%, at most once per 3 s) or on kill (25%), and the remnant is a Runic Ward remnant. Explosive Transmutation's explosion type follows the remnant type, and poe2db does not say which of its five variants a Ward remnant maps to. It is not fire, so even when it does fire it will not re-ignite.\n\n**Broken link 2: the ignite consumer.** Flame Pillar explicitly cannot support Triggered or Persistent skills, and Explosive Transmutation is both. Elemental Discharge is the other consume-ignite support. It allows Spell plus Damage and does not exclude triggered skills, and the explosion already takes Spell Cascade and Magnified Area, so it probably attaches. poe2db does not list it either way, so test it in game before buying anything. Note it consumes the ignite on the explosion's own hit, and the supported skill can no longer ignite.\n\n**Weak link: Fireflower into charms.** Ruby Charm is \"Used when you take Fire damage from a Hit\". Fireflower's 100 fire damage stopped being a hit in 0.2.0e, which is why the Thorns interaction was removed. So Fireflower will not pop a Ruby Charm and will not feed Bijouborne's Cast on Charm Use. All it does is cost you 100 life per ignite.\n\n**Also:** nothing collects remnants instantly. You walk over them. Pickup radius mods exist (Harmonic Remnants, Rune of Reach), but there is no auto-collect.\n\n**What actually closes the loop.**\n\n- **Snap instead of Remnants of Kalguur.** It consumes the ignite off the enemy, blasts fire for 17 to 192 to 26 to 288 at level 20, spreads to every other ignited enemy nearby, and always leaves a Fire Infusion Remnant. That remnant makes Explosive Transmutation explode as fire, which can ignite again. Snap itself can never ignite. 4 s cooldown, halved at 20 quality. It is a Spell, so it can sit in Cast on Charm Use if you find a charm that triggers reliably, or just self-cast it.\n- **Siphon Elements as the passive version.** 5% chance for a Fire Remnant on igniting a non-ignited target, 7% at 20 quality. Fine for packs, useless on a boss.\n- **Hollow Mask is still good here.** 80 to 100% reservation efficiency on Remnant skills takes Explosive Transmutation and Siphon Elements from 30 Spirit to about 16 each. Ancient Blooms every 1.4 s are remnants too, so they will pop Explosive Transmutation, probably as the no-damage base explosion, and they refill charm charges. Mind the minus 10% to all elemental resistances.\n- **Fireflower earns its slot differently.** Plus 1 to 4 fire skill levels applies to Snap and to the explosion, plus 10 to 15 Spirit. Drop the charm idea and keep it for that.\n\n**The honest problem.** Explosive Transmutation at level 20 deals 116 to 174 fire. It is a fuse, not a bomb. The damage in this build is the ignite itself, so put Scouring Flame (50% more ignite magnitude, Kalguuran support) on the igniting hit and treat the remnant chain as the re-application mechanism.\n\n**1.0 tie-in, speculative.** Flames of Chayula are remnants and Choice of Power gives them 50% increased effect, so an Acolyte running Into the Breach would also feed Explosive Transmutation. Which explosion type a Flame maps to is unknown.\n\nSources: [Explosive Transmutation](https://poe2db.tw/us/Explosive_Transmutation), [Remnants of Kalguur](https://poe2db.tw/us/Remnants_of_Kalguur), [Flame Pillar](https://poe2db.tw/us/Flame_Pillar), [Elemental Discharge](https://poe2db.tw/us/Elemental_Discharge), [Ruby Charm](https://poe2db.tw/us/Ruby_Charm), [Fireflower](https://poe2db.tw/us/Fireflower), [Snap](https://poe2db.tw/us/Snap), [Siphon Elements](https://poe2db.tw/us/Siphon_Elements), [The Hollow Mask](https://poe2db.tw/us/The_Hollow_Mask), [Kalguuran skills guide](https://poe2path.com/guides/poe2-kalguuran-skills-runic-ward-guide/)."
-  },
-  {
-   "role": "user",
-   "text": "the remnants im refering to are \"remnants of kalguur\" i believe, which give ward (probably using brass dome modded for huge amounts of ward), and also the chayula chaos flame remnants (ItB), and any other remnants i decide to use, such as mana remnants",
-   "ts": 1796573250135
-  },
-  {
-   "role": "assistant",
-   "ts": 1796573393096,
-   "tools": [
-    "Running node tools/poe2db.mjs page \"The Brass Dome\" 2>&1 | head -40; echo ======; node t",
-    "Running node tools/poe2db.mjs page \"Mana Remnants\" 2>&1 | head -40; echo ======; node to",
-    "Running node tools/poe2db.mjs page \"Explosive Transmutation\" --full 2>&1 | sed -n '12,70",
-    "Searching the web: \"Explosive Transmutation\" poe2 which remnant type explosion ward remnant mana re",
-    "Agent",
-    "Fetching game8.co",
-    "Running node tools/poe2db.mjs page \"Flame of Chayula\" 2>&1 | head -40; echo ======; node",
-    "Fetching www.poe2vault.com",
-    "Fetching poe2.infinitybuilds.gg",
-    "Running node tools/poe2db.mjs patch 0.5.0 --grep \"Transmutation|Remnant\" 2>&1 | head -40",
-    "Searching the web: reddit \"Explosive Transmutation\" remnants \"Chayula\" OR \"ward remnant\" OR \"mana r",
-    "Agent",
-    "Fetching www.pathofexile.com",
-    "Fetching outof.games",
-    "Running for v in 0.5.1 0.5.2 0.5.3 0.5.4 0.5.4b 0.5.5 0.5.5b 0.5.5c 0.5.5d 0.5.5e; do ec",
-    "Running node tools/poe2db.mjs patch 0.5.1 --grep \"Transmutation|Remnants of Kalguur|Flam"
-   ],
-   "error": false,
-   "text": "Checking the three remnant sources, the Brass Dome ward angle, and which explosion type each remnant gives Explosive Transmutation.\n\n**Short version:** with those three sources the remnant supply is fine and the Ward plan is the right one, but Explosive Transmutation is still a fuse rather than a bomb, and nobody has published which remnant gives which explosion type.\n\n**Ward is the fuel, and that was the \"bug\".** Every explosion costs 7 to 30 Ward depending on gem level. The May 2026 forum thread complaining that it \"does nothing with Chayula remnants\" resolved itself when a poster found that it only fires if you have Ward, and that Remnants of Kalguur refills it. One poster also found it only worked in one weapon set, so check the buff is active in both. A runeforged Brass Dome gives plus 750 to 1000 maximum Runic Ward, and Remnants of Kalguur refills 5 to 205 per remnant with overflow. That pairing is sound. The costs are 92 Strength on a Dex and Int character, and minus 1 to 5 to all maximum elemental resistances on top of the Hollow Mask's minus 10% to all resistances.\n\n**Explosion type per remnant is unverified.** poe2db lists five variants and no mapping. The forum thread asks what counts as a physical remnant and never gets an answer. My guess, and it is only a guess: Ward and Verisium remnants are physical, elemental infusions match their element, purple Flames are chaos. Mana Remnants and Ancient Blooms could be physical or the no-damage base. Test it: stand on a purple Flame with the buff up and read the damage type off the hit.\n\n**Remnant supply, from the gem pages.**\n\n- Into the Breach: one Flame every 1.21 to 1.4 s within 8.5 m. Choice of Power adds 50% pickup range.\n- Remnants of Kalguur: 50% on stun, at most once per 3 s, plus 25% on kill.\n- Mana Remnants: one per crit on an ailmented target every 2 s, plus 25% on an ailmented kill.\n- Hollow Mask's Ancient Blooms: one every 1.4 s.\n\nThat is roughly two remnants a second in a fight. Explosive Transmutation can fire five times per 0.5 s cooldown window, so supply, not cooldown, is the cap.\n\n**The damage reality.** At gem level 20 each explosion averages about 150 before scaling, so two a second is about 300 base DPS. It is a Spell hit with 14% crit and a 1.8 m radius, so spell damage, area and crit scale it, but it will not carry a map. The real engine on this board is Choice of Power: purple Flames give 7% of damage as extra chaos per stack, 10 stacks, and the 50% increased remnant effect takes that to about 105% of damage as extra chaos at full stacks. Build around keeping that at 10 and treat the explosions as free clear and ignite re-application.\n\n**Spirit.** Three remnant skills at 30 each is 90. The Hollow Mask's 80 to 100% reservation efficiency on Remnant skills brings that to 45 to 50. That alone justifies the helmet.\n\n**The ignite half still needs a fire remnant.** None of these three sources makes one. Snap or Siphon Elements, as last message, if you want the explosion to re-ignite rather than just hit.\n\n**1.0.** The leaked tree marks Waking Dream and Choice of Power as \"unchanged?\", which is the annotator's guess, not a confirmation. No source says whether Kalguuran gems change in 1.0.\n\nSources: [Explosive Transmutation](https://poe2db.tw/us/Explosive_Transmutation), [Remnants of Kalguur](https://poe2db.tw/us/Remnants_of_Kalguur), [Mana Remnants](https://poe2db.tw/us/Mana_Remnants), [Into the Breach](https://poe2db.tw/us/Into_the_Breach), [Flame of Chayula](https://poe2db.tw/us/Flame_of_Chayula), [The Brass Dome](https://poe2db.tw/us/The_Brass_Dome), [Explosive Transmutation bug thread](https://www.pathofexile.com/forum/view-thread/3934802), [Out of Games gem page](https://outof.games/realms/poe2/skills/explosive-transmutation/)."
-  },
-  {
-   "role": "user",
-   "text": "i was using wyvern flame breath attack to ignite before, it was very effective",
-   "ts": 1796573611160
-  },
-  {
-   "role": "assistant",
-   "ts": 1796573710652,
-   "tools": [
-    "Running node tools/poe2db.mjs page \"Flame Breath\" 2>&1 | head -60; echo ======; node too",
-    "Searching the web: Path of Exile 2 wyvern form flame breath skill 0.5 shapeshift ignite",
-    "Running node tools/poe2db.mjs page \"Fiery Death\" 2>&1 | sed -n '5,30p'; echo ======; nod",
-    "Running node tools/poe2db.mjs v1 --grep \"Druid|Wyvern|Talisman|Shapeshift|Ignite|Flame B",
-    "Searching the web: Path of Exile 2 can non-Druid classes use shapeshift skills Talisman weapon Monk",
-    "Running node tools/poe2db.mjs page \"Talismans\" 2>&1 | sed -n '5,40p' | cut -c1-200; echo"
-   ],
-   "error": false,
-   "text": "Looking up the wyvern breath skill to see how it ignites and whether it fits this frame.\n\n**Short version:** Flame Breath is a good igniter for this board, but it changes two earlier calls. Drop every \"consume the ignite\" piece, and drop Fireflower.\n\n**Why it worked.** Flame Breath attacks at 800% of base speed, converts fully to fire, and its ignites compound: every tick's ignite stacks instead of only the strongest one applying. The 60% less ignite magnitude per tick is swamped by the stacking. It also gives 200% more Flammability magnitude and Wildfire spreads its ignites to anything within 1.5 m for a second. All 0.5.5e numbers.\n\n**Any class can use it.** It needs a Talisman, which any class can wield, and a Gemling Legionnaire version was a published 0.4 starter. Two catches. Talismans are two-handed, so no quarterstaff in that weapon set. The gem wants 51 to 86 Strength and Intelligence, which together with the Brass Dome's 92 Strength is a real attribute tax on a Monk.\n\n**Rhythm.** 10 s cooldown that starts when you begin channelling, 3 s minimum channel, 4 s free before it costs 6 Rage a second, and you cannot gain Rage while breathing. A Monk with no Rage source gets a 4 to 5 s breath every 10 s. You move at minus 40% while channelling, so you can walk onto Flames and Ward remnants mid-breath and let Explosive Transmutation pop them.\n\n**What to drop.**\n\n- **Snap, Elemental Discharge, Flame Pillar.** Consuming an ignite wipes the compounded stack, which is the whole engine. Explosive Transmutation's explosions are fine as plain extra hits.\n- **Fireflower.** 100 fire damage to you per ignite, and Flame Breath ignites on nearly every tick at eight ticks a second across a pack. That is hundreds to thousands of self damage a second, into a Brass Dome that lowers your maximum resistances. Keep it only if you can prove the damage is capped per second.\n\n**What to add.**\n\n- **Scouring Flame** on Flame Breath: 50% more ignite magnitude for 25% of the mana cost as extra Ward, so about 22 to 39 Ward a cast. Your Brass Dome pool pays that without noticing.\n- **Ignite III and Fire Penetration** as poe2db's own recommended supports, plus Wildfire.\n- **Wyvern form itself** gives 50% increased ailment and stun threshold while you are in it.\n\n**Tree keywords, 0.5 tree only:** ignite magnitude, fire damage, Flammability, attack speed, Rage on hit if you want longer breaths. Search them with the tree tool once you tell me the class.\n\n**1.0.** Nothing in the 1.0 summary mentions Druid, shapeshift or ignite. On the leaked Acolyte, Keeper of the Flame wants a quarterstaff, which argues for breath in set one and staff in set two. Threads of Chaos option two, chaos hits adding Flammability and ignite magnitude, would be a natural fit with Choice of Power's extra chaos, but that node is leak rank.\n\nSources: [Flame Breath](https://poe2db.tw/us/Flame_Breath), [Wyvern Form](https://poe2db.tw/us/Wyvern_Form), [Scouring Flame](https://poe2db.tw/us/Scouring_Flame), [Wildfire](https://poe2db.tw/us/Wildfire), [Primal Talisman](https://poe2db.tw/us/Primal_Talisman), [Gemling Flame Breath starter](https://mobalytics.gg/poe-2/profile/misoxshiru/builds/0-4-wyvern-flame-breath-gemling-legionnaire-league-starter)."
-  },
-  {
-   "role": "user",
-   "text": "i used the rage-remnant unique talisman in weapon set 2, and used a werewolf skill (slash?) to gain combo for that, which got consumed by combining Living Lightning + another support that consumes combo for power charges(perhaps not viable in 1.0), to power the wyvern. Only ever needed 1-2 slashes to get wyv fully powered up.",
-   "ts": 1796573830555
-  },
-  {
-   "role": "assistant",
-   "ts": 1796573936354,
-   "tools": [
-    "Running node tools/poe2db.mjs page \"Spiteful Floret\" 2>&1 | sed -n '5,25p'; echo ======;",
-    "Running node tools/poe2db.mjs page \"Wolf Form\" 2>&1 | grep -i -B1 -A2 \"slash\\|combo\" | h",
-    "Searching the web: poe2db support gem \"Consumes Combo\" \"Power Charge\" Path of Exile 2 support combo",
-    "Running node tools/poe2db.mjs page \"Ailith's Chimes\" 2>&1 | sed -n '5,40p'",
-    "Running node tools/poe2db.mjs page \"Wolf Form\" --full 2>&1 | sed -n '5,70p' | cut -c1-26",
-    "Running node tools/poe2db.mjs v1 --grep \"Lineage|Combo|Living Lightning|Power Charge|cha",
-    "Running node tools/poe2db.mjs page \"Ailith's Chimes\" --full 2>&1 | sed -n '38,60p' | cut",
-    "Running node tools/poe2db.mjs page \"Wolf\" 2>&1 | sed -n '5,60p' | cut -c1-260; echo ====",
-    "Running node tools/poe2db.mjs page \"Combo\" 2>&1 | grep -i -E \"wolf|slash|expend\" | head ",
-    "Running node tools/poe2db.mjs page \"Combo\" --full 2>&1 | grep -n -B3 \"Supported Skills g",
-    "Running node tools/poe2db.mjs page \"Mantra of Destruction\" 2>&1 | sed -n '5,40p' | cut -",
-    "Searching the web: Path of Exile 2 1.0 ExileCon 2026 lineage support gems changes removed \"lineage\""
-   ],
-   "error": false,
-   "text": "Checking those pieces on poe2db: the talisman, the wolf slash, Living Lightning and the combo-to-power-charge support.\n\n**Short version:** the chain checks out on 0.5.5e data, and the reason one or two slashes was enough is arithmetic. The 1.0 risk is real but unconfirmed either way.\n\n**How it works, reconstructed from poe2db.**\n\n- Spiteful Floret is a talisman, so set two has Werewolf access as well as the Rage engine. It grants Sanguine Revelry and 20 to 30% bleed on hit. Hitting a bleeding enemy drops a Hateful Remnant every 2 s, killing one drops another, each worth 5 to 9 Rage plus life recovery.\n- Cross Slash carries Vruun's Inevitability, which banks Combo from your other melee strikes and spends it on use. Ailith's Chimes then gives a 25% chance per Combo spent, exceeding 100%, to gain a Power Charge. Four Combo is a guaranteed charge, eight is two. That is why two slashes fill you.\n- Swap to set one. Flame Breath eats a Power Charge to empower: 50% of damage gained as lightning and half the Rage drain, so 3 a second after the free 4 s.\n\n**One thing I cannot place.** Living Lightning only triggers on lightning damage, and Cross Slash is physical. It would do nothing on the slash unless something converted it. It does make sense on empowered Flame Breath, which gains lightning. Tell me which gem it sat in and I will check the rest.\n\n**Bonus you may not have noticed.** Hateful Remnants are remnants, so they also set off Explosive Transmutation when you step on them. Which explosion type they give is unknown, as with the Flames.\n\n**1.0 viability.** Nothing in the 1.0 developer summary mentions lineage supports, Combo, or charges, and no outlet reports lineage gems being removed. Secondary sites describe a general support gem rework landing 11 December, with no detail on these two. So the honest rank is unknown rather than dead. Two practical risks: both gems are drop-only, one copy each, and Ailith's Chimes is trading at about 4.5 Divine on the US realm right now, so a 1.0 fresh start means farming or paying for it again.\n\n**The on-board fallback is Mantra of Destruction.** It is a native Combo spender that Ailith's Chimes supports without help, and every kill with the empowered attack drops Purple Flames of Chayula for 20 s. Those feed Explosive Transmutation and stack Choice of Power's extra chaos. The cost is that it needs 8 Combo from quarterstaff strikes and a quarterstaff in set two, so you lose Spiteful Floret and its Rage. It is more clicks than two slashes, but every piece is a normal gem that will exist at launch in some form.\n\nSources: [Spiteful Floret](https://poe2db.tw/us/Spiteful_Floret), [Sanguine Revelry](https://poe2db.tw/us/Sanguine_Revelry), [Ailith's Chimes](https://poe2db.tw/us/Ailith's_Chimes), [Combo supports](https://poe2db.tw/us/Combo), [Living Lightning](https://poe2db.tw/us/Living_Lightning), [Mantra of Destruction](https://poe2db.tw/us/Mantra_of_Destruction), [Werewolf skills](https://poe2db.tw/us/Wolf)."
-  },
-  {
-   "role": "user",
-   "text": "I think we need more info on keeper of the flame needing a qstaff, it didn't pre-1.0 so i'd be surprised. It would limit our options a lot.",
-   "ts": 1796573950251
-  },
-  {
-   "role": "assistant",
-   "ts": 1796574098412,
-   "tools": [
-    "Running node tools/poe2db.mjs page \"Keeper of the Flame\" 2>&1 | head -60 | cut -c1-300; ",
-    "Searching the web: \"Keeper of the Flame\" Path of Exile 2 Acolyte of Chayula clone quarterstaff Exil",
-    "Searching the web: reddit pathofexile2 Acolyte of Chayula rework \"Keeper of the Flame\" clone copies",
-    "Searching the web: pathofexile.com news OR forum 1.0 ascendancy reworks Acolyte of Chayula \"Keeper ",
-    "Agent",
-    "Fetching expcarry.com",
-    "Fetching instant-carry.com",
-    "Fetching www.elyxir.gg",
-    "Searching the web: site:reddit.com \"Keeper of the Flame\" Acolyte Chayula 1.0 clone quarterstaff",
-    "Agent",
-    "Running node tools/poe2db.mjs page \"Animus Splinters\" 2>&1 | sed -n '5,45p' | cut -c1-30",
-    "Fetching www.youtube.com",
-    "Fetching www.youtube.com"
-   ],
-   "error": false,
-   "text": "Checking whether a Keeper of the Flame existed pre-1.0 and what the reveal actually said about weapons.\n\n**Short version:** I overstated it. No source says the Keeper requires a quarterstaff. Every outlet paraphrases the same demo, and the demo used quarterstaff skills because it was a Monk. A requirement has not been confirmed or ruled out.\n\n**What the evidence actually says.**\n\n- Outputlag, Elyxir, Expcarry and Instant-Carry all write \"uses assigned quarterstaff skills\" or \"quarterstaff-wielding clone\". None quotes Jonathan Rogers or a slide. Expcarry's own FAQ says the Keeper \"was demonstrated using Quarterstaff skills\" and that compatibility with other weapons is not established.\n- Your leaked annotation says \"Free atks, 20% more dmg per socketed skill\". Socketed skills points to a meta gem you load skills into, not a copy of your bar. What restricts the sockets is the open question.\n- Nothing is on poe2db yet. There is no 1.0 skill page for Keeper of the Flame or Dreamer's Path, and no official pathofexile.com post. The reddit search found nothing either.\n\n**Pre-1.0.** There was no Keeper of the Flame before 1.0. The nearest analogues are Void Illusion, the Acolyte's current dodge-roll clone, which allows any martial weapon or unarmed, and Animus Splinters from 0.5, a Kalguuran meta gem whose copy uses any socketed skill with no weapon clause. If the Keeper is built like either of those, a weapon lock would be a new restriction. That is a reason for your scepticism, not proof.\n\n**The constraint that does hold regardless.** The leaked Shared Teachings text reads \"Your and your Keeper Minion's Melee Hits grant the other Flame Training\". Flame Breath is a channelled attack, not a melee hit, so the four-point Keeper package would not stack Flame Training from your breath whatever weapon the Keeper accepts. For this build that package was already the one to skip, so the weapon question changes little. Your eight points go to Herald of the Dreamer, Threads of Chaos, Gift of Chayula and Waking Dream.\n\n**Where it would bite.** Only if you wanted the Keeper and a talisman at once. Even in the permissive reading, quarterstaff skills in its sockets need a quarterstaff somewhere, unless the Keeper carries its own. Nobody has shown that.\n\n**How this resolves.** Patch notes are due a week before 11 December. When they land I will snapshot the Acolyte page and diff it against today's. Until then, treat \"quarterstaff only\" as leak rank, not confirmed.\n\nSources: [Expcarry](https://expcarry.com/poe-2-ascendancy-reworks-infernalist-blood-mage-chayula), [Elyxir](https://www.elyxir.gg/news/path-of-exile-2/path-of-exile-2-acolyte-rework-chaos-explosions-clones-and-darkness), [Outputlag](https://outputlag.com/news/path-of-exile-2-1-0-reworks-infernalist-blood-mage-and-acolyte-of-chayula-adds-molten-forge/), [Instant-Carry](https://instant-carry.com/blog/major-class-reworks-coming-to-path-of-exile-2-infernalist-blood-mage-and-acolyte-of-chayula-transformed/), [Void Illusion](https://poe2db.tw/us/Void_Illusion), [Animus Splinters](https://poe2db.tw/us/Animus_Splinters)."
-  },
-  {
-   "role": "user",
-   "text": "note: never remind me about 1.0  being a fresh start, or the conecpt of lineage gems being paid-for/drop-only",
-   "ts": 1796574109607
-  },
-  {
-   "role": "assistant",
-   "ts": 1796574127037,
-   "tools": [
-    "Reading MEMORY.md",
-    "Editing no-fresh-start-or-lineage-reminders.md",
-    "Editing MEMORY.md"
-   ],
-   "error": false,
-   "text": "Noted and saved. From here on, lineage gems get judged only on whether their mechanics still work and whether 1.0 is known to change them. Nothing about acquisition, price, or starting over."
-  },
-  {
-   "role": "user",
-   "text": "i dont care about shared teachings, wont be using it. I will be using Choice of Power and Threads of Chaos. Sorry for confusion.",
-   "ts": 1796574209922
-  },
-  {
-   "role": "assistant",
-   "ts": 1796574241504,
-   "tools": [
-    "Running node tools/poe2db.mjs snap \"Acolyte of Chayula\" \"Flame Breath\" \"Explosive Transm"
-   ],
-   "error": false,
-   "text": "No confusion. That settles the Keeper question, since nothing else on the leaked tree mentions a weapon.\n\n**Your 8 points, as the leak draws them.** Waking Dream into Choice of Power on the left, Threads of Chaos on the right. That is four nodes, so the remaining four are Gift of Chayula and either Herald of the Dreamer or Grasp of the Void. For a Flame Breath build Gift is the easy pick for the physical mitigation and the chaos resistance, and Herald over Grasp because Decay explosions on kill clean up what the ignite leaves.\n\n**Why this pair is good for breath specifically.** Choice of Power turns every purple Flame into extra chaos on your hits, 7% a stack with the 50% increased effect taking it to about 10.5%, up to 10 stacks. Threads of Chaos option two makes chaos damage from hits count toward Flammability and ignite magnitude. So the Flames you collect for the explosions also scale the ignite itself. Compounding Flame Breath ignites multiply that across every tick. Option two is the one to lock; the Unravelling rotation would drop you to freeze or shock buildup two-thirds of the time.\n\n**Era check.** Choice of Power and Waking Dream are live now and on poe2db with the numbers above. Threads of Chaos exists only in the leak, with no outlet mentioning it, so the ignite-magnitude reading is leak rank until the notes land. If Threads changes or vanishes, Choice of Power still works on its own as chaos added damage for the hit, and the ignite falls back to scaling from the fire portion only.\n\nI will snapshot the Acolyte page now so the diff is ready when the patch notes arrive.\n\nSnapshots saved for all nine pages at 0.5.5e. Once 1.0 is live, `diff` on any of them shows exactly what changed, starting with the Acolyte tree."
-  },
-  {
-   "role": "user",
-   "text": "i will be using withering touch and attack speed on the ward minions too. new wither is related to chaos DoT right?",
-   "ts": 1796574323130
-  },
-  {
-   "role": "assistant",
-   "ts": 1796574433022,
-   "tools": [
-    "Running node tools/poe2db.mjs page \"Withering Touch\" 2>&1 | sed -n '5,30p' | cut -c1-300",
-    "Running node tools/poe2db.mjs page \"Verisium Manifestations\" 2>&1 | sed -n '5,45p' | cut",
-    "Running node tools/poe2db.mjs v1 --grep \"Wither|chaos damage over time|Decay|Poison\" 2>&",
-    "Searching the web: Path of Exile 2 1.0 Wither rework \"Wither\" chaos damage over time ExileCon 2026 ",
-    "Running node tools/poe2db.mjs page \"Withered\" 2>&1 | sed -n '5,40p' | cut -c1-300",
-    "Running node tools/poe2db.mjs page \"Verisium Manifestations\" --full 2>&1 | grep -n -i -E",
-    "Running echo \"== Withering Touch in VM list:\"; node tools/poe2db.mjs page \"Verisium Mani",
-    "Agent",
-    "Fetching maxroll.gg",
-    "Fetching www.aoeah.com"
-   ],
-   "error": false,
-   "text": "Checking the current Wither definition, Withering Touch's rules, and Verisium Manifestations.\n\n**Short version:** yes, that matches what was shown. Today Wither boosts all chaos damage taken. In 1.0 the reveal-stream keystone implies base Wither only boosts chaos damage over time, and the keystone that restores the hit bonus bans all your damage over time, which an ignite build cannot take.\n\n**Live Wither, 0.5.5e.** Each stack is 6% increased chaos damage taken, 10 stacks maximum, applying to hits and damage over time alike. Withering Touch gives 1% chance per 0.57% of the target's ailment threshold dealt as chaos, surpassing 100%, for a 4 s Withered at 25% less damage from the supported skill.\n\n**1.0, developer-statement rank.** Maxroll quotes the keystone Withering Disintegration from the reveal stream: \"Withered you inflict also increases Chaos Hit Damage Taken. You deal no Damage over Time.\" The word \"also\" is why Maxroll infers that plain Wither in 1.0 boosts only damage over time. That inference is theirs, not GGG's. No stack count or per-stack number has been shown.\n\n**What that means for this build.**\n\n- **Today:** the manifestations' Wither amplifies the chaos portion of your breath hits by up to 60%. Worth doing.\n- **1.0 without the keystone:** if Maxroll is right, Wither does nothing for your hits and nothing for a fire ignite. It would boost Herald of the Dreamer's Decay, which is chaos damage over time, so it is not wasted, just repointed.\n- **1.0 with the keystone:** off the table. No damage over time means no ignite.\n\n**The minions can take both gems.** poe2db lists Withering Touch and Rapid Attacks I and II among Verisium Manifestations' supports. The minion type is Attack, Projectile. Each summon costs 7 to 30 Ward on a 0.5 s cooldown with five charges, limit 10 minions for 8 s, 12 for 10 s at 20 quality. Flame Breath attacks at 800% speed, so you will summon at the cap constantly and draw Ward alongside the explosions.\n\n**Where the chaos for Withering Touch comes from.** The manifestations fire physical projectiles. The Hollow Mask makes your remnants affect allies in your Presence, so purple Flames you collect with the minions nearby give them the same stacking extra chaos, about 10.5% a stack with Choice of Power. At full stacks that is enough chaos per hit to roll Wither reliably. Collect Flames with the minions close, not after they have run ahead.\n\nSources: [Withering Touch](https://poe2db.tw/us/Withering_Touch), [Withered](https://poe2db.tw/us/Withered), [Verisium Manifestations](https://poe2db.tw/us/Verisium_Manifestations), [Maxroll 1.0 overview](https://maxroll.gg/poe2/news/everything-new-in-path-of-exile-2-1-0), [AoeAH keystone preview](https://www.aoeah.com/news/4932--poe-2-10-passive-tree-changes-new-keystones--notables)."
-  },
-  {
-   "role": "user",
-   "text": "Withering touch needs chaos dmg? are you sure?",
-   "ts": 1796574471106
-  },
-  {
-   "role": "assistant",
-   "ts": 1796574488205,
-   "tools": [
-    "Running node tools/poe2db.mjs page \"Withering Touch\" --full 2>&1 | grep -n -i -E \"chaos|"
-   ],
-   "error": false,
-   "text": "Yes, on current data. The gem text reads: \"1% chance to inflict Withered on Hit for every 0.57% of enemy Ailment Threshold dealt as Chaos damage.\" A hit with no chaos damage has 0% chance.\n\nIt did not always work this way. Before 0.2.0 Withering Touch applied one stack on every hit, which is probably what you remember. The 0.2.0 note says it changed to a chance based on the chaos damage dealt by the hit, rolling over past 100% so big chaos hits apply several stacks. Nothing has changed it since, and the version history on poe2db stops at 0.2.0.\n\nSo on the manifestations it only does anything once they carry chaos damage, which is why the Hollow Mask sharing purple Flames with allies matters. The alternative is a flat chaos source for minions, and that is a tree or gear search rather than a gem.\n\nSource: [Withering Touch](https://poe2db.tw/us/Withering_Touch)."
-  },
-  {
-   "role": "user",
-   "text": "I wonder if the chaos to withering touch could provide surpassing chance... that would be huge with the 18ish minions i'll have going, and i think my chaula remnants come to about +180% dmg when you factor in all the increased effectiveness i can take",
-   "ts": 1796574597413
-  },
-  {
-   "role": "assistant",
-   "ts": 1796574648264,
-   "tools": [
-    "Running node tools/poe2db.mjs page \"Ailment Threshold\" 2>&1 | sed -n '5,30p' | cut -c1-3"
-   ],
-   "error": false,
-   "text": "**Surpassing works, but it is not where your stacks come from.** The gem says the chance can surpass 100%, so a single hit that deals 114% of the target's ailment threshold as chaos applies two stacks. The catch is the denominator. Ailment threshold scales with the enemy's life, and bosses sit above it. One manifestation hit is never going to be 57% of a boss's life, so on anything that matters you are rolling many small chances, not surpassing.\n\n**Volume does the job instead.** Wither caps at 10 stacks and each lasts 4 s, so holding the cap needs about 2.5 new stacks a second. Rough numbers for 18 minions at three hits a second each:\n\n- Hits per second: about 54\n- Chance per hit needed: about 5%\n- Chaos per hit needed: about 2.6% of the enemy's ailment threshold\n\nOn a 200k rare that is roughly 5k chaos per minion hit, which full Flame stacks can reach. On a 5M boss it is 130k per hit, which they cannot. Expect capped Wither on packs and rares and a few flickering stacks on pinnacle bosses, where the 25% less damage on the minions is the price.\n\n**Your 180% figure is plausible.** Base 7% per stack, increased effect from Choice of Power 50%, Into the Breach gem up to 65% with quality, Rune of Reach 15% and Snake Idol 15% lands around 17% a stack, 170% at ten, and Remnant Potency pushes it past 180%. Two caveats:\n\n- **Uptime.** Each stack lasts 8 s and Into the Breach makes a Flame every 1.3 s, so steady state is about six stacks, not ten, unless Mantra kills, Abundant Remnants or Harmonic Remnants II raise the rate. Whether a pickup refreshes older stacks is not stated.\n- **What it multiplies.** Extra chaos scales the hit, then enemy chaos resistance applies. It does not feed the ignite today. Only the leaked Threads of Chaos option two would let it.\n\n**For the minions specifically,** the same 180% rides on their hits through the Hollow Mask, which is what turns a physical pellet into enough chaos for Withering Touch to roll. That part of the plan holds.\n\nSource: [Withering Touch](https://poe2db.tw/us/Withering_Touch), [Flame of Chayula](https://poe2db.tw/us/Flame_of_Chayula), [Into the Breach](https://poe2db.tw/us/Into_the_Breach)."
-  },
-  {
-   "role": "user",
-   "text": "Yes i use abundant and Harmonic remnants on all my remnant skills (i dont use harmonic on the one from Hollow Mask because I like the instant charges)",
-   "ts": 1796574807166
-  },
-  {
-   "role": "assistant",
-   "ts": 1796574851052,
-   "tools": [
-    "Running node tools/poe2db.mjs page \"Harmonic Remnants II\" 2>&1 | sed -n '5,22p' | cut -c",
-    "Running node tools/poe2db.mjs page \"Abundant Remnants I\" 2>&1 | sed -n '8,20p' | cut -c1"
-   ],
-   "error": false,
-   "text": "Pulling the exact numbers for those two supports so the stack-rate maths is right.\n\nWith those supports the uptime caveat mostly goes away. Updated numbers:\n\n**Flame rate.** Abundant Remnants is a 25% chance of an extra remnant and Harmonic Remnants II is 20%, so each Into the Breach tick averages 1.45 Flames. At a level 20 gem that is one tick every 1.21 s, so about 1.2 Flames a second. Each stack lasts 8 s, so steady state is about 9.6 stacks if you collect them all. Call it capped, with Mantra kills covering the gaps. My earlier six-stack figure assumed no supports, so ignore it.\n\n**Pickup.** Harmonic's 35% further plus Choice of Power's 50% further stacks additively to 85%, which is what makes collecting everything while channelling realistic.\n\n**Blooms.** With Abundant only, the Hollow Mask gives about 0.9 Blooms a second at 5 charm charges each. Keeping them unsupported for the instant charges is fine. They still pop Explosive Transmutation.\n\n**Ward budget, rough.** Remnants of Kalguur at level 20 is 205 Ward a remnant. Your draw is the explosions at up to 30 Ward each on roughly three remnants a second, and manifestation replacements once at the 10 cap, around 37 Ward a second. Call it 130 a second out against 100 to 200 a second in, with the Brass Dome's 750 to 1000 as the buffer. It balances in a fight and drains between packs, which is what the overflow is for.\n\nOne more thing to confirm in game: whether the two extra-remnant chances can both fire on one tick. If they do, the average is 1.45. If one excludes the other, it is 1.40 and still caps.\n\nSources: [Harmonic Remnants II](https://poe2db.tw/us/Harmonic_Remnants_II), [Abundant Remnants I](https://poe2db.tw/us/Abundant_Remnants_I), [Into the Breach](https://poe2db.tw/us/Into_the_Breach)."
-  },
-  {
-   "role": "user",
-   "text": "I didnt mention that I also take increased charm effect nodes, and chance to trigger another charm when a charm is triggered. I use fire charms which also provide healing, which more than negate the fire hit i take from fireflower that sets off the charms.\n\nBtw did you include the Increased remnant effects in those kalguuran remnants? Plus i can get one every 3 sec off of each enemy i think, which ends up being more than enough",
-   "ts": 1796574959810
-  },
-  {
-   "role": "assistant",
-   "ts": 1796574998018,
-   "tools": [
-    "Running node tools/poe2db.mjs page \"Ruby Charm\" --full 2>&1 | grep -n -i -E \"recover|lif"
-   ],
-   "error": false,
-   "text": "**Fireflower and the charms.** Your in-game result outranks my inference. I argued from the 0.2.0e Thorns fix that the self-damage was no longer a hit, but if Ruby Charms fire off it on your character, it is a hit for that purpose and my \"drop Fireflower\" call was wrong. With charm effect nodes, chained charm triggers and a life recovery roll on the charms, the loop is self-funding. It is also the thing most likely to be touched by a fix at some point, so re-test it on day one of 1.0.\n\n**Kalguur Ward, corrected.** No, I used the base 205. \"Remnants you create have increased effect\" applies to the Ward granted, so with your roughly 145% increased effect each remnant is about 500 Ward, and Abundant plus Harmonic make each proc average 1.45 remnants. One stun proc is about 725 Ward. Against a draw of around 130 a second the budget is comfortably positive, and the Brass Dome pool mostly exists to absorb the burst of explosions when you walk into a fresh pack.\n\n**The 3 second cooldown.** The gem reads \"no more than once every 3 seconds\" with no \"per enemy\" clause, which in this game's wording usually means one global cooldown. Sanguine Revelry and Mana Remnants use the same phrasing. Test it: stun a pack with one Cross Slash and count the Ward remnants. One means global. If so, kills carry the rest, since 25% on kill times 1.45 is about one remnant for every three kills with no cooldown.\n\n**One follow-up.** With charms firing that often, Bijouborne's Cast on Charm Use is a real trigger engine. What have you socketed in it? That decides whether it is a utility slot or more damage."
-  },
-  {
-   "role": "user",
-   "text": "i think i was using blasphemy with repulsion + a stun support to get those stunning hits",
-   "ts": 1796575095250
-  },
-  {
-   "role": "assistant",
-   "ts": 1796575160475,
-   "tools": [
-    "Running node tools/poe2db.mjs page \"Repulsion\" 2>&1 | sed -n '5,50p' | cut -c1-260; echo",
-    "Running echo \"== Blasphemy list has Repulsion?\"; node tools/poe2db.mjs page \"Blasphemy\" ",
-    "Running node tools/poe2db.mjs page \"Blasphemy\" --full 2>&1 | grep -n -i -E \"repulsion|^D"
-   ],
-   "error": false,
-   "text": "Checking Repulsion and whether Blasphemy can carry it.\n\nThat checks out, with one gem-level trap.\n\n**How it chains.** Repulsion is a Curse-tagged Kalguuran skill, so Blasphemy carries it as an aura for 60 Spirit. The curse lands 1.5 s after an enemy enters the aura and puts 20 Fragility on them. Your next hit removes it and fires Repulsion Wave: 50 to 204% physical attack damage not based on your weapon, with 10% more stun buildup per Fragility, so 200% more, plus your Stun support on top. Re-cursing is blocked for 1 s, then the 1.5 s delay again, so each enemy gives one wave about every 2.5 s. That lines up almost exactly with Remnants of Kalguur's 3 s stun window, and Flame Breath at eight ticks a second means the wave fires the instant the curse lands.\n\n**The trap.** Repulsion has \"Curse does not apply to enemies above level 20\" at gem level 1. It climbs with gem level and only reaches no limit at level 20. An under-levelled gem will silently skip endgame monsters, and that would look like the stun procs drying up.\n\n**Trade-off to keep in mind.** The wave knocks back everyone except the cursed target, with 200% increased knockback distance. Flame Breath's immolation is 2 m and the explosions are 1.8 m, so a wave can throw half a pack out of your damage. You found it effective, so you are presumably already standing in the right place, but it is the reason to curse from the edge of a pack rather than the middle.\n\n**Spirit tally,** with the Hollow Mask discount on Remnant skills only:\n\n- Blasphemy with Repulsion: 60\n- Verisium Manifestations: 30\n- Explosive Transmutation, Remnants of Kalguur, Mana Remnants: about 15 each\n\nThat is roughly 135, with Fireflower giving back 10 to 15. Siphon Elements would be another 15 if you want the fire remnants.\n\nNothing in the 1.0 material mentions Repulsion, Blasphemy or Kalguuran gems, so this stays pre-1.0 data.\n\nSources: [Repulsion](https://poe2db.tw/us/Repulsion), [Blasphemy](https://poe2db.tw/us/Blasphemy), [Remnants of Kalguur](https://poe2db.tw/us/Remnants_of_Kalguur)."
-  },
-  {
-   "role": "user",
-   "text": "as for cast on charm, i used it to drop the verisium infusions (another remnant i believe)... never really found a great way to use it, it required too much investment into meta to get it working, but if you have suggestions then thats one area you could really help me improve",
-   "ts": 1796575182595
-  },
-  {
-   "role": "assistant",
-   "ts": 1796575321919,
-   "tools": [
-    "Running node tools/poe2db.mjs page \"Powered by Verisium\" 2>&1 | sed -n '7,30p' | cut -c1",
-    "Running for_each() { :; }; node tools/poe2db.mjs page \"Flammability\" 2>&1 | grep -n -i -",
-    "Running node tools/poe2db.mjs page \"Flammability\" 2>&1 | grep -n -i -E \"Cast Time|Cost|C",
-    "Running node tools/poe2db.mjs page \"Living Bomb\" 2>&1 | grep -n -i -E \"Cast Time|Cooldow",
-    "Running node tools/poe2db.mjs page \"Despair\" 2>&1 | grep -n -i -E \"Cast Time|Chaos|Curse",
-    "Running node tools/poe2db.mjs page \"Flame Breath\" --full 2>&1 | grep -n -i -B2 -A2 \"Flam",
-    "Running node tools/tree-search.mjs \"additional Curse\" 2>&1 | head -20; echo ======; node",
-    "Searching the web: \"Flame Breath\" poe2 \"Flammability Magnitude\" what does it mean curse Flammabilit",
-    "Running node tools/poe2db.mjs page \"Flammability\" --full 2>&1 | grep -n -i -E \"## From|U",
-    "Running node tools/poe2db.mjs page \"Elemental Weakness\" --full 2>&1 | grep -n -i -E \"Cas",
-    "Running node tools/poe2db.mjs page \"Fire Infusion\" 2>&1 | sed -n '5,40p' | cut -c1-240; "
-   ],
-   "error": false,
-   "text": "Looking at what Cast on Charm Use can hold that fits this build, and why the infusion cast felt flat.\n\n**Why it felt dead.** A Verisium Infusion stands in for an elemental Infusion, and a Fire Infusion does one thing: \"your next Projectile Attack will cause a Fire explosion.\" Nothing you fire is a player projectile attack. Flame Breath is a channel and the manifestations' projectiles are theirs, not yours. So Powered by Verisium was spending Ward on a buff nothing consumed.\n\n**The energy maths at your gem level.** Cast on Charm Use gives 2 Energy per charge consumed, and the level 11 gem adds 30%. A Ruby Charm consumes 20 charges, so one use is 52 Energy. Each socketed spell needs 100 Energy per second of base cast time, and several spells add up.\n\n- Elemental Weakness, 0.7 s: fires every 1.35 charm uses\n- Living Bomb, 0.6 s: fires every 1.15 charm uses\n- Both together: every 2.5 charm uses\n\nBlooms alone give you a charm use about every 3 s, before kills and your chain-trigger chance. That is enough to run both without Boundless Energy or any other meta investment.\n\n**Payload one: Elemental Weakness.** The Flammability curse was merged into it in 0.3, and it is now minus 46 to 59% to all elemental resistances on everything in range. That feeds the fire hit and the ignite alike, which is the biggest single multiplier you can bolt onto compounding ignites. Level it to 20 or it ignores high-level monsters. The catch is the curse limit: Repulsion already occupies it. Whispers of Doom on the 0.5 tree gives one more curse at the cost of doubling activation delay, which moves Repulsion's stun cadence from about 2.5 s to 4 s per enemy. That still clears the Kalguur cooldown.\n\n**Payload two: Living Bomb.** 0.6 s cast, a seed in one enemy that detonates when it takes enough damage, 481 to 721 fire at level 20, and the explosion leaves a Fire Infusion Remnant. It is a Remnant skill, so Abundant and Harmonic apply and each bomb averages 1.45 fire remnants. That is the fire explosion from Explosive Transmutation you wanted, with no ignite consumed, and under Flame Breath the seed pops almost instantly.\n\n**Do not socket.** Snap and Elemental Discharge consume ignites. Wither is a channel and cannot be triggered. Despair would want a third curse.\n\n**If you want one more cheap thing,** Decaying Hex supports curse skills and triggers Profane Decay on each target cursed, a chaos damage-over-time debuff. On Elemental Weakness in the trigger it costs nothing extra. I have not checked its numbers, so treat it as a slot filler rather than a plan.\n\nSources: [Cast on Charm Use](https://poe2db.tw/us/Cast_on_Charm_Use), [Elemental Weakness](https://poe2db.tw/us/Elemental_Weakness), [Living Bomb](https://poe2db.tw/us/Living_Bomb), [Powered by Verisium](https://poe2db.tw/us/Powered_by_Verisium), [Fire Infusion](https://poe2db.tw/us/Fire_Infusion), [Flammability history](https://poe2db.tw/us/Flammability)."
-  },
-  {
-   "role": "user",
-   "text": "check the poB skill setups i added. Plus i had Khatal's on Wildwood's gifts.",
-   "ts": 1796575343782
-  },
-  {
-   "role": "assistant",
-   "ts": 1796575465302,
-   "tools": [
-    "Reading board.json",
-    "Running node tools/poe2db.mjs page \"Khatal's Rejuvenation\" 2>&1 | sed -n '5,30p' | cut -",
-    "Reading 5f6721e22bc5dc8a.png",
-    "Reading 65ce09e0ed3f9e21.png",
-    "Reading 2463136fe6752157.png",
-    "Running node tools/poe2db.mjs page \"Khatal's Rejuvenation\" --full 2>&1 | grep -n -i -E \"",
-    "Running for_name() { :; }; echo; node tools/poe2db.mjs page \"Xoph's Pyre\" 2>&1 | sed -n ",
-    "Running node tools/poe2db.mjs page \"Vorana's Siege\" 2>&1 | sed -n '7,22p' | cut -c1-240;",
-    "Running node tools/poe2db.mjs page \"Lightning Attunement\" 2>&1 | sed -n '7,20p' | cut -c",
-    "Running node tools/poe2db.mjs page \"Xoph's Pyre\" 2>&1 | sed -n '7,22p' | cut -c1-240",
-    "Running node tools/poe2db.mjs page \"Momentum\" 2>&1 | sed -n '7,22p' | cut -c1-240",
-    "Running node tools/poe2db.mjs page \"Ambrosia II\" 2>&1 | sed -n '7,22p' | cut -c1-240"
-   ],
-   "error": false,
-   "text": "Reading the new cards and looking up Khatal's Rejuvenation.\n\nThree groups plus the Khatal's call. Verdict first: the Flame Breath group is excellent and explains why the build worked, the Blasphemy group has one dead socket, and the Explosive Transmutation group has one gem that is actively harmful and two that cannot function there.\n\n**Flame Breath group.**\n\n- **Xoph's Pyre is the keystone of the whole build.** \"Chaos damage from hits also contributes to Flammability and Ignite magnitudes\" plus 40% of fire as extra chaos. That is the leaked Threads of Chaos option two, available today. It is what turns your 180% Flame chaos into ignite magnitude. If Threads ships as leaked, the two will not double up and this socket frees for something else.\n- **Burgeon II, Vorana's Siege, Momentum** all fit. 40% more after 2 s of channel, 35% area with 20% more on isolated bosses, and 40% more once you have flown 2 m in the channel.\n- **Ambrosia II is the weak one.** It eats 35% of your mana flask charges per channel for roughly 20 to 25% extra lightning, and lightning does not feed the ignite. Swap it for Scouring Flame: 50% more ignite magnitude for a Ward cost your pool pays anyway.\n\n**Blasphemy group.**\n\n- Focused Curse halves Repulsion's delay to 0.75 s. Stun II and Magnified Area II are on the right skill.\n- **Efficiency II does nothing here.** It only cuts cast cost, and under Blasphemy Repulsion is never cast. poe2db's own recommended list for Repulsion is Magnified Area, Impending Doom and Heightened Curse. Try Heightened Curse and check in PoB whether magnitude scales the 20 Fragility, since that is your stun buildup.\n\n**Explosive Transmutation group.**\n\n- **Remove Elemental Discharge.** It consumes ignites on hit, so every remnant explosion strips your compounded Flame Breath stacks off the target. It also stops the explosion igniting. With breath as the igniter it is pure loss.\n- **Lightning Attunement plus Living Lightning II is a good idea.** Explosions gain 25% lightning, every pickup spawns a Living Lightning minion, and at high level the trigger has no cooldown. That is where your 18 minions come from. Fine to keep.\n- **Ailith's Chimes and Culmination II cannot support this skill.** Culmination is melee attacks only and Ailith's is Combo skills only. They belong on Cross Slash, where Culmination II is what makes the slash expend up to 10 Combo and Ailith's turns that into charges. PoB will show them greyed out here.\n- Fill the two freed sockets with area or Spell Cascade, since the explosion is 1.8 m and poe2db's own list puts both at tier one.\n\n**Khatal's on Wildwood's Gifts is a strong pick.** 5% increased cooldown recovery per Bloom collected, 8 stacks, 10 s each, and you collect about 0.9 a second, so you sit at 40% permanently. Flame Breath's 10 s cooldown becomes about 7.1 s. The 120% reservation multiplier costs nothing because the helmet skill reserves nothing.\n\nSources: [Xoph's Pyre](https://poe2db.tw/us/Xoph's_Pyre), [Burgeon II](https://poe2db.tw/us/Burgeon_II), [Momentum](https://poe2db.tw/us/Momentum), [Ambrosia II](https://poe2db.tw/us/Ambrosia_II), [Vorana's Siege](https://poe2db.tw/us/Vorana's_Siege), [Efficiency II](https://poe2db.tw/us/Efficiency_II), [Focused Curse](https://poe2db.tw/us/Focused_Curse), [Lightning Attunement](https://poe2db.tw/us/Lightning_Attunement), [Living Lightning II](https://poe2db.tw/us/Living_Lightning_II), [Culmination II](https://poe2db.tw/us/Culmination_II), [Khatal's Rejuvenation](https://poe2db.tw/us/Khatal's_Rejuvenation)."
-  },
-  {
-   "role": "user",
-   "text": "Also all that cooldown effects how quickly the explosive transmutation hits occur, I believe\n\nThe idea is that I consume and reapply the ignite over and over to power fireflower... I get that the dmg should be ramping but everything dies pretty fast anyway...\n\nGrok my build and commit it to memory",
-   "ts": 1796575668819
-  },
-  {
-   "role": "assistant",
-   "ts": 1796575933664,
-   "tools": [
-    "Reading prompts.mjs",
-    "Running ls data; echo ---; cat data/analysis.json 2>/dev/null | head -40",
-    "Running node tools/tree-search.mjs \"Ignite Magnitude\" \"Chaos Damage\" \"Remnant\" \"Runic Wa",
-    "Editing analysis.json",
-    "Editing readings.json",
-    "Editing build-ignite-remnants-chayula.md",
-    "Editing MEMORY.md",
-    "Running node -e \"\nconst a=JSON.parse(require('fs').readFileSync('data/analysis.json','ut",
-    "Editing loom-validate.mjs",
-    "Running node \"C:/Users/T/AppData/Local/Temp/loom-validate.mjs\"",
-    "Running jq -r '(.nodes|map(.id)) as $ids | \"nodes \\(.nodes|length) edges \\(.edges|length",
-    "Editing analysis.json"
-   ],
-   "error": false,
-   "text": "Two quick answers, then I'll read the analysis schema, write the Flow chart, and save the build to memory.\n\nDone. The Flow view should now be showing the chart.\n\n**What I wrote.**\n\n- **Flow chart** in the analysis file: 28 nodes and 46 edges, validated against the schema. Power runs Flame Breath to compounding ignite to ignite damage, with the purple Flames feeding it through Xoph's Pyre. The remnant plumbing, Ward pool, charm loop and minions all hang off it. Elemental Discharge is drawn as a deliberate link to Fireflower, with one \"conflicts\" edge to the ignite ramp so the trade-off is visible.\n- **Keywords** grounded in the 0.5 tree: ignite magnitude, remnant effect, extra chaos, charm effect, an additional curse, minions inflict Withered, cooldown recovery, curse magnitude. Runic Ward has no tree nodes at all, so it is marked unverified.\n- **Gaps and next steps** are the open tests we discussed: explosion type per remnant, whether every tick counts as igniting, the second curse slot, and the PoB socket moves.\n- **Readings cache** for all six cards, so the Analyse button will not re-transcribe them.\n\n**Memory.** Saved the build's intent and your settled decisions: Elemental Discharge is deliberate, the four ascendancy picks, Abundant plus Harmonic on everything except Wildwood's Gifts, Khatal's on the Blooms, the set two charge engine, and the three open tests. Linked to the earlier note about what not to remind you of.\n\n**Next.** Export the PoB tree so the allocations show in the Tree view, and tell me which charms fill the other slots. When the patch notes land, the nine snapshots are ready to diff."
-  },
-  {
-   "role": "user",
-   "text": "As far as the flame breath, it was pretty much \"every tick ignites\". I also ran it with knockback and the empires grasp gloves, so anything that got touched by the wide and sweeping flame breath patch was inexorably drawn towards the centre with each hit, getting reignited each time.\n\nFYI the ailiths chimes + culmination are actually supporting the living lightning itself, which is a minion. I guess if that interaction disappears i can put them on a starfall minion or something",
-   "ts": 1796576079735
-  },
-  {
-   "role": "assistant",
-   "ts": 1796576170277,
-   "tools": [
-    "Running node tools/poe2db.mjs page \"Empire's Grasp\" 2>&1 | sed -n '7,20p' | cut -c1-200;",
-    "Editing analysis.json",
-    "Editing analysis.json",
-    "Editing analysis.json",
-    "Editing analysis.json",
-    "Editing analysis.json",
-    "Editing analysis.json",
-    "Editing analysis.json",
-    "Editing analysis.json",
-    "Editing analysis.json",
-    "Editing analysis.json",
-    "Editing readings.json",
-    "Editing build-ignite-remnants-chayula.md",
-    "Editing build-ignite-remnants-chayula.md",
-    "Editing build-ignite-remnants-chayula.md",
-    "Running jq -r '\"nodes \\(.nodes|length) edges \\(.edges|length) gaps \\(.gaps|length)\", \"lo",
-    "Editing analysis.json"
-   ],
-   "error": false,
-   "text": "Checking Empire's Grasp, then I'll correct the chart and memory.\n\nChart and memory corrected. Three things change on the back of this.\n\n**Every tick ignites settles the Elemental Discharge question.** The charms fire off the breath itself, so the consume is not what keeps Fireflower going. Elemental Discharge is now purely a damage choice: keep it for the discharge hit on packs, drop it for a boss variant and keep the ramp. The chart marks it optional and the gap is closed.\n\n**Empire's Grasp fixes the knockback worry.** With knockback reversed, both the Knockback support on Flame Breath and Repulsion Wave's own knockback pull the pack to the centre. That also explains why the ignite reapplication is so reliable: the whole pack keeps re-entering the 2 m immolation. Both effects are noted on the Flame Breath and Repulsion nodes.\n\n**Culmination II and Ailith's Chimes on the Living Lightning minion.** Corrected throughout. The minion's attack is melee, so Culmination builds and expends Combo on it and Ailith's turns that into Power Charges for you. The 1.0 risk is whether minion-expended Combo still grants the owner charges, and nothing in the material says. Skyfall's minion is the fallback host, but check its attack takes Culmination before counting on it. That is logged as a medium gap.\n\nThe set-two node now just reads Rage and Combo from Cross Slash, and the memory file records the gloves, the per-tick ignite, and where the two combo supports actually live."
-  },
-  {
-   "role": "user",
-   "text": "i'm not married to elemental discharge; it is in int based explo and i'm not really specced for int, so if theres a better way to consume ignites then i'm all ears\n\nI think living lightning changes for 1.0 have leaked. Go find em",
-   "ts": 1796576226453
-  },
-  {
-   "role": "assistant",
-   "ts": 1796576367509,
-   "tools": [
-    "Running node tools/poe2db.mjs page \"Consume\" --full 2>&1 | grep -n -i -B1 \"ignite\" | gre",
-    "Running node tools/poe2db.mjs page \"Frostflame Nova\" 2>&1 | sed -n '7,30p' | cut -c1-230",
-    "Searching the web: Path of Exile 2 1.0 \"Living Lightning\" leak OR datamine OR changes OR rework Dec",
-    "Searching the web: poe2 1.0 leaked support gem changes \"Living Lightning\" reddit",
-    "Agent",
-    "Fetching expcarry.com",
-    "Running node tools/poe2db.mjs page \"His Winnowing Flame\" 2>&1 | sed -n '5,40p' | cut -c1",
-    "Fetching www.mtmmo.com",
-    "Fetching maxroll.gg",
-    "Running node tools/poe2db.mjs page \"His Winnowing Flame\" --full 2>&1 | grep -n -A3 \"## F",
-    "Searching the web: \"His Winnowing Flame\" Path of Exile 2 unique grants skill",
-    "Editing analysis.json"
-   ],
-   "error": false,
-   "text": "Two threads: scanning poe2db for every ignite consumer, and hunting the Living Lightning leak.\n\n**Living Lightning first.** It is not a leak. Jonathan Rogers showed it in the ExileCon 2026 keynote, which Expcarry places at about 56 minutes in. The change: the bundles deal attack or spell damage matching the skill that triggered them, instead of minion damage. Chain loses its first-hit penalty, the three Penetration gems merge into one 30% Elemental Penetration, and Brutality becomes extra physical. No outlet says whether the bundles stop being minions, and that is the question that matters to you.\n\n- **If they stay minions** with a new damage type, Culmination and Ailith's keep working and nothing changes.\n- **If they stop being minions,** there is no minion melee attack for Culmination to ride, and the Hollow Mask buff sharing no longer reaches them. On Flame Breath they would instead scale with your attack damage and the Flame chaos, which may be the better home for the gem anyway.\n\nFor the charges, move the pair to Cross Slash on day one rather than a Skyfall minion. It is your own melee attack, so Culmination supports it natively and there is no minion dependency to break. Test whether Ailith's attaches once Culmination makes it a Combo spender.\n\n**Ignite consumers that are not Int-scaled.** Elemental Discharge at your Int is about 30 fire a pop, so dropping it costs nothing. Every consumer wipes the compounded stack, so the only reason to consume is a payoff that scales with the ignite it eats. Ranked:\n\n- **His Winnowing Flame.** Granted by The Unborn Lich staff. Consumes the ignite into up to 20 pillars, each 30% of the remaining ignite damage, 2 m, with Culling Strike. The best boss finisher available: breathe in set one, swap, scythe. The cost is that the staff takes the set two slot from Spiteful Floret, so you lose the Rage remnants and the wolf slash.\n- **Flame Pillar on Cross Slash.** Keeps your current set two. Cross Slash is a self-used attack, so the support attaches. Each swap-and-slash converts the ignite into pillars at 25% of remaining damage, 1.5 m, 10 maximum. The slash can no longer ignite, which does not matter.\n- **Snap in Cast on Charm Use.** 0.5 s cast, so it fires on every charm use. Consumes one target's ignite, blasts fire that spreads to every other ignited enemy nearby, and leaves a Fire Infusion Remnant for the explosion. Flat damage, not ignite-scaled, but it also feeds the remnant loop. Gem level 20 wants 157 Int.\n- **Frostflame Nova** is the opposite tool: it refreshes the ignite instead of consuming it, and freezes the target harder the bigger the ignite per second. A Ward-cost spell, 0.7 s, so it could sit in Cast on Charm Use on a boss setup.\n\nElemental Sundering and Shard Scavenger also consume, but need a spear or a crossbow.\n\nLogged the Living Lightning change and the support rework in the chart's 1.0 section.\n\nSources: [Expcarry support rework](https://expcarry.com/poe-2-1-0-support-gem-rework), [Maxroll 1.0 overview](https://maxroll.gg/poe2/news/everything-new-in-path-of-exile-2-1-0), [MTMMO gem changes](https://www.mtmmo.com/news/2364--poe-2-10-new-skill-gems-and-support-gem-changes), [His Winnowing Flame](https://poe2db.tw/us/His_Winnowing_Flame), [Flame Pillar](https://poe2db.tw/us/Flame_Pillar), [Snap](https://poe2db.tw/us/Snap), [Frostflame Nova](https://poe2db.tw/us/Frostflame_Nova), [Consume list](https://poe2db.tw/us/Consume)."
-  },
-  {
-   "role": "user",
-   "text": "record somwhere a specific list of 1.0 gotchas that are as yet uncofnirmed but would wreck the build, with an intent that we fill those gaps when we get the data dump. Also theorise a workaround for each if it were to go wrong, and how that would effect the rest of our setup.",
-   "ts": 1796576381593
-  },
-  {
-   "role": "assistant",
-   "ts": 1796576521361,
-   "tools": [
+    "Running jq -e '.gotchas | length' /c/repos/poe2-loom/data/analysis.json",
     "Editing gotchas-1.0.md",
-    "Running node tools/poe2db.mjs snap \"Xoph's Pyre\" \"Living Lightning II\" \"Culmination II\" ",
-    "Editing board.json",
-    "Editing build-ignite-remnants-chayula.md",
-    "Editing MEMORY.md",
-    "Running jq -r '.cards | length, (.[] | select(.type==\"note\") | \"\\(.id) \\(.zone) \\(.sourc"
-   ],
-   "error": false,
-   "text": "I'll write the gotcha list as a project file, pin a compact note card to the 1.0 zone, snapshot the remaining pages so each gotcha has a diff target, and point memory at it.\n\nRecorded in three places.\n\n**The list** lives in the data folder as a markdown file with twelve entries. Each has why it is unconfirmed, the exact command to confirm it once the data lands, a workaround, the knock-on effects on the rest of the setup, and a Status line left unfilled. Ranked by what they would do:\n\n- **Wreck:** Kalguuran gems and Runic Ward not going core; Flame Breath losing compounding or shapeshift going Druid-only; Xoph's Pyre reworded with no Threads of Chaos to replace it; compounding ignite or Flammability rules changing.\n- **Dent:** Into the Breach or Choice of Power reshaped; Fireflower no longer triggering charms; Living Lightning no longer a minion; Hollow Mask losing ally sharing or the reservation efficiency.\n- **Rough:** Wither going DoT-only; lineage supports rebalanced; Empire's Grasp or Knockback changed; a one-copy-per-support rule returning.\n\n**The workarounds worth knowing now.** Cast on Ignite replaces the charm trigger if Fireflower stops counting as a hit. Cross Slash hosts Culmination and Ailith's if the bundles stop being minions. Mantra of Destruction is the fallback purple Flame source. Incinerate is the fallback igniter if the breath goes. If chaos stops feeding the ignite from both sides, the honest answer is a pivot to chaos hits or ordinary fire ignite, and the file says so.\n\n**On the board** there is a note card in the 1.0 zone, tagged rumour since nothing on it is confirmed, carrying the headline list and pointing at the file.\n\n**Snapshots** now cover 24 pages, so every gotcha with a poe2db page has a diff target. The file ends with the fill-in procedure: wait for status to report 1.x, diff each snapshot, grep the 1.0 patch notes for the terms without pages, import the 1.0 tree, then update the chart and the Status lines.\n\nMemory points at the file and records that you want it filled when the patch notes arrive."
-  },
-  {
-   "role": "user",
-   "text": "grok the build and remember",
-   "ts": 1796576816142
-  },
-  {
-   "role": "assistant",
-   "ts": 1796576869913,
-   "tools": [
-    "Editing analysis.json",
-    "Editing analysis.json",
-    "Editing analysis.json",
-    "Editing analysis.json",
-    "Editing analysis.json",
-    "Editing analysis.json",
-    "Editing build-ignite-remnants-chayula.md",
-    "Running jq -r '(.nodes|map(.id)) as $ids | \"nodes \\(.nodes|length) edges \\(.edges|length"
-   ],
-   "error": false,
-   "text": "The board has no new cards since the last pass, so this is a refresh: folding in the consumer options, the Living Lightning change and the gotcha file, then updating memory.\n\nRefreshed and remembered. The board had no new cards, so this pass folded in everything decided since the first grok.\n\n**What changed in the chart.**\n\n- **Verdict** now names the per-tick ignite, the Empire's Grasp pull, and points at the gotcha file as the main risk.\n- **Elemental Discharge** is relabelled as the ignite consumer slot, marked Int-scaled and effectively free, with the three ignite-scaled replacements listed on the node: His Winnowing Flame, Flame Pillar on Cross Slash, Snap in Cast on Charm Use.\n- **Changes** carries the confirmed Living Lightning damage-type change and the support rework outline.\n- **Gaps** adds the gotcha file as a high-severity item so it stays visible until filled.\n- **Next steps** now read: swap Ambrosia for Scouring Flame, fix the Blasphemy socket, drop Elemental Discharge and pick a consumer or none, the day-one Living Lightning check, the Cast on Charm Use payload, the in-game tests, and the diff procedure.\n- **Readings** include the gotcha note card.\n\nValidation passes: 28 nodes, 46 edges, no dangling references, no over-long summaries.\n\n**Memory** now records that you are not attached to Elemental Discharge, the ranked consumer options with no decision yet, the confirmed Living Lightning change and its contingency, alongside the earlier settled decisions and the gotcha file pointer."
-  },
-  {
-   "role": "user",
-   "text": "go over the build description again and rewrite it with more links, e.g. purple flames of chayual, ignite magnitude, ward. Unknowns can be its own section below that",
-   "ts": 1796578341874
-  },
-  {
-   "role": "user",
-   "text": "think it got stuck",
-   "ts": 1796578548544
-  },
-  {
-   "role": "assistant",
-   "ts": 1796578648160,
-   "tools": [
-    "Running node tools/poe2db.mjs codex 2>&1 | grep -E \"^(Xoph|Vorana|Withering|Withered|Wil",
-    "Reading codex.js",
-    "Searching for \"flow-verdict|\\.flow-title-wrap\"",
-    "Reading flow.js",
-    "Reading flow.js",
-    "Reading index.html",
-    "Reading style.css",
-    "Editing analysis.json",
-    "Editing flow.js",
-    "Editing index.html",
-    "Editing style.css",
-    "Running jq -r '.verdict | split(\"\\n\\n\") | length' data/analysis.json && grep -n \"export ",
-    "Reading core.js"
-   ],
-   "error": false,
-   "text": "Picking it back up. First checking whether that snapshot run landed before the session dropped.\n\nThe helper matches, so the Flow view should have reloaded with the new description.\n\n**What changed.** The build description in the Flow view is now four paragraphs plus an Unknowns section. Every gem, unique and mechanic in it is written by its Codex name, so Loom links it to poe2db with a hover card: Flame Breath, Ignite, Flame of Chayula, Runic Ward, Remnants, Xoph's Pyre, Explosive Transmutation, Withered, Combo, Rage and the rest. Two things you asked for could not become links. Flames of Chayula in the plural does not match the Codex name, so the text says \"each Flame\" and \"the Flame stack\" instead. Ignite Magnitude has no poe2db page, so Ignite carries the link and the magnitude keyword sits in the tree-keyword line.\n\n**Snapshots added.** Fifteen more pages went into the Codex for this, including Xoph's Pyre, Vorana's Siege, Withering Touch, Withered, Wildwood's Gifts, Remnants, Rage, The Unborn Lich and Living Lightning. Power Charge and Ancient Bloom have no card on poe2db, so those two words stay plain.\n\n**Small app change** to make the section possible. The description used to be dropped into a single paragraph with newlines collapsed. The Flow view now splits it on blank lines into paragraphs, and a paragraph beginning \"Unknowns\" renders as a small-caps heading with one bullet per line. Three files touched: flow.js, index.html and style.css, all under public, so the page reloaded itself. No server restart needed.\n\n**The Unknowns section** lists eight items: Kalguuran gems going core, compounding Ignite and talisman access, chaos feeding the Ignite via Xoph's Pyre or Threads of Chaos, Into the Breach and Choice of Power surviving the rework, Fireflower still triggering a Ruby Charm, Living Lightning II bundles staying minions, Withered still boosting hits, and The Hollow Mask keeping ally sharing and the reservation efficiency. It points at the gotcha file for the workarounds."
-  },
-  {
-   "role": "user",
-   "text": "the build desc on the flow page should persist across board and passive tabs. Gotchas can be its own section somewhere. Make the desc scrollable so it doesnt take up much space",
-   "ts": 1796578758435
-  },
-  {
-   "role": "assistant",
-   "ts": 1796578812147,
-   "tools": [
-    "Reading index.html",
-    "Reading main.js",
-    "Searching for \"^\\.(topbar|tabs|app|view|views|main|layout|side|flow-main|fl\"",
-    "Searching for \"analysis|'/data|data/|express|static\"",
-    "Searching for \"^(:root|#main|#stage|#counsel|header#top|#top|body\\.no-couns\"",
-    "Reading core.js",
-    "Searching for \"export function setView|export function on\\b|export function\""
-   ],
-   "error": true,
-   "text": "I'll move the description out of the Flow header into a strip that shows on every tab, with a Build/Gotchas switch and a capped, scrolling body. Reading the layout first.\n\nYou've hit your session limit · resets 7:40pm (Europe/London)"
-  },
-  {
-   "role": "user",
-   "text": "the workarounds.\n\nthe build desc on the flow page should persist across board and passive tabs. Gotchas can be its own section somewhere. Make the desc scrollable so it doesnt take up much space",
-   "ts": 1796586418933
-  },
-  {
-   "role": "assistant",
-   "ts": 1796586620747,
-   "tools": [
-    "Editing reading.js",
-    "Editing index.html",
-    "Editing index.html",
-    "Editing index.html",
-    "Editing flow.js",
-    "Editing main.js",
-    "Editing main.js",
-    "Editing style.css",
-    "Editing style.css",
-    "Reading CLAUDE.md",
-    "Editing analysis.json",
-    "Editing prompts.mjs",
-    "Editing prompts.mjs",
-    "Editing CLAUDE.md",
-    "Editing CLAUDE.md",
-    "Running jq -r '\"gotchas \\(.gotchas|length) verdict-paras \\(.verdict|split(\"\\n\\n\")|length",
-    "Running jq -r '\"gotchas \\(.gotchas|length) verdict-paras \\(.verdict|split(\"\\n\\n\")|length"
-   ],
-   "error": false,
-   "text": "Done. The page should have reloaded itself with the strip in place.\n\n**What you get.**\n\n- **A Reading strip** sits between the header and the view area, so it stays put across Board, Flow, Passive Tree and Range. Left is the build title, then a Build and Gotchas switch, then a Hide button. The tab and the open or closed state are remembered.\n- **Build** shows the description in four paragraphs inside a box capped at about 130 px that scrolls. Codex names link and hover as before.\n- **Gotchas** lists the twelve 1.0 unknowns, numbered, each with a severity tag, title and status. Click one to open its rows: why it is unconfirmed, the confirm commands, the workaround, and the knock-on effects on the rest of the setup. Wreck items carry a red bar, dents amber, rough ones bronze. The footer line says when the list was last checked and points at the long-form file.\n- **Flow's own header** now carries only the title and its tools, since the description lives in the strip.\n\n**Where the data lives.** The gotchas are now a `gotchas` array in the analysis file, alongside a one-line note. The markdown file stays as the long-form copy and I updated CLAUDE.md to say the two must be kept in step. The analysis schema in the prompts module gained the same field with a rule to carry entries forward until data settles them. That file only feeds the Analyse prompt, so it takes effect the next time Loom is started.\n\n**Not verified.** I could not run a syntax check on the three changed modules because running node directly needs approval in this session. The JSON validated, with 12 gotchas, 4 paragraphs and the same 28 nodes and 46 edges as before. If the page comes up blank or the console shows an error, tell me and I will fix it."
-  },
-  {
-   "role": "user",
-   "text": "FYI the living lightning are consuming combo i built myself using whichever werewolf skill it was, rather than any combo they had. Minions cannot have combo but can apparently spend it pre1.0",
-   "ts": 1796586637054
-  },
-  {
-   "role": "assistant",
-   "ts": 1796586687329,
-   "tools": [
-    "Editing analysis.json",
-    "Editing analysis.json",
-    "Editing analysis.json",
     "Editing gotchas-1.0.md",
-    "Editing build-ignite-remnants-chayula.md",
-    "Running jq -r '\"gotchas \\(.gotchas|length) nodes \\(.nodes|length) edges \\(.edges|length)"
+    "Editing gotchas-1.0.md",
+    "Editing gotchas-1.0.md",
+    "Editing gotchas-1.0.md",
+    "Editing gotchas-1.0.md",
+    "Editing gotchas-1.0.md",
+    "Editing gotchas-1.0.md",
+    "Editing gotchas-1.0.md",
+    "Editing gotchas-1.0.md",
+    "Editing gotchas-1.0.md",
+    "Editing gotchas-1.0.md",
+    "Editing gotchas-1.0.md",
+    "Editing build-ignite-remnants-chayula.md"
    ],
    "error": false,
-   "text": "Noted, and that changes the reading of the risk. Updating the chart, the gotcha and memory.\n\nCorrected everywhere. The mechanism is now recorded as: Cross Slash builds your Combo, Culmination II on the bundles lets their melee attack spend it, Ailith's Chimes pays you Power Charges per Combo spent.\n\nThat reframes the 1.0 risk. The question is no longer whether the bundles stay minions, it is whether their attack still counts as a melee attack that Culmination can support. The confirmed change makes bundles take the damage type of the skill that triggered them, and Explosive Transmutation is a spell. Spell-typed bundles would shed Culmination, and the charge engine with it.\n\nThe first workaround therefore changed too. Move Living Lightning II onto Flame Breath, which is an attack, so the bundles stay attack-typed and the pair may still attach. Empowered breath already gains lightning, so it triggers them. Only if that fails do Culmination and Ailith's go onto Cross Slash directly. The knock-on is that the explosions then spawn nothing, so your minion count drops to the manifestations.\n\nUpdated in the Gotchas tab entry six, the long-form file, the Living Lightning and set-two nodes in the Flow chart, and memory."
+   "text": "Found the full 1.0 notes mirrored on poe2db (fetched today), so I'm reading them against your gotcha list now.\n\nAlmost done: checking whether Shred can still host the Power Charge tech, since Culmination no longer works on the Living Lightning bundles.\n\nPatch notes read. Now recording the results in the gotcha list and the Flow chart (your memory note says you wanted the Status lines filled when the notes landed).\n\nChart updated and valid; now filling the Status lines in `gotchas-1.0.md`.\n\nNow updating the memory note so the corrected Culmination fallback sticks.\n\nThe 1.0 notes are good news for your build. Nothing on the gotcha list wrecks it, three of the changes are clear buffs, and one tech needs moving.\n\npathofexile2.com loads its text with JavaScript, so I couldn't read it directly. I used poe2db's copy of the full notes instead, fetched today. Everything below is released patch notes, the strongest kind of evidence. poe2db still shows pre-1.0 numbers, so the exact gem and unique tooltips still need checking with `diff` on 11 December.\n\n**Buffs**\n- **Flame Breath:** cooldown is 6 s (was 10) and the movement penalty is 30% (was 40%).\n- **Ignite:** base duration is 5 s (was 4). Nothing about compounding ignites changed.\n- **Wither:** Withered is now 5% increased damage over time taken, up to 10 stacks (it used to be chaos damage taken). Your manifestations' Withering Touch now adds up to 50% increased damage to the ignite, and Withering Touch loses its 25% less damage. Never take the new Withering Disintegration keystone: it stops all damage over time.\n- **Chaos feeding the ignite:** the leaked \"Threads of Chaos\" ships as **Unravelling**. It now needs Waking Dream, and one of its four options is \"Your Chaos Damage also contributes to Flammability and Ignite Magnitudes\". Xoph's Pyre isn't mentioned, so you'll have both. Check in PoB whether Xoph's still earns its socket.\n- **Kalguuran gems are core:**\n  - Remnants of Kalguur now has a 50% chance on any Immobilise, not just stuns.\n  - Repulsion's Runic Ward cost is down about 66%.\n\n**The one that bites: Culmination**\n- Culmination I and II now support only \"Skills you use yourself\". A bug that let them support minion skills is also fixed, so the Living Lightning bundles lose Culmination.\n- Ailith's Chimes now gives one Power Charge each time Combo is expended (was 25% per point of Combo).\n- I need to correct my earlier fallback. Culmination builds Combo only from your *other* melee strikes, so it can't go on Shred if Shred is your only melee skill. Let Shred build the Combo, and put Culmination II and Ailith's Chimes on a second Werewolf melee attack in set two. Flame Breath's sockets stay as they are.\n- The tree loses most sources of extra maximum charges, so you'll hold fewer Power Charges.\n\n**Smaller dents**\n- **Harmonic Remnants II** loses its 20% chance for an extra remnant, so you'll get about 14% fewer remnants. Remnant Potency I is now 25% increased remnant effect and is probably the better pick on Into the Breach. That's speculative until it's checked in PoB.\n- **Flame Breath no longer scales with melee damage** (bug fix). Respec any melee-damage nodes; the respec is free.\n- **Repulsion now costs Ward per explosion.** At 10+ waves a second, watch how fast your Ward drains.\n- **The Brass Dome:** new drops have worse maximum resistances (-10 to -5%). Existing ones keep their old values unless you use a Divine Orb on them, so don't Divine yours.\n\n**Upside for the charm loop**\n- You can now have up to 6 charm slots (was 3). Belt implicits roll +1-2 and the Rune of Liberation adds one in a weapon.\n- Living Bomb's one-seed limit is now per enemy instead of global. That makes it a much stronger pick for Cast on Charm Use.\n\n**Not mentioned anywhere (check with `diff` at launch)**\n- The Hollow Mask, Fireflower, Bijouborne, Xoph's Pyre, Khatal's Rejuvenation, Explosive Transmutation, Verisium Manifestations, Scouring Flame, Into the Breach and Choice of Power.\n- Empire's Grasp only lost its physical damage mod. The reversed knockback is untouched.\n- Inner Turmoil is removed; it wasn't in your plan.\n\n**Your Int variant:** Elemental Discharge no longer scales off Intelligence. That takes away the main reason to stack Int in the Ember caster.\n\nI've filled in all 12 Status lines in `data/gotchas-1.0.md`, updated the Gotchas tab and the 1.0 changes on the chart, and fixed the Culmination step in Next. The 1.0 passive tree data comes out shortly before launch, and I'll import it once it's available.",
+   "agent": "claude"
   }
- ]
+ ],
+ "sessionAgent": "claude"
 }

@@ -1,0 +1,312 @@
+{
+ "id": "002-farmer",
+ "round": 2,
+ "persona": "farmer",
+ "personaName": "The Juiced Farmer",
+ "kind": "streamer",
+ "revisedFrom": "Spin Cycle: Frenzy-Bank Spiral Volley Deadeye",
+ "build": {
+  "title": "Spin Cycle II: Physical-Bow Spiral Volley Deadeye",
+  "pitch": "A Deadeye that holds Lightning Arrow in maps and saves Frenzy Charges for Spiral Volley. In 1.0 each charge adds 2 chains and 60% more damage, so a 2-charge spin clears a breach, and this version runs on one damage type with a defence that does not need corpses.",
+  "class": "Ranger",
+  "ascendancy": "Deadeye: Endless Munitions, then Gathering Winds, then Far Shot, then the Frenzy Charge Duration minor nodes (charges last longer, so the bank survives the walk to the next pack)",
+  "engine": "In maps you hold Lightning Arrow. On bosses you press Sniper's Mark, then Spiral Volley. That is 5 buttons in total: Lightning Arrow, Spiral Volley, Sniper's Mark, Escape Shot and the life flask. The two auras stay on. Everything scales from one physical bow. Lightning Arrow converts 80% of the arrow's physical damage to lightning and 100% of the beams' damage (poe2db). Spiral Volley stays physical, so Brutality I adds 25% of damage as extra physical, and its 50% less Elemental now has nothing to halve. Lightning Arrow builds Electrocute, a lightning ailment that fills with each hit and, when full, locks the enemy in place for a moment. Each Electrocute lets Combat Frenzy give a Frenzy Charge, at most every 6.1-7.3 s (pre-1.0 figure), and Charge Profusion II gives a chance of a second one. Electrocute no longer stops Shock in 1.0, so Lightning Arrow also Shocks, and Herald of Thunder turns Shocked kills into bolts that hit the whole pack. Sniper's Mark gives 2 charges on a rare and 3 on a unique when a crit pops it, with a 30% chance of 1 more from Charge Profusion I. Briskwrap, if you have one, adds a 25% chance of a charge every 3 s. Spiral Volley fires 25 or more arrows in a spinning circle. Its damage is 1 + 0.6 × charges, times 2 if any charge was used: 2 charges is 4.4×, 3 is 5.6×, 4 is 6.8×. Each charge also adds 2 chains. Perpetual Charge gives each charge a chance to stay. Gathering Winds gives Tailwind on every skill use. Tailwind is stacking movement speed that you lose when you are hit.",
+  "skills": [
+   {
+    "name": "Lightning Arrow",
+    "role": "clear",
+    "set": 1,
+    "supports": [
+     "Electrocute",
+     "Lightning Penetration"
+    ],
+    "why": "The button you hold in maps. In plain words: the arrow hits one enemy, then beams jump to 2-4 nearby enemies, and each beam chains twice. Attack speed is 100% of base in 1.0 (was 90%). I dropped Chain because the arrow itself 'Cannot Chain' (poe2db) and only the beams chain. I dropped Primal Armament because poe2db has no gem by that name. Lightning Penetration is checked: 30% Lightning Resistance penetration. The third socket is open; any AoE support you trust goes there, and none is used anywhere else."
+   },
+   {
+    "name": "Spiral Volley",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Perpetual Charge",
+     "Brutality I",
+     "Ricochet I"
+    ],
+    "why": "The spender for dense packs and rares. Hourglass is gone because a cooldown on the farming button was the wrong trade. Ricochet I gives a 75% chance to chain once more off terrain, but costs 120% (1.0 line 1293). Brutality I fits now that the bow and gear are physical (line 1157: 25% of damage as extra physical, 50% less elemental). Each target is hit once per spin, so on a single boss it is one big hit, not 25."
+   },
+   {
+    "name": "Sniper's Mark",
+    "role": "single-target",
+    "set": 1,
+    "supports": [
+     "Charge Profusion I"
+    ],
+    "why": "Mark a rare or boss. The next crit pops it for 2 or 3 Frenzy Charges, with a 30% chance of 1 more. It has a 6 s cooldown and lasts 8 s (poe2db). At 20% crit chance and about 2.4 hits per second, 98% of marks pop before they expire, half of them within about 1.5 s. 10% crit still pops about 85%."
+   },
+   {
+    "name": "Combat Frenzy",
+    "role": "buff",
+    "set": 1,
+    "supports": [
+     "Charge Profusion II"
+    ],
+    "why": "30 Spirit, always on. It gives a Frenzy Charge on Electrocute at most every 6.1-7.3 s. That figure is pre-1.0 because the 1.0 notes do not mention the skill. Charge Profusion II is on the Combat Frenzy page's recommended list. Its exact chance is unchecked, so I assume about 30%, like tier I."
+   },
+   {
+    "name": "Herald of Thunder",
+    "role": "aura",
+    "set": 1,
+    "supports": [],
+    "why": "Replaces Wind Dancer. 30 Spirit. Killing a Shocked enemy makes your next 2-3 attack hits call lightning bolts that hit everything around the target (poe2db, pre-1.0). It is free extra pack clear, and Electrocute no longer blocks Shock in 1.0 (line 1191)."
+   },
+   {
+    "name": "Escape Shot",
+    "role": "movement",
+    "set": 1,
+    "supports": [],
+    "why": "A backwards jump that Chills. In 1.0 it travels 15% less and takes at least 0.5 s, so use it only to get out of danger. Tailwind and boots do the travelling."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Bow: added physical damage, % increased physical, attack speed, crit chance, +levels to projectile skills; socket a Body Rune",
+    "why": "One damage type for both skills. Lightning Arrow converts the physical to lightning, and Spiral Volley keeps it physical, so nothing fights Brutality I. A Body Rune in a martial weapon leeches 8% of Physical Damage as Life at top tier (line 1371). That is the recovery that needs no corpses.",
+    "required": true
+   },
+   {
+    "slot": "offhand",
+    "name": "Rare Quiver: +1 arrow, attack speed, crit chance",
+    "why": "More arrows and more crits, so Sniper's Mark pops sooner.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Baseline: rare evasion body armour with life, two resistances and chaos resistance. Upgrade: Briskwrap",
+    "why": "Briskwrap is an upgrade, not a requirement. It adds Deflection equal to 20-30% of Evasion, plus a corpse consumed automatically every 3 s within your Presence, the area around you. Each corpse gives 1-3 life and mana flask charges and a 25% chance of a Frenzy Charge. Only copies with the line 'Consume a Corpse' have the 1.0 mods. Without it you lose about 1 charge every 12 s, which makes spins about 30% less frequent, and you lose the Deflection layer.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare boots: 30-35% movement speed, life, resistances",
+    "why": "Maps per hour comes from movement speed. Upgrade these before anything else.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "Rare evasion helmet: life, resistances, chaos resistance, +1 Frenzy Charge if it rolls",
+    "why": "1.0 cut most maximum-charge sources from the tree (line 806).",
+    "required": false
+   },
+   {
+    "slot": "gloves",
+    "name": "Rare evasion gloves: added physical to attacks, attack speed, life, resistances",
+    "why": "Physical, not lightning, to keep one damage type.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: Spirit, +levels to projectile skills, crit chance",
+    "why": "60 Spirit for Combat Frenzy plus Herald of Thunder, and crit for the Mark.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: added physical to attacks, resistances, item rarity",
+    "why": "Damage plus loot. Rarity is part of the farming plan.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: attack speed, chaos resistance, resistances",
+    "why": "Attack speed shortens Spiral Volley's Added Attack Time. Chaos resistance moves you towards the target.",
+    "required": false
+   },
+   {
+    "slot": "belt",
+    "name": "Rare belt: life, resistances, life flask recovery",
+    "why": "Recovery in boss rooms with no corpses.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life flask",
+    "why": "Emergency heal. Briskwrap refills it in maps, and leech and normal flask charge gain cover boss rooms.",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana flask",
+    "why": "Spiral Volley costs 31-64 mana, more with Ricochet's 120% multiplier.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm",
+    "why": "The answer to being Frozen, the death no evasion build avoids. Stun gets its own answer from Stun Threshold on the tree.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Projectile Damage",
+    "why": "Both damage skills are projectiles.",
+    "nodes": []
+   },
+   {
+    "keyword": "Physical Damage",
+    "why": "One damage type feeds both skills: Lightning Arrow converts it, Spiral Volley keeps it.",
+    "nodes": []
+   },
+   {
+    "keyword": "Attack Speed",
+    "why": "Spiral Volley's Added Attack Time now scales with it.",
+    "nodes": []
+   },
+   {
+    "keyword": "Maximum Frenzy Charges",
+    "why": "Only the old +2 notables remain, now +1 each (line 806). Path to every one you can reach, because each charge adds 0.6 to the multiplier.",
+    "nodes": []
+   },
+   {
+    "keyword": "Frenzy Charge Duration",
+    "why": "So the bank survives between packs.",
+    "nodes": []
+   },
+   {
+    "keyword": "Critical Hit Chance",
+    "why": "About 20% makes Sniper's Mark reliable.",
+    "nodes": []
+   },
+   {
+    "keyword": "Evasion Rating / Deflection",
+    "why": "The main layer, and it also keeps Tailwind.",
+    "nodes": []
+   },
+   {
+    "keyword": "Life Leech / Maximum Life",
+    "why": "Recovery that works with no corpses.",
+    "nodes": []
+   },
+   {
+    "keyword": "Chaos Resistance",
+    "why": "Juiced maps kill evasion builds with chaos damage.",
+    "nodes": []
+   },
+   {
+    "keyword": "Stun Threshold",
+    "why": "The ailment answer that the Thawing Charm does not cover.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Evasion: about 60-65% chance to evade by red maps with an evasion body, helmet and tree (estimate). Evasion means some hits miss you completely.",
+   "Deflection (Briskwrap stage): 20-30% of Evasion as Deflection Rating. Deflection means some hits that do land are turned into weaker hits, so you take less. Without Briskwrap, count this layer as zero.",
+   "Life: about 5,000 by early red maps, 5,500 or more at endgame, from rares and tree life nodes.",
+   "Recovery that needs no corpses: 8% physical life leech from the bow's Body Rune (line 1371). It works on every Spiral Volley hit and on the 20% of Lightning Arrow's arrow damage that stays physical, so it is strongest during boss spins. The life flask is the emergency button.",
+   "Ailment answer: a Thawing Charm for Freeze, Stun Threshold from the tree, and Escape Shot's Chill to stop melee packs reaching you.",
+   "Resistances: elemental capped at 75%. Chaos resistance at least 30% by tier 15 maps and 50% or more before high juice.",
+   "Not counted as defence: Tailwind and clear speed. They help you farm and do not stop damage."
+  ],
+  "progression": {
+   "levelling": "Lightning Arrow from level 1 with Electrocute and Lightning Penetration. Escape Shot early. Sniper's Mark at about level 22, so you learn to mark rares. Combat Frenzy at level 26 once you have Spirit. Herald of Thunder once Spirit allows. Ascend Endless Munitions, then Gathering Winds. Spiral Volley arrives at about level 52. Before then, Lightning Arrow does all the work and charges simply expire.",
+   "earlyMaps": "Use rare gear only: a physical bow with a Body Rune, a rare evasion body and the Thawing Charm. Spin Spiral Volley at 2 charges or on any rare you have marked. Upgrade in this order: movement-speed boots, then a better physical bow with +levels, then the +1 maximum Frenzy notables, then crit chance to about 20%.",
+   "endgame": "Then add Briskwrap (a new copy) and a +1 Frenzy helmet, for 4-5 charges. Run breach- or ritual-heavy maps where packs bunch up, and add rarity juice as the clear allows."
+  },
+  "playstyle": "Hold Lightning Arrow and keep walking. The Frenzy Charge counter is the small row of icons above your skill bar, next to your buffs. The rule is to spin whenever it shows 2 or more, and never to wait for a full bank. On a rare, press Sniper's Mark, keep shooting until it pops, then spin. On a map boss: Mark, which gives 3 or 4 charges, then spin for 5.6× or more, then hold Lightning Arrow until the next Mark. Averaged over a fight, Spiral Volley's single boss hit adds roughly 40-60% on top of Lightning Arrow's sustained damage (speculative). The burst arrives every 6 s, so boss damage is enough for farming but not a pinnacle killer. In maps you usually press one or two buttons per pack.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "Combat Frenzy's 6.1-7.3 s cooldown is a pre-1.0 figure, because the 1.0 notes are silent on it. Charge income on white packs is about 0.28 per second with Briskwrap (one charge every 3.5 s) and about 0.2 per second without (one every 5 s). That is a 2-charge spin every 7-10 s: a regular event, not every pack.",
+   "Charge Profusion II's exact chance is unchecked, and I assume about 30%.",
+   "Spiral Volley hits each target once, so on a single boss it is one hit per Mark cycle. Boss damage rests mostly on Lightning Arrow.",
+   "Briskwrap's 1.0 mods are on new copies only. The baseline does not need it, but you lose Deflection and about 30% of your charges without it.",
+   "Herald of Thunder numbers are pre-1.0. Herald needs Shock, so if Shock chance turns out low, look for 'chance to Shock' on the tree.",
+   "Leech from the Body Rune is weak during Lightning Arrow clearing, because most of that damage is lightning. In maps the life flask and Briskwrap carry recovery.",
+   "The 1.0 tree is not imported, so the maximum-Frenzy notables may be far from the Ranger start. With 3 charges, Spiral Volley is still 5.6×."
+  ],
+  "evidence": [
+   {
+    "claim": "Spiral Volley: 60% more damage and 2 chains per Frenzy Charge consumed, +0.4 s is now Added Attack Time",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 867",
+    "rank": "released"
+   },
+   {
+    "claim": "Spiral Volley: charge benefits have a 10% chance to be doubled (was 20%); 100% more if any charge is used; each target hit once; base damage is physical",
+    "source": "Version_1.0.0.txt line 676; poe2db Spiral Volley page",
+    "rank": "released"
+   },
+   {
+    "claim": "Brutality I: gain 25% of damage as extra physical, 50% less elemental damage",
+    "source": "Version_1.0.0.txt line 1157",
+    "rank": "released"
+   },
+   {
+    "claim": "Electrocute support no longer prevents Shock",
+    "source": "Version_1.0.0.txt line 1191",
+    "rank": "released"
+   },
+   {
+    "claim": "Lightning Arrow: attack speed 100% of base; the arrow cannot chain and converts 80% of physical to lightning; beams convert 100% and chain twice",
+    "source": "Version_1.0.0.txt line 861; poe2db Lightning Arrow page",
+    "rank": "released"
+   },
+   {
+    "claim": "Sniper's Mark gives 1/2/3 Frenzy Charges on normal-or-magic/rare/unique; 6 s cooldown, 8 s duration, popped by a crit",
+    "source": "Version_1.0.0.txt line 866; poe2db Sniper's Mark page",
+    "rank": "released"
+   },
+   {
+    "claim": "Ricochet I: 75% chance to chain once more from terrain, 120% cost multiplier",
+    "source": "Version_1.0.0.txt line 1293",
+    "rank": "released"
+   },
+   {
+    "claim": "Body Runes in martial weapons leech 5-8% of Physical Damage as Life",
+    "source": "Version_1.0.0.txt line 1371",
+    "rank": "released"
+   },
+   {
+    "claim": "Briskwrap: Deflection equal to 20-30% of Evasion, consumes a corpse every 3 s, 25% chance of a Frenzy Charge, flask charges; existing items not affected",
+    "source": "Version_1.0.0.txt lines 213-214",
+    "rank": "released"
+   },
+   {
+    "claim": "Tree maximum-charge sources removed except the former +2 notables, now +1",
+    "source": "Version_1.0.0.txt line 806",
+    "rank": "released"
+   },
+   {
+    "claim": "Combat Frenzy: a Frenzy Charge on Freeze, Electrocute or Pin, at most every 6.1-7.3 s, 30 Spirit",
+    "source": "poe2db Combat Frenzy page (pre-1.0; not in the 1.0 notes)",
+    "rank": "memory"
+   },
+   {
+    "claim": "Herald of Thunder: Shocked kills make your next 2-3 attack hits call bolts; 30 Spirit",
+    "source": "poe2db Herald of Thunder page (pre-1.0)",
+    "rank": "memory"
+   },
+   {
+    "claim": "Charge Profusion I: 30% chance of an additional charge",
+    "source": "poe2db Charge Profusion I page (pre-1.0)",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "L1: every support appears on only one skill. Charge Profusion I and II are separate gems on separate skills.",
+   "L2: I read whole lines. Ricochet's 120% cost is carried into the mana flask. Brutality I's 50% less elemental is why the bow went physical. Briskwrap's 'existing items not affected' is why it is now optional.",
+   "L3: Spiral Volley is worked out as 1 + 0.6 × charges, times 2. Boss damage is averaged (about 40-60% extra over Lightning Arrow), and Mark pop chances are given by crit chance.",
+   "L4: Brutality I no longer fights the gear. Everything is physical, and Lightning Arrow converts it.",
+   "L5: four layers with numbers: Evasion, Deflection (Briskwrap stage), Life and leech. The ailment answer is a Thawing Charm plus Stun Threshold, and chaos resistance targets are 30% then 50%. Tailwind is explicitly not counted.",
+   "L6: no payoff state needs a primer, except that Herald of Thunder needs Shock, and Lightning Arrow's Shock provides it from level 10.",
+   "L7: rare baseline at every stage. Briskwrap is set to required: false, with its loss quantified.",
+   "L8: the opening line names the map button and the boss buttons, the total is 5 buttons, and Electrocute, Deflection, Tailwind, Presence and Evasion each get a one-line gloss."
+  ],
+  "inCharacter": "Hold one button, spin at two charges, next pack. Making everything physical stopped my own support cutting my damage in half, and the leech rune means boss rooms with no corpses don't drain my flasks. Damage is enough, Tailwind stays up and the maps-per-hour holds."
+ },
+ "run": {
+  "secs": 119,
+  "lookups": 7,
+  "cost": 0.6670780000000001,
+  "agent": "claude"
+ }
+}

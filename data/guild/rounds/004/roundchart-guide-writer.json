@@ -1,0 +1,499 @@
+{
+ "nodes": [
+  {
+   "id": "spear",
+   "label": "Rare Spear",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Required: phys damage plus local accuracy, which Penetrate turns into damage",
+   "detail": [
+    "% increased Physical, Adds Physical, + Accuracy, Attack Speed",
+    "Accuracy counts twice: flat damage and crit via Critical Strike"
+   ]
+  },
+  {
+   "id": "buckler",
+   "label": "Rare Buckler",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Required: grants Parry; its Armour and Evasion add to Parry's damage in 1.0",
+   "detail": [
+    "Evasion, Life, resistances",
+    "Lines 1031–1032: Parry gains added damage from the shield's defences"
+   ]
+  },
+  {
+   "id": "parry",
+   "label": "Parry",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Blocks the next hit and applies Parried (50% more Attack Damage taken, 2 s)",
+   "detail": [
+    "Granted by any buckler, from Act 1",
+    "Scales 65–171% in 1.0",
+    "Parrying builds Heavy Stun on you"
+   ],
+   "supports": []
+  },
+  {
+   "id": "parried",
+   "label": "Parried",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Debuff: target takes 50% more Attack Damage for 2 s, consumed by Disengage",
+   "detail": [
+    "Disengage 'Consumes the Parried Debuff on Hitting enemies'",
+    "So it is gone before Wind Serpent's Fury lands"
+   ]
+  },
+  {
+   "id": "disengage",
+   "label": "Disengage",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Consumes Parried for a shockwave and 1–3 Frenzy Charges, 1.5 s cooldown",
+   "detail": [
+    "Usable during other skills",
+    "Jump back puts you at thrust range"
+   ],
+   "supports": []
+  },
+  {
+   "id": "snipers-mark",
+   "label": "Sniper's Mark",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Next Crit consumes it: 3 Frenzy Charges on a Unique, 6 s cooldown",
+   "detail": [
+    "Line 866",
+    "Needs a Critical Hit from a button other than WSF",
+    "Crit only reliable once Critical Strike is taken"
+   ],
+   "supports": []
+  },
+  {
+   "id": "frenzy-charges",
+   "label": "Frenzy Charges",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "3 base + 1 notable = 4 max; each one is a serpent",
+   "detail": [
+    "Line 806: former +2 notables now +1",
+    "Base 3 is from memory; no 1.0 tree imported"
+   ]
+  },
+  {
+   "id": "wsf",
+   "label": "Wind Serpent's Fury",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Consumes all Frenzy Charges: 10 m thrust plus one serpent per charge",
+   "detail": [
+    "Thrust 598% at gem 20; serpent 258–398% (line 987, doubled)",
+    "40% of base attack speed, 38–69 Mana",
+    "Knocks back, 200% more against Uniques"
+   ],
+   "supports": [
+    "Brutality I",
+    "Heightened Charges",
+    "Perpetual Charge"
+   ]
+  },
+  {
+   "id": "serpent-line",
+   "label": "Serpent volley",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Thrust plus ~3.75 serpents down one line: ~27k boss DPS without Parried",
+   "detail": [
+    "Builder's 40k endgame figure assumed Parried's ×1.5",
+    "Critics recount: ~4k early maps, ~27k endgame",
+    "No-Parry floor: ~1.7k early, ~11k endgame"
+   ]
+  },
+  {
+   "id": "penetrate",
+   "label": "Penetrate",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Spear gains Added Physical equal to 25% of the weapon's Accuracy",
+   "detail": [
+    "Pre-1.0 wording; no 1.0 Amazon change found"
+   ]
+  },
+  {
+   "id": "predatory-instinct",
+   "label": "Predatory Instinct",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "50% more damage vs an Open Weakness, revealed on Rares and Uniques",
+   "detail": [
+    "Pre-1.0 wording; not shown to stay up on a boss"
+   ]
+  },
+  {
+   "id": "in-for-the-kill",
+   "label": "In for the Kill",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "40% Skill Speed while an Open Weakness is in your Presence",
+   "detail": [
+    "The 2.3 s endgame cycle depends on it"
+   ]
+  },
+  {
+   "id": "critical-strike",
+   "label": "Critical Strike",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Excess hit chance becomes crit chance: makes Sniper's Mark reliable",
+   "detail": [
+    "Fourth ascendancy pick, so early maps lack reliable crits"
+   ]
+  },
+  {
+   "id": "evasion-life",
+   "label": "Evasion and Leech",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "~6,000 Evasion (~50%, speculative), ~3,500 Life, 6–8% phys leech",
+   "detail": [
+    "One hard layer (Parry) and one probabilistic one",
+    "Stun Threshold ~1,500 for Parry's Heavy Stun"
+   ]
+  },
+  {
+   "id": "ailment-answer",
+   "label": "Ailment answer",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: charm 'for whichever ailment hurts', no named answer",
+   "detail": [
+    "Thawing or Stone-type charm suggested, not chosen"
+   ]
+  },
+  {
+   "id": "knockback-fix",
+   "label": "Knockback fix",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: nothing stops WSF pushing a boss out of the serpent line",
+   "detail": [
+    "200% more knockback against Uniques",
+    "Day-one test listed, no fix or discount in the maths"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "buckler",
+   "to": "parry",
+   "kind": "enables",
+   "label": "grants Parry"
+  },
+  {
+   "from": "parry",
+   "to": "parried",
+   "kind": "triggers",
+   "label": "applies"
+  },
+  {
+   "from": "parried",
+   "to": "disengage",
+   "kind": "enables",
+   "label": "consumed by"
+  },
+  {
+   "from": "disengage",
+   "to": "frenzy-charges",
+   "kind": "converts",
+   "label": "1–3 charges"
+  },
+  {
+   "from": "snipers-mark",
+   "to": "frenzy-charges",
+   "kind": "converts",
+   "label": "3 on Unique"
+  },
+  {
+   "from": "critical-strike",
+   "to": "snipers-mark",
+   "kind": "enables",
+   "label": "reliable crit"
+  },
+  {
+   "from": "spear",
+   "to": "penetrate",
+   "kind": "enables",
+   "label": "local accuracy"
+  },
+  {
+   "from": "spear",
+   "to": "critical-strike",
+   "kind": "enables",
+   "label": "excess hit chance"
+  },
+  {
+   "from": "spear",
+   "to": "wsf",
+   "kind": "requires",
+   "label": "needs a spear"
+  },
+  {
+   "from": "frenzy-charges",
+   "to": "wsf",
+   "kind": "enables",
+   "label": "all consumed"
+  },
+  {
+   "from": "penetrate",
+   "to": "wsf",
+   "kind": "scales",
+   "label": "flat physical"
+  },
+  {
+   "from": "predatory-instinct",
+   "to": "serpent-line",
+   "kind": "scales",
+   "label": "50% more"
+  },
+  {
+   "from": "predatory-instinct",
+   "to": "in-for-the-kill",
+   "kind": "enables",
+   "label": "Open Weakness"
+  },
+  {
+   "from": "in-for-the-kill",
+   "to": "wsf",
+   "kind": "scales",
+   "label": "40% skill speed"
+  },
+  {
+   "from": "wsf",
+   "to": "serpent-line",
+   "kind": "triggers",
+   "label": "serpent per charge"
+  },
+  {
+   "from": "parried",
+   "to": "serpent-line",
+   "kind": "conflicts",
+   "label": "gone before thrust"
+  },
+  {
+   "from": "knockback-fix",
+   "to": "serpent-line",
+   "kind": "conflicts",
+   "label": "serpents may miss"
+  },
+  {
+   "from": "parry",
+   "to": "evasion-life",
+   "kind": "sustains",
+   "label": "blocks a hit"
+  }
+ ],
+ "groups": [
+  {
+   "id": "charge-engine",
+   "label": "Charge engine",
+   "note": "",
+   "nodes": [
+    "buckler",
+    "parry",
+    "parried",
+    "disengage",
+    "snipers-mark",
+    "frenzy-charges"
+   ]
+  },
+  {
+   "id": "payoff",
+   "label": "Serpent payoff",
+   "note": "",
+   "nodes": [
+    "spear",
+    "wsf",
+    "serpent-line",
+    "knockback-fix"
+   ]
+  },
+  {
+   "id": "amazon",
+   "label": "Amazon notables",
+   "note": "",
+   "nodes": [
+    "penetrate",
+    "predatory-instinct",
+    "in-for-the-kill",
+    "critical-strike"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defences",
+   "note": "",
+   "nodes": [
+    "evasion-life",
+    "ailment-answer"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Disengage eats Parried",
+   "detail": "Disengage consumes the Parried debuff to grant charges, so its 50% more never reaches Wind Serpent's Fury; early DPS falls from ~6k to ~4k and endgame from ~40k to ~27k. Raised by the Off-Meta Alchemist, Pinnacle Bosser, Juiced Farmer and Hardcore Survivalist.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Juiced Farmer",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "parried",
+    "disengage",
+    "serpent-line"
+   ]
+  },
+  {
+   "title": "Perpetual Charge was readable",
+   "detail": "Its cached page says 25% chance to not remove Charges but still count as consuming them, and it lists Wind Serpent's Fury, so it is a free multiplier left out (with a 130% cost multiplier on a 69-Mana thrust). The Pinnacle Bosser and Juiced Farmer fact-checked it; Fresh Exile and the Returning Casual asked why an unread gem was socketed.",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The Pinnacle Bosser",
+    "The Juiced Farmer",
+    "Fresh Exile",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "wsf"
+   ]
+  },
+  {
+   "title": "Mark floor lacks a crit",
+   "detail": "Sniper's Mark needs a Critical Hit, but Critical Strike is the fourth notable and WSF has already spent the charges, so it is unclear which button lands the crit early on. Raised by the Off-Meta Alchemist, Pinnacle Bosser, Diablo Convert and Fresh Exile.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Diablo Convert",
+    "Fresh Exile"
+   ],
+   "nodes": [
+    "snipers-mark",
+    "critical-strike"
+   ]
+  },
+  {
+   "title": "Knockback breaks serpent line",
+   "detail": "WSF knocks Uniques back with 200% more force, so a sideways push could make later serpents miss, and nothing in the maths discounts for it. Raised by every critic except the Hardcore Survivalist, with no fix offered.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "knockback-fix",
+    "serpent-line"
+   ]
+  },
+  {
+   "title": "Fourth charge rarely there",
+   "detail": "Disengage gives 3 charges and Sniper's Mark is on a 6 s cooldown, so on a 2.3 s cycle the 4th charge arrives about one press in three. The Hardcore Survivalist says the 45,500-per-press figure is too high.",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "frenzy-charges"
+   ]
+  },
+  {
+   "title": "Four timed buttons",
+   "detail": "Mark, Parry timed to a hit, Disengage, Thrust, every 2–3 s, is a rhythm game, and DPS depends on the boss swinging at you. Raised by the Diablo Convert, Fresh Exile and the Returning Casual.",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "parry",
+    "disengage"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Vendor rares from Act 1",
+   "detail": "Every critic liked that any vendor spear and buckler give the whole catch, hop, stab loop from Act 1, with no uniques; the Returning Casual and Diablo Convert called it the friendliest start of the round.",
+   "value": "high",
+   "by": [
+    "The Diablo Convert",
+    "The Returning Casual",
+    "Fresh Exile",
+    "The Juiced Farmer"
+   ],
+   "nodes": [
+    "spear",
+    "buckler",
+    "parry"
+   ]
+  },
+  {
+   "title": "Doubled serpents, recounted charges",
+   "detail": "The Pinnacle Bosser and Off-Meta Alchemist praised building on line 987's doubled serpent, recounting max charges as 3 + 1 after line 806, and putting Heightened Charges on the gem that consumes them.",
+   "value": "high",
+   "by": [
+    "The Pinnacle Bosser",
+    "The Off-Meta Alchemist",
+    "The Juiced Farmer",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "wsf",
+    "frenzy-charges"
+   ]
+  },
+  {
+   "title": "A refill with no kills",
+   "detail": "Sniper's Mark grants 3 charges on a Unique (line 866) and comes with a stated floor DPS, which the Pinnacle Bosser said is exactly what lesson L13 asked for.",
+   "value": "medium",
+   "by": [
+    "The Pinnacle Bosser",
+    "The Hardcore Survivalist",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "snipers-mark"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "round": 4,
+ "persona": "guide-writer",
+ "personaName": "The League-Start Guide Writer",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "004-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 3,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "A genuinely new idea. Rathpith's Life tax and Blood Mage's new bank are the same transaction, and nobody else has put them together. Lines 469, 472 and 727 all check out.",
+    "The Reservoir is modelled correctly as spend, leech and bank: fill rate × fill time, plus the burn time in the cycle. You kept the two open questions (does it store while it burns, does its damage scale) as a range instead of picking the flattering one.",
+    "The single-boss Life deficit is shown, not hidden, and the early-maps stage runs on a rare focus. That is the staged progression I like to see."
+   ],
+   "criticisms": [
+    "Your supports contradict your maths. Controlled Destruction says 'no crits', yet the hit model multiplies by ×1.16 for crit, and half of Rathpith's payout (the crit chance) is thrown away. Either drop the ×1.16 or swap the support.",
+    "Your numbers don't agree with each other. The Rathpith-less fallback is '600–900 DPS', but the early-maps stage, also without Rathpith, claims 2–3k. Grasping Wounds is fourth in the order and the early-maps bank relies on it, yet the endgame says 'then add Grasping Wounds'.",
+    "The deficit is understated. 350 Life × 1.5 casts per second is 525 spent against about 360 leeched, so −165 per second, not −130. At 5,000 Life that empties you in about 30 s of a lone boss, which makes a Life Flask your engine, not a safety net.",
+    "The Reservoir page lists gem level 20 at character level 90 for the 15,257 cap. In early maps, at levels 70–80, the cap and the bank are smaller, and that is not carried into the early-maps figure.",
+    "There is no answer to Freeze or Shock beyond resistances, and the build stands still and casts at 70% less movement speed. On Life alone with no mitigation layer, a hardcore player would not touch this yet."
+   ],
+   "suggestions": [
+    "Replace Controlled Destruction with a damage support that keeps crits, or keep it and delete every crit term, Rathpith's 1% per 100 included. Show both totals.",
+    "Add a numbered mitigation layer: an Armour or Evasion hybrid body (Crimson Power with an ES base also adds Life), or Ghost Shroud-style Evasion nodes. Add a Thawing Charm for the cast stance.",
+    "Give the early-maps Reservoir cap at the gem level you will actually have, or say it is unknown. Then fix the ascendancy order so Grasping Wounds sits where the stages use it.",
+    "Day-one test 0: cast Exsanguinate with no Rathpith and check whether it has a hidden Life cost of its own ('expel your own blood'). That would change the whole deficit."
+   ],
+   "factcheck": [
+    {
+     "claim": "Rathpith: Non-Channelling Spells cost an additional 7% of maximum Life; 7% increased Spell Damage and 1% Spell Crit per 100 Life",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt lines 469 and 472 say exactly this (Spell Damage 6% → 7%, crit 3% → 1%)."
+    },
+    {
+     "claim": "Blood Reservoir stores 300% of Life Leeched up to 15,257, 3 m, 4 s, up to 100% more duration",
+     "verdict": "ok",
+     "note": "Matches the cached poe2db page (pre-1.0 datamined). The page also shows gem level 20 needs character level 90, which the build leaves out."
+    },
+    {
+     "claim": "Crit at 16% with +100% bonus gives ×1.16 per hit, with Controlled Destruction socketed",
+     "verdict": "wrong",
+     "note": "Controlled Destruction's cached page (cited by the bosser) reads '25% more Hit Damage, no crits', so the crit multiplier is ×1.0 on this socket set."
+    }
+   ],
+   "comment": "I love a ledger, but this one has two columns that don't add up: a no-crit support with crit in the sums, and two different 'no Rathpith' numbers. Balance the books, add one real mitigation layer, and this is the most original build of the round."
+  },
+  {
+   "build": "004-bosser",
+   "scores": {
+    "fun": 3,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 5,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "The clearest maths in the round. Every multiplier is shown step by step, the Pact numbers match the cached page (4% per 100 current Mana, 6.8% cost, doubled on High Mana), and line 730 is cited properly.",
+    "The floor DPS comes only from regeneration on a boss with no adds, and the 32% fallback if 'High Mana' turns out to mean near-full is stated honestly. That is lesson 13 done right.",
+    "All rares and no uniques, one held button, and Flammability self-cast as the primer until the Demon Magus arrives. A newcomer could follow this from Act 1."
+   ],
+   "criticisms": [
+    "Spirit is not counted. Pyromantic Pact, Summon Demon Magus and up to three Infernal Hounds all reserve Spirit, and a two-handed staff takes away the Sceptre Spirit source. The build risks running half its ascendancy.",
+    "Two of the five sockets are labelled 'from memory' (Fire Penetration and Flammability). One support therefore contributes nothing to the maths, while the Demon Magus curse is also left out. The 9,950 is a burst figure before boss resistance with no penetration counted.",
+    "The levelling DPS is missing. There is no absolute figure for Acts 1–3, and the earlyMaps figure is 'treat it as about 4,500', which is a guess, not a model. The Pact needs level 52, so the first two-thirds of the campaign is plain Fireball.",
+    "Watching a Mana orb is fun to theorycraft, but in play it is a fairly flat one-button cannon. And 70% slower movement while casting hurts the 'can cast while moving' defence claim."
+   ],
+   "suggestions": [
+    "Add a Spirit budget line: Pact plus Magus plus Hounds against your expected Spirit, and the order you drop them in. Consider a Wand plus a Sceptre for Spirit, or skip Loyal Pack.",
+    "Check Fire Penetration's 'Supports' line on poe2db and replace it with a confirmed support if it does not exist under that name. A cost-neutral option protects the Mana maths.",
+    "Give an absolute levelling-stage figure (for example at level 30 with gem 10 Fireball) and an early-maps figure built the same way as the endgame one.",
+    "Day-one test that decides the plan: at what Mana percentage does 'High Mana' switch on? It decides whether you size Mana regen for 80% or 95%."
+   ],
+   "factcheck": [
+    {
+     "claim": "Pyromantic Pact: 4% extra Fire per 100 current Mana, +6.8% of maximum Mana cost, doubled on High Mana, needs level 52",
+     "verdict": "ok",
+     "note": "The cached poe2db page shows these exact numbers at skill level 13, Requires Level 52. The shape matches line 730."
+    },
+    {
+     "claim": "Fireball's projectile and explosion both deal damage, so 2 hits per cast on a boss",
+     "verdict": "unverified",
+     "note": "The cached Fireball page lists separate 'Projectile' and 'Explosion' damage blocks, so it is plausible. Whether both land on one boss is not stated; the build correctly flags it as a day-one test."
+    },
+    {
+     "claim": "Base Mana regeneration is 4% of maximum per second",
+     "verdict": "unverified",
+     "note": "Not in the cached 1.0 notes. It is marked as memory, which is right, but the whole floor DPS rests on it."
+    }
+   ],
+   "comment": "This is how I like a guide to read: one button, every number shown, an honest fallback. Write the Spirit budget down and give me a levelling figure, and I'd hand this to a brand-new Witch player tomorrow."
+  },
+  {
+   "build": "004-farmer",
+   "scores": {
+    "fun": 5,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "It is built on a real, verified 1.0 combo. Line 893 explicitly names 'chained to from Galvanic Rounds' as a way to detonate Stormblast Bolts, so the boss plan is designed in, not hoped for.",
+    "There are no uniques and only the crossbow is marked required, which is correct. The Detonator 30% is left out because it is unconfirmed, and the floor without detonation (about 14k) is stated.",
+    "The best risk section of the round. Every day-one test can change the plan: per-shot mana drain, detonation counts, Rapid Clip versus Measured Ammo Conservation."
+   ],
+   "criticisms": [
+    "The mana risk is bigger than it is treated. Line 876 says ammo skills now pay on use, so at 8 shots per second the cost is per bolt, not per clip. The answer is one ring mod and a flask, with no numbered mana budget. If it fails, the whole engine stalls.",
+    "Lightning Penetration's 'Supports' line was not checked (lesson 9), and Fresh Clip is admitted to add about 5%. Two of Stormblast's three sockets are weak or unverified.",
+    "Defences are the thinnest part. Life on Kill is useless on bosses, there is no regeneration or leech number, and Shock and Ignite are 'covered by resistances', which is not an ailment answer.",
+    "The levelling stage has no Stormblast until Tier 11 gems drop and gives no absolute levelling DPS. 'The honest gap' is fine, but L6 asks for a stand-in, not an admission."
+   ],
+   "suggestions": [
+    "Give a mana budget: cost per shot at gem 20 × 8 shots per second against regeneration, and which mod covers the gap. Have Mana Leech or a mana-on-hit source ready before maps.",
+    "Swap Fresh Clip for a support that raises the detonation count or explosion damage, and check Lightning Penetration's 'Supports' line on poe2db first.",
+    "Add a recovery layer that works on a lone boss (Life Regeneration or Life Leech with a number) and a real Shock or Ignite answer (a charm, or Ailment Threshold from Stone Runes).",
+    "Levelling stand-in for the detonation: a grenade or Fragmentation-style ammo skill for burst until Stormblast arrives."
+   ],
+   "factcheck": [
+    {
+     "claim": "Galvanic Rounds deals 30–190% attack damage, has 400% more chance to Shock, and its beams deal the same damage and chain twice; Tier 5",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt line 892, word for word."
+    },
+    {
+     "claim": "Stormblast Bolts can be detonated by Galvanic Rounds' chains, for 267–632%, with 30% more from a Detonator",
+     "verdict": "ok",
+     "note": "Line 893 confirms it, including the 'such as when chained to from Galvanic Rounds' example."
+    },
+    {
+     "claim": "Ammo skills reload in the background and pay costs on use",
+     "verdict": "ok",
+     "note": "Lines 875–876 confirm both. That makes the per-shot mana risk real, not hypothetical."
+    }
+   ],
+   "comment": "Lovely, satisfying and cheap, exactly what I'd hand a league starter. Write down the mana sums before day one, though, because a crossbow that runs dry at 8 shots a second is a very expensive paperweight."
+  },
+  {
+   "build": "004-survivalist",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 5,
+    "clarity": 5,
+    "originality": 5,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "The most defensive plan in the round, and every layer has a number: block, Armour/Evasion, Life, chaos +30%, +560 threshold from Stone Runes, and regeneration. Skipping Dance with Death because of line 805 was a sharp read.",
+    "The damage ladder is exemplary: seconds per use, including the 0.15 s added time, at every stage, each banked state shown as its own figure, and a floor for a boss that never swings into Parry.",
+    "It understands the Retaliate rework perfectly. Line 1291 makes a sliver of stun bar worth the full 40%, and the build is designed around exactly that."
+   ],
+   "criticisms": [
+    "Power is the problem. About 1,930 DPS in early maps and 7k at Stage 4, with the floor at 3.8k, is too low for endgame bosses, even before counting how often a boss doesn't swing into Parry range.",
+    "Retaliate I on Parry and Retaliate II on Armour Breaker may not be allowed together. Tiered versions of one support may count as the same gem. Flag it, and name a substitute.",
+    "The ascendancy is half memory. Smith's Masterwork is unconfirmed, and notables 3 and 4 are 'pick on day one'. Readers get two real notables and two blanks.",
+    "Armour Explosion is honestly admitted to do almost nothing on a boss, which leaves the main skill's support slot doing clear work only."
+   ],
+   "suggestions": [
+    "Find a real boss multiplier: Morning Star Sunder uptime numbers, Parry's own counter-sweep from the Targe's Armour/Evasion (line 1032) once it is tested, or a Heavy Stun payoff.",
+    "Name the substitute for Retaliate I now, for example Shattering Parry plus a confirmed damage support, in case tiered duplicates are blocked.",
+    "Give a Stage 1 ascendancy plan that works without Smith's Masterwork, and say what you take if the 1.0 screen shows no defensive body mod.",
+    "Add a crit or added-damage stage from confirmed mace nodes once the 1.0 tree is imported, so the ladder has somewhere to go."
+   ],
+   "factcheck": [
+    {
+     "claim": "Retaliate II: flat 40% more Attack Damage while you have any Stun Buildup",
+     "verdict": "ok",
+     "note": "Line 1291 confirms it (Retaliate I is 35% flat on line 1290)."
+    },
+    {
+     "claim": "Targes grant Parry in 1.0",
+     "verdict": "ok",
+     "note": "Line 1390: 'Targes now grant Parry instead of Raise Shield.' Line 1389 splits shields into Tower, Crest and Targe."
+    },
+    {
+     "claim": "Retaliate I and Retaliate II can both be socketed, on different skills",
+     "verdict": "unverified",
+     "note": "Nothing in the cached notes confirms that tiered versions of one support can both be equipped. Lesson L1 says to assume not and name a substitute."
+    }
+   ],
+   "comment": "I'd trust this character with my hardcore league, and the guide is a joy to read. But 7k at the top of the ladder means the boss outlasts your flask charges, so find one real multiplier and this goes from safe to good."
+  }
+ ],
+ "run": {
+  "secs": 107,
+  "lookups": 11,
+  "cost": 0.8024464,
+  "agent": "claude"
+ }
+}

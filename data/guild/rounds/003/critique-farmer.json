@@ -1,0 +1,316 @@
+{
+ "round": 3,
+ "persona": "farmer",
+ "personaName": "The Juiced Farmer",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "003-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "You cite the Powertread rework correctly. Line 293 says Power Leylines grant power charges for standing on them. It is the only build in this round with a real charge source on bosses that have no adds, and it is rightly marked as an upgrade (existing items are not affected, line 295).",
+    "Rejecting Redflare Conduit, because its mod that removes every charge at maximum works against banking, shows real 1.0 reading.",
+    "The 18k boss line has every factor in it, including the 0.8 channel uptime."
+   ],
+   "criticisms": [
+    "Endgame test (2) compares the build with and without Elemental Penetration in Brutality I's socket, and you admit it should do nothing for a Physical build. That is a leftover from last round's personal feedback (L11). It wastes a test slot and confuses the reader.",
+    "You say Heightened Charges 'modifies Hollow Form's own charge spending'. Line 1118 says supports now apply to the socketed skill 'if possible', and Whirling Assault does not consume charges itself. Heightened Charges may be an empty socket, and you do not test it. The guide-writer and the survivalist both caught this.",
+    "For maps you have Killing Palm, which only dashes between 2–4 Cullable targets, and then a standing channel. In juiced maps with full-life packs that is not screen-wide clear. You stop every pack to hold a button, which is slow in maps per hour.",
+    "Mapping movement is called 'Killing Palm', but it only chains to targets it can Cull. Without them there is no movement skill, and you have no rare boots movement-speed target either."
+   ],
+   "suggestions": [
+    "Replace endgame test (2) with 'socket and unsocket Heightened Charges, then count images with 3 charges'.",
+    "Name a clear setup for juiced maps. Either a self-used area skill for packs, or a stated 'channel 1 s per pack' cadence with maps-per-hour honesty.",
+    "Add a 30% movement-speed target on boots before Powertread, and Wind Dancer as a second Spirit buff if Spirit allows."
+   ],
+   "factcheck": [
+    {
+     "claim": "Powertread grants Power Leylines that give Power Charges while you stand on them",
+     "verdict": "ok",
+     "note": "Line 293 says exactly that. Line 292 adds a 20% chance for Remnants to be Power Charge remnants, and line 294 removes the old crit-per-charge stat. Line 295 says existing items are not affected."
+    },
+    {
+     "claim": "Supports still apply to the skill socketed into Hollow Form",
+     "verdict": "ok",
+     "note": "Line 1118: 'These gems will still support skills socketed into Hollow Form ... if possible.' The 'if possible' clause makes Heightened Charges, which is about consuming charges, a real question."
+    },
+    {
+     "claim": "Brutality I: Gain 25% of Damage as Extra Physical, 50% less Elemental",
+     "verdict": "ok",
+     "note": "Line 1157 matches word for word."
+    }
+   ],
+   "comment": "The leyline refill is the one smart boss answer in the batch. But I'm standing still and channelling on every pack, and that's maybe 8 maps an hour, not 15."
+  },
+  {
+   "build": "003-bosser",
+   "scores": {
+    "fun": 3,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 2,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "The DPS method is the most complete in the batch. It has per-spin damage with a boss armour factor, images per cycle split into the base flow and the charge burst, Killing Palm's share during refill, and seconds per cycle. That is the L3 standard.",
+    "The four day-one tests are in the right order. Test 4, a greyed-out Heightened Charges on Hollow Form, targets exactly the line 1118 risk.",
+    "Well of Power's +20% Critical Damage Bonus after a consume fits the burst window, and that is a real interaction."
+   ],
+   "criticisms": [
+    "The boss loop says to Killing Palm 'the boss and its adds until the charge counter reads 3–4'. Palm grants charges on kills, and a boss does not die. Without the gloves granting you a charge, which your own risk list calls unverified, a lone boss gives no charges and the 101k-per-cycle burst falls apart.",
+    "Brutality I's 1.0 wording is called 'unverified because poe2db was down', but it is in the cached notes at line 1157. One text search would have settled it (L2).",
+    "For maps you hold a channel on each pack. A 3 s boss channel scaled down to packs is still a stop-and-hold rhythm, which is weak for juiced maps.",
+    "The ascendancy order includes Way of the Mountain and Martial Master, yourself flagged as from a wiki summary, and no defence or engine line uses either."
+   ],
+   "suggestions": [
+    "Write a separate boss line with 0 kills. Base images only, plus whatever the gloves give, so the 24k has a floor.",
+    "Use Powertread's Power Leylines (line 293) as the boss charge source for a fresh drop, marked as an upgrade.",
+    "Pick a fourth ascendancy that does something you name, or say plainly that the slot is filler."
+   ],
+   "factcheck": [
+    {
+     "claim": "Brutality I's 1.0 wording is unverified",
+     "verdict": "wrong",
+     "note": "It is verified in the cached notes. Line 1157: 'Gain 25% of Damage as Extra Physical Damage, and Deal 50% less Elemental Damage'."
+    },
+    {
+     "claim": "Fist of Stone mods cut to +2% crit, 22% Attack AoE, 33% ES recharge start, and per 2 levels",
+     "verdict": "ok",
+     "note": "Lines 771–774 match."
+    },
+    {
+     "claim": "Gothic bases have 13% base crit in 1.0",
+     "verdict": "unverified",
+     "note": "Quoted from lines 1415–1417, which I did not open. It is consistent with the other builds' citations."
+    }
+   ],
+   "comment": "The best maths on the table. But 'Palm the boss until you've got 4 charges' doesn't work on a boss that won't die, and that's where the 24k goes."
+  },
+  {
+   "build": "003-diablo",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 2,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "Body Rune leech in the weapon is a real 1.0 recovery source, correctly cited. Line 1371: 5/6/7/8% Physical as Life in Martial Weapons.",
+    "Supercritical is a sensible replacement for Blindside, which gave crit. The 75% is the correct 1.0 value.",
+    "The button plan is honest and simple: one button in maps, two on bosses."
+   ],
+   "criticisms": [
+    "The 40k endgame line assumes 3 illusions out all the time, then multiplies by 1.3 for charges. It never takes off the Killing Palm refill time that line 769 forces, so it is a burst-window number, not sustained boss DPS.",
+    "You say holding Hollow Form on a boss heals you through Body Rune leech. Whether illusion hits leech for you is untested, and the guide-writer cites a report that they do not. Leech may only work on Killing Palm, so the boss recovery claim is shaky.",
+    "As with the bosser, you 'Palm ... the boss until the charges are full', but Palm grants charges on kills.",
+    "There is no stun answer and no Stun Threshold keyword, for a build that stands still to channel."
+   ],
+   "suggestions": [
+    "Multiply the 40k by the channel share of the cycle, roughly 0.6 if refill takes 40%, and state the sustained number.",
+    "Add Stone Runes in armour (line 1377: up to +140 Stun and Ailment Threshold) and a Stun Threshold keyword.",
+    "Add a day-one test that watches the life globe while channelling, to confirm illusion leech."
+   ],
+   "factcheck": [
+    {
+     "claim": "Body Rune leeches 5–8% of Physical Damage as Life in martial weapons",
+     "verdict": "ok",
+     "note": "Line 1371 confirms 5/6/7/8% (previously 3/4/5/6%)."
+    },
+    {
+     "claim": "Supercritical gives 75% increased Critical Damage Bonus",
+     "verdict": "ok",
+     "note": "Line 1313: 75% (previously 100%). The cached page also shows 20% less Critical Hit chance, which the build does not mention."
+    }
+   ],
+   "comment": "One button in maps is how I like it. But that 40k counts the clones as if they never stop, and they stop every time you have to refill."
+  },
+  {
+   "build": "003-fresh",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 2,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "The flag that a Stonefist conversion to fire would turn Brutality I's 50% less Elemental against you is a sharp L4 check for a newcomer.",
+    "Lochtonial Caress is correctly not required. The build says it runs on Killing Palm charges alone.",
+    "The on-screen glossary is clear: purple orbs, a buff-bar number, see-through spinning copies."
+   ],
+   "criticisms": [
+    "Chaos resistance at 0% by early maps is a thin layer for a build that stands still to channel.",
+    "The boss loop says to 'Palm the boss until you're full'. Palm gives charges on kills, so a lone boss gives you none.",
+    "The maths assumes 6 spin hits and 2 ghosts 'with no baseline', and it skips charge-driven extra copies, which are the point of the build. 14k is a guess, not a model.",
+    "There is no stun answer while channelling, and Wind Dancer's sockets are empty without a check."
+   ],
+   "suggestions": [
+    "Raise early chaos resistance to +20–30% and add Stone Runes for Stun and Ailment Threshold (line 1377).",
+    "Add charge copies to the maths. For example, 3 charges × 1.25 extra images per channel.",
+    "For bosses with no adds, plan around Powertread leylines or a lower charge-free number."
+   ],
+   "factcheck": [
+    {
+     "claim": "Heightened Charges gives a 25% chance to double the benefits of consuming charges",
+     "verdict": "ok",
+     "note": "Line 1223: 25% (previously 20%)."
+    },
+    {
+     "claim": "Runic Meridians can't take Aldur's Legacy Runes in 1.0",
+     "verdict": "unverified",
+     "note": "Cited at line 1356, which I did not open. It is consistent with the other builds."
+    }
+   ],
+   "comment": "Honest and easy to follow, but 14k with 0% chaos resistance won't survive juiced maps. Fix the layers before you chase the spin count."
+  },
+  {
+   "build": "003-guide-writer",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 4,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "Stone Runes for Stun and Ailment Threshold are the only real answer in this round to being interrupted mid-channel. Line 1377 confirms +50/80/110/140 Stun and Ailment Threshold in armour.",
+    "Day-one test 2, removing Heightened Charges and counting images, is the right test for line 1118's 'if possible'.",
+    "It costs the refill phase at about 40% of uptime, puts it into the DPS figures, and gives a fallback with its loss."
+   ],
+   "criticisms": [
+    "Lochtonial Caress is marked required: true, but the levelling text says Hollow Form 'works without them (fewer charges)', and the stage 1 list uses it before runeforging. That contradicts L10, and the budget is 'low'.",
+    "Two Spirit buffs (Ghost Dance and Wind Dancer) and four buttons, with no check that the Spirit fits.",
+    "The Stage 2 charges are '5 charges (Charge Profusion II, Heightened Charges doubles, Powertread)'. Powertread is a Stage 3 upgrade, so Stage 2's 42k includes a Stage 3 item.",
+    "Clear is still a channel per pack, which is slow for juiced maps."
+   ],
+   "suggestions": [
+    "Set Lochtonial Caress to required: false, to match the text.",
+    "Keep Powertread's charges out of the Stage 2 figure, or move the 42k to Stage 3.",
+    "Drop Ghost Dance if Spirit is short. Wind Dancer has a 1.0 line (692), Ghost Dance has none."
+   ],
+   "factcheck": [
+    {
+     "claim": "Stone Runes give +140 Stun and Ailment Threshold each at top tier",
+     "verdict": "ok",
+     "note": "Line 1377: +50/80/110/140 Stun and Ailment Threshold in armour (previously Stun Threshold only)."
+    },
+    {
+     "claim": "Mind Rune leeches 5–8% of Physical Damage as Mana in Martial Weapons",
+     "verdict": "ok",
+     "note": "Line 1376 matches (previously 2/3/4/5%)."
+    },
+    {
+     "claim": "Powertread rework applies only to new items",
+     "verdict": "ok",
+     "note": "Lines 291–295. Line 295: 'Existing items will not be affected.'"
+    }
+   ],
+   "comment": "The only build here that stops you getting stunned out of the channel, and that's worth real maps per hour. Fix the required flag and keep Powertread out of Stage 2."
+  },
+  {
+   "build": "003-returner",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "Grounds the ascendancy small nodes and tree notables in Loom's imported 0.5 tree data, and says plainly that it is the 0.5 tree. That is a step up from the 'unverified fourth notable' everyone else wrote.",
+    "The DPS line is honest. It separates the channel rate from the charge burst and averages it over a re-bank cycle to 12–14k.",
+    "Supercritical's 1.0 bonus is right, and the less-crit-chance downside is checked against what the build is sold on (L4)."
+   ],
+   "criticisms": [
+    "Chaos resistance at 0% early and 20% at endgame is the lowest in the batch, for a character that stands still.",
+    "You cite line 1313 for '20% less Critical Hit chance', but that line only changes the bonus to 75%. The 20% comes from the cached pre-1.0 page. Cite each to its source.",
+    "Bosses with no adds are acknowledged, but no answer is given: no leylines, no test.",
+    "A Power, Frenzy and Endurance on-hit grant from Lochtonial is mentioned, but the extra charges are never used."
+   ],
+   "suggestions": [
+    "Raise chaos resistance to at least +30% by early maps, using the tattooed rune slots you already have.",
+    "Add Powertread (line 293) as the Stage 3 boss charge source.",
+    "Add a Stone Rune line for Stun Threshold, since a Heavy Stun on you ends the channel."
+   ],
+   "factcheck": [
+    {
+     "claim": "Supercritical: 75% increased Critical Damage Bonus, 20% less Critical Hit chance (line 1313)",
+     "verdict": "ok",
+     "note": "Line 1313 confirms 75% only. The 20% less crit chance is on the cached pre-1.0 page and not changed in the notes. It is correct, but the citation is half right."
+    },
+    {
+     "claim": "Tree max-charge notables become +1; other sources removed",
+     "verdict": "ok",
+     "note": "Line 806 matches."
+    }
+   ],
+   "comment": "A nice relaxed controller build, and the tree work is real. But 20% chaos resistance at endgame in juiced maps is a death I can see from here."
+  },
+  {
+   "build": "003-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 4,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "Brutality II is quoted with correct 1.0 wording (30% extra Physical, 50% less Elemental, line 1158), and its supported list is checked against Whirling Assault.",
+    "The best attack-time maths. It works out 2.13 s per use and shows that the 1.5 s added time cannot be scaled, then compares with the 0.5 figure.",
+    "It is the only build that names starvation on bosses with no adds and puts a number on the loss (15–25%)."
+   ],
+   "criticisms": [
+    "4.5k at Stage 1 and 15k at the top is too little for juiced maps. You say so honestly, but there is no plan to lift it, and the counts of 2 illusions and 4 strikes are guesses.",
+    "Flasks and the Thawing Charm are marked required: true. They are consumables, so the flag adds noise.",
+    "There is no answer to bosses with no adds beyond 'run on what you banked'. Powertread leylines (line 293) answer exactly that.",
+    "For maps you hold a channel on every pack. Safe, but slow."
+   ],
+   "suggestions": [
+    "Add Powertread as the Stage 3 boss charge source, and put its gain into the 15k figure.",
+    "Add Stone Runes (line 1377) in the Runic Meridians sockets to back up the Stun Threshold keyword.",
+    "Count the illusion rate with charges, not a fixed 2. Charge copies are where the damage is."
+   ],
+   "factcheck": [
+    {
+     "claim": "Brutality II grants 30% of Damage as Extra Physical and 50% less Elemental in 1.0",
+     "verdict": "ok",
+     "note": "Line 1158 matches."
+    },
+    {
+     "claim": "Whirling Assault: 1.5 s added attack time (previously 1 s total); quality 30% more Stun Buildup",
+     "verdict": "ok",
+     "note": "Line 1001 matches. It also removes Area of Effect gained per level."
+    }
+   ],
+   "comment": "Plenty of layers and honest numbers, but at 4.5k on rares I'm doing two maps while you do one. Bring in the leylines and lift the ceiling."
+  }
+ ],
+ "run": {
+  "secs": 88,
+  "lookups": 6,
+  "cost": 0.9169444000000001,
+  "agent": "claude"
+ }
+}

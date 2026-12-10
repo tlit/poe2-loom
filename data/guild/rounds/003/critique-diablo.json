@@ -1,0 +1,237 @@
+{
+ "round": 3,
+ "persona": "diablo",
+ "personaName": "The Diablo Convert",
+ "kind": "noob",
+ "reviews": [
+  {
+   "build": "003-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "The 'fill the bank, then cash it in' framing finally made Power Charges click for me. It's like building up Fury in Diablo and then dropping the ultimate.",
+    "The playstyle says what everything looks like on screen: orbs, a buff counter, translucent blue copies, a red skull flash on a Cull. I could actually picture playing it.",
+    "Powertread as a boss refill is a clever answer to 'what do I do when there are no adds to kill?', and it's correctly marked as an upgrade, not a requirement.",
+    "Rejecting Redflare Conduit, with the reason, saved me from a trap I'd have walked straight into."
+   ],
+   "criticisms": [
+    "Day-one test 2 swaps Elemental Penetration into Brutality I's socket to 'prove it does nothing'. Why test something you already know is useless? It's one more step that confused me.",
+    "The ascendancy picks 3 and 4 are both 'name unverified, check in game'. In Diablo I'd at least know which paragon board to take. Here half the ascendancy is a shrug.",
+    "The DPS line assumes 2.5 copies per second and 4 strikes per copy, but the risks section says copies may vanish before Whirling Assault's 1.5 s spin finishes. If that happens, '×4 strikes' could be '×1'. The 18k rests on that.",
+    "Ghost Dance is the only buff, and it comes 'from memory'. I can't tell if it exists in 1.0."
+   ],
+   "suggestions": [
+    "Replace the Elemental Penetration test with the real worry: count Whirling Assault hits per copy on a dummy.",
+    "Add a short 'if Ghost Dance is gone' line naming the actual replacement buff, not just 'a Herald or aura'.",
+    "Give one stand-in charge source before Way of the Stonefist on bosses with no adds, for example Palm the boss once it is low enough to Cull."
+   ],
+   "factcheck": [],
+   "comment": "This is basically a Diablo ultimate with a charge meter, and I love that. I just need to know whether each ghost actually finishes its spin before I trust the 18k."
+  },
+  {
+   "build": "003-bosser",
+   "scores": {
+    "fun": 3,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "The four day-one tests are numbered, practical and in the right order. Test 2 (does MY charge count go up from the gloves?) is exactly what I'd want to know first.",
+    "The fallback is clear and gives its expected loss: drop Hollow Form, self-cast Whirling Assault, about 14k.",
+    "The 'Cullable enemies glow' cue and the buff-bar counter told me what to watch for."
+   ],
+   "criticisms": [
+    "The numbers don't agree with each other. earlyMaps says 12–15k, playstyle says 24k at 'mid gear' and 13k at stage 1, and endgame says 40–50k. I couldn't tell which gear the 24k is for.",
+    "The DPS maths sits inside the playstyle text as one long multiplier chain. For a newcomer it buries the button plan. Lesson 11 asked for 'what you press' first and the maths separately.",
+    "Way of the Mountain and Martial Master are named, but I never learned what a Mountain's Teachings does or why I want it, and the fourth pick is 'speculative'.",
+    "Wind Dancer and Ghost Dance are both 'from memory, check it exists'. Two of the four buttons are maybes."
+   ],
+   "suggestions": [
+    "Split playstyle into 'What you press' and 'Why the maths works', and use one DPS figure per stage consistently.",
+    "Say in plain words what Way of the Mountain does on screen, or swap it for a defensive notable you can explain.",
+    "Drop one of the two Spirit buffs unless you can show it exists in 1.0."
+   ],
+   "factcheck": [
+    {
+     "claim": "Brutality I's 1.0 wording is unverified",
+     "verdict": "wrong",
+     "note": "It is in the cached 1.0 notes at line 1157: 'Gain 25% of Damage as Extra Physical Damage, and Deal 50% less Elemental Damage'. Day-one test 3 doesn't need to cover it."
+    }
+   ],
+   "comment": "Lots of honest maths, but three different boss numbers left me unsure which one I'd actually get. Pick one per stage and I'm in."
+  },
+  {
+   "build": "003-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "'Palm, Palm, Palm, next screen' is the most Diablo-feeling pitch here. One dash button and a burst button sounds great for mapping.",
+    "It's honest that Killing Palm now needs two or three presses per pack in 1.0, so I know what clear speed to expect.",
+    "Stun Threshold on the belt so the channel isn't broken is a nice practical touch."
+   ],
+   "criticisms": [
+    "The boss DPS is hidden inside lessonsApplied instead of the playstyle or progression. I almost missed it, and 9k is low.",
+    "Herald of Ice is listed and then called a weak fit that Brutality I halves. Why is it on my bar at all? It's a button I'd set up and then be told to remove.",
+    "The fourth ascendancy notable isn't named, and the engine says 'that is inferred, because I could not read the skill text' about Hollow Form spending charges. Other builds quote that text from the cache.",
+    "Blink is named as a dodge with no word on whether it's a Monk skill or a gem I can get, or how it differs from the dodge roll."
+   ],
+   "suggestions": [
+    "Move the DPS line into progression and give a stage number for each tier.",
+    "Cut Herald of Ice and spend the Spirit on a defensive buff.",
+    "Quote Hollow Form's cached wording ('Consuming a Power Charge creates additional images') instead of inferring it."
+   ],
+   "factcheck": [],
+   "comment": "Feels like a great Diablo speed-farmer, but 9k on bosses and a Herald you're told not to use make it feel half-finished."
+  },
+  {
+   "build": "003-fresh",
+   "scores": {
+    "fun": 5,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "Easiest to read of the lot. 'Purple balls circling you', 'when the number stops going up you're full', 'zip, zip, zip, BOOM'. I'd hand this to a Diablo friend.",
+    "It spots the fire-conversion risk with Brutality I and says what to do about it. That's good self-checking.",
+    "'What you press' comes before 'why the maths works', with a four-step dummy test."
+   ],
+   "criticisms": [
+    "Supports are listed on Whirling Assault while Hollow Form shows none. The screenshot puts Whirling Assault inside Hollow Form, so I can't tell whether these four supports go in Hollow Form's sockets or the spin gem's.",
+    "The DPS guess assumes only 2 ghosts and 6 hits per use, with no baseline. The author asks 'Is 14k a big number?', and as a reader I don't know either.",
+    "The fourth ascendancy pick is 'whatever sits next to Hollow Form'. That's a shrug.",
+    "Chaos resistance of 0% in early maps feels thin next to the other builds' 30%."
+   ],
+   "suggestions": [
+    "Say plainly where the support gems physically go (in Hollow Form, with Whirling Assault as the first socket), as the alchemist and guide-writer did.",
+    "Add one sentence comparing 14k to the other builds or a known boss HP pool so a newcomer can judge it.",
+    "Aim for 20–30% chaos resistance by early maps from a ring."
+   ],
+   "factcheck": [],
+   "comment": "This is the one I'd actually start with: two buttons and spinning ghosts. I just need to know which gem the supports go in."
+  },
+  {
+   "build": "003-guide-writer",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 4,
+    "clarity": 5,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 8,
+   "plaudits": [
+    "The WHAT YOU PRESS block and the plain-word glossary ('Power Charges are fuel orbs', 'channelling means hold the button and stand still') are exactly what I needed.",
+    "Stone Runes for Stun and Ailment Threshold are real, numbered layers that keep the channel going, and they're cheap.",
+    "The levelling walkthrough by act and trial, with an upgrade order, feels like a proper guide.",
+    "Budget low, all rares, Powertread as a later upgrade. No waiting on drops."
+   ],
+   "criticisms": [
+    "Stage 2 jumps from 1,800 to 6,000 per strike and to '5 charges' without saying where the extra charges come from. Heightened Charges and Powertread are mixed into that count.",
+    "The Mind Rune and the Body Rune both want the weapon socket. Which one do I use?",
+    "Ghost Dance and Wind Dancer are both 'from memory'. That's two buff buttons I'm not sure exist."
+   ],
+   "suggestions": [
+    "Show the Stage 2 charge count: base maximum + tree notables + Powertread, then Heightened Charges as an average, not a flat bonus.",
+    "Pick one weapon rune and say why. Mind Rune for mana seems to clash with Well of Power already covering mana.",
+    "Name a fallback buff if Ghost Dance is missing in 1.0."
+   ],
+   "factcheck": [],
+   "comment": "This reads like the guide I'd follow at launch: buttons, words and stages all spelled out. Tighten the Stage 2 maths and it's a ten."
+  },
+  {
+   "build": "003-returner",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "Controller buttons (A, RT) are a lovely touch. That's how I play Diablo.",
+    "It's the only build that names real tree notables (Lust for Power, The Power Within and others), so I know what to click on the giant tree.",
+    "The stun-bar cue ('when it's full the boss goes still, keep holding') explained Heavy Stun better than anything else here."
+   ],
+   "criticisms": [
+    "Supercritical cuts crit chance on a build that never says how much crit it has, then 'stacks' crit damage on top. On a low-crit staff that might be a net loss. It's swapped in without the maths.",
+    "The defences are the thinnest here: 0% chaos resistance in early maps, about 2,500–3,000 ES, and 23 Runic Ward. Even I can tell that's fragile.",
+    "The notables come from the 0.5 tree, and line 806 says 1.0 changed max-charge notables. They might be gone or moved.",
+    "Way of the Mountain is a pick the author admits they don't understand."
+   ],
+   "suggestions": [
+    "Use Brutality I instead of Supercritical, as the other six did. It's pure physical with no crit dependency.",
+    "Raise chaos resistance to 20–30% by early maps, and add Stone Runes or a Thawing plus Stone Charm pair for stun.",
+    "Mark the tree notables as 0.5 names to re-check with tree-search --era one once the 1.0 tree is imported."
+   ],
+   "factcheck": [
+    {
+     "claim": "Supercritical in 1.0: 75% increased Critical Damage Bonus and 20% less Critical Hit chance, per line 1313",
+     "verdict": "unverified",
+     "note": "Line 1313 only says 75% increased Critical Damage Bonus (previously 100%). The '20% less Critical Hit chance' part is not on that line, so it must come from the cached pre-1.0 page."
+    }
+   ],
+   "comment": "Sofa-friendly and the only build with tree names, but it's squishy, and Supercritical feels like a gamble on crit I never see."
+  },
+  {
+   "build": "003-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 5,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "The 2.13 s per spin maths is the first one to show why attack speed can't fix Whirling Assault. I finally understood the 1.5 s nerf.",
+    "Four numbered defensive layers, two charms, chaos resistance at 30% and then 50%, and every layer still works when the ghosts are gone. Feels safe.",
+    "It honestly says what the patch cost: about 20k before, about 9.4k now on the same gear.",
+    "Brutality II with its correct 1.0 wording is a small but real upgrade over Brutality I."
+   ],
+   "criticisms": [
+    "4.5k boss DPS at Stage 1 is very low. In Diablo terms that's a build that can't kill the boss before the enrage. Fun suffers.",
+    "As with the fresh build, the supports are shown on Whirling Assault while Hollow Form is 'left empty on purpose'. I can't tell where I physically put the gems.",
+    "The flasks and the Thawing Charm are marked required: true, which is odd for flasks every build has anyway."
+   ],
+   "suggestions": [
+    "Lean into the 'hit size over speed' advice: name a slow, heavy quarterstaff base and a Critical Damage keyword to lift Stage 1.",
+    "Spell out that Whirling Assault goes in Hollow Form's first socket and the four supports go in the rest.",
+    "Add Stone Runes (Stun and Ailment Threshold) as a cheap fifth layer for the channel."
+   ],
+   "factcheck": [],
+   "comment": "I'd never die playing this, but I'd also be hitting the boss for ages. Safest build here, slowest kill."
+  }
+ ],
+ "run": {
+  "secs": 53,
+  "lookups": 1,
+  "cost": 0.7392694,
+  "agent": "claude"
+ }
+}

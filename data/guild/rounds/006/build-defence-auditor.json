@@ -1,0 +1,300 @@
+{
+ "id": "006-defence-auditor",
+ "round": 6,
+ "persona": "defence-auditor",
+ "personaName": "The Defence Auditor",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "The Walking Ledger: Purple-Fed Infused Firestorm Chayula",
+  "pitch": "An Acolyte of Chayula Monk who plants a shrunken Firestorm on the boss and then walks away from it. The storm keeps burning where it was cast while you sweep up Purple Flames of Chayula, each worth about 15% of damage as extra Chaos. A Living Bomb seed in the boss pops into a Fire Infusion that comes to you from any distance and doubles the next storm. It is exciting because the walking that dodges the slam is the same walking that collects your damage: for 84% of the fight you are free to move, and every step pays.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Waking Dream, Chayula's Gift, Choice of Power, Unravelling (option: Your Chaos Damage also contributes to Flammability and Ignite Magnitudes)",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Waking Dream",
+    "why": "Grants Into the Breach. A Flame of Chayula (a Remnant: an object on the ground that you walk over to collect) appears within 8.5 m every 1.21–1.4 s and waits 25 s before fading (cached page). Before Choice of Power the Flames are mixed colours, and the red and blue ones carry 20% life and mana leech (cached hidden stats; their exact meaning is unread). That is levelling sustain. Waking Dream is also required for Unravelling (line 759)."
+   },
+   {
+    "order": 2,
+    "node": "Chayula's Gift",
+    "why": "+10% maximum Chaos Resistance and Chaos Resistance doubled. In 1.0 it also makes 20% of Physical damage taken arrive as Chaos (line 763). 43% Chaos Resistance from gear (Hollow Mask 13% plus 30% from rings and body) doubles to the 85% cap, so a fifth of every Physical slam lands at 85% resistance. Taken second because it is the biggest cut to slams in the build."
+   },
+   {
+    "order": 3,
+    "node": "Choice of Power",
+    "why": "All Flames are Purple (7% of damage as extra Chaos per stack for 8 s, up to 10 stacks), Remnants you create have 50% increased effect, and Remnants can be collected from 50% further away (cached page; 8 s from Into the Breach's 1.0 note). Into the Breach's own gem gives +47% effect at gem 19 (character level 84), and Remnant Potency I adds +25% (line 1286). Read as additive, that is 7% × 2.22 = 15.5% Chaos per stack, and 4 held stacks = 62% extra Chaos. Its +50% effect on Ancient Blooms (charm and flask charges) is not counted, because whether 'effect' scales charges is unread."
+   },
+   {
+    "order": 4,
+    "node": "Unravelling",
+    "why": "1.0 option: 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes' (line 761). The source that feeds it is Choice of Power's Purple Chaos: 103 of each bolt's 270 base (38%). That raises Ignite magnitude ×1.62 (166.5 Fire → 269.5 Fire+Chaos base), and it raises the chance to Ignite, which is what fires Fireflower, the Rubies and the auto-curse. Counted in the Ignite line and in day-one test 2."
+   }
+  ],
+  "engine": "Firestorm (line 903: 133–200 Fire at gem 20) does about 97% of boss damage. It has a 1.4 s cast, rains one bolt every 0.2 s for 6 s, can hit each enemy only once every 0.15 s, and the storm stays where you cast it (cached page). Concentrated Area halves the area, so the 3 m storm becomes 2.12 m and every bolt lands on a pinnacle-sized hitbox (boss radius ~1.5 m from memory, plus a 0.71 m impact). Elemental Penetration (30%, its poe2db page) cancels a boss's ~30% Fire Resistance (memory), which replaces last round's Flammability button. FEED 1, PURPLE: Into the Breach drops a Purple Flame every ~1.22 s, and each pickup is 15.5% of damage as extra Chaos for 8 s. Because the storm keeps raining without you, walking to the Flames costs no damage (lesson 14). FEED 2, INFUSION: Living Bomb plants a seed in the boss. It explodes once the boss has taken 200% of its Ailment Threshold, all of it supplied by Firestorm, and leaves a Fire Infusion. Since line 895 that Infusion is collected automatically from any distance, and it gives the next Firestorm 100% MORE damage and double bolt frequency (line 903). Firestorm's quality gives 20% chance not to remove the Infusion. THE SELF-IGNITE LOOP, ON A NEW JOB: Firestorm bolts Ignite (Ignite II, plus Unravelling's Chaos). Each Ignite makes Fireflower deal 'Take 100 Fire Damage' to you, which uses both Ruby Charms on the same hit (one trigger event). Two Rubies × 20 charges × 2 Energy × ~1.3 at Bijouborne's gem level 11 = 104 Energy, enough for one Flammability (0.7 s cast, cap 70 Energy, tagged Triggerable). So the curse goes up by itself on anything you Ignite. The loop feeds the storm (−23% Fire Resistance, and more Flammability magnitude, so more Ignites), and the storm's Ignites feed the loop. Ancient Blooms (The Hollow Mask's Wildwood's Gifts) refill the Rubies and flasks with no kills. CUT, AND WHY: Explosive Transmutation with Elemental Discharge is gone. Without Empire's Grasp's runeforged Ward it fired once every ~9 s for ~80 DPS, and Elemental Discharge consumed the boss's Ignite. That frees 30 Spirit and the Hollow Mask's corruption slot (no Ward runeforge needed, so a Vaal corruption for +20–30 Spirit becomes the upgrade). Empire's Grasp is gone too: last round I admitted it was a stat stick with no knockback, and rare gloves now cover the mask's −10% to all Elemental Resistances.",
+  "skills": [
+   {
+    "name": "Firestorm",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Concentrated Area",
+     "Controlled Destruction",
+     "Elemental Penetration",
+     "Ignite II"
+    ],
+    "why": "Concentrated Area: 30% more Area Damage and 50% less area (2.12 m storm, all bolts land). Controlled Destruction: 30% more Hit Damage in 1.0 (line 1172) and no crits, which costs nothing at 7% base crit with no crit investment. Elemental Penetration: Penetrate 30% of Elemental Resistances (page; Fire Penetration was folded into it, line 1209), taking boss Fire Resistance 30% → 0 in the floor. Ignite II: 40% more Flammability Magnitude and Ignites 25% faster (line 1230). It is the loop's support: Ignite chance drives the Rubies and the auto-curse, so it stays even though it is ×1.0 on the hit. Cost multipliers of 1.2 (Ignite II) and 1.2 (Elemental Penetration) are in the Mana ledger."
+   },
+   {
+    "name": "Living Bomb",
+    "role": "single-target",
+    "set": 1,
+    "supports": [
+     "Elemental Focus"
+    ],
+    "why": "The Fire Infusion primer and a 601-average explosion at gem 20 (cached page). Hand-cast on the boss (0.6 s, castable while moving). In 1.0 the limit is 1 seed per enemy (line 908). Elemental Focus: 25% more Elemental Damage and cannot inflict ailments. The seed never needs to Ignite, because Firestorm does that, so the downside costs nothing (lesson 4). Use 0% quality until test 1 shows which way its quality line ('explodes after (0–200)% of Ailment Threshold') moves the pop."
+   },
+   {
+    "name": "Cast on Charm Use",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Flammability"
+    ],
+    "why": "Granted by Bijouborne at level 11. Holds Flammability (−23% Fire Resistance, 6–7.4 s curse, 0.7 s base cast so a 70 Energy cap; cached page). ENERGY, plainly: every charge a charm spends adds Energy to this gem, and when Energy reaches the held spell's cap the spell casts by itself. Both Rubies fire on the same Fireflower self-hit, which gives 104 Energy against a cap of 70, so one curse per event (lesson 16)."
+   },
+   {
+    "name": "Into the Breach",
+    "role": "buff",
+    "set": 1,
+    "supports": [
+     "Remnant Potency I",
+     "Harmonic Remnants II"
+    ],
+    "why": "Granted by Waking Dream; the Purple Flame engine. Remnant Potency I: 25% increased Remnant Effect (line 1286). Harmonic Remnants II: Remnants collected from 60% further away (line 1222), which with Choice of Power's +50% shortens the walk to each Flame. Neither is a damage support on a damage skill, so lesson 9 is met by Firestorm's four."
+   },
+   {
+    "name": "Wildwood's Gifts",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by The Hollow Mask. An Ancient Bloom (a Remnant) appears within 8.5 m about every 1.38 s and restores 5 charm or flask charges when picked up (cached page). This is the lone-boss income for both Rubies, the Life Flask and the Mana Flask."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Staff (any two-handed caster Staff): +2 to Level of all Fire Spell Skills, 60–80% increased Spell Damage (floor uses 70%), 15% increased Cast Speed, + Intelligence",
+    "why": "The floor's named mid-tier rare (lesson 18). Upgrade: +3 Fire Spell levels. Gem levels above 20 are left out of the floor because the cached table stops at 20.",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "Fireflower",
+    "why": "'Take 100 Fire Damage when you Ignite an Enemy' is the self-hit that uses the Rubies. Also +1–4 to Fire skills (upside only), 30–40% increased Mana Regeneration Rate (floor uses 35%) and +10–15 Spirit. The 1.0 notes do not mention it.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "The Hollow Mask",
+    "why": "Grants Wildwood's Gifts (the Blooms). +60–80 Life, 15% additional Physical Damage Reduction, +13% Chaos Resistance, −10% to all Elemental Resistances. With no Ward runeforge needed, its corruption slot can go to +20–30 Spirit.",
+    "required": true
+   },
+   {
+    "slot": "belt",
+    "name": "Bijouborne",
+    "why": "Cast on Charm Use (level 11), +2 Charm Slots, 20–30% increased Charm Charges gained, 10–50% reduced Charm Effect Duration. Aim for 50%: the Ruby lasts 2 s instead of 4 s and so re-arms sooner.",
+    "required": true
+   },
+   {
+    "slot": "body",
+    "name": "Rare Armour/Energy Shield body armour (any Str/Int hybrid base): +90–110 Life, % increased Armour and Energy Shield, +20% Chaos Resistance, 2 Stone Runes",
+    "why": "Stone Runes add +140 Stun and Ailment Threshold each (line 1377), so +280 against being stunned during the 1.17 s cast. The body is the main Energy Shield source (~800 ES after local increases; base values from memory).",
+    "required": true
+   },
+   {
+    "slot": "boots",
+    "name": "Birth of Fury (1.0 version), or a rare: 25–30% Movement Speed, Life, Resistances, Armour",
+    "why": "UPGRADE, not required (lesson 7: existing items are unaffected). The 1.0 copy adds +40–60 Armour, 25% of Armour applies to Fire Damage, and 'Flammability cannot be inflicted on you' (line 200). That cuts Fireflower's self-hit from 25 to ~17 after resistance. The rare baseline is Movement Speed, because walking is how the build defends and how it collects damage.",
+    "required": false
+   },
+   {
+    "slot": "gloves",
+    "name": "Rare Armour/Energy Shield gloves: Life, Fire/Cold/Lightning Resistance, Armour",
+    "why": "Replaces Empire's Grasp. Covers The Hollow Mask's −10% to all Elemental Resistances, which was the gap that unique left open.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: Life, Chaos Resistance, Fire Resistance",
+    "why": "Each point of Chaos Resistance counts double under Chayula's Gift until the 85% cap.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: Life, maximum Mana, Resistances",
+    "why": "Mana pool for the regeneration ledger.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Ruby Charm",
+    "why": "'Used when you take Fire damage from a Hit' (20 of 40 charges). The first of the pair that fires on the Fireflower self-hit. Its Fire Resistance is not counted, because it adds nothing at the cap.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Ruby Charm",
+    "why": "The second Ruby fires on the same hit. Together they give 104 Energy, one Flammability per event, where a single Ruby (52) falls short of the 70 cap.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm",
+    "why": "Freeze answer. Its charges also add Energy.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Refilled by Blooms on a lone boss.",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Covers the Mana dip on infused recasts.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "increased Spell Damage / increased Fire Damage / increased Damage",
+    "why": "The floor assumes +40% Spell, +60% Fire and +30% generic from the tree (plus 70% Spell from the staff, so +200% in total). Purple Chaos only takes Spell and generic (+140%). No 1.0 tree lookup was spent, so no notable names.",
+    "nodes": []
+   },
+   {
+    "keyword": "Remnant effect / Remnants collected from further away",
+    "why": "Each 1% of Remnant effect is ~0.07% more Chaos per stack, and range is fewer steps per Flame.",
+    "nodes": []
+   },
+   {
+    "keyword": "increased Cast Speed",
+    "why": "Cast time is storm downtime: 1.4 s at +20% is 1.17 s of a 7.17 s cycle.",
+    "nodes": []
+   },
+   {
+    "keyword": "maximum Life / Energy Shield",
+    "why": "The pool sets the largest slam you survive (pool ÷ 0.69).",
+    "nodes": []
+   },
+   {
+    "keyword": "Chaos Resistance",
+    "why": "Doubled to 85% by Chayula's Gift; 43% from gear and tree reaches the cap.",
+    "nodes": []
+   },
+   {
+    "keyword": "Life Regeneration",
+    "why": "Recovery on a lone boss that needs no kills.",
+    "nodes": []
+   },
+   {
+    "keyword": "Charm Charges gained / reduced Charm Effect Duration",
+    "why": "Ruby re-arm rate, so curse uptime.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "WHAT KILLS YOU, 1: a big raw Physical hit while you are casting. One 10,000 Physical hit (size from memory): 20% (2,000) arrives as Chaos and takes 300 at 85%. 8,000 Physical, after ~3.8% from Armour and 15% from The Hollow Mask, takes ~6,540. Total ≈ 6,840, so 68% of the raw hit lands. The pool is ~4,500 Life + ~800 ES = 5,300, so the largest raw Physical hit you survive from full is ~7,700. Above that the answer is not standing there: you are casting for 1.17 s + 0.5 s of every 7.17 s (23%), both casts work while moving, and the other 77% is free walking.",
+   "Layer the engine never spends (lesson 5): Armour ~1,800. Sources: body ~600, gloves ~200, boots ~200 (+40–60 more on Birth of Fury), helmet base, then +80% from the tree. Base values are from memory, so this is a sum of sources, not an asserted total. Plus 15% additional Physical Damage Reduction from The Hollow Mask. It does little against slams and a lot against packs and Fireflower (with Birth of Fury).",
+   "Second never-spent layer: Chaos Resistance 85% on the 20% Chaos share of Physical hits (Chayula's Gift, line 763). Elemental Resistances 75%.",
+   "Stun: 2 Stone Runes, +280 Stun and Ailment Threshold (line 1377). Freeze: Thawing Charm.",
+   "WHAT KILLS YOU, 2: your own amulet in a dense pack. 100 Fire per Ignite × 25% after resistance = 25 each (≈17 with the 1.0 Birth of Fury, armour-before-resistance order from memory). A lone boss at about 1.9 Ignites a second (if test 2 shows ~50% Ignite chance per bolt) costs ~47 Life a second. A 10-monster pack could reach ~450 a second in the worst case. Answer: Concentrated Area keeps the storm small, and you never stand inside it.",
+   "Lone-boss recovery, no kills: Life Regeneration ~2% of 4,500 = 90/s from tree nodes, plus a Bloom-fed Life Flask. If half the 3.6 charges a second go to it at ~10 charges a use and ~900 Life (flask numbers from memory), that is ~160/s. ≈ +250/s against −47/s Fireflower, net ≈ +200/s. If Blooms stop, net ≈ +43/s from regeneration alone, so the pool never drains on a boss.",
+   "Runic Ward ~54 is no longer spent (Explosive Transmutation is cut), but it only absorbs the overflow of a lethal hit, so it is not counted."
+  ],
+  "progression": {
+   "levelling": "Acts 1–3: Fireball with Controlled Destruction, plus Living Bomb with Concentrated Area on rares. The Hollow Mask as soon as it can be worn, so Blooms refill flasks from early on. First ascendancy, Waking Dream: red and blue Flames leech, so walking over them is sustain. Second, Chayula's Gift. At level 41: socket Firestorm. GEM MOVES: Concentrated Area and Controlled Destruction go from Living Bomb and Fireball to Firestorm; Living Bomb takes Elemental Focus; Fireball is removed. Primer at every stage: Living Bomb is the Infusion primer from level 6, so Firestorm never waits for one (lesson 6).",
+   "earlyMaps": "Third ascendancy, Choice of Power: Flames turn Purple and the walking becomes damage. Socket Remnant Potency I and Harmonic Remnants II in Into the Breach. Add Elemental Penetration, then Ignite II, to Firestorm. Bijouborne, two Rubies and Fireflower: from here Flammability goes up by itself whenever you Ignite. Until then, hand-cast Flammability on bosses (one extra button, dropped later).",
+   "endgame": "Fourth ascendancy, Unravelling (the Chaos-into-Ignite option): Purple Chaos now feeds Ignite chance and magnitude. Upgrades in order of what they buy: +3 Fire Spell staff, a Hollow Mask Spirit corruption, a 1.0 Birth of Fury, a Bijouborne with 50% reduced duration, then a higher Fireflower roll."
+  },
+  "playstyle": "WHAT YOU PRESS. Bosses: Living Bomb on the boss, then Firestorm on the boss, then walk. Two buttons, plus dodge roll and the Life and Mana flasks. Rubies and Flammability are automatic. Recast both when the storm ends (6 s) or as soon as the Fire Infusion buff icon appears, because an infused storm is worth more than what is left of the old one. Maps: Firestorm on the pack ahead, Living Bomb on rares, keep moving. ON SCREEN (from memory, unseen in 1.0): Purple Flames are violet wisps on the ground, and only those within 5 m are shown (cached page), so sweep near the storm. The buff bar shows a Purple stack counter: aim to hold 4. The Fire Infusion is a buff icon. Cast on Charm Use's Energy shows on its skill icon. A Ruby with under 20 charges cannot fire. FLASK RULE: Life Flask when the globe is under 70%; Blooms refill it, so never hoard. Mana Flask after each infused recast if the globe is under 40%. The feel is mobile artillery: plant, step off, collect, replant.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "DAY-ONE TEST 1 (moves the headline most: 4.4k → 7.1k → 9.8k): how long does a Living Bomb seed take to pop on the hardest boss available (200% of its Ailment Threshold)? Plant, cast Firestorm, and time it to the Infusion icon, at 0% and 20% Living Bomb quality. Under 6 s means near-100% infused storms; 6–14 s means about 50%; over 15 s means the seed expires and the build is the 4.4k floor. Pinnacle Ailment Thresholds are not known to me.",
+   "DAY-ONE TEST 2: Ignite chance per bolt on a pinnacle, with Ignite II and Unravelling. Count Fireflower self-hits (Life globe ticks) per storm. Below ~10%, the auto-curse and the Ignite line fall away: the floor is unchanged, because it prices neither (lesson 20), and Flammability goes back on a key.",
+   "DAY-ONE TEST 3: how many Purple stacks you hold while walking, and whether Flame 'increased effect' scales the 7% Chaos (compare the buff tooltip with and without Remnant Potency I). If it does not scale, 4 stacks = 28%, not 62%, and the floor drops to ~3.9k.",
+   "DAY-ONE TEST 4: does Elemental Penetration go below 0% Fire Resistance once Flammability is on? If it does, +23% on the Fire share takes the 100%-infused figure to ~11.4k.",
+   "Boss Fire Resistance 30% and Chaos Resistance 25% are from memory. If bosses have 0% Fire Resistance, Elemental Penetration is worth less and Fire Penetration's old slot needs a rethink.",
+   "Spirit costs of Into the Breach, Wildwood's Gifts and Cast on Charm Use are unread (lesson 15). Pool ~110 (base 100 from memory + Fireflower 10). Drop order: Cast on Charm Use first (lose the auto-curse; floor unchanged), then Wildwood's Gifts (lose ~160/s Bloom recovery), never Into the Breach. Upgrade: Hollow Mask +20–30 Spirit corruption.",
+   "Whether 'gain as extra Chaos' takes Fire modifiers is unread. The floor scales it with Spell and generic only, the conservative reading.",
+   "Cost multipliers of Concentrated Area, Controlled Destruction and Elemental Focus are unread and counted at 1.0. If triggered Flammability pays its full Mana cost, the Mana ledger falls to about +1/s."
+  ],
+  "evidence": [
+   {
+    "claim": "Firestorm deals 133–200 Fire at gem 20 and Fire Infusion grants 100% MORE damage; Living Bomb Infusions are collected automatically from any distance; the seed limit is 1 per enemy",
+    "source": "data/poe2db/pre/Version_1.0.0.txt lines 903, 895, 908; cached Firestorm page (0.2 s cadence, 0.15 s per-enemy cap, 3 m / +1.5 m radius, 20% quality chance to keep the Infusion)",
+    "rank": "released"
+   },
+   {
+    "claim": "Unravelling requires Waking Dream and offers 'Chaos contributes to Flammability and Ignite Magnitudes'; Chayula's Gift adds 20% of Physical taken as Chaos",
+    "source": "Version_1.0.0.txt lines 759–763",
+    "rank": "released"
+   },
+   {
+    "claim": "Into the Breach: a Flame every 1.21–1.4 s within 8.5 m, fading after 25 s, 7% Chaos addition, +0–50% Flame effect by gem level; Purple Flames last 8 s in 1.0",
+    "source": "cached Into the Breach page (level table) and its 1.0 note",
+    "rank": "released"
+   },
+   {
+    "claim": "Choice of Power: all Flames Purple, 50% increased Remnant effect, 50% further collection",
+    "source": "node tools/poe2db.mjs page \"Choice of Power\"",
+    "rank": "released"
+   },
+   {
+    "claim": "Elemental Penetration penetrates 30% of Elemental Resistances (120% cost); Fire Penetration was converted into it",
+    "source": "poe2db Elemental Penetration page; Version_1.0.0.txt lines 1068, 1209",
+    "rank": "released"
+   },
+   {
+    "claim": "Remnant Potency I 25% increased Remnant Effect; Harmonic Remnants II 60% further; Controlled Destruction 30% more Hit Damage; Ignite II 40% more Flammability Magnitude and 25% faster",
+    "source": "Version_1.0.0.txt lines 1286, 1222, 1172, 1230",
+    "rank": "released"
+   },
+   {
+    "claim": "Birth of Fury (new copies): +40–60 Armour, 25% of Armour applies to Fire Damage, Flammability cannot be inflicted on you, grants Flamewalker",
+    "source": "Version_1.0.0.txt lines 197–200",
+    "rank": "released"
+   },
+   {
+    "claim": "Flammability has a 0.7 s cast, a 6–7.4 s curse and the Triggerable tag; Living Bomb explodes at 200% of the Ailment Threshold, with a quality line on that threshold; Stone Runes +140 Stun and Ailment Threshold",
+    "source": "cached Flammability and Living Bomb pages; Version_1.0.0.txt line 1377",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L18/L3 FLOOR, one timeline, 7.17 s cycle (Firestorm 1.17 s cast at +20% speed, then a 6 s storm; Living Bomb's 0.5 s cast falls inside the storm): bolts land 6.0/7.17 = 83.7% of the time. Per hit: Fire 166.5 × 3.0 (+200%) × 1.3 Controlled Destruction × 1.3 Concentrated Area × 1.0 (30% resistance − 30% penetration) = 844; Purple Chaos 166.5 × 0.62 × 2.4 (Spell + generic only) × 1.69 × 0.75 = 314. Total 1,158. Uninfused: 5 bolts/s × 0.9 × 0.837 = 3.77 hits/s, so 4,363 DPS. Ignite 0 and Living Bomb 0 in the floor until tests 1 and 2 pass. HEADLINE FLOOR ≈ 4.4k. Infused: storm 4.5 m × √0.5 = 3.18 m, (2.21/3.18)² = 48% of 10 bolts/s = 4.83 hits/s, under the 6.67 cap; × 0.837 × 2,316 = 9,300. Ignite at full uptime: 269.5 × 1.4 × 1.9 (Fire + generic) × 0.2/s × 1.25 × 0.7 = 125. Living Bomb: (601 × 3.0 × 1.25 × 0.7) + (601 × 0.62 × 2.4 × 1.25 × 0.75) = 2,416 per pop. 50% infused ≈ 7.1k; 100% ≈ 9.8k.",
+   "L13: MANA per cycle: Firestorm 147 × 1.2 × 1.2 = 212, plus Living Bomb ~85–100, ≈ 312 per 7.17 s = 43.5/s. Income: ~1,200 Mana × 4% (from memory) × 1.35 Fireflower ≈ 65/s. Net +21/s, before Bloom-fed Mana Flasks; about +1/s if triggered curses pay full cost. LIFE: net ≈ +200/s on a lone boss (see defences). CHARM CHARGES: worst case, Blooms split across 4 sinks ≈ 1.1 charges/s per Ruby, so one curse event per ~18 s; better if each Bloom refills every charm (unread). The floor does not depend on it.",
+   "L16: Cast on Charm Use is priced at level 11 (~52 Energy per Ruby). Both Rubies are one event (104 Energy, one Flammability against a 70 cap), and the event rate is given above.",
+   "L19: Choice of Power's Purple Chaos is on the sheet (62%, conservative 4 stacks). Unravelling is fed by it (38% of the Ignite base). Choice of Power's Bloom effect is named and left out.",
+   "L14: Purple Flames are collected while the storm burns on its own, so the walk costs no DPS. With no Elemental Discharge, nothing consumes the boss's Ignite.",
+   "L20/L18: test 1 (seed pop) moves the headline most and comes first. Ignite chance is test 2, and nothing in the floor depends on it.",
+   "L5: Armour (sum of sources) plus 15% PDR and 85% Chaos Resistance are the never-spent layers. The slam answer while casting is short, mobile casts (23% of the cycle). Ward is not counted.",
+   "L9/L4/L1: every damage skill is supported with read supports, and no support is socketed twice. Elemental Focus's 'no ailments' sits only on Living Bomb, which never needs to Ignite.",
+   "L10/L6: ascendancy order matches the stages: Purple from early maps, Unravelling at the end, a hand-cast Flammability until the Rubies arrive. Living Bomb primes from level 6.",
+   "L11: cut pieces (Explosive Transmutation, Elemental Discharge, Empire's Grasp, the Flammability button) appear nowhere in the skill list. Each cut says what it frees.",
+   "L15/L17: Into the Breach is priced at gem 19 for character level 84, not gem 20. Bijouborne's gem is priced at 11. Ignite uses line 543's 5 s base implicitly through per-second magnitude.",
+   "L8: on-screen tells, a flask rule, gem moves and a default (recast on the Infusion icon) are given. L7: Birth of Fury is an upgrade; the rare baseline is stated. L2: every 1.0 figure is cited to a line or a cached page.",
+   "L12: Cast on Charm Use holds only Flammability, which is the gem that does what the trigger needs. No support is counted through a holder gem."
+  ],
+  "inCharacter": "What kills you? Any raw hit over about 7,700 that lands while you are standing still, and you stand still for under a quarter of the fight. Last round I built a fortress and forgot the purple cavalry. This round the cavalry is on the books at 62%, and the 4.4k floor I can sign stays apart from the 9.8k I cannot until a seed pops on a pinnacle. I cut three pieces I could not justify, and the ledger is better for it."
+ },
+ "run": {
+  "secs": 432,
+  "lookups": 21,
+  "cost": 1.9174226000000005,
+  "agent": "claude"
+ }
+}

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guild Seeded Round</title>
+<meta name="claude:search" content="A dark, ornate report on a Path of Exile 2 build experiment: AI personas got three screenshots from part of a published build guide, each completed the build, and a judge compared every result with the full guide. Shows the seed screenshots, alignment and potential per build, and a step-through of chart screenshots with red notes for problems and gold notes for ideas beyond the guide. Styled like an in-game item tooltip.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<style>
+/* VOICE work report with an in-game world: sober ledger, ornate trim
+   IDEA every build is a unique item tooltip; critics' bugs are corrupted mods, fixes are crafted mods
+   PICTURE the score dumbbells (round 1 to round 2) per build, then a step-through of Flow screenshots per build
+   COLOUR obsidian ground, bronze trim, unique orange titles, corrupted red bugs, crafted blue fixes, gem teal for new
+   TYPE Cinzel for item names and headings, Alegreya Sans for text
+   LAYOUT first screen: title + four figures left of the dumbbell chart; stacks on a phone (title, chart, figures) */
+:root{color-scheme:dark;--bg:#0c0a08;--panel:#14110d;--edge:#4a3b28;--trim:#8a6d43;--gold:#c8aa6e;--ink:#d9cfbd;--dim:#9a8d78;--unique:#d2782f;--rare:#f2e46a;--bad:#e0473a;--fix:#8fc3ff;--new:#2fb7a9;--part:#e0a43a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#2a1d11 0,transparent 60%),var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold);line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,50px)}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:14px}
+h3{font-size:20px}
+p{margin:.4em 0}
+img{max-width:100%;display:block}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:start}
+.lede{color:var(--dim);margin-top:12px;max-width:52ch}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.fig{background:var(--panel);border:1px solid var(--edge);padding:12px 14px}
+.fig b{display:block;font:700 clamp(28px,3vw,38px)/1 Cinzel,serif;color:var(--rare);white-space:nowrap}
+.fig span{font-size:14px;color:var(--dim)}
+.fig b small{font-size:.5em;color:var(--dim)}
+.tip{background:linear-gradient(#0d0b09,#080706);border:1px solid var(--trim);box-shadow:0 0 0 1px #000,inset 0 0 0 1px #2b2116}
+.tiphead{position:relative;text-align:center;padding:10px 46px;background:linear-gradient(90deg,transparent,#3a2410 18%,#4a2e12 50%,#3a2410 82%,transparent);border-bottom:1px solid var(--trim)}
+.tiphead::before,.tiphead::after{content:"";position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;border:1px solid var(--trim);transform:rotate(45deg);background:#1b130b}
+.tiphead::before{left:10px}.tiphead::after{right:10px}
+.tiphead h3{color:var(--unique);font-size:clamp(18px,2vw,22px)}
+.tiphead .sub{font-size:14px;color:var(--dim)}
+.sep{height:1px;margin:10px 18px;background:linear-gradient(90deg,transparent,var(--trim),transparent)}
+.chart{padding:14px 18px 18px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #1f1912;font-size:15px}
+.row:last-child{border:0}
+.row a{color:var(--ink);text-decoration:none}
+.row a:hover{color:var(--unique)}
+.row .who{color:var(--dim);font-size:13px;display:block;line-height:1.2}
+.track{position:relative;height:22px}
+.track .axis{position:absolute;left:0;right:0;top:10px;height:2px;background:#251d14}
+.track .bar{position:absolute;top:8px;height:6px;border-radius:3px}
+.track .dot{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid #000}
+.d1{background:var(--dim)}.d2{background:var(--rare)}
+.delta{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:#9be07a}.down{color:var(--bad)}
+.ticks{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:10px;font-size:13px;color:var(--dim)}
+.ticks div:nth-child(2){display:flex;justify-content:space-between}
+.legend{font-size:13px;color:var(--dim);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 10px;vertical-align:-1px}
+.lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.les{padding:10px 0;border-top:1px solid #2a2117}
+.les b{font-family:Cinzel,serif;color:var(--gold);margin-right:6px}
+.les .w{float:right;font-size:13px;color:var(--dim);white-space:nowrap}
+.les em{display:block;font-size:14px;color:var(--dim);font-style:normal;margin-top:3px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:26px}
+ul.plain{margin:0;padding-left:1.1em}
+ul.plain li{margin:4px 0}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-block:1px solid #241c13;background:#0a0807}
+nav.scroll a{flex:none;color:var(--gold);text-decoration:none;font-size:14px;padding:6px 10px;border:1px solid #2c2318}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--trim);outline:none}
+.build{margin-top:clamp(36px,5vw,64px)}
+.bhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-bottom:12px}
+.bhead .per{color:var(--dim);font-size:15px}
+.score{font:700 clamp(26px,3vw,34px)/1 Cinzel,serif;color:var(--rare);white-space:nowrap;text-align:right}
+.score small{font-size:.5em;color:var(--dim)}
+.mods{padding:0 18px 14px;font-size:15px}
+.mods p{margin:6px 0}
+.mods .mod{color:#8888ff}
+.mods .flav{color:#b0763c;font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 18px 0}
+.chip{font-size:13px;padding:2px 8px;border:1px solid #2f261b;white-space:nowrap}
+.chip.fixed{color:var(--fix);border-color:#2b4561}.chip.partly{color:var(--part);border-color:#5a4220}.chip.still{color:var(--bad);border-color:#5a221d}.chip.new{color:var(--new);border-color:#1d4a45}
+.steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:16px 18px 8px;scrollbar-color:var(--trim) transparent}
+.step{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:18px;align-items:start}
+.step.one{grid-template-columns:minmax(0,1fr)}
+.shots{display:grid;gap:10px}
+.shots.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.shot{position:relative;background:#000;border:1px solid #2c2318;cursor:zoom-in;padding:0}
+.shot img{width:100%;height:auto;max-height:620px;object-fit:contain}
+.shot figcaption{position:absolute;left:8px;top:6px;font-size:12px;padding:1px 7px;background:rgba(0,0,0,.75);border:1px solid #3a2e20;color:var(--gold)}
+.shot.missing{min-height:180px;display:grid;place-items:center;color:var(--dim);font-size:14px;cursor:default}
+.note{font-size:16px}
+.note .lbl{font:700 13px/1 Cinzel,serif;color:var(--dim);margin-bottom:6px}
+.note h4{margin:0 0 6px;font:700 20px/1.2 Cinzel,serif;color:var(--bad)}
+.note.ok h4{color:var(--fix)}.note.pt h4{color:var(--part)}.note.nw h4{color:var(--new)}
+.note .by{color:var(--dim);font-size:14px;margin-top:8px}
+.note .fixline{margin-top:10px;padding-top:10px;border-top:1px solid #2a2117;color:var(--fix)}
+.note.st .fixline{color:var(--bad)}.note.pt .fixline{color:var(--part)}
+.badge{display:inline-block;font-size:12px;padding:1px 7px;margin-right:6px;border:1px solid currentColor;white-space:nowrap}
+.ctl{display:flex;align-items:center;gap:10px;padding:4px 18px 16px}
+.ctl button{min-width:44px;min-height:44px;background:#1a140e;color:var(--gold);border:1px solid var(--trim);font:700 18px Cinzel,serif;cursor:pointer}
+.ctl button:hover{background:#2a1f13}.ctl button:focus-visible{outline:2px solid var(--rare);outline-offset:2px}
+.ctl .pos{color:var(--dim);font-size:14px;flex:1}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dots button{min-width:14px;min-height:14px;width:14px;height:14px;padding:0;border-radius:50%;border:1px solid var(--trim);background:transparent}
+.dots button.on{background:var(--gold)}
+.dots button.b{border-color:var(--bad)}.dots button.b.on{background:var(--bad)}
+dialog{max-width:96vw;max-height:94vh;padding:0;background:#000;border:1px solid var(--trim)}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{max-width:96vw;max-height:94vh;width:auto}
+footer{color:var(--dim);font-size:14px}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr)}.lessons,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row,.ticks{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.2em}.shots.pair{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.bhead{grid-template-columns:minmax(0,1fr)}.score{text-align:left}}
+@media(prefers-reduced-motion:no-preference){.steps{scroll-behavior:smooth}}
+</style>
+<style>
+/* seeded-round additions: seed column, alignment bars, gold notes */
+.seedcol{display:grid;gap:10px}
+.seedcol figure{margin:0;background:#000;border:1px solid var(--edge);padding:8px}
+.seedcol figure img{width:100%}
+.seedcol figcaption{position:static;display:block;background:none;border:0;padding:0;font-size:13px;color:var(--dim);margin-top:6px}
+.seedwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.seedwrap figure:last-child{grid-column:1/-1}
+.al{position:relative;height:14px;background:#1d1711;border:1px solid #2c2318}
+.al i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#6b4a1e,var(--gold))}
+.al b{position:absolute;right:6px;top:-2px;font:700 12px/18px "Alegreya Sans";color:var(--ink)}
+.pot{font-size:12px;padding:1px 7px;border:1px solid currentColor;white-space:nowrap}
+.pot.strong{color:#9be07a}.pot.promising{color:var(--rare)}.pot.weak{color:var(--bad)}
+.row2{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) auto 3.2em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #1f1912;font-size:15px}
+.row2:last-child{border:0}
+.row2 a{color:var(--ink);text-decoration:none}.row2 a:hover{color:var(--unique)}
+.row2 .who{color:var(--dim);font-size:13px;display:block;line-height:1.2}
+.row2 .sc{text-align:right;font-variant-numeric:tabular-nums;color:var(--dim);font-size:14px}
+.gaps li{margin:6px 0;color:#e7a197}
+.gaps li::marker{color:var(--bad)}
+.note.gold h4{color:#e8c25a}
+.note .lst{margin:6px 0 0;padding-left:1.1em;font-size:15px}
+.chip.gold{color:#e8c25a;border-color:#5a4a1d}.chip.miss{color:var(--bad);border-color:#5a221d}.chip.match{color:#9be07a;border-color:#2e4a1e}
+.dots button.g{border-color:#e8c25a}.dots button.g.on{background:#e8c25a}
+.dv{font-size:15px;margin:6px 0;padding-left:10px;border-left:2px solid #3a2e20}
+.dv b{font-weight:700}
+.dv.better b{color:#9be07a}.dv.worse b{color:var(--bad)}.dv.fine b{color:var(--dim)}.dv.j b{color:var(--fix)}
+@media(max-width:600px){.row2{grid-template-columns:minmax(0,8em) minmax(0,1fr) auto}.row2 .sc{display:none}.seedwrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div>
+    <h1 id="headline">Three screenshots, eight builds</h1>
+    <p class="lede" id="lede"></p>
+    <div class="figs" id="figs"></div>
+  </div>
+  <div class="tip">
+    <div class="tiphead"><h3>How close to the guide</h3><div class="sub">Alignment with the full guide out of 10 · the judge's potential · critic score</div></div>
+    <div class="chart" id="bars"></div>
+  </div>
+</div></header>
+<nav class="scroll" id="nav"><a href="#seed">The seed</a><a href="#breaks">Where 1.0 breaks the guide</a></nav>
+<main class="band"><div class="wrap">
+  <section id="seed" class="top" style="align-items:start"></section>
+  <section id="breaks" style="margin-top:clamp(32px,4vw,56px)"></section>
+  <section id="builds"></section>
+</div></main>
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+<dialog id="zoom"><img alt=""></dialog>
+<script>
+{
+const D = /*DATA*/null;
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const $ = (s) => document.querySelector(s);
+const num = (x, d = 1) => (typeof x === 'number' ? x.toFixed(d) : '–');
+const B = D.builds;
+const mean = (xs) => { const v = xs.filter((x) => typeof x === 'number'); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+const pots = (k) => B.filter((b) => b.potential === k).length;
+const aMean = mean(B.map((b) => b.alignment));
+const best = B.find((b) => String(D.best || '').includes(b.id)) || B[0];
+$('#headline').textContent = `Three screenshots, eight builds, ${pots('weak') ? `${B.length - pots('weak')} with potential` : 'all with potential'}`;
+$('#lede').textContent = `Each persona got the same three crops from a popular ${D.guide.title.split('(')[1]?.replace(')', '') || ''} guide and completed the build for 1.0 without seeing the rest. They landed ${num(aMean)} out of 10 from the guide on average, and every one caught the 1.0 changes that break it.`;
+$('#figs').innerHTML = [
+  [`${num(aMean)}<small>/10</small>`, 'average alignment with the full guide'],
+  [`${pots('strong')}<small> strong</small>`, `${pots('promising')} promising, ${pots('weak')} weak`],
+  [`${D.guideGaps.length}`, 'places where 1.0 breaks the 0.5.5 guide'],
+  [`${(D.lessons || []).length}`, 'lessons the Guild now holds (wired into Loom)'],
+].map(([b, s]) => `<div class="fig"><b>${b}</b><span>${esc(s)}</span></div>`).join('');
+$('#bars').innerHTML = B.map((b) => `<div class="row2"><a href="#b-${esc(b.id)}">${esc(b.title.split(':')[0])}<span class="who">${esc(b.persona)}</span></a>
+  <div class="al" title="Alignment ${num(b.alignment, 0)}/10"><i style="width:${(b.alignment || 0) * 10}%"></i><b>${num(b.alignment, 0)}</b></div>
+  <span class="pot ${esc(b.potential)}">${esc(b.potential || '?')}</span><span class="sc">${num(b.score)}</span></div>`).join('');
+
+$('#seed').innerHTML = `<div><h2>The seed</h2><p class="lede" style="max-width:60ch">Three crops from a popular published guide for patch 0.5.5. The agents were told not to look the guide up, and its full text sat outside the project while they worked.</p>
+  <p style="margin-top:14px">${esc(D.summary)}</p>
+  <p class="by" style="color:var(--dim);margin-top:12px">Full guide: <a style="color:var(--gold)" href="${esc(D.guide.url)}">${esc(D.guide.title)}</a></p></div>
+  <div class="seedwrap seedcol">${D.seed.images.map((s, i) => `<figure class="shot" data-src="${esc(s)}" tabindex="0" style="cursor:zoom-in"><img src="${esc(s)}" alt="Seed screenshot ${i + 1}"><figcaption>Screenshot ${i + 1}</figcaption></figure>`).join('')}</div>`;
+
+$('#breaks').innerHTML = `<div class="tip"><div class="tiphead"><h3>Where 1.0 breaks the guide</h3><div class="sub">Found by the judge in the released 1.0 patch notes</div></div>
+  <ul class="gaps" style="padding:14px 18px 16px 36px;margin:0">${D.guideGaps.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></div>
+  <div class="cols"><div><h3>Most potential</h3><p>${esc(D.best)}</p></div>
+  <div><h3>Worth trying in your own build</h3><ul class="plain">${(D.learned?.playerTakeaways || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div></div>`;
+
+const shot = (src, cap) => (src ? `<figure class="shot" tabindex="0" data-src="${esc(src)}"><img loading="lazy" src="${esc(src)}" alt="${esc(cap)}"><figcaption>${esc(cap)}</figcaption></figure>` : `<figure class="shot missing">No picture for this one</figure>`);
+const VD = { better: 'better', worse: 'worse', fine: 'fine', '1.0-justified': 'j' };
+$('#nav').innerHTML += B.map((b) => `<a href="#b-${esc(b.id)}">${esc(b.persona.replace(/^The /, ''))}</a>`).join('');
+$('#builds').innerHTML = B.map((b) => {
+  const steps = [];
+  steps.push({ k: '', html: `<div class="step"><div class="shots">${shot(b.seedShot, 'From the screenshots')}</div><div class="note ok"><div class="lbl">Step 1: what it took from the seed</div><h4>From the screenshots</h4><ul class="lst">${b.fromScreenshots.slice(0, 8).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div></div>` });
+  steps.push({ k: '', html: `<div class="step one">${shot(b.chart, `${b.title}: the completed build`)}</div>` });
+  b.bugs.forEach((x, i) => steps.push({ k: 'b', html: `<div class="step"><div class="shots">${shot(x.shot, 'Problem')}</div><div class="note st"><div class="lbl">Problem ${i + 1} of ${b.bugs.length} · from the ${esc(x.source === 'both' ? 'critics and the guide' : x.source === 'guide' ? 'guide comparison' : 'critics')}</div><h4>${esc(x.title)}</h4><div><span class="badge" style="color:${x.severity === 'high' ? 'var(--bad)' : x.severity === 'medium' ? 'var(--part)' : 'var(--dim)'}">${esc(x.severity)}</span>${x.factcheck ? '<span class="badge" style="color:var(--rare)">fact-check: wrong</span>' : ''}</div><p>${esc(x.detail)}</p></div></div>` }));
+  b.beyond.forEach((x, i) => steps.push({ k: 'g', html: `<div class="step"><div class="shots">${shot(x.shot, 'Beyond the guide')}</div><div class="note gold"><div class="lbl">Beyond the guide ${i + 1} of ${b.beyond.length} · value ${esc(x.value)}</div><h4>${esc(x.title)}</h4><p>${esc(x.detail)}</p></div></div>` }));
+  steps.push({ k: '', html: `<div class="step one"><div class="note"><div class="lbl">Last step: against the full guide</div><h4 style="color:var(--gold)">Alignment ${num(b.alignment, 0)}/10 · potential ${esc(b.potential)}</h4><p>${esc(b.why)}</p>${b.diverged.map((d) => `<div class="dv ${VD[d.verdict] || 'fine'}"><b>${esc(d.verdict)}:</b> ${esc(d.what)}. Guide: ${esc(d.guide)}. Build: ${esc(d.build)}.${d.note ? ` ${esc(d.note)}` : ''}</div>`).join('')}</div></div>` });
+  const chips = b.matched.slice(0, 6).map((t) => `<span class="chip match">${esc(t.split(/[;(]/)[0].slice(0, 48))}</span>`).join('') + b.missed.map((t) => `<span class="chip miss">missing: ${esc(t.split(/[;(]/)[0].slice(0, 40))}</span>`).join('');
+  return `<article class="build" id="b-${esc(b.id)}">
+    <div class="bhead"><div><h2>${esc(b.title)}</h2><div class="per">${esc(b.persona)} · ${b.kind === 'noob' ? 'newcomer' : 'inspired by ' + esc(b.inspiredBy.split(' (')[0])}</div></div>
+    <div class="score">${num(b.alignment, 0)}<small>/10 aligned</small></div></div>
+    <div class="tip">
+      <div class="tiphead"><h3>${esc(b.title.split(':')[0])}</h3><div class="sub">${esc(b.cls)} · critic score ${num(b.score)} · <span class="pot ${esc(b.potential)}">${esc(b.potential)}</span></div></div>
+      <div class="mods"><p>${esc(b.pitch)}</p>${b.inCharacter ? `<div class="sep" style="margin-inline:0"></div><p class="flav">${esc(b.inCharacter)}</p>` : ''}</div>
+      <div class="sep"></div><div class="chips">${chips}</div>
+      <div class="steps">${steps.map((s) => s.html).join('')}</div>
+      <div class="ctl"><button type="button" class="prev" aria-label="Previous step">‹</button><button type="button" class="next" aria-label="Next step">›</button>
+        <span class="pos"></span><span class="dots">${steps.map((s, i) => `<button type="button" class="${s.k}" aria-label="Step ${i + 1}" data-i="${i}"></button>`).join('')}</span></div>
+    </div></article>`;
+}).join('');
+$('#foot').textContent = `Guild round ${D.round}, generated ${D.generated} by tools/guild-seeded-report.mjs. Personas inspired by streamers are archetypes drawn from public reputation, not the people themselves. Charts are Loom's Flow view; scores come from the other personas and a judge agent, not from play-testing. The guide is for patch 0.5.5; the builds target 1.0.`;
+
+for (const art of document.querySelectorAll('.build')) {
+  const rail = art.querySelector('.steps'), steps = [...rail.children], dots = [...art.querySelectorAll('.dots button')], pos = art.querySelector('.pos');
+  const cur = () => Math.round(rail.scrollLeft / Math.max(1, rail.clientWidth));
+  const go = (i) => { const k = Math.max(0, Math.min(steps.length - 1, i)); rail.scrollTo({ left: steps[k].offsetLeft - rail.offsetLeft - 18 }); };
+  const mark = () => { const i = cur(); dots.forEach((d, k) => d.classList.toggle('on', k === i)); pos.textContent = `Step ${i + 1} of ${steps.length}`; };
+  art.querySelector('.prev').onclick = () => go(cur() - 1);
+  art.querySelector('.next').onclick = () => go(cur() + 1);
+  dots.forEach((d) => { d.onclick = () => go(Number(d.dataset.i)); });
+  rail.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+  rail.tabIndex = 0;
+  rail.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); } });
+  mark();
+}
+const zoom = $('#zoom');
+const open = (f) => { zoom.querySelector('img').src = f.dataset.src; zoom.showModal(); };
+document.addEventListener('click', (e) => { const f = e.target.closest('.shot[data-src]'); if (f) open(f); else if (e.target.closest('#zoom')) zoom.close(); });
+document.addEventListener('keydown', (e) => { const f = e.target.closest?.('.shot[data-src]'); if (f && e.key === 'Enter') open(f); });
+}
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 # poe2db: Flammability
 # source: https://poe2db.tw/us/Flammability
-# fetched: 2026-12-06T17:25:46.473Z
-# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+# fetched: 2026-12-09T22:50:10.784Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
 
 - Flammability SkillGemFlammability
 - Supported By /52
@@ -30,6 +30,13 @@ Additional Effects From Quality:
 (0—10)% increased Curse Magnitudes
 (0—50)% faster Curse Activation
 Skills can be managed in the Skills Panel.
+- These Boots also now grant +40-60 to Armour, +25% of Armour applies to Fire Damage, and Flammability cannot be inflicted on you. These changes do not affect existing versions of this Unique.
+- Now grant 120-160% increased Armour and Energy Shield, and Your Cold Damage also contributes to Flammability and Ignite magnitudes.
+- Your Chaos Damage also contributes to Flammability and Ignite Magnitudes.
+- Eternal Flame I:No longer has 25% less Flammability Magnitude. It now has 75% increased duration of Ignites on Enemies (previously 100%).
+- Ignite I:Now grants Supported Skills have 30% more Flammability Magnitude (previously 100%), and Ignites from Supported Skills deal Damage 20% faster.
+- Ignite II:Now grants Supported Skills have 40% more Flammability Magnitude (previously 150%), and Ignites from Supported Skills deal Damage 25% faster.
+- Ignite III:Now grants Supported Skills have 50% more Flammability Magnitude (previously 200%), and Ignites from Supported Skills deal Damage 30% faster (previously 15%).
 Show hidden stats
 ## Recommended Support Gems /4
 Tier | Gems
@@ -98,7 +105,13 @@ ActiveSkillsCode
 flammability
 ## Version history /7
 Version | Changes
-1.0.0 | - Chaos is the element hes least happy with. A bigger chaos rework was planned for 1.0 but got cut down in scope, so it might come later. Fire/Flammability might also change later. No new elements. (Munich 14:59)
+1.0.0 | - These Boots also now grant +40-60 to Armour, +25% of Armour applies to Fire Damage, and Flammability cannot be inflicted on you. These changes do not affect existing versions of this Unique.
+- Now grant 120-160% increased Armour and Energy Shield, and Your Cold Damage also contributes to Flammability and Ignite magnitudes.
+- Your Chaos Damage also contributes to Flammability and Ignite Magnitudes.
+- Eternal Flame I:No longer has 25% less Flammability Magnitude. It now has 75% increased duration of Ignites on Enemies (previously 100%).
+- Ignite I:Now grants Supported Skills have 30% more Flammability Magnitude (previously 100%), and Ignites from Supported Skills deal Damage 20% faster.
+- Ignite II:Now grants Supported Skills have 40% more Flammability Magnitude (previously 150%), and Ignites from Supported Skills deal Damage 25% faster.
+- Ignite III:Now grants Supported Skills have 50% more Flammability Magnitude (previously 200%), and Ignites from Supported Skills deal Damage 30% faster (previously 15%).
 0.5.5 | * The Soul Core of Puhuarte now has a Limit of 1. It now grants 40% increased Ignite Magnitude when socketed into a Martial Weapon (previously 30% increased Flammability Magnitude), and +2% to Maximum Fire Resistance when socketed into Gloves (previously +1%).
 0.5.2 | * The Prismatic Rune in Remnant Encounters no longer provides Always Shocks to Monsters, and the resistances granted to Monsters by this has been reduced. It also now provides All Damage contributes to Flammability and Ignite Magnitude to Monsters. The damage gained as a random element benefit has been removed, but this is still present when Empowered by a Power Rune.
 0.5.0 | * The of Overpowering Waystone Modifier no longer causes Monsters to have increased Freeze Buildup, Shock Chance, or inflict increased Flammability Magnitude. It now causes Monsters to have increased Elemental Ailment Application.
@@ -119,7 +132,6 @@ Version | Changes
 - Effects which don't Hit but Ignite targets as though they did (such as from Incinerate or Ignited Ground) also inflict Flammability, but are not able to ignite targets until the target has 50% Flammability.
 0.2.0 | - Flammability now causes Cursed enemies to have -25% to Fire Resistance at Gem level 7 (previously -32%), scaling up to -29% at Gem level 20 (previously -36%).
 ## Supported By /52
-- Active Type: Spell, Area, Duration, Trappable, Totemable, Mineable, Multicastable, Triggerable, Fire, Cascadable, AppliesCurse, Unleashable, AreaSpell, UsableWhileMoving
 Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
 Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
 LifetapSupports any Skill, turning its Mana cost into a Life cost. Does not support Skills which reserve Spirit.
@@ -157,7 +169,7 @@ Fire MasterySupports Fire skills, granting them an additional level. Does not su
 Spell CascadeSupports Cascadable Spells, causing them to Cascade to either side of the target area, along a randomly chosen axis.
 Cursed GroundSupports Curse Skills. Supported Curse Skills create areas which Curse Enemies so long as they are within them.
 Doedre's UndoingSupports Curse Skills. Supported Skills create an area which Curses Enemies within it, and spawns Witchtoads in that area. Witchtoads leap at enemies that get close, and seek out Cursed enemies with higher aggression. Dark Consequences will be Triggered when they hit enemies with their leap, violently exploding the Witchtoad.
-Burning InscriptionSupports any Skill which creates Runic Inscriptions when Cast, causing those Runic Inscriptions to trigger Burning Inscription when they expire. Burning Inscription is a Spell which creates Ignited Ground based off of your Maximum Mana.
+Burning Inscription
 Potent ExposureSupports Skills which apply Exposure to Enemies, increasing the effect of applied Exposure.
 Considered CastingSupports Spell Skills that Hit Enemies and you cast yourself, boosting Damage at the cost of Cast Speed.
 ExpanseSupports any Skill that you use yourself, granting it significantly higher Area of Effect but causing it to gain a long cooldown. Cannot support Skills which already have a cooldown.

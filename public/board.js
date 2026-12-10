@@ -1,10 +1,11 @@
-// The board: two zones (today / 1.0) holding image cards and notes you can drag about.
+// The Scrapbook: one surface of screenshots and notes about the build. A card's zone still records its era for
+// Analyse ('pre' for cards from before 1.0, 'one' for 1.0), but no longer shows: what is added now is 1.0.
 import { state, api, saveBoard, on, emit, uid, h, $, $$, clamp, toast } from './core.js';
 
 const KINDS = ['auto', 'skill', 'support', 'gear', 'passive', 'mechanic', 'other'];
 const SOURCES = ['released', 'confirmed', 'leaked', 'rumour'];
-const planes = { pre: $('[data-plane="pre"]'), one: $('[data-plane="one"]') };
-const canvases = { pre: $('[data-canvas="pre"]'), one: $('[data-canvas="one"]') };
+const NEW_ZONE = 'one'; // 1.0 is here: what is added now is about 1.0
+const plane = $('#scrap-plane'), canvas = $('#scrap-canvas');
 const dragLayer = $('#drag-layer');
 const pointer = { x: 0, y: 0 };
 let selected = null;
@@ -15,24 +16,32 @@ const topZ = () => cards().reduce((m, c) => Math.max(m, c.z || 0), 0);
 const fileOf = (card) => (card.src || '').split('/').pop();
 const readingOf = (card) => state.readings[fileOf(card)];
 
-function zoneAt(x, y) {
-  for (const z of ['pre', 'one']) {
-    const r = canvases[z].getBoundingClientRect();
-    if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return z;
-  }
-  return null;
+function overCanvas(x, y) {
+  const r = canvas.getBoundingClientRect();
+  return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
 }
 
 function fitPlanes() {
-  for (const z of ['pre', 'one']) {
-    let w = 0, ht = 0;
-    for (const el of planes[z].children) { w = Math.max(w, el.offsetLeft + el.offsetWidth); ht = Math.max(ht, el.offsetTop + el.offsetHeight); }
-    planes[z].style.minWidth = `${w + 160}px`;
-    planes[z].style.minHeight = `${ht + 200}px`;
-    const n = cards().filter((c) => c.zone === z).length;
-    canvases[z].classList.toggle('empty', n === 0);
-    $(`[data-count="${z}"]`).textContent = n ? `${n} card${n === 1 ? '' : 's'}` : '';
-  }
+  let w = 0, ht = 0;
+  for (const el of plane.children) { w = Math.max(w, el.offsetLeft + el.offsetWidth); ht = Math.max(ht, el.offsetTop + el.offsetHeight); }
+  plane.style.minWidth = `${w + 160}px`;
+  plane.style.minHeight = `${ht + 200}px`;
+  const n = cards().length;
+  canvas.classList.toggle('empty', n === 0);
+  $('#scrap-count').textContent = n ? `${n} card${n === 1 ? '' : 's'}` : '';
+}
+
+// A board from the two-pane days kept today's cards on the left pane and 1.0's on the right, each placed in its own
+// pane. On one surface the 1.0 cards move across, past the right edge of today's, so nothing lands on top of
+// anything. Done once per board (the flag is saved with it).
+function unify(board) {
+  if (board.layout === 'scrapbook') return false;
+  const pre = board.cards.filter((c) => c.zone !== 'one');
+  const shift = pre.length ? Math.max(...pre.map((c) => (c.x || 0) + (c.w || 260))) + 120 : 0;
+  for (const c of board.cards) if (c.zone === 'one') c.x = (c.x || 0) + shift;
+  board.layout = 'scrapbook';
+  delete board.split;
+  return true;
 }
 
 function select(id) {
@@ -40,11 +49,24 @@ function select(id) {
   $$('.card').forEach((el) => el.classList.toggle('selected', el.dataset.id === id));
 }
 
+const removed = []; // cards taken off the board this session, newest last, so they can be put back
 function removeCard(card) {
   state.board.cards = cards().filter((c) => c.id !== card.id);
   $(`.card[data-id="${card.id}"]`)?.remove();
   if (selected === card.id) selected = null;
+  removed.push(card);
   fitPlanes(); saveBoard();
+  toast(card.type === 'note' ? 'Note removed.' : 'Card removed.', '', { label: 'Undo', run: undoRemove });
+  lastUndoToast = document.querySelector('#toasts .toast:last-child');
+}
+let lastUndoToast = null;
+function undoRemove() {
+  lastUndoToast?.remove(); lastUndoToast = null;
+  const card = removed.pop();
+  if (!card || cards().some((c) => c.id === card.id)) return;
+  cards().push(card);
+  plane.append(cardEl(card));
+  select(card.id); fitPlanes(); saveBoard();
 }
 
 function cardEl(card) {
@@ -67,7 +89,7 @@ function cardEl(card) {
       onclick: () => { card.source = SOURCES[(SOURCES.indexOf(card.source || 'confirmed') + 1) % SOURCES.length]; replace(card); saveBoard(); },
     }, card.source || 'confirmed'));
   }
-  bar.append(h('span', { class: 'grip' }), h('button', { class: 'card-x', title: 'Remove (Delete)', onclick: () => removeCard(card) }, '×'));
+  bar.append(h('span', { class: 'grip' }), h('button', { class: 'card-x', title: 'Remove (Delete)', 'aria-label': 'Remove this card', onclick: () => removeCard(card) }, '×'));
   el.append(bar);
 
   if (card.type === 'note') {
@@ -101,8 +123,8 @@ function cardEl(card) {
 function replace(card) {
   const old = $(`.card[data-id="${card.id}"]`);
   const fresh = cardEl(card);
-  if (old && old.parentElement === planes[card.zone]) old.replaceWith(fresh);
-  else { old?.remove(); planes[card.zone].append(fresh); }
+  if (old && old.parentElement === plane) old.replaceWith(fresh);
+  else { old?.remove(); plane.append(fresh); }
   fitPlanes();
   return fresh;
 }
@@ -123,18 +145,15 @@ function startDrag(e, card, el) {
     }
     el.style.left = `${ev.clientX - off.x}px`;
     el.style.top = `${ev.clientY - off.y}px`;
-    const z = zoneAt(ev.clientX, ev.clientY);
-    for (const k of ['pre', 'one']) canvases[k].classList.toggle('drop-target', k === z && k !== card.zone);
   };
   const up = (ev) => {
     window.removeEventListener('pointermove', move);
-    for (const k of ['pre', 'one']) canvases[k].classList.remove('drop-target');
+    window.removeEventListener('pointercancel', up);
     if (!moved) return;
     busyDrag = false;
-    const zone = zoneAt(ev.clientX, ev.clientY) || card.zone;
-    const pr = planes[zone].getBoundingClientRect();
-    if (zone !== card.zone && zone === 'one' && !card.source) card.source = 'confirmed';
-    card.zone = zone;
+    const ok = ev.type !== 'pointercancel' && overCanvas(ev.clientX, ev.clientY);
+    if (!ok) { el.classList.remove('dragging'); el.remove(); replace(card); return; } // dropped off the Scrapbook: it goes back
+    const pr = plane.getBoundingClientRect();
     card.x = Math.max(0, Math.round(ev.clientX - off.x - pr.left));
     card.y = Math.max(0, Math.round(ev.clientY - off.y - pr.top));
     card.z = topZ() + 1;
@@ -144,6 +163,7 @@ function startDrag(e, card, el) {
   };
   window.addEventListener('pointermove', move);
   window.addEventListener('pointerup', up, { once: true });
+  window.addEventListener('pointercancel', up, { once: true });
 }
 
 function startResize(e, card, el) {
@@ -153,51 +173,52 @@ function startResize(e, card, el) {
   const up = () => { window.removeEventListener('pointermove', move); fitPlanes(); saveBoard(); };
   window.addEventListener('pointermove', move);
   window.addEventListener('pointerup', up, { once: true });
+  window.addEventListener('pointercancel', up, { once: true });
 }
 
 // ---------- adding things ----------
-function spot(zone, i = 0) {
-  const r = canvases[zone].getBoundingClientRect();
-  const pr = planes[zone].getBoundingClientRect();
-  const inside = pointer.x >= r.left && pointer.x <= r.right && pointer.y >= r.top && pointer.y <= r.bottom;
-  const x = inside ? pointer.x - pr.left - 40 : 28 + canvases[zone].scrollLeft + (cards().filter((c) => c.zone === zone).length % 6) * 30;
-  const y = inside ? pointer.y - pr.top - 20 : 28 + canvases[zone].scrollTop + (cards().filter((c) => c.zone === zone).length % 6) * 30;
+function spot(i = 0) {
+  const pr = plane.getBoundingClientRect();
+  const inside = overCanvas(pointer.x, pointer.y);
+  const x = inside ? pointer.x - pr.left - 40 : 28 + canvas.scrollLeft + (cards().length % 6) * 30;
+  const y = inside ? pointer.y - pr.top - 20 : 28 + canvas.scrollTop + (cards().length % 6) * 30;
   return { x: Math.max(8, Math.round(x + i * 30)), y: Math.max(8, Math.round(y + i * 30)) };
 }
 
 const naturalSize = (src) => new Promise((res) => { const im = new Image(); im.onload = () => res({ w: im.naturalWidth, h: im.naturalHeight }); im.onerror = () => res({ w: 300, h: 200 }); im.src = src; });
 
-async function addImage(blob, zone, i = 0) {
-  if (!/^image\//.test(blob.type)) return toast('Only images can be dropped on the board.', 'bad');
-  const at = spot(zone, i);
+async function addImage(blob, i = 0) {
+  if (!/^image\//.test(blob.type)) return toast('Only images can be dropped in the Scrapbook.', 'bad');
+  const zone = NEW_ZONE, at = spot(i);
   try {
     const { src } = await api('/api/upload', { method: 'POST', raw: { body: blob, type: blob.type } });
     const size = await naturalSize(src);
     const card = { id: uid(), type: 'image', zone, src, x: at.x, y: at.y, w: clamp(Math.round(size.w * 0.6), 180, 340), label: '', kind: 'auto', z: topZ() + 1 };
     if (zone === 'one') card.source = 'confirmed';
     cards().push(card);
-    planes[zone].append(cardEl(card));
+    plane.append(cardEl(card));
     select(card.id); fitPlanes(); saveBoard();
   } catch (e) { toast(`Upload failed: ${e.message}`, 'bad'); }
 }
 
-function addNote(zone, text = '') {
-  const at = spot(zone);
+function addNote(text = '') {
+  const zone = NEW_ZONE, at = spot();
   const card = { id: uid(), type: 'note', zone, x: at.x, y: at.y, w: 260, text, z: topZ() + 1 };
   if (zone === 'one') card.source = 'confirmed';
   cards().push(card);
   const el = cardEl(card);
-  planes[zone].append(el);
+  plane.append(el);
   select(card.id); fitPlanes(); saveBoard();
   if (!text) el.querySelector('textarea').focus();
 }
 
-function tidy(zone) {
+function tidy() {
+  // by kind, notes last
   const order = (c) => (c.type === 'note' ? 99 : KINDS.indexOf(c.kind && c.kind !== 'auto' ? c.kind : readingOf(c)?.type || 'auto'));
-  const list = cards().filter((c) => c.zone === zone).sort((a, b) => order(a) - order(b) || a.y - b.y || a.x - b.x);
+  const list = cards().slice().sort((a, b) => order(a) - order(b) || a.y - b.y || a.x - b.x);
   if (!list.length) return;
   const colW = 264, gap = 18, pad = 24;
-  const cols = Math.max(1, Math.floor((canvases[zone].clientWidth - pad * 2 + gap) / (colW + gap)));
+  const cols = Math.max(1, Math.floor((canvas.clientWidth - pad * 2 + gap) / (colW + gap)));
   const heights = new Array(cols).fill(pad);
   for (const c of list) { c.w = colW; $(`.card[data-id="${c.id}"]`).style.width = `${colW}px`; }
   requestAnimationFrame(() => {
@@ -208,7 +229,7 @@ function tidy(zone) {
       heights[col] += el.offsetHeight + gap;
       el.style.left = `${c.x}px`; el.style.top = `${c.y}px`;
     }
-    canvases[zone].scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+    canvas.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
     fitPlanes(); saveBoard();
   });
 }
@@ -216,8 +237,8 @@ function tidy(zone) {
 // ---------- wiring ----------
 export function renderBoard() {
   if (busyDrag) return;
-  for (const z of ['pre', 'one']) planes[z].replaceChildren(...cards().filter((c) => c.zone === z).map(cardEl));
-  $('#view-board').style.setProperty('--split', state.board.split ?? 0.5);
+  if (unify(state.board)) saveBoard();
+  plane.replaceChildren(...cards().map(cardEl));
   requestAnimationFrame(fitPlanes);
 }
 
@@ -233,51 +254,52 @@ export function focusCard(id) {
 export function initBoard() {
   window.addEventListener('pointermove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
 
-  for (const z of ['pre', 'one']) {
-    const cv = canvases[z];
-    cv.addEventListener('dragover', (e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; cv.classList.add('drop-target'); });
-    cv.addEventListener('dragleave', () => cv.classList.remove('drop-target'));
-    cv.addEventListener('drop', (e) => {
-      e.preventDefault(); cv.classList.remove('drop-target');
-      pointer.x = e.clientX; pointer.y = e.clientY;
-      const files = [...e.dataTransfer.files].filter((f) => f.type.startsWith('image/'));
-      if (files.length) files.forEach((f, i) => addImage(f, z, i));
-      else {
-        const text = e.dataTransfer.getData('text/plain');
-        if (text) addNote(z, text); else toast('Nothing usable in that drop. Try saving the image first, or paste it.', 'bad');
-      }
-    });
-    cv.addEventListener('pointerdown', (e) => { if (e.target === cv || e.target === planes[z]) select(null); });
-    cv.addEventListener('dblclick', (e) => { if (e.target === cv || e.target === planes[z]) { pointer.x = e.clientX; pointer.y = e.clientY; addNote(z); } });
-    $(`[data-note="${z}"]`).addEventListener('click', () => addNote(z));
-    $(`[data-tidy="${z}"]`).addEventListener('click', () => tidy(z));
-  }
+  const cv = canvas;
+  cv.addEventListener('dragover', (e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; cv.classList.add('drop-target'); });
+  cv.addEventListener('dragleave', () => cv.classList.remove('drop-target'));
+  cv.addEventListener('drop', (e) => {
+    e.preventDefault(); cv.classList.remove('drop-target');
+    pointer.x = e.clientX; pointer.y = e.clientY;
+    const files = [...e.dataTransfer.files].filter((f) => f.type.startsWith('image/'));
+    if (files.length) files.forEach((f, i) => addImage(f, i));
+    else {
+      const text = e.dataTransfer.getData('text/plain');
+      if (text) addNote(text); else toast('Nothing usable in that drop. Try saving the image first, or paste it.', 'bad');
+    }
+  });
+  cv.addEventListener('pointerdown', (e) => { if (e.target === cv || e.target === plane) select(null); });
+  cv.addEventListener('dblclick', (e) => { if (e.target === cv || e.target === plane) { pointer.x = e.clientX; pointer.y = e.clientY; addNote(); } });
+  $('#scrap-note').addEventListener('click', () => addNote());
+  // a file picker, for anyone who does not know they can paste or drag screenshots in
+  $('#scrap-pick').addEventListener('click', () => {
+    const input = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*', multiple: true });
+    input.onchange = () => [...input.files].forEach((f, i) => addImage(f, i));
+    input.click();
+  });
+  $('#scrap-tidy').addEventListener('click', () => tidy());
+
+  // the guide: open until the player closes it, and back from the ? How to use button
+  const help = $('#scrap-help'), toggle = $('#scrap-help-toggle');
+  const showHelp = (on) => { help.hidden = !on; toggle.classList.toggle('on', on); localStorage.setItem('loom.scrap.help', on ? '1' : '0'); };
+  showHelp(localStorage.getItem('loom.scrap.help') !== '0');
+  toggle.addEventListener('click', () => showHelp(help.hidden));
+  $('#scrap-help-x').addEventListener('click', () => showHelp(false));
 
   document.addEventListener('paste', (e) => {
     if (state.view !== 'board') return;
     const typing = e.target.closest?.('input, textarea');
     const items = [...(e.clipboardData?.items || [])];
     const images = items.filter((i) => i.type.startsWith('image/')).map((i) => i.getAsFile()).filter(Boolean);
-    const zone = zoneAt(pointer.x, pointer.y) || 'pre';
-    if (images.length) { e.preventDefault(); images.forEach((f, i) => addImage(f, zone, i)); return; }
+    if (images.length) { e.preventDefault(); images.forEach((f, i) => addImage(f, i)); return; }
     if (typing) return;
     const text = e.clipboardData?.getData('text/plain');
-    if (text?.trim()) { e.preventDefault(); addNote(zone, text.trim()); }
+    if (text?.trim()) { e.preventDefault(); addNote(text.trim()); }
   });
 
   document.addEventListener('keydown', (e) => {
-    if (state.view !== 'board' || !selected || e.target.closest('input, textarea')) return;
+    if (state.view === 'board' && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.target.closest?.('input, textarea') && removed.length) { e.preventDefault(); undoRemove(); return; }
+    if (state.view !== 'board' || !selected || e.target.closest?.('input, textarea')) return;
     if (e.key === 'Delete' || e.key === 'Backspace') { const c = cards().find((x) => x.id === selected); if (c) removeCard(c); }
-  });
-
-  // divider between the two zones
-  const split = $('#zone-split');
-  split.addEventListener('pointerdown', (e) => {
-    e.preventDefault();
-    const box = $('#view-board').getBoundingClientRect();
-    const move = (ev) => { state.board.split = clamp((ev.clientX - box.left) / box.width, 0.18, 0.82); $('#view-board').style.setProperty('--split', state.board.split); };
-    window.addEventListener('pointermove', move);
-    window.addEventListener('pointerup', () => { window.removeEventListener('pointermove', move); saveBoard(); }, { once: true });
   });
 
   const lb = $('#lightbox');

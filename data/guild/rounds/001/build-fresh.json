@@ -1,0 +1,197 @@
+{
+ "id": "001-fresh",
+ "round": 1,
+ "persona": "fresh",
+ "personaName": "Fresh Exile",
+ "kind": "noob",
+ "revisedFrom": null,
+ "build": {
+  "title": "Sky Hammer: the Big Rock Sorceress",
+  "pitch": "A Stormweaver Sorceress who drops one giant Comet out of the sky, and every crit sets off a free Elemental Storm on top of it. One button, one huge number, and the whole screen goes blue and orange.",
+  "class": "Sorceress",
+  "ascendancy": "Stormweaver: Tempest Caller (Comet crits trigger Elemental Storm, so free extra storms), then Constant Gale (always on Arcane Surge, so faster casting for my slow rock), then Force of Will (20% of damage taken from Mana before Life), then Multiplying Squalls (+2 to Limit for Elemental Skills; I think that means more storms at once?)",
+  "engine": "Comet does the damage: it calls down a mass of ice for 212-787 to 318-1181 Cold damage on pre-1.0 poe2db numbers, with a 13% base crit chance. In 1.0 its base cast time goes to 2.4 seconds and the '+1 second to Total Cast Time' line is gone (released patch notes), so on paper it is about 20% slower than before, and Arcane Surge from Constant Gale is there to win that speed back. Frost Bomb goes down first: each pulse adds Elemental Exposure (20% at first, up to 50%), which I think lowers their resistances, and when it pops it leaves a Cold Infusion. Living Bomb plants a seed that leaves a Fire Infusion, and Comet eats a Fire Infusion to turn into a bigger 'ice and fire' blast (3.4 m radius instead of 2.8 m). In 1.0 the Infusions from Living Bomb and Frost Bomb are picked up automatically wherever they are (released patch notes), so I never have to run over and grab them. Every time Comet crits, Tempest Caller triggers Elemental Storm, so there is extra damage I never pressed for. Supports: Elemental Focus for 25% more Elemental Damage (it says it can't inflict ailments; I don't know what those are, so I'm guessing I don't need them?), Cold Penetration because the rock is cold, and Spell Echo so it drops twice.",
+  "skills": [
+   {
+    "name": "Comet",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Elemental Focus",
+     "Cold Penetration",
+     "Spell Echo"
+    ],
+    "why": "It's literally a meteor from the sky. Biggest number on the gem page. Spell Echo should make it fall twice? Spell Echo says 'Cascadable Spells' and Comet's tags say 'Repeatable', and I don't know if those are the same thing. Someone please check."
+   },
+   {
+    "name": "Frost Bomb",
+    "role": "utility",
+    "set": 1,
+    "supports": [],
+    "why": "Throw the blue ball first. It makes enemies take more elemental damage (Exposure), slows them with Chill so they stand still under the rock, and leaves a Cold Infusion that is collected automatically in 1.0."
+   },
+   {
+    "name": "Living Bomb",
+    "role": "trigger",
+    "set": 1,
+    "supports": [],
+    "why": "Plants a fire seed. When it pops it drops a Fire Infusion, and the next Comet uses it to become the fire-and-ice version with a bigger blast."
+   },
+   {
+    "name": "Elemental Storm",
+    "role": "trigger",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by Tempest Caller and triggered on Spell crits, so it's free and I don't need a button for it."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Wand or Staff: + to Level of all Spell Skills, increased Spell Damage, increased Critical Hit Chance for Spells, increased Cast Speed",
+    "why": "Bigger numbers on the rock and more crits so more free storms.",
+    "required": true
+   },
+   {
+    "slot": "offhand",
+    "name": "Rare Focus: + to maximum Energy Shield, increased Spell Damage, increased Cast Speed",
+    "why": "More shield and the rock comes down faster.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Robe: high Energy Shield, + to maximum Mana",
+    "why": "Force of Will takes damage from Mana, so more Mana means I live longer? I think?",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "Rare: Energy Shield, + to maximum Mana, resistances",
+    "why": "Someone told me I need resistances at 75%. I don't really know why yet.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare: + to Level of all Cold Spell Skills, increased Critical Hit Chance",
+    "why": "Higher gem level means a bigger rock.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare: + to maximum Mana, Cast Speed, resistances",
+    "why": "Mana and speed.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare: + to maximum Mana, Cast Speed, resistances",
+    "why": "Same again.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare: Movement Speed, Energy Shield, resistances",
+    "why": "Run away while the rock is falling.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Mana Flask",
+    "why": "Comet costs up to 173 mana, so I'll need these a lot.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Critical Hit Chance for Spells",
+    "why": "More crits means more free Elemental Storms and bigger hits.",
+    "nodes": []
+   },
+   {
+    "keyword": "Cast Speed",
+    "why": "Comet is 2.4 seconds in 1.0, which is really slow.",
+    "nodes": []
+   },
+   {
+    "keyword": "Cold Damage",
+    "why": "The rock is cold.",
+    "nodes": []
+   },
+   {
+    "keyword": "Area of Effect",
+    "why": "A bigger rock hits more monsters.",
+    "nodes": []
+   },
+   {
+    "keyword": "maximum Mana",
+    "why": "To pay for Comet and to soak damage with Force of Will.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Energy Shield from the gear, maybe 2,000-3,000 by maps (my guess, I haven't checked)",
+   "Force of Will: 20% of damage is taken from Mana before Life",
+   "Chill from Frost Bomb slows enemies down",
+   "Resistances: someone said get them to 75%, so I'll try",
+   "Comet makes you jump back when you target close to yourself, so that's a dodge??"
+  ],
+  "progression": {
+   "levelling": "Use whatever spells drop until Comet unlocks (it needs gem level 11, character level 41 or so). Pick up Frost Bomb at the very start because it's tier 1.",
+   "earlyMaps": "Frost Bomb, Living Bomb, then Comet on the pack. Get Tempest Caller and Constant Gale first.",
+   "endgame": "Push +levels on the weapon and amulet, stack spell crit, add Force of Will and Multiplying Squalls. Maybe swap Spell Echo for something better if it turns out not to work on Comet."
+  },
+  "playstyle": "Throw the blue ball, plant the fire seed, then hold Comet on the biggest pack. Wait for the boom. Storms go off on their own. Three buttons and the third one is the fun one. I worry a bit that the 2.4 s cast is a long time to stand still.",
+  "budget": "low",
+  "difficulty": 2,
+  "risks": [
+   "Comet's base cast time goes up to 2.4 s in 1.0 (released patch notes). It is slow and I could die mid-cast",
+   "I don't know if Spell Echo works on Comet ('Repeatable' vs 'Cascadable')",
+   "Elemental Focus stops ailments, which might stop Frost Bomb's Chill? Or only Comet's? Not sure",
+   "Comet costs up to 173 mana and Force of Will drains Mana too. I might run out",
+   "Stormweaver ascendancy numbers here are from pre-1.0 poe2db. I couldn't find Stormweaver changes in the 1.0 notes, but I'm not 100% sure",
+   "I have no idea about Chaos resistance or armour or evasion"
+  ],
+  "evidence": [
+   {
+    "claim": "Comet no longer has +1 s to Total Cast Time and has a 2.4 s base cast time",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 899",
+    "rank": "released"
+   },
+   {
+    "claim": "Infusions from Living Bomb and Frost Bomb are collected automatically wherever they are",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 895",
+    "rank": "released"
+   },
+   {
+    "claim": "Comet consumes a Fire Infusion for a bigger ice-and-fire blast (3.4 m vs 2.8 m), 13% base crit",
+    "source": "poe2db Comet page (pre-1.0 numbers)",
+    "rank": "memory"
+   },
+   {
+    "claim": "Tempest Caller triggers Elemental Storm on Spell crit; Constant Gale gives Arcane Surge; Force of Will; Multiplying Squalls +2 Limit",
+    "source": "poe2db Stormweaver page (pre-1.0)",
+    "rank": "memory"
+   },
+   {
+    "claim": "Frost Bomb applies Elemental Exposure (20% initially, up to 50%) and leaves a Cold Infusion",
+    "source": "poe2db Frost Bomb page (pre-1.0)",
+    "rank": "memory"
+   },
+   {
+    "claim": "Spell Echo makes a spell Echo once but only supports Cascadable Spells",
+    "source": "poe2db Spell Echo page (pre-1.0)",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "None yet: this is the first round, so there are no lessons to apply."
+  ],
+  "inCharacter": "OK so I saw the giant ice rock in the trailer and I HAD to. You press one button and the sky falls on everything! I honestly don't know what 'Exposure' or 'ailments' are, but the numbers go up, and the crits make free lightning storms. Is that how it works?? Please tell me it works."
+ },
+ "run": {
+  "secs": 86,
+  "lookups": 11,
+  "cost": 0.49736969999999997,
+  "agent": "claude"
+ }
+}

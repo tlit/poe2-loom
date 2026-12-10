@@ -1,0 +1,144 @@
+# poe2db: Impact_Shockwave
+# source: https://poe2db.tw/us/Impact_Shockwave
+# fetched: 2026-12-09T18:18:30.244Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
+
+- Impact Shockwave SupportGemImpactShockwave
+- Supported Gem /66
+Impact Shockwave
+Support
+Attack, AoE, Melee, Strike
+Category: Impact Shockwave
+Tier: 1
+Support Requirements: +5 Str
+Supports Melee Strike Skills and Wind Attack Skills, causing them to create an Aftershock that damages enemies around the target when they Heavy Stun an enemy.
+Supported Skills cause an Aftershock when they Heavy Stun an enemy, Damaging other enemies within 1.5 metres
+Aftershocks caused this way cannot Stun
+Place into a Skill's Support Gem socket in the Skills Panel to apply its effects to that Skill. You cannot have multiple Support Gems of the same Category socketed within one Skill.
+Show hidden stats
+## Skill Gems /3
+Tier | Gems
+1 | Boneshatter, Disengage
+3 | Staggering Palm, Wing Blast
+13 | Skeletal Brute
+## From /1
+Uncut Support Gem (Level 1)
+## Level Effect /1
+Acronym
+Stun, Melee, Aftershock, Heavy Stun
+Id
+ImpactShockwaveSupport
+BaseType
+Impact Shockwave
+Class
+Support Gems
+ItemType
+Metadata/Items/Gems/SupportGemImpactShockwave
+## Version history /4
+Version | Changes
+0.4.0 | - Impact Shockwave support now actually makes aftershocks, allowing interaction with aftershock-specific area and damage modifiers. Previously it was actually a variant of Melee Splash, which did not benefit from those. This also allows a strike to cause both an Impact Shockwave aftershock, and melee splash, from the same hit.
+- Impact Shockwave can now support non-strike Wind attacks.
+0.3.0 | - Fixed a bug where Siphoning Strike was not creating an Aftershock when supported by Impact Shockwave.
+0.2.0 | - Impact Shockwave now causes Supported Skills to cause an Aftershock when they Heavy Stun an Enemy, dealing the same damage to enemies within 1.8 metres (previously 2.0).
+- Fixed a bug where Impact Shockwave was not scaling with area modifiers.
+0.1.0e | * The Impact Shockwave Support now has an aftershock radius of 2 metres (from 1.4 metres).
+## Supported Gem /66
+Armour BreakerStrike with a forceful blow, knocking enemies back and weakening their Armour.
+BoneshatterAttack enemies with a melee Strike. The Strike will cause a Heavy Stun on enemies that are Primed for Stun. Upon causing a Heavy Stun it will also create a Shockwave, dealing a large amount of damage in an area.
+Perfect StrikeChannel to charge up your weapon with Fire. Releasing with Perfect Timing will create a damaging wave of intense Fire.
+Rapid AssaultPerform a series of six rapid stabs. The final stab inflicts Bleeding and leaves a spearhead stuck in the target, Maiming them for a duration. Detonator Skills will cause the stuck spearheads to explode, dealing further damage to the target and other nearby enemies.
+DisengageJump back as you rupture the earth in front of you with spearpoints, damaging enemies. Consumes the Parried Debuff on Hitting enemies to release a shockwave and grant you a Frenzy Charge. This skill can be used while using other skills, and causes Strikes and Projectiles to miss you while jumping. This skill cannot be Ancestrally Boosted.
+Blood HuntLunge at a target and skewers them. Hitting an enemy that has suffered Blood Loss will cause a blood explosion and also Consume Bleeding. This skill cannot be Ancestrally Boosted.
+Whirling SlashPerform a circular slash that kicks up a Whirlwind around you, Slowing enemies and Blinding them in its area of effect. Leaving the area collapses the storm, dealing damage and causing Knockback.
+Rhoa MountHarnesses a Companion Rhoa you can mount while you're wielding a Bow or Spear. While mounted you can use Bow, thrown Spear, and Mark Skills, and are much less slowed while using Skills, but being Hit will cause Heavy Stun buildup. While you aren't mounted, the Rhoa will attack your enemies alongside you with its beak, but can be damaged.
+TwisterWhip up a twister with a flick of your Spear. The twister moves forward erratically, Blinding and repeatedly Hitting enemies within. If a twister touches a Whirlwind from your other skills, it Consumes the Whirlwind to create additional twisters that deal more damage. Passing over Elemental Ground Surfaces or Consuming an elemental Whirlwind will grant twisters extra damage of that element.
+Tornado ShotFire a skyward shot that whips up a Tornado where it lands, dealing Physical damage over time and Hindering enemies standing in it. Arrows, thrown Spears and Crossbow bolts fired at the Tornado are sucked into it, causing the Tornado to spit out a ring of copied Projectiles. Copied Projectiles cannot be copied again, even by further Tornados.
+Whirlwind LanceThrow a Spear with enough force to kick up a Whirlwind where it lands, Slowing enemies and Blinding them in its area of effect. Entering the Whirlwind collapses it, dealing damage and causing Knockback. Consumes a Frenzy Charge if possible to create the Whirlwind with one more than its normal maximum number of stages.
+Primal StrikesPerform a Lightning-charged stab that can be chained into a combination of up to three attacks. The first two attacks conjure a charging Wildwood spirit if they Hit a Shocked enemy and refresh Shock duration. The third attack is a large swipe that inflicts Elemental Exposure, and can Consume Shock to conjure a stampede of spirits.
+Cull The WeakDash to an enemy and run them through, Culling enemies if their life is low enough. If this Attack kills at least one enemy, it grants you a Frenzy Charge, with higher Rarity monsters granting additional Charges. Enemies around you that can be Culled will be highlighted.
+Fangs of FrostPerform an icy stab that exploits enemies who are already off balance. Hitting a Parried target Consumes the Debuff to cause an explosion of frost and leave Chilled Ground.
+Wind Serpent's FuryConsume all Frenzy Charges to perform a gigantic spear thrust that Knocks Back enemies. For each Frenzy Charge consumed, a Wind Serpent follows in the spear's wake. Each Serpent also damages and Knocks Back enemies.
+RakeDash towards an enemy and perform a lacerating slash, inflicting Bleeding on all enemies struck.
+Raise ZombieConsume a Corpse or Power Charge to create a short-lived Zombie. Zombies created from Power Charges are Empowered and also create two additional non-empowered Zombies.
+Skeletal WarriorActivate to summon Reviving Skeletal Warriors.
+Skeletal ReaverActivate to summon aggressive, Reviving Skeletal Reavers that can enrage on Command. Skeletal Reavers do more Attack Damage and gain increased Attack speed based on their Rage
+Skeletal Reaver Minion
+Command: {0}
+Enrage
+Skeletal BruteActivate to summon hard-hitting, Reviving Skeletal Brutes that can Stun Primed enemies and Warcry on Command. This Warcry Intimidates nearby enemies and Consumes Freeze on enemies and allies to deal damage in an Area around them.
+Skeletal Brute Minion
+Command: {0}
+Bonebreaker
+UnearthRaise spikes of bone from the earth in front of you, damaging enemies. The bones of Corpses and dead Reviving Minions in the area are ripped out and reassembled into short-lived Bone Construct Minions that fight for you. Larger Corpses create more than one Bone Construct.
+Raging SpiritsWhile active, Fire Spells you use yourself will also summon Raging Spirits, which are short-lived flaming skulls that rush at nearby enemies and rapidly Attack them, ignoring commands. Enemies will not directly engage these Minions, and can pass through them.
+Flicker StrikeTeleport to an enemy and Strike them. Consumes Power Charges to perform additional teleporting Strikes on nearby enemies.
+Azmerian WolfSummons an ancient Reviving Azmerian Wolf that can howl, calling to spirits convening an Eternal Hunt on Command. It Maims when attacking foes, and can lunge to bite and inflict Bleeding, or howl to inspire nearby allies.
+Azmerian Wolf
+Command: {0}
+Whirling AssaultAdvance while hitting enemies around you with a series of spinning Strikes.
+Wind BlastBatter enemies at range by generating a gust of wind as you swing. Enemies will be Dazed and Knocked Back based on how close they are to you.
+Ice StrikePerform a fast icy Strike. Using this Attack three times in quick succession causes a final strike that is slower and more powerful.
+Killing PalmDash to an enemy and Strike them, Culling enemies if their life is low enough and performing additional dashing Strikes to other Cullable targets in range if your target was Culled. Each enemy killed by this strike grants a Power Charge, with higher Rarity monsters granting additional Charges. Enemies around you that can be Culled will be highlighted.
+Crushing FearDash to an enemy and Strike them, Culling enemies if their life is low enough. When this skill kills an enemy you draw out their final fears, crushing them to create a shockwave. Enemies around you that can be Culled will be highlighted.
+Shattering PalmDash to an enemy and Strike them with an Attack that manifests a wave of cold, coating nearby enemies in shards of ice. Dealing enough damage to these enemies will shatter the shards, causing an icy explosion that deals Attack damage.
+Shattering Palm
+Freezing Explosion
+Wolf PackActivate to summon a pack of Wolf Companions. The pack treated as a single Companion for effects that count or limit Companions, regardless of the number of Wolves in the pack.
+Cackling CompanionsActivate to summon a cackle of Hyena Companions. The cackle is treated as a single Companion for effects that count or limit Companions, regardless of the number of Hyenas in the cackle. Hyenas whoop when they first appear, Hindering nearby enemies, and have a chance to Maim enemies they Hit.
+MaulShapeshift into a Bear and rake enemies with your claws, generating Rage on Hit.
+RendShapeshift into a Wyvern and perform a wide slash with your wingtip claws. Consumes a Power Charge if possible to grant you a Buff that gives you extra Lightning damage. While you have the Buff, Rend covers a much larger area but is slower.
+PounceShapeshift into a Werewolf and leap to a target location, damaging enemies in an area around where you land. Predator's Mark will be Triggered targeting the highest Rarity enemy Hit, or if a Mark gem is socketed into this Skill, that Mark will be Triggered instead. Using this Skill allows any Wolf Minions you have to leap immediately.
+Pounce
+Predator's Mark
+Summon Wolf
+Tempest FlurryPerform a series of aggressive Strikes. When used in quick succession, the third use Strikes three times, and the fourth use performs a Final Strike that calls down a powerful Shocking bolt.
+Staggering PalmDash to an enemy and Strike them, instantly Heavily Stunning enemies which are Primed for Stun and performing additional dashing Strikes to other Primed targets in range if your first target was Stunned. Heavy Stunning an enemy with this Skill grants you a Buff that causes your Quarterstaff Attacks to also fire Projectiles for a short duration. Heavy Stunning additional enemies adds to the Buff's duration.
+Siphoning StrikeDash to a target and Strike them with your Quarterstaff. If the target is Shocked, Consume their Shock to release a Lightning shockwave around the target and grant you a Power Charge. This skill cannot be Ancestrally Boosted.
+PunchPerform an Unarmed Strike.
+Quarterstaff StrikeStrike with your Quarterstaff.
+Flail StrikeStrike with your Flail.
+Sword SlashStrike with your Sword.
+Sword SlashStrike with your Swords.
+Sword SlashStrike with your Sword.
+Axe SlashStrike with your Axe.
+Axe SlashStrike with your Axes.
+Axe SlashStrike with your Axe.
+Mace StrikeStrike with your Mace.
+Mace StrikeStrike with your Maces.
+Mace StrikeStrike with your Mace.
+Claw StabStrike with your Claw.
+Claw StabStrike with your Claws.
+Dagger StabStrike with your Dagger.
+Dagger StabStrike with your Daggers.
+Spear StabStrike with your Spear.
+Hand of ChayulaDash to an enemy and Strike them, triggering socketed Marks with increased effect and applying socketed Curses with increased duration.
+Summon Infernal HoundActivate to summon a Reviving Infernal Hound which Ignites enemies near it.
+Ruzhan, the Blazing SwordSummon Ruzhan, an invulnerable Flame Djinn Minion, to do your bidding. Ruzhan emerges to Strike enemies with his greatsword whenever you use a damaging Skill, and casts devastating Fire Spells when Commanded to do so.
+Ruzhan, the Blazing Sword
+Command: {0}
+Ancestral SpiritsThis skill is Triggered each time you summon a Totem, summoning an Ancestral Spirit Minion to fight for you. If the Totem dies then the Ancestral Spirit triggered by it's summoning will die too.
+Manifest WeaponManifest a copy of your main hand Melee Martial Weapon as an immortal Companion to fight by your side. In addition to its standard Strikes, the Manifested Weapon gains an additional Attack depending on its weapon type.
+Wing BlastShapeshift into a Wyvern and launch yourself backwards with a powerful wingbeat that Knocks Back enemies. Enemies Primed for Heavy Stun will be stunned, release a shockwave, and have a chance to grant you a Power Charge. This skill can be used while using other skills to interrupt them.
+ShredShapeshift into a Werewolf and lash out with a flurry of claw swipes. The first Attack can dash to faraway enemies and the final Attack Strikes twice. Attacking a Frozen enemy will create Ice Fragments, which are Projectiles that land and explode after a short delay.
+Shred
+Ice Fragments
+Lunar AssaultShapeshift into a Werewolf and swipe with your claws, projecting an arc of moonlight and ice forward in a crescent.
+Azmerian SwarmsWhile active, summons short-lived Azmerian Swarms when you kill enemies affected by Elemental Ailments or hit Rare or Unique enemies affected by Elemental Ailments. The swarms are untargetable Minions that pursue nearby enemies to Attack them and inflict Faerie Fire on Hit.
+Spirit VesselSummons a Shapeshifting Spirit Vessel Companion that uses copies of socketed Bear, Werewolf, and Wyvern Skills.
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

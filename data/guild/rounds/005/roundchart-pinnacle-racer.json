@@ -1,0 +1,596 @@
+{
+ "nodes": [
+  {
+   "id": "falling-thunder",
+   "label": "Falling Thunder",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Quarterstaff slam: 4 m cone, lightning and chaos; applies the Shock Siphoning consumes",
+   "detail": [
+    "437% at gem 20, 60% converted to lightning",
+    "One cone hit priced at 23k on asserted gear: 450-average staff, +400% increased, 40% crit at +200%",
+    "Heft counted ×1.10; Elemental Penetration counted ×1.0 at a 120% cost multiplier",
+    "Knockback support gives Empire's Grasp a real source",
+    "Plants you for 0.83 s"
+   ],
+   "supports": [
+    "Heft",
+    "Elemental Penetration",
+    "Knockback"
+   ]
+  },
+  {
+   "id": "siphoning-strike",
+   "label": "Siphoning Strike",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Dashes in, consumes Shock for a Power Charge; 1.3 per Shock with Profusion",
+   "detail": [
+    "1.0: Shocks get +20% magnitude (line 637)",
+    "Priced at 0.78 charges per strike (60% Shock on boss)",
+    "If Shock lands only 30%, the cycle grows to ~8 s and the floor drops to ~105k",
+    "Its own damage counted as 0"
+   ],
+   "supports": [
+    "Charge Profusion I"
+   ]
+  },
+  {
+   "id": "power-charges",
+   "label": "Power Charges",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Bank of 4: 3 Siphoning-plus-slam pairs give 3.96, no overflow",
+   "detail": [
+    "Siphoning: 0.78 per strike",
+    "Remnants via Powertread: ~0.33/s with Thirst for Power",
+    "Overflowing Power is the only +1 left (line 806)",
+    "Well of Power: ~25 mana/s from charges (from memory)"
+   ]
+  },
+  {
+   "id": "powertread",
+   "label": "Powertread",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "1.0 boots: 20% of remnants become Power Charge remnants",
+   "detail": [
+    "Lines 291–295; existing copies are not changed, so it must be a 1.0 drop",
+    "Upgrade only: without it the cycle is ~6.2 s and the floor ~128k (−9%)",
+    "'+1 maximum Power Charges' is not in the 1.0 rework lines: unverified"
+   ]
+  },
+  {
+   "id": "into-the-breach",
+   "label": "Into the Breach",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "From Waking Dream: Flames of Chayula every ~1.3 s; purple ones add chaos",
+   "detail": [
+    "Gem page: breach flame chaos addition 7%, purple Flames only",
+    "No Choice of Power, so Flame colours are random",
+    "Flames are remnants: they feed Powertread and Transmutation",
+    "Flames give life and mana leech"
+   ]
+  },
+  {
+   "id": "unravelling",
+   "label": "Unravelling",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "1.0 option: Chaos damage contributes to Flammability and Ignite",
+   "detail": [
+    "Line 761; requires Waking Dream in 1.0 (line 759)",
+    "The slam's only route into Ignite: Falling Thunder has no fire",
+    "Ignite fuel is the chaos share; pinnacle Ailment Threshold against 4–10% chaos is unpriced"
+   ]
+  },
+  {
+   "id": "fireflower",
+   "label": "Fireflower",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Take 100 Fire damage when you Ignite: starts the charm chain",
+   "detail": [
+    "About 30 damage per second after resistance at ~1.2 Ignites/s",
+    "+10–15 Spirit, 30–40% increased Mana Regeneration",
+    "No 1.0 change in the notes"
+   ]
+  },
+  {
+   "id": "ruby-charm",
+   "label": "Ruby Charm",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Two Rubies, used when you take Fire damage from a Hit (20 of 40 charges)",
+   "detail": [
+    "Both fire together on one Fireflower hit",
+    "Bloom refill: ~3.7 charges/s each, one use every ~5.4 s",
+    "Fire resistance not counted as defence"
+   ]
+  },
+  {
+   "id": "bijouborne",
+   "label": "Bijouborne",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Belt: extra Charm slots, more charm charges, grants Cast on Charm Use",
+   "detail": [
+    "Grants Skill: Level 11 Cast on Charm Use",
+    "1.0 implicit is 1–2 Charm slots (line 1492)",
+    "20–30% increased Charm Charges gained"
+   ]
+  },
+  {
+   "id": "cast-on-charm-use",
+   "label": "Cast on Charm Use",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "2 Energy per charm charge used; triggers Conductivity",
+   "detail": [
+    "Sheet: 68.8 Energy (gem 20 + quality)",
+    "Item-granted at level 11: +30% Energy, no quality, so 52 per Ruby",
+    "Two Rubies together give ~104 against the 70 cap, so one cast per Fireflower hit"
+   ]
+  },
+  {
+   "id": "conductivity",
+   "label": "Conductivity",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "−29% Lightning Resistance on the boss for 7.4 s",
+   "detail": [
+    "0.70 s cast, so a 70 Energy cap",
+    "1.5 s delay before it applies",
+    "Cast every ~5.4 s against a 7.4 s duration if the Ignite keeps landing"
+   ]
+  },
+  {
+   "id": "hollow-mask",
+   "label": "The Hollow Mask",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Grants Wildwood's Gifts; 15% extra PDR; remnant reservation efficiency",
+   "detail": [
+    "Runemastered Hewn Mask: 54 base Runic Ward for Kalguur to overflow",
+    "−10% to all Elemental Resistances",
+    "No 1.0 change in the notes"
+   ]
+  },
+  {
+   "id": "wildwoods-gifts",
+   "label": "Wildwood's Gifts",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Granted skill: an Ancient Bloom every ~1.21 s within 8.5 m",
+   "detail": [
+    "Left unsupported so charges land at once",
+    "Spirit cost not read"
+   ]
+  },
+  {
+   "id": "ancient-blooms",
+   "label": "Ancient Blooms",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Pickups: 5 charm, life flask and mana flask charges each",
+   "detail": [
+    "~0.46 collected per second on a boss",
+    "Count as remnants for Powertread and Transmutation: 0.5 observation, 1.0 unverified",
+    "Bloom-fed mana flask ~70/s is from memory"
+   ]
+  },
+  {
+   "id": "explosive-transmutation",
+   "label": "Explosive Transmutation",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Explodes at each picked-up remnant; costs Runic Ward. Packs only",
+   "detail": [
+    "~23 Ward per pickup; Ward net −5/s once overflow runs out",
+    "Elemental Discharge consumes Ignites (1.0: scales with gem level, line 1193)",
+    "Counted as 0 in the boss floor",
+    "Pickup rule: none under the boss for 5 s after a charged slam"
+   ],
+   "supports": [
+    "Elemental Discharge"
+   ]
+  },
+  {
+   "id": "empires-grasp",
+   "label": "Empire's Grasp",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Reversed knockback pulls packs into the cone and onto remnants",
+   "detail": [
+    "Knockback support is the real source",
+    "~1,300 armour",
+    "New 1.0 copies lose global Physical (line 394); Sundered Armour line unused"
+   ]
+  },
+  {
+   "id": "chayulas-gift",
+   "label": "Chayula's Gift",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Chaos res doubled to 85% cap; 1.0: 20% of Physical taken as Chaos",
+   "detail": [
+    "Line 763",
+    "Layered with ~4,800 Life, ~3,000 Armour, 15% PDR, Stone Runes",
+    "No evasion, block or second pool; Sap of Nightmares leech is unpriced"
+   ]
+  },
+  {
+   "id": "charged-slam",
+   "label": "Charged slam",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "4 charges cashed into cone + 12 piercing projectiles: 851k; floor 140k/s",
+   "detail": [
+    "Conservative ×6 reading, half the projectiles landing",
+    "Cycle 5.7 s: 920k, ~137k hit DPS plus ~3k Ignite",
+    "~3.6 min on a 30M boss at the floor; ~350k optimistic",
+    "Projectiles priced at the full cone hit: their own damage line is unread"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "falling-thunder",
+   "to": "siphoning-strike",
+   "kind": "enables",
+   "label": "applies Shock"
+  },
+  {
+   "from": "siphoning-strike",
+   "to": "power-charges",
+   "kind": "triggers",
+   "label": "consumes Shock"
+  },
+  {
+   "from": "into-the-breach",
+   "to": "powertread",
+   "kind": "enables",
+   "label": "Flames are remnants"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "powertread",
+   "kind": "enables",
+   "label": "Blooms are remnants"
+  },
+  {
+   "from": "powertread",
+   "to": "power-charges",
+   "kind": "converts",
+   "label": "remnants to charges"
+  },
+  {
+   "from": "power-charges",
+   "to": "charged-slam",
+   "kind": "scales",
+   "label": "3 projectiles each"
+  },
+  {
+   "from": "falling-thunder",
+   "to": "charged-slam",
+   "kind": "enables",
+   "label": "cashes out charges"
+  },
+  {
+   "from": "into-the-breach",
+   "to": "falling-thunder",
+   "kind": "scales",
+   "label": "purple chaos addition"
+  },
+  {
+   "from": "falling-thunder",
+   "to": "unravelling",
+   "kind": "enables",
+   "label": "chaos share"
+  },
+  {
+   "from": "unravelling",
+   "to": "fireflower",
+   "kind": "triggers",
+   "label": "chaos Ignites"
+  },
+  {
+   "from": "fireflower",
+   "to": "ruby-charm",
+   "kind": "triggers",
+   "label": "self Fire hit"
+  },
+  {
+   "from": "bijouborne",
+   "to": "cast-on-charm-use",
+   "kind": "enables",
+   "label": "grants level 11"
+  },
+  {
+   "from": "ruby-charm",
+   "to": "cast-on-charm-use",
+   "kind": "triggers",
+   "label": "charges into Energy"
+  },
+  {
+   "from": "cast-on-charm-use",
+   "to": "conductivity",
+   "kind": "triggers",
+   "label": "casts"
+  },
+  {
+   "from": "conductivity",
+   "to": "charged-slam",
+   "kind": "scales",
+   "label": "−29% Lightning res"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "wildwoods-gifts",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "wildwoods-gifts",
+   "to": "ancient-blooms",
+   "kind": "enables",
+   "label": "spawns"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "ruby-charm",
+   "kind": "sustains",
+   "label": "charm charges"
+  },
+  {
+   "from": "ancient-blooms",
+   "to": "explosive-transmutation",
+   "kind": "triggers",
+   "label": "pickup"
+  },
+  {
+   "from": "into-the-breach",
+   "to": "explosive-transmutation",
+   "kind": "triggers",
+   "label": "pickup"
+  },
+  {
+   "from": "explosive-transmutation",
+   "to": "unravelling",
+   "kind": "conflicts",
+   "label": "Discharge eats Ignite"
+  },
+  {
+   "from": "falling-thunder",
+   "to": "empires-grasp",
+   "kind": "enables",
+   "label": "Knockback reversed"
+  },
+  {
+   "from": "empires-grasp",
+   "to": "explosive-transmutation",
+   "kind": "scales",
+   "label": "packs onto remnants"
+  },
+  {
+   "from": "chayulas-gift",
+   "to": "charged-slam",
+   "kind": "sustains",
+   "label": "survive the plant"
+  }
+ ],
+ "groups": [
+  {
+   "id": "charge-engine",
+   "label": "Charge engine",
+   "note": "",
+   "nodes": [
+    "falling-thunder",
+    "siphoning-strike",
+    "power-charges",
+    "powertread",
+    "charged-slam"
+   ]
+  },
+  {
+   "id": "ignite-loop",
+   "label": "Ignite to curse",
+   "note": "",
+   "nodes": [
+    "into-the-breach",
+    "unravelling",
+    "fireflower",
+    "ruby-charm",
+    "bijouborne",
+    "cast-on-charm-use",
+    "conductivity"
+   ]
+  },
+  {
+   "id": "remnant-field",
+   "label": "Remnant field",
+   "note": "",
+   "nodes": [
+    "hollow-mask",
+    "wildwoods-gifts",
+    "ancient-blooms",
+    "explosive-transmutation"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defences",
+   "note": "",
+   "nodes": [
+    "chayulas-gift",
+    "empires-grasp"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Flames not all purple",
+   "detail": "No Choice of Power is taken, so Flames of Chayula come in random colours and only purple ones add the 7% chaos, not the 25% priced into every slam. The whole Fireflower → Ruby → Conductivity loop rests on a thin chaos share igniting a pinnacle boss, raised by the Crit Engineer (fact-check), Ailment Scholar, Attack Savant, Minion Conductor, Resource Alchemist and Trigger Architect.",
+   "severity": "high",
+   "factcheck": true,
+   "by": [
+    "The Crit Engineer",
+    "The Ailment Scholar",
+    "The Attack Savant",
+    "The Minion Conductor",
+    "The Resource Alchemist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "into-the-breach",
+    "unravelling",
+    "fireflower"
+   ]
+  },
+  {
+   "title": "Floor built on asserted gear",
+   "detail": "The 23k cone needs a 450-average quarterstaff, +400% increased and 40% crit at +200% with no crit nodes named, which makes the floor about ten times every other build's. Every critic asked for stated gear and a rare baseline before anything is multiplied by 6.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Defence Auditor",
+    "The Minion Conductor",
+    "The Resource Alchemist",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "falling-thunder",
+    "charged-slam"
+   ]
+  },
+  {
+   "title": "Charm cast is level 11",
+   "detail": "Bijouborne grants level 11 Cast on Charm Use with +30% Energy and no quality, so one Ruby gives 52, not 68.8, and one small node will not reach 70. Both Rubies fire together, so Conductivity still triggers per Fireflower hit, as the Attack Savant and Trigger Architect (fact-checks) and the Ailment Scholar noted.",
+   "severity": "medium",
+   "factcheck": true,
+   "by": [
+    "The Attack Savant",
+    "The Trigger Architect",
+    "The Ailment Scholar"
+   ],
+   "nodes": [
+    "cast-on-charm-use",
+    "bijouborne",
+    "ruby-charm"
+   ]
+  },
+  {
+   "title": "Projectile damage unread",
+   "detail": "The projectiles are priced at the full cone hit times ×6, but the page does not say they deal the cone's damage. The 1.0 quality line is also left unread while a 20%-quality gem is socketed, as raised by the Ailment Scholar and Crit Engineer.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Ailment Scholar",
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "charged-slam",
+    "power-charges"
+   ]
+  },
+  {
+   "title": "Spirit likely overspent",
+   "detail": "Five persistent skills reserve Spirit and only two are priced. The Minion Conductor counts an overspend, which would cost Kalguur first and then the Conductivity trigger.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Minion Conductor"
+   ],
+   "nodes": [
+    "into-the-breach",
+    "wildwoods-gifts",
+    "explosive-transmutation"
+   ]
+  },
+  {
+   "title": "Thin layers while planted",
+   "detail": "The slam plants you for 0.83 s and Siphoning Strike dashes into the boss three times a cycle, on 4,800 Life, 3,000 Armour and 15% PDR with no evasion, block or second pool. Leech on a 19% chaos share has no number, as the Defence Auditor and Trigger Architect said.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Defence Auditor",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "chayulas-gift",
+    "siphoning-strike"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Remnants become Power Charges",
+   "detail": "The Ailment Scholar called Powertread's remnant-to-charge roll the most original remnant idea of the round, and the Minion Conductor and Trigger Architect liked that it is marked as an upgrade with the −9% loss priced.",
+   "value": "high",
+   "by": [
+    "The Ailment Scholar",
+    "The Minion Conductor",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "powertread",
+    "power-charges"
+   ]
+  },
+  {
+   "title": "Earned Empire's Grasp pull",
+   "detail": "Every critic noted that the Knockback support on Falling Thunder gives Empire's Grasp a real source. It is the only build this round where the reversed pull is earned, and it drags packs onto the remnants.",
+   "value": "high",
+   "by": [
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Defence Auditor",
+    "The Minion Conductor",
+    "The Resource Alchemist",
+    "The Trigger Architect",
+    "The Ailment Scholar"
+   ],
+   "nodes": [
+    "empires-grasp",
+    "falling-thunder"
+   ]
+  },
+  {
+   "title": "Charge bank never overflows",
+   "detail": "The Crit Engineer, Defence Auditor and Resource Alchemist praised 3 Siphoning-plus-slam pairs landing on 3.96 against a bank of 4. The Resource Alchemist added that Siphoning Strike consuming the slam's own Shock is a tidy self-supplying loop.",
+   "value": "medium",
+   "by": [
+    "The Crit Engineer",
+    "The Defence Auditor",
+    "The Resource Alchemist",
+    "The Attack Savant"
+   ],
+   "nodes": [
+    "siphoning-strike",
+    "power-charges"
+   ]
+  }
+ ]
+}

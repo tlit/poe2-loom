@@ -1,0 +1,439 @@
+{
+ "nodes": [
+  {
+   "id": "killing-palm",
+   "label": "Killing Palm",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Quarterstaff Strike that dashes between enemies and builds Power Charges",
+   "detail": [
+    "Dashes and strikes 2–4 additional targets in 1.0 (patch notes line 995)",
+    "Finishes low-health enemies",
+    "Rapid Attacks II is now 20% attack speed (line 1278)",
+    "Rage III and Ancestral Call II kept from the screenshot; their 1.0 wording is unchecked"
+   ],
+   "supports": [
+    "Rapid Attacks II",
+    "Charge Profusion II",
+    "Rage III",
+    "Ancestral Call II"
+   ]
+  },
+  {
+   "id": "way-of-the-stonefist",
+   "label": "Way of the Stonefist",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Second ascendancy pick: turns Lochtonial Caress into its Stone-Fist version",
+   "detail": [
+    "Stone-Fist glove mods cut in 1.0: +2% crit, 22% area, 33% faster ES recharge start (lines 770–774)",
+    "Per-level mods are now per 2 levels",
+    "Take it only once you own the gloves"
+   ]
+  },
+  {
+   "id": "lochtonial-caress",
+   "label": "Lochtonial Caress",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Stone-Fist gloves: 5–10% chance to grant Power Charges to Allies in Presence",
+   "detail": [
+    "Aim for 8% or more on the Power Charge roll",
+    "Runeforging at the Verisium Anvil rerolls the numbers; only the charge roll matters",
+    "Unknown whether 'Allies in your Presence' includes you or only the ghosts",
+    "Upgrade, not required (lesson L7)"
+   ]
+  },
+  {
+   "id": "runic-ward",
+   "label": "Runic Ward",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Extra buffer from the runeforged gloves; soaks hits first",
+   "detail": [
+    "Size unknown until crafted"
+   ]
+  },
+  {
+   "id": "power-charges",
+   "label": "Power Charges",
+   "type": "resource",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Built by Palm and the gloves, spent by Hollow Form for bigger ghosts",
+   "detail": [
+    "The purple balls circling you, with a count on the buff bar",
+    "Charge Profusion II: chance for an extra charge whenever one is granted"
+   ]
+  },
+  {
+   "id": "hollow-form",
+   "label": "Hollow Form",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Ascendancy channel: spends charges and calls ghosts that use Whirling Assault",
+   "detail": [
+    "From Hollow Form Technique, the first ascendancy pick",
+    "The build leaves its sockets empty; the guide puts the four supports here (line 1118)",
+    "It's a channel: hold it, don't tap it"
+   ],
+   "supports": []
+  },
+  {
+   "id": "charge-lockout",
+   "label": "No charges mid-form",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "1.0: you cannot gain Power Charges while using Hollow Form",
+   "detail": [
+    "Patch notes line 769 (released)",
+    "Forces a separate Palm refill phase between ghost windows"
+   ]
+  },
+  {
+   "id": "whirling-assault",
+   "label": "Whirling Assault",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Spinning staff attack the ghosts use; socketed into Hollow Form",
+   "detail": [
+    "1.0: 1.5 s added attack time, quality gives Stun Buildup, no more area per level (line 1001)",
+    "Heavy Swing: 35% more melee physical, 10% less attack speed",
+    "Brutality I replaces Blindside, which can no longer be obtained (lines 1149, 1157)",
+    "Heightened Charges: 25% chance to double the benefit of spent charges (line 1223)"
+   ],
+   "supports": [
+    "Heavy Swing",
+    "Heightened Charges",
+    "Magnified Area II",
+    "Brutality I"
+   ]
+  },
+  {
+   "id": "ghost-illusions",
+   "label": "Ghost copies",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Illusions that spin through the pack with the socketed Whirling Assault",
+   "detail": [
+    "Source: a web search snippet of the wiki page (the page itself was blocked)",
+    "Number of ghosts and how many times each attacks is unchecked"
+   ]
+  },
+  {
+   "id": "ghost-spin-damage",
+   "label": "Ghost tornado damage",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Whole screen of spinning ghosts; the build estimates about 14k boss DPS",
+   "detail": [
+    "3,000 × 6 hits × 2 ghosts ÷ 1.7 s, then × 2/3 for Palm refill time",
+    "Guessed, with no baseline; the 1.7 s use time is wrong (≥2.1 s)",
+    "Fallback: press Whirling Assault yourself for about half the damage"
+   ]
+  },
+  {
+   "id": "well-of-power",
+   "label": "Well of Power",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Instilled on the amulet; covers most of the Mana cost",
+   "detail": [
+    "Straight from the guide",
+    "Mana Flask covers the gap before it's on"
+   ]
+  },
+  {
+   "id": "evasion-es",
+   "label": "Evasion / Energy Shield",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "ES and Evasion first, Life second: about 15k Evasion, 4k ES, 2k Life",
+   "detail": [
+    "60–70% evade chance is a guess",
+    "Chaos resistance 0% in early maps, 30% at endgame",
+    "Thawing Charm for Freeze; no Stun answer while channelling"
+   ]
+  },
+  {
+   "id": "wind-dancer",
+   "label": "Wind Dancer",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Always-on Monk evasion buff; sockets left empty on purpose",
+   "detail": [
+    "Named from memory; its 1.0 wording is unchecked"
+   ],
+   "supports": []
+  },
+  {
+   "id": "runic-meridians",
+   "label": "Runic Meridians",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Rune-only sockets on helmet, body, gloves and boots",
+   "detail": [
+    "Aldur's Legacy Runes can't go in them in 1.0 (line 1356)",
+    "No damage or defence line says which runes go in"
+   ]
+  },
+  {
+   "id": "hollow-focus",
+   "label": "Hollow Focus Technique",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: the guide's ascendancy pick for Hollow Form",
+   "detail": [
+    "The guide takes it alongside Runic Meridians",
+    "The build left its fourth pick unknown"
+   ]
+  },
+  {
+   "id": "rend",
+   "label": "Rend",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: a guide skill, along with Pounce, Ghost Dance and Charge Regulation",
+   "detail": [
+    "The guide also splits skills across weapon sets",
+    "Role in this build not yet checked"
+   ],
+   "supports": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "killing-palm",
+   "to": "power-charges",
+   "kind": "enables",
+   "label": "builds charges"
+  },
+  {
+   "from": "way-of-the-stonefist",
+   "to": "lochtonial-caress",
+   "kind": "converts",
+   "label": "Stone-Fist version"
+  },
+  {
+   "from": "lochtonial-caress",
+   "to": "power-charges",
+   "kind": "enables",
+   "label": "8% charge roll"
+  },
+  {
+   "from": "lochtonial-caress",
+   "to": "runic-ward",
+   "kind": "enables",
+   "label": "runeforged"
+  },
+  {
+   "from": "power-charges",
+   "to": "hollow-form",
+   "kind": "scales",
+   "label": "spent for bonus"
+  },
+  {
+   "from": "hollow-form",
+   "to": "charge-lockout",
+   "kind": "triggers",
+   "label": "while channelling"
+  },
+  {
+   "from": "charge-lockout",
+   "to": "power-charges",
+   "kind": "conflicts",
+   "label": "no refill mid-spin"
+  },
+  {
+   "from": "whirling-assault",
+   "to": "hollow-form",
+   "kind": "enables",
+   "label": "socketed skill"
+  },
+  {
+   "from": "hollow-form",
+   "to": "ghost-illusions",
+   "kind": "triggers",
+   "label": "calls ghosts"
+  },
+  {
+   "from": "ghost-illusions",
+   "to": "ghost-spin-damage",
+   "kind": "scales",
+   "label": "spin everything"
+  },
+  {
+   "from": "well-of-power",
+   "to": "killing-palm",
+   "kind": "sustains",
+   "label": "mana cost"
+  },
+  {
+   "from": "wind-dancer",
+   "to": "evasion-es",
+   "kind": "scales",
+   "label": "evasion buff"
+  },
+  {
+   "from": "runic-meridians",
+   "to": "evasion-es",
+   "kind": "scales",
+   "label": "rune sockets"
+  },
+  {
+   "from": "runic-ward",
+   "to": "evasion-es",
+   "kind": "scales",
+   "label": "soaks hits first"
+  },
+  {
+   "from": "evasion-es",
+   "to": "hollow-form",
+   "kind": "sustains",
+   "label": "survive the channel"
+  },
+  {
+   "from": "hollow-focus",
+   "to": "hollow-form",
+   "kind": "scales",
+   "label": "guide's pick"
+  },
+  {
+   "from": "rend",
+   "to": "ghost-spin-damage",
+   "kind": "scales",
+   "label": "guide skill"
+  }
+ ],
+ "groups": [
+  {
+   "id": "from-screenshots",
+   "label": "From the screenshots",
+   "note": "Hollow Form with Whirling Assault, Killing Palm's socket set, Stonefist gloves and runeforge, Well of Power, ES and Evasion first",
+   "nodes": [
+    "hollow-form",
+    "whirling-assault",
+    "killing-palm",
+    "way-of-the-stonefist",
+    "lochtonial-caress",
+    "runic-ward",
+    "well-of-power",
+    "evasion-es"
+   ]
+  },
+  {
+   "id": "charge-loop",
+   "label": "Charge and ghosts",
+   "note": "Palm to full, Hollow Form to spend, no charges while the ghosts spin",
+   "nodes": [
+    "power-charges",
+    "charge-lockout",
+    "ghost-illusions",
+    "ghost-spin-damage"
+   ]
+  },
+  {
+   "id": "extra-layers",
+   "label": "Extra layers",
+   "note": "",
+   "nodes": [
+    "wind-dancer",
+    "runic-meridians"
+   ]
+  },
+  {
+   "id": "missing-from-guide",
+   "label": "Missing from guide",
+   "note": "",
+   "nodes": [
+    "hollow-focus",
+    "rend"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Supports on the wrong gem",
+   "detail": "The judge and five critics (the Pinnacle Bosser, Diablo Convert, Returning Casual, Hardcore Survivalist and League-Start Guide Writer) point out that the four supports belong in Hollow Form's sockets, routed to Whirling Assault by line 1118, while the build lists them on Whirling Assault and leaves Hollow Form empty. Newcomers will look for sockets on a gem that has none, and the Off-Meta Alchemist adds that Heightened Charges does nothing on a skill that consumes no charges.",
+   "severity": "high",
+   "source": "both",
+   "factcheck": false,
+   "nodes": [
+    "hollow-form",
+    "whirling-assault"
+   ]
+  },
+  {
+   "title": "DPS maths has no base",
+   "detail": "The Pinnacle Bosser's fact-check shows a use can't take 1.7 s, because line 1001 adds 1.5 s on top of the swing and Heavy Swing slows it, so 2.1 s or more. The Off-Meta Alchemist adds that images attack once and vanish, and every critic notes that the 2 ghosts × 6 hits figure is invented, so 14k is overstated.",
+   "severity": "high",
+   "source": "critics",
+   "factcheck": true,
+   "nodes": [
+    "ghost-spin-damage",
+    "ghost-illusions",
+    "whirling-assault"
+   ]
+  },
+  {
+   "title": "Chaos res too thin",
+   "detail": "All seven critics called 0% chaos resistance in early maps too low for a 2k-Life character who stands still to channel; the Hardcore Survivalist called it a death notice. The Juiced Farmer and Hardcore Survivalist also note there is no Stun answer, and the League-Start Guide Writer says 'flask timing' is not a bleed or poison answer.",
+   "severity": "medium",
+   "source": "critics",
+   "factcheck": false,
+   "nodes": [
+    "evasion-es"
+   ]
+  },
+  {
+   "title": "Hollow Focus pick missing",
+   "detail": "The judge says the guide takes Hollow Focus Technique as well as Runic Meridians, while this build leaves its fourth pick as 'whatever sits next to Hollow Form'. The Diablo Convert called that a shrug, and the Off-Meta Alchemist says no line uses the rune sockets at all.",
+   "severity": "medium",
+   "source": "both",
+   "factcheck": false,
+   "nodes": [
+    "hollow-focus",
+    "runic-meridians"
+   ]
+  },
+  {
+   "title": "Rend and movement missing",
+   "detail": "The judge lists Rend, Pounce, Ghost Dance, Charge Regulation and the guide's weapon-set split as missed. The build has no movement skill beyond Palm's dash and no second weapon set.",
+   "severity": "medium",
+   "source": "guide",
+   "factcheck": false,
+   "nodes": [
+    "rend",
+    "killing-palm"
+   ]
+  },
+  {
+   "title": "Boss loop unclear",
+   "detail": "The Juiced Farmer says Palm grants charges on kills, so a lone boss gives none and the refill phase stalls. The Pinnacle Bosser and Returning Casual note that 'press Hollow Form once' contradicts it being a channel you hold.",
+   "severity": "medium",
+   "source": "critics",
+   "factcheck": false,
+   "nodes": [
+    "killing-palm",
+    "power-charges",
+    "hollow-form"
+   ]
+  }
+ ],
+ "beyond": []
+}

@@ -1,0 +1,256 @@
+{
+ "id": "002-returner",
+ "round": 2,
+ "persona": "returner",
+ "personaName": "The Returning Casual",
+ "kind": "noob",
+ "revisedFrom": "Hellhound Kennel: the Lazy Necro Comeback",
+ "build": {
+  "title": "Hellhound Kennel, Mark II: Cold Roar Comeback",
+  "pitch": "An Infernalist Witch with a revive-on-their-own skeleton army. Frost Mages wrap the skeletons in Ice Armour, and the Brutes' Shattering Roar sets that armour off as cold blasts every couple of seconds. This version drops everything that worked against that combo, comes with a Spirit table, and admits how many buttons it really has. Three fire dogs to throw at a boss are still there.",
+  "class": "Witch",
+  "ascendancy": "Infernalist: Loyal Hellhound, then Loyal Pack, then Infernal Covenant (choose Covenant of K'Tash), then Vassal of K'Tash (the Demon Magus casts Frost Bomb). Pyromantic Pact is skipped because I don't cast spells myself.",
+  "engine": "One-line plan: in maps I hold 'walk' and tap the Brute's Roar on packs. On bosses I press Ice Armour, then Roar, and throw the Hounds whenever they're off cooldown. In plain words: Skeletal Frost Mages cast Ice Armour on my skeletons. Since a 1.0 bug fix (line 1662), Ice Armour makes its targets 'treated as Frozen'. The Skeletal Brute's Command Warcry, Shattering Roar, 'Consumes Freeze on enemies and allies to deal damage in an Area around them' (gem text). So every armoured skeleton becomes a cold bomb. Each half is released text; the two together are untested (speculative). 1.0 numbers (line 950): Brutes deal 20% more damage, Roar does 326–489 Cold at gem level 20, and the cooldown is 3 s. With Bidding II on the Brute (30% more Command damage, 30% faster Command cooldowns) one Roar averages about 408 × 1.2 × 1.3 ≈ 640 Cold per blast before tree Minion Damage, every ~2.3 s. Commandment on the Frost Mage doubles how fast Ice Armour comes back (6 s becomes 3 s; it lasts 4 s, line 951), so the armour is always up if I press it, where before it was only up about 67% of the time. Frost Bomb in the Demon Magus puts Elemental Exposure on bosses, which lowers their Cold resistance, so the Roar hits harder. Covenant of K'Tash is a ground circle of more Minion Damage, and minions inside get Souls when anything in the circle kills. The Brutes' melee hits are Physical filler. In 1.0 they build Immobilisation, not Stun (line 751), so I no longer claim they Stun anything. The three Infernal Hounds have their own Command: charge in and explode for Fire (line 731).",
+  "skills": [
+   {
+    "name": "Skeletal Brute",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Bidding II",
+     "Minion Mastery"
+    ],
+    "why": "The damage. Its Shattering Roar is the signature. Brutality II is gone, because its 50% less Elemental halved the Cold Roar (line 1158). Bidding II gives 30% more damage to Command skills and a 30% faster Roar cooldown. Minion Mastery is on this skill only: +1 level where it counts. Feeding Frenzy II is gone too, because the army is my defence and it made them take 30% more damage."
+   },
+   {
+    "name": "Skeletal Frost Mage",
+    "role": "minion",
+    "set": 1,
+    "supports": [
+     "Commandment"
+    ],
+    "why": "Ice Armour provider. Commandment gives 100% faster Command cooldowns, and its downside (no damage from normal attacks) costs nothing, because I only want the armour. Ice Armour becomes a 3 s cooldown for a 4 s buff, so it is never down when I Roar."
+   },
+   {
+    "name": "Skeletal Warrior",
+    "role": "minion",
+    "set": 1,
+    "supports": [
+     "Meat Shield I"
+    ],
+    "why": "The meat wall, and more bodies for the Roar to blow up. Meat Shield I: 35% less damage taken and 35% less damage dealt. I don't care about their damage, only that they stay standing."
+   },
+   {
+    "name": "Bone Offering",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Shields the whole army. In 1.0 the shield absorbs the first hit over 5% of a minion's Life (previously 25%), then they take 30% less damage for 1 s (line 940). I recast it when the shimmer fades."
+   },
+   {
+    "name": "Covenant of K'Tash",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "From Infernal Covenant: a circle of more Minion Damage, plus Souls on kills. I drop it on bosses and big packs. It drains Energy Shield, so I wear a little ES (see defences)."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Sceptre: + Spirit, +# to Level of all Minion Skills, increased Minion Damage",
+    "why": "Spirit is the army size and minion levels are the PoE1 '+2 helm'. This is the first upgrade at every stage.",
+    "required": true
+   },
+   {
+    "slot": "offhand",
+    "name": "Rare Focus: +# to Level of all Minion Skills, Energy Shield",
+    "why": "Minion levels, and a bit of ES for the Covenant to drain.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Armour/Energy Shield hybrid body: + Spirit, Life, resistances",
+    "why": "Spirit is the second upgrade. The hybrid base gives me Armour as a personal layer and a few hundred ES so the Covenant has something to drain.",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: + Spirit, resistances, Life",
+    "why": "Third Spirit upgrade, enough for the third Brute.",
+    "required": false
+   },
+   {
+    "slot": "helmet",
+    "name": "Rare helmet: Life, resistances, Chaos resistance if it rolls",
+    "why": "Survival.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare boots: Movement Speed, Life, resistances",
+    "why": "Running is half the game on a controller.",
+    "required": true
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: Life, resistances",
+    "why": "Resistance cap from self-found rares.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: Life, Chaos resistance",
+    "why": "Chaos resistance target.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "My recovery source.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm",
+    "why": "'You cannot be Frozen' while it's active. A Frozen summoner can't recast Bone Offering.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Minion Damage",
+    "why": "Scales the Roar, the Hounds and the melee filler.",
+    "nodes": []
+   },
+   {
+    "keyword": "Cooldown Recovery Rate for Command Skills",
+    "why": "Faster Roars and Hound charges.",
+    "nodes": []
+   },
+   {
+    "keyword": "Minion Area of Effect",
+    "why": "Bigger Roar blasts around each armoured skeleton.",
+    "nodes": []
+   },
+   {
+    "keyword": "Minion Life",
+    "why": "Comes before any minion damage that makes them squishier. The wall is my defence.",
+    "nodes": []
+   },
+   {
+    "keyword": "Minion Movement Speed",
+    "why": "So the army keeps up when I'm mapping.",
+    "nodes": []
+   },
+   {
+    "keyword": "Spirit",
+    "why": "Every point is more army.",
+    "nodes": []
+   },
+   {
+    "keyword": "maximum Life",
+    "why": "Main personal pool.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Minion wall: Skeletal Warriors with Meat Shield I (35% less damage taken) in front, everyone under Bone Offering's shield (absorbs the first hit over 5% of their Life, then 30% less damage for 1 s). The skeletons revive on their own.",
+   "Life about 4,000–4,500 by early endgame from rares and the tree (my rough guess, not calculated).",
+   "Armour about 1,500 from the hybrid body. That helps against small physical hits, not slams (rough guess).",
+   "Resistances: 75% elemental cap, Chaos resistance target 25%+ from a ring and the helmet.",
+   "Recovery: the Life Flask. Ailment answer: Thawing Charm against Freeze. Energy Shield is only a few hundred, there for the Covenant, not counted as a layer."
+  ],
+  "progression": {
+   "levelling": "Skeletal Warrior from the start (20 Spirit). Skeletal Frost Mage early (about 49 Spirit at low level, for a few bodies; Commandment once I have it). Bone Offering at 41. Loyal Hellhound at the first ascendancy, and the Hound tanks the acts. When the Brute arrives at 52 (51 Spirit), the Frost Mage swaps out until I find a Spirit sceptre. Until both are up, the primer for the Roar is enemies frozen by nothing: in practice the Brute is melee filler and the Hounds and Warriors do the work. That's the honest gap. Spirit at about 100: Warriors 20 + Brute 51 = 71, or Warriors 20 + Frost Mage 49 = 69.",
+   "earlyMaps": "Loyal Pack (three Hounds), then Covenant of K'Tash. Spirit sceptre first. Spirit at about 160 (quests + sceptre): Warriors 20 + 1 Brute 48 + 1 Frost Mage 39 = 107, or 155 with a second Brute. Now the Ice Armour → Roar combo is live.",
+   "endgame": "Vassal of K'Tash, with Frost Bomb in the Demon Magus for Exposure on bosses. Spirit body, then Spirit amulet. Spirit at about 270 (quests + sceptre + body + amulet, my rough guess): Warriors 20 + 3 Brutes 144 + 2 Frost Mages 78 = 242. That's 3 Roars, and each Brute's Roar blows up every armoured ally."
+  },
+  "playstyle": "Honest count: five skill buttons plus dodge roll. In maps: walk, tap Roar on packs, recast Bone Offering when it fades (2 buttons in practice). On bosses: Covenant down, Ice Armour, Roar, Hounds when they're ready, Bone Offering (5 buttons). No aiming, and the Life Flask and Thawing Charm are on their own buttons. It's not one thumb and a cup of tea any more, more like one thumb and a biscuit.",
+  "budget": "low",
+  "difficulty": 2,
+  "risks": [
+   "The whole signature: Ice Armour 'treated as Frozen' (line 1662) plus the Roar consuming Freeze 'on enemies and allies' (gem text) has not been tested together. If it fails, here is a version with no Frost Mage: put the Spirit into another Brute, swap Commandment for Minion Mastery's place... no, keep one copy each: put Cooldown Recovery-type Command keywords on the tree, and let the Brute melee plus Hounds carry. About half the burst is lost.",
+   "Even if it works, consuming the armour may strip it off my skeletons. With Commandment's 3 s cooldown on a 4 s buff, I can re-armour before the next Roar (about 2.3 s), but only just.",
+   "The Infernal Hounds' and Demon Magus's Spirit costs aren't in my notes. They may squeeze the table above (speculative).",
+   "Covenant of K'Tash drains ES and stops its recharge. With only a few hundred ES it may run for a short time per cast. I haven't tested this.",
+   "Levelling from 1 to about 60 has no real Roar primer. The build is weak at its signature until early maps.",
+   "Spirit figures from gear and quests are my rough guesses, not checked against 1.0 items.",
+   "No 1.0 passive tree checked yet, so there are no notable names."
+  ],
+  "evidence": [
+   {
+    "claim": "Skeletal Brute: 20% more damage; Shattering Roar 326–489 Cold at gem 20; cooldown 3 s (previously 8 s)",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 950",
+    "rank": "released"
+   },
+   {
+    "claim": "Ice Armour cooldown 6 s, duration 4 s (previously 6 s)",
+    "source": "Version_1.0.0.txt line 951",
+    "rank": "released"
+   },
+   {
+    "claim": "Ice Armour now makes affected targets treated as Frozen for other effects (bug fix)",
+    "source": "Version_1.0.0.txt line 1662",
+    "rank": "released"
+   },
+   {
+    "claim": "Roar consumes Freeze on enemies and allies; Brute reserves 51–48 Spirit, Frost Mage 49–39, Skeletal Warrior 20",
+    "source": "node tools/poe2db.mjs page (pre-1.0 gem text)",
+    "rank": "released"
+   },
+   {
+    "claim": "Brutality II: 30% of Damage as Extra Physical, 50% less Elemental (so dropped)",
+    "source": "Version_1.0.0.txt line 1158",
+    "rank": "released"
+   },
+   {
+    "claim": "Bidding II: 30% more Command damage, 30% increased Command cooldown recovery; Commandment: 100% increased Command cooldown recovery, 100% less non-Command damage; Meat Shield I: 35% less damage taken and dealt",
+    "source": "node tools/poe2db.mjs page (pre-1.0; no 1.0 change found in the notes)",
+    "rank": "released"
+   },
+   {
+    "claim": "Brutes give Immobilisation buildup (not Stun) in 1.0",
+    "source": "Version_1.0.0.txt line 751",
+    "rank": "released"
+   },
+   {
+    "claim": "Hounds: Command charge and explode for Fire; Loyal Pack adds 2; Vassal of K'Tash gives a Demon Magus that casts socketed spells",
+    "source": "Version_1.0.0.txt lines 731–733",
+    "rank": "released"
+   },
+   {
+    "claim": "Covenant of K'Tash: more Minion Damage, Souls on ally kills, drains ES",
+    "source": "Version_1.0.0.txt line 737",
+    "rank": "released"
+   },
+   {
+    "claim": "Bone Offering: 5% trigger, 30% less damage for 1 s",
+    "source": "Version_1.0.0.txt line 940",
+    "rank": "released"
+   },
+   {
+    "claim": "Frost Bomb pulses Elemental Exposure",
+    "source": "data/poe2db/pre/Frost_Bomb.txt (pre-1.0)",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L1: every support is socketed once (Bidding II and Minion Mastery on the Brute, Commandment on the Frost Mage, Meat Shield I on the Warriors). I dropped my triple Minion Mastery.",
+   "L2: I read the whole Brute line (more damage, Roar numbers and cooldown) and the whole Frost Mage line, including the duration cut from 6 s to 4 s.",
+   "L3: Ice Armour uptime is worked out (67% before, about 100% with Commandment), and the Roar is given as an averaged per-blast figure (≈640) with its cadence (≈2.3 s). I still have no full boss DPS, because the number of blasts per Roar depends on how many skeletons are armoured.",
+   "L4: Brutality II removed because it halved the Cold Roar. Feeding Frenzy II removed because it weakened the wall I use as defence.",
+   "L5: wall, Life, Armour and resistances layers with numbers; Life Flask for recovery; Thawing Charm for Freeze; Chaos resistance target 25%+. ES is not counted.",
+   "L6: the Frost Mage is named as the Roar's primer, and the levelling gap where there is no primer is stated openly.",
+   "L7: all rares, no uniques. Each stage names its Spirit upgrade.",
+   "L8: a one-line plan opens the engine, the buttons are counted honestly (five plus dodge), and terms like 'treated as Frozen', Exposure and Covenant each get a plain gloss. Raise Zombie is dropped, since newcomers asked why it was there."
+  ],
+  "inCharacter": "Fine, you lot were right: I'd put a support on my main guy that halved the one thing he's good at. That's like running Elemental Focus on a… never mind, PoE1 doesn't count any more. Five buttons isn't the old 'press nothing' summoner, but it's frozen skeletons going pop on a controller. If the Ice Armour trick doesn't work on day one, I'm blaming the patch notes and putting in another Brute."
+ },
+ "run": {
+  "secs": 116,
+  "lookups": 10,
+  "cost": 0.7026006,
+  "agent": "claude"
+ }
+}

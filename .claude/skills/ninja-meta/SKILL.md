@@ -35,8 +35,8 @@ clients, no headless browsers, no replaying its internal calls.
    Filters: `--class`, `--skills`, `--allskills`, `--items`, `--uniqueitems`, `--keystones`, `--passives`,
    `--anointed`, `--sort`, `--timemachine` (for example `week-1`). Comma-separate several values.
 2. Give the player the link and ask them to open it, sort by DPS (or filter level 90+), and paste
-   screenshots of the Skills, Support gems, Items and Keystones panels onto the board, in the TODAY zone
-   for a PRE-1.0 league or the 1.0 zone for a 1.0-era league. If a browser tool the player has approved is
+   screenshots of the Skills, Support gems, Items and Keystones panels into the Scrapbook, tagged Today
+   for a PRE-1.0 league or tagged 1.0 for a 1.0-era league. If a browser tool the player has approved is
    available (their own signed-in browser), you may read the page through that instead.
 3. Read the screenshots like any other card.
 

@@ -1,0 +1,1361 @@
+{
+ "title": "Self-Ignite Remnants & Repulsion Chayula (1.0)",
+ "verdict": "What you press: hold Flame Breath. Everything else fires by itself. Blasphemy's Repulsion pops when you hit cursed enemies, and the Ruby Charms fire on the Fireflower self-hit, which feeds Cast on Charm Use (Fireball, Loom's choice). Picking up a Remnant or Ancient Bloom sets off Explosive Transmutation with Elemental Discharge.\n\nThe engine holds up against the released 1.0 patch notes. Flame Breath ignites the pack and Fireflower turns each Ignite into a 100 Fire self-hit that fires the Rubies. Discharge strips the Ignites so Flame Breath can ignite again. 1.0 helps every part of the loop: Flame Breath's cooldown is 6 s, Ignite lasts 5 s, there are 6 Charm Slots, and 10 Withered stacks give 50% more DoT taken. Loom has now filled the empty sockets. Flame Breath gets Xoph's Pyre (40% of Fire as extra Chaos, and that Chaos feeds the Ignite), Withering Touch moved over from the Manifestations, Burgeon II, Ignite II and Steadfast II for the rooted stance.\n\nOn a lone boss the charm loop is limited by charges, not hits. Blooms give about one Ruby use every 3.5-4 s at 52 Energy, so Fireball (1.2 s, 120 Energy) casts about once every 8-9 s, roughly 7 a minute (speculative). The biggest risk is still untested: does Fireflower's self-damage count as a Hit for the Ruby Charm? The next is boss Life. Every new Ignite costs 25 Life at 75% Fire res, while the Rubies re-arm only every few seconds. Meditative Focus and Vigorous Remnants are the planned cover.",
+ "readings": [],
+ "nodes": [
+  {
+   "id": "flame-breath",
+   "label": "Flame Breath",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "The button you hold: channel that ignites the pack; 6 s cooldown in 1.0",
+   "detail": [
+    "1.0: cooldown 6 s (was 10), -30% move speed while channelling (was -40%) (patch line 957)",
+    "1.0 fix: no longer scales with melee damage (line 1658)",
+    "Needs a Talisman; 100% Physical to Fire, 200% more Flammability, 60% less Ignite Magnitude, Ignites compound",
+    "Supports are Loom's pick, not the player's:",
+    "Xoph's Pyre: 40% of Fire as extra Chaos, and Chaos from hits counts for Flammability and Ignite Magnitude (requires level 65; cached page)",
+    "Withering Touch: moved here from the Manifestations. Purple Flames and Xoph's Pyre give every breath tick Chaos; it no longer has 25% less damage in 1.0 (line 1336)",
+    "Burgeon II: 20% more damage per second channelled, up to 40% (cached page)",
+    "Ignite II (1.0): 40% more Flammability, Ignites deal damage 25% faster (line 1230)",
+    "Steadfast II: 100% more Ailment Threshold and 50% more Stun Threshold while channelling (cached page)"
+   ],
+   "supports": [
+    "Xoph's Pyre",
+    "Withering Touch",
+    "Burgeon II",
+    "Ignite II",
+    "Steadfast II"
+   ],
+   "cards": [
+    "plan10",
+    "patch10"
+   ]
+  },
+  {
+   "id": "fireflower",
+   "label": "Fireflower",
+   "type": "gear",
+   "era": "both",
+   "confidence": "solid",
+   "summary": "Take 100 Fire Damage when you Ignite an enemy",
+   "detail": [
+    "Not in the 1.0 notes",
+    "+1-4 to Level of all Fire Skills, +10-15 Spirit (poe2db, pre-1.0)",
+    "Requires level 52: before that there is no self-hit and no Ruby loop",
+    "At 75% Fire res each proc is 25 Life before other mitigation"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "ruby-charms",
+   "label": "Ruby Charm",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Fires on Fire damage from a Hit; heals with a flat Life recovery mod",
+   "detail": [
+    "Base: 4 s, uses 20 of 40 charges, +25% Fire Resistance",
+    "Condition: Fire damage from a Hit. Self-sources: Fireflower (must count as a Hit; test). Enemy fire hits also qualify",
+    "Every ready Ruby fires on the same self-hit: one trigger event, not one per charm",
+    "Bijouborne's 10-50% reduced Charm duration means 2-3.6 s per use: aim for the high roll so they re-arm sooner",
+    "1.0: up to 6 Charm Slots (line 549). Plan 4-5 Rubies with Bijouborne and a Rune of Liberation",
+    "Loom's mod pick: flat Life recovery plus increased Charm Charges gained"
+   ],
+   "cards": [
+    "plan10",
+    "fixes10",
+    "patch10"
+   ]
+  },
+  {
+   "id": "bijouborne",
+   "label": "Bijouborne",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "+2 Charm Slots, 10-50% reduced Charm duration, Cast on Charm Use L11",
+   "detail": [
+    "1.0 belt implicit gives +1-2 slots (line 1492)",
+    "Two lines of 20-30% increased Charm Charges gained",
+    "Grants Cast on Charm Use at level 11 (cached page)",
+    "The poe2db card has no charges-to-Life Flask line"
+   ],
+   "cards": [
+    "plan10",
+    "fixes10"
+   ]
+  },
+  {
+   "id": "coc-use",
+   "label": "Cast on Charm Use",
+   "type": "skill",
+   "era": "both",
+   "confidence": "likely",
+   "summary": "Level 11: 52 Energy per Ruby use; casts Fireball about every 8-9 s on a boss",
+   "detail": [
+    "2 Energy per charge used, +30% at level 11 (cached page, pre-1.0): 20 charges = 52 Energy",
+    "Max Energy = 10 per 0.1 s of base cast time: Fireball's 1.2 s needs 120 Energy, about 2.3 Ruby uses",
+    "Lone boss, speculative: Blooms 0.75/s × 5 charges × 1.4-1.6 ≈ 5-6 charges/s ≈ one Ruby use per 3.5-4 s",
+    "So about one Fireball per 8-9 s, ~7 a minute; far more in packs"
+   ],
+   "supports": [
+    "Fireball"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "fireball",
+   "label": "Fireball",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Loom's pick for Cast on Charm Use: a fresh Fire hit that ignites and feeds Fireflower",
+   "detail": [
+    "Loom's choice, not the player's",
+    "1.0: 266-399 Fire at gem 20 (line 902); 1.2 s cast (cached page)",
+    "It ignites, it doesn't consume: every new Ignite is another Fireflower proc, so the loop feeds itself",
+    "Picked over Snap: Snap consumes the boss's Ignite and its 1.0 version casts in 0.75 s (line 910)",
+    "Fiery Death: Ignited enemies have 60% chance to explode on death; no Cost in 1.0 (line 839). Clear only"
+   ],
+   "supports": [
+    "Fiery Death"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "hollow-mask",
+   "label": "The Hollow Mask",
+   "type": "gear",
+   "era": "both",
+   "confidence": "solid",
+   "summary": "Grants Wildwood's Gifts; 15% Phys DR, -10% all Elemental Res",
+   "detail": [
+    "Remnants you create affect Allies in your Presence as well as you when collected",
+    "80-100% increased Reservation Efficiency of Remnant skills",
+    "Not in the 1.0 notes"
+   ],
+   "cards": [
+    "plan10",
+    "fixes10"
+   ]
+  },
+  {
+   "id": "wildwoods-gifts",
+   "label": "Wildwood's Gifts",
+   "type": "skill",
+   "era": "both",
+   "confidence": "likely",
+   "summary": "Granted by The Hollow Mask: a Bloom within 8.5 m every 1.21-1.4 s",
+   "detail": [
+    "Item-granted skill; makes Ancient Blooms",
+    "Abundant Remnants I (Loom's pick, new in 1.0, line 1047): 25% chance of an extra Remnant",
+    "Whether an item-granted skill takes this support is untested, so the extra 25% is left out of the maths"
+   ],
+   "supports": [
+    "Abundant Remnants I"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "blooms",
+   "label": "Ancient Blooms",
+   "type": "resource",
+   "era": "both",
+   "confidence": "likely",
+   "summary": "Steady pickups on bosses; each fires Transmutation (player-confirmed, pre-1.0)",
+   "detail": [
+    "Restore 5 Charm, Life and Mana Flask charges; no Ward",
+    "Remnant-tagged; the player has seen Bloom pickups fire Transmutation (0.5.5e)",
+    "Blast element unknown; assumed Physical (speculative)",
+    "About 0.7-0.8 per second on a lone boss: the refill that needs no kills",
+    "Each pickup spends 7-30 Ward on a Transmutation blast"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "repulsion",
+   "label": "Blasphemy + Repulsion",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Auto: a hit pops the curse into a Physical attack wave, knockback, stun",
+   "detail": [
+    "Blasphemy: 60 Spirit; curses 41-47% less magnitude",
+    "Curse delay 1.5 s, then 1 s of no re-curse after a pop: about 2.5 s per enemy",
+    "Wave: 0.5 s cooldown, 5 uses, 1.5 m, 200% more knockback distance, 10% more stun buildup per Fragility",
+    "1.0: Ward cost cut ~66% plus a cost per Explosion; duration 8-9 s (line 1008)",
+    "Loom's supports: Stun II (70% more stun buildup: Heavy Stun is the Immobilise that makes Kalguur Remnants) and Magnified Area II (wider pull)",
+    "Whether supports on Repulsion reach the triggered Wave is untested"
+   ],
+   "supports": [
+    "Stun II",
+    "Magnified Area II"
+   ],
+   "cards": [
+    "plan10",
+    "patch10",
+    "fixes10"
+   ]
+  },
+  {
+   "id": "empires-grasp",
+   "label": "Empire's Grasp",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Reversed knockback packs the cone; the Sunder line needs a 1.0 drop",
+   "detail": [
+    "1.0: lost 10-20% Global Physical Damage",
+    "1.0: Sundered Armour on knocking back Fully Broken targets; existing items do not get it",
+    "An upgrade, not a requirement: any copy still reverses knockback"
+   ],
+   "cards": [
+    "plan10",
+    "patch10"
+   ]
+  },
+  {
+   "id": "sundered",
+   "label": "Sundered Armour",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "More Physical damage taken from Hits: Repulsion and blasts, not Ignite",
+   "detail": [
+    "Fully Broken 25% + Sundered 25% increased Physical damage taken",
+    "Needs Fully Broken first; Armour Break left the tree in 1.0",
+    "Scales: Repulsion Wave (Physical Attack), Transmutation blasts (assumed Physical)",
+    "Does not scale: Flame Breath (Fire), Ignite (DoT), Fireball (Fire), Purple Flames Chaos",
+    "Unknown: Verisium Manifestation projectiles (no damage type on poe2db), so no link drawn"
+   ],
+   "cards": [
+    "fixes10",
+    "patch10"
+   ]
+  },
+  {
+   "id": "kalguur",
+   "label": "Remnants of Kalguur",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "1.0: 50% chance per Immobilise, plus Remnants on kill",
+   "detail": [
+    "Pre-1.0 page: 50% on Stun, no more than once every 3 s. 1.0 notes don't say whether the limit stays",
+    "Each Remnant grants 5-205 Runic Ward (gem level 1-20, pre-1.0 page)",
+    "Remnant Potency I (Loom's pick): 25% increased Remnant effect in 1.0 (line 1286)",
+    "Lone-boss ceiling with the limit: 0.5 / 3 s × 205 × 1.25 ≈ 43 Ward/s at gem 20, only if you Immobilise every 3 s (speculative)"
+   ],
+   "supports": [
+    "Remnant Potency I"
+   ],
+   "cards": [
+    "plan10",
+    "patch10"
+   ]
+  },
+  {
+   "id": "ward",
+   "label": "Runic Ward",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Pays for Repulsion pops, Transmutation blasts and Manifestations",
+   "detail": [
+    "Out, lone boss, speculative: Blooms ~0.75/s × 30 ≈ 22/s on blasts; Repulsion re-curse ~39 per 2.5 s ≈ 16/s, plus the unpublished per-pop cost",
+    "In: regen 5%/s of max (37-50/s with The Brass Dome), plus Kalguur 0-43/s",
+    "Whether regen runs while skills spend Ward is untested",
+    "Only takes damage that would drop Life to 0 (poe2db, pre-1.0): every pop spends that buffer"
+   ],
+   "cards": [
+    "plan10",
+    "patch10"
+   ]
+  },
+  {
+   "id": "brass-dome",
+   "label": "The Brass Dome",
+   "type": "gear",
+   "era": "both",
+   "confidence": "likely",
+   "summary": "Runeforged: +750-1000 max Runic Ward; Armour and no extra crit damage",
+   "detail": [
+    "Runeforged: +750-1000 maximum Runic Ward (poe2db Unique Runeforging, pre-1.0)",
+    "Ward regen 5%/s by default: 37-50 Ward/s from this pool alone",
+    "500-600% increased Armour, +200-300 Stun Threshold, no extra damage from crits (check the Runeforged tooltip keeps them)",
+    "1.0: -10 to -5% all Maximum Elemental Resistances (line 495); an existing copy changes only if you Divine it"
+   ],
+   "cards": []
+  },
+  {
+   "id": "purple-flames",
+   "label": "Purple Flames",
+   "type": "ascendancy",
+   "era": "both",
+   "confidence": "likely",
+   "summary": "7% extra Chaos per stack, 10 stacks; +50% Remnant pickup range",
+   "detail": [
+    "Choice of Power: Remnants 50% increased effect, collected from 50% further away (0.5 tree)",
+    "Feeds Ignite through Xoph's Pyre and Unravelling, and gives Withering Touch its Chaos",
+    "Guild idea (speculative): about 6 stacks holdable on a lone boss"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "unravelling",
+   "label": "Unravelling: Ignite option",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Chaos also counts for Flammability and Ignite Magnitude",
+   "detail": [
+    "1.0: pick-one, needs Waking Dream",
+    "Overlaps Xoph's Pyre on Flame Breath, which already makes its Chaos count",
+    "Still adds Fireball's and any unsupported hit's Chaos share; see the untapped note"
+   ],
+   "cards": [
+    "patch10"
+   ]
+  },
+  {
+   "id": "chayulas-gift",
+   "label": "Chayula's Gift",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "1.0: 20% of Physical damage taken as Chaos",
+   "detail": [
+    "Added in 1.0; Inner Turmoil removed",
+    "Pays off only with +30% chaos resistance or more by early maps"
+   ],
+   "cards": [
+    "patch10"
+   ]
+  },
+  {
+   "id": "transmutation",
+   "label": "Explosive Transmutation",
+   "type": "skill",
+   "era": "both",
+   "confidence": "solid",
+   "summary": "Picking up a Remnant fires a blast; 0.5 s cooldown, 5 uses",
+   "detail": [
+    "30 Spirit; 1.8 m blast; damage type depends on the Remnant",
+    "Base 4-149 to 7-223 Physical (poe2db, pre-1.0); Ward cost 7-30",
+    "Not mentioned in the 1.0 notes"
+   ],
+   "supports": [
+    "Elemental Discharge"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "discharge",
+   "label": "Elemental Discharge",
+   "type": "support",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Consumes Ignite on hit: the strip that lets Flame Breath re-ignite",
+   "detail": [
+    "1.0: Spell damage from the supported gem's level, not Intelligence (line 1193); no Cost (line 839)",
+    "Discharge has a 1 s cooldown; whether it still consumes while on cooldown is unknown",
+    "Supported skill cannot Ignite",
+    "Consuming ends the Ignite: its remaining damage is traded for the Discharge and a fresh Fireflower proc",
+    "Pickup rule (Guild): on a boss, collect boss-side Remnants only when the stack is about to lapse"
+   ],
+   "cards": [
+    "plan10",
+    "patch10",
+    "fixes10"
+   ]
+  },
+  {
+   "id": "manifestations",
+   "label": "Verisium Manifestations",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Attack hits summon up to 10 temporary minions; first to drop for Spirit",
+   "detail": [
+    "30 Spirit; Manifest Rune 0.5 s cooldown, 5 uses; 8 s duration",
+    "Projectile damage type not on poe2db",
+    "Withering Touch moved to Flame Breath (Loom's redesign), so Withered no longer depends on them",
+    "Rapid Attacks I kept from the plan"
+   ],
+   "supports": [
+    "Rapid Attacks I"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "withered",
+   "label": "Withered",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "1.0: 5% increased DoT taken per stack, 10 stacks = 50%",
+   "detail": [
+    "Was chaos taken; now boosts Ignite directly",
+    "Chance: 1% per 0.57% of Ailment Threshold dealt as Chaos (poe2db, pre-1.0). A pinnacle boss's threshold is far higher than a pack's: test the stack count first"
+   ],
+   "cards": [
+    "patch10"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defence layers",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Armour, 15% Phys DR, Phys as Chaos, Fire res, channel thresholds, Stone Runes",
+   "detail": [
+    "1. The Brass Dome: 500-600% increased Armour, no extra crit damage (never spent)",
+    "2. The Hollow Mask: 15% Physical damage reduction",
+    "3. Chayula's Gift: 20% of Physical taken as Chaos",
+    "4. Ruby Charm: +25% Fire Resistance while active",
+    "5. Rooted answer: Steadfast II (50% more Stun, 100% more Ailment Threshold while channelling), Stone Runes in armour (+140 Stun and Ailment Threshold each, line 1377), Meditative Focus (60% Stun Threshold, 30% of damage taken Recouped as Life while channelling, 0.5 tree)",
+    "Runic Ward is spent by the engine, so it isn't counted as a fixed layer"
+   ],
+   "cards": [
+    "plan10",
+    "patch10",
+    "fixes10"
+   ]
+  },
+  {
+   "id": "ignite-dps",
+   "label": "Ignite damage",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Compounding Ignite, 5 s base, Chaos-fed magnitude, Withered",
+   "detail": [
+    "Multipliers: Xoph's Pyre 40% extra Chaos counted into Ignite, Burgeon II up to 40% more, Ignite II 25% faster, Withered up to 50%",
+    "Floor: Flame Breath Ignites alone, with no strip, Withered or Repulsion",
+    "No absolute boss DPS yet: needs PoB2 1.0",
+    "Fireball, Transmutation and Repulsion are events on the same timeline, not extra full-time rates"
+   ],
+   "cards": [
+    "plan10",
+    "patch10"
+   ]
+  },
+  {
+   "id": "sustain",
+   "label": "Life loop",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Self-hit to Ruby heal; on bosses the Rubies are charge-limited",
+   "detail": [
+    "Each new Ignite costs 25 Life at 75% Fire res",
+    "Net = Ruby flat Life per use minus 25 × new Ignites per use",
+    "Lone boss: one Ruby use per 3.5-4 s, so cover it with Meditative Focus recoup and Vigorous Remnants (3% Life per pickup ≈ 2.25%/s from Blooms, 0.5 tree)"
+   ],
+   "cards": [
+    "plan10",
+    "fixes10"
+   ]
+  },
+  {
+   "id": "spirit-gap",
+   "label": "Spirit budget",
+   "type": "gap",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "About 150 Spirit of reservations against roughly 110-115 available",
+   "detail": [
+    "Blasphemy 60, Transmutation 30, Kalguur 30 (cheaper with The Hollow Mask), Manifestations 30; Wildwood's Gifts' own cost is unread",
+    "Drop order: Manifestations first (Withered now comes from Flame Breath), then Kalguur",
+    "Skip Embrace the Darkness and Embrace the Night: both zero your Spirit"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "flame-breath",
+   "to": "ignite-dps",
+   "kind": "enables",
+   "label": "ignites every tick"
+  },
+  {
+   "from": "flame-breath",
+   "to": "fireflower",
+   "kind": "triggers",
+   "label": "each Ignite"
+  },
+  {
+   "from": "fireball",
+   "to": "fireflower",
+   "kind": "triggers",
+   "label": "its Ignites"
+  },
+  {
+   "from": "fireflower",
+   "to": "ruby-charms",
+   "kind": "triggers",
+   "label": "if it is a Hit"
+  },
+  {
+   "from": "ruby-charms",
+   "to": "sustain",
+   "kind": "sustains",
+   "label": "flat Life"
+  },
+  {
+   "from": "ruby-charms",
+   "to": "coc-use",
+   "kind": "triggers",
+   "label": "52 Energy per use"
+  },
+  {
+   "from": "coc-use",
+   "to": "fireball",
+   "kind": "triggers",
+   "label": "every ~2.3 uses"
+  },
+  {
+   "from": "ruby-charms",
+   "to": "defences",
+   "kind": "sustains",
+   "label": "+25% Fire res"
+  },
+  {
+   "from": "bijouborne",
+   "to": "ruby-charms",
+   "kind": "enables",
+   "label": "slots, faster re-arm"
+  },
+  {
+   "from": "bijouborne",
+   "to": "coc-use",
+   "kind": "enables",
+   "label": "grants it, L11"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "wildwoods-gifts",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "wildwoods-gifts",
+   "to": "blooms",
+   "kind": "enables",
+   "label": "one per ~1.3 s"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "defences",
+   "kind": "sustains",
+   "label": "15% Phys DR"
+  },
+  {
+   "from": "blooms",
+   "to": "ruby-charms",
+   "kind": "sustains",
+   "label": "5 charm charges"
+  },
+  {
+   "from": "blooms",
+   "to": "transmutation",
+   "kind": "triggers",
+   "label": "Remnant pickup"
+  },
+  {
+   "from": "blooms",
+   "to": "sustain",
+   "kind": "sustains",
+   "label": "Vigorous Remnants"
+  },
+  {
+   "from": "repulsion",
+   "to": "empires-grasp",
+   "kind": "triggers",
+   "label": "knockback"
+  },
+  {
+   "from": "empires-grasp",
+   "to": "flame-breath",
+   "kind": "scales",
+   "label": "packs the cone"
+  },
+  {
+   "from": "empires-grasp",
+   "to": "sundered",
+   "kind": "enables",
+   "label": "if Fully Broken"
+  },
+  {
+   "from": "sundered",
+   "to": "repulsion",
+   "kind": "scales",
+   "label": "Physical Hit"
+  },
+  {
+   "from": "sundered",
+   "to": "transmutation",
+   "kind": "scales",
+   "label": "Physical blast"
+  },
+  {
+   "from": "sundered",
+   "to": "ignite-dps",
+   "kind": "conflicts",
+   "label": "Physical only"
+  },
+  {
+   "from": "sundered",
+   "to": "flame-breath",
+   "kind": "conflicts",
+   "label": "Fire hits"
+  },
+  {
+   "from": "repulsion",
+   "to": "kalguur",
+   "kind": "enables",
+   "label": "Heavy Stun"
+  },
+  {
+   "from": "repulsion",
+   "to": "manifestations",
+   "kind": "triggers",
+   "label": "attack hits"
+  },
+  {
+   "from": "kalguur",
+   "to": "ward",
+   "kind": "sustains",
+   "label": "Ward per Remnant"
+  },
+  {
+   "from": "kalguur",
+   "to": "transmutation",
+   "kind": "triggers",
+   "label": "Remnant pickup"
+  },
+  {
+   "from": "ward",
+   "to": "repulsion",
+   "kind": "requires",
+   "label": "cost per pop"
+  },
+  {
+   "from": "ward",
+   "to": "transmutation",
+   "kind": "requires",
+   "label": "7-30 per blast"
+  },
+  {
+   "from": "ward",
+   "to": "defences",
+   "kind": "conflicts",
+   "label": "spent by engine"
+  },
+  {
+   "from": "brass-dome",
+   "to": "ward",
+   "kind": "sustains",
+   "label": "+750-1000 max, 5%/s"
+  },
+  {
+   "from": "brass-dome",
+   "to": "defences",
+   "kind": "enables",
+   "label": "Armour, no crit bonus"
+  },
+  {
+   "from": "chayulas-gift",
+   "to": "defences",
+   "kind": "sustains",
+   "label": "20% Phys as Chaos"
+  },
+  {
+   "from": "purple-flames",
+   "to": "transmutation",
+   "kind": "enables",
+   "label": "+50% pickup range"
+  },
+  {
+   "from": "purple-flames",
+   "to": "unravelling",
+   "kind": "scales",
+   "label": "up to 70% Chaos"
+  },
+  {
+   "from": "purple-flames",
+   "to": "flame-breath",
+   "kind": "scales",
+   "label": "Chaos for Withering"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "manifestations",
+   "kind": "enables",
+   "label": "shares Purple Flames"
+  },
+  {
+   "from": "unravelling",
+   "to": "ignite-dps",
+   "kind": "scales",
+   "label": "Chaos to magnitude"
+  },
+  {
+   "from": "transmutation",
+   "to": "discharge",
+   "kind": "enables",
+   "label": "spell host"
+  },
+  {
+   "from": "discharge",
+   "to": "flame-breath",
+   "kind": "enables",
+   "label": "strip, re-ignite"
+  },
+  {
+   "from": "discharge",
+   "to": "ignite-dps",
+   "kind": "conflicts",
+   "label": "consumes the Ignite"
+  },
+  {
+   "from": "flame-breath",
+   "to": "withered",
+   "kind": "enables",
+   "label": "Withering Touch"
+  },
+  {
+   "from": "withered",
+   "to": "ignite-dps",
+   "kind": "scales",
+   "label": "+50% DoT taken"
+  },
+  {
+   "from": "spirit-gap",
+   "to": "manifestations",
+   "kind": "requires",
+   "label": "drop first"
+  }
+ ],
+ "groups": [
+  {
+   "id": "ignite-loop",
+   "label": "Self-ignite loop",
+   "nodes": [
+    "flame-breath",
+    "fireflower",
+    "discharge",
+    "withered"
+   ],
+   "note": "Flame Breath ignites and withers, Fireflower turns each Ignite into a self-hit, Discharge strips it so the next tick ignites again."
+  },
+  {
+   "id": "charm-engine",
+   "label": "Charm sustain",
+   "nodes": [
+    "ruby-charms",
+    "bijouborne",
+    "coc-use",
+    "fireball"
+   ],
+   "note": "A Fireflower hit fires every ready Ruby at once: flat Life back, and 52 Energy per use towards a Fireball."
+  },
+  {
+   "id": "remnant-economy",
+   "label": "Remnant and Ward economy",
+   "nodes": [
+    "hollow-mask",
+    "wildwoods-gifts",
+    "blooms",
+    "kalguur",
+    "ward",
+    "transmutation"
+   ],
+   "note": "Blooms and Immobilises make Remnants; pickups pay Ward and fire Explosive Transmutation."
+  },
+  {
+   "id": "curse-pull",
+   "label": "Curse and pull",
+   "nodes": [
+    "repulsion",
+    "empires-grasp",
+    "sundered",
+    "manifestations"
+   ],
+   "note": "Repulsion pops on hit and Empire's Grasp reverses the knockback, packing enemies into the breath cone."
+  },
+  {
+   "id": "chaos-ignite",
+   "label": "Chaos into Ignite",
+   "nodes": [
+    "purple-flames",
+    "unravelling"
+   ],
+   "note": "Purple Flames Chaos joins the Ignite through Xoph's Pyre and Unravelling."
+  },
+  {
+   "id": "defence",
+   "label": "Defence layers",
+   "nodes": [
+    "defences",
+    "chayulas-gift",
+    "brass-dome"
+   ],
+   "note": "What keeps you alive while rooted, when Ward is spent."
+  }
+ ],
+ "keywords": [
+  {
+   "keyword": "Ignite Magnitude",
+   "why": "Direct multiplier on the compounding Ignite (0.5 names; recheck on 1.0)",
+   "priority": "core",
+   "era": "pre",
+   "nodes": [
+    "Immolation",
+    "Slow Burn",
+    "Flamekeeper",
+    "Burn Away"
+   ],
+   "verified": true
+  },
+  {
+   "keyword": "Channelling",
+   "why": "Damage, Stun Threshold and Life recoup while you hold Flame Breath",
+   "priority": "core",
+   "era": "pre",
+   "nodes": [
+    "Meditative Focus",
+    "Focused Channel",
+    "Draiocht Cleansing"
+   ],
+   "verified": true
+  },
+  {
+   "keyword": "Charm Charges gained",
+   "why": "On a boss the charm loop is limited by charges, so this sets the Fireball rate",
+   "priority": "core",
+   "era": "pre",
+   "nodes": [
+    "Primal Protection",
+    "Efficient Alchemy"
+   ],
+   "verified": true
+  },
+  {
+   "keyword": "Gain % of Damage as extra Chaos Damage",
+   "why": "Feeds Ignite through Xoph's Pyre and the Withered chance",
+   "priority": "core",
+   "era": "one",
+   "nodes": [],
+   "verified": false
+  },
+  {
+   "keyword": "Spirit",
+   "why": "About 150 reserved against ~110-115 available",
+   "priority": "core",
+   "era": "one",
+   "nodes": [],
+   "verified": false
+  },
+  {
+   "keyword": "Remnant",
+   "why": "Life per pickup on bosses, more Remnants, further pickup",
+   "priority": "strong",
+   "era": "pre",
+   "nodes": [
+    "Vigorous Remnants",
+    "Remnant Attraction",
+    "Empowering Remnants"
+   ],
+   "verified": true
+  },
+  {
+   "keyword": "Maximum Fire Resistance",
+   "why": "Every point cuts the Fireflower self-hit",
+   "priority": "strong",
+   "era": "pre",
+   "nodes": [
+    "Molten Carapace",
+    "Unnatural Resilience"
+   ],
+   "verified": true
+  },
+  {
+   "keyword": "faster Curse Activation",
+   "why": "Shortens Repulsion's 1.5 s delay",
+   "priority": "strong",
+   "era": "pre",
+   "nodes": [
+    "Impending Doom"
+   ],
+   "verified": true
+  },
+  {
+   "keyword": "Chaos Resistance",
+   "why": "Chayula's Gift moves 20% of Physical into Chaos; target +30% by early maps",
+   "priority": "strong",
+   "era": "pre",
+   "nodes": [
+    "Spiral into Mania",
+    "Path of the Renegade",
+    "Dependable Ward"
+   ],
+   "verified": true
+  },
+  {
+   "keyword": "Stun buildup / Heavy Stun",
+   "why": "Immobilise drives Kalguur Remnants, boss Ward income besides regen",
+   "priority": "strong",
+   "era": "one",
+   "nodes": [],
+   "verified": false
+  },
+  {
+   "keyword": "Cooldown Recovery Rate",
+   "why": "Repulsion Wave, Transmutation and Flame Breath all have cooldowns",
+   "priority": "nice",
+   "era": "one",
+   "nodes": [],
+   "verified": false
+  }
+ ],
+ "avoid": [
+  {
+   "keyword": "Withering Disintegration (new keystone)",
+   "why": "You deal no Damage over Time: kills the Ignite."
+  },
+  {
+   "keyword": "Embrace the Night (new keystone)",
+   "why": "No Spirit: drops Blasphemy and the persistent skills."
+  },
+  {
+   "keyword": "Embrace the Darkness (Chayula)",
+   "why": "Same Spirit problem, inside your own ascendancy (0.5 tree)."
+  },
+  {
+   "keyword": "Blackflame Covenant",
+   "why": "Applies to Fire Spells; Flame Breath is not one (0.5 wording)."
+  },
+  {
+   "keyword": "Physical damage taken / Armour Break scaling",
+   "why": "Only Repulsion Wave and the Transmutation blasts are Physical."
+  },
+  {
+   "keyword": "Exploit Weakness on Flame Breath",
+   "why": "Flame Breath hits are Fire, and you have no breaker."
+  },
+  {
+   "keyword": "Chaos Inoculation",
+   "why": "Life 1 breaks the charm-heal loop and Fireflower."
+  },
+  {
+   "keyword": "increased Charm Effect Duration",
+   "why": "Longer Ruby duration delays the re-arm."
+  }
+ ],
+ "gaps": [
+  {
+   "title": "No 1.0 tree yet",
+   "detail": "Only the 0.5 tree is imported (tree-search --list, 2026-12-10). Notables are 0.5 names; recheck when PoB2 publishes 1.0.",
+   "severity": "medium",
+   "status": "open",
+   "nodes": []
+  },
+  {
+   "title": "Spirit",
+   "detail": "Blasphemy 60 + Transmutation 30 + Kalguur 30 + Manifestations 30 ≈ 150, against roughly 100 base plus Fireflower's 10-15. Drop order: Manifestations (Withered no longer needs them), then Kalguur.",
+   "severity": "high",
+   "status": "open",
+   "nodes": [
+    "spirit-gap",
+    "manifestations",
+    "kalguur"
+   ]
+  },
+  {
+   "title": "Flame Breath has no supports",
+   "detail": "Loom filled the sockets: Xoph's Pyre, Withering Touch, Burgeon II, Ignite II, Steadfast II. Before level 65, Ignite I or Fire Penetration-style damage stands in for Xoph's Pyre.",
+   "severity": "high",
+   "status": "resolved",
+   "nodes": [
+    "flame-breath"
+   ],
+   "resolution": {
+    "outcome": "resolved",
+    "summary": "Loom's pick from cached gem pages and 1.0 notes"
+   }
+  },
+  {
+   "title": "Boss Life balance",
+   "detail": "Every new Ignite costs 25 Life at 75% Fire res, but on a lone boss the Rubies re-arm only every 3.5-4 s. Cover: Meditative Focus (30% recouped while channelling) and Vigorous Remnants (about 2.25% Life/s from Blooms). How often Fireflower procs on one boss is untested.",
+   "severity": "high",
+   "status": "open",
+   "nodes": [
+    "sustain",
+    "fireflower",
+    "ruby-charms"
+   ]
+  },
+  {
+   "title": "No boss DPS number",
+   "detail": "There is no absolute figure yet. The floor is Flame Breath Ignites alone. Fireball, Transmutation and Repulsion are events on the same timeline. Needs PoB2 1.0 or day-one testing.",
+   "severity": "medium",
+   "status": "open",
+   "nodes": [
+    "ignite-dps"
+   ]
+  },
+  {
+   "title": "Withered on pinnacle bosses",
+   "detail": "Withered chance comes from Chaos dealt as a share of Ailment Threshold, and pinnacle thresholds are far higher than a pack's. The 50% is unpriced until you count stacks on a boss.",
+   "severity": "medium",
+   "status": "open",
+   "nodes": [
+    "withered",
+    "flame-breath"
+   ]
+  },
+  {
+   "title": "Charm casts on a lone boss",
+   "detail": "Cast on Charm Use is level 11, so 52 Energy per Ruby use, and Rubies firing on one hit count as one event. Blooms give about one use per 3.5-4 s, so one Fireball (120 Energy) every 8-9 s. Speculative.",
+   "severity": "medium",
+   "status": "open",
+   "nodes": [
+    "coc-use",
+    "ruby-charms",
+    "blooms"
+   ]
+  },
+  {
+   "title": "Strip consumes the Ignite",
+   "detail": "Discharge ends the Ignite it strips. On a boss it's a trade (Discharge plus a Fireflower proc against the lost Ignite). Pickup rule (Guild): take boss-side Remnants only as the stack lapses.",
+   "severity": "medium",
+   "status": "open",
+   "nodes": [
+    "discharge",
+    "ignite-dps"
+   ]
+  },
+  {
+   "title": "Ward runs dry on bosses",
+   "detail": "Out ≈ 38 Ward/s plus the unpublished per-pop cost. In: Brass Dome regen 37-50/s plus Kalguur 0-43/s. Breaks even on paper. Test: watch the Ward bar for 30 s on a boss dummy with no Immobilises.",
+   "severity": "low",
+   "status": "open",
+   "nodes": [
+    "ward",
+    "blooms",
+    "kalguur",
+    "defences"
+   ]
+  },
+  {
+   "title": "Chaos res and Elemental res",
+   "detail": "Chayula's Gift needs +30% chaos res by early maps. The Hollow Mask costs 10% all Elemental Res; The Brass Dome lowers max res (-10 to -5% on a 1.0 roll).",
+   "severity": "medium",
+   "status": "open",
+   "nodes": [
+    "defences",
+    "hollow-mask",
+    "brass-dome"
+   ]
+  },
+  {
+   "title": "Levelling stand-ins",
+   "detail": "Fireflower needs level 52, Xoph's Pyre 65, Blooms The Hollow Mask. Until then, level on Flame Breath Ignites with Kalguur Remnants from Heavy Stuns, with charms on their normal triggers.",
+   "severity": "low",
+   "status": "open",
+   "nodes": [
+    "fireflower",
+    "flame-breath"
+   ]
+  },
+  {
+   "title": "Cast on Charm Use spell",
+   "detail": "Loom picked Fireball: it ignites, so it feeds Fireflower instead of consuming the Ignite.",
+   "severity": "low",
+   "status": "resolved",
+   "nodes": [
+    "coc-use",
+    "fireball"
+   ],
+   "resolution": {
+    "outcome": "resolved",
+    "summary": "Loom's choice: Fireball with Fiery Death"
+   }
+  },
+  {
+   "title": "Armour breaker",
+   "detail": "Without a Fully Break source, Sundered Armour never starts.",
+   "severity": "low",
+   "status": "open",
+   "nodes": [
+    "sundered"
+   ]
+  },
+  {
+   "title": "Chaos on Manifestations",
+   "detail": "Now low stakes: Withering Touch moved to Flame Breath.",
+   "severity": "low",
+   "status": "open",
+   "nodes": [
+    "manifestations",
+    "hollow-mask"
+   ]
+  }
+ ],
+ "untapped": [
+  {
+   "title": "Flask charges never spent",
+   "detail": "Blooms refill Life and Mana Flask charges and the Ruby loop covers recovery, so flask charges fill up for nothing.",
+   "value": "medium",
+   "status": "open",
+   "ideas": [
+    "Flask rule: drink the Life Flask whenever Ward is empty on a boss and the Rubies are on cooldown",
+    "Speculative: look for a 1.0 effect that spends flask charges or flask use"
+   ],
+   "nodes": [
+    "ruby-charms",
+    "sustain",
+    "blooms"
+   ]
+  },
+  {
+   "title": "Ward overflows in maps",
+   "detail": "Player report (pre-1.0): Remnant Ward fills The Brass Dome's pool in maps and the surplus is wasted.",
+   "value": "medium",
+   "status": "open",
+   "ideas": [
+    "Keep Manifestations up in maps; drop them on bosses",
+    "Level Explosive Transmutation: its Ward cost rises with its damage",
+    "Speculative: a 1.0 effect turning Ward at cap into damage or Guard"
+   ],
+   "nodes": [
+    "ward",
+    "brass-dome",
+    "manifestations"
+   ]
+  },
+  {
+   "title": "Unravelling doubles Xoph's line",
+   "detail": "Xoph's Pyre already makes Flame Breath's Chaos count for Ignite, so Unravelling's Ignite option only adds Fireball's Chaos share.",
+   "value": "low",
+   "status": "open",
+   "ideas": [
+    "Speculative: read the other Unravelling options when the 1.0 tree lands and take one that covers a different gap (Spirit or defence)",
+    "Fallback before level 65: keep the Unravelling Ignite option until Xoph's Pyre is socketed"
+   ],
+   "nodes": [
+    "unravelling",
+    "flame-breath"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Withered boosts Damage over Time",
+   "detail": "5% increased DoT taken per stack, 10 stacks. Withering Touch loses its 25% less damage.",
+   "impact": "buff",
+   "confidence": "solid"
+  },
+  {
+   "title": "Ignite lasts 5 s",
+   "detail": "Base duration 5 s (was 4).",
+   "impact": "buff",
+   "confidence": "solid"
+  },
+  {
+   "title": "Flame Breath 6 s cooldown",
+   "detail": "Cooldown 6 s, -30% movement; no longer scaled by melee damage.",
+   "impact": "buff",
+   "confidence": "solid"
+  },
+  {
+   "title": "Ignite II reworked",
+   "detail": "40% more Flammability (was 150%), Ignites deal damage 25% faster.",
+   "impact": "rework",
+   "confidence": "solid"
+  },
+  {
+   "title": "Remnant Potency I: 25% effect",
+   "detail": "Was 20%; now Tier 3.",
+   "impact": "buff",
+   "confidence": "solid"
+  },
+  {
+   "title": "Fireball damage up",
+   "detail": "266-399 Fire at gem 20 (was 224-336).",
+   "impact": "buff",
+   "confidence": "solid"
+  },
+  {
+   "title": "Unravelling: Chaos into Ignite",
+   "detail": "Pick-one node, requires Waking Dream.",
+   "impact": "new",
+   "confidence": "solid"
+  },
+  {
+   "title": "Remnants of Kalguur on Immobilise",
+   "detail": "50% on Immobilising; limiter not stated.",
+   "impact": "buff",
+   "confidence": "solid"
+  },
+  {
+   "title": "The Brass Dome: bigger max res cost",
+   "detail": "-10 to -5% all Maximum Elemental Resistances; existing copies only via Divine.",
+   "impact": "nerf",
+   "confidence": "solid"
+  },
+  {
+   "title": "Repulsion costs Ward per pop",
+   "detail": "Ward cost cut ~66%, plus a cost per Explosion. Duration 8-9 s.",
+   "impact": "rework",
+   "confidence": "solid"
+  },
+  {
+   "title": "Elemental Discharge off Intelligence",
+   "detail": "Scales with the supported gem's level; no Cost.",
+   "impact": "rework",
+   "confidence": "solid"
+  },
+  {
+   "title": "Empire's Grasp gains Sunder",
+   "detail": "Loses 10-20% Physical; new drops only.",
+   "impact": "rework",
+   "confidence": "solid"
+  },
+  {
+   "title": "Armour Break nearly gone",
+   "detail": "Removed from the tree; supports retired; Uul-Netol's Embrace cut to 5%.",
+   "impact": "nerf",
+   "confidence": "solid"
+  },
+  {
+   "title": "Up to 6 Charm Slots",
+   "detail": "Belt implicit +1-2; Rune of Liberation +1 in a weapon.",
+   "impact": "buff",
+   "confidence": "solid"
+  },
+  {
+   "title": "Chayula's Gift: 20% Phys taken as Chaos",
+   "detail": "Inner Turmoil removed.",
+   "impact": "buff",
+   "confidence": "solid"
+  },
+  {
+   "title": "Stone Runes add Ailment Threshold",
+   "detail": "+50/80/110/140 Stun and Ailment Threshold in armour.",
+   "impact": "buff",
+   "confidence": "likely"
+  }
+ ],
+ "gotchas": [
+  {
+   "title": "Fireflower self-hit must fire the Ruby Charm",
+   "severity": "wreck",
+   "status": "unfilled",
+   "why": "Ruby Charm triggers on Fire damage from a Hit. Neither card says whether Fireflower's 100 Fire is a Hit.",
+   "confirm": "In game: one Ruby Charm, ignite a pack, watch the charm. Or PoB2 1.0.",
+   "workaround": "Charms on their normal triggers; Cast on Charm Use runs on those.",
+   "knockOn": "Bijouborne loses most of its point; Life comes from Meditative Focus, Vigorous Remnants and flasks.",
+   "nodes": [
+    "fireflower",
+    "ruby-charms"
+   ]
+  },
+  {
+   "title": "Elemental Discharge strip on cooldown",
+   "severity": "dent",
+   "status": "unfilled",
+   "why": "Discharge has a 1 s cooldown; unclear whether the consume stops while it's on cooldown.",
+   "confirm": "node tools/poe2db.mjs page \"Elemental Discharge\" --refresh after launch; test on a dummy pack.",
+   "workaround": "Rely on Ignite expiry (5 s), compounding and Fireball's fresh Ignites.",
+   "knockOn": "Fewer Fireflower procs, so fewer Ruby uses.",
+   "nodes": [
+    "discharge"
+   ]
+  },
+  {
+   "title": "Kalguur Remnant limiter",
+   "severity": "dent",
+   "status": "unfilled",
+   "why": "1.0 moved the trigger to Immobilise but didn't mention the once-every-3 s limit.",
+   "confirm": "node tools/poe2db.mjs page \"Remnants of Kalguur\" --refresh once live is 1.x",
+   "workaround": "Lean on kill Remnants in maps; drop Manifestations on bosses.",
+   "knockOn": "Boss Ward income drops.",
+   "nodes": [
+    "kalguur"
+   ]
+  },
+  {
+   "title": "Ancient Blooms fire Explosive Transmutation",
+   "severity": "rough",
+   "status": "cleared: player saw Bloom pickups fire Transmutation (pre-1.0); nothing in the 1.0 notes touches either skill",
+   "why": "Confirmed first-hand in 0.5.5e. Blast element unstated; assumed Physical.",
+   "confirm": "Day one of 1.0: pick up a Bloom with Transmutation up.",
+   "workaround": "Blooms still refill Charm charges; boss strips come from Kalguur only.",
+   "knockOn": "",
+   "nodes": [
+    "blooms",
+    "transmutation"
+   ],
+   "resolution": {
+    "outcome": "resolved",
+    "summary": "Player confirms in pre-1.0 play that Bloom pickups fire Transmutation; blast damage type still assumed Physical (speculative)",
+    "at": 1796826326914
+   }
+  },
+  {
+   "title": "Empire's Grasp Sunder line",
+   "severity": "rough",
+   "status": "changed",
+   "why": "Patch notes: the Sunder line exists, but existing items don't get it.",
+   "confirm": "node tools/poe2db.mjs diff \"Empire's Grasp\" after launch",
+   "workaround": "Any Empire's Grasp still reverses knockback.",
+   "knockOn": "",
+   "nodes": [
+    "empires-grasp"
+   ]
+  }
+ ],
+ "gotchasNote": "Checked against the released 1.0 patch notes and cached pre-1.0 pages on 2026-12-10; poe2db still lists 1.0.0 as upcoming.",
+ "next": [
+  "Day-one test 1: one Ruby Charm, ignite a pack with Fireflower on, and watch whether the charm fires. Everything depends on it.",
+  "Day-one test 2: hold Flame Breath on a lone boss for 20 s and watch Life. If it falls faster than the Rubies refill, path to Meditative Focus and Vigorous Remnants before anything else.",
+  "Day-one test 3: count Withered stacks on a boss after 10 s of breath. If they stay low, Withering Touch is worth little there; swap it for a damage support on bosses.",
+  "Day-one test 4: count Fireballs from Cast on Charm Use over 60 s on a boss (estimate ~7).",
+  "Day-one test 5: watch the Ward bar for 30 s on a boss with Repulsion and Transmutation up; drop Manifestations first if it empties.",
+  "Day-one test 6: compare 20 s of Flame Breath with and without Elemental Discharge on a boss; take it off for bosses if the strip costs more than it returns.",
+  "Socket Loom's supports: Flame Breath (Xoph's Pyre, Withering Touch, Burgeon II, Ignite II, Steadfast II), Repulsion (Stun II, Magnified Area II), Kalguur (Remnant Potency I), Wildwood's Gifts (Abundant Remnants I), Fireball (Fiery Death).",
+  "Socket Stone Runes in armour pieces (+140 Stun and Ailment Threshold each) for the rooted stance.",
+  "Aim for the highest reduced-Charm-duration roll on Bijouborne and plan 4-5 Rubies with a Rune of Liberation.",
+  "Import the 1.0 tree when PoB2 publishes it, then re-run Analyse."
+ ],
+ "questions": [
+  "Does Fireflower trigger a Ruby Charm in 0.5 today?",
+  "Does your Ward bar hold up on a boss today with Bloom pickups firing Transmutation?"
+ ],
+ "at": 1796867328686,
+ "cost": 1.3387943000000002
+}

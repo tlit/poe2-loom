@@ -1,0 +1,244 @@
+{
+ "leg": 1,
+ "stage": "Spark",
+ "persona": "ailment-scholar",
+ "personaName": "The Ailment Scholar",
+ "build": {
+  "title": "The Kindling Clock: Overwrite-Tempo Fireball Ignite Chayula",
+  "pitch": "A moving Fireball caster that relies on one heavy Ignite per cast. That Ignite is overwritten every cast and never runs its full 5 s, so all Ignite Speed is pure damage and Ignite duration is worth nothing. Cast on Elemental Ailment turns each big Ignite into Energy, and that Energy triggers Living Bomb. Chayula's Unravelling folds Purple-Flame Chaos into the Ignite.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Into the Breach, Choice of Power, Waking Dream, Unravelling (Chaos contributes to Flammability and Ignite Magnitudes option)",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Into the Breach",
+    "why": "Breach Remnants and Purple Flames are the Chaos source that Unravelling later turns into Ignite. It reserves Spirit (lesson L15), so the next leg must book that cost."
+   },
+   {
+    "order": 2,
+    "node": "Choice of Power",
+    "why": "Guarantees Purple Flames, worth about 6 stacks or about +60% extra Chaos in round 6 sheets (lesson L19). Without it, Unravelling's converter has no reliable feed. The stack count is to be re-read, not assumed."
+   },
+   {
+    "order": 3,
+    "node": "Waking Dream",
+    "why": "Prerequisite: Unravelling 'now requires Waking Dream' (1.0 notes line 759). Its own effects are still to be counted or named by the next leg."
+   },
+   {
+    "order": 4,
+    "node": "Unravelling",
+    "why": "Take the option 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes' (line 761). The Purple-Flame Chaos on every Fireball then raises both the Ignite chance against a pinnacle threshold and the Ignite size, at 0.2 × the final Hit per second."
+   }
+  ],
+  "engine": "Fireball (Spell, fire projectile that hits and explodes; 266–399 Fire at gem 20 per line 902 as cited in round 4, to be re-read) is self-cast every ~1.0–1.2 s while moving. Each cast lays one Ignite worth 0.2 × the final Fire Hit per second (cached Ignite page, lesson L17), with Searing Flame II at ×0.8 Hit and ×1.75 Ignite Magnitude (line 1298). TEMPO RULE: Ignite's base duration is now 5 s (line 543) and the next Fireball replaces it within about 1.1 s. Ignite DPS is therefore 0.2 × H × Magnitude × (1 + Ignite Speed), and speed stays pure damage until the Ignite's run time (5 s ÷ speed) drops below the recast interval, at about +350% speed. Speed sources: Ignite III, 30% faster (line 1231, read). The 8 new Ignite Speed nodes in the Mercenary section (line 796) are a tree upside, unpriced until imported. The Sentry's 'ignites deal damage 10% faster per Ignite inflicted recently, up to 200%' (line 502) is a new-drop-only rework, so it is an upgrade, not a requirement (lesson L7). CONVERTER: Choice of Power's Purple Flames add extra Chaos to every Hit, and Unravelling's option makes that Chaos count toward Flammability and Ignite magnitude. TRIGGER: Cast on Elemental Ailment (100 Spirit, cached page) gains '1 Energy per Power of enemies you Ignite, modified by the percentage of the enemy's Ailment Threshold the Ignite will deal' (line 1016 fix). Magnitude raises Energy and speed does not, which divides the work cleanly: Magnitude feeds the trigger and speed feeds the DPS. The trigger fires Living Bomb, whose seed limit is now per enemy (line 908) and whose Fire Infusion is now collected automatically from any distance (line 895). Its detonations are extra Fire Hits that keep the 'Ignites inflicted recently' count up for an eventual Sentry and add their own Hit damage. A smaller Ignite from a bomb does not replace a stronger one, if PoE2 keeps only the strongest Ignite active (memory, to be verified). Deliberately cut from the self-ignite loop: Fireflower, The Hollow Mask, Bijouborne, Empire's Grasp, Explosive Transmutation and Elemental Discharge (see the handoff).",
+  "skills": [
+   {
+    "name": "Fireball",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Searing Flame II",
+     "Ignite III",
+     "Controlled Destruction"
+    ],
+    "why": "The one Ignite applicator. Searing Flame II: ×1.75 Ignite, ×0.8 Hit (line 1298). Ignite III: 50% more Flammability Magnitude, which buys Ignite chance against a pinnacle, and 30% faster Ignite (line 1231). Controlled Destruction: 30% (line 1172). Searing Flame II beats Scouring Flame (×1.5 Ignite, no Hit penalty, unchanged per the cached page) here: 1.75 × 0.8 = 1.40 against 1.50 on Ignite, but Scouring adds a Runic Ward cost. The next leg should check whether Scouring's ×1.5 with no Hit penalty wins once Hit damage and CoEA Energy are counted (same category, pick one). The fourth and fifth sockets are open."
+   },
+   {
+    "name": "Cast on Elemental Ailment",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Living Bomb"
+    ],
+    "why": "100 Spirit Persistent meta gem. Energy from a pinnacle Ignite scales with the Ignite's share of the boss's Ailment Threshold (line 1016), so the trigger rate is a direct read of how hard the Ignite hits. Maximum Energy is 10 per 0.1 s of the socketed spell's base cast time (cached page), so Living Bomb's cast time sets the meter size. Read it next."
+   },
+   {
+    "name": "Living Bomb",
+    "role": "trigger",
+    "set": 1,
+    "supports": [],
+    "why": "Socketed in Cast on Elemental Ailment. It seeds each enemy once (per-enemy limit, line 908) and detonates for extra Fire Hits. Its Fire Infusion is auto-collected (line 895). Whether Fireball can consume that Infusion is unread; until it is, price it at zero."
+   },
+   {
+    "name": "Into the Breach",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by the ascendancy: the Purple Flame source. It reserves Spirit (lesson L15). Give it no supports until the Spirit line closes."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare staff or wand (Int caster base): +levels to Fire Spell Skills, Ignite Magnitude, Fire/Spell damage, Cast Speed",
+    "why": "Gem levels raise Fireball's base Hit, which flows straight into the Ignite. Cast Speed shortens the overwrite interval, so it is both Hit DPS and a higher ceiling for Ignite Speed.",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: +Spirit, Ignite Magnitude or Ignite Speed if it rolls",
+    "why": "Cast on Elemental Ailment (100) plus Into the Breach must both fit under Spirit. Spirit is the gate that lets the trigger exist at all.",
+    "required": true
+   },
+   {
+    "slot": "ring1",
+    "name": "The Sentry (new 1.0 drop only: ignites deal damage 10% faster per Ignite inflicted recently, up to 200%; slot to be confirmed)",
+    "why": "Up to +200% Ignite Speed is up to ×3 Ignite DPS under the tempo rule, as long as the summed speed stays under the about +350% ceiling. This is an upgrade, never in the floor (L7, L18). The slot is from memory and must be confirmed by the next leg.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Ignite Speed / Ignites deal damage faster",
+    "why": "Pure DPS under the tempo rule up to about +350% total. Ignore Ignite duration completely.",
+    "nodes": [
+     "8 new Ignite Speed nodes in the Mercenary section (line 796): names unread, needs a 1.0 tree import"
+    ]
+   },
+   {
+    "keyword": "Ignite Magnitude",
+    "why": "Raises Ignite DPS and Cast on Elemental Ailment Energy alike.",
+    "nodes": []
+   },
+   {
+    "keyword": "Flammability Magnitude",
+    "why": "Ignite chance against pinnacle thresholds. The engine fails at 0 Ignites.",
+    "nodes": []
+   },
+   {
+    "keyword": "Cast Speed",
+    "why": "A shorter overwrite interval means more Hits and a higher Ignite Speed ceiling.",
+    "nodes": []
+   },
+   {
+    "keyword": "Spirit",
+    "why": "Cast on Elemental Ailment plus Into the Breach.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Chayula's Gift now also grants 20% of Physical damage taken as Chaos (line 763). This is an unspent layer if the next leg routes it. If not, Evasion and Energy Shield on Int/Dex bases, which the engine never spends.",
+   "Fireball is a moving caster (castable while moving, per round 4's reading of the page), so there is no rooted channel. The largest-survivable-hit figure (L5) is still owed by the next leg."
+  ],
+  "progression": {
+   "levelling": "",
+   "earlyMaps": "",
+   "endgame": ""
+  },
+  "playstyle": "Press Fireball at the boss about once a second while you keep moving. Everything else (Living Bomb from the Cast on Elemental Ailment meter, Purple Flames from the Breach) runs by itself. On screen: the Cast on Elemental Ailment meter is a gem-icon Energy bar (memory). It should jump on every boss Ignite.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "Ignite chance against a pinnacle Ailment Threshold from a roughly 1k Fireball Hit may be low (lesson L20). Ignite III's +50% Flammability and Unravelling's Chaos are the answer, and both are untested.",
+   "Choice of Power's Purple stack count (about 6, +60%) is taken from round 6 critiques, not read. Until it is read, the floor must exclude it (L18).",
+   "Cast on Elemental Ailment's Energy per pinnacle Ignite is unknown: 'Power' of a pinnacle boss and the threshold share are both unread.",
+   "Ignite stacking rule (strongest only, or most recent replaces) is from memory. If the most recent replaces, Living Bomb's smaller Ignite could cut the Fireball Ignite short."
+  ],
+  "evidence": [
+   {
+    "claim": "Ignite base duration is 5 s",
+    "source": "Version_1.0.0.txt line 543",
+    "rank": "released"
+   },
+   {
+    "claim": "Ignite III: 50% more Flammability Magnitude, Ignites deal damage 30% faster",
+    "source": "line 1231",
+    "rank": "released"
+   },
+   {
+    "claim": "Searing Flame II: 20% less Hit damage, 75% more Ignite Magnitude",
+    "source": "line 1298",
+    "rank": "released"
+   },
+   {
+    "claim": "Cast on Elemental Ailment Ignite Energy now scales with the Ignite's share of the Ailment Threshold, so magnitude and duration add Energy",
+    "source": "line 1016 plus the cached Cast on Elemental Ailment page",
+    "rank": "released"
+   },
+   {
+    "claim": "Unravelling requires Waking Dream and has a Chaos-contributes-to-Flammability-and-Ignite option",
+    "source": "lines 759–761",
+    "rank": "released"
+   },
+   {
+    "claim": "The Sentry: ignites 10% faster per Ignite inflicted recently, up to 200%; existing items unaffected",
+    "source": "line 502",
+    "rank": "released"
+   },
+   {
+    "claim": "Living Bomb seed limit is per enemy; its Infusions are auto-collected",
+    "source": "lines 908, 895",
+    "rank": "released"
+   },
+   {
+    "claim": "8 new Ignite Speed and Fire nodes in the Mercenary tree section",
+    "source": "line 796",
+    "rank": "released"
+   },
+   {
+    "claim": "Controlled Destruction is 30%",
+    "source": "line 1172 (per lesson L2)",
+    "rank": "released"
+   },
+   {
+    "claim": "Scouring Flame: 50% more Ignite Magnitude, a Runic Ward cost, Searing Flame category; not in the 1.0 notes, so unchanged",
+    "source": "data/poe2db/pre/Scouring_Flame.txt",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "Tempo rule kept (persona note): Ignite Speed is priced only up to duration ÷ recast interval, and Ignite duration is valued at zero.",
+   "L17: the Ignite is built as 0.2 × the final Hit per second, with Searing Flame II's ×0.8 flowing in and nothing applied twice.",
+   "L2: every gem name was searched in the 1.0 notes (Ignite III, Searing Flame II, Controlled Destruction, Unravelling, Living Bomb).",
+   "L7 and L18: The Sentry, the Mercenary Ignite Speed nodes, Purple stack counts and Fireball consuming Infusions are kept out of the floor as upsides.",
+   "L9: the Fireflower, Hollow Mask, Bijouborne and Explosive Transmutation chain was cut because, in a moving Fireball build, it fed loops that rounds 5 and 6 priced near zero (Ward on about 7% of pickups, curse uptime 40–55%).",
+   "L19: the converter's source (Choice of Power's Purple Flames) is named and its share is flagged for counting.",
+   "L20: the first day-one test is Ignite chance against a pinnacle threshold.",
+   "L15: Into the Breach is booked as reserving Spirit, with no supports until the Spirit line closes."
+  ],
+  "inCharacter": "I read line 543 twice: five seconds of Ignite, and a Fireball overwrites it in one. Four-fifths of every burn was being thrown away, so speed is the only currency that matters here and duration is worth nothing. Line 1016 then pays Cast on Elemental Ailment by the size of the burn and not its speed: magnitude feeds the meter, speed feeds the damage, and nothing is counted twice."
+ },
+ "handoff": {
+  "kept": [
+   "Unravelling's Chaos-into-Ignite with Choice of Power's Purple Flames: the strongest converter proved in rounds 5 and 6",
+   "The Ignite-overwrite tempo rule: Ignite Speed is pure damage, duration is worthless",
+   "Living Bomb, now in a trigger, for extra Fire Hits and Infusions"
+  ],
+  "changed": [
+   {
+    "what": "Main skill: Flameblast or Firestorm became self-cast Fireball",
+    "why": "Do not resubmit rounds 5 and 6. A roughly 1 s recast makes the tempo rule bite hardest (5 s Ignite against a 1 s overwrite), and a moving caster removes the rooted-channel defence problem."
+   },
+   {
+    "what": "The trigger is now Cast on Elemental Ailment instead of Bijouborne's Cast on Charm Use with Rubies",
+    "why": "Line 1016 makes its Energy scale with Ignite size, so it rewards exactly what the build stacks. It needs no self-hit loop and no Bloom pickups, unlike the charm-charge limits found in round 6 (L16)."
+   }
+  ],
+  "added": [
+   "Cast on Elemental Ailment holding Living Bomb",
+   "Ignite III and Searing Flame II on Fireball",
+   "The Sentry (1.0 rework) and the Mercenary Ignite Speed nodes as test-gated upsides"
+  ],
+  "cut": [
+   {
+    "what": "Fireflower, The Hollow Mask, Bijouborne, Ruby Charms",
+    "why": "The self-hit charm loop needs pickups and Fire hits on yourself. Round 6 priced its curse uptime at about 40–55%, and nothing in a Fireball engine needs it."
+   },
+   {
+    "what": "Empire's Grasp",
+    "why": "Its knockback reversal served Flame Breath's pull. Fireball has no knockback to reverse."
+   },
+   {
+    "what": "Explosive Transmutation with Elemental Discharge",
+    "why": "Round 6 Ward budget: about 2.7 Ward/s against about 39/s of demand, so it fired on about 7% of pickups. Elemental Discharge also lost its Intelligence scaling (line 1193)."
+   }
+  ],
+  "forNext": "The weakest part is the pinnacle numbers. No one has read Ignite chance against a boss threshold for a roughly 1k Fireball Hit, or the CoEA Energy per Ignite (the boss's Power, Living Bomb's cast time and so its meter size). Build the floor from Fireball Hit plus Ignite at Ignite III speed only, and close the Spirit line (CoEA 100 plus Into the Breach)."
+ },
+ "run": {
+  "secs": 134,
+  "lookups": 9,
+  "cost": 0.749853,
+  "agent": "claude"
+ }
+}

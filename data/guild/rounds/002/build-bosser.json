@@ -1,0 +1,272 @@
+{
+ "id": "002-bosser",
+ "round": 2,
+ "persona": "bosser",
+ "personaName": "The Pinnacle Bosser",
+ "kind": "streamer",
+ "revisedFrom": "Seven Bells of Hrimnor: Aftershock-Stacking Titan Supercharged Slam",
+ "build": {
+  "title": "Seven Bells of Hrimnor, Recast: Prime-and-Shatter Titan Supercharged Slam",
+  "pitch": "In maps you hold Rolling Slam. On bosses you charge Supercharged Slam to 4 stages and release it for about 5.65 full-stage hits on a rare Two Hand Mace, or about 6.65 with Hrimnor's Hymn, then Boneshatter cashes in the Heavy Stun the release set up. The build is exciting because 1.0 made every source of Slam Aftershock chance Surpassing and let the Hymn's guaranteed Aftershock stack with it, so every point of Aftershock chance adds whole extra full-power hits on the boss.",
+  "class": "Warrior",
+  "ascendancy": "Titan: Earthbreaker → Crushing Impacts → Ancestral Empowerment → Mysterious Lineage. Mysterious Lineage is the default. Respec it into Mountain Splitter only once you are not dying and only if you want the luxury of about +0.2 hits per release on a single boss.",
+  "engine": "Glossary. Surpassing chance can go past 100%: 135% means one guaranteed extra Aftershock plus a 35% chance at a second. An Aftershock is a repeat slam on the same spot a moment later. Heavy Stun: when the boss's stun bar fills, it is briefly helpless and Crushing Impacts gives 25% more damage against it. Primed for Stun means the bar is nearly full, and Boneshatter finishes it off. Ancestrally Boosted means a stronger ancestral version of the slam, every second slam. Now the maths. Supercharged Slam (Two Hand Maces only) gives '40% more Damage with Hits for each stage'. That is one multiplier, 1 + 0.4 × 4 = 2.6× at 4 stages (quality adds the 4th). It does not compound. It releases 1 Aftershock per stage, and the Aftershock section of the gem repeats the 40% per stage. Hits per release on a single boss: 1 impact + 4 stage Aftershocks + 0.35 Earthbreaker + about 0.3 Aftershock II (speculative, value at launch unknown) ≈ 5.65 on a rare mace, plus 1 from Hrimnor's Hymn ≈ 6.65. If the extra Aftershocks do not carry the stage bonus, per-release damage falls to about 4.65 + 5×2.6 ... precisely: 5 full hits × 2.6 = 13 units plus 0.65 (rare) or 1.65 (Hymn) units at 1×, against 14.7 and 17.3 units if they do. That is the first-hour dummy test. Other multipliers, averaged over a boss fight. Brutality II: 30% of damage as extra Physical, so ×1.3 on a pure Physical build, and its 50% less Elemental only costs the small Infernal Cry fire. Crushing Impacts: ×1.25 only during Heavy Stun windows. With the quality stun buildup cut to 100% more (line 679), I estimate 40% uptime on pinnacles, so about ×1.1 averaged. Burgeon II and Ancestral Empowerment: unmeasured until launch, counted as ×1.0. Per hit: 2.6 × 1.3 × 1.1 ≈ 3.7× gem base. The loop: the release Primes the boss through stun buildup, Boneshatter Heavy Stuns it (Shockwave plus 3 Endurance Charges on a Unique, line 918), and the next release lands inside the Crushing Impacts window.",
+  "skills": [
+   {
+    "name": "Supercharged Slam",
+    "role": "single-target",
+    "set": 1,
+    "supports": [
+     "Aftershock II",
+     "Brutality II",
+     "Steadfast II",
+     "Burgeon II",
+     "Fist of War II"
+    ],
+    "why": "The boss button. Charge to 4 stages and release for about 5.65 full-stage hits (6.65 with the Hymn). Steadfast II is the channel guard: 100% more Ailment Threshold and 50% more Stun Threshold while channelling, so Freeze and Stun break the channel far less. Stun I is gone. The Hymn's 20–40% increased Stun Buildup and the gem's 100% more at quality do the priming, and Boneshatter finishes it. Every support here is socketed only here."
+   },
+   {
+    "name": "Rolling Slam",
+    "role": "clear",
+    "set": 1,
+    "supports": [
+     "Aftershock I",
+     "Magnified Area I",
+     "Heft"
+    ],
+    "why": "The one map button. 1.0 gives it 20% more Area of Effect (it loses its old Armour Break, line 667). It Stuns and knocks packs back, picks up Earthbreaker's and Aftershock I's Surpassing Aftershocks, and advances the Ancestral Empowerment counter. Aftershock I is a different gem from Aftershock II, so I assume both are allowed on different skills. If 1.0 counts them as the same gem, swap Aftershock I for Concentrated Area."
+   },
+   {
+    "name": "Boneshatter",
+    "role": "single-target",
+    "set": 1,
+    "supports": [
+     "Heavy Swing",
+     "Close Combat I"
+    ],
+    "why": "Not a clearer. It cannot cause Stun buildup itself (poe2db). It is the finisher: when the boss's stun bar is Primed after a Supercharged Slam release (or after Rolling Slam while levelling), Boneshatter Heavy Stuns it, sets off the Shockwave and grants 3 Endurance Charges. Every Heavy Stun it lands opens a Crushing Impacts window. Primer at every stage: Rolling Slam from level 1 to 41, then Supercharged Slam."
+   },
+   {
+    "name": "Leap Slam",
+    "role": "movement",
+    "set": 1,
+    "supports": [],
+    "why": "Movement and gap-closing. It is a Slam, so it also advances the Ancestral Empowerment counter. You do not need to count it."
+   },
+   {
+    "name": "Infernal Cry",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Press it once at the start of each boss phase. Warcries Empower your next attacks, and Empowered Slams are what the Aftershock implicits and 'Empowered Slam' tree stats key on. Corpse explosions are a bonus in maps."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Two Hand Mace, an endgame base such as Anvil Maul or Ironwood Greathammer: high % increased Physical Damage, flat added Physical, +level of Melee Skills, a Mind Rune socketed",
+    "why": "This is the baseline route and the build works on it. Supercharged Slam needs a Two Hand Mace, so the 1.0 one-hand Plated Mace and Crown Mace Empowered-Aftershock implicits (line 1455) do not apply. The Mind Rune leeches 5–8% of Physical damage as Mana on Martial Weapons (line 1376), which pays the 25–53 Mana per second channel cost from each release. Speculative: leech-rate caps may slow the refill.",
+    "required": true
+   },
+   {
+    "slot": "weapon",
+    "name": "Hrimnor's Hymn (upgrade; Runeforged Oak Greathammer 73–135 at level 38, Runemastered Oak Greathammer 111–207 at level 55, then 80–120% increased Physical Damage)",
+    "why": "The upgrade, not a requirement. 'Slam Skills you use yourself cause an additional Aftershock' is one more full-stage hit, +1 on 5.65 ≈ +18% hits per release if the extra Aftershocks carry the stage bonus, and it now stacks with chance (line 1721). Runeforged and Runemastered are higher-level versions of the same unique's base. The 1.0 notes still list both Oak Greathammer versions (line 1407, now 1.05 attacks per second), but I have not confirmed how you upgrade one in 1.0. Swap only when its Physical damage is within about 15% of your rare. A plain level-4 Hymn is a fine levelling weapon if one drops.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Titanrot Cataphract (new copy), or a rare heavy Armour body with Life and a Stone Rune",
+    "why": "Titanrot (1.0 rework): Cannot be Light Stunned, plus Stone Ward, which turns prevented damage into Guard. Existing copies are not changed. The rare with a Stone Rune (+50/80/110/140 Stun and Ailment Threshold in Armour, line 1377) is the baseline.",
+    "required": false
+   },
+   {
+    "slot": "helmet",
+    "name": "Rare Armour helmet: Life, resistances, Stone Rune",
+    "why": "More Stun and Ailment Threshold from the rune. This stacks with Steadfast II to keep the channel from freezing.",
+    "required": false
+   },
+   {
+    "slot": "gloves",
+    "name": "Rare Armour gloves: Life, resistances, Strength",
+    "why": "Life and resistances.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare boots: Movement Speed, Life, resistances, Stone Rune",
+    "why": "Speed between packs, plus Threshold.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: +level of Melee Skills, Life, Strength",
+    "why": "Gem levels raise Supercharged Slam's 146–254% base attack damage. This is the largest input before multipliers.",
+    "required": true
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: Life, Chaos Resistance, elemental resistances",
+    "why": "Toward the chaos resistance target.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: Life, Chaos Resistance, Accuracy",
+    "why": "Toward the chaos resistance target.",
+    "required": false
+   },
+   {
+    "slot": "belt",
+    "name": "Rare belt: Life, Armour, resistances, flask recovery",
+    "why": "Defence, and faster flask recovery.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "The main recovery while channelling, because leech only happens on release.",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "A backup for the channel cost until the Mind Rune leech is proven.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm",
+    "why": "The named Freeze answer. If Freeze gets through Steadfast II and the Stone Runes, the charm breaks it so you can start the next channel.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Stone or Stun-break charm (whichever stun charm 1.0 has)",
+    "why": "Covers a Heavy Stun on you before Titanrot is found.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "chance to cause an additional Aftershock",
+    "why": "Surpassing in 1.0, with 'more of it available' (line 808). Each 100% is one more full-stage hit per release, about +18% damage each. This is the steepest stat we can buy.",
+    "nodes": []
+   },
+   {
+    "keyword": "Empowered Slam",
+    "why": "Infernal Cry Empowers the release, so any 'Empowered Slams' Aftershock chance applies to the boss hit.",
+    "nodes": []
+   },
+   {
+    "keyword": "Slam Skills deal increased Damage / Two Hand Mace",
+    "why": "Increased damage that scales the impact and every Aftershock.",
+    "nodes": []
+   },
+   {
+    "keyword": "Stun Buildup / Heavy Stun",
+    "why": "More Heavy Stun windows. Crushing Impacts goes from about ×1.1 toward ×1.25 averaged.",
+    "nodes": []
+   },
+   {
+    "keyword": "Freeze Threshold / Ailment Threshold / Stun Threshold",
+    "why": "Protects the channel. Stack it with Steadfast II and the Stone Runes.",
+    "nodes": []
+   },
+   {
+    "keyword": "Armour / increased maximum Life / Endurance Charge",
+    "why": "The defence layers below. Boneshatter supplies the Endurance Charges.",
+    "nodes": []
+   },
+   {
+    "keyword": "Chaos Resistance",
+    "why": "To reach the 0% (maps) and 30%+ (pinnacles) targets.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Life (layer 1): Mysterious Lineage, 15% more maximum Life, taken by default. Speculative target: about 4.5k early, about 5.5k endgame.",
+   "Armour (layer 2): heavy body plus Titan small nodes. Speculative target: 15–20k, mostly against physical hits. Titanrot's Stone Ward adds Guard on top once found.",
+   "Endurance Charges (layer 3): 3 per Boneshatter Heavy Stun on a Unique (line 918), for physical damage reduction. Check the exact per-charge value at launch.",
+   "Channel protection (the ailment answer): Steadfast II gives 100% more Ailment Threshold and 50% more Stun Threshold while channelling. Stone Runes add +140 Stun and Ailment Threshold per Armour piece (line 1377). The Thawing Charm breaks any Freeze that still lands.",
+   "Recovery: Life Flask plus belt flask-recovery stats while channelling. Titan small nodes give about 0.5% Life regeneration per second (pre-1.0 memory). In maps, the Hymn's life on kill (once equipped).",
+   "Chaos resistance target: 0% for early maps, 30%+ before pinnacles, from rings and the belt."
+  ],
+  "progression": {
+   "levelling": "Any rare Two Hand Mace with the highest Physical damage you can find, and Rolling Slam from level 1. Rolling Slam is also the Stun primer, and Boneshatter finishes Primed rares and bosses. A level-4 Hrimnor's Hymn is a nice early upgrade if one drops, not a goal. Earthbreaker is the first ascendancy, then Crushing Impacts. Supercharged Slam comes in at gem tier 11 (level 41+), and from then on it is the primer.",
+   "earlyMaps": "Rare Two Hand Mace with a Mind Rune, Ancestral Empowerment, then Mysterious Lineage. Supports in this order: Aftershock II, Brutality II, Steadfast II. Put Stone Runes in the armour and carry a Thawing Charm. Target: 5.65 hits per release, 0% chaos resistance. This stage is complete and playable without any unique.",
+   "endgame": "Quality Supercharged Slam to 20% for the 4th stage. Stack Surpassing Aftershock chance from the tree toward a second guaranteed extra. Upgrade to the Runemastered Hymn if its damage is within about 15% of your rare (+1 hit per release), and a new Titanrot Cataphract. Mountain Splitter replaces Lineage only if you have Life to spare."
+  },
+  "playstyle": "Hold Rolling Slam in maps. Press Supercharged Slam on bosses. Five buttons in total: Rolling Slam, Leap Slam, Infernal Cry, Supercharged Slam, Boneshatter, plus a Life Flask. Boss loop: Infernal Cry, charge Supercharged Slam while walking out of the telegraph (1.0 lets you charge while moving), release for 'BANG' and five or six Aftershocks. When the boss's stun bar flashes Primed, tap Boneshatter for the Heavy Stun, then charge the next release into the stunned boss. You do not need to count slams. Ancestral Empowerment works without you tracking it.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "Whether Earthbreaker's, Aftershock II's and the Hymn's extra Aftershocks carry the 40% per stage. If not: 14.65 instead of 17.3 damage units with the Hymn, and the Hymn is worth about +8% instead of +18%. Test on a training dummy in the first hour.",
+   "The amount of Surpassing Aftershock chance on the 1.0 tree is unknown: no 1.0 tree has been imported. The notes only say 'increased'.",
+   "Heavy Stun uptime on pinnacles after the quality nerf (300% to 100% more, line 679). I assume about 40%. Lower uptime pulls Crushing Impacts toward ×1.05.",
+   "How the Runeforged and Runemastered Hymn upgrades are made in 1.0 is unconfirmed. The build no longer depends on them.",
+   "Mind Rune leech sustaining a 53 Mana per second channel is speculative. Keep the Mana Flask until it is proven.",
+   "The one-copy-per-support rule: I assume Aftershock I and Aftershock II count as different gems. If not, Rolling Slam takes Concentrated Area."
+  ],
+  "evidence": [
+   {
+    "claim": "All sources of Slam Aftershock chance are Surpassing, and more of the stat is available.",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 808",
+    "rank": "released"
+   },
+   {
+    "claim": "Earthbreaker: 35% Surpassing chance for Slam Skills you use yourself to cause an additional Aftershock.",
+    "source": "Version_1.0.0.txt line 604",
+    "rank": "released"
+   },
+   {
+    "claim": "Hrimnor's Hymn's additional Aftershock now stacks with chance stats. Base 35–42 to 65–79 at level 4, Runeforged 73–135 at level 38, Runemastered 111–207 at level 55, 80–120% increased Physical, 20–40% increased Stun Buildup.",
+    "source": "Version_1.0.0.txt line 1721; data/poe2db/pre/Hrimnor's_Hymn.txt (pre-1.0 page); line 1407 lists Runeforged and Runemastered Oak Greathammer in 1.0",
+    "rank": "released"
+   },
+   {
+    "claim": "Supercharged Slam: Two Hand Maces only, 40% more Damage with Hits for each stage (one multiplier), 1 Aftershock per stage, 3 stages (+1 at quality), 25–53 Mana per second. In 1.0 it charges while moving and its quality gives 100% more Stun Buildup (was 300%).",
+    "source": "data/poe2db/pre/Supercharged_Slam.txt (pre-1.0 numbers); Version_1.0.0.txt lines 679 and 931",
+    "rank": "released"
+   },
+   {
+    "claim": "Steadfast II: 100% more Ailment Threshold and 50% more Stun Threshold while channelling the supported skill. You cannot socket two supports of the same category on one skill.",
+    "source": "node tools/poe2db.mjs page \"Steadfast II\" (pre-1.0 numbers; not in the 1.0 notes)",
+    "rank": "memory"
+   },
+   {
+    "claim": "Mind Runes leech 5–8% of Physical as Mana in Martial Weapons. Stone Runes give +50 to 140 Stun and Ailment Threshold in Armour.",
+    "source": "Version_1.0.0.txt lines 1376 and 1377",
+    "rank": "released"
+   },
+   {
+    "claim": "Boneshatter cannot cause Stun buildup itself. In 1.0 it grants 1/2/3 Endurance Charges when it Stuns normal-or-magic, rare and unique enemies, and has 100% base attack speed and 20% more Physical at quality.",
+    "source": "poe2db Boneshatter page (Heft.txt description list); Version_1.0.0.txt line 918",
+    "rank": "released"
+   },
+   {
+    "claim": "Titan notables: Crushing Impacts (Crushing Blows, 25% more against Heavy Stunned enemies), Ancestral Empowerment (every second Slam Ancestrally Boosted), Mysterious Lineage (15% more maximum Life), Mountain Splitter (every third non-Fissure Slam gets 3 extra Aftershocks ahead and to the sides).",
+    "source": "data/poe2db/pre/Titan.txt (pre-1.0 page; only Earthbreaker is changed in the 1.0 notes)",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L1: every support is socketed once. Brutality II is on Supercharged Slam only. Boneshatter takes Heavy Swing and Close Combat I, and Rolling Slam takes Heft. I also flagged the same-category rule and the Aftershock I/II assumption, with a substitute.",
+   "L2: Supercharged Slam's quality stun buildup nerf (line 679) is carried into the Heavy Stun uptime. Rolling Slam's loss of Armour Break (line 667) and Titanrot's 'existing items not affected' are noted.",
+   "L3: the stage bonus is 1 + 0.4 × 4 = 2.6× (the 3.8× branch is gone). Crushing Impacts is averaged to ×1.1 at about 40% uptime. Mountain Splitter is cut to about +0.2 on a single boss and is no longer counted.",
+   "L4: Brutality II's 50% less Elemental only touches Infernal Cry's minor fire. Brutality I was dropped from Rolling Slam.",
+   "L5: four numbered layers (Life with Lineage, Armour, Endurance Charges, channel Thresholds), Life Flask recovery, a Thawing Charm as the Freeze answer, and a 0% / 30%+ chaos resistance target.",
+   "L6: Boneshatter is relabelled as the single-target finisher. Its primer is Rolling Slam from level 1 to 41, then Supercharged Slam.",
+   "L7: the rare Two Hand Mace route comes first. Hrimnor's Hymn and Titanrot are upgrades. I could not use the Plated/Crown Mace implicit because those are one-handed and Supercharged Slam needs a Two Hand Mace.",
+   "L8: one-line plan (Rolling Slam in maps, Supercharged Slam on bosses), an honest count of five buttons, and a glossary for Surpassing, Aftershock, Heavy Stun, Primed and Ancestrally Boosted.",
+   "Personal feedback: rare weapon first, Mysterious Lineage by default, and Steadfast II plus a Thawing Charm as the Freeze answer for the channel."
+  ],
+  "inCharacter": "Multiplier by multiplier: 2.6 from stages, 1.3 from Brutality II, 1.1 averaged from Crushing Impacts, which is 3.7× gem base per hit, landed 5.65 times per release on a rare mace and 6.65 times on the Hymn. The open variable is whether the extra Aftershocks keep the stage bonus. I will test that on the dummy before I spend a single orb. Until then the rare mace is the plan, and the Hymn is an 18% upgrade if the test passes."
+ },
+ "run": {
+  "secs": 136,
+  "lookups": 9,
+  "cost": 0.808946,
+  "agent": "claude"
+ }
+}

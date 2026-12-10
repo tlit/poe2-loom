@@ -1,0 +1,336 @@
+{
+ "round": 3,
+ "persona": "guide-writer",
+ "personaName": "The League-Start Guide Writer",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "003-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "This is the only build with a real answer to bosses that have no adds. Powertread's Power Leylines (patch line 293) give charges without needing Culls, and the build keeps it as a measured upgrade rather than a requirement.",
+    "Brutality I is quoted with its exact 1.0 wording (line 1157), and its downside is checked against a pure Physical build. That is a clean application of L2 and L4.",
+    "Turning down Redflare Conduit because its 'lose all charges at maximum' mod can no longer be removed (line 461) shows careful reading, and the reason given is correct.",
+    "The guide is built on Stage 2, and Stage 3 is a timed dummy test with a stated fallback loss. That is the honest upgrade order I like to see."
+   ],
+   "criticisms": [
+    "The DPS line assumes 4 strikes per copy and 2.5 copies per second at the same moment. If each copy performs Whirling Assault once and the attack now carries 1.5 s of added attack time (line 1001), a copy might vanish before its fourth strike. Your own risks list says so, but the headline number of 18k ignores it.",
+    "Stage 3 test 2 swaps Elemental Penetration into a Physical build just to show it does nothing. That spends a test step on a known zero. Test something that could change the plan, such as whether Heightened Charges counts when socketed with Whirling Assault rather than on Hollow Form itself.",
+    "Ghost Dance is rank 'memory' and has no 1.0 check, yet it is the only thing tying Evasion to Energy Shield recovery in the defences. If it is gone, the defences lose a link.",
+    "Levelling jumps from 'Acts 1–3 Whirling Assault' to Hollow Form with no support order for Killing Palm. A day-one player needs to know which of the four Palm supports to socket first.",
+    "Evasion of 15,000 is given as 55–60% against a map boss with no stated level or accuracy basis. Mark it as a pre-1.0 formula guess."
+   ],
+   "suggestions": [
+    "Give the DPS twice, once with 4 strikes per copy and once with 2. The player then sees the range the 1.5 s added time creates.",
+    "Replace Stage 3 test 2 with: 'Socket Heightened Charges, channel with 4 banked charges, and count copies against an unsupported run.'",
+    "Add a Killing Palm support order for levelling: Charge Profusion II first (it is the primer), then Rapid Attacks II, then Rage III and Ancestral Call II.",
+    "Add a Body Rune in the quarterstaff for 5–8% Physical Life Leech in martial weapons (line 1371). It is a recovery layer that works while you stand in the boss channelling."
+   ],
+   "factcheck": [
+    {
+     "claim": "Powertread grants Power Leylines, which give Power Charges for standing on them",
+     "verdict": "ok",
+     "note": "Version_1.0.0.txt line 293, part of the 'Reworked Unique item: Powertread' block. It also gains a 20% chance for Remnants to be Power Charge Remnants."
+    },
+    {
+     "claim": "Brutality I: Gain 25% of Damage as Extra Physical, 50% less Elemental",
+     "verdict": "ok",
+     "note": "Line 1157 matches word for word."
+    },
+    {
+     "claim": "Redflare Conduit's lose-all-charges mod can no longer be removed",
+     "verdict": "ok",
+     "note": "Line 461: a Vaal Cultivation Orb can no longer remove it. Rejecting it for a charge-banking build is correct."
+    }
+   ],
+   "comment": "Lovely work. This is the one guide in the batch that has a plan for the moment the boss arena is empty. Tighten the per-copy strike count and the Palm support order, and I could hand it to a new player on day one."
+  },
+  {
+   "build": "003-bosser",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 2,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "This is the most complete boss maths in the batch. It gives per-spin damage, images per cycle, cycle seconds, Palm filler and boss armour, then one absolute number of 24k. That is exactly L3.",
+    "The four numbered day-one tests are well chosen, especially test 2 ('watch whether your own Power Charge count rises') and test 4 (is Heightened Charges greyed out).",
+    "There is a full rare-gear slot list and a numbered upgrade order. This is the guide layout I would write.",
+    "The Lochtonial Caress is marked as an upgrade with a stated loss of about 25% of images. The required flags agree with the text."
+   ],
+   "criticisms": [
+    "The build calls Brutality I's 1.0 wording 'unverified because poe2db was down' and makes it day-one test 3. The wording is in the cached patch notes at line 1157 ('Gain 25% of Damage as Extra Physical, 50% less Elemental'), so this was a missed lookup, not a gap.",
+    "Brutality I is modelled as about 1.2×. Gaining 25% of damage as extra Physical is closer to 1.25× before other scaling. It is small, but it is the multiplier this build is sold on.",
+    "The endgame figure of 40–50k has no factor breakdown, unlike the careful 24k line. Stage 3 needs the same treatment.",
+    "Wind Dancer and Ghost Dance are both from memory and both reserve Spirit, and no Spirit total is given. If either one fails in 1.0, the Evasion layer loses its top-up.",
+    "Bosses with no adds are not addressed. Killing Palm only Culls low-Life targets, so 'Palm the boss until the counter reads 3–4' may never happen early in the fight."
+   ],
+   "suggestions": [
+    "Quote line 1157 for Brutality I and drop test 3, or retarget the test at whether the copies' hits show the extra Physical.",
+    "Add a boss-with-no-adds rhythm. Either take Powertread as a late upgrade (Power Leylines, line 293), or state a 'base images only' DPS number for the opening phase.",
+    "Add a Body Rune in the staff (5–8% Physical leech in martial weapons, line 1371) as a recovery layer that works while you channel.",
+    "Break down the 40–50k endgame number factor by factor, the same way as the 24k."
+   ],
+   "factcheck": [
+    {
+     "claim": "Brutality I's 1.0 wording is unverified",
+     "verdict": "wrong",
+     "note": "It is verified. Version_1.0.0.txt line 1157: Gain 25% of Damage as Extra Physical Damage, and Deal 50% less Elemental Damage."
+    },
+    {
+     "claim": "Hit-based supports no longer support Hollow Form itself but still support the socketed skill",
+     "verdict": "ok",
+     "note": "Line 1118 says this, naming Hollow Form and Traps."
+    },
+    {
+     "claim": "Heightened Charges has a 25% doubling chance in 1.0",
+     "verdict": "ok",
+     "note": "Line 1223 (previously 20%)."
+    }
+   ],
+   "comment": "This is a well-organised guide with honest maths. You just skipped one lookup that was sitting in the cache. Give Stage 3 the same care as Stage 2 and plan for the empty boss arena."
+  },
+  {
+   "build": "003-diablo",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 2,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "The Body Rune leech is checked against line 1371 and used as boss recovery while channelling. That is a real layer the other Hollow Form builds missed.",
+    "The button plan is clear and new-player friendly: one button in maps, two on bosses. The charge orbs and the 'never refill during it' rule are explained.",
+    "The weapon base advice is grounded in the 1.0 numbers: Gothic and Runemastered Gothic speeds and 13% crit (lines 1409–1417).",
+    "It admits honestly that it could not verify Supercritical's Supports line, instead of claiming it."
+   ],
+   "criticisms": [
+    "Supercritical is quoted at 75% increased Critical Damage Bonus, but its 20% less Critical Hit chance is left out (cached Supercritical page). That breaks L2's 'carry every side stat'. On a build whose crit comes only from a rare staff and the tree, 20% less chance eats much of the gain.",
+    "The early-maps line gives 14k and the endgame 40k, but the 1.3× for 'consuming charges and Heightened Charges' has no basis in charges banked or the copies charges create.",
+    "There is no boss-with-no-adds plan, and Lochtonial Caress may not feed you at all. The engine's fuel on a single boss is the weakest part, and the build never says how long a refill takes.",
+    "The ascendancy picks Martial Master and Way of the Mountain come from a wiki search summary, but no defence depends on them. Fine, but say what they are for or leave them open.",
+    "The inCharacter line says to wear Lochtonial Caress unforged 'and call it a day', which contradicts the guide's own 8% target. Pick one."
+   ],
+   "suggestions": [
+    "Either keep Supercritical with its 20% less crit chance in the maths, or use Brutality I (line 1157), which fits a pure Physical Heavy Swing build with no crit dependency.",
+    "Show the 1.3× as charges banked × extra copies per charge × 1.25.",
+    "Add a Staunching Charm or chaos resistance from a tattoo rune. The ailment answer currently covers Freeze only.",
+    "Add a 'no adds' rhythm, for example Powertread's Power Leylines (line 293) as a late upgrade."
+   ],
+   "factcheck": [
+    {
+     "claim": "Supercritical gives 75% increased Critical Damage Bonus",
+     "verdict": "ok",
+     "note": "Line 1313 is correct, but the cached poe2db page also shows '20% less Critical Hit chance', which the build leaves out."
+    },
+    {
+     "claim": "Body Rune leeches 5–8% of Physical Damage as Life in martial weapons",
+     "verdict": "ok",
+     "note": "Line 1371: 5/6/7/8% (previously 3/4/5/6%)."
+    }
+   ],
+   "comment": "The leech rune is a smart, cheap find, and the button plan is friendly. Put Supercritical's crit chance penalty in the maths, though, or a new player will wonder where their damage went."
+  },
+  {
+   "build": "003-farmer",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 2,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "The Stun Threshold layer for keeping the channel alive is a real, practical point the others give less weight to.",
+    "There is a clear dash-and-burst map rhythm, and it is honest that Hollow Form is a rare and boss button only.",
+    "Brutality I is quoted correctly from line 1157."
+   ],
+   "criticisms": [
+    "Lochtonial Caress is marked required: true, but earlyMaps says the rare stage works without it. That is the L10 contradiction from last round.",
+    "Herald of Ice is listed while the build admits Brutality I halves elemental damage and the build never Freezes. A skill you tell the reader to drop first should not be in the guide.",
+    "Second Wind I on Wind Dancer is unchecked against Wind Dancer's tags (L9), and neither gem's 1.0 wording is cited.",
+    "The boss DPS line is hidden in lessonsApplied instead of the playstyle, and the boss figure of about 9k is the weakest in the batch with no route to improve it. 'Mirror-grade staff' is the vague 'get good gear' advice I dislike.",
+    "The Runic Ward and Life pools have no numbers, and there is no boss-with-no-adds plan."
+   ],
+   "suggestions": [
+    "Set the Lochtonial Caress to required: false to match the rare stage.",
+    "Cut Herald of Ice. Spend the Spirit on the Evasion buff, or leave it free.",
+    "Move the DPS line into the playstyle and give a staged upgrade order: staff tier, then Lochtonial at 8%, then +1 max Power Charge notables (line 806), then Powertread (line 293).",
+    "Add a Body Rune for 5–8% Physical leech (line 1371) as recovery."
+   ],
+   "factcheck": [
+    {
+     "claim": "Hollow Form cannot gain Power Charges while being used",
+     "verdict": "ok",
+     "note": "Line 769."
+    },
+    {
+     "claim": "Brutality I: 25% extra Physical, 50% less Elemental",
+     "verdict": "ok",
+     "note": "Line 1157."
+    }
+   ],
+   "comment": "The map rhythm is sound, but the guide trips over its own required flags and carries a Herald it tells you to drop. Tidy it and give the staff a real upgrade ladder rather than 'mirror-grade'."
+  },
+  {
+   "build": "003-fresh",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 2,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "Wonderfully readable. Purple balls, see-through ghosts, 'when the number stops going up, you're full'. A newcomer can follow this.",
+    "The Brutality I fire-conversion caveat (if Stonefist turns damage elemental) is a thoughtful L4 check.",
+    "The four-step day-one test is simple and practical, and it includes the 'does the glove give ME a charge' check."
+   ],
+   "criticisms": [
+    "Chaos resistance of 0% at early maps and 30% at endgame is too low for a 2k-Life, ES-first character.",
+    "The defences give Evasion '60–70%' as a guess. The ailment answer for bleed and poison is 'flask timing', which is not a real answer.",
+    "The supports sit on Whirling Assault and Hollow Form has none. If Hollow Form is what consumes the charges, Heightened Charges may need to support Hollow Form itself. Line 1118 only says hit-based supports stop working on Hollow Form, and this needs a day-one check that is not listed.",
+    "The DPS calculation guesses 6 spin hits and 2 ghosts with no baseline, and 'about half' as a fallback loss sits beside other builds' 40%. Neither is grounded.",
+    "There is no recovery layer that works mid-fight beyond the Life Flask."
+   ],
+   "suggestions": [
+    "Raise the chaos resistance target to +30% by early maps, from rings and Runic Meridians tattoo runes (which you already take).",
+    "Add a Staunching Charm for Bleed and a Body Rune in the staff for Physical leech (line 1371).",
+    "Add day-one test 5: socket Heightened Charges and check whether the copy count rises with 4 charges banked."
+   ],
+   "factcheck": [
+    {
+     "claim": "Runic Meridians can no longer hold Aldur's Legacy Runes",
+     "verdict": "ok",
+     "note": "Line 1356. The runes are now Socket-Bound."
+    },
+    {
+     "claim": "Heightened Charges: 25% chance to double charge benefits",
+     "verdict": "ok",
+     "note": "Line 1223."
+    }
+   ],
+   "comment": "You explained it so clearly that I'd hand it to my newest reader. Now give them the chaos resistance and bleed answer they'll need once maps start biting."
+  },
+  {
+   "build": "003-returner",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "This is the only build that names real tree nodes and ascendancy small nodes from the imported 0.5 tree data, and it honestly marks them as 0.5 sources.",
+    "Supercritical is carried over with both the 75% and the 20% less crit chance. Good L2.",
+    "It is a genuinely low-budget, controller-friendly guide with a clear Stage 1 on rares, and the Lochtonial Caress is required: false.",
+    "It notices that the Stone-Fist roll grants Power, Frenzy and Endurance Charges. That is a detail the others missed.",
+    "The stun-bar tell for Heavy Stun is a useful on-screen cue."
+   ],
+   "criticisms": [
+    "A chaos resistance target of 0% at early maps and 20% at endgame is too low. ES does not protect against chaos, and Life is only 1.8k.",
+    "Its 2.5–3k ES and 10–12k Evasion are the thinnest defences in the batch. Wind Dancer is admitted to work only while you are not hit, so it is not a floor.",
+    "Supercritical's 20% less crit chance is accepted 'because crit isn't what the build is sold on', but then why take a crit support at all? Brutality I fits a Physical Heavy Swing build better.",
+    "The DPS line of 12–14k rests on 'one re-bank every 10 s on adds', and bosses with no adds are listed as a risk with no fix.",
+    "The Way of the Mountain pick is provisional, with an alternative that the build itself calls weak."
+   ],
+   "suggestions": [
+    "Swap Supercritical for Brutality I (25% extra Physical, line 1157).",
+    "Raise chaos resistance to +30% by early maps, using the tattoo runes you already plan.",
+    "Add a Body Rune for 5–8% Physical leech (line 1371) and a Staunching Charm.",
+    "Take Powertread as a Stage 3 upgrade for adds-free bosses (line 293)."
+   ],
+   "factcheck": [
+    {
+     "claim": "Supercritical: 75% increased Critical Damage Bonus, 20% less Critical Hit chance",
+     "verdict": "ok",
+     "note": "75% is at line 1313. The 20% less chance is on the cached poe2db Supercritical page, not on line 1313 itself, but the build cites both."
+    },
+    {
+     "claim": "Tree max-charge notables become +1 and other sources are removed",
+     "verdict": "ok",
+     "note": "Line 806."
+    }
+   ],
+   "comment": "Cheapest and comfiest of the lot, and I love that you named real nodes. Swap Supercritical for Brutality I and lift that chaos resistance, and it becomes a proper sofa starter."
+  },
+  {
+   "build": "003-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 4,
+    "clarity": 4,
+    "originality": 2,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "This is the best-staged DPS in the batch. It gives 4.5k, 9.4k and 15k with the 2.13 s attack time worked out from attack speed plus the fixed 1.5 s. It even shows the pre-patch cost of line 1001.",
+    "Brutality II is used with its 1.0 wording (line 1158), and the build gets 30% over Brutality I's 25% with no doubled support.",
+    "There are four numbered defensive layers, every one on the character, plus Freeze and Bleed charms and Stun Threshold for the channel. This meets L5 cleanly.",
+    "The no-adds charge starvation is named with a fallback and an expected loss. That is honest.",
+    "Day-one test 1 asks whether Hollow Form consumes charges at all, with Heft named as the substitute. That is a good fallback, though check Heft's Supports line first, as the build itself notes."
+   ],
+   "criticisms": [
+    "Line 1118 is misread as 'supports now work only on the skill socketed into Hollow Form'. The line says hit-assuming supports stop working on Hollow Form itself. Heightened Charges may still need to sit on Hollow Form to affect its consumption.",
+    "It recommends the crescent family 'for 1.4 attacks per second'. Line 1413 is a nerf from 1.5, and Gothic bases with 13% base crit may simply be better. The advice reads backwards.",
+    "Flask and charm slots are marked required: true, which muddles the required flags that L10 asks to keep meaningful.",
+    "Runic Ward of '1–2k' has no source, and the fourth ascendancy notable is left open.",
+    "15k at endgame is low for the investment. The upgrade order after Stage 2 is thin."
+   ],
+   "suggestions": [
+    "Restate line 1118 correctly, and add a test of Heightened Charges on Hollow Form against Whirling Assault.",
+    "Compare a Gothic base (13% crit) with crescent, or simply say 'highest-damage base'.",
+    "Add a Body Rune for 5–8% Physical leech (line 1371) as recovery while you stand still.",
+    "Name the Stage 3 upgrades in order: +1 max charge notables, then the Lochtonial reroll, then Powertread for adds-free bosses."
+   ],
+   "factcheck": [
+    {
+     "claim": "Brutality II: 30% extra Physical, 50% less Elemental",
+     "verdict": "ok",
+     "note": "Line 1158."
+    },
+    {
+     "claim": "Line 1118 means supports work only on the skill socketed into Hollow Form",
+     "verdict": "wrong",
+     "note": "Line 1118 says supports that assume hits no longer support Hollow Form itself, but still support the socketed skill. Non-hit supports such as Heightened Charges are not covered."
+    },
+    {
+     "claim": "Crescent family quarterstaves have 1.4 attacks per second in 1.0",
+     "verdict": "ok",
+     "note": "Line 1413. Down from 1.5, so it is a nerf, not a selling point."
+    }
+   ],
+   "comment": "This is the safest guide here, and its staged numbers are a model for the rest. Fix the line 1118 reading and give Stage 3 a proper upgrade ladder."
+  }
+ ],
+ "run": {
+  "secs": 95,
+  "lookups": 2,
+  "cost": 0.8775781000000001,
+  "agent": "claude"
+ }
+}

@@ -1,0 +1,318 @@
+{
+ "round": 3,
+ "persona": "alchemist",
+ "personaName": "The Off-Meta Alchemist",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "003-bosser",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "Its maths is the most complete of the seven. It goes from per-spin damage to images per cycle to cycle seconds and ends in one absolute number (about 24k), and each stage has its own figure.",
+    "It is the only build that names the empty-charge state and says what it looks like on screen. Knowing the burst is over when the buff bar empties is a useful cue.",
+    "Ancestral Call II's tags are checked against Killing Palm (a Strike you use yourself). That is lesson L9 done properly.",
+    "The fallback is clean and has a stated loss (about 40%, roughly 14k). The four day-one tests are in a sensible order."
+   ],
+   "criticisms": [
+    "Heightened Charges sits in the Whirling Assault chain, but Whirling Assault never consumes a charge; Hollow Form does. Line 1118 says supports apply to the socketed skill only 'if possible'. Your 1.25-per-charge factor may be zero, and you count it in the boss number anyway.",
+    "The endgame plan says '+1 Maximum Power Charges from tree notables'. Line 806 keeps only the notables that granted +2. In the imported tree that is just Overflowing Power, so the tree gives you one charge, not several.",
+    "Brutality I is called 'unverified because poe2db was down', but its 1.0 wording is on line 1157 of the cached notes ('Gain 25% of Damage as Extra Physical'). The answer was already in the folder.",
+    "There is no movement skill apart from Killing Palm's dash. Killing Palm needs Cullable targets, so on a boss with no adds you have no way to reposition while you bank charges.",
+    "Charge sustain on a boss with no adds depends on culls and adds. Killing Palm grants charges on kill, so a lone boss gives you almost nothing to bank."
+   ],
+   "suggestions": [
+    "The alchemist's trick: wear Redflare Conduit (1.0: 80–100% increased Evasion and ES, +3 Maximum Power Charges, plus the old 20% chance to gain a Power Charge on Hit). It fills the bank from single-target boss hits, and 3 + 3 + 1 gives 7 charges per burst. Its 'Lose all Power Charges on reaching maximum' is safe because Hollow Form blocks gains during the channel: Palm up to 6, then channel. Plan for the Shock it gives you at maximum.",
+    "Make Heightened Charges day-one test 1, not test 4. If the image count does not change with it removed, swap it for Concentrated Area and remove the 1.25 factor from the boss line.",
+    "Add a dodge-roll habit or a movement skill, and add one layer against physical hits, such as Deflection Rating from the tree."
+   ],
+   "factcheck": [
+    {
+     "claim": "Hollow Form: 'You cannot gain Power Charges while using this Skill' (line 769)",
+     "verdict": "ok",
+     "note": "Line 769 says this word for word."
+    },
+    {
+     "claim": "Brutality I's 1.0 wording is unverified",
+     "verdict": "wrong",
+     "note": "Line 1157 gives it: 'Gain 25% of Damage as Extra Physical Damage, and Deal 50% less Elemental Damage'. Your 1.2x estimate should be about 1.25x."
+    },
+    {
+     "claim": "+1 Maximum Power Charges from tree notables (plural)",
+     "verdict": "wrong",
+     "note": "Line 806 removes every tree source except the former +2 notables. In the 0.5 tree only Overflowing Power is +2; Lust for Power, The Power Within and Gift of the Plains are +1 and lose it."
+    }
+   ],
+   "comment": "Lovely spreadsheet, but one cell is a ghost: Heightened Charges is sitting on the skill that never eats a charge. Swap that factor for Redflare Conduit's on-hit charges and the boss-with-no-adds problem goes away."
+  },
+  {
+   "build": "003-diablo",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 2,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "The button plan is short and honest: Killing Palm in maps, Palm then hold on bosses, Wind Dancer switched on once. It also says what charges and culls look like on screen.",
+    "The Body Rune for life leech is a real 1.0 recovery source (line 1371, 5–8% in martial weapons). It is a good catch, and the others mostly missed it.",
+    "Supercritical's 75% is correctly the 1.0 figure (line 1313)."
+   ],
+   "criticisms": [
+    "The maths treats '3 illusions' as standing copies that whirl over and over at 2.1 s each. By your own pasted description, each image performs the attack once and then vanishes, so damage depends on images per second, not on how many copies are standing. The 40k figure rests on the wrong model.",
+    "Supercritical's side stat is missing. The cached poe2db page says 'Supported Skills have 20% less Critical Hit chance'. Lesson L2 asks you to carry every side stat over.",
+    "Life leech from the images is untested. If images' hits do not leech, which another build reports from a forum, your boss recovery comes from Killing Palm alone, and you are not pressing it during the channel.",
+    "There is no movement skill apart from Killing Palm's dash, and no layer against physical hits beyond Evasion.",
+    "Heightened Charges is on Whirling Assault, which consumes no charges. The ×1.3 from 'consuming charges and Heightened Charges' has nothing behind it."
+   ],
+   "suggestions": [
+    "Rebuild the boss line as images per second × hits per image × average hit, and use day-one test 1 to measure the image rate.",
+    "Redflare Conduit (1.0: +3 Maximum Power Charges, 80–100% increased Evasion and ES, 20% chance to gain a Power Charge on Hit) fills charges on a lone boss. Stop at one below maximum, then channel.",
+    "Add a day-one test that watches the life globe for image leech with the Body Rune socketed."
+   ],
+   "factcheck": [
+    {
+     "claim": "Body Rune leeches 5–8% of Physical Damage as Life in martial weapons (line 1371)",
+     "verdict": "ok",
+     "note": "Line 1371 confirms 5/6/7/8%, previously 3/4/5/6%."
+    },
+    {
+     "claim": "Supercritical: 75% increased Critical Damage Bonus",
+     "verdict": "ok",
+     "note": "Line 1313 confirms it, but the cached page adds '20% less Critical Hit chance', which the build leaves out."
+    },
+    {
+     "claim": "The illusions' hits leech through the Body Rune",
+     "verdict": "unverified",
+     "note": "Neither the notes nor the cache say whether Hollow Form images leech."
+    }
+   ],
+   "comment": "The Diablo framing is fun, but the clones are a rate, not a squad: they pop, spin once and go. Count them per second and the build will tell you its real number."
+  },
+  {
+   "build": "003-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 2,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "This is the only build with a dedicated dodge key (Blink) and a Stun Threshold target (3k+) chosen so the channel is not interrupted. That is a real defensive thought.",
+    "Brutality I is quoted correctly from line 1157, and there is a sensible swap if gear adds elemental damage.",
+    "It describes the pulse rhythm well for mapping: Palm two or three times per pack, and save the channel for rares."
+   ],
+   "criticisms": [
+    "The boss number (about 9k) appears only in lessonsApplied, not in the build itself. A reader of the playstyle never sees it.",
+    "Lochtonial Caress is marked required: true, but earlyMaps says 'the build works there… with no Lochtonial Caress'. This is the contradiction lesson L10 warns about.",
+    "Herald of Ice needs Freeze and fights Brutality I's 50% less Elemental. You say so yourself, so it should not be on the list.",
+    "Blink and Second Wind I are named without any 1.0 check or socket-tag check. Second Wind on a persistent buff is a guess.",
+    "Heightened Charges is socketed where no charge is consumed (line 1118: 'if possible')."
+   ],
+   "suggestions": [
+    "Move the 9k line into playstyle and set required: false on the gloves.",
+    "Drop Herald of Ice for a defensive persistent buff, or leave the Spirit free.",
+    "For farming, Redflare Conduit's 20% chance to gain a Power Charge on Hit (plus +3 maximum in 1.0) refills charges during Palm chains without needing kills."
+   ],
+   "factcheck": [
+    {
+     "claim": "Brutality I: 25% extra physical, 50% less elemental (line 1157)",
+     "verdict": "ok",
+     "note": "Line 1157 matches."
+    },
+    {
+     "claim": "Lochtonial Caress is required",
+     "verdict": "wrong",
+     "note": "The build's own rare stage runs without it, and the other builds agree it is an upgrade."
+    }
+   ],
+   "comment": "A fine speed-farmer's loop, but the most interesting number is hidden in the appendix and a Herald is fighting its own support. Tidy those up and it runs."
+  },
+  {
+   "build": "003-fresh",
+   "scores": {
+    "fun": 5,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 2,
+    "budget": 4
+   },
+   "overall": 5,
+   "plaudits": [
+    "The enthusiasm is infectious, and the glossary helps: Power Charges are the purple balls, the number stops rising when you are full, and you should not waste Palm hits on charges while the ghosts are out.",
+    "It flags the Stonefist-to-fire risk against Brutality I's elemental penalty. That is exactly the downside check lesson L4 asks for.",
+    "Putting the supports on Whirling Assault as its own row matches the line-1118 rule better than socketing them on Hollow Form."
+   ],
+   "criticisms": [
+    "The maths models '2 ghosts' each doing several spin uses. Images perform the attack once and vanish, so the 14k figure has no base.",
+    "Chaos resistance of 0% in early maps is thin, and none of the layers stops physical slams except Evasion. The build stands still while channelling.",
+    "Runic Meridians is the third pick, but no defence or damage line uses the rune sockets. They are listed for slots, not stats.",
+    "Heightened Charges sits on Whirling Assault, which consumes no charges."
+   ],
+   "suggestions": [
+    "Measure images per second on day one and rebuild the boss number from that.",
+    "Put Stone Runes in the Runic Meridians sockets to raise Stun and Ailment Threshold. That gives the third pick a job and protects the channel.",
+    "Aim for +30% chaos resistance by early maps, not 0%."
+   ],
+   "factcheck": [
+    {
+     "claim": "Wind Dancer exists in 1.0",
+     "verdict": "ok",
+     "note": "Line 692 changes it (40% more damage per Stage), so it is still in the game."
+    },
+    {
+     "claim": "Heightened Charges makes the ghosts bigger through Whirling Assault",
+     "verdict": "unverified",
+     "note": "Line 1118 says supports apply to the socketed skill 'if possible'. Whirling Assault consumes no charges, so this is likely inactive."
+    }
+   ],
+   "comment": "Yes, 14k sounds big, and the ghosts really are the coolest thing in the game. Just remember each ghost spins once and pops, so the real question is how many arrive per second."
+  },
+  {
+   "build": "003-guide-writer",
+   "scores": {
+    "fun": 3,
+    "power": 4,
+    "survivability": 4,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 3
+   },
+   "overall": 7,
+   "plaudits": [
+    "It has the best defence plan: Stone Runes for Stun and Ailment Threshold to protect the channel, and it says which numbered layers protect you with no images or charges.",
+    "Its DPS model is correct: images per second, plus one per charge, × strikes per image × hit, over a full cycle that includes the time spent filling charges. It also notes that attack speed cannot shorten the 1.5 s added time.",
+    "Test 2 (remove Heightened Charges and see whether the image count changes) is the right question. It is the only build that frames it that way.",
+    "Powertread is correctly marked as an upgrade that only works on copies that drop after launch (line 295)."
+   ],
+   "criticisms": [
+    "Lochtonial Caress is required: true, but the levelling text says Hollow Form works without it. Budget is listed as 'low' as well. This breaks lesson L10.",
+    "Stage 2 assumes 5 charges, from Charge Profusion II, Heightened Charges and Powertread. Heightened Charges doubles a benefit, not a charge. In 1.0 the tree gives one maximum charge at most (Overflowing Power), so the bank is 4 unless something else raises the maximum.",
+    "Stage 3 is the Powertread upgrade with no number of its own; the 42k is already in Stage 2.",
+    "Way of the Stonefist is delayed until you own a Lochtonial Caress. Line 770 calls them 'Fist of Stone Gloves Modifiers from the Way of the Stone', which suggests any gloves get them. That is untested either way."
+   ],
+   "suggestions": [
+    "Set required: false on Lochtonial Caress, and state the charge maximum as 3 base + 1 from Overflowing Power.",
+    "If you want a bigger bank, use Redflare Conduit: +3 Maximum Power Charges and 80–100% increased Evasion and ES in 1.0, and its 20% chance on Hit does Powertread's job on bosses. Treat 'lose all at maximum' as a rule to channel at maximum minus one.",
+    "Add a day-one test of Way of the Stone with rare gloves."
+   ],
+   "factcheck": [
+    {
+     "claim": "Powertread rework: Power Charge Remnants and Power Leylines; existing items not affected",
+     "verdict": "ok",
+     "note": "Lines 291–295 confirm it, and add that it no longer grants 12% increased Critical Damage Bonus per Power Charge."
+    },
+    {
+     "claim": "Stage 2 holds 5 charges",
+     "verdict": "wrong",
+     "note": "Line 806 leaves only the former +2 notables, now +1, and Heightened Charges doubles benefits, not charges. A realistic bank is 4 without a unique."
+    }
+   ],
+   "comment": "This is the most honest maths in the room, and the Stone Rune idea is lovely. The charge bank is one smaller than you think, though, and Redflare Conduit is the cheeky way to make it bigger."
+  },
+  {
+   "build": "003-returner",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "It traces all 8 ascendancy points, including the small nodes, against Loom's imported tree. That is lesson L10 done properly, and no other build managed it.",
+    "Supercritical is carried over with its downside (20% less Critical Hit chance), which the cached page confirms. That is lesson L2 done right.",
+    "The keywords name real notables from tree-search, and the boss line is honest and modest (12–14k), with the image rate marked as its weakest input.",
+    "The controller framing and the stun-bar cue for Heavy Stun are useful plain-word glosses."
+   ],
+   "criticisms": [
+    "The Maximum Power Charges keywords list Lust for Power, The Power Within and Gift of the Plains. In the 0.5 tree each gives +1, and line 806 removes them; only Overflowing Power (+2, now +1) remains. 'Path the max Power Charge notables to reach about 5–6 charges' therefore stops at 4.",
+    "A chaos resistance target of 0% in early maps and 20% at endgame is the lowest in the round.",
+    "Supercritical's 20% less crit chance reduces Well of Power's crit payoff more than the write-up admits, and there is no crit chance scaling to pay for it.",
+    "There is no movement skill apart from Killing Palm, and no layer specifically against physical hits."
+   ],
+   "suggestions": [
+    "Correct the charge plan: 3 base + 1 from Overflowing Power = 4. For 7, use Redflare Conduit, an Evasion/ES chest that in 1.0 gives +3 Maximum Power Charges, and its 20% chance to gain a Power Charge on Hit also solves your 'bosses with no adds' risk.",
+    "Raise the chaos resistance target to +30% by early maps.",
+    "If you keep Supercritical, add Critical Hit Chance keywords; otherwise swap it for a flat damage support."
+   ],
+   "factcheck": [
+    {
+     "claim": "Supercritical: 75% increased Critical Damage Bonus, 20% less Critical Hit chance",
+     "verdict": "ok",
+     "note": "75% is on line 1313, and the 20% less is on the cached Supercritical page."
+    },
+    {
+     "claim": "Lust for Power, The Power Within and Gift of the Plains raise maximum Power Charges in 1.0",
+     "verdict": "wrong",
+     "note": "tree-search shows they are +1 nodes. Line 806 removes everything except the former +2 notables (Overflowing Power)."
+    }
+   ],
+   "comment": "You read the tree, and I love that. The tree just got robbed, though: three of your four charge notables lose their charge. The chest that gives +3 and loses everything at maximum is your controller-friendly answer."
+  },
+  {
+   "build": "003-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 4,
+    "clarity": 4,
+    "originality": 2,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "It gives the most careful attack-time maths in the round: 1.35 APS with +30% speed and Heavy Swing's 10% less gives 0.63 s, plus the fixed 1.5 s, for 2.13 s per use. It also gives a figure for what line 1001 cost.",
+    "Brutality II is quoted with its 1.0 wording (line 1158), and the support is checked against Whirling Assault on poe2db.",
+    "It names the boss-with-no-adds charge shortage and gives a fallback with an expected loss. Test 1 (does the charge count drop at all?) is a sharp question.",
+    "It has the widest ailment cover: Freeze, Bleed and stun protection for the channel."
+   ],
+   "criticisms": [
+    "The 2.13 s whirl cadence models illusions as repeating attackers. Images attack once and vanish, so the image rate, not the whirl time, sets damage. The honest numbers (4.5k, 9.4k, 15k) may be off in either direction.",
+    "Deflection is layer 4 but has no number. Lesson L5 asks for a number on each layer.",
+    "Life Flask, Mana Flask and Thawing Charm are marked required: true, which empties the flag of meaning.",
+    "The power is low: 15k at full gear is a lot of standing still to justify, even in hardcore."
+   ],
+   "suggestions": [
+    "Redflare Conduit solves your no-adds shortage: a 20% chance to gain a Power Charge on Hit, plus 80–100% increased Evasion and ES and +3 Maximum Power Charges in 1.0. Its Shock at maximum is the price; channel one charge before maximum and it never fires.",
+    "Give Deflection a target number, or replace it with a measured layer.",
+    "Keep the required flag for items the build cannot exist without."
+   ],
+   "factcheck": [
+    {
+     "claim": "Brutality II: 30% of Damage as Extra Physical, 50% less Elemental (line 1158)",
+     "verdict": "ok",
+     "note": "Line 1158 matches word for word."
+    },
+    {
+     "claim": "Only the former +2 max-charge notables remain, now at +1 (line 806)",
+     "verdict": "ok",
+     "note": "Line 806 matches, and you are the only build that read it correctly."
+    }
+   ],
+   "comment": "Seven layers and a stopwatch. I respect it, even if the ghosts barely tickle. Put the chest that lights up on maximum charges on your back and suddenly the patient ghost has something to spend."
+  }
+ ],
+ "run": {
+  "secs": 117,
+  "lookups": 7,
+  "cost": 1.0056551999999999,
+  "agent": "claude"
+ }
+}

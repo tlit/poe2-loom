@@ -1,0 +1,146 @@
+# poe2db: Combat_Frenzy
+# source: https://poe2db.tw/us/Combat_Frenzy
+# fetched: 2026-12-09T18:17:00.396Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
+
+- Combat Frenzy SkillGemCombatFrenzy
+- Supported By /33
+- Combat Frenzy Monster /1
+Combat Frenzy
+Buff
+Persistent
+Tier: 8
+Level: (8—20)
+Reservation: 30 Spirit
+Requires: Level (26—90), (48—157) Dex
+While active, grants you a Frenzy Charge when you Freeze, Electrocute or Pin an enemy. This can only occur once every few seconds.
+Gain a Frenzy Charge when you Freeze, Electrocute or Pin an enemy, no more than once every (6.1—7.3) seconds
+base deal no damage [1]
+Additional Effects From Quality:
+(0—10)% chance to gain an additional Charge
+(-1—0) seconds to delay on gaining a Frenzy Charge
+Skills can be managed in the Skills Panel.
+Show hidden stats
+## Recommended Support Gems /5
+Tier | Gems
+1 | Charge Profusion I, Vitality I
+2 | Herbalism I, Direstrike I
+3 | Warm Blooded, Strong Hearted
+4 | Precision II, Vitality II
+5 | Charge Profusion II
+## From /2
+Lament Amulet · Uncut Spirit Gem (Level 8)
+## Level Effect /33
+Level | Requires Level | Dex | Gain a Frenzy Charge when you Freeze, Electrocute or Pin an enemy, no more than once every 8 seconds
+8 | 26 | 48 | 7.3
+9 | 31 | 57 | 7.2
+10 | 36 | 65 | 7.1
+11 | 41 | 74 | 7
+12 | 46 | 82 | 6.9
+13 | 52 | 92 | 6.8
+14 | 58 | 103 | 6.7
+15 | 64 | 113 | 6.6
+16 | 66 | 116 | 6.5
+17 | 72 | 126 | 6.4
+18 | 78 | 137 | 6.3
+19 | 84 | 147 | 6.2
+20 | 90 | 157 | 6.1
+21 | | | 6
+22 | | | 5.9
+23 | | | 5.8
+24 | | | 5.7
+25 | | | 5.6
+26 | | | 5.5
+27 | | | 5.4
+28 | | | 5.3
+29 | | | 5.2
+30 | | | 5.1
+31 | | | 5.05
+32 | | | 5
+33 | | | 4.95
+34 | | | 4.9
+35 | | | 4.85
+36 | | | 4.8
+37 | | | 4.75
+38 | | | 4.7
+39 | | | 4.65
+40 | | | 4.6
+Acronym
+Freeze, Gain, Pin
+Id
+CombatFrenzy
+BaseType
+Combat Frenzy
+Class
+Skill Gems
+TargetTypes
+Any
+Type
+OngoingSkill, HasReservation, Buff, Persistent, GeneratesCharges, AttackInPlace
+ItemType
+Metadata/Items/Gem/SkillGemCombatFrenzy
+ActiveSkillsCode
+combat_frenzy
+## Version history /4
+Version | Changes
+0.3.0c | * Fixed a bug where charges gained because of the Combat Frenzy skill weren't considered to have come from that skill, and thus were not affected by some Supports applied to Combat Frenzy that affect charge gain.
+0.3.0 | - NEW: Combat Frenzy: Quality now provides 0-10% chance when you gain a Charge to gain an additional Charge (previously 0-20%). Now gains a Frenzy Charge when you Freeze, Electrocute or Pin an enemy, no more than once every 7.3-6.1 seconds at Gem levels 8-20 (previously 5.3-4.1 seconds).
+- Combat Frenzy: Quality now provides 0-10% chance when you gain a Charge to gain an additional Charge (previously 0-20%). Now gains a Frenzy Charge when you Freeze, Electrocute or Pin an enemy, no more than once every 7.3-6.1 seconds at Gem levels 8-20 (previously 5.3-4.1 seconds).
+- Combat Frenzy: Quality now provides 0-10% chance when you gain a Charge to gain an additional Charge (previously 0-20%).
+0.2.0 | - Combat Frenzy now has Gain a Frenzy Charge when you Freeze, Electrocute or Pin an enemy, no more than once every 5.3-4.1 seconds at Gem levels 8-20 (previously 2.48-1.58).
+- Fixed a bug where the benefit provided by Quality on Combat Frenzy was missing a description. This is not a functional change, the benefit was previously applying, just not described.
+0.1.0e | * Combat Frenzy now can now gain a Frenzy Charge no more than every 3 seconds (from 7 seconds) at Level 1, to approximately 1.5 seconds at Level 20.
+## Supported By /33
+Vitality ISupports Persistent Buff Skills, causing you to gain Life Regeneration while the Skill is active.
+Vitality IISupports Persistent Buff Skills, causing you to gain Life Regeneration while the Skill is active.
+Herbalism ISupports Persistent Buff Skills, causing you to gain increased Life recovery from Flasks while the Skill is active.
+Herbalism IISupports Persistent Buff Skills, causing you to gain increased Life recovery from Flasks while the Skill is active.
+Cannibalism ISupports Persistent Buff Skills, causing you to recover Life on kill while the Skill is active.
+Cannibalism IISupports Persistent Buff Skills, causing you to recover Life on kill while the Skill is active.
+Thornskin ISupports Persistent Buff Skills, causing you to deal increased Thorns Damage while the Supported Skill is active.
+Thornskin IISupports Persistent Buff Skills, causing you to deal increased Thorns Damage while the Supported Skill is active.
+Direstrike ISupports Persistent Buff Skills, causing you to deal increased Attack Damage while on Low Life while the Supported Skill is active.
+Direstrike IISupports Persistent Buff Skills, causing you to deal increased Attack Damage while on Low Life while the Supported Skill is active.
+Cool HeadedSupports Persistent Buff Skills, causing Ignite applied to you to last for a shorter duration while the Supported Skill is active.
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+Charge Profusion ISupports skills that can generate Charges, giving them a chance to generate an additional Charge when they do so.
+Charge Profusion IISupports skills that can generate Charges, giving them a chance to generate an additional Charge when they do so, as well as a chance to generate an additional Charge of a random type.
+Precision ISupports Persistent Buff Skills, causing you to gain increased Accuracy while the Skill is active.
+Precision IISupports Persistent Buff Skills, causing you to gain increased Accuracy while the Skill is active.
+Warm BloodedSupports Persistent Buff Skills, causing Freeze applied to you to last for a shorter duration while the Supported Skill is active.
+Clarity ISupports Persistent Buff Skills, causing you to gain increased Mana Regeneration while the Skill is active.
+Clarity IISupports Persistent Buff Skills, causing you to gain increased Mana Regeneration while the Skill is active.
+Mysticism ISupports Persistent Buff Skills, causing you to deal increased Spell Damage while on full Energy Shield while the Supported Skill is active.
+Mysticism IISupports Persistent Buff Skills, causing you to deal increased Spell Damage while on full Energy Shield while the Supported Skill is active.
+Upwelling ISupports Persistent Buff Skills, causing your Minions to deal increased Damage while you are not on full Mana while the Supported Skill is active.
+Upwelling IISupports Persistent Buff Skills, causing your Minions to deal increased Damage while you are not on full Mana while the Supported Skill is active.
+Strong HeartedSupports Persistent Buff Skills, causing Shock applied to you to last for a shorter duration while the Supported Skill is active.
+Atziri's CommunionSupports Persistent Skills, making them Reserve Life instead of Spirit. Cannot Support Skills which create Minions.
+Empowered Sparks ISupports Skills which generate Charges. When generating Power Charge with Supported Skills, Empower some of your Attacks to Trigger Spark Projectiles on use.
+Empowered Sparks IISupports Skills which generate Charges. When generating Power Charge with Supported Skills, Empower some of your Attacks to Trigger Spark Projectiles on use.
+Her DeclarationSupports Persistent Buff Skills, causing enemies that enter your Presence to become Intimidated while the Skill is active.
+Seraph's HeartSupports Persistent Buff Skills, providing a chance for enemies to calculate their Hits as though your Resistances were 90% while the skill is active.
+Arbiter's ReachSupports Persistent Buff Skills, causing you periodically grant Guard to allies in your Presence while the Skill is active.
+Healing RunesSupports Persistent Buff Skills, causing you to lose Runic Ward and heal nearby allies based on the Ward lost. Healing done is split between allies who are not on full Life.
+## Combat Frenzy Monster /1
+Name | Damage% | Life% | Spectre
+Nisha, the Fierce | 175 | 130 |
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

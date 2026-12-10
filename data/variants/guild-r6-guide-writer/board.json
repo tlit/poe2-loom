@@ -1,0 +1,127 @@
+{
+ "name": "The Seed and the Storm: a No-Toll Flameblast Chayula (Guild: The League-Start Guide Writer)",
+ "layout": "scrapbook",
+ "trees": {},
+ "activeTree": null,
+ "cards": [
+  {
+   "id": "guildplan",
+   "type": "note",
+   "zone": "one",
+   "x": 20,
+   "y": 20,
+   "w": 380,
+   "z": 1,
+   "label": "Guild build plan: The League-Start Guide Writer",
+   "kind": "other",
+   "source": "rumour",
+   "text": "Flameblast's 10-stage release lays down one huge Ignite and also pops a Living Bomb seed. The seed's Fire Infusion comes back to you on its own and doubles the next Firestorm, which rains on the boss between releases. I kept two of the round-5 loop pieces that pay their way and cut the four that got in each other's road, so you can pick up every Flame of Chayula, the build stands on rares until level 52, and the conservative boss floor is about 12.6k on one timeline.\n\nMonk, Acolyte of Chayula: Waking Dream, then Choice of Power, then Unravelling (option: Your Chaos Damage also contributes to Flammability and Ignite Magnitudes), then Chayula's Gift\n\nAscendancy path:\n1. Waking Dream: Grants Into the Breach. A Flame of Chayula appears within 8.5 m of you every 1.21–1.4 s on a timer, not on kills (cached Into the Breach page), so it works on a lone boss. Before order 2 the Flames come in mixed colours, and the Red and Blue ones leech 20% of maximum Life or Mana, which is levelling sustain (cached Flame of Chayula page). Unravelling also requires this node (line 759).\n2. Choice of Power: All your Flames are Purple. Each one is a stacking buff: 7% of damage as extra Chaos for 8 s, up to 10 stacks (cached page). On a 1.3 s timer with an 8 s buff the ceiling is about 6 stacks. I price 5, because you collect more slowly while channelling at −70% movement speed. Side benefits, all counted: 50% further pickup range, which matters because nothing in this build punishes a pickup, and 'Remnants you create have 50% increased effect'. If Flames count as Remnants you create, that makes 10.5% per stack. That is upside only and is left out of the floor.\n3. Unravelling: Take the option 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes' (line 761). The source that feeds it is named and counted: 5 Purple stacks (35%) plus the 4% extra-Chaos small node on the way, 39% of base damage in all. That is about 19% of the finished 10-stage hit, and it now goes into the Ignite base. Without this node the Ignite drops to ×0.81, so the node is worth about ×1.23 on the Ignite, or about +1.2k DPS on the floor. Taken here because Flameblast arrives at level 52.\n4. Chayula's Gift: +10% to maximum Chaos Resistance and Chaos Resistance is doubled (cached page), plus 20% of Physical damage taken as Chaos in 1.0 (line 763). It is a defence layer the engine never spends, and it turns part of each slam into damage you resist.\n\nEngine: WHAT YOU PRESS: Firestorm on the boss, Living Bomb on the boss, Flammability, then hold Flameblast to 10 stages and release. Release again, then repeat the cycle. WHY IT WORKS. (1) Flameblast lost its cooldown in 1.0 (line 896), so a 10-stage release can follow every channel. At gem level 22 a release deals 323–484 Fire × 8.5 for stages (the stage reading is checked in day-one test 1). (2) The cached Ignite page says Ignite is 20% per second of the final Fire damage of the Hit. Spell increases and Burgeon II's more multiplier therefore reach it through the Hit. Searing Flame II's 20% less Hit damage also reaches it, and its 75% more Ignite Magnitude sits on top (line 1298), so the net is ×1.4. This settles the round-5 argument over whether Spell increases count: they do, by the page's own wording. Unravelling adds the Purple Chaos to that base. Ignite III makes it deal damage 30% faster (line 1231), so the 5 s base (line 543) becomes 3.85 s, which outlasts the gap between releases. (3) The same 11k release is the biggest chunk of damage the boss takes. It is what pushes the Living Bomb seed past 200% of the boss's Ailment Threshold (cached Living Bomb page). The seed explodes and leaves a Fire Infusion, which since 1.0 is collected automatically from any distance (line 895). (4) The next Firestorm consumes it: 100% MORE damage (line 903), 100% increased bolt frequency and +1.5 m radius (cached page). Firestorm's bolts in turn wear the next seed down. WHAT I CUT, AND WHAT THE BUILD GAINS. Explosive Transmutation with Elemental Discharge is gone. It was the only thing that consumed my own Ignite, and the round-5 critics showed that its pickup rule pulled against farming Purple stacks. With it gone, every Flame and Bloom is free to collect, so the price is 5 stacks rather than 4, there is no ×0.93 discipline cost, and nothing depends on speculative runeforged Ward. Empire's Grasp is gone: nothing in this build knocks back, so it was a stat stick. Rare Armour/ES gloves with a Stone Rune replace it. Bijouborne is gone. Its level-11 Cast on Charm Use gives about 52 Energy per Ruby against Flammability's 70 cap, so one curse per two Ruby uses, and the Ruby's +25% Fire Resistance does nothing at the cap. A 0.56 s hand cast keeps the curse up all the time, and the belt slot buys Life and resistances. KEPT, AND WHY. Fireflower gives +1–4 to Level of all Fire Skills (cached page). At +1 it moves every damage gem up a level, ×1.15 on Flameblast's base. Its toll is now tiny: Elemental Focus stops Firestorm from Igniting, so only about 0.45 Ignites per second bill you, about 11 Life/s. The Hollow Mask gives 15% additional Physical Damage Reduction, +60–80 Life and 80–100% increased Reservation Efficiency of Remnant skills (cached page). Its Ancient Blooms refill flask charges, which is the lone-boss mana and life budget below.\n\nSkills:\n- Flameblast (set 1): Searing Flame II, Ignite III, Burgeon II\n- Firestorm (set 1): Concentrated Area, Controlled Destruction, Elemental Focus\n- Living Bomb (set 1): Fire Penetration, Rapid Casting III\n- Flammability (set 1): Heightened Curse, Efficiency II\n- Into the Breach (set 1): \n- Wildwood's Gifts (set 1): \n\nDefences: Pool: about 5,000 Life (tree, The Hollow Mask 60–80, rares) plus about 1,200 Energy Shield from the Armour/ES body, gloves and boots. This is an estimate.; Never spent, layer 1: Armour of about 2,400 (body about 1,000, gloves and boots about 300 each, helmet base, +60% from the tree), plus 15% additional Physical Damage Reduction from The Hollow Mask (cached page). Worked slam: a 10,000 Physical hit sends 2,000 to Chaos through Chayula's Gift (line 763), and at 85% Chaos Resistance you take 300. The other 8,000 loses about 3% to Armour and 15% to the mask, leaving about 6,600. That is about 6,900 taken against a 6,200 pool, so I survive one big slam only with the flask topped up. My honest rule: dodge-roll every telegraphed slam and walk the channel. Flameblast can be channelled while moving (cached page), so walking keeps the stages.; Never spent, layer 2: Chayula's Gift. +10% maximum Chaos Resistance and Chaos Resistance doubled (38% on gear becomes 85% capped), and 20% of Physical damage taken as Chaos (line 763).; Never spent, layer 3: Stone Runes, +140 Stun and Ailment Threshold each in armour (line 1377). Three to four of them cover the rooted channel. The Thawing Charm covers Freeze.; Elemental resistances capped at 75%, so the Fireflower toll is 25 Life per Ignite. Only Flameblast releases and Living Bomb explosions Ignite: about 0.45 Ignites a second on a boss, so about 11 Life/s.; Lone-boss Life per second: regeneration about 75 (1.5% of 5,000 from tree regeneration nodes, an estimate) plus the life flask on Bloom charges (about 0.72 Blooms/s × 5 = 3.6 charges/s, which is roughly one flask every 3 s and about +350/s; flask size from memory) minus the toll of 11. Net about +414/s. With no Blooms (no mask, or out of range) it is +64/s, which is still positive.\n\nPlaystyle: BEGINNER LINE, two buttons: press Firestorm on the boss, hold Flameblast until the stage counter reads 10 (the buff on your bar, 'charged_blast_counter' on the cached page) and let go, hold it again and let go, then Firestorm again. That gives a 5.71 s cycle with no curse and no seed, about 10k. FULL LINE, four buttons, a 6.70 s cycle: Firestorm (1.12 s), Flameblast to 10 and release (2.27 s), Living Bomb (0.34 s), Flameblast again (2.27 s), Flammability (0.56 s), then repeat. What you see: Flameblast's stages as a growing ring around you (from memory) and the counter buff. Purple Flames are purple wisps on the ground, so walk the channel over them (from memory), with the stack count on the Purple buff icon. Hold 5. The Living Bomb seed shows as a glowing mark on the boss (from memory), and when it bursts your next Firestorm is visibly wider. FLOOR SHEET, one timeline, gem 22, +150% increases, 5 Purple stacks, quality read as ×1.1, boss resistance ×0.85 after the curse, no Infusion counted. Hit: 403.5 × 8.5 = 3,430 Fire × 2.5 × 1.33 Burgeon × 0.8 Searing = 9,124. Chaos: 3,430 × 0.39 × 1.5 (generic increases only) × 1.33 × 0.8 = 2,135. Total 11,259. Ignite: 20% × 11,259 = 2,252 × 1.75 Searing × 1.1 quality × 1.4 tree magnitude × 1.3 Ignite III = 7,890, × 0.85 = 6,707. The release gap is 0.6 + 0.56 + 1.12 + 1.67 = 3.95 s against a 3.85 s Ignite, so uptime is 98.5%: 6,606/s. Flameblast hits: 2 × 11,259 × 0.85 ÷ 6.70 = 2,857/s. Firestorm (priced at gem 20 to be conservative): 166.5 × 2.5 × 1.3 × 1.25 × 1.25 × 1.23 for the Chaos share × 0.85 = 883 per bolt, × 4 hits/s (80% of 5 bolts) = 3,533/s, × 6/6.70 uptime = 3,165/s. FLOOR ≈ 12.6k. Test-gated upside: a seed popping every cycle makes Firestorm 883 × 2 × 4.8 hits/s × 0.896 ≈ 7.6k/s and adds Living Bomb at about 250/s, so about 17k. Quality read as ×2.0 adds about +5.4k on the Ignite, so about 22k. MANA, per 6.70 s cycle: Flameblast 70/s at gem 22 × 1.5 (cast speed raises its cost, cached page) × 3.34 s = 351, Firestorm about 170, Living Bomb about 95, Flammability 119. That is 735, so 110/s spent, against about 74/s regenerated (4% of 1,000 base, from memory, × 1.85 from Fireflower and the tree). Net −36/s. The mana flask covers it at 3.6 charges/s from Blooms, about +108/s (flask size from memory), so net about +72/s. With no Blooms the 1,000 pool lasts about 28 s; then drop to the beginner line (−17/s, about a minute more) and add Mana Regeneration nodes. SPIRIT: reserved only by Into the Breach and Wildwood's Gifts, both unknown and reduced by the mask's 80–100% Remnant efficiency. Fireflower adds +10–15. If it does not fit, drop Wildwood's Gifts first (you lose Bloom income) and keep Into the Breach (it feeds Unravelling). FLASKS: life below 70% or after a slam; mana under half. It feels like a slow, heavy turret that you walk: two big booms per cycle, a burning boss, and a storm overhead that doubles in size whenever a seed bursts.\n\nRisks: Day-one test 1, the one that moves the floor most: on a dummy and on the first map boss, release Flameblast at 1 stage and at 10 stages, at 0% and at 20% quality, and read the Hit and Ignite tooltips. This settles three things together: the ×8.5 stage reading (×7.75 would cost about −8% on Flameblast), the quality reading (×1.1, ×2.0 or ×2.59; ±5.4k), and whether the Ignite is about 20% of the final Hit × 1.75 × 1.1 × 1.4 as the cached Ignite page says. If Spell increases did not reach the Ignite, the floor would drop by about 2k. Also confirm that a 10-stage release Ignites the boss every time. Ignite III's 50% more Flammability is there for exactly that (L20).; Day-one test 2, the one that gates the upside: does one cycle of Flameblast and Firestorm push a pinnacle's seed past 200% of its Ailment Threshold? If it needs two cycles, Infusion uptime is 50% and the upside is about 15k rather than 17k. The floor counts no Infusion either way.; Day-one test 3: Ignite tooltip with 0 and 5 Purple stacks, to check that Unravelling's Chaos reaches the Ignite (×1.23 on it). Also check whether Choice of Power's +50% Remnant effect makes a stack 10.5% (upside).; Boss Fire Resistance is unknown. I assume a curse-adjusted ×0.85. If a pinnacle sits at 30% Fire Resistance and the curse is not enough to cancel it, the floor is about 11.5k.; The Bloom rate (0.72/s), 5 charges per Bloom, and flask sizes come from round-5 readings and memory. Without them mana is −36/s and Life +64/s, which you can live with but which forces the beginner line on long fights.; No 1.0 passive tree is imported, so the +150% increases, the +40% Ignite Magnitude and the 25% Cast Speed are budget targets, not named notables.; Staff mod ranges (+1–3 Fire Spell levels) are from memory. Firestorm and Living Bomb above gem 20 are priced at gem 20 to keep the floor safe.; A 10,000 slam lands at about 6,900 against a 6,200 pool. The build relies on dodge-rolling telegraphed slams and walking the channel.\n\nEvidence: Flameblast's cooldown is removed [released: Version_1.0.0.txt line 896]; Flameblast quality: 10% more Magnitude of Damaging Ailments per Stage (was 40%) [released: Version_1.0.0.txt line 639; cached Flameblast page]; Ignite's base duration is 5 s [released: Version_1.0.0.txt line 543]; Ignite III: 50% more Flammability Magnitude, Ignites deal damage 30% faster; Searing Flame II: 20% less Hit damage, 75% more Ignite Magnitude [released: Version_1.0.0.txt lines 1231 and 1298]; Firestorm 133–200 Fire at gem 20; Fire Infusion grants 100% more Damage [released: Version_1.0.0.txt line 903; cached Firestorm page for bolt rate, radius and the 0.15 s hit limit]; Living Bomb Infusions are collected automatically from any distance; one seed per enemy [released: Version_1.0.0.txt lines 895 and 908]; Unravelling's Chaos-into-Ignite option requires Waking Dream; Chayula's Gift adds 20% of Physical taken as Chaos; Stone Runes give +140 Stun and Ailment Threshold [released: Version_1.0.0.txt lines 759–763 and 1377]; Ignite magnitude is 20% per second of the final Fire damage of the Hit, not further modified by damage modifiers; Purple Flames give 7% of damage as extra Chaos per stack for 8 s, up to 10; Flames appear every 1.21–1.4 s; Fireflower gives +1–4 Fire skill levels [confirmed: cached poe2db pages: Ignite, Flame of Chayula, Into the Breach, Fireflower (pre-1.0 live text; the 1.0 notes change only Ignite's duration)]"
+  },
+  {
+   "id": "guildfb",
+   "type": "note",
+   "zone": "one",
+   "x": 420,
+   "y": 20,
+   "w": 380,
+   "z": 2,
+   "label": "What the Guild said",
+   "kind": "other",
+   "source": "rumour",
+   "text": "The Off-Meta Alchemist (7/10): Living Bomb's Fire Penetration cannot be obtained in 1.0 (line 1209 converts it into Elemental Penetration). That socket is filled with a gem that does not exist.; Controlled Destruction is priced at 25% from the pre-1.0 page. Line 1172 makes it 30%, so Firestorm is undercounted by about 4%. | Try: Replace Fire Penetration on Living Bomb with Elemental Focus. The seed's damage is what matters, and Firestorm already has Elemental Focus, so use Concentrated Effect-style damage or Efficiency instead, under L1.; Add Steadfast II to Flameblast in place of nothing, or swap Burgeon II at low channel times: the build stands still for 3.3 s of every 6.7 s.\n\nThe Attack Savant (7/10): Fire Penetration on Living Bomb no longer exists in 1.0. Line 1209 says it can no longer be obtained and was converted into Elemental Penetration. The socket is a dead gem name.; Controlled Destruction is quoted at 25% more; line 1172 makes it 30%. The error is conservative (Firestorm is about 4% low), but it is a citation slip on a line you could have searched. | Try: Replace Fire Penetration with Elemental Penetration on Living Bomb (Firestorm already has Elemental Focus), or use Elemental Focus's downside-free slot for a Concentrated Area–style multiplier.; Replace Rapid Casting III with something that pushes the seed. If Living Bomb's quality line lowers the 200% threshold (test it), that is your real upside.\n\nThe Crit Engineer (7/10): Fire Penetration on Living Bomb cannot be socketed: line 1209 says it can no longer be obtained and has been converted to Elemental Penetration. That socket is empty as written.; Controlled Destruction is priced at 25% more. In 1.0 it is 30% (line 1172), so the Firestorm line is about 4% understated. The error is conservative, but it is still the wrong number. | Try: Replace Fire Penetration with Elemental Penetration (30% on the explosion), or better, give Living Bomb Elemental Focus. Firestorm already has Elemental Focus, though, so pick Controlled Destruction's twin, Elemental Penetration.; Re-price Firestorm with ×1.3 Controlled Destruction. The floor rises to about 12.7–12.8k.\n\nThe Trigger Architect (8/10): Fire Penetration no longer exists in 1.0. Line 1209 converts it to Elemental Penetration, so Living Bomb's support list names a gem you cannot get.; Controlled Destruction is priced at 25%; line 1172 makes it 30%. That understates Firestorm by ×1.04. | Try: Living Bomb: Elemental Penetration in place of Fire Penetration. The explosion is mostly Fire, so 30% is worth more than the old 8%.; Correct Controlled Destruction to ×1.30, apply Elemental Focus to the Fire share only, and divide by 6.56 s."
+  }
+ ],
+ "gear": [
+  {
+   "id": "gmxgwrbh10",
+   "slot": "weapon",
+   "name": "Rare Staff (any caster Staff base): +1 to Level of all Fire Spell Skills (floor; +2/+3 is the upgrade), increased Spell Damage, increased Fire Damage, 15%+ increased Cast Speed, + maximum Mana",
+   "note": "The floor's +1 gem level, plus about 100% of the 150% increases. The mod ranges are from memory. Any rare staff with the +1 level is required; the higher rolls are upgrades.",
+   "planned": true
+  },
+  {
+   "id": "gmxgwrbh11",
+   "slot": "amulet",
+   "name": "Fireflower",
+   "note": "+1–4 to Level of all Fire Skills, +10–15 Spirit, 30–40% increased Mana Regeneration (cached page). Priced at +1 in the floor. A +2 roll is about ×1.15 more on Flameblast's base. Without it (a rare amulet with Life, Spirit and Fire Resistance) everything is one gem level lower and the floor is about 11.3k.",
+   "planned": true
+  },
+  {
+   "id": "gmxgwrbh12",
+   "slot": "helmet",
+   "name": "The Hollow Mask",
+   "note": "15% additional Physical Damage Reduction, +60–80 Life, Blooms that refill flasks, 80–100% increased Remnant reservation efficiency (cached page). Corrupted +20–30 Spirit is a luxury. Before you have it, use a rare Armour/ES helmet with Life and a Stone Rune; you lose the Bloom flask income (see risks).",
+   "planned": true
+  },
+  {
+   "id": "gmxgwrbh13",
+   "slot": "body",
+   "name": "Rare Armour/Energy Shield body armour: + maximum Life, + maximum Energy Shield, % increased Armour and Energy Shield, Chaos Resistance, Stone Runes in every socket",
+   "note": "Stone Runes give +140 Stun and Ailment Threshold each in armour (line 1377). That answers a stun during the 1.67 s channel. Armour and ES are the layers the engine never spends.",
+   "planned": true
+  },
+  {
+   "id": "gmxgwrbh14",
+   "slot": "gloves",
+   "name": "Rare Armour/ES gloves: Life, two Resistances, Stone Rune",
+   "note": "Replaces Empire's Grasp, since nothing here knocks back. Adds more Stun Threshold and resistance room.",
+   "planned": true
+  },
+  {
+   "id": "gmxgwrbh15",
+   "slot": "boots",
+   "name": "Rare Armour/ES boots: 25–30% Movement Speed, Life, Resistances",
+   "note": "Walking the channel at −70% speed onto Flames starts from your base speed.",
+   "planned": true
+  },
+  {
+   "id": "gmxgwrbh16",
+   "slot": "belt",
+   "name": "Rare belt with a charm slot: Life, Chaos Resistance, increased Flask Charges gained",
+   "note": "Replaces Bijouborne. Flask charges are the boss mana budget.",
+   "planned": true
+  },
+  {
+   "id": "gmxgwrbh17",
+   "slot": "ring1",
+   "name": "Rare ring: Life, Mana, Fire and Cold Resistance, increased Fire Damage",
+   "note": "Resistances and the mana pool.",
+   "planned": true
+  },
+  {
+   "id": "gmxgwrbh18",
+   "slot": "ring2",
+   "name": "Rare ring: Life, Lightning and Chaos Resistance, increased Mana Regeneration Rate",
+   "note": "Chaos Resistance is doubled by Chayula's Gift, so 38% on gear reaches the 85% cap.",
+   "planned": true
+  },
+  {
+   "id": "gmxgwrbh19",
+   "slot": "flask1",
+   "name": "Life Flask (largest base you have)",
+   "note": "Refilled by Blooms. Rule: press it below 70% Life, or right after you take a slam.",
+   "planned": true
+  },
+  {
+   "id": "gmxgwrbh110",
+   "slot": "flask2",
+   "name": "Mana Flask (largest base you have)",
+   "note": "Covers the 36 Mana/s boss deficit. Rule: press it whenever the mana globe is under half.",
+   "planned": true
+  },
+  {
+   "id": "gmxgwrbh111",
+   "slot": "charm",
+   "name": "Thawing Charm",
+   "note": "Freeze breaks the channel, and Stone Runes raise the Ailment Threshold but are not immunity.",
+   "planned": true
+  },
+  {
+   "id": "gmxgwrbh112",
+   "slot": "jewel",
+   "name": "Rare jewel: increased Ignite Magnitude, increased Cast Speed, % increased maximum Life",
+   "note": "Ignite Magnitude is where the floor's +40% is meant to come from, between the tree and jewels.",
+   "planned": true
+  }
+ ]
+}

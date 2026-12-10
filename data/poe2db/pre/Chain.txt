@@ -1,0 +1,605 @@
+# poe2db: Chain
+# source: https://poe2db.tw/us/Chain
+# fetched: 2026-12-06T22:06:59.171Z
+# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+
+- chaining GemTags /17
+- Chain Ref /60
+- Chain Acronym
+## chaining GemTags /17
+Lightning Arrow
+Attack, AoE, Projectile, Lightning, Chaining, Repeatable
+Fire a charged arrow at the target. On hitting an enemy or wall, the arrow will fire Chaining Lightning beams at nearby enemies.
+Valako's Charge
+Spell, AoE, Trigger, Lightning, Chaining
+While active, taking Lightning damage builds up charge on you. Reaching full charge expends all charge to Trigger this skill, creating a Chaining lightning bolt that arcs to nearby enemies.
+Arc
+Spell, Projectile, Lightning, Chaining, Repeatable
+An arc of Lightning stretches from the caster to a targeted enemy and Chains on to other nearby enemies. Consumes a Lightning Infusion if possible to deal more damage and Chain further.
+Chain I
+Support, Projectile, Chaining
+Supports Projectile skills and any other skills that Chain, causing them to Chain additional times.
+Chain II
+Support, Projectile, Chaining
+Supports Projectile skills and any other skills that Chain, causing them to Chain additional times.
+Chain III
+Support, Projectile, Chaining
+Supports Projectile skills and any other skills that Chain, causing them to Chain additional times.
+Ball Lightning
+Spell, AoE, Projectile, Sustained, Lightning, Duration, Chaining, Repeatable
+Fire a slow-moving Projectile that moves through enemies. The Projectile itself does not Hit enemies, but repeatedly discharges bolts of Lightning at nearby enemies. Consumes a Fire Infusion if possible to slow down over time, create Ignited Ground as it travels, and explode dealing Fire damage in an Area after it dissipates.
+Orb of Storms
+Spell, AoE, Sustained, Lightning, Duration, Chaining, Orb, Remnant, Repeatable
+Create an Orb of electricity that fires Chaining Lightning bolts at nearby enemies. The Orb leaves behind a Lightning Infusion Remnant when it expires.
+Exsanguinate
+Spell, Physical, Duration, Chaining, Repeatable
+Expel your own blood as Chaining blood tendrils in a cone in front of you. Enemies Hit by the tendrils take Physical damage and are inflicted with Bleeding.
+Galvanic Field
+Buff, Spell, AoE, Sustained, Lightning, Duration, Chaining, Orb
+Gain a Buff that boosts your Shock chance. Shocking an enemy consumes the Buff to attach an Orb of electricity to that enemy. The Orb fires bolts of electricity at nearby enemies until it expires.
+Galvanic Shards
+Attack, Ammunition, Projectile, Lightning, Chaining, Merging
+Load your Crossbow with charged bolts that fragment in flight, releasing Chaining Lightning beams when they Hit enemies. These fragments can Merge.
+Shockchain Arrow
+Attack, AoE, Projectile, Lightning, Chaining, Payoff, Repeatable
+Fire a Lightning-charged arrow that homes in on enemies afflicted by Lightning Ailments. Hitting such an enemy will cause your arrow to release a damaging shockwave and Chain towards nearby targets, with those Chaining Hits also releasing a shockwave. After the final Chain, the arrow lodges into the ground as a Lightning Rod. Consumes Shock from enemies it Hits, but not Electrocution.
+Elemental Expression
+Spell, AoE, Projectile, Trigger, Lightning, Cold, Fire, Chaining
+Create a fiery explosion, an arcing bolt of lightning, or an icy wave of projectiles. The chance for an explosion is proportional to your Strength, for a bolt proportional to your Dexterity, and for a wave proportional to your Intelligence.
+Stormchain
+Support, Projectile, Lightning, Chaining
+Supports Projectile Skills and Skills which can Chain. Supported Skills always Chain when initially Hitting a Shocked Enemy, but cannot themselves inflict Shock. Does not support Skills which cannot Chain.
+Dominus' Grasp
+Support, Lineage, Projectile, Chaining
+Supports Projectile skills and any other skills that Chain, causing them to Chain more times.Dropped by: Global
+Coursing Current
+Support, Spell, Projectile, Trigger, Lightning, Chaining
+Supports Skills which Hit enemies. Shocking an enemy with Supported Skills Triggers Coursing Current, which sends Chaining Lightning Projectiles to nearby Drenched enemies.
+Voltaic Barrier
+Attack, AoE, Trigger, Lightning, Chaining
+Spend Runic Ward to raise a pair of electrified pylons in front of you which project a wall of electricity between them, damaging and Electrocuting enemies caught between them. Projectiles you fire through the wall become energised, and discharge that energy on Hit as Chaining Lightning beams.
+## Chain Ref /60
+## Chain
+Effects that Chain are redirected to another target after colliding with an enemy.
+Projectiles Splitting, Piercing or Forking take priority over Chaining.
+Projectiles have a base chaining distance of 6 metres whereas other effects have a chaining distance of 4 metres. Enemies cannot be targeted more than once in the same Chain.
+Bows Crossbows Rings
+Mist Whisper Makeshift Crossbow
+Crossbows
+Requires: Level 1
+Adds (8—10) to (13—15) Cold Damage
+Gain 5 Mana per enemy killed
+(30—50)% increased Freeze Buildup
+30% increased Chill Duration on Enemies
+Attacks Chain 2 additional times
+Snakepit Pearl Ring
+Rings
+Requires: Level 32
+(7—10)% increased Cast Speed
+(20—30)% increased Spell Damage
+(10—15)% increased Cast Speed
+Left ring slot: Projectiles from Spells cannot Chain
+Left ring slot: Projectiles from Spells Fork
+Right ring slot: Projectiles from Spells Chain +1 times
+Right ring slot: Projectiles from Spells cannot Fork
+Projectiles from Spells cannot Pierce
+Levinstone Topaz Ring
+Rings
+Requires: Level 16
++(20—30)% to Lightning Resistance
++(40—60) to maximum Mana
+(10—20)% increased chance to Shock
+Lightning Skills Chain +1 times
+(10—20)% increased Magnitude of Shock you inflict
+Ironbound Warden Bow
+Bows
+Requires: Level 11, 23 Dex
+(25—35)% chance to Chain an additional time
++(100—150) to Armour
+(5—10)% increased Attack Speed
++12% to Block chance
+(3—5)% increased Block chance per 100 total Item Armour on Equipped Armour Items
+Hits with this weapon have (1—2) to (4—5) Added Physical Damage per 1% Block Chance
+Arrows Return if they have Pierced a target which had Fully Broken Armour
+Blade Plunge
+Attack
+AoE, Melee, Trigger, Sustained, Physical, Duration, Channelling
+Tier: 5
+Level: 13
+Cost: 27.9 Mana per second
+Attack Speed: 150% of base
+Attack Damage: 155%
+Requires: Level 52, 51 Str, 51 Dex
+Requires: Single Two Hand Sword
+Plunge your blade into the ground, damaging nearby targets and sending out multiple fissures that Trigger Buried Blade when they end. All Buried Blades explode after you finish Channelling. Channelling for an additional attack time primes the Buried Blades, causing their explosions to deal more damage in a larger area. Using this Skill from Blood Stance or Sand Stance creates Blood Pools or sand disks around the Buried Blades, damaging nearby enemies for as long as you hold the Skill.
+Charged Slash
+Attack
+AoE, Melee, Strike, Projectile, Lightning
+Tier: 1
+Level: 13
+Cost: 18 Mana
+Attack Damage: 144%
+Requires: Level 52, 51 Str, 51 Dex
+Requires: One Hand Sword, Two Hand Sword
+Slash in front of you, dealing Shocking Hits. If used from Ready Stance, instead perform a spinning slash that creates Chaining Projectiles of electricity. Charges Buried Blades on Hit.
+Earthrend
+Attack
+AoE, Melee, Trigger, Sustained, Duration
+Tier: 3
+Level: 13
+Cost: 19 Mana
+Attack Damage: 66%
+Requires: Level 52, 51 Str, 51 Dex
+Requires: One Hand Sword, Two Hand Sword
+Gouge the ground with your sword, creating a damaging fissure that causes a blade to erupt at its terminus. If used from Ready Stance, instead create a series of blades along the length of the fissure.
+Living Lightning
+Support
+Spell, Attack, Melee, Trigger, Lightning, Duration, Chaining
+Category: Living Lightning
+Support Requirements: +5 Int
+Supports Skills which Hit. Living Lightning bundles are created when dealing Lightning damage with Supported Skills - bundles of living electricity that target nearby enemies with Chaining bolts. Enemies will not directly engage these bundles of lightning, and can pass through them. Cannot Support Skills used by Minions.
+Pestilent Volley
+Attack
+AoE, Projectile, Chaos, Duration, Payoff
+Tier: 3
+Level: 13
+Cost: 38 Mana
+Attack Speed: 75% of base
+Attack Damage: 44%
+Requires: Level 52, 51 Dex, 51 Int
+Requires: Dagger
+Jump back and throw multiple knives, which stick into their target or terrain and explode after a short delay. Knives lodged in a Poisoned enemy create a Gas Cloud in the same area, Spreading the largest active Poison affecting the enemy the knife lodged in. The cloud will detonate if hit by a Detonator skill or Ignited Ground, creating a fiery explosion.
+Cholotl's Soul Core of WarStack Size: 1 / 10
+Limited to: 1
+Requires: Level 50
+Bows: Projectiles have 20% chance to Chain an additional time from terrain
+Runemastered Torment ClubPhysical Damage: 44-73
+Critical Hit Chance: 5%
+Attacks per Second: 1.45
+Weapon Range: 1.3
+Requires: Level 65, 114 Str
+(50—100)% chance for Lightning Skills to Chain an additional time
+Warden BowPhysical Damage: 12-20
+Critical Hit Chance: 5%
+Attacks per Second: 1.15
+Requires: Level 11, 23 Dex
+(25—35)% chance to Chain an additional time
+Protector BowPhysical Damage: 35-53
+Critical Hit Chance: 5%
+Attacks per Second: 1.15
+Requires: Level 48, 86 Dex
+(25—35)% chance to Chain an additional time
+Runeforged Warden BowPhysical Damage: 38-63
+Critical Hit Chance: 5%
+Attacks per Second: 1.15
+Requires: Level 40, 72 Dex
+(25—35)% chance to Chain an additional time
+Guardian BowPhysical Damage: 53-88
+Critical Hit Chance: 5%
+Attacks per Second: 1.15
+Requires: Level 77, 163 Dex
+(25—35)% chance to Chain an additional time
+Mystic AlloyStack Size: 1 / 10
+Removes a random modifier and augments a Rare item with a new guaranteed modifier
+Helmet: Spell Skills have (10—15)% increased Area of Effect
+Gloves: (10—15)% increased Area of Effect for Attacks
+Boots: +(10—15) to Spirit
+Quiver: (25—35)% chance to Chain an additional time
+Caster Weapon: +1 to maximum number of Elemental Infusions
+Lightning Arrow
+Attack, AoE, Projectile, Lightning, Chaining, Repeatable
+Fire a charged arrow at the target. On hitting an enemy or wall, the arrow will fire Chaining Lightning beams at nearby enemies.
+Valako's Charge
+Spell, AoE, Trigger, Lightning, Chaining
+While active, taking Lightning damage builds up charge on you. Reaching full charge expends all charge to Trigger this skill, creating a Chaining lightning bolt that arcs to nearby enemies.
+Arc
+Spell, Projectile, Lightning, Chaining, Repeatable
+An arc of Lightning stretches from the caster to a targeted enemy and Chains on to other nearby enemies. Consumes a Lightning Infusion if possible to deal more damage and Chain further.
+Chain I
+Support, Projectile, Chaining
+Supports Projectile skills and any other skills that Chain, causing them to Chain additional times.
+Chain II
+Support, Projectile, Chaining
+Supports Projectile skills and any other skills that Chain, causing them to Chain additional times.
+Chain III
+Support, Projectile, Chaining
+Supports Projectile skills and any other skills that Chain, causing them to Chain additional times.
+Ball Lightning
+Spell, AoE, Projectile, Sustained, Lightning, Duration, Chaining, Repeatable
+Fire a slow-moving Projectile that moves through enemies. The Projectile itself does not Hit enemies, but repeatedly discharges bolts of Lightning at nearby enemies. Consumes a Fire Infusion if possible to slow down over time, create Ignited Ground as it travels, and explode dealing Fire damage in an Area after it dissipates.
+Rolling Magma
+Attack, Shapeshift, Wyvern, AoE, Projectile, Fire, Detonator
+Shapeshift into a Wyvern and lob a ball of magma that deals area damage as it hits the ground. The skillChains, bouncing forward to deal damage multiple times. Impacts on Molten Fissures or Volcanos will activate them as though they were Slammed.
+Orb of Storms
+Spell, AoE, Sustained, Lightning, Duration, Chaining, Orb, Remnant, Repeatable
+Create an Orb of electricity that fires Chaining Lightning bolts at nearby enemies. The Orb leaves behind a Lightning Infusion Remnant when it expires.
+Exsanguinate
+Spell, Physical, Duration, Chaining, Repeatable
+Expel your own blood as Chaining blood tendrils in a cone in front of you. Enemies Hit by the tendrils take Physical damage and are inflicted with Bleeding.
+Galvanic Field
+Buff, Spell, AoE, Sustained, Lightning, Duration, Chaining, Orb
+Gain a Buff that boosts your Shock chance. Shocking an enemy consumes the Buff to attach an Orb of electricity to that enemy. The Orb fires bolts of electricity at nearby enemies until it expires.
+Lightning Spear
+Attack, AoE, Projectile, Lightning, Repeatable
+Throw a single copy of your spear. When it hits an enemy it bursts, firing secondary lightning bolt Projectiles at multiple other enemies within a large area around it. Consumes a Frenzy Charge if possible to cause the main spear to split into multiple copies on impact, each of which then bursts.
+Spiral Volley
+Attack, Projectile, Sustained
+Load your Bow with a volley of enchanted arrows and fire them in a circle as you spin forward, firing directly at targets if possible. Consumes Frenzy Charges to cause the arrows to deal more damage and Chain to other targets. Each target can only be Hit once.
+Coiling Bolts
+Spell, Projectile, Chaos, Repeatable
+Simultaneously fires a Physical Projectile and a Chaos Projectile at the target. These projectiles Chain through any number of Cursed targets.
+Lightning Rod
+Attack, AoE, Projectile, Sustained, Lightning, Duration, Repeatable
+Fire an arrow that drops from above, creating a Lightning burst. The arrow remains in the ground, and any Chaining Lightning beams can Chain to it. When Chained to, the arrows charge up for a brief period before releasing another Lightning burst. The Lightning Arrow Skill reduces this delay, causing bursts to happen more quickly.
+Electrocuting Arrow
+Attack, AoE, Projectile, Lightning, Duration, Repeatable
+Fire an electrifying arrow that explodes in an Area on Hit. Hitting an enemy will attach an Electrocuting Rod to them, causing all incoming Lightning damage to build up Electrocution. This rod is removed when the enemy is next Electrocuted.
+Ember Fusillade
+Spell, AoE, Projectile, Fire, Duration, Repeatable
+Conjure a blazing Ember that hovers above you. After a short duration, the Ember launches at an enemy, dealing Fire damage in an area on impact and prioritising the last enemy targeted. Recasting this spell resets the duration for all active Embers. Multiple Embers fired in the same Fusillade will attempt to target different enemies. Consumes a Lightning Infusion if possible to cause the entire Fusillade to create beams that Chain to enemies.
+His Scattering Calamity
+Spell, AoE, Projectile, Lightning, Duration, Repeatable
+Conjure a crackling Wellsprite that hovers above you. After a short duration, the Wellsprite launches at an enemy, dealing Lightning damage in an area on impact and prioritising the last enemy targeted. Recasting this spell resets the duration for all active Wellsprites.
+Ice Shards
+Attack, AoE, Ammunition, Projectile, Sustained, Cold, Hazard
+Load your Crossbow with a clip of icy bolts that rapidly fire at the ground, leaving a shard of ice at the impact location that arms after a duration. After arming, the ice shards explode when enemies step on them, dealing more damage the longer they have been armed, up to a maximum. Using this Skill again reloads the clip.
+Galvanic Shards
+Attack, Ammunition, Projectile, Lightning, Chaining, Merging
+Load your Crossbow with charged bolts that fragment in flight, releasing Chaining Lightning beams when they Hit enemies. These fragments can Merge.
+Shockchain Arrow
+Attack, AoE, Projectile, Lightning, Chaining, Payoff, Repeatable
+Fire a Lightning-charged arrow that homes in on enemies afflicted by Lightning Ailments. Hitting such an enemy will cause your arrow to release a damaging shockwave and Chain towards nearby targets, with those Chaining Hits also releasing a shockwave. After the final Chain, the arrow lodges into the ground as a Lightning Rod. Consumes Shock from enemies it Hits, but not Electrocution.
+Elemental Expression
+Spell, AoE, Projectile, Trigger, Lightning, Cold, Fire, Chaining
+Create a fiery explosion, an arcing bolt of lightning, or an icy wave of projectiles. The chance for an explosion is proportional to your Strength, for a bolt proportional to your Dexterity, and for a wave proportional to your Intelligence.
+Ricochet I
+Support, Projectile
+Supports any Skill which creates Projectiles, giving those Projectiles a chance to Chain when impacting terrain.
+Ricochet II
+Support, Projectile
+Supports any Skill which creates Projectiles, giving those Projectiles a chance to Chain when impacting terrain.
+Ricochet III
+Support, Projectile
+Supports any Skill which creates Projectiles, causing those Projectiles to Chain when impacting terrain, at the cost of any additional Projectiles, as well as causing them to always Pierce.
+Stormchain
+Support, Projectile, Lightning, Chaining
+Supports Projectile Skills and Skills which can Chain. Supported Skills always Chain when initially Hitting a Shocked Enemy, but cannot themselves inflict Shock. Does not support Skills which cannot Chain.
+Gambleshot
+Support, Projectile
+Supports Skills which fire Projectiles that are not ground targeted. Projectiles from Supported Skills randomly Fork, Chain or Pierce.
+Ember Fusillade
+Spell, AoE, Projectile, Trigger, Fire, Duration, Repeatable
+Conjure a blazing Ember that hovers above you. After a short duration, the Ember launches at an enemy, dealing Fire damage in an area on impact and prioritising the last enemy targeted. Recasting this spell resets the duration for all active Embers. Multiple Embers fired in the same Fusillade will attempt to target different enemies. Consumes a Lightning Infusion if possible to cause the entire Fusillade to create beams that Chain to enemies.
+Storm Lance
+Attack, AoE, Projectile, Sustained, Lightning, Duration, Repeatable
+Throw an electrified Spear that lodges in the ground and periodically zaps nearby enemies with Lightning bolts. If the Spear is Detonated by another Skill, it immediately unleashes a volley of bolts and expires. Consumes a Frenzy Charge if possible to fire bolts more frequently for a shorter duration, automatically Detonate at the end of its duration, and create Shocked Ground on Detonation.
+[DNT] Red Queen's Visage
+Spell, Persistent, Projectile, Lightning, Chaining
+[DNT] A host of crimson souls erupt from Atziri's Mirror when you Parry, which travel outward to enemies in front of you applying the Parried Debuff and Scar of the Red Queen.
+Living Lightning
+Support, Minion, Trigger, Lightning, Duration
+Supports Skills which cause Damaging Hits. Living Lightning Minions are created when dealing Lightning damage with Supported Skills - bundles of living electricity that target nearby enemies with Chaining Attacks. Enemies will not directly engage these Minions, and can pass through them. Does not modify skills used by Minions.
+Living Lightning II
+Support, Minion, Trigger, Lightning, Duration
+Supports Skills which cause Damaging Hits. Living Lightning Minions are created when dealing Lightning damage with Supported Skills - bundles of living electricity that target nearby enemies with Chaining Attacks. Enemies will not directly engage these Minions, and can pass through them. Does not modify skills used by Minions.
+Dominus' Grasp
+Support, Lineage, Projectile, Chaining
+Supports Projectile skills and any other skills that Chain, causing them to Chain more times.
+Coursing Current
+Support, Spell, Projectile, Trigger, Lightning, Chaining
+Supports Skills which Hit enemies. Shocking an enemy with Supported Skills Triggers Coursing Current, which sends Chaining Lightning Projectiles to nearby Drenched enemies.
+Voltaic Barrier
+Attack, AoE, Trigger, Lightning, Chaining
+Spend Runic Ward to raise a pair of electrified pylons in front of you which project a wall of electricity between them, damaging and Electrocuting enemies caught between them. Projectiles you fire through the wall become energised, and discharge that energy on Hit as Chaining Lightning beams.
+...and Scatter Them to the Winds
+Ascendancy: Invoker
+Character: Monk
+Grants Skill: Elemental Expression
+Trigger Elemental Expression on Melee Critical Hit
+Branching Bolts
+Liquid Emotions: Suffering, Disgust, Ire
+60% chance for Lightning Skills to Chain an additional time
+Trick Shot
+Liquid Emotions: Suffering, Isolation, Guilt
+Projectiles have 15% chance to Chain an additional time from terrain
+Shrapnel
+Liquid Emotions: Guilt, Guilt, Disgust
+30% chance to Pierce an Enemy
+Projectiles have 10% chance to Chain an additional time from terrain
+Ricochet
+15% increased Projectile Damage
+Projectiles have 10% chance to Chain an additional time from terrain
+Spider's Lesson
+37% increased Chaos Damage
+Projectiles have 6% chance to Chain an additional time from terrain
+Sacrifice of Sight
+Undying Hate: Ulaman
+Projectiles do one of the following at random:
+• Fork an additional time
+• Chain an additional time
+• Chain from Terrain an additional time
+• Cannot collide with targets
+## Grenade Skills
+Grenade Skills are only usable when wielding a Crossbow. They have cooldowns, but generally deliver high damage or powerful utility.
+Grenade Skills have a fuse duration and will generally not explode until the fuse has expired, so they are strongest when you aim carefully and predict enemy movements.
+Grenades cannot Fork or Chain.
+## Crescendo Arrows
+Crescendo Arrows Chain 6 additional times and deal 60% increased Damage for each time they have Chained.
+## Chain
+Effects that Chain are redirected to another target after colliding with an enemy.
+Projectiles Splitting, Piercing or Forking take priority over Chaining.
+Projectiles have a base chaining distance of 6 metres whereas other effects have a chaining distance of 4 metres. Enemies cannot be targeted more than once in the same Chain.
+## Skill Gem /23
+Lightning Arrow
+Fire a charged arrow at the target. On hitting an enemy or wall, the arrow will fire Chaining Lightning beams at nearby enemies.
+Valako's Charge
+While active, taking Lightning damage builds up charge on you. Reaching full charge expends all charge to Trigger this skill, creating a Chaining lightning bolt that arcs to nearby enemies.
+Arc
+An arc of Lightning stretches from the caster to a targeted enemy and Chains on to other nearby enemies. Consumes a Lightning Infusion if possible to deal more damage and Chain further.
+Rolling Magma
+Shapeshift into a Wyvern and lob a ball of magma that deals area damage as it hits the ground. The skillChains, bouncing forward to deal damage multiple times. Impacts on Molten Fissures or Volcanos will activate them as though they were Slammed.
+Orb of Storms
+Create an Orb of electricity that fires Chaining Lightning bolts at nearby enemies. The Orb leaves behind a Lightning Infusion Remnant when it expires.
+Exsanguinate
+Expel your own blood as Chaining blood tendrils in a cone in front of you. Enemies Hit by the tendrils take Physical damage and are inflicted with Bleeding.
+Galvanic Field
+Gain a Buff that boosts your Shock chance. Shocking an enemy consumes the Buff to attach an Orb of electricity to that enemy. The Orb fires bolts of electricity at nearby enemies until it expires.
+Lightning Spear
+Throw a single copy of your spear. When it hits an enemy it bursts, firing secondary lightning bolt Projectiles at multiple other enemies within a large area around it. Consumes a Frenzy Charge if possible to cause the main spear to split into multiple copies on impact, each of which then bursts.
+Spiral Volley
+Load your Bow with a volley of enchanted arrows and fire them in a circle as you spin forward, firing directly at targets if possible. Consumes Frenzy Charges to cause the arrows to deal more damage and Chain to other targets. Each target can only be Hit once.
+Coiling Bolts
+Simultaneously fires a Physical Projectile and a Chaos Projectile at the target. These projectiles Chain through any number of Cursed targets.
+Lightning Rod
+Fire an arrow that drops from above, creating a Lightning burst. The arrow remains in the ground, and any Chaining Lightning beams can Chain to it. When Chained to, the arrows charge up for a brief period before releasing another Lightning burst. The Lightning Arrow Skill reduces this delay, causing bursts to happen more quickly.
+Electrocuting Arrow
+Fire an electrifying arrow that explodes in an Area on Hit. Hitting an enemy will attach an Electrocuting Rod to them, causing all incoming Lightning damage to build up Electrocution. This rod is removed when the enemy is next Electrocuted.
+Explosive Spear
+Hurl a single payload Spear that pierces through enemies and lodges in terrain where it lands. The Spear will explode at the end of its Detonation Time or if Detonated. Consumes a Frenzy Charge if you have one to explode immediately, dealing more damage in a cross-shaped area and creating Ignited Ground.
+Ember Fusillade
+Conjure a blazing Ember that hovers above you. After a short duration, the Ember launches at an enemy, dealing Fire damage in an area on impact and prioritising the last enemy targeted. Recasting this spell resets the duration for all active Embers. Multiple Embers fired in the same Fusillade will attempt to target different enemies. Consumes a Lightning Infusion if possible to cause the entire Fusillade to create beams that Chain to enemies.
+His Scattering Calamity
+Conjure a crackling Wellsprite that hovers above you. After a short duration, the Wellsprite launches at an enemy, dealing Lightning damage in an area on impact and prioritising the last enemy targeted. Recasting this spell resets the duration for all active Wellsprites.
+Ice Shards
+Load your Crossbow with a clip of icy bolts that rapidly fire at the ground, leaving a shard of ice at the impact location that arms after a duration. After arming, the ice shards explode when enemies step on them, dealing more damage the longer they have been armed, up to a maximum. Using this Skill again reloads the clip.
+Galvanic Shards
+Load your Crossbow with charged bolts that fragment in flight, releasing Chaining Lightning beams when they Hit enemies. These fragments can Merge.
+Shockchain Arrow
+Fire a Lightning-charged arrow that homes in on enemies afflicted by Lightning Ailments. Hitting such an enemy will cause your arrow to release a damaging shockwave and Chain towards nearby targets, with those Chaining Hits also releasing a shockwave. After the final Chain, the arrow lodges into the ground as a Lightning Rod. Consumes Shock from enemies it Hits, but not Electrocution.
+Elemental Expression
+Create a fiery explosion, an arcing bolt of lightning, or an icy wave of projectiles. The chance for an explosion is proportional to your Strength, for a bolt proportional to your Dexterity, and for a wave proportional to your Intelligence.
+Ember Fusillade
+Conjure a blazing Ember that hovers above you. After a short duration, the Ember launches at an enemy, dealing Fire damage in an area on impact and prioritising the last enemy targeted. Recasting this spell resets the duration for all active Embers. Multiple Embers fired in the same Fusillade will attempt to target different enemies. Consumes a Lightning Infusion if possible to cause the entire Fusillade to create beams that Chain to enemies.
+Primal Strikes
+Perform a Lightning-charged stab that can be chained into a combination of up to three attacks. The first two attacks conjure a charging Wildwood spirit if they Hit a Shocked enemy and refresh Shock duration. The third attack is a large swipe that inflicts Elemental Exposure, and can Consume Shock to conjure a stampede of spirits.
+Storm Lance
+Throw an electrified Spear that lodges in the ground and periodically zaps nearby enemies with Lightning bolts. If the Spear is Detonated by another Skill, it immediately unleashes a volley of bolts and expires. Consumes a Frenzy Charge if possible to fire bolts more frequently for a shorter duration, automatically Detonate at the end of its duration, and create Shocked Ground on Detonation.
+Voltaic Barrier
+Spend Runic Ward to raise a pair of electrified pylons in front of you which project a wall of electricity between them, damaging and Electrocuting enemies caught between them. Projectiles you fire through the wall become energised, and discharge that energy on Hit as Chaining Lightning beams.
+## Skill Gem Quality /5
+Arc
+Chains +(0—2) times
+Galvanic Field
+Chains +(0—2) times
+Orb of Storms
+Chains +(0—3) times
+Rolling Magma
+(0—10)% more Damage with Hits for each time this Skill has Chained
+Valako's Charge
+Chains +(0—2) times
+## Support Gem /12
+Chain I
+Supports Projectile skills and any other skills that Chain, causing them to Chain additional times.
+Chain II
+Supports Projectile skills and any other skills that Chain, causing them to Chain additional times.
+Chain III
+Supports Projectile skills and any other skills that Chain, causing them to Chain additional times.
+Ricochet I
+Supports any Skill which creates Projectiles, giving those Projectiles a chance to Chain when impacting terrain.
+Ricochet II
+Supports any Skill which creates Projectiles, giving those Projectiles a chance to Chain when impacting terrain.
+Ricochet III
+Supports any Skill which creates Projectiles, causing those Projectiles to Chain when impacting terrain, at the cost of any additional Projectiles, as well as causing them to always Pierce.
+Stormchain
+Supports Projectile Skills and Skills which can Chain. Supported Skills always Chain when initially Hitting a Shocked Enemy, but cannot themselves inflict Shock. Does not support Skills which cannot Chain.
+Gambleshot
+Supports Skills which fire Projectiles that are not ground targeted. Projectiles from Supported Skills randomly Fork, Chain or Pierce.
+Living Lightning
+Supports Skills which cause Damaging Hits. Living Lightning Minions are created when dealing Lightning damage with Supported Skills - bundles of living electricity that target nearby enemies with Chaining Attacks. Enemies will not directly engage these Minions, and can pass through them. Does not modify skills used by Minions.
+Living Lightning II
+Supports Skills which cause Damaging Hits. Living Lightning Minions are created when dealing Lightning damage with Supported Skills - bundles of living electricity that target nearby enemies with Chaining Attacks. Enemies will not directly engage these Minions, and can pass through them. Does not modify skills used by Minions.
+Dominus' Grasp
+Supports Projectile skills and any other skills that Chain, causing them to Chain more times.
+Coursing Current
+Supports Skills which Hit enemies. Shocking an enemy with Supported Skills Triggers Coursing Current, which sends Chaining Lightning Projectiles to nearby Drenched enemies.
+## Item mods /4
+Name | Level | Pre/Suf | Description | Weight
+| 1 | Corrupted | Projectiles have (10—20)% chance to Chain an additional time from terrain | quiver 1
+default 0
+| 1 | Unique | Projectiles have (25—40)% chance to Chain an additional time from terrain | quiver 1
+default 0
+of the Hunt | 45 | Suffix | Projectiles have (10—19)% chance to Chain an additional time from terrain | marksman 1
+default 0
+of the Hunt | 75 | Suffix | Projectiles have (20—32)% chance to Chain an additional time from terrain | marksman 1
+default 0
+## Monsters mods /5
+Name | Level | Pre/Suf | Description | Weight
+of Chaining | 10 | Suffix | Skills Chain +2 times
+Projectiles have 50% chance to be able to Chain when colliding with terrain | allows_additional_projectiles 1
+default 0
+| 1 | Unique | Skills Chain +1 times |
+| 1 | Unique | Skills Chain +2 times |
+| 1 | Unique | cannot be chained from [1] |
+| 1 | Unique | Monsters' skills Chain (1—2) additional times |
+## Map mods /3
+Name | Level | Pre/Suf | Description | Weight
+Chaining | 1 | Unique | Monsters' skills Chain 2 additional times
+9% increased Rarity of Items found
+6% increased Pack Size
+map item drop quantity +% [16] | secret_area 0
+maven_map 0
+expedition_logbook 0
+primordial_map 0
+default 1
+Chaining | 1 | Unique | Monsters' skills Chain 2 additional times
+9% increased Rarity of Items found
+map item drop quantity +% [16] | secret_area 0
+maven_map 1
+primordial_map 1
+default 0
+Chaining | 1 | Unique | Monsters' skills Chain 2 additional times
+9% increased Rarity of Items found
+6% increased Pack Size
+map item drop quantity +% [16] | secret_area 0
+expedition_logbook 1
+default 0
+## Delve Area mods /3
+Name | Level | Pre/Suf | Description | Weight
+| 1 | DelveArea | Monsters' skills Chain 1 additional times
+16% increased Quantity of Items found in this Area
+9% increased Rarity of Items found in this Area
+6% increased Pack size | default 1
+| 52 | DelveArea | Monsters' skills Chain 2 additional times
+16% increased Quantity of Items found in this Area
+9% increased Rarity of Items found in this Area
+6% increased Pack size | default 1
+| 173 | DelveArea | Monsters' skills Chain 3 additional times
+16% increased Quantity of Items found in this Area
+9% increased Rarity of Items found in this Area
+6% increased Pack size | default 1
+## Heist Area mods /2
+Name | Level | Pre/Suf | Description | Weight
+Chaining | 1 | Prefix | Monsters' skills Chain 1 additional times
+heist contract alert level +% final [-6]
+heist contract lockdown timer +% [6]
+heist monster spawner alive limit +% [6]
+map item drop quantity +% [16]
+map item drop rarity +% [9] | default 1
+Chaining | 68 | Prefix | Monsters' skills Chain 2 additional times
+heist contract alert level +% final [-6]
+heist contract lockdown timer +% [6]
+heist monster spawner alive limit +% [6]
+map item drop quantity +% [16]
+map item drop rarity +% [9] | default 1
+## Misc mods /4
+Name | Level | Domain | Pre/Suf | Description | Weight
+of Chaining | 1 | Jewel | Suffix | Projectiles have (3—5)% chance to Chain an additional time from terrain | dexjewel 1
+default 0
+of Chaining | 1 | Jewel | Suffix | Notable Passive Skills in Radius also grant Projectiles have (1—2)% chance to Chain an additional time from terrain | dex_radius_jewel 1
+default 0
+of Ulaman | 65 | Abyss | Suffix | Attacks Chain 1 additional times ulaman | crossbow 1
+default 0
+ulaman_mod 1
+Kurgal's | 65 | Abyss | Prefix | Projectiles have (25—35)% chance to Chain an additional time from terrain kurgal | bow 1
+spear 1
+default 0
+kurgal_mod 1
+## Item /7
+Guardian BowPhysical Damage: 53-88
+Critical Hit Chance: 5%
+Attacks per Second: 1.15
+Requires: Level 77, 163 Dex
+(25—35)% chance to Chain an additional time
+Runeforged Warden BowPhysical Damage: 38-63
+Critical Hit Chance: 5%
+Attacks per Second: 1.15
+Requires: Level 40, 72 Dex
+(25—35)% chance to Chain an additional time
+Protector BowPhysical Damage: 35-53
+Critical Hit Chance: 5%
+Attacks per Second: 1.15
+Requires: Level 48, 86 Dex
+(25—35)% chance to Chain an additional time
+Warden BowPhysical Damage: 12-20
+Critical Hit Chance: 5%
+Attacks per Second: 1.15
+Requires: Level 11, 23 Dex
+(25—35)% chance to Chain an additional time
+Runemastered Torment ClubPhysical Damage: 44-73
+Critical Hit Chance: 5%
+Attacks per Second: 1.45
+Weapon Range: 1.3
+Requires: Level 65, 114 Str
+(50—100)% chance for Lightning Skills to Chain an additional time
+Cholotl's Soul Core of WarStack Size: 1 / 10
+Limited to: 1
+Requires: Level 50
+Bows: Projectiles have 20% chance to Chain an additional time from terrain
+Mystic AlloyStack Size: 1 / 10
+Removes a random modifier and augments a Rare item with a new guaranteed modifier
+Helmet: Spell Skills have (10—15)% increased Area of Effect
+Gloves: (10—15)% increased Area of Effect for Attacks
+Boots: +(10—15) to Spirit
+Quiver: (25—35)% chance to Chain an additional time
+Caster Weapon: +1 to maximum number of Elemental Infusions
+## Unique /3
+Crossbows Rings
+Mist Whisper Makeshift Crossbow
+Crossbows
+Requires: Level 1
+Adds (8—10) to (13—15) Cold Damage
+Gain 5 Mana per enemy killed
+(30—50)% increased Freeze Buildup
+30% increased Chill Duration on Enemies
+Attacks Chain 2 additional times
+Snakepit Pearl Ring
+Rings
+Requires: Level 32
+(7—10)% increased Cast Speed
+(20—30)% increased Spell Damage
+(10—15)% increased Cast Speed
+Left ring slot: Projectiles from Spells cannot Chain
+Left ring slot: Projectiles from Spells Fork
+Right ring slot: Projectiles from Spells Chain +1 times
+Right ring slot: Projectiles from Spells cannot Fork
+Projectiles from Spells cannot Pierce
+Levinstone Topaz Ring
+Rings
+Requires: Level 16
++(20—30)% to Lightning Resistance
++(40—60) to maximum Mana
+(10—20)% increased chance to Shock
+Lightning Skills Chain +1 times
+(10—20)% increased Magnitude of Shock you inflict
+## Passive /4
+Branching Bolts
+Liquid Emotions: Suffering, Disgust, Ire
+60% chance for Lightning Skills to Chain an additional time
+Trick Shot
+Liquid Emotions: Suffering, Isolation, Guilt
+Projectiles have 15% chance to Chain an additional time from terrain
+Shrapnel
+Liquid Emotions: Guilt, Guilt, Disgust
+30% chance to Pierce an Enemy
+Projectiles have 10% chance to Chain an additional time from terrain
+Ricochet
+15% increased Projectile Damage
+Projectiles have 10% chance to Chain an additional time from terrain
+## Timeless Jewel Passive /2
+Spider's Lesson
+37% increased Chaos Damage
+Projectiles have 6% chance to Chain an additional time from terrain
+Sacrifice of Sight
+Undying Hate: Ulaman
+Projectiles do one of the following at random:
+• Fork an additional time
+• Chain an additional time
+• Chain from Terrain an additional time
+• Cannot collide with targets
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

@@ -1,0 +1,242 @@
+{
+ "id": "004-bosser",
+ "round": 4,
+ "persona": "bosser",
+ "personaName": "The Pinnacle Bosser",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "The Mana Furnace: Pyromantic Pact Fireball Infernalist",
+  "pitch": "In 1.0, Pyromantic Pact became a buff that gives your spells extra Fire damage for every 100 Mana you currently have, and doubles that while you are on High Mana. This build stacks maximum Mana and Mana Regeneration Rate behind a plain Fireball, so your regeneration sets your damage. The Witch's most-ignored ascendancy gets a single-target engine you can count multiplier by multiplier, with one held button.",
+  "class": "Witch",
+  "ascendancy": "Infernalist, notables in this order: 1) Loyal Hellhound. What it does here: a Fire Hound that soaks hits while you level. In 1.0 it is no longer a Companion, and it has a Command to charge a target and explode (line 731). 2) Vassal of K'Tash. What it does here: a reviving Demon Magus that casts the spells socketed in it (line 733). Ours casts the curse so you never press it. 3) Pyromantic Pact, the engine (line 730; the skill text needs character level 52). 4) Loyal Pack: two more Hounds as decoys (line 732, needs Loyal Hellhound). Not taken: Infernal Covenant. Covenant of Beidat drains Mana, which is the engine's resource, and the other two choices pay off on damage over time or minions, which this build does not use.",
+  "engine": "Fireball (line 902: 266–399 Fire at gem level 20 in 1.0; poe2db page: 1.2 s cast, can be cast while moving) fires a projectile that hits and then explodes. The cached page lists damage for both the projectile and the explosion, so I count 2 hits on a boss. That count is a day-one test. Pyromantic Pact (level 13 skill text on poe2db, datamined) gives Non-Channelling Spells 4% of Damage as extra Fire for each 100 current Mana. Each cast costs an extra 6.8% of maximum Mana, and both numbers double on High Mana, to 8% per 100 Mana and 13.6%. The ascendancy node adds a flat 5% of Damage as Extra Fire. Fireball is already all Fire, so the extra Fire is scaled again by every Fire and Spell modifier you have. Your current Mana is the multiplier, and Mana Regeneration Rate decides how often you can cast at that multiplier. The Demon Magus casts Flammability (the curse name is from memory) to lower the boss's Fire resistance, and the Hounds draw aggro. Nothing needs kills: the only resource is Mana, and it refills from regeneration and the Mana flask.",
+  "skills": [
+   {
+    "name": "Fireball",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Controlled Destruction",
+     "Concentrated Area",
+     "Fire Penetration"
+    ],
+    "why": "The only button you hold. Controlled Destruction: 25% more Hit Damage, no crits (cached page; this build never crits). Concentrated Area: 30% more Area Damage, applied to the explosion only, with 50% less area (cached page). Fire Penetration: the name and value are from memory, so I leave it out of the maths. Spell Echo would not fit: it supports Cascadable spells, and Fireball is tagged Repeatable."
+   },
+   {
+    "name": "Pyromantic Pact",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "A Persistent buff granted by the ascendancy. Turn it on once and leave it on. Its Spirit cost is unknown, so test it on day one."
+   },
+   {
+    "name": "Summon Demon Magus",
+    "role": "minion",
+    "set": 1,
+    "supports": [],
+    "why": "Placement: Flammability goes inside the Demon Magus as its socketed spell, so the Magus casts the curse and you do not. The Demon Magus revives on its own. Its cast rate is unknown, so the curse's resistance drop is left out of the maths."
+   },
+   {
+    "name": "Flammability",
+    "role": "utility",
+    "set": 1,
+    "supports": [],
+    "why": "Socketed in the Demon Magus, not on your bar. It is the Fire resistance primer for the boss phase. Before Vassal of K'Tash, cast it yourself on bosses as the stand-in. The name is from memory."
+   },
+   {
+    "name": "Summon Infernal Hound",
+    "role": "minion",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by Loyal Hellhound, with two more from Loyal Pack. They soak hits and pull aggro. Their charge-and-explode Command is optional and is not counted in the DPS."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Staff: + to Level of all Fire Spell Skills, % increased Fire or Spell Damage, + to maximum Mana, increased Cast Speed",
+    "why": "Gem levels raise the 266–399 base. Mana raises the Pact multiplier.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Energy Shield robe: + maximum Energy Shield, + maximum Mana, Chaos Resistance",
+    "why": "The main Energy Shield pool and a Mana slot.",
+    "required": false
+   },
+   {
+    "slot": "helmet",
+    "name": "Rare Energy Shield helmet: + maximum Mana, resistances",
+    "why": "Mana and Energy Shield.",
+    "required": false
+   },
+   {
+    "slot": "gloves",
+    "name": "Rare Energy Shield gloves: + maximum Mana, resistances",
+    "why": "Mana and Energy Shield.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare boots: Movement Speed, + maximum Mana, Chaos Resistance",
+    "why": "Fireball slows you by 70% while you cast (poe2db page). Movement Speed shortens that crawl.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: + maximum Mana, increased Mana Regeneration Rate, + Level of Fire Spells if it rolls",
+    "why": "Regeneration is the floor DPS (see playstyle).",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: + maximum Mana, Mana Regeneration Rate, Chaos Resistance",
+    "why": "Helps reach the +30% Chaos Resistance target.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: + maximum Mana, Fire Resistance or Chaos Resistance",
+    "why": "Fills resistance gaps.",
+    "required": false
+   },
+   {
+    "slot": "belt",
+    "name": "Rare belt: Life or Energy Shield, Mana Flask recovery or charges",
+    "why": "The Mana flask is the burst refill.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Mana Flask",
+    "why": "Refills Mana above the High Mana line after a burst window.",
+    "required": false
+   },
+   {
+    "slot": "flask2",
+    "name": "Life Flask",
+    "why": "Emergency recovery.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm (name from memory)",
+    "why": "Answers Freeze. A Frozen caster loses the whole Pact rhythm.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "maximum Mana",
+    "why": "Every 100 Mana adds 4% extra Fire, or 8% on High Mana. This is the largest multiplier in the build.",
+    "nodes": []
+   },
+   {
+    "keyword": "Mana Regeneration Rate",
+    "why": "Sets how often you can cast at High Mana. Sustained DPS rises roughly in line with it.",
+    "nodes": []
+   },
+   {
+    "keyword": "Fire Damage / Spell Damage",
+    "why": "Increased damage that also scales the Pact's extra Fire.",
+    "nodes": []
+   },
+   {
+    "keyword": "Cast Speed",
+    "why": "Only helps during burst windows. At sustain, regeneration is the limit.",
+    "nodes": []
+   },
+   {
+    "keyword": "Energy Shield",
+    "why": "The main defence pool. Do not take Mind Over Matter or Eldritch Battery: both make Mana pay for defence and drain the engine.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Energy Shield: about 3,000 at mid-budget endgame from rare Energy Shield armour and the tree. Recovery comes from Energy Shield Recharge plus a Life Flask.",
+   "Decoys: 3 Infernal Hounds and a reviving Demon Magus soak and split boss attention. This is not a guaranteed number, so it is a cushion, not a layer.",
+   "Chaos Resistance: +30% by early maps from rings, boots and body; +50% or more by endgame.",
+   "Ailment answer: Thawing Charm for Freeze (name from memory), and 75% Fire, Cold and Lightning resistance from gear.",
+   "Uptime and Stun: Fireball can be cast while moving (poe2db page), so you never stand still to channel. Stack the Stun Threshold you meet on the tree to about 1,500 by endgame so you are not interrupted mid-cast.",
+   "No defence drains Mana. That rule is why there is no Mind Over Matter, Eldritch Battery or Arctic Armour-style Mana drain."
+  ],
+  "progression": {
+   "levelling": "Acts 1–3: self-cast Fireball with Controlled Destruction. Before the Demon Magus, cast Flammability on bosses yourself as the primer. First ascendancy: Loyal Hellhound, for a tank. Stack plain maximum Mana from the start, because it pays off later anyway.",
+   "earlyMaps": "Second ascendancy: Vassal of K'Tash, with Flammability moved into the Demon Magus. Take Pyromantic Pact once the skill's level-52 requirement is met, then Loyal Pack. Target 1,500 Mana and +100% Mana Regeneration Rate. On High Mana: +120% extra Fire from 15 × 8%, plus 5%, so ×2.25. Per cast after increased damage and supports, about 2,868 × 2.25 = 6,450, minus the lower gem levels. Treat it as about 4,500 per cast at early-map gear.",
+   "endgame": "Target 2,500 Mana and +300% Mana Regeneration Rate, all rares. Burst: 8,518 per cast × 1.17 casts per second = about 9,950 sheet DPS. Sustained on a lone boss: about 7,570. Both are before boss resistance and Flammability. Upgrades: more Fire gem levels and more Mana. No unique is needed."
+  },
+  "playstyle": "BUTTONS: hold Fireball. Press the Mana Flask after each burst. That is one held button plus one flask, and Pact, the Demon Magus and the Hounds run themselves. You can walk while you cast at 70% less speed. It feels like a heavy cannon with a fuel gauge: watch the Mana orb, not the boss. THE MATHS, endgame, one boss with no adds. (1) Fireball gem level 20 average: (266+399)/2 = 332.5 per hit. (2) +200% increased Fire and Spell Damage (×3.0) and Controlled Destruction (×1.25): 1,247 per hit. (3) The projectile hit stays at 1,247. The explosion takes Concentrated Area (×1.30) and comes to 1,621. Together: 2,868 per cast. (4) Pyromantic Pact on High Mana at about 2,400 current Mana: 24 × 8% = +192%, plus 5% from the node, so ×2.97 and 8,518 per cast. (5) Cast speed: 1.2 s base with +40% cast speed gives 0.857 s, so 1.17 casts per second and about 9,950 burst DPS. MANA, the resource (lesson 13): the cost on High Mana is 13.6% × 2,500 = 340, plus the gem's 104 base (support cost multipliers are unknown), so about 450 per cast. At 1.17 casts per second you spend about 525 Mana per second. Regeneration of 4% of maximum per second (base rate from memory) with +300% gives about 400 per second. Net drain is about 125 per second, so the burst lasts about 10 s, depending on the threshold. Floor DPS, which needs no kills: cast at 400/450 = 0.89 casts per second and stay on High Mana, for 0.89 × 8,518 = about 7,570 sustained. That is about 76% of burst, and it comes entirely from regeneration. If you fall below High Mana, holding the button keeps paying 6.8% for only a 4% multiplier. Flask back up instead.",
+  "budget": "mid",
+  "difficulty": 2,
+  "risks": [
+   "'High Mana' is not defined in the cached notes or on any cached page. If it means near-full Mana, sustained casting drops to the undoubled Pact: ×(1 + 24 × 4% + 5%) = ×2.01, or 5,765 per cast. That is a 32% loss, and it is the clean fallback: cast at regeneration rate and accept it.",
+   "The Pact numbers come from poe2db's level-13 skill text (datamined), not the patch notes. The patch notes confirm only the shape of the effect.",
+   "If the projectile and the explosion do not both hit one boss, the per-cast base drops from 2,868 to 1,621 (−43%).",
+   "If support cost multipliers also multiply the Pact's extra cost, Controlled Destruction could raise cost per cast and lower the sustained cast rate. In that case, swap in a support that does not raise cost.",
+   "The Spirit cost of Pyromantic Pact and Summon Demon Magus together is unknown. If both do not fit, drop the Magus and cast Flammability yourself (one more button).",
+   "Off-meta, honestly stated: `poeninja.mjs meta` printed no class breakdown (only Standard, a legacy mix), so I cannot show Infernalist's share. It is off-meta by the brief's avoid list and the Guild's history: no player or Guild build has used Infernalist or Fireball."
+  ],
+  "evidence": [
+   {
+    "claim": "Pyromantic Pact reworked into a skill: extra Fire for Non-Channelling Spells based on current Mana, extra cost based on maximum Mana, both doubled on High Mana; plus 5% of Damage as Extra Fire",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 730",
+    "rank": "released"
+   },
+   {
+    "claim": "Pact numbers: 4% extra Fire per 100 current Mana, +6.8% of maximum Mana cost, effects doubled on High Mana (level 13, needs level 52)",
+    "source": "node tools/poe2db.mjs page \"Pyromantic Pact\" (skill text on poe2db before launch)",
+    "rank": "leaked"
+   },
+   {
+    "claim": "Fireball deals 266–399 Fire at gem level 20 in 1.0",
+    "source": "Version_1.0.0.txt line 902",
+    "rank": "released"
+   },
+   {
+    "claim": "Fireball: 1.2 s cast, can be cast while moving (−70% movement), projectile and explosion both list damage, 1.7 m explosion",
+    "source": "poe2db page Fireball (pre-1.0 stats; the notes change only its damage)",
+    "rank": "released"
+   },
+   {
+    "claim": "Vassal of K'Tash grants Summon Demon Magus, which casts socketed Spells; the Hound is no longer a Companion and gains a charge-and-explode Command; Loyal Pack adds 2 Hounds",
+    "source": "Version_1.0.0.txt lines 731–733",
+    "rank": "released"
+   },
+   {
+    "claim": "Controlled Destruction: 25% more Hit Damage, no crits; Concentrated Area: 30% more Area Damage, 50% less area",
+    "source": "data/poe2db/pre/Controlled_Destruction.txt lines 15 and 44; Concentrated_Area.txt lines 15–16",
+    "rank": "released"
+   },
+   {
+    "claim": "Spell Echo supports only Cascadable spells, so it cannot go on Fireball (Repeatable)",
+    "source": "data/poe2db/pre/Spell_Echo.txt",
+    "rank": "released"
+   },
+   {
+    "claim": "Base Mana regeneration of 4% of maximum per second; the High Mana threshold; the names Fire Penetration, Flammability and Thawing Charm",
+    "source": "my memory of pre-1.0; not found in the cached notes",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "L2: each stat is cited to its own line or cached page. Pact numbers are ranked as datamined, separate from line 730.",
+   "L3: the damage is built from how the skill works (2 hits per cast × casts per second), with an absolute figure at every stage inside the playstyle text.",
+   "L5: Energy Shield, Chaos Resistance at +30% early and +50% late, an ailment charm, a Stun Threshold target, and no layer drains Mana.",
+   "L8 and L11: the buttons come first, then the maths. One held button throughout. Socket placement for the Demon Magus is spelled out. Each notable has a 'what it does here'.",
+   "L6: Flammability is the Fire resistance primer; before the Demon Magus, you cast it yourself.",
+   "L10: nothing is marked required; every gear slot is rare; the Spirit fallback is stated.",
+   "L1, L4, L9: each support is used on one skill only. Each support's 'Supports' line was checked (Spell Echo rejected). No support's downside hits Fire Hits.",
+   "L12: the Demon Magus curse and the Hound explosion are left out of the maths until tested.",
+   "L13: the resource is Mana. Floor DPS with no adds and no kills is about 7,570, from regeneration alone.",
+   "L7: an all-rare baseline, with uniques only as optional upgrades."
+  ],
+  "inCharacter": "Five multipliers, and the biggest one is your Mana bar: 24 × 8% is ×2.97, and Mana Regeneration Rate decides how long you keep it. Burst is about 9,950 and the floor is about 7,570, both before resistance. Until day one tells us what 'High Mana' means, I won't promise more than that. Everyone else is spinning in circles as a Monk; I'll be the one watching a blue orb and doing arithmetic."
+ },
+ "run": {
+  "secs": 167,
+  "lookups": 12,
+  "cost": 0.8387583999999999,
+  "agent": "claude"
+ }
+}

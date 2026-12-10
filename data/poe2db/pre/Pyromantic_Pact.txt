@@ -1,0 +1,63 @@
+# poe2db: Pyromantic_Pact
+# source: https://poe2db.tw/us/Pyromantic_Pact
+# fetched: 2026-12-09T20:41:24.215Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
+
+- Deferred
+- Version history /4
+Pyromantic Pact
+Buff
+Persistent, Fire
+Level: 13
+Requires: Level 52
+Causes your Non-Channelling Spells to cost additional mana based on your maximum Mana and deal extra Fire damage based on your current Mana, both doubled while you have High Mana.
+Non-Channelling Spells Gain 4% of Damage as extra Fire damage for each 100 current Mana you have
+Non-Channelling Spells cost an additional 6.8% of your maximum Mana
+Effects are Doubled while you have High Mana
+Additional Effects From Quality:
+Non-Channelling Spells cost an additional (0-1)% of your maximum Mama
+Skills can be managed in the Skills Panel.
+Pyromantic Pact
+Ascendancy: Infernalist
+Character: Witch
+Maximum Mana is replaced by twice as much Maximum Infernal Flame
+Gain Infernal Flame instead of spending Mana for Skill costs
+Take maximum Life and Energy Shield as Fire Damage when Infernal Flame reaches maximum
+Lose all Infernal Flame on reaching maximum Infernal Flame
+25% of Infernal Flame lost per second if none was gained in the past 2 seconds
+- The Pyromantic Pact Ascendancy Passive Skill has been reworked, it now grants the Pyromantic Pact Skill, and Gain 5% of Damage as Extra Fire Damage. The Skill causes your Non-Channelling Spells to cost additional Mana based on your maximum Mana and deal extra Fire damage based on your current Mana, both doubled while you have High Mana.
+ID
+AscendancyWitch1Notable7
+Icon
+AscendancyID
+Infernalist
+PassiveSkillsHash
+13174
+Tags
+isNotable: true isUsed: true
+## Version history /4
+Version | Changes
+1.0.0 | - The Pyromantic Pact Ascendancy Passive Skill has been reworked, it now grants the Pyromantic Pact Skill, and Gain 5% of Damage as Extra Fire Damage. The Skill causes your Non-Channelling Spells to cost additional Mana based on your maximum Mana and deal extra Fire damage based on your current Mana, both doubled while you have High Mana.
+0.3.0 | - The Pyromantic Pact Notable Passive Skill now grants Infernal Flame equal to twice your Mana (previously equal to your Mana), but causes you to lose 25% of your Infernal Flame per second if you haven't gained any in the past 2 seconds (previously 50% per second).
+0.2.0 | - The Pyromantic Pact Ascendancy Passive Skill now causes 50% of Infernal Flame to be lost per second if none was gained in the past 2 seconds (previously 10%).
+- The Bringer of Flame Ascendancy Passive Skill now causes All Damage from you and Allies in your Presence to contribute to Ignite Chance and Magnitude, instead of providing "While not on Low Infernal Flame, all Damage from you and Allies in your Presence contributes to Ignite Chance and Magnitude". No longer required Pyromantic Pact.
+- After allocating the Pyromantic Pact Ascendancy Passive Skill, you will now have at least 1 maximum Infernal Flame, even with 100% reduced maximum Mana.
+- Fixed a bug where cancelling a Skill with the Infernalist's Pyromantic Pact Ascendancy Passive Skill allocated would still cause the player to gain Infernal Flame.
+0.1.0d | * Fixed a bug Infernalists with the Pyromantic Pact Ascendancy Passive Skill allocated were considered to be on Low Infernal Flame if they were at 50% of Maximum Infernal Flame or lower, instead of 35%.
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

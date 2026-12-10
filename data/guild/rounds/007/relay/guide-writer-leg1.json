@@ -1,0 +1,188 @@
+{
+ "leg": 1,
+ "stage": "Spark",
+ "persona": "guide-writer",
+ "personaName": "The League-Start Guide Writer",
+ "build": {
+  "title": "Seed and Fuse: the No-Unique Fireball Ignite Chayula",
+  "pitch": "Fireball is the only button you hold. Each cast hits twice, once with the projectile and once with the explosion, and each hit refreshes the boss's Ignite. Living Bomb seeds land a Fire Infusion in your pocket from anywhere on the screen, and the next Fireball spends it on a 12-bolt ring with 100% more Flammability. It starts with no uniques in Act 1, can cast while moving, and gets stronger the more Ignite Speed you stack, because it overwrites its own Ignite every 1.2 s.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Into the Breach, Choice of Power, Waking Dream, Unravelling (Chaos contributes to Flammability and Ignite Magnitudes)",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Into the Breach",
+    "why": "Creates Remnant Flames on a timer (1.21 to 1.4 s on its cached page) so a lone boss still feeds Purple stacks. It reserves Spirit (L15): book it bare for now, with no supports."
+   },
+   {
+    "order": 2,
+    "node": "Choice of Power",
+    "why": "Purple Flames grant extra damage as Chaos. Round 5 put about 6 stacks at about +60% extra Chaos. The Spark only claims that the Chaos exists; the next leg prices the stacks a lone boss really holds."
+   },
+   {
+    "order": 3,
+    "node": "Waking Dream",
+    "why": "1.0 makes it the prerequisite for Unravelling (patch notes, Acolyte of Chayula section). Its own payoff is for the next leg to read and count, or to log as a pass-through."
+   },
+   {
+    "order": 4,
+    "node": "Unravelling",
+    "why": "Take the 1.0 option 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes'. Purple Chaos then adds to Ignite size and to Ignite chance against a pinnacle's threshold, which is the build's biggest weakness (L19: Choice of Power feeds it)."
+   }
+  ],
+  "engine": "Fireball (1.0 line 902: 266–399 Fire at gem 20; cached page: 1.2 s cast, castable while moving at −70% speed) does the damage. Per its page, the projectile and the explosion are each a separate Fire hit. Ignite is 20% per second of the final Fire Hit (cached Ignite page, L17) and lasts 5 s (line 543). Only the strongest Ignite applies, so a Fireball every 1.2 s overwrites the last one long before its tail ends. Ignite duration is therefore worthless and Ignite Speed is pure damage, up to 5 s ÷ 1.2 s (about ×4) before a later one overwrites it. That is the round 6 tempo rule, moved onto a spell that never roots you. Choice of Power's Purple Flames add extra Chaos to every hit, and Unravelling's 1.0 option counts that Chaos towards both Ignite magnitude and Flammability, so the converter has a named source. Living Bomb's Seed limit is now one per enemy (line 908), and its Fire Infusion is collected automatically from any distance (line 895). The cached page says Fireball's explosion consumes a Fire Infusion to launch 12 firebolts with 100% more Flammability Magnitude. So each Living Bomb cycle buys one Fireball with a much better chance to Ignite on a pinnacle. Clear: Fireball's explosion plus a Living Bomb on each rare, with Purple Flames from kills. No charm trigger, no Remnant pickup consumes the Ignite, and nothing in the loop depends on a unique.",
+  "skills": [
+   {
+    "name": "Fireball",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Ignite III",
+     "Controlled Destruction"
+    ],
+    "why": "The only button you hold. It hits twice per cast and refreshes the Ignite each time. Controlled Destruction is 30% in 1.0 (line 1172); Ignite III is stated at line 1231. Next leg: fill the remaining sockets with an Ignite Speed support (check the name against the 1.0 notes) and avoid Elemental Focus, because no elemental ailments would kill the engine (L4)."
+   },
+   {
+    "name": "Living Bomb",
+    "role": "trigger",
+    "set": 1,
+    "supports": [],
+    "why": "Press it once on the boss each cycle. It plants one Seed per enemy (line 908), and the Seed pays a Fire Infusion that you pick up automatically (line 895), which upgrades the next Fireball. Supports and cycle length are for the next leg."
+   },
+   {
+    "name": "Flammability",
+    "role": "utility",
+    "set": 1,
+    "supports": [],
+    "why": "Provisional curse for Ignite chance against pinnacles. Keep it only if the day-one test shows Fireball cannot Ignite a pinnacle reliably without it. Never pair it with a second answer to the same problem (L9)."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Quarterstaff or wand and focus with +levels to Fire/Spell skills, spell or fire damage increases, and cast speed",
+    "why": "Gem level drives both the hit and the Ignite. Any crafted or dropped rare will do; no unique.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "The Hollow Mask",
+    "why": "Upgrade only. Its Ancient Blooms refill a Life Flask, which turns on Uhtred's Rite as about ×1.2 on Fireball (round 6 takeaway, line 1323). Show the floor without it.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Bijouborne",
+    "why": "Upgrade only: Cast on Charm Use at level 11 (about 52 Energy per Ruby) could auto-cast Living Bomb or Flammability. If one Ruby is enough, the next leg decides and prices it (L16).",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Ignite Speed",
+    "why": "Pure damage on a self-overwriting Ignite. 1.0 adds 8 new Ignite Speed and Fire Damage passives to the Mercenary section of the tree (line 796).",
+    "nodes": []
+   },
+   {
+    "keyword": "Flammability Magnitude",
+    "why": "Ignite chance against pinnacle thresholds (L20).",
+    "nodes": []
+   },
+   {
+    "keyword": "Cast Speed",
+    "why": "Shortens the overwrite interval and raises hit rate.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Not rooted: Fireball casts while moving at −70% speed, so a dodge roll costs at most one 1.2 s cast (about 2 hits) and never a channel's built-up stages (L5). The next leg prices it per dodge.",
+   "Chayula's Gift (if pathed): 20% of Physical damage taken as Chaos in 1.0. Not in the path above; next leg to decide.",
+   "Unspent mitigation layer still to be chosen by the next leg (Armour or Evasion with sources, plus the largest survivable hit)."
+  ],
+  "progression": {
+   "levelling": "Fireball from gem level 3 (cached page), with Living Bomb added when available. No uniques. Leave the ascendancy and tree details to later legs.",
+   "earlyMaps": "",
+   "endgame": ""
+  },
+  "playstyle": "Hold Fireball and keep moving. Tap Living Bomb on the boss whenever no Seed is on it (one per enemy). The next Fireball after it pops fires a ring of 12 bolts: that is your infused shot. Two or three buttons.",
+  "budget": "low",
+  "difficulty": 2,
+  "risks": [
+   "The biggest unknown: whether a non-infused Fireball Ignites a pinnacle reliably. Purple Chaos through Unravelling and infused Flammability are the answers, and both are untested.",
+   "How the cached '12 firebolts in a ring' hit a lone boss is unread. Count only the base Fireball in the floor until tested (L18).",
+   "The Seed's detonation timing and Infusion rate are unread, so the cycle length is unknown.",
+   "Into the Breach reserves Spirit (L15), and the Spirit line is not yet written."
+  ],
+  "evidence": [
+   {
+    "claim": "Fireball deals 266–399 Fire at gem 20 in 1.0",
+    "source": "Version_1.0.0.txt line 902",
+    "rank": "released"
+   },
+   {
+    "claim": "Living Bomb's Seed limit is per enemy; its Infusions are collected automatically at any range",
+    "source": "Version_1.0.0.txt lines 908 and 895",
+    "rank": "released"
+   },
+   {
+    "claim": "Unravelling has a 1.0 option: Chaos contributes to Flammability and Ignite Magnitudes; it requires Waking Dream",
+    "source": "Version_1.0.0.txt Acolyte of Chayula section (about line 759)",
+    "rank": "released"
+   },
+   {
+    "claim": "Fireball's explosion consumes a Fire Infusion and fires 12 bolts with 100% more Flammability Magnitude; 1.2 s cast; castable while moving",
+    "source": "cached poe2db Fireball page (pre-1.0, unchanged unless noted, so it counts as released)",
+    "rank": "released"
+   },
+   {
+    "claim": "8 new Ignite Speed and Fire Damage passives on the tree",
+    "source": "Version_1.0.0.txt line 796",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L2: Fireball, Living Bomb, Controlled Destruction (30%) and Unravelling checked against the 1.0 notes; no Fire Penetration.",
+   "L4: Elemental Focus kept off, because it would stop the Ignite.",
+   "L5: the engine casts while moving, so dodges cost casts rather than channel stages.",
+   "L19: Unravelling's Chaos option is fed by Choice of Power's Purple Flames.",
+   "L20: Ignite chance against a pinnacle is the first day-one test.",
+   "L7: no unique is required; Hollow Mask and Bijouborne are marked as upgrades.",
+   "L9: Flammability is provisional and must earn its socket.",
+   "Cut Fireflower, Empire's Grasp, Explosive Transmutation and Elemental Discharge: Discharge consumes the Ignite, the knockback only served Flame Breath, and the round 6 floors priced them at zero."
+  ],
+  "inCharacter": "Right, friends: one button, from Act 1 to the pinnacle. You'll have Fireball by your first hour. Every piece we add later, the Seed, the Purple Flames, the Ignite Speed nodes, makes that same button better. Nothing waits on a lucky drop."
+ },
+ "handoff": {
+  "kept": [
+   "The round 6 tempo rule: an overwritten Ignite makes Ignite Speed pure damage. It moves onto Fireball, which overwrites every 1.2 s.",
+   "Choice of Power with Unravelling's Chaos option, which now feeds Flammability as well as Ignite magnitude.",
+   "Living Bomb as the Fire Infusion source, now spent on Fireball's Flammability ring instead of Firestorm."
+  ],
+  "changed": [
+   {
+    "what": "Main skill: Fireball instead of Flameblast or Firestorm",
+    "why": "Not a resubmission. It casts while moving, which takes the rooted-channel cost away (L5). Fireball was buffed about 19% in 1.0, and its page consumes Fire Infusion natively."
+   }
+  ],
+  "added": [
+   "Fireball, Living Bomb, provisional Flammability; ascendancy Into the Breach, Choice of Power, Waking Dream, Unravelling (Chaos into Flammability and Ignite)"
+  ],
+  "cut": [
+   {
+    "what": "Fireflower, Empire's Grasp, Explosive Transmutation, Elemental Discharge",
+    "why": "Discharge consumes the Ignite. Empire's Grasp served Flame Breath's knockback. Round 6 priced the self-hit charm loop at zero or less."
+   },
+   {
+    "what": "Bijouborne and The Hollow Mask as requirements",
+    "why": "Moved to optional upgrades so that the build needs no uniques. Price them only as test-gated upside."
+   }
+  ],
+  "forNext": "The weakest part is Ignite chance against a pinnacle. Price Fireball's Flammability with Purple Chaos through Unravelling, and decide whether Flammability the curse earns its socket. Then write the Living Bomb cycle (Seed timing, Infusions per minute) on one timeline, and fill Fireball's Ignite Speed support with a 1.0-checked name."
+ },
+ "run": {
+  "secs": 95,
+  "lookups": 7,
+  "cost": 0.6725825999999999,
+  "agent": "claude"
+ }
+}

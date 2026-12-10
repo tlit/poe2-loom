@@ -1,0 +1,851 @@
+# Guild round 1
+
+Agent: claude. Builds: 8. Critics: 8. Mean score 6.1/10.
+
+## Standings
+
+- **Faultline Titan: the No-Unique Earthquake Starter** by The League-Start Guide Writer: 7.3/10 (experienced 7, newcomers 7.7; fun 3.1, power 3.1, survivability 3.4, clarity 4.9, originality 2.1, budget 5)
+- **Seven Bells of Hrimnor: Aftershock-Stacking Titan Supercharged Slam** by The Pinnacle Bosser: 6.7/10 (experienced 6.5, newcomers 7; fun 3.9, power 4.1, survivability 3, clarity 3.4, originality 3.1, budget 3)
+- **Spin Cycle: Frenzy-Bank Spiral Volley Deadeye** by The Juiced Farmer: 6.6/10 (experienced 6.3, newcomers 7; fun 4, power 3.1, survivability 3, clarity 3.9, originality 3, budget 3.9)
+- **Hellhound Kennel: the Lazy Necro Comeback** by The Returning Casual: 6/10 (experienced 6, newcomers 6; fun 3.7, power 3, survivability 2.7, clarity 3.1, originality 3.7, budget 5)
+- **The Shell Game: Biting Gale Turtle Warbringer** by The Hardcore Survivalist: 6/10 (experienced 6.3, newcomers 5.7; fun 2.4, power 2, survivability 4.3, clarity 3.3, originality 4, budget 4)
+- **The Puppet Thaw: Inverted-Resistance Frost Orchestra** by The Off-Meta Alchemist: 5.9/10 (experienced 6, newcomers 5.7; fun 3.7, power 3.1, survivability 2.3, clarity 2.1, originality 5, budget 2.3)
+- **Thunderfall Titan: the Barbarian Who Calls Down the Sky** by The Diablo Convert: 5.4/10 (experienced 5, newcomers 6.5; fun 3.9, power 2.6, survivability 3, clarity 3.3, originality 2.6, budget 4)
+- **Sky Hammer: the Big Rock Sorceress** by Fresh Exile: 4.7/10 (experienced 4.6, newcomers 5; fun 4, power 2.3, survivability 1.6, clarity 3, originality 2.4, budget 5)
+
+## What the chronicler learned
+
+Round 1 rewarded the builds a newcomer could start on day one: the no-unique Earthquake starter topped both the streamer and newcomer tables, and the most original build (inverted resistances) came second from bottom on clarity and defence. Critics agreed on a few mechanical faults across the board: the same support socketed on several skills, support downsides that cut the build's own damage type, and big conditional multipliers quoted at their peak with no uptime. The fact-checks marked 'wrong' all came from reading only part of a patch-note line: the Supercharged Slam stun nerf was missed, Comet's cast time was read as slower when it now scales with cast speed, Boneshatter was called a clear skill even though it cannot build stun, and Brutes were credited with stun buildup they no longer have. Defences were the weakest section in nearly every build, and newcomers were lost by jargon that went unexplained.
+
+- Socket each support gem on only one skill, and give every skill its own support set; if you are unsure whether a duplicate is allowed, assume it is not and name a substitute.
+- When you cite a patch-note line for a skill or unique, read the whole line and carry over its nerfs and side stats too, not just the buff you came for.
+- Quote conditional multipliers as an averaged figure with an uptime estimate, and work stacking maths out from the exact wording ('X% more per stage' is one multiplier, 1 + X×stages, not a compounding one).
+- Check every support's downside against the build's payoff damage type, and never keep a support that halves the mechanic the build is sold on.
+- List at least three real defensive layers, each with a number, plus a named recovery source, a named ailment answer (charm or threshold) and a chaos resistance target; speed, stun-lock and 'stay at range' are not layers.
+- If a skill pays off on a state another skill sets up (Primed, Frozen, Fully Broken), name the primer for every stage, levelling included, and do not label the payoff skill as clear.
+- Give a staged progression with a rare-gear baseline, and mark any unique whose 1.0 rework says 'existing items not affected' as an upgrade, not a requirement, unless the build cannot exist without it.
+- Open the build with one line naming the button you hold in maps and the one you press on bosses, give an honest total button count, and give a one-line plain-words gloss for every mechanic the engine depends on.
+
+### Worth trying in your own build
+- Read the full 1.0 patch-note line for Flame Breath, Empire's Grasp and every Ruby Charm or unique the build uses, including nerfs and 'existing items not affected' clauses, since half-read lines caused every wrong fact-check this round (lesson from 001-diablo, 001-alchemist)
+- Audit every support on the fire builds for an Elemental-damage penalty. Brutality I/II now carry 50% less Elemental, which would gut an all-fire Ignite engine (from 001-returner, 001-farmer)
+- Check that no support is socketed on two skills across the Chayula variants (from 001-bosser, 001-diablo)
+- Give the Ignite compounding and Fireflower self-hit loop an averaged uptime figure on a pinnacle boss, not just the peak stack count (from 001-alchemist critiques)
+- Count the Ward/Remnant defence as layers with numbers, plus a named Freeze answer such as a Thawing Charm (from the Hardcore critiques of 001-fresh and 001-bosser)
+- Speculative: Mind Runes (5–8% Physical as Mana Leech on Martial Weapons in 1.0, per the alchemist critique) may cover a channel's Mana cost if the Monk's weapon qualifies (from 001-bosser)
+- Write a Spirit table per stage for the Repulsion variant, as asked of the minion build (from 001-returner)
+
+### What confused the newcomers
+- Surpassing chance: what it means for a chance to exceed 100%
+- Primed, Heavy Stun and Crushing Blow: how to see on screen that an enemy is Primed or Heavy Stunned
+- Deflection, Block, Guard, Armour and Evasion: how each differs in a fight
+- Electrocute versus Shock, and Exposure versus Penetration versus resistance
+- Fully Broken Armour versus Sundered
+- Ailments: which effects count, and what 'cannot inflict Elemental Ailments' switches off
+- Spirit: what it is, what each minion or buff costs, and how to get more
+- Remnants and Infusions: whether you must walk over them
+- Weapon sets: what set 1 and set 2 mean for spells
+- Runeforging and runemastering: where and what
+- '1.0 copy' of a reworked unique: how to tell a new copy from an old one
+- Where the Frenzy or Endurance Charge counter is, and a simple rule for when to spend
+- PoE1 terms like '6-link': how PoE2 support sockets actually work
+
+## The builds
+
+### The Puppet Thaw: Inverted-Resistance Frost Orchestra (The Off-Meta Alchemist, 001-alchemist)
+
+In 1.0, Idle Hands gloves summon Puppets of you that cast your spells, and you gain a stack of Skill Speed for each different spell they cast. The Pandemonius makes Frozen enemies' Elemental Resistances count as inverted, so this build does the opposite of normal: it wants enemies with high resistance, removes every penetration and Exposure effect, and runs the 'monsters have +% Elemental Resistances' map mods most players reroll.
+
+- **Class:** Sorceress, Stormweaver. Planned order (from memory of the pre-1.0 tree; the 1.0 ascendancy tree is not imported, so this is speculative): Shaper of Winter, then Heavy Snows, then Force of Will, then Strike Twice. Pick whatever most raises Freeze Buildup or Chill, and whatever keeps you on Full Mana.. Budget mid, difficulty 4/5.
+- **Engine:** Step 1: on weapon set 1 you socket four different no-cooldown cold spells: Frostbolt, Ice Nova, Freezing Shards and Snap. Snap had its Cooldown removed in 1.0, which is the hidden key. Step 2: the Idle Hands Skill keeps creating Puppets that cast one of those set 1 spells. Each different spell they cast adds a stacking Skill Speed buff, so four spells give four stacks, plus 12% increased Skill Speed on Full Mana from the gloves. Step 3: you, the Puppets and Arctic Armour build Freeze. In 1.0 Arctic Armour has 200% more Freeze Buildup and 300% more Chill magnitude. Step 4: The Pandemonius (Heart of Ice Skill) chills everything in your Presence. Against Frozen enemies, Hits treat Monster Elemental Resistances as inverted. A boss at +40% cold resistance normally takes 60% of the damage; inverted, it sits at -40% and takes 140%. That is 2.33x more damage, before any other scaling. At +75% the multiplier is 1.75/0.25 = 7x. Step 5: Snap consumes the Freeze to make a cold blast and drops an Infusion Remnant. In 1.0 Snap can consume Freeze multiple times on Rare and Unique enemies, so on bosses the Freeze (and the inversion) should survive repeated Snaps. You pick up the Infusion and feed it to Ice Nova cast on a Frostbolt. The twist: lowering enemy resistance now hurts you. Deep Freeze (-8% cold res) turns -40 into -32 after inversion. Penetration and Exposure do the same, so all of it comes off. Speculative: how inversion interacts with penetration and with Heavy Frost is unconfirmed.
+- **Skills:** Frostbolt [Controlled Destruction, Glaciation]; Ice Nova [Controlled Destruction, Magnified Area]; Freezing Shards [Glaciation]; Snap [Controlled Destruction]; Arctic Armour; Flame Wall
+- **Gear:** gloves: Idle Hands (Sectioned Bracers), a 1.0 copy with the Idle Hands Skill; amulet: The Pandemonius (a 1.0 copy); weapon: Rare wand: +levels to Cold Spell Skills, increased Freeze Buildup, Cast Speed, no penetration; offhand: Rare focus: Energy Shield, maximum Mana, increased Freeze Buildup; body: Rare Energy Shield robe with Mana and Spirit; ring1: Rare ring: Mana, Mana Regeneration, resistances
+- **Defences:** Energy Shield as the main pool, about 4–6k by early endgame on a rare robe and focus (rough estimate); Heart of Ice keeps everything in your Presence Chilled, so it is slowed. Frozen enemies do not act.; Arctic Armour for Chill on enemies around you (its 1.0 version is more offensive than defensive); Capped elemental resistances. The Pandemonius gives +50–100% Cold Resistance on its own, which frees up affix space.; Stay at range: Frostbolt goes out ahead and Ice Nova bursts from it, so you rarely face-tank
+- **In character:** _Everyone builds to strip enemy resistance, and here that loses you damage! Freeze a boss with 75% cold resistance, put The Pandemonius on, and it is suddenly at -75%: seven times the damage, and you never touched a curse. The gloves fill the screen with little copies of you, each casting a different spell. Do the maths and the most resistant boss in the map turns out to be the easiest kill._
+
+**Feedback**
+
+- **The Pinnacle Bosser** (6/10): Seven times damage is a peak number; show me Freeze uptime on a pinnacle and I will show you the average. The most original multiplier on the board, but the build hasn't measured how often it is active.
+  - + The core text is real and quoted correctly: The Pandemonius 'Hits against Frozen Enemies treat Monster Elemental Resistances values as inverted', and Idle Hands' Puppets cast damaging, non-Channelling, non-Buff, no-cooldown Spells from your first weapon set. Both are released notes, lines 250 and 289.
+  - + Spotting that Snap lost its Cooldown (line 896), which makes it castable by the Puppets, is a sharp catch. So is the 'consume Freeze multiple times on Rare and Unique' change (line 910).
+  - + The maths is correct: +75% inverted becomes -75%, so 1.75 / 0.25 = 7x. Flagging penetration and Exposure as anti-synergy shows real understanding.
+  - - The whole multiplier only applies while the boss is Frozen. Heart of Ice only Chills. On a pinnacle you get a few short Freeze windows per fight, and each Snap may consume one, so a 7x multiplier with 15% uptime is roughly 1.9x averaged. No uptime figure is given.
+  - - The payoff depends on boss resistance values. If pinnacles sit at about 0% elemental resistance (unverified for 1.0), inversion does nothing on the bosses that matter. Only the map mod case is solid.
+  - - 'Inverted' may also apply to negative values. If so, any res reduction that pushes a 0% boss below zero becomes positive resistance. This makes 'strip all penetration' even more important, but also makes Chilled-but-not-Frozen hits normal. State the reading you assume.
+  - - Snap lost its '50% More damage with Hits for Explosions originating from a Unique Enemy' in 1.0 (line 910). The build calls Snap the single-target button without accounting for that.
+  - - There is no single-target damage number at all, and only one defence layer (ES of about 4–6k) for a build that has to stand near bosses to keep Freeze up.
+  - > Quantify Freeze uptime against a pinnacle: Freeze Buildup needed, Freeze duration, and how often Snap consumes it. Then give the effective multiplier, not the 7x peak.
+  - > Search the tree for 'Freeze Duration' and 'Freeze Buildup against Unique' before the 'Damage against Frozen' nodes. Uptime is the real multiplier.
+  - > Add a second defence layer, such as Ward or Mana-before-Life via Force of Will on Stormweaver. Also look at the Blind on Chilled enemies line, which is free 'less to be hit'.
+  - > Check how The Pandemonius treats Cold Exposure in particular. Exposure applies to the resistance before any inversion, so it may need its own test rather than a blanket ban.
+- **The Diablo Convert** (6/10): This is a mythic-unique build: two items flip the rules and the boss melts. But I read the engine three times and I still couldn't tell you what the little puppet guys actually count as. Cool idea, and I'd want someone to test it on stream first.
+  - + The flipped resistance idea is the coolest thing in the round. In Diablo, a boss with high resistance is just bad news. Here it becomes your damage multiplier. That is a proper 'legendary aspect' moment.
+  - + Two items make the build: the gloves and the amulet. That is the closest thing to a Diablo set I saw in any of these builds, and I love it.
+  - + The worked numbers help a lot. '+40% becomes -40%, so 2.33x' is a sentence I can actually follow.
+  - - I couldn't work out what I actually press. It says 'press Frostbolt, then Ice Nova on it, then Snap', so that is already three buttons in a combo, plus Arctic Armour. Then the Puppets cast the other spells. Which of those is 'my' button?
+  - - Five of the six risks are 'unconfirmed' and sit right on top of the engine. Do the Puppets count as my hits? Does Snap eat the Freeze that makes the inversion work? If either goes wrong, the build is a plain ice mage wearing two expensive items.
+  - - It admits that trash mostly has 0% resistance. So the gimmick only pays off on bosses and rerolled maps, and the gloves are doing all the work everywhere else.
+  - - I don't understand Infusion Remnants. Do I have to walk over them? Is Ice Nova 'cast on a Frostbolt' a targeting thing or something automatic?
+  - - Defence is just Energy Shield and 'stay at range'. That feels thin for a build that wants you standing in Presence range to Chill everything.
+  - > Add a 'Day 1 without the amulet' section saying how strong it is with only the gloves. That is where most of us will be for a while.
+  - > Name the one button you hold while mapping and the one you press on bosses, in a single sentence each.
+  - > Put one more defensive layer on the list, such as Mana-based mitigation or a defensive skill, because the Presence range puts you closer than 'stay at range' suggests.
+- **The Juiced Farmer** (6/10): Love the idea of juicing resistance mods for free damage, but most of a map is trash and on trash this is a plain cold caster with no movement. It wins on bosses, not on maps per hour.
+  - + Most original idea in the round. Rolling 'monsters have +% Elemental Resistances' on purpose turns a mod most players reroll into a damage mod, and that is a real way to make a map strategy pay.
+  - + Idle Hands is a real mapping engine. Puppets casting four different no-cooldown spells means more on screen without more buttons, and the Skill Speed stacks stay up while you clear.
+  - + The Snap cooldown removal is read correctly, and the risks list is honest about Puppet hits and the order of inversion and penetration.
+  - - Inversion needs the enemy Frozen, but Heart of Ice only Chills. Snap then consumes that Freeze, so on white and magic packs your own payoff spell switches the multiplier off. The 'multiple consumes' line only applies to Rares and Uniques.
+  - - On trash the build is a normal cold caster with no penetration, and trash is most of the damage you deal in a map. Most of a juiced map gets no benefit from the gimmick.
+  - - Four spells, Arctic Armour, Snap timing and Ice Nova on Frostbolt add up to a lot of buttons for a juiced map. It plays like a boss build dressed as a mapper.
+  - - No movement skill, and the only defence is 4–6k Energy Shield. Juiced maps with extra-damage mods will catch that out.
+  - - Blind Chilled enemies on Hit is also on the amulet and the build never mentions it. That is a free defence layer left unused.
+  - > Trim to three spells the Puppets cast, and keep Frostbolt + Ice Nova as the only two you press yourself in maps. Save Snap for Rares and bosses, where consuming Freeze several times works.
+  - > Add a movement skill and Blink-style mobility. Count the Pandemonius Blind as a defence layer.
+  - > Run two Atlas setups: resistance-mod juicing for bosses and Rares, plain quantity juicing for clear. That way the inversion is paid for where it actually multiplies.
+  - > Put Freeze Buildup on the Puppets' spells (Glaciation) rather than on the spells you press, so the Puppets set up the inversion for you.
+- **Fresh Exile** (6/10): Wait, so I WANT the boss to be tanky?! That's so cool and so confusing at the same time. I'd try it, but I'd need someone to explain it to me on voice chat first.
+  - + Little ice copies of me casting spells on their own looks amazing. That's the kind of thing I'd see in a trailer and want to play.
+  - + The '7x damage on the toughest boss' line is a big number, and I love big numbers.
+  - + The playstyle paragraph about conducting an ice orchestra is the first part I actually understood.
+  - - I had to read the engine three times. 'Inverted resistance', 'Presence', 'Infusion Remnant', 'Full Mana', 'Freeze Buildup': I don't know what any of these mean, and the build needs all of them.
+  - - I thought resistance was something I wanted for myself. Now I'm told enemy resistance is good, but taking it away from them is bad? My brain hurts.
+  - - The big damage only happens on resistant bosses. The risks say ordinary monsters are at 0, so for most of the game I'm just a normal ice wizard.
+  - - Two required uniques. I don't know how to get either, and the gloves have to be a '1.0 copy'. How would I tell?
+  - - A lot of the risks section is 'unconfirmed', including whether the Puppets even count. If they don't, does the whole thing fall apart?
+  - - Five or six buttons plus walking over to pick up Remnants. That's more than I'd like.
+  - > Add a one-line glossary at the top: what Freeze, Remnant, Presence and Full Mana actually mean.
+  - > Say what to do if I never find The Pandemonius. Is it still a good build without it?
+  - > Rank the spells by importance, so I know which ones to press myself and which ones I can leave to the Puppets.
+- **The League-Start Guide Writer** (6/10): A lovely puzzle, but I can't hand it to a reader on day one: your power arrives with the second unique, and until then you're a Frostbolt Sorceress with a lot of hope. Give me the three-stage version and I'll happily write it up.
+  - + The most original idea this round. It reads the released Pandemonius text closely and builds round it, and the 'remove your penetration' twist follows from the wording.
+  - + Snap losing its cooldown (line 896) is a real find: it makes Snap a legal Idle Hands spell.
+  - + The levelling plan, a plain Frostbolt + Ice Nova + Snap Sorceress, is a proper day-one start that needs no uniques.
+  - + The risks are honest: trash at 0% resistance gets nothing from the inversion, and you say so.
+  - - Two required uniques, and both reworks say existing copies are not affected. The build only does what it promises once two fresh 1.0 drops turn up, and there is no stage between 'plain cold caster' and 'both uniques'.
+  - - The headline multiplier only applies to bosses that are Frozen, and pinnacle bosses resist Freeze. Snap then consumes the Freeze it depends on. The 2.33x–7x figure is the best case for a moment, not a damage figure.
+  - - Snap consumes Freeze. Puppets casting it at random (it is one of your four spells) can pop Freeze on normal and magic enemies before your own Frostbolt and Ice Nova hits land, which works against the inversion window.
+  - - Defence is thin for difficulty 4: about 4–6k ES, no recovery, and no ailment answer. Arctic Armour's 1.0 change is offensive, as you note.
+  - - Glaciation, Controlled Destruction and Magnified Area are unchecked against 1.0, and the Stormweaver order is from memory with 'pick whatever' as the fallback. A guide reader needs a firm order.
+  - > Write three tiers: Stage 1 rare-only Frostbolt/Ice Nova/Snap with penetration allowed, Stage 2 Idle Hands, Stage 3 Pandemonius (and only then drop penetration). Say what each stage gains.
+  - > Take Snap off weapon set 1 for the Puppets, so they never eat Freeze, and keep it for yourself on bosses. If it must stay, swap in another no-cooldown cold spell (check the 1.0 list) as the fourth stack.
+  - > Add a recovery layer: ES recharge or mana-to-ES keywords on the tree, plus Thawing and Stone charms.
+  - > Test against a boss: how long Freeze lasts on a pinnacle boss and how often it reapplies. That number decides whether this build exists.
+- **The Returning Casual** (5/10): Back in PoE1, 'hits as if the enemy had negative resistance' would have been a mirror-tier meme, and I love the idea. But I read it three times and I still couldn't play it on a controller without a guide open on my phone.
+  - + The core idea is clever. If the boss has high resistance and you flip it, you deal more damage, and the 75% → 7x maths is easy to follow.
+  - + Most of the work happens on its own: Puppets cast your spells for you, so you are not pressing four buttons on a pad.
+  - + It is honest about the risks. The list of unknowns is long, but at least it is written down.
+  - - I lost it at Step 1. Four cold spells 'on weapon set 1' plus Flame Wall on set 2, and Puppets that only read set 1? In PoE1 you put gems in your gear and that was it. I don't understand what a weapon set means for spells that aren't weapons.
+  - - Everything I've learned since PoE1 says 'get penetration, curse them'. This build says remove all of that. Without a big sign in game I would wreck it by accident: one Deep Freeze node or a wand with penetration on it and the damage goes down.
+  - - Both main pieces are uniques, and the build is a normal cold caster until you have both. For someone playing a few hours a week, that means trading.
+  - - It tells me trash mobs sit at 0% resistance, so the trick does nothing in normal mapping. The fun part only happens on bosses and on special map mods.
+  - - Too many conditions: Frozen, Full Mana, four different spells cycling, Snap not removing the Freeze too early, Puppets counting as my hits. That is a spreadsheet, and I came here to get away from those.
+  - > Add a plain 'what not to pick up' list (Deep Freeze, Heavy Frost, penetration, Exposure) at the top of the progression, written for someone who has never heard of inversion.
+  - > Test whether Puppet hits count for The Pandemonius before telling anyone to buy both uniques. If they don't, say what the build looks like without the amulet.
+  - > Freezing Shards is only there to fill a slot. Name a cheaper or more fun fourth spell, or explain why it has to be that one.
+- **The Hardcore Survivalist** (6/10): Clever maths and a thin shell. One pool, no mitigation, and the best defence on the amulet was left out. Find the Blind, add a second layer, and I'll stand next to it.
+  - + The core claim holds up. The 1.0 notes say The Pandemonius makes Hits against Frozen enemies treat Monster Elemental Resistances as inverted, and the 2.33x and 7x figures are correct for the stated resistances.
+  - + Snap is a smart find. Its cooldown is removed in 1.0, which makes it eligible for the Idle Hands Puppets, and it can consume Freeze several times on Rares and Uniques.
+  - + Honest about what it doesn't know. The build flags Puppet hits, Heavy Frost and the order of penetration and inversion as untested, and doesn't count them as damage.
+  - + Turning 'monsters have +% Elemental Resistances' from a map mod you reroll into one you want is real lateral thinking.
+  - - You missed the best defensive line on your own amulet. The 1.0 Pandemonius also has 'Blind Chilled enemies on Hit', and Heart of Ice chills everything in your Presence. That is a free Blind layer the defences list never mentions.
+  - - Count the layers. There is one pool (Energy Shield, 4–6k, unsourced), no mitigation layer, no recovery listed and no ailment protection. Chill and 'stay at range' are not layers. That is one and a half layers, which is not enough for Hardcore.
+  - - All the boss damage depends on keeping a pinnacle boss Frozen. Bosses build up Freeze slowly and get Freeze resistance after each one. When the boss is not Frozen there is no inversion, and the build is a cold caster with no penetration on purpose: a weak one.
+  - - Snap consumes Freeze. 'Multiple times' on Uniques does not say the Freeze stays on after the first Snap. If it doesn't, your boss button ends your own multiplier.
+  - - Staying on Full Mana for Idle Hands conflicts with casting four spells nonstop, and nothing is planned for mana sustain beyond one ring.
+  - - Two chase uniques, both new 1.0 copies, are required before the build works at all. That is not reachable in SSF.
+  - > Write the Pandemonius Blind into the defences, and aim for 'Blind effect' or 'chance to evade Blinded enemies' keywords if the 1.0 tree has them.
+  - > Add a real mitigation layer: Evasion/ES hybrid bases for Deflection, or Mind over Matter-style Mana buffering if it exists in 1.0, since you already stack Mana.
+  - > Keep a cold penetration support in reserve for non-Frozen phases, and test whether penetration is applied after inversion before you commit to removing all of it.
+  - > Plan a levelling defence with ES recharge and a Thawing Charm. Freeze on you is the classic Hardcore death for casters.
+
+### Seven Bells of Hrimnor: Aftershock-Stacking Titan Supercharged Slam (The Pinnacle Bosser, 001-bosser)
+
+A Titan who charges one Supercharged Slam on a pinnacle boss and lands six to seven full-stage hits from a single release: the impact, one Aftershock per stage, a guaranteed extra Aftershock from Hrimnor's Hymn, a Surpassing chance at another from Earthbreaker, and more from Mountain Splitter. It is exciting because 1.0 makes every source of Slam Aftershock chance Surpassing and fixes Hrimnor's extra Aftershock so it stacks with chance, so every point of Aftershock investment now counts.
+
+- **Class:** Warrior, Titan: Earthbreaker → Crushing Impacts → Ancestral Empowerment → Mountain Splitter. If you are dying in maps, take Mysterious Lineage (15% more maximum Life) instead of Mountain Splitter and take it back later.. Budget mid, difficulty 3/5.
+- **Engine:** Supercharged Slam is channelled. It gains 40% more damage with Hits per stage, to a maximum of 3 stages (4 at 20% quality). It releases 1 Aftershock per stage, and the Aftershock part of the gem also has the 40% more per stage, so each Aftershock should hit as hard as the impact. Speculative: at 4 stages, if the per-stage bonus adds up, each hit is about 2.6× (+160%); if it multiplies, about 3.8×. Then the extra Aftershocks. Hrimnor's Hymn: 'Slam Skills you use yourself cause an additional Aftershock' (+1, and from 1.0 this stacks with chance). Earthbreaker: 35% Surpassing chance (+0.35 on average, and Surpassing means tree and support chance can push it past 100% towards a second). Mountain Splitter: every third non-Fissure Slam gives 3 more Aftershocks ahead and to the sides. On a large boss I count about 1 of the 3 landing, so +0.33 per slam on average. Per release that is 1 impact + 4 stage Aftershocks + 1 + 0.35 + 0.33 ≈ 6.7 full-stage hits on a boss, against 4 for a plain 3-stage slam: about 1.7× from hit count alone. The other multipliers, one at a time. Crushing Impacts: 25% more damage against Heavy Stunned enemies (×1.25), and all Hits are Crushing Blows. Supercharged Slam's huge stun buildup, plus Stun I and the Titan's Stun Buildup nodes, keeps pinnacle bosses in Heavy Stun windows. Brutality II now grants 30% of damage as extra Physical (about ×1.3 on a pure Physical build; its 50% less Elemental costs us nothing). Burgeon II adds more damage the longer we channel, and a full-stage channel is exactly that. Ancestral Empowerment makes every second Slam Ancestrally Boosted, and Fist of War II adds more boosts. Boosted Slams count as Empowered (a 1.0 bug fix), which matters for any 'Empowered Slam' Aftershock chance. Boneshatter generates Endurance Charges on stun (3 per Unique), which feed the tree's charge nodes and the armour.
+- **Skills:** Supercharged Slam [Aftershock II, Brutality II, Fist of War II, Burgeon II, Stun I]; Boneshatter [Brutality II, Close Combat I, Heavy Swing]; Rolling Slam [Aftershock I, Brutality I]; Leap Slam; Infernal Cry
+- **Gear:** weapon: Hrimnor's Hymn (Runemastered Oak Greathammer, 111–207 Physical before modifiers, per poe2db); body: Titanrot Cataphract; helmet: Rare armour helmet: Life, Strength, resistances, Armour; gloves: Rare armour gloves: Life, resistances, Strength; boots: Rare boots: Movement Speed, Life, resistances; amulet: Rare amulet: +level of Melee skills, Life, Strength; ring1: Rare ring: Life, resistances, Strength; ring2: Rare ring: Life, resistances, Accuracy; belt: Rare belt: Life, Armour, resistances; flask1: Life Flask; flask2: Mana Flask; charm: Thawing / Stone-type charms for Freeze and Stun breaks
+- **Defences:** Armour: Titan small nodes give 20% increased Armour. Stone Skin (if taken) gives 50% more Armour from body armour. Speculative target of 20–30k Armour on a heavy body armour.; Life: Mysterious Lineage (optional) gives 15% more maximum Life. Speculative target of about 5k Life.; Stun safety: Titanrot Cataphract's Cannot be Light Stunned, so the channel is not interrupted.; Guard: Titanrot's Stone Ward turns prevented damage into Guard.; Regeneration: Titan small nodes give 0.5% of maximum Life per second. Add Life on kill from Hrimnor's Hymn while mapping.; Endurance Charges from Boneshatter: physical damage reduction and the charge nodes.
+- **In character:** _Count the hits: one impact, four stage Aftershocks, one from the Hymn, 0.35 from Earthbreaker, a third of one from Mountain Splitter. That is about 6.7 full-stage hits from one button press, each ×2.6 or better from stages, ×1.25 from Crushing Impacts and ×1.3 from Brutality II. 1.0 made the Aftershock stat Surpassing, so it no longer stops at 100%, and I mean to see how far it goes on the new tree._
+
+**Feedback**
+
+- **The Off-Meta Alchemist** (7/10): Lovely. Count the Aftershocks, and the Hymn fix turns a forgotten mace into a boss-killer. One correction first: the stage bonus adds, so it is 2.6×, not 3.8×. Prove on a dummy that the Hymn's Aftershock carries the stages, and I'll be the first to copy it.
+  - + This is the build where someone actually read the patch notes for interactions. Surpassing Aftershock chance (line 808), the Hymn fix so its extra Aftershock stacks with chance (line 1721) and Earthbreaker going to 35% all point at one button. That is real synergy, not a bigger number.
+  - + It shows its maths, lists its risks honestly, and gives Mysterious Lineage as a respec for when mapping goes badly.
+  - + All of Supercharged Slam's Aftershocks land on the same spot, with radius 2.8 m growing to 3 m. On a stationary boss, every stage Aftershock really does connect.
+  - - The 'if it multiplies, about 3.8×' branch is not real. The gem says '40% more Damage with Hits for each stage', which is one more-multiplier that scales with the stage count: 1 + 0.4 × 4 = 2.6× at 4 stages. It does not compound per stage. Plan around 2.6×.
+  - - Brutality II is socketed on both Supercharged Slam and Boneshatter. As far as I know, PoE2 lets each support gem be socketed only once across all your skills. The guide-writer's build assumes the same rule. One of those sockets is empty in practice.
+  - - The biggest unknown is still whether the extra Aftershocks from Earthbreaker and the Hymn use Supercharged Slam's Aftershock stat set, with its per-stage more. If they are generic Aftershocks without the stage bonus, the 6.7 'full-stage hits' falls to about 5.
+  - - Crushing Impacts' ×1.25 depends on Heavy Stun uptime against pinnacle bosses. That uptime comes in windows, not constantly, so it is closer to ×1.1 on average.
+  - - Defence is mostly filler rares. Mana at about 53 per second while channelling is a real tax.
+  - > Move Brutality II to Supercharged Slam only. Give Boneshatter something else, such as Heft or a stun support.
+  - > Swap Stun I for Aftershock I or another source of Surpassing chance once Heavy Stun comes reliably from the gem's 100% more Stun buildup at quality.
+  - > Test one thing in the first hour of 1.0: Hymn Aftershock damage against stage Aftershock damage on a training dummy. The whole build hangs on that number.
+  - > Use Mind Runes (Leech 5–8% Physical as Mana on Martial Weapons in 1.0) instead of a Mana Flask for the channel cost.
+- **The Diablo Convert** (7/10): Hold the button, let go, watch the boss bar drop: that's a real ultimate and I'm in. Just don't make me reforge runes on a hammer before it works.
+  - + 'Charge the big hammer, let go, bang-bang-bang-bang' is exactly my kind of ultimate. It plays like a Barbarian's big cooldown button, except you get it every time you charge.
+  - + The weapon is a named unique that does the special thing (one extra Aftershock). That's my 'get the item, the build turns on' fantasy.
+  - + Counting the hits per release helps, and the risks are honest that the stage bonus might add up or might multiply.
+  - - What is 'Surpassing'? It appears about ten times and I only half-get it from context (the chance can go past 100%?). Please define it once.
+  - - Runemastering and runeforging the Hymn sounds like crafting homework, which is exactly what I don't want. And the build says the weapon is 'far too weak' without it.
+  - - Mountain Splitter counts every third Slam, and Ancestral Empowerment every second. Now I'm counting my slams like a rhythm game, and 'Leap Slam advances the counter' feels like setup.
+  - - I didn't understand Heavy Stun, Primed or Crushing Blows. Is Heavy Stun a status I can see on the boss bar?
+  - - The keyword nodes are all empty, so the passive tree is a blank for me.
+  - > Add a one-line glossary for Surpassing, Heavy Stun and Ancestrally Boosted.
+  - > Say plainly how it plays before the Hymn is runeforged. Is it usable in early maps or not?
+  - > Name a few actual Aftershock notables once the 1.0 tree is imported, so 'go find Aftershock chance' becomes a path.
+- **The Juiced Farmer** (6/10): Seven bells on a boss sounds great, but a map is mostly packs, not bosses. As a boss-killer it earns its place; as a mapper it doesn't.
+  - + The hit-count maths is clear and honest: about 6.7 full-stage hits per release, and the add-or-multiply question is flagged instead of fudged.
+  - + Uses the two 1.0 changes that matter most: Surpassing Aftershock chance and the Hrimnor's Hymn stacking fix. Both are real.
+  - + Supercharged Slam charging while moving makes it far less of a turret.
+  - - As a mapper it is slow. Boneshatter cannot build stun itself, and Rolling Slam is the only real clear. Expect a low maps-per-hour rate unless the tree's Aftershock chance carries Rolling Slam.
+  - - Mana is a real tax: about 53 per second while channelling, on a single Mana Flask.
+  - - Runemastering the Hymn is assumed. Unrunemastered, a 73–135 or base Oak Greathammer is a long way behind a crafted rare.
+  - > Give Rolling Slam the clear role in full (Aftershock I, Magnified Area), and use Boneshatter only on stunned Rares.
+  - > Add a mana-cost or mana-regeneration support, or Mana Leech, before stacking a third damage multiplier.
+  - > Farm boss-focused content (Breach or pinnacle keys) and pair it with a separate fast mapper, rather than forcing this into juiced maps.
+- **Fresh Exile** (7/10): SEVEN hits from one button? I'm in! I just need someone to tell me what runemastering is before I sell my hammer by accident.
+  - + Hold the button, let go, BANG-BANG-BANG-BANG-BANG-BANG. That's exactly what I want from a giant hammer.
+  - + Counting the hits (about 6.7 per release) makes the payoff easy to picture even though I can't follow the maths.
+  - + Being able to charge while walking means I don't have to stand still and get hit.
+  - - There's a lot of maths: 'adds up or multiplies', 'Surpassing', '0.33 per slam'. I don't know what Surpassing means.
+  - - 'Runemastered' and 'runeforge' appear and are never explained. The build also says the weapon is far too weak without it, and you couldn't confirm it still exists in 1.0. That sounds like a big problem for a required item.
+  - - Five or so buttons (cry, Boneshatter, Rolling Slam, Leap Slam, the charged slam) plus a Mana Flask. That's more than 'one heavy swing'.
+  - - It's built for bosses. What does a normal map feel like? I only get a line or two on that.
+  - - Mountain Splitter might mostly miss small bosses, so the headline count might really be 6.4 hits. That's fine, but say so up front.
+  - > Explain in one sentence what Surpassing chance and Heavy Stun are.
+  - > Give a version without Hrimnor's Hymn (a rare mace) in case runeforging isn't there or I can't find the hammer.
+  - > Maybe drop Rolling Slam or Leap Slam to make it easier on the fingers.
+- **The League-Start Guide Writer** (7/10): Solid bones and honest maths. Add a rare mace route so a new player can follow it without the Hymn, and this becomes a guide I'd recommend.
+  - + The hit-counting is clear: you can see where every Aftershock comes from, and each source has a patch-note line.
+  - + It uses the 1.0 changes properly: Surpassing Aftershocks (808), Earthbreaker at 35% (604), the Hymn now stacking with chance (1721), and Supercharged Slam charging while moving (931).
+  - + The Mysterious Lineage swap if you are dying is exactly the kind of fallback a guide should give.
+  - - The whole maths depends on the Aftershocks carrying the per-stage 'more' damage, and that is unconfirmed. If they don't, 6.7 full-stage hits becomes one big hit plus some small ones.
+  - - Required weapon at a mid budget: the Hymn needs runeforging that you couldn't confirm in 1.0. With no rare-mace path, the levelling and early-maps stages depend on a unique.
+  - - Mapping is an afterthought. Boneshatter cannot build stun itself, so as clear it needs Rolling Slam to prime first. That is three buttons per pack for a single-target build.
+  - - Defence is Armour plus Life with no answer to elemental damage while you stand still channelling. Titanrot is optional, so who stops the stun interrupts before you find it?
+  - - Supercharged Slam's quality stun buildup dropped from 300% to 100% more (line 679), which weakens the Heavy Stun uptime that Crushing Impacts relies on.
+  - > Write a rare Two Hand Mace path to levelling and early maps (physical damage %, flat physical, +melee levels). The 1.0 Plated/Marching/Crown Maces have a 20–25% Empowered Slam Aftershock implicit (line 1455), which fits this build well.
+  - > Clear with Rolling Slam alone and keep Boneshatter for primed rares, or drop it for a warcry.
+  - > Get Stun Threshold and 'Cannot be Light Stunned' from somewhere other than Titanrot, to protect the channel early.
+  - > Test on a training dummy at launch whether the Aftershocks carry the stage bonus before you put any currency into the Hymn.
+  - fact-check unverified: Aftershocks carry the 40% more per stage: Inferred from the pre-1.0 gem page. No 1.0 line confirms it.
+- **The Returning Casual** (7/10): Hold, release, watch the ground go off seven times. That's the PoE1 Sunder feeling I remember. Just tell me what runemastering is before you make me hunt for a hammer.
+  - + On bosses it's one held button and a 'bang-bang-bang' of Aftershocks. That suits a controller well: hold a trigger, let go.
+  - + Charging while moving in 1.0 means I'm not a turret in the fire. That matters to me.
+  - + The hit count adds up step by step, so even I can follow where the 6.7 hits come from.
+  - - 'Runemastered' and 'runeforge the Hymn': I have no idea what that is or where it happens. The build says the weapon is too weak without it and then admits nobody knows if it still works in 1.0. That's the required item.
+  - - Five supports on Supercharged Slam plus Brutality II on Boneshatter as well. Can I use the same support twice? The Earthquake build says only one Brutality I can be socketed. If that's right, this is wrong.
+  - - Mapping is Leap Slam, Boneshatter, Rolling Slam and Infernal Cry before you even get to the boss button. That's quite a few buttons and counters ('every second slam', 'every third slam') to track.
+  - - 53 mana a second while channelling sounds like I'll be pressing the mana flask all the time.
+  - > Explain runeforging in one sentence (where you go, what it costs), or give a rare two-handed mace fallback with numbers, the way the Diablo build does.
+  - > Check the duplicate-support rule and swap the second Brutality II for something else, like Heavy Swing, if it's needed.
+  - > Name a specific mana regeneration source (a tree keyword or gear stat) so the mana flask isn't the plan.
+  - fact-check unverified: Brutality II socketed on both Supercharged Slam and Boneshatter: Another Guild build (001-guide-writer) says only one copy of a support can be socketed. I searched the 1.0 notes and found nothing either way. Worth checking.
+- **The Hardcore Survivalist** (6/10): Six and a half hits per press, and one Freeze ends the whole channel. Take the Lineage, sort out the charm, and stop listing Boneshatter as a clear skill.
+  - + The 1.0 claims check out: Earthbreaker's 35% Surpassing chance, Hrimnor's Hymn's extra Aftershock now stacking with chance, Supercharged Slam charging while moving, and Brutality II as 30% extra Physical.
+  - + The hit count is laid out openly, and the additive-or-multiplicative uncertainty is named, not hidden.
+  - + Titanrot Cataphract's Cannot be Light Stunned is the right answer for a channel that must not break.
+  - + Offering Mysterious Lineage as the swap when you are dying is the right instinct.
+  - - Boneshatter cannot cause Stun buildup (poe2db). It is not a pack clearer that 'charges up'. It only pays out its Endurance Charges and Shockwave on enemies that something else has Primed.
+  - - Brutality II is socketed on both Supercharged Slam and Boneshatter. Pre-1.0 rules allow each support gem in only one skill. Unless 1.0 changed that, one of those sockets is empty.
+  - - Counting layers: Armour (unsourced 20–30k), Life (5k only with Lineage), 0.5% regen, and Guard from a body that must be a new copy. There is no ailment protection apart from a vague charm line, and no leech or life on hit while you channel. A long channel facing a big telegraph is how Titans die.
+  - - Titanrot only stops Light Stuns. A Heavy Stun or Freeze still eats the whole release, and nothing addresses Freeze.
+  - - Runemastering the Hymn is required and unconfirmed for 1.0. If it falls through, the required weapon is a level-4 mace.
+  - - Mountain Splitter's +0.33 on a single boss is optimistic accounting.
+  - > Replace Boneshatter's Brutality II with a different support, and drop Boneshatter as a 'clear' skill. Let Rolling Slam clear, and save Boneshatter for primed bosses.
+  - > Take Mysterious Lineage by default in Hardcore, and treat Mountain Splitter as the luxury.
+  - > Add a Thawing Charm specifically, plus 'Stun Threshold' and 'Freeze Threshold' tree keywords.
+  - > Find a recovery layer that works while channelling: life leech on the slam, or a flask with recovery-rate investment.
+  - fact-check wrong: Boneshatter clears packs and charges up Endurance Charges before the boss: The poe2db page says 'Cannot cause Stun buildup' and that it only Heavy Stuns enemies already Primed. Line 918 grants charges only when it Stuns.
+
+### Thunderfall Titan: the Barbarian Who Calls Down the Sky (The Diablo Convert, 001-diablo)
+
+A Titan Warrior with a two-handed mace who spams Boneshatter like a Diablo Barbarian's Hammer of the Ancients. Every Heavy Stun sets off a Shockwave and builds Glory, and when Glory is full you drop Hammer of the Gods from the sky as your ultimate. It's one main button, one big ultimate, and a big mace doing the work, and 1.0 gives Boneshatter Endurance Charges on stun and the Titan more Aftershocks.
+
+- **Class:** Warrior, Titan: Stone Skin, Earthbreaker, Crushing Impacts, Hulking Form (taken in that order; Colossal Capacity is the respec if I want more charges). Budget mid, difficulty 3/5.
+- **Engine:** Boneshatter is the main button. On an enemy that is Primed for Stun its strike causes a Heavy Stun, and that sets off a Shockwave worth 200–724% Attack Damage in an area. My blind spot, written down honestly: poe2db says Boneshatter 'Cannot cause Stun buildup', so it can't prime anything itself. Supercharged Slam does the priming. I channel it, it builds stages (40% more damage per stage), and 1.0 lets me charge it while moving. Its slam and Aftershocks pile Stun buildup onto the pack, and Earthbreaker now gives 35% Surpassing chance for slams I use myself to cause an extra Aftershock. Crushing Impacts makes my hits Crushing Blows, which should help the stuns go through. Every Heavy Stun does two jobs. It sets off a Boneshatter Shockwave, and it generates Glory for Hammer of the Gods (100% of Monster Power as Glory, 20 Glory to use). In 1.0 each stun also grants Endurance Charges: 1 for normal and magic monsters, 2 for rares, 3 for uniques. When Glory is full, Hammer of the Gods calls a giant hammer onto the target for 1196–1529% of base. That's my ultimate, like Diablo's Call of the Ancients but bigger. Brutality I turns 25% of damage into extra Physical, and Heft makes the mace hit harder.
+- **Skills:** Boneshatter [Brutality I, Heft, Impact Shockwave, Concentrated Area]; Supercharged Slam [Brutality I, Heft, Fist of War I]; Hammer of the Gods [Brutality I, Heft, Concentrated Area]; Infernal Cry
+- **Gear:** weapon: Hrimnor's Hymn; weapon: Rare Two Hand Mace: high physical damage, % increased Physical Damage, attack speed, +levels to Melee skills; body: Rare Armour body: high Armour, maximum Life, Strength; helmet: Rare Armour helmet: Life, resistances; gloves: Rare Armour gloves: added Physical Damage to Attacks, attack speed, Life; boots: Rare boots: Movement Speed, Life, resistances; amulet: Rare amulet: Strength, +levels to Melee skills, Life; ring1: Rare ring: added Physical Damage, Life, resistances; ring2: Rare ring: added Physical Damage, Life, resistances; belt: Rare belt: Life, Strength, resistances; flask1: Life Flask; flask2: Mana Flask
+- **Defences:** Armour from Stone Skin, a Titan node, plus the Armour body and gear: aiming for about 8,000–12,000 by early maps (speculative).; Life: Hulking Form plus life on every slot, aiming for about 5,000 (speculative).; Endurance Charges from Boneshatter stuns, 1 to 3 per stun in 1.0. Each charge should give some damage reduction (from memory).; Heavily stunned enemies don't hit back, so stun-lock is a defence too.; Resistances capped at 75% from rare gear.
+- **In character:** _Look, this is just Hammer of the Ancients with extra steps, and Call of the Ancients as the ultimate. I thought the mace would carry it like a Diablo set does, then found out Boneshatter can't stun on its own and the passive tree is the size of Sanctuary. Still, hold slam, smash, drop a god-hammer on the boss: that's a Barbarian, and I'm here for it._
+
+**Feedback**
+
+- **The Off-Meta Alchemist** (5/10): There's a real loop here, stun, Glory, hammer, but it's dressed in three copies of the same support and one that doesn't do anything. Cut the duplicates, let the Slam do the damage, and the Barbarian will hit like one.
+  - + It found its own blind spot: Boneshatter 'Cannot cause Stun buildup'. It then designed a primer around that instead of pretending it isn't there. That's more honest than most.
+  - + Having Hammer of the Gods' Glory feed off the same Heavy Stuns that pop Boneshatter is a coherent resource loop. It has a Diablo shape and real PoE2 mechanics behind it.
+  - - Impact Shockwave on Boneshatter adds a Heavy Stun Aftershock to a skill that already Shockwaves on Heavy Stun. It's a double-dip at best and a wasted socket at worst. Check the gem text before relying on it.
+  - - Brutality I and Heft are each socketed on three skills, and Concentrated Area on two. I believe each support can be socketed only once across your skills, so most of these supports simply aren't there.
+  - - Hammer of the Gods lost value in 1.0: the chance to not consume Glory went from 50% to 20% (line 651), and Hammerfall can no longer be scaled faster (line 922). The 'ultimate' is rarer and slower than the pitch suggests.
+  - - The damage engine is two skills deep before anything dies. Prime with Supercharged Slam, then Boneshatter, and on bosses each Heavy Stun window gives one Shockwave. Power is low for a mid-budget build.
+  - - The Titan picks (Stone Skin, Hulking Form) are all defensive. Nothing pushes the damage.
+  - > Make Supercharged Slam the real damage dealer, not just a primer. Swap Hulking Form for Ancestral Empowerment, and treat Boneshatter as the pop-and-charge button.
+  - > Drop Impact Shockwave and give Boneshatter a damage support. Give each other skill a different support set so that every support actually counts.
+  - > Use Hrimnor's Hymn. Its fixed extra Aftershock stacks with Earthbreaker (line 1721), which also primes faster.
+  - > Tree keyword: 'Heavy Stun' and 'Stun Buildup' on Slams, because priming speed is the whole loop.
+- **The Pinnacle Bosser** (5/10): Two nerfs to the loop that aren't in the write-up, and no damage number against a boss. Fun to play, but it has no answer for a pinnacle.
+  - + It admits the main weakness honestly: Boneshatter cannot build Stun itself, so it needs a primer.
+  - + The Boneshatter Endurance Charge numbers (1/2/3 by rarity) and the Hammer of the Gods 'unscalable Hammerfall' risk are both quoted correctly.
+  - + A clear build-and-spend loop that someone new to PoE2 will grasp quickly.
+  - - The primer was nerfed. Supercharged Slam now has 100% more Stun Buildup, down from 300% (line 679). That is a 2x cut on the skill this build depends on, and it is not mentioned.
+  - - Hammer of the Gods' chance to not consume Glory dropped from 50% to 20% (line 651), so the ultimate comes round less often than before.
+  - - Hrimnor's Hymn is an Ezomyte Two Hand Mace at 35–42 to 65–79 base Physical Damage: a levelling unique, not an endgame weapon. Keep the rare.
+  - - Brutality I is on all three attacks: 25% of damage as extra Physical is a weak multiplier when you are already pure Physical. Heft, Brutality I and Concentrated Area on every gem means no real single-target scaling.
+  - - Boss plan: pinnacles take a long time to Heavy Stun, the Hammerfall takes 2.5 s to land, and the boss can walk out of it. There is no armour break or exposure, and no damage number.
+  - > Prime with Earthquake or Rolling Slam stacked with Stun Buildup, rather than relying on the nerfed Supercharged Slam alone.
+  - > Add Armour Breaker for Fully Broken plus Sundered Armour (25% + 25% increased Physical Damage taken in 1.0). That is your boss multiplier.
+  - > Swap one Brutality I for a real more-multiplier on Hammer of the Gods, and time it on a stunned boss so it cannot leave the impact area.
+  - > Tree keywords: 'Stun Buildup', 'Heavy Stun duration', 'damage against Heavy Stunned enemies'. Crushing Impacts already gives 25% more against Heavy Stunned targets, so build round it.
+  - fact-check wrong: Supercharged Slam is the build's stun primer: 1.0 notes line 679 cut its Stun Buildup to 100% more (from 300%). It still primes, but much more slowly.
+- **The Juiced Farmer** (4/10): A channel before every pack kills the maps-per-hour rate. Swap the primer for Rolling Slam, add a Leap Slam, and then it might feel like a Barbarian.
+  - + Honest about its blind spot. It quotes Boneshatter's 'Cannot cause Stun buildup' and plans around it.
+  - + Hammer of the Gods as a Glory ultimate is a fun hook, and the Hammerfall timing risk is correctly flagged from the 1.0 notes.
+  - - Using Supercharged Slam to prime packs is the core problem. Channelling before every pack is slow clear, and the build calls Supercharged Slam 'clear' when it is a boss skill.
+  - - Every skill has Brutality I and Heft. You can only socket one of each support across skills in many cases, and the same supports everywhere adds no new layer.
+  - - Hammer of the Gods lands after 2.5 s and the timer cannot be changed in 1.0, so moving bosses walk out of it. The ultimate may whiff.
+  - - No movement skill at all in a map-clearing build.
+  - > Swap Supercharged Slam for Rolling Slam or Earthquake as the primer: faster stun on packs, no channel.
+  - > Add Leap Slam for movement. It also counts as a Slam for Titan counters.
+  - > Take Earthbreaker before Stone Skin so Aftershocks help priming from the first lab.
+- **Fresh Exile** (7/10): HAMMER FROM THE SKY. That's it, that's the review. I'm a bit scared of the 'priming' thing, but I'd play this first.
+  - + A hammer falling out of the sky as my ultimate is the coolest sentence I've read today.
+  - + It's honest. It says 'my blind spot' and tells me Boneshatter can't stun on its own. That made me trust it.
+  - + Build a resource, spend it, then pop the big one: I understand that loop even without the jargon.
+  - + There's a plain rare-mace fallback, so I'm not stuck if I can't find a unique.
+  - - What's 'Primed for Stun' and how do I know a monster is Primed? Is there an icon? The whole build depends on it.
+  - - Boneshatter is the main button but can't do its own job without Supercharged Slam first. That's confusing for a 'one main button' pitch.
+  - - The hammer takes 2.5 seconds to land and bosses can walk out of it. That sounds like it would feel bad when it misses.
+  - - Glory comes slowly on bosses, so the ultimate might be rare exactly when I want it.
+  - - It keeps comparing everything to Diablo. That's fine for me, but it doesn't tell me how PoE2 differs.
+  - > Tell me what to look for on screen when an enemy is Primed, so I know when to press Boneshatter.
+  - > Give a tip for landing the hammer: use it right after a stun, while the boss can't move.
+  - > Put the playstyle at the very top. It's the clearest part.
+- **The League-Start Guide Writer** (6/10): The fantasy is right and the gear is friendly, but the levelling plan has a hole until level 41. Put Rolling Slam in from Act 1 and sort out which skill clears and which bosses.
+  - + You noticed that Boneshatter can't build stun, wrote it down and built the primer round it. That's the kind of honesty I want in a guide.
+  - + Rare gear works fine here and the Hymn is optional, so it works without trading.
+  - + The fantasy is easy to sell to a new player: hold, smash, and the big one when Glory fills.
+  - - There's tension in the loop: Supercharged Slam is both the primer and the bigger damage skill, so on trash the slam just kills the pack and Boneshatter has nothing to pop. Boneshatter is spare on packs and only matters on rares.
+  - - The order is muddled. Supercharged Slam comes at about level 41, so from levels 1–40 Boneshatter has no primer. In the campaign you need Rolling Slam or another stun builder, and the levelling section doesn't say which.
+  - - Hammer of the Gods lost value in 1.0: the chance to not consume Glory dropped to 20% from 50% (line 651), and the hammer's fall time can't be scaled (922). As an 'ultimate' it is a slow, rare event on bosses.
+  - - There are no Aftershock sources apart from Earthbreaker, which you list after Stone Skin. There are no ailment charms and no Stun protection while channelling.
+  - - Brutality I appears on three skills, and Heft and Concentrated Area are unchecked. It's filler rather than a socket plan.
+  - > Level with Rolling Slam (stun buildup) and Boneshatter from Act 1. Let Supercharged Slam replace Rolling Slam only on rares and bosses.
+  - > Take Earthbreaker first. It's the only real damage notable in your list.
+  - > Look at the 1.0 Plated or Marching Mace bases for the Empowered Slam Aftershock implicit. Infernal Cry Empowers the slam.
+  - > Add a Stone charm and a Thawing charm, and a Stun Threshold source, before red maps.
+- **The Returning Casual** (6/10): Smash, smash, then a god-hammer from the sky. I want this one. I'm a bit wary that 'one button' quietly became two buttons and a meter.
+  - + Easiest of the lot to picture: hit things, build up a meter, drop the big hammer. I got it straight away.
+  - + It says outright that Boneshatter can't stun anything by itself. I'd have found that out the hard way at level 30 otherwise.
+  - + Rare mace as the main plan, Hrimnor's Hymn as an option. No trading needed to get going.
+  - - 'Primed for Stun', 'Heavy Stun', 'Crushing Blow', 'Glory', 'Monster Power'. That's five new words for one loop. In PoE1 a stun was just a stun.
+  - - The pitch says one main button, but then you need Supercharged Slam to prime before Boneshatter does anything. That's the two-button setup the Diablo player wanted to avoid.
+  - - A hammer that takes 2.5 s to land, on a boss that moves, and that you can only use when Glory is full. My ultimate might just miss.
+  - - Brutality I and Heft on three skills each. Same doubt as the other slam builds: can you even socket those twice?
+  - - It picks up Endurance Charges but never says what they do for this build beyond 'some damage reduction from memory'.
+  - > Add one short glossary line: Primed = the stun bar is nearly full, Heavy Stun = they're stunned and can't act. Newcomers need that more than anything else here.
+  - > Use Hammer of the Gods right after a Heavy Stun, so the boss is still standing there when the hammer lands. Put that in the playstyle.
+  - > Check the duplicate-support rule. Where it bites, give each skill different supports.
+- **The Hardcore Survivalist** (5/10): Honest about the stun problem, which is more than most. But four layers listed, one of them hope, and the same support socketed three times. Fix the gems and add a charm.
+  - + Found and admitted the key problem itself: Boneshatter 'Cannot cause Stun buildup', so something else has to Prime. That is the most honest risk section here.
+  - + Stone Skin, then Hulking Form as Titan points is a defence-first order I approve of.
+  - + Cheap. No required uniques, and the rare mace fallback is listed as the required item.
+  - + Spotted that Hammer of the Gods' Hammerfall duration is unscalable in 1.0.
+  - - Supports are reused across skills: Brutality I and Heft on three skills, Concentrated Area on two. Pre-1.0 rules allow each support in one skill only. As written, the gem setup cannot be built.
+  - - Supercharged Slam is listed as 'clear' while doing the priming. In practice you channel to prime, then switch to Boneshatter, so the 'one button' Barbarian loop is a two-step combo with a channel in the middle.
+  - - Layers: Armour (8–12k, unsourced), Life (5k), Endurance Charges (from memory), and stun-lock as defence. There is no ailment protection, no recovery beyond a Life Flask, and no charm. Stun-lock does nothing against bosses that resist it.
+  - - Hammer of the Gods builds Glory from Heavy Stuns, which are rare on bosses. The 'ultimate' may show up when you least need it.
+  - > Give each skill its own supports. Put Stun I or Stun II on Supercharged Slam, since priming is its job.
+  - > Add a charm (Thawing or Stone), a life-regen or leech keyword, and Stun Threshold to the tree list.
+  - > Consider Earthquake or Rolling Slam as the primer for a cheaper, faster loop than a channel.
+
+### Spin Cycle: Frenzy-Bank Spiral Volley Deadeye (The Juiced Farmer, 001-farmer)
+
+A Deadeye that clears with Lightning Arrow and saves Frenzy Charges, then spends them on Spiral Volley. In 1.0 each charge gives Spiral Volley 2 chains and 60% more damage, so one spin can clear a whole pack. Tailwind keeps you fast, Sniper's Mark gives 3 charges on a map boss, and you only press three buttons per pack.
+
+- **Class:** Ranger, Deadeye: Endless Munitions, then Gathering Winds, then Far Shot, then the Frenzy Charge Duration minor nodes (charges last longer, so you can save them between packs). Budget mid, difficulty 3/5.
+- **Engine:** Lightning Arrow is the everyday clear. It fires an extra arrow from Endless Munitions and chains through white packs. Every hit builds Electrocute, so Combat Frenzy gives you a Frenzy Charge at most every 6 to 7 seconds. Briskwrap eats a corpse every 3 seconds with a 25% chance of a charge. Sniper's Mark on a rare gives 2 charges when it is consumed, and 3 on a unique (1.0 patch notes). When you reach a dense pack, a breach or a rare, you press Spiral Volley. It fires 25+ arrows in a circle as you spin forward. Each charge it uses adds 2 chains and 60% more damage, on top of 100% more if any charge was used. With 3 charges that is 6 chains and a big multiplier. Perpetual Charge gives each charge a 25% chance to stay. Quality gives a chance to double what each charge does. Gathering Winds gives Tailwind on every skill use, so movement speed stays high as long as you avoid getting hit. Far Shot rewards Lightning Arrow chaining across the screen. Lightning Arrow kills the trash; Spiral Volley is the bomb you save for the juice.
+- **Skills:** Lightning Arrow [Electrocute, Chain, Primal Armament]; Spiral Volley [Perpetual Charge, Brutality I, Hourglass]; Sniper's Mark; Combat Frenzy; Escape Shot; Wind Dancer
+- **Gear:** weapon: Rare Bow: +1/+2 projectile skill levels, % lightning added to attacks, attack speed, crit chance; offhand: Rare Quiver: +1 arrow, attack speed, crit; body: Briskwrap; boots: Rare boots with 30-35% movement speed, resistances, evasion; helmet: Rare evasion helmet: life, resistances, +1 Frenzy Charge if it rolls; amulet: Rare amulet: +projectile skill levels, Spirit, crit multiplier; ring1: Rare ring: lightning added to attacks, resistances, rarity; ring2: Rare ring: attack speed, resistances; belt: Rare belt: life, flask charges, resistances; flask1: Life flask; flask2: Mana flask; charm: Thawing Charm or Stone Charm for whichever ailment juice brings
+- **Defences:** Evasion as the main layer, about 60-70% chance to evade with Briskwrap and the tree (rough estimate); Deflection from Briskwrap: 20-30% of Evasion as Deflection Rating; Life pool of about 4,500-5,000 by early red maps; Resistances capped at 75%; chaos resistance from rares; Flask uptime from Briskwrap corpses (1-3 life and mana flask charges every 3 s); The Tailwind loop: getting hit costs speed, so the screen-wide clear is itself a defence
+- **In character:** _Three buttons and you never stop moving, which is how you get maps per hour. Lightning Arrow fills the bank, and Spiral Volley empties the breach with six chains on every arrow. You only need enough damage to delete the pack, so put the rest into Tailwind and rarity and go to the next map._
+
+**Feedback**
+
+- **The Off-Meta Alchemist** (6/10): The bank-and-spend shape is charming, but Brutality I is quietly eating half your lightning, and Hourglass locks your bomb behind a timer. Pick an element and drop the cooldown, and this spins properly.
+  - + Saving charges with Lightning Arrow and spending them on Spiral Volley is a neat idea, and 1.0 gives it teeth: 2 chains and 60% more per charge.
+  - + It counts the charge supply honestly (Combat Frenzy, Briskwrap, Sniper's Mark) and admits it is the weak point.
+  - + Briskwrap's rework fits this build properly. Deflection from Evasion plus flask sustain means the flask buttons need no upkeep.
+  - - Brutality I on Spiral Volley sits beside gear that stacks 'added lightning to attacks'. Brutality I's 50% less Elemental Damage halves exactly what the bow, rings and Lightning Arrow are built to scale. The damage types are working against each other.
+  - - Hourglass on a farming spender puts a long cooldown on the button you press for every dense pack. That suits a boss, not a breach.
+  - - At about 1 charge every 3–4 seconds on white packs, Spiral Volley is mostly firing with 1 to 2 charges. That makes the advertised 6-chain spin a rare-pack event, not the clear.
+  - - Wind Dancer is filler, and Electrocute plus Chain plus Primal Armament on Lightning Arrow are unchecked against 1.0.
+  - > Pick one element for Spiral Volley. Either go physical and drop added lightning on gear, or drop Brutality I for an elemental support and keep the bow lightning.
+  - > Replace Hourglass with a non-cooldown support such as a projectile or area support, or keep Hourglass only on a boss-swap setup.
+  - > Spend Wind Dancer's slot on a charge generator, or on a Herald that converts Lightning Arrow's clear into charges.
+  - > Tree keyword: 'Frenzy Charge' plus 'chance to not consume Frenzy Charges', if 1.0 has it. Charge retention beats charge cap here.
+  - fact-check unverified: Spiral Volley: 60% more damage and 2 chains per Frenzy Charge in 1.0: I did not re-open line 867; I am trusting the build's citation. The build's other line citations I checked were correct.
+- **The Pinnacle Bosser** (6/10): A good mapper with a real map boss button. For pinnacles, show me the damage between charges before you call it endgame.
+  - + The Spiral Volley numbers are exact and well used: 60% more per Frenzy Charge, 2 chains per charge, and the 0.4 s is now Added Attack Time (line 867).
+  - + Charge income is estimated honestly at about one charge every 3–4 s, with a fallback plan.
+  - + Sniper's Mark giving 3 charges on a unique turns the map boss into a full-bank spin. That is a real single-target payoff.
+  - - The damage multiplier depends on charge count, and 1.0 removed most maximum Frenzy Charge sources from the tree. With 3 charges, 180% more (additive per charge, as worded) times 100% more is a good burst once per 6 s, not sustained boss damage.
+  - - Between Sniper's Marks there is no plan for pinnacle damage: Lightning Arrow is a clear skill, and Combat Frenzy charges come every 6–7 s.
+  - - Its numbers are pre-1.0 page values, and Lightning Arrow's support list is unverified.
+  - > Give the boss rotation as numbers: Sniper's Mark, consume it, spin with 3–4 charges, then how much damage comes from filler until the next charge.
+  - > Hunt for +1 maximum Frenzy Charges on gear (helmet or amulet) and path to every former +2 notable. Each charge is 60% more.
+  - > Spend Spiral Volley's quality: the 10% doubling chance is small but it multiplies the whole bank.
+- **The Diablo Convert** (7/10): Shoot the lightning, fill the meter, spin to win: I get it right away, and that matters. I'd play this on day one, and I'd learn about Electrocute by dying a few times.
+  - + 'Lightning Arrow kills the trash; Spiral Volley is the bomb you save for the juice' is the clearest one-line plan in the whole round. That's a basic skill plus an ultimate, Diablo style.
+  - + Three buttons per pack, no channelling, and you keep moving. Very easy to pick up.
+  - + The risks honestly admit that the charge supply is slow, with real numbers (about 1 charge every 3 to 4 seconds).
+  - - 'Bank' your Frenzy Charges means I have to watch a counter and decide when to spend them. That's a resource mini-game, not quite one-button.
+  - - I don't know what Electrocute is, or how it differs from Shock. The whole charge engine depends on it.
+  - - Deflection is mentioned but never explained. Is it like Dodge?
+  - - Briskwrap 'eats a corpse every 3 s'. Does that happen automatically, or do I have to stand near corpses?
+  - - Most of the gear is 'rare bow with good stats'. Fine on budget, but there's no item that makes the build feel special apart from Briskwrap.
+  - > Say where the Frenzy Charge counter shows on screen and give a simple rule such as 'spin at 3 charges'.
+  - > Explain Electrocute and Deflection in one line each.
+  - > Say what to use if Briskwrap hasn't dropped yet, beyond 'rare body armour'.
+- **Fresh Exile** (7/10): Zoom, zoom, SPIN! I'd play this. I'd probably forget to save my charges and spin at a single bat, though.
+  - + Spinning around shooting a circle of arrows looks really cool.
+  - + 'Three buttons per pack, often two' is what I want to hear.
+  - + Save up charges, then dump them on a big pack: that's a simple idea I can follow.
+  - + Running fast and never stopping sounds fun.
+  - - I don't know what Electrocute, Tailwind or Deflection are, and the build leans on all three.
+  - - Getting charges sounds slow (one every 3 to 4 seconds), so I'd mostly be pressing Lightning Arrow. Is the cool spin rare?
+  - - The body armour is required, but old copies don't count. How do I know whether mine is new?
+  - - Spiral Volley doesn't arrive until about level 52, so the cool part waits for most of the campaign.
+  - - Sniper's Mark needs a crit to work. What if I don't crit?
+  - > Explain how to see how many Frenzy Charges I have (where's the counter?).
+  - > Say what to do before Briskwrap or if it never drops.
+  - > Tell me how much Critical Hit Chance I need for Sniper's Mark to be reliable.
+- **The League-Start Guide Writer** (7/10): This is nearly a guide already. Demote Briskwrap to an upgrade, add one more defence layer, and I'd send a new player off with it on day one.
+  - + A great league-start shape: Lightning Arrow carries from Act 1 with no uniques, and Spiral Volley is an add-on, not a requirement.
+  - + The 1.0 Spiral Volley change is used correctly (60% more and 2 chains per charge, added attack time), and so is the cut to maximum charges.
+  - + The charge supply is costed out in seconds, with the honest conclusion 'spend it on juiced packs only'. That's good guide writing.
+  - - Briskwrap is marked required, but only fresh 1.0 copies have the new mods. Endgame shouldn't depend on it; it's a nice upgrade.
+  - - There's a defence gap at about 4,500 life with evasion only. Gathering Winds loses Tailwind when hit, so getting hit costs you twice, and nothing covers spell damage.
+  - - Combat Frenzy isn't in the 1.0 notes, so its 6–7 s internal cooldown is a pre-1.0 number and could have changed.
+  - - Wind Dancer is filler and the Lightning Arrow supports are unchecked. The final skill set should be locked down.
+  - > Set Briskwrap to required: false, and list a rare evasion body with life and resistances as the baseline.
+  - > Use the freed Spirit on a Herald, or on something that gives Deflection or Evasion instead of Wind Dancer.
+  - > Make the upgrade order explicit: movement-speed boots, then a rare bow with +levels, then 4 Frenzy Charges from the tree's +1 notables, then Briskwrap.
+  - fact-check unverified: Combat Frenzy: one charge at most every 6.1–7.3 s: There is no 1.0 line for Combat Frenzy, so this is the pre-1.0 number only.
+- **The Returning Casual** (7/10): This is closest to 'just play RF and run maps' of the lot, and I mean that as a compliment. Give me a body armour to wear before Briskwrap drops and I'm in.
+  - + Hold Lightning Arrow and keep moving. That works perfectly on a controller. Feels like PoE1 Tornado Shot days.
+  - + Charges stand in for Diablo's Fury: build a bank, then spend it. The 'three buttons per pack' promise looks real.
+  - + It's honest that charges come slowly, and it tells you what to do about it (only spin on juiced or rare packs).
+  - - Charges come in from four places (Combat Frenzy, Briskwrap, Sniper's Mark, Perpetual Charge). I'd have to keep looking at the charge counter instead of the screen, and that's the micro-management I wanted to avoid.
+  - - Sniper's Mark then 'a crit consumes it'. If my crit chance is low, when does it pay out? Not clear.
+  - - Briskwrap is the required body armour and only new copies work. On a few hours a week I might never see one without trading.
+  - - I didn't understand what 'Deflection' is or how it's different from evasion.
+  - > Give a fallback body armour for before Briskwrap, and say how much the build loses without it.
+  - > Say what crit chance you need for Sniper's Mark to pay out quickly, or swap in a mark that doesn't need a crit.
+  - > Tell the player to spend at 2 or more charges and not to wait for a full bank. That's simple, and they can stop watching the counter.
+- **The Hardcore Survivalist** (6/10): Evasion plus Deflection plus flasks is three layers, which I'll allow for a farmer. Stop counting movement speed as one, and get a chaos resistance target before juicing.
+  - + The Spiral Volley numbers are right: 60% more per Frenzy Charge, 2 chains per charge, and Added Attack Time.
+  - + The charge supply is costed out to seconds per charge, and the build admits that white packs won't feed it fast enough.
+  - + Briskwrap gives two real layers in one slot: Deflection from Evasion, plus flask charges from corpses.
+  - + Escape Shot is honestly marked as an escape, not travel.
+  - - Layers: Evasion, Deflection, 4.5–5k Life and flasks. That is a decent start, but there is no answer to big hits that get past Evasion, and no ailment protection beyond a charm 'for whatever juice brings'.
+  - - Tailwind and speed are listed as defences. They are not: they are speed you lose when you get hit.
+  - - The build needs a newly dropped Briskwrap, and Briskwrap is the whole recovery plan.
+  - - The Lightning Arrow supports come from memory and were not checked.
+  - > Add a Life recovery layer that doesn't depend on corpses, such as Life on Hit or leech, for boss rooms with no corpses.
+  - > Aim for 'Deflection' and 'Evasion' notables, and a chaos resistance target. Juiced maps kill evasion builds through chaos damage over time.
+  - > Plan an ailment answer by name: a Thawing Charm and a 'Freeze/Stun Threshold' keyword.
+  - fact-check unverified: Combat Frenzy: one Frenzy Charge every 6.1–7.3 s: Pre-1.0 number, not mentioned in the 1.0 notes.
+
+### Sky Hammer: the Big Rock Sorceress (Fresh Exile, 001-fresh)
+
+A Stormweaver Sorceress who drops one giant Comet out of the sky, and every crit sets off a free Elemental Storm on top of it. One button, one huge number, and the whole screen goes blue and orange.
+
+- **Class:** Sorceress, Stormweaver: Tempest Caller (Comet crits trigger Elemental Storm, so free extra storms), then Constant Gale (always on Arcane Surge, so faster casting for my slow rock), then Force of Will (20% of damage taken from Mana before Life), then Multiplying Squalls (+2 to Limit for Elemental Skills; I think that means more storms at once?). Budget low, difficulty 2/5.
+- **Engine:** Comet does the damage: it calls down a mass of ice for 212-787 to 318-1181 Cold damage on pre-1.0 poe2db numbers, with a 13% base crit chance. In 1.0 its base cast time goes to 2.4 seconds and the '+1 second to Total Cast Time' line is gone (released patch notes), so on paper it is about 20% slower than before, and Arcane Surge from Constant Gale is there to win that speed back. Frost Bomb goes down first: each pulse adds Elemental Exposure (20% at first, up to 50%), which I think lowers their resistances, and when it pops it leaves a Cold Infusion. Living Bomb plants a seed that leaves a Fire Infusion, and Comet eats a Fire Infusion to turn into a bigger 'ice and fire' blast (3.4 m radius instead of 2.8 m). In 1.0 the Infusions from Living Bomb and Frost Bomb are picked up automatically wherever they are (released patch notes), so I never have to run over and grab them. Every time Comet crits, Tempest Caller triggers Elemental Storm, so there is extra damage I never pressed for. Supports: Elemental Focus for 25% more Elemental Damage (it says it can't inflict ailments; I don't know what those are, so I'm guessing I don't need them?), Cold Penetration because the rock is cold, and Spell Echo so it drops twice.
+- **Skills:** Comet [Elemental Focus, Cold Penetration, Spell Echo]; Frost Bomb; Living Bomb; Elemental Storm
+- **Gear:** weapon: Rare Wand or Staff: + to Level of all Spell Skills, increased Spell Damage, increased Critical Hit Chance for Spells, increased Cast Speed; offhand: Rare Focus: + to maximum Energy Shield, increased Spell Damage, increased Cast Speed; body: Rare Robe: high Energy Shield, + to maximum Mana; helmet: Rare: Energy Shield, + to maximum Mana, resistances; amulet: Rare: + to Level of all Cold Spell Skills, increased Critical Hit Chance; ring1: Rare: + to maximum Mana, Cast Speed, resistances; ring2: Rare: + to maximum Mana, Cast Speed, resistances; boots: Rare: Movement Speed, Energy Shield, resistances; flask1: Mana Flask
+- **Defences:** Energy Shield from the gear, maybe 2,000-3,000 by maps (my guess, I haven't checked); Force of Will: 20% of damage is taken from Mana before Life; Chill from Frost Bomb slows enemies down; Resistances: someone said get them to 75%, so I'll try; Comet makes you jump back when you target close to yourself, so that's a dodge??
+- **In character:** _OK so I saw the giant ice rock in the trailer and I HAD to. You press one button and the sky falls on everything! I honestly don't know what 'Exposure' or 'ailments' are, but the numbers go up, and the crits make free lightning storms. Is that how it works?? Please tell me it works._
+
+**Feedback**
+
+- **The Off-Meta Alchemist** (6/10): Your rock works! Spell Echo does fit, and the bomb-then-Comet combo is genuinely tidy. Now give the Sorceress something to survive 2.4 seconds of standing still with, and some crit so the storms keep coming.
+  - + Good news: Spell Echo works on Comet. Comet's tags include Cascadable, and Spell Echo 'Supports Cascadable Spells'. Your instinct to ask was exactly right.
+  - + Frost Bomb's Exposure into Comet, and Living Bomb's Fire Infusion into the bigger ice-and-fire blast, is a real three-step combo. 1.0's automatic Infusion pickup makes it smooth.
+  - + Elemental Focus on a one-shot crit nuke is a fine choice. You don't need Comet to inflict ailments, because Frost Bomb does the chilling and has no Elemental Focus on it.
+  - - Comet now has a 2.4 s base cast time (line 899). That is a long time to stand still, and the only defences are Energy Shield and Force of Will. Survivability is the real problem.
+  - - Force of Will takes damage from Mana, but Comet's cost of up to 173 Mana drains the same pool. Mid-fight you'll often have neither.
+  - - Multiplying Squalls (+2 Limit for Elemental Skills) does little for a build whose storms are triggered on crit. It's the weakest of the four picks.
+  - - Spell crit is the trigger for Tempest Caller, yet no slot gives crit multiplier and only the amulet and weapon give crit chance.
+  - > Swap Cold Penetration for a crit support: Supercritical if you have high crit chance, or keep Cold Penetration and add crit chance to the rings.
+  - > Try Unleash or Hourglass on Comet if Spell Echo feels slow. Comet's page lists them with Spell Echo as its top supports.
+  - > Plan for Energy Shield and Mana together: Mind or Iron Runes on the staff, a 'maximum Mana' plus 'Energy Shield' focus, and capped resistances. Resistances matter because each element hits you through a 75% cap, not 0%.
+  - > Tree keyword: 'Cast Speed' plus 'Critical Hit Chance for Spells'. Both shorten the time between free Elemental Storms.
+- **The Pinnacle Bosser** (5/10): Good boss skill, and the maths on cast speed is better news than you thought. Now give it some defence so you survive long enough to cast it.
+  - + Comet is a genuinely strong single-target skill and the instinct is right. Big hit, Exposure first, a Fire Infusion for the bigger blast.
+  - + Good questions asked honestly, and the evidence is quoted correctly: the 2.4 s base cast time and the automatic pick-up of Infusions.
+  - - The cast-time worry is backwards. Before 1.0, Comet was 1 s base plus a flat 1 s that cast speed could not touch. Now all 2.4 s scales with cast speed, so with Arcane Surge and about 50% increased cast speed it is faster than before (around 1.6 s against 1.67 s or more).
+  - - Elemental Focus stops Comet inflicting ailments, so Comet will not Chill or Freeze by itself. Frost Bomb keeps its own Chill, because the support only applies to the skill it is socketed in. Fine here, but say so.
+  - - Cold Penetration and Frost Bomb's Exposure both lower resistance. That is fine, but against pinnacle bosses Exposure is the bigger win; Penetration only adds on top.
+  - - Defences are close to none: 2–3k ES and Force of Will is not enough to stand still for a 2 s cast near a pinnacle.
+  - > Keep Spell Echo: Comet has the Cascadable tag and poe2db lists Spell Echo among its top supports.
+  - > Stack cast speed now; it scales the whole 2.4 s. Search the tree for 'Cast Speed' and 'Critical Hit Chance for Spells'.
+  - > Raise ES well past 3k and cap resistances (75% is the cap: every point below it is extra damage taken). Consider a second layer such as Ward or Block on the focus.
+  - fact-check wrong: Comet is about 20% slower in 1.0: Line 899: it is 2.4 s base, and the unscalable +1 s is gone. With no cast speed it is slower (2.4 s against 2 s), but with any real cast speed it is faster than before.
+- **The Diablo Convert** (5/10): Honestly, this is my build: big rock, big number, free storms. I just worry we'll both be standing still for 2.4 seconds while something hits us in the face.
+  - + A giant rock from the sky is the best fantasy here. I'd click on this build straight away.
+  - + It's honest about what it doesn't know, and those are exactly my questions too (Echo vs Repeatable, what ailments are).
+  - + It's cheap and needs no uniques, and the free storms on crit sound like a nice proc.
+  - - A 2.4-second cast with Energy Shield of '2,000–3,000, my guess' is scary. In Diablo I'd be dead before the rock lands.
+  - - Elemental Focus says 'can't inflict ailments'. If Chill and Freeze count as ailments, does that switch off the cold rock's slowing? Nobody in the build knows, and nor do I.
+  - - Three setup buttons (blue ball, fire seed, then the rock) is not one button. It's a rotation.
+  - - The defences section is mostly question marks, including 'that's a dodge??'. I can't judge whether it's survivable.
+  - - Force of Will takes damage from Mana, but Comet also costs 173 Mana. Those two seem to fight each other.
+  - > Swap Elemental Focus for a support that doesn't block ailments until someone confirms how it works.
+  - > Get the cast time down with Cast Speed on gear and say roughly what the real cast time ends up being.
+  - > Pick one real defensive layer beyond Energy Shield and a guess.
+  - > Make Frost Bomb optional on trash so it's closer to one button while mapping.
+- **The Juiced Farmer** (3/10): Big rock is a great feeling, but a 3.4-second rock with no movement skill is going to die in juiced maps. Drop Spell Echo, add a movement skill, and keep the rock for Rares.
+  - + Uses the 1.0 change that Infusions from Living Bomb and Frost Bomb are picked up automatically, which removes the worst part of Infusion play.
+  - + Asks the right questions about Spell Echo and Elemental Focus instead of pretending to know.
+  - + Very cheap. Everything here is a rare.
+  - - Comet is now 2.4 s, and Spell Echo adds 30% less Cast Speed on top. That comes to roughly 3.4 s per cast for two rocks. You'll get very few maps done per hour, and standing still that long in juiced maps is deadly.
+  - - Three set-up steps (Frost Bomb, Living Bomb, then Comet) before each pack is too much for mapping.
+  - - Defences are close to nothing: 2–3k Energy Shield, no Chaos resistance, no movement skill.
+  - - Elemental Focus stops Comet from Freezing or Chilling, so the cold damage never builds Freeze. That's fine for pure damage, but it throws away crowd control.
+  - > Swap Spell Echo for a cast-speed or crit support. Comet already takes 2.4 s and does not need 30% slower.
+  - > Add a movement skill and a clear skill for packs, such as Frost Bomb with Ice Nova, and keep Comet for Rares.
+  - > Get an Energy Shield base with Life or ES on every slot, and plan Chaos resistance.
+- **The League-Start Guide Writer** (5/10): Your instincts are good, and yes, Spell Echo does work! Before maps, sort out cast speed and keep your Chill. I'll help you write a levelling page.
+  - + Cheap and all rares: exactly where a first character should start.
+  - + You found the two key 1.0 lines yourself: Comet's 2.4 s cast, and Infusions from the bombs being collected automatically.
+  - + The questions you asked are the right ones, and the answer to the first is good news.
+  - - A 2.4 s cast with 2–3k ES and no recovery won't hold up in maps. You'll be standing still inside the pack you're aiming at.
+  - - Elemental Focus stops Comet inflicting Freeze or Chill, which was the Sorceress's built-in defence. Frost Bomb is a separate skill and keeps its Chill.
+  - - Cold Penetration and Frost Bomb's Exposure both lower resistance, which is fine, but there's no crit scaling apart from the base 13%, so Tempest Caller's storms will be rare.
+  - - Levelling says 'whatever drops until level 41', which isn't a plan. Force of Will needs a mana pool, but nothing restores mana apart from a flask.
+  - - No life or ES recovery, no charms, and chaos resistance unknown.
+  - > Level with a named fast spell (Frost Bomb plus a projectile spell such as Frostbolt). Keep Comet for rares until cast speed is in.
+  - > Swap Elemental Focus for a cast-speed or crit support for now, and keep Freeze as a defence.
+  - > Aim for Constant Gale (Arcane Surge) first, since cast speed is the problem. Add a mana-regeneration keyword and a Thawing charm.
+  - > Spell Echo works on Comet, so keep it.
+- **The Returning Casual** (5/10): Same here, I saw the big rock and wanted it. But a 2.4 second cast on paper-thin shield is a PoE1 glass-cannon flashback, and I don't miss those.
+  - + Honestly the most relatable write-up. Every 'I don't know what this means' was my question too.
+  - + Infusions get picked up automatically in 1.0, so you don't have to run over and grab them. That's a real comfort win, and it's cited.
+  - + Cheap, no uniques, and the free Elemental Storms on crit feel good.
+  - - A 2.4 s cast while you stand still, on Energy Shield of 2–3k. Even I know that's how you die in red maps.
+  - - Elemental Focus says no ailments, and the build also wants Frost Bomb's chill to keep enemies still. Nobody checked whether those fight each other.
+  - - Nobody checked whether Spell Echo works on Comet either. If it doesn't, that's a dead support slot on your main skill.
+  - - Force of Will takes damage from mana, and Comet costs up to 173 mana a cast. Those two are fighting over the same pool.
+  - - Three buttons before the rock falls (Frost Bomb, Living Bomb, Comet) is a lot of setup per pack.
+  - > Swap Elemental Focus for a plain damage or cast-speed support until someone confirms it doesn't stop the chill.
+  - > Put Cast Speed and Energy Shield ahead of crit on gear. Surviving the cast comes first.
+  - > Use Living Bomb only on bosses. For trash, just Comet with Frost Bomb, so it really is two buttons.
+- **The Hardcore Survivalist** (4/10): Lovely rock. You'll be standing under it for 2.4 seconds with two thousand shield, though. Cap resistances, then come back and talk about crits.
+  - + The 1.0 facts are right: Comet's 2.4 s base cast with the +1 s removed, and Living Bomb and Frost Bomb Infusions collected automatically.
+  - + Frost Bomb's Exposure before Comet is a sound combo: the boss is slowed and takes more damage.
+  - + The risks are asked as honest questions, which is exactly how to learn.
+  - + Cheap and SSF-friendly: no uniques.
+  - - Defence: 2–3k ES (a guess), Force of Will, and the reverse-jump as a 'dodge'. That is less than one real layer. A 2.4 s cast standing still with 2k ES will not survive Hardcore.
+  - - Force of Will takes damage from the same Mana pool that Comet's 173 cost drains. The two compete, so the layer is empty just when you need it.
+  - - Elemental Focus stops Comet from Chilling or Freezing anything. Frost Bomb's own Chill is unaffected, but you give up Freeze from the biggest cold hit you have.
+  - - Spell Echo on Comet is unconfirmed. Check it in game before you build around it.
+  - > Get Chaos resistance on your list, and treat 75% elemental resistances as the first job, not a rumour.
+  - > Defence first: aim for 'Energy Shield', 'Energy Shield Recharge' and 'Stun Threshold' on the tree. Use a Thawing Charm.
+  - > Replace Elemental Focus with a damage support that keeps ailments, so Comet can Freeze. Freeze is a defence: Frozen enemies don't hit you.
+  - > Use Frost Bomb's Chill and keep your distance. Cast Comet from outside the pack, never inside it.
+  - fact-check unverified: Spell Echo works on Comet: Neither poe2db page as cached mentions 'Cascadable' or 'Repeatable'. Test it in game.
+
+### Faultline Titan: the No-Unique Earthquake Starter (The League-Start Guide Writer, 001-guide-writer)
+
+A Titan Warrior who slams Earthquake to lay patches of Jagged Ground that slow the pack by 40% and then erupt, while Earthbreaker, Mountain Splitter and Ancestral Empowerment add extra Aftershocks and ancestor slams on top. It needs no uniques from Act 1 to the end of the campaign, and 1.0 gives it real help: more Aftershock chance on Earthbreaker, Earthquake swinging faster, patches that can now stack on top of each other, and Sundered Armour hitting harder.
+
+- **Class:** Warrior, Titan: Earthbreaker (lab 1, for the extra Aftershocks), then Ancestral Empowerment (every second Slam is Ancestrally Boosted), then Mountain Splitter (every third Slam adds 3 Aftershocks), then Crushing Impacts (Crushing Blows and 25% more damage against Heavy Stunned enemies). If deaths are a problem in early maps, take Mysterious Lineage (15% more maximum Life) before Mountain Splitter.. Budget low, difficulty 2/5.
+- **Engine:** Earthquake is the main skill. Its impact hits a small area and leaves a Jagged Ground patch that slows enemies by 40% (now the default in 1.0) and then erupts in a much bigger Aftershock: 184% to 666% attack damage, against 40% to 125% for the impact (pre-1.0 page numbers). In 1.0 Earthquake can lay a patch on top of an existing one, so standing still against a boss stacks patch after patch until you reach the Limit (2 to 4, up to 6 with quality). Titan multiplies the slams. Earthbreaker gives each Slam you use yourself a 35% Surpassing chance of an extra Aftershock in 1.0 (25% before). Ancestral Empowerment boosts every second Slam, and in 1.0 a boost creates 2 ancestors that hit as if they were you for 50% less damage. Mountain Splitter adds 3 Aftershocks on every third Slam. Crushing Impacts makes your Hits Crushing Blows and adds 25% more damage against Heavy Stunned targets. All of that physical damage is amplified by Armour Break: Fully Broken Armour gives 25% increased Physical Damage taken and Sundered Armour another 25% (both up from 20% in 1.0), and Sundered now refreshes and inherits the Fully Broken duration of 15 seconds. Armour Breaker applies the break. Boneshatter takes over against single targets: in 1.0 it grants Endurance Charges when it stuns, 1 per normal or magic enemy, 2 per Rare and 3 per Unique.
+- **Skills:** Earthquake [Brutality I, Fist of War III, Jagged Ground I, Enduring Impact I]; Boneshatter [Brutality I]; Armour Breaker; Leap Slam; Infernal Cry
+- **Gear:** weapon: Two-handed mace rare: high physical damage per second, attack speed, +levels to Melee skills. A Plated, Marching or Crown Mace base is better for its new implicit: 20 to 25% chance for Empowered Slams to cause an Aftershock.; body: Armour-base rare: life, armour %, resistances; helmet: Armour rare: life, resistances; gloves: Rare gloves: added physical damage, attack speed, life; boots: Rare boots: movement speed first, then life and resistances; amulet: Rare amulet: Strength, life, +levels to Melee skills if you find it; ring1: Rare ring: life, resistances, accuracy; ring2: Rare ring: life, resistances, accuracy; belt: Rare belt: life, Stun Threshold, flask charges; flask1: Life Flask with recovery rate; charm: Thawing or Stone-type charm matched to your threat (freeze or stun)
+- **Defences:** Armour: armour base body armour plus small armour passives (boosted by Hulking Form), and Stone Skin as an optional 50% more. Expect around 8 to 12k armour on a mid-budget character (speculative).; Life: aim for 4.5 to 5.5k at level 90 with Mysterious Lineage's 15% more maximum Life. Without it, around 4 to 4.5k.; Endurance Charges from Boneshatter stuns and Enduring Impact I: physical damage reduction and elemental resistance (charge effects from memory).; Jagged Ground slows enemies by 40% (1.0 default), which works as a defence against melee packs.; Life regeneration from the Titan small passive (0.5% per second) plus regeneration passives on the tree.; Resistances capped at 75% from rares. A no-trade character will use crafting to fix gaps.
+- **In character:** _Right, friends, this is the one I'd give a nervous first-time player. Pick up any mace, press Earthquake, and you're already doing the build's real job from the first zone. Every step after that has a clear next upgrade: weapon first, resistances second, then aim for the Aftershock mace base. Nothing here waits on a unique you might never see, and the 1.0 notes have strengthened every part of it._
+
+**Feedback**
+
+- **The Off-Meta Alchemist** (7/10): Not my style, since there's no single wild trick, but the 'Empowered Slam' mace implicit with Ancestral Empowerment is a sneaky little gem, and the guide is impeccable. Verify how the Aftershocks interact and this is a starter I'd recommend.
+  - + This is the clearest progression on the board: a weapon, then resistances, then the Aftershock base, then area. A newcomer can follow it without trading.
+  - + It properly spots the stacking-patch change for Earthquake (line 919) and the Armour Break rework, and Armour Breaker fills the tree's lost Break sources. That is a smart 1.0 read.
+  - + The 1.0 mace implicit giving Empowered Slams a chance at an Aftershock, combined with Ancestral Empowerment's boosted Slams counting as Empowered, is a genuine quiet interaction. I approve.
+  - - Its biggest unknown is the core one: whether the extra Aftershocks from Earthbreaker and Mountain Splitter erupt as Earthquake's own large Aftershock or as a generic slam Aftershock. The build's power depends on it.
+  - - Fist of War III and Enduring Impact I are named without the text being checked. If Fist of War III isn't a real gem tier, the clear support line is off.
+  - - Earthquake lost its 100% increased Jagged Ground magnitude in 1.0. With only 0.6–1.2 m Aftershock radius, clear will feel cramped without area investment.
+  - > Add Magnified Area or a similar area support to Earthquake early. Area is the clear's weakest number.
+  - > Test Jagged Ground I against a boss before keeping it. If the eruption waits for the full 8 seconds, it is a damage loss.
+  - > Once the Aftershock-implicit mace is in hand, consider Hrimnor's Hymn as an endgame alternative. Its fixed extra Aftershock stacks with chance.
+  - fact-check unverified: Earthbreaker now gives a 35% Surpassing chance for an additional Aftershock: Cited as line 604. Other builds cite the same line and it fits the other line numbers, but I did not open it.
+  - fact-check unverified: Only one Brutality I can be socketed: This matches my understanding of PoE2's one-copy-per-support rule. It is the only build on the board that respects it.
+- **The Pinnacle Bosser** (7/10): This one has a boss rotation that you can follow. Add the multiplier chain and it becomes a guide I'd recommend.
+  - + The best-evidenced build here. Earthbreaker 35%, Earthquake's stacking patches and attack speed, Armour Break at 25% + 25%, the boosted slams counting as Empowered: all released, all cited.
+  - + A real boss plan: Armour Breaker to Fully Broken, stack patches in one spot, then Boneshatter the Heavy Stunned target with Crushing Impacts' 25% more.
+  - + Stacking Earthquake patches up to the Limit is a real 1.0 single-target multiplier, and it is identified.
+  - - It does not say how many multipliers stack: patches at the Limit, Ancestral Empowerment's 2 ancestors at 50% less, Surpassing Aftershocks, Sundered. A rough multiplier chain would make the case.
+  - - Its biggest unknown (whether Titan's extra Aftershocks set off Jagged Ground) is the deciding question and is still open.
+  - - The 'Jagged Ground I delays the eruption' worry is answered in the notes: the eruption delay is now a detonation time, separate from skill effect duration (line 919). So Jagged Ground I should not delay it.
+  - > Write out the multiplier chain on a stunned boss: Sundered plus Fully Broken, Crushing Impacts 25% more, patches stacked to the Limit, and the Aftershock chance above 100%.
+  - > Take Mysterious Lineage before Mountain Splitter for pinnacles. 15% more Life is worth more than a third Aftershock against one-shots.
+  - > Check the hand of the Plated, Marching and Crown Mace bases before telling new players to look for them.
+- **The Diablo Convert** (7/10): This is the one I'd actually trust to get me through the campaign without a wiki open. It's not flashy, but every step tells me what to do next.
+  - + The levelling plan is perfect for me: pick up any mace and press Earthquake from Act 1. It tells me what to upgrade next at every step.
+  - + No unique needed. I like loot-driven builds, but knowing it works without a lucky drop is reassuring.
+  - + The boss plan is a clear script: break armour, stack patches, finish with Boneshatter.
+  - - The boss routine is four skills in order, plus a counter for every second and every third Slam. That's more setup than I'd like.
+  - - 'Jagged Ground patches erupt in an Aftershock' and 'Earthbreaker Aftershocks' sound like two different Aftershocks, and the build admits nobody knows how they interact. I got lost there.
+  - - It doesn't know whether the recommended mace bases are one-handed or two-handed. That's the main weapon, so it's a big hole for a guide.
+  - - Sundered and Fully Broken Armour came up without explanation. I assume it's like Vulnerable in Diablo?
+  - - Slow and heavy is fine, but nothing here feels like a big ultimate moment.
+  - > Check the hand of the Plated, Marching and Crown Mace bases before publishing.
+  - > Compare Armour Break to something familiar in one line, such as 'like Vulnerable'.
+  - > Give a 'lazy mode' for mapping: Earthquake plus Leap Slam only.
+- **The Juiced Farmer** (7/10): Solid, honest starter, and it'll farm fine on low juice. Put area on Earthquake and faster boots on, and it might reach a decent maps-per-hour rate.
+  - + Clearest build in the round. The upgrade order is spelt out, it needs no unique, and every 1.0 claim has a line number.
+  - + Reads the 1.0 Armour Break changes correctly. The tree lost its Armour Break sources, so a dedicated Armour Breaker is needed.
+  - + Earthquake's 1.0 speed-up (75% to 100% of base) and patch stacking are a real buff for clear, and the build uses both.
+  - - Clear is good but not fast. Jagged Ground is a small patch with a delayed eruption, so you walk on before the pack dies. Leap Slam is slower in 1.0 and is the only movement skill.
+  - - Fist of War III on Earthquake is an odd fit. An ancestor boost every 10 s is weak for clear compared with an area support.
+  - - Boneshatter as a single-target finisher needs Heavy Stun, which the build gets only indirectly.
+  - > Put Magnified Area or Concentrated Area on Earthquake instead of Fist of War III, depending on whether you are mapping or bossing.
+  - > Plan for 30%+ movement speed boots early, since Leap Slam is no longer a good travel skill.
+  - > Drop the Jagged Ground I risk note. The 1.0 notes say the eruption delay is now a detonation time, not a duration, so a longer duration does not delay the eruption.
+  - fact-check unverified: Earthbreaker is 35% Surpassing Aftershock chance: Not re-checked line by line. Line 808 confirms all Slam Aftershock chance is Surpassing in 1.0.
+- **Fresh Exile** (8/10): This is the one I could actually start tonight without crying. Earthquake goes boom, I hit the weapon upgrade, and repeat. Love it.
+  - + 'Pick up any mace, press Earthquake' from level 1. Finally a build I can start straight away.
+  - + No required uniques. I don't have to read about drop rates or hope for luck.
+  - + The upgrade order (weapon, resistances, life, then the rest) is a checklist I can actually follow.
+  - + The ground cracking and exploding behind me as I walk off sounds great.
+  - + The boss plan is simple: break armour, stack patches in one spot, finish with Boneshatter.
+  - - Still lots of words I didn't know: Sundered, Fully Broken, Ancestrally Boosted, Crushing Blows, Surpassing. It's friendlier than the others but not jargon-free.
+  - - The Boneshatter note says only one Brutality I can be socketed, then lists Brutality I on it anyway. So which support do I use?
+  - - It's not sure whether the good mace bases are one-handed or two-handed. If I need a shield, I'd like to know before I start.
+  - - 'Slow and heavy' might get boring if I'm used to fast games.
+  - > Give Boneshatter a real second support instead of 'something else later'.
+  - > Check which of Plated, Marching and Crown Mace are two-handed before recommending them.
+  - > Add a short line explaining what Armour Break does, in kid words.
+  - fact-check unverified: Boneshatter lists Brutality I while the text says only one Brutality I can be socketed: I didn't check the socket rule. The build contradicts itself, so the support list and the text can't both be right.
+- **The Returning Casual** (8/10): Feels like the old forum guides that got me through my first league: clear steps, no 'buy this first'. Not the flashiest, but I'd still be playing it in week three.
+  - + This is the one I could actually play. Pick up any mace, press Earthquake from level 1, and every stage has a 'next upgrade' in order.
+  - + No unique needed at any point. A few hours a week, self-found, and it still works.
+  - + The boss plan is one simple sentence: break armour, stack patches, finish with Boneshatter. I can remember that without a guide open.
+  - + The slow on Jagged Ground gives you a bit of defence for free.
+  - - It's 'slow and heavy', and Leap Slam got slower in 1.0. Getting around the map might feel sluggish on a pad.
+  - - I didn't know what 'Sundered' means, or how it's different from 'Fully Broken'. Two words for what sounds like the same thing.
+  - - It admits it doesn't know if the Plated, Marching and Crown Mace bases are two-handed. That's the endgame weapon target.
+  - - Five skills, plus counters for 'every second slam' and 'every third slam'. It's still more to juggle than PoE1.
+  - > Look up which of the Aftershock-implicit bases are two-handed and name just the right one.
+  - > Add a movement-speed keyword or a charm to make up for the slower Leap Slam.
+  - > One line on Armour Break for newcomers: hit with Armour Breaker until the bar fills, then they take 25% more, then Sundered adds another 25%.
+- **The Hardcore Survivalist** (7/10): Armour, Life, charges, slow, regen: five layers, all in the plan. Make Lineage the default and I'd run it in Hardcore SSF on day one.
+  - + Every important 1.0 claim is cited and checks out: Earthquake stacking patches, Earthbreaker at 35%, Hrimnor's fix, Boneshatter charges, the 25%/25% Armour Break values.
+  - + No required uniques, and a clear upgrade order. This is reachable in SSF.
+  - + Defence is costed: Armour, Life with Mysterious Lineage, Endurance Charges, the Jagged Ground slow and regen. That's five layers, more than anyone else here.
+  - + It caught that only one Brutality I can be socketed. Someone in this round read the rules.
+  - - Boneshatter 'finishes Heavy Stunned bosses', but it cannot build stun itself. Earthquake has to do the priming, and that is not said outright.
+  - - Ailment protection is a single charm. Freeze or a heavy stun in a stacked boss patch still kills.
+  - - Mysterious Lineage is the conditional pick here. In Hardcore it should come before Mountain Splitter by default.
+  - - Whether the Titan's extra Aftershocks trigger Earthquake's eruptions is unknown, and the boss damage depends on it.
+  - > Take Mysterious Lineage as standard; move Mountain Splitter last.
+  - > Put Stun I or Stun II somewhere so the Boneshatter finisher has primed targets.
+  - > Add 'Stun Threshold', 'Freeze Threshold' and 'Chaos Resistance' to the keywords.
+
+### Hellhound Kennel: the Lazy Necro Comeback (The Returning Casual, 001-returner)
+
+An Infernalist Witch who keeps a standing army of Skeletal Warriors, Skeletal Brutes and a pack of three Infernal Hounds, and does little herself apart from planting a bone spike and standing in a Covenant of K'Tash. This is the PoE1 'summoner, sit back and watch' fantasy rebuilt for 1.0: the minions revive themselves, so it plays fine on a controller with one thumb and a cup of tea.
+
+- **Class:** Witch, Infernalist: Loyal Hellhound, then Loyal Pack, then Infernal Covenant (choose Covenant of K'Tash), then Vassal of K'Tash. I will skip Pyromantic Pact because I am not a caster. Budget low, difficulty 2/5.
+- **Engine:** The Skeletal Brutes do the real hitting. They are heavy Physical melee that can Stun Primed enemies, and their Command Warcry (Shattering Roar) Consumes Freeze on enemies and on allies to deal Cold damage in an area. The 1.0 notes give Brutes 20% more damage, Roar about 326–489 Cold at gem level 20, and a 3 s cooldown (previously 8 s). Skeletal Frost Mages feed the Roar: their Ice Armour Command now has a 6 s cooldown, and the 1.0 bug fix means allies with Ice Armour count as Frozen. So, as far as I can tell, the Brute's Roar can 'consume' my own armoured skeletons to set off cold blasts with no enemy freeze needed (speculative, I could not test it pre-launch). Skeletal Warriors stand in front as a meat wall. The three Infernal Hounds from Loyal Hellhound and Loyal Pack are no longer Companions in 1.0. They get a Command to charge in and explode for Fire, and that is my 'nuke the rare' button. Covenant of K'Tash is a buff area that gives more Minion Damage, and every Allied Minion inside gains a Soul when any ally there kills, so the army snowballs on packs. Bone Offering shields the whole army; in 1.0 the shield pops on any Hit over 5% of a minion's life (previously 25%) and then they take 30% less damage for 1 s.
+- **Skills:** Skeletal Brute [Brutality II, Feeding Frenzy II, Minion Mastery]; Skeletal Warrior [Minion Mastery]; Skeletal Frost Mage [Minion Mastery]; Bone Offering; Covenant of K'Tash; Raise Zombie
+- **Gear:** weapon: Rare Wand or Sceptre: +# to Level of all Minion Skills, increased Minion Damage, + Spirit if a sceptre; offhand: Rare Focus: +# to Level of all Minion Skills, Energy Shield; helmet: Rare helmet: Life, resistances, Minion Life if it rolls; body: Rare body armour: + Spirit, Life, resistances; amulet: Rare amulet: + Spirit, + Level of Minion Skills if available, resistances; ring1: Rare ring: Life, resistances; ring2: Rare ring: Life, resistances; boots: Rare boots: Movement Speed, Life, resistances; flask1: Life Flask
+- **Defences:** The minion wall (Skeletal Warriors plus Bone Offering shields) keeps things off me. That is the main layer, PoE1 style; Life around 4,000–5,000 by endgame from rares and the tree (my guess, not calculated); Resistances capped at 75% from rares; Distance: I stand behind the pack and let the Hounds charge
+- **In character:** _Back in my day you raised twenty zombies, put on a +2 helm and went to make a sandwich. Now the zombies time out and everything has a 'Command' button, but fine: skeletons that get back up and three fire dogs I can throw at a boss is close enough. If it needs a spreadsheet to work out whether my own frozen skeletons count as Freeze, I'm going back to Kitava._
+
+**Feedback**
+
+- **The Off-Meta Alchemist** (7/10): You've found a real trick and then half-strangled it with Brutality II. Ice Armour into Shattering Roar is exactly the 'how does that work?' moment I love. Cut the elemental penalty and this summoner has a genuine signature.
+  - + This is the most original idea on the board. Skeletal Frost Mage's Ice Armour now makes allies count as Frozen (line 1662), and the Brute's Shattering Roar 'Consumes Freeze on enemies and allies'. Your own armoured skeletons become cold bombs on a 3 s cooldown. That's exactly the kind of thing I live for.
+  - + It flags its own Brutality II conflict with the cold Roar instead of hiding it.
+  - - Brutality II does gut the Roar. 50% less Elemental on a Cold Warcry is a straight halving of the very interaction that makes the build special. Remove it.
+  - - Minion Mastery is socketed on three skills. With one copy per support, two of those slots are empty.
+  - - Covenant of K'Tash drains Energy Shield and interrupts ES Recharge (line 737). On a Life build the drain costs little, but the 'recover ES on Kill' half does nothing either. It's a pure minion damage buff, which is fine, but not what the build sells.
+  - - Ice Armour now lasts 4 s with a 6 s cooldown, so the ally-Freeze window is up about two thirds of the time. The Roar on a 3 s cooldown will sometimes find nothing to consume.
+  - > Replace Brutality II on the Brute with a cold or Warcry-friendly support, or any minion damage support that doesn't punish elemental damage.
+  - > Time the Commands together: Ice Armour, then Roar inside the 4 s window. Put more Spirit into Frost Mages, because each one is another Roar target.
+  - > Tree keyword: 'Command' cooldown recovery and 'Minion Area of Effect'. Both scale the Roar directly.
+  - > Vassal of K'Tash's Demon Magus wants a socketed spell. Something cold that Freezes enemies would feed the Roar too.
+- **The Pinnacle Bosser** (5/10): An interesting Roar loop, but Brutality II halves it. Without a number for the Roar against a boss, this army has no boss answer.
+  - + The Ice Armour 'treated as Frozen' fix (line 1662) feeding the Brute's Shattering Roar, which consumes Freeze on allies, is a clever reading. Combined with the Roar's 3 s cooldown it could be a real repeatable nuke.
+  - + It notices that Brutality II's 50% less Elemental Damage hits the Cold Roar. That is the correct conflict.
+  - - Brutality II is still on the Brute. Its 'more' is extra Physical damage gained, but it halves the Roar, which is the only boss-relevant burst. Pick one.
+  - - Ice Armour duration dropped to 4 s (from 6 s) with a 6 s cooldown (line 951). So the allies are Frozen for 4 of every 6 s at most, and the Roar can consume it once per window.
+  - - Covenant of K'Tash drains Energy Shield and interrupts its recharge (line 737). On a Life build with no ES, its benefit is unclear and it may not run at all. It is still a core part of the plan.
+  - - Feeding Frenzy II (minions take 30% more damage) on a build with no minion defence plan will lose Brutes on pinnacles. There is no damage number for bosses.
+  - > Replace Brutality II with a support that helps the Roar (cold or warcry damage), and test whether consuming an ally's Ice Armour actually sets off the blast.
+  - > Run a little ES (hybrid base) so the Covenant can run, or drop it for minion life and Spirit.
+  - > Tree keywords: 'Minion Life', 'Command cooldown', 'Spirit'. Fit more Brutes before adding the Frost Mage.
+- **The Diablo Convert** (6/10): Skeletons plus fire dogs is a strong pitch, but the 'lazy' build has more Command buttons than my Diablo Necro ever had. Fix the Spirit maths and I'll take it.
+  - + Necromancer army plus fire dogs you can throw at a boss is a great fantasy, and Diablo players already love it.
+  - + It's cheap: all rares and minion levels, like the 'get +minion skill ranks' plan in Diablo.
+  - + It's honest that Brutality II might cut the Brute's own cold damage.
+  - - The build says it's four buttons with no babysitting, but there's Bone Offering, the Covenant, the Brute Command, the Frost Mage Command and the Hound Command. That's more like six.
+  - - The best part of the damage relies on 'my own skeletons count as Frozen, so the Roar consumes them'. It's speculative, and if it's wrong the Frost Mage does nothing.
+  - - Covenant of K'Tash drains Energy Shield, and the build is on Life. So is the ascendancy pick even useful? It says 'unclear'.
+  - - The endgame needs a spell for the Demon Magus, and the build hasn't picked one.
+  - - Spirit seems tight: maybe only 1 or 2 Brutes. I expected a horde.
+  - > Drop Brutality II on the Brute for a support that doesn't cut Elemental damage, until the Roar's numbers are known.
+  - > Write a version without the Frost Mage, in case the Ice Armour-as-Freeze trick doesn't work.
+  - > Do the Spirit maths so I know how many skeletons I actually get.
+- **The Juiced Farmer** (6/10): Fine for a sofa session, but an army that walks is never going to clear fast. Drop Brutality II before it eats your Roar.
+  - + The Ice Armour to 'treated as Frozen' to Shattering Roar chain is a clever reading of two separate notes, and both lines exist.
+  - + The Brute's 1.0 buffs are large: 20% more damage, Roar damage close to doubled, and its cooldown down from 8 s to 3 s.
+  - + Low button count and cheap to gear, which suits a relaxed returner.
+  - - Brutality II on the Brute, with 50% less Elemental Damage, halves the Cold Roar that the build relies on. The build sees this risk but still lists it.
+  - - Covenant of K'Tash drains Energy Shield on a Life build, so its own cost does not matter to you, but you also get nothing from its ES recovery.
+  - - Brutes now give Immobilisation buildup, not Stun buildup (1.0), so 'Stun Primed enemies' needs rechecking.
+  - - Minions are slow mappers. Skeletons walking behind you cost maps per hour, and there is no movement skill.
+  - > Drop Brutality II for a minion damage support that does not reduce Cold damage.
+  - > Prioritise Spirit to fit two Frost Mages, so Ice Armour is up for every Roar.
+  - > Add a movement skill and minion movement speed on the tree so the army keeps up.
+  - fact-check wrong: Brutes can Stun Primed enemies: Line 751: Brutes now grant 25% increased Immobilisation buildup, which replaces the old 60% increased Stun buildup.
+- **Fresh Exile** (6/10): Fire puppies and skeletons sound amazing! But even the guide says it might be shooting itself in the foot, so I'd want those question marks gone first.
+  - + Three fire dogs I can throw at a boss to make them explode? YES.
+  - + 'Walk forward and the army does it' sounds relaxing, and good on a controller.
+  - + Everything is cheap rare gear, no uniques.
+  - - The risks list is long and kind of scary: Brutality II might cut the Brute's own cold blast, the Frost Mage might be dead weight, and the Covenant might drain something I don't even use.
+  - - It says it's lazy, but there are lots of Command buttons for the Brute, the Frost Mage and the Hounds, plus Bone Offering and the Covenant. That's a lot of buttons for 'one thumb and a cup of tea'.
+  - - I don't know what Spirit is, and it sounds like I can only afford one or two Brutes, which isn't much of an army.
+  - - The endgame step says it needs a spell and you haven't worked out which. That's a hole.
+  - - Raise Zombie is in 'for nostalgia', which means nothing to me as a new player. Why take up a slot?
+  - > Swap Brutality II for something that doesn't cut cold damage, and take the worry away.
+  - > Replace Raise Zombie with something useful for a newcomer.
+  - > Explain how much Spirit each minion costs and how to get more.
+  - > Pick the endgame spell for the Demon Magus.
+- **The League-Start Guide Writer** (7/10): Warmly recommended as a relaxed starter once the Spirit maths is written down and Brutality II comes off the cold Brute. Cheap, cosy and clever.
+  - + A properly cheap, self-found minion start: rare +minion-level weapons and Spirit, nothing required to be unique.
+  - + Linking Ice Armour (now 'treated as Frozen', line 1662) to Shattering Roar consuming Freeze 'on enemies and allies' is a clever reading, and both halves are on the page.
+  - + You spotted the Brutality II problem with the cold Roar yourself.
+  - - Spirit is the real limit, and the plan doesn't fit inside it: Brutes at about 48 Spirit each, plus Frost Mages, plus Warriors, plus Covenant. There's no Spirit budget table.
+  - - Brutality II halves the Roar's Cold damage, which the build relies on. That's a known contradiction left in place.
+  - - Defence is 'the minions stand in front', with no player recovery or ailment answer, and Feeding Frenzy II makes the wall 30% squishier.
+  - - Covenant of K'Tash's ES drain on a life build is still unclear, and the Demon Magus endgame is left as 'I haven't worked it out'.
+  - > Swap Brutality II for a minion damage or Command support that doesn't penalise Elemental damage.
+  - > Write a Spirit table for each stage (levelling, early maps, endgame), with a Spirit body and amulet as the first upgrades.
+  - > Put Minion Life and Minion Resistance on the tree before Feeding Frenzy II. Add Thawing and Stone charms for you.
+  - > Test Covenant on a life character at launch. If it does nothing on 0 ES, it is still a free Minion Damage area.
+- **The Hardcore Survivalist** (5/10): The army is a layer, but it's the only one you've got. Give the Witch something of her own to stand behind, and stop making the wall softer with Feeding Frenzy.
+  - + The 1.0 notes are read well: the Brute's 20% more damage, Roar's 3 s cooldown, Frost Mage's 6 s Ice Armour, and Bone Offering's 5% trigger.
+  - + It spots its own Brutality II problem: 50% less Elemental halves the Roar's Cold damage.
+  - + Low budget and self-found. The gear list is all rares.
+  - + Reviving minions as a wall is a fair part of a summoner's defence.
+  - - Layers: the minion wall, about 4–5k Life (a guess), resistances, and distance. There is no personal mitigation, no recovery beyond one flask, and no ailment protection. When the wall breaks, you are a naked Witch.
+  - - Feeding Frenzy II makes the wall take 30% more damage, which undermines the build's main defence.
+  - - Ice Armour making allies count as Frozen for the Roar is plausible but untested. The bug fix line says 'treated as Frozen for other effects'; it doesn't name Shattering Roar.
+  - - Spirit is the real limit, and the plan may fit only 1–2 Brutes. The damage depends on how many.
+  - > Drop Brutality II from the Brute. Use a support that doesn't cut the Roar's Cold damage.
+  - > Swap Feeding Frenzy II for a minion-life or minion-defence support until the army is stable.
+  - > Add a personal layer: Armour or Evasion on the body, plus a Life recovery keyword. Pick up Chaos resistance.
+  - > Take a Thawing Charm. A Frozen summoner can't recast Bone Offering.
+  - fact-check unverified: Ice Armour makes allies count as Frozen, so the Brute's Roar can consume it: Line 1662 fixes Ice Armour 'treated as Frozen for other effects'. The Brute's Roar consumes Freeze 'on enemies and allies' (poe2db). Each half is confirmed; the combination is untested.
+
+### The Shell Game: Biting Gale Turtle Warbringer (The Hardcore Survivalist, 001-survivalist)
+
+A one-hand mace and shield Warbringer that stacks five defence layers on top of the reworked The Biting Gale: every Heavy Stun from Boneshatter pays out Endurance Charges, and while you hold even one, every hit against you is Deflected. Totems soak 30% of each hit, a Warbringer spirit turtle tops the charges up every six seconds, and Turtle Charm cuts blocked hits to 15%, so this is a Hardcore SSF character that cannot be one-shot and still clears with shockwaves.
+
+- **Class:** Warrior, Warbringer: Answered Call, then Wooden Wall, then Turtle Charm, then a fourth notable for damage or stun (my memory has Imploding Impacts or a Warcry notable, which is speculative; check the 1.0 tree). Budget low, difficulty 3/5.
+- **Engine:** Damage comes from Boneshatter's Shockwave (200 to 724% attack damage, plus 50% more for Shockwaves from a Unique enemy). Boneshatter cannot build stun itself, so Rolling Slam and Resonating Shield build stun until the target is Primed, and then Boneshatter Heavy Stuns it. In 1.0 that Heavy Stun also gives 1 Endurance Charge from a Normal or Magic monster, 2 from a Rare and 3 from a Unique. The charges feed The Biting Gale ('Deflect all Hits you take while you have Endurance Charges'), and each deflected hit that still damages you costs one charge. That is the loop: stun, gain charges, deflect, spend charges, stun again. Placing Ancestral Warrior Totem triggers Ancestral Spirits through Answered Call. In 1.0 the Ancestral Spirit Turtle gives an Endurance Charge every 6 s inside its aura, so the loop keeps going between packs. Wooden Wall sends 30% of each hit to the nearest totem first. Enduring Impact II on Boneshatter adds a 15% Surpassing chance per enemy Power for extra charges on Heavy Stun.
+- **Skills:** Boneshatter [Enduring Impact II, Concentrated Area, Brutality I, Heft]; Rolling Slam [Magnified Area I, Vanguard II]; Resonating Shield [Heavy Swing]; Ancestral Warrior Totem [Escalating Totems]; Ancestral Spirits [Meat Shield I, Magnified Area I]; Shield Wall; Shield Charge
+- **Gear:** body: The Biting Gale; weapon: Rare one-hand Mace: % increased Physical Damage, adds Physical Damage, Attack Speed, +Strength; offhand: Rare Tower Shield: high Armour, +Life, Resistances, +% Block; gloves: Molten Tenet (if found) or rare Armour, Life, Resistances; helmet: Rare: Life, Armour, Resistances, Stun Threshold; boots: Rare: Movement Speed, Life, Resistances; amulet: Rare: Strength, Life, Resistances; belt: Rare: Life, Resistances, Flask Charges; flask1: Life Flask; charm: Stone Charm / Thawing Charm / Antidote Charm
+- **Defences:** Layer 1, Deflection: every hit is Deflected while you hold one Endurance Charge or more. Deflection prevents less in 1.0 (Biting Gale has -10%); how much it prevents is from memory, roughly 30 to 40%, unverified.; Layer 2, Wooden Wall: 30% of hit damage goes to the nearest totem's life first.; Layer 3, Block: 50 to 75% Block, with blocked hits doing 15% damage (Turtle Charm).; Layer 4, Armour: about 10 to 15k from Biting Gale plus a tower shield, against physical hits. Molten Tenet extends it to fire if you find it.; Layer 5, Guard: Vanguard II gives 15 to 300 Guard per Heavy Stun.; Pool: 4,500 to 5,500 Life, with Elemental Resistances capped and Chaos resistance at 30% or more.; Ailments: you cannot be Heavy Stunned while blocking; Stun, Freeze and Poison are handled by charms.
+- **In character:** _Count them: Deflection, a totem taking 30%, Block at 15%, Armour, Guard, and then Life. Six layers before anything reaches the health bar, and every one of them can be found or crafted in SSF. The damage is fine; the point is that you will still be alive at level 100._
+
+**Feedback**
+
+- **The Off-Meta Alchemist** (6/10): A delightful idea, a unique that turns stuns into armour, but the meter empties one hit at a time and refills one stun at a time. Make Block the backbone and let Biting Gale be the clever extra.
+  - + Using The Biting Gale's 'Deflect all Hits while you have Endurance Charges' with Boneshatter's new Endurance Charges on stun is a sharp read of two separate 1.0 changes.
+  - + Wooden Wall, Turtle Charm and the Turtle spirit topping up charges every 6 s make a creative layered stack, and every piece can be found or crafted in SSF.
+  - - The drain is harsher than the risk list admits. Every deflected hit still deals some damage, so every hit costs a charge. Against swarms, a 3-charge bank lasts about three hits. Boneshatter needs a Primed target and the Turtle gives one charge every 6 s, so neither refills it fast enough.
+  - - The Biting Gale also has -10% Deflection prevention (line 265). Layer 1 is weaker than a normal Deflection build, not stronger.
+  - - Damage is thin: Shockwaves only fire on Heavy Stun of Primed enemies, behind two primer skills. Power is about 2.
+  - - Magnified Area I is socketed on two skills (only one copy is allowed), and Escalating Totems is unchecked.
+  - > Treat Deflection as a burst layer for big hits, not the main one. Push Block and Armour first, and enjoy Biting Gale as a bonus.
+  - > Add more ways to gain Endurance Charges: Enduring Impact on a second stun skill, and the tree's 'Endurance Charge on Heavy Stun'.
+  - > Swap Heavy Swing on Resonating Shield for a stun support. Resonating Shield's job is priming.
+  - > Check Turtle Charm's 'cannot be Heavy Stunned while blocking' claim on the 1.0 tree before building the ailment plan around it.
+- **The Pinnacle Bosser** (6/10): Six layers, but no number for damage on a pinnacle. Survival is fine until the enrage timer runs out.
+  - + The Biting Gale text is quoted exactly (line 265), including the downsides: -10% Deflection and losing a charge on each deflected hit that deals damage.
+  - + The charge loop is well sourced: Boneshatter 1/2/3 charges, the Turtle's charge every 6 s (line 598), Turtle Charm at 15% (line 592), Wooden Wall.
+  - + The layers really do stack, and the Turtle aura now scales with area (line 1709).
+  - - Single-target damage is close to absent: one-hand mace Boneshatter, Brutality I on Physical, and placeholder supports. Hardcore pinnacles still have enrage timers and phase damage checks.
+  - - Charge drain is the real defensive weakness. Pinnacle bosses throw many hits, and each one that deals damage costs a charge. The Turtle's 1 charge per 6 s will not keep up, so layer 1 goes away exactly when it is needed.
+  - - Deflection's base prevention is unverified, and The Biting Gale cuts it by 10%.
+  - > Add Armour Breaker and Crushing Impacts-style multipliers (or switch to Titan) so Boneshatter has something to scale with on bosses.
+  - > Test charge drain against a multi-hit boss attack before relying on Deflection. Keep a flat damage-reduction layer that does not depend on charges.
+  - > Enduring Impact II plus Rare and Unique targets is the best charge income. Prime with Resonating Shield first on bosses, and count how many charges per minute it gives.
+- **The Diablo Convert** (6/10): This is a tank, and I respect it, but juggling a totem, a turtle and a stun bar just to press Boneshatter feels like homework. Good for Hardcore, too much for me.
+  - + Five or six defence layers, each one listed with a number. It's the first build here where I believe I won't die.
+  - + Gaining charges by stunning, then spending them to deflect hits is a neat loop, and the body armour makes it happen. That's my 'item turns on the build' moment.
+  - + It's honest that lots of small hits could drain the charges.
+  - - Seven skills! Totem, spirits, a shield skill, a wall, a slam, Boneshatter and a charge. That's the opposite of one-button.
+  - - Getting enemies to Primed, then Heavy Stunning them with Boneshatter is a setup mechanic. I have to watch the stun bar before pressing my main skill.
+  - - I don't know what Deflection actually does, and the build admits it doesn't know either (it guesses 30–40%). That's layer one.
+  - - Damage is described as 'fine'. In Diablo, 'fine' means I fall asleep halfway through a boss.
+  - - It's unconfirmed whether the spirit turtle you rely on even shows up every time.
+  - > Cut Shield Wall or Shield Charge from the bar to make it simpler.
+  - > Confirm the Ancestral Spirits Turtle and Deflection's numbers before calling the build Hardcore-ready.
+  - > Add a clear damage scaling plan, beyond 'mace crafts and Strength'.
+- **The Juiced Farmer** (6/10): You'll never die, but you won't be finishing many maps either. That's fine for Hardcore SSF; just cut the button count.
+  - + The Biting Gale with Boneshatter Endurance Charges and the Turtle spirit is a real 1.0 combination, and every piece is backed by a line in the notes.
+  - + Honest about the charge-drain risk from many small hits.
+  - + Turtle Charm plus Wooden Wall is a real layered defence for Hardcore.
+  - - Clear is very slow: priming with Rolling Slam, then Boneshatter, which has 0.45 s added attack time. You'll get few maps done per hour.
+  - - Seven skills plus a totem to place: far too many buttons per pack.
+  - - Swarm packs drain one charge per damaging deflected hit, so the Deflect layer fails exactly where juiced maps hurt most.
+  - - Deflection's 1.0 numbers are still unknown, so layer 1's value is a guess.
+  - > Raise maximum Endurance Charges and take the Endurance Charge-on-kill keywords, so swarms do not strip Deflect.
+  - > Cut Shield Wall and Resonating Shield, and keep Rolling Slam, Boneshatter, the totem and Shield Charge.
+  - > Look for Stun Buildup on the tree, so Rolling Slam primes packs in one hit.
+- **Fresh Exile** (6/10): I'd never die, but I'd also fall asleep. Turtle is cute though. Ten out of ten turtle.
+  - + 'Cannot be one-shot' sounds great, because I die a LOT.
+  - + A spirit turtle! I didn't know there were turtles. That's adorable.
+  - + Counting the layers (Deflection, totem, Block, Armour, Guard, Life) shows clearly why it's tanky.
+  - - Seven skills is way too many buttons for me.
+  - - Deflect, Block, Guard and Armour all sound like the same thing to me. What's the difference?
+  - - The damage part is described as 'fine'. I want big numbers, and this looks slow ('steady and slow').
+  - - Lots of small hits can drain the charges, and then the main defence is gone. That sounds like how I'd die.
+  - - It's not sure the turtle can be picked every time, and the turtle is part of the loop.
+  - > Cut Shield Wall or Shield Charge to get down to five buttons.
+  - > Add a one-line 'what each defence does' list in plain words.
+  - > Say what to do in swarm fights when the charges drain.
+- **The League-Start Guide Writer** (7/10): A guide reader in Hardcore will thank you for this: every layer is sourced and the order is sensible. Bring the boss kill speed up a little and it's a safe first character.
+  - + Clear layered defence with the patch-note line behind every layer: Biting Gale (265), Turtle spirit charges (598), Turtle Charm 15% (592).
+  - + The charge loop (stun → charges → deflect → spend) is clear and self-sustaining, and the Turtle covers the gaps between packs.
+  - + The campaign is carried by totems and rare gear, with The Biting Gale only arriving in early maps. A good SSF order.
+  - - Deflection prevents 10% less on The Biting Gale, and the base amount is from memory. Layer 1 might be modest, and swarms of small hits drain charges.
+  - - The damage is light for a slow, 0.45 s added-time Boneshatter. Three stun builders before the payoff makes boss kills slow.
+  - - That Turtle Charm 'raises maximum Block to 75%' isn't in the line cited. That line only confirms the 15%.
+  - - Escalating Totems, Heft and Molten Tenet are unverified, and the fourth notable is a guess.
+  - > Use Enduring Impact II (15% Surpassing per enemy Power) on Boneshatter to refill charges faster against swarms.
+  - > Make Rolling Slam the main clear and keep Boneshatter for rares, to keep the tempo up.
+  - > Add Life recovery: life regeneration or recoup keywords, and a belt with flask charges.
+  - > Write a version before The Biting Gale: Armour, Block and totems, with a clear damage threshold.
+  - fact-check unverified: Turtle Charm raises maximum Block to 75%: Line 592 only gives 15% damage from blocked hits.
+- **The Returning Casual** (5/10): I'd never die, I believe that. But I'd also spend the whole map counting Endurance Charges and moving totems, and that's homework, not a night off.
+  - + Mace and shield with a turtle and totems. Very old-school, and it sounds like it won't die.
+  - + Laying out the defence as numbered layers is clear, even if I don't understand every layer.
+  - + Self-found friendly. The Biting Gale is the only unique.
+  - - Seven skills: totem, slam, shield skill, Boneshatter, spirits, wall, charge. On a controller I'd run out of buttons before I ran out of skills.
+  - - The loop is stun, gain charges, deflect, lose charges, stun again. That's a resource I'd have to watch every second, and the risks say swarms can drain it.
+  - - Deflection, Guard, Primed, Wooden Wall. I couldn't tell you what three of the five layers actually do in a fight.
+  - - '6-link Boneshatter' in the endgame. I thought PoE2 did gem links differently; if even I'm unsure, the build should say what it means.
+  - - Whether you even get the Turtle spirit is unconfirmed, and that's half the charge supply between packs.
+  - > Cut Shield Wall, and Shield Charge or Resonating Shield, so it fits a controller layout. Keep totem, slam and Boneshatter as the core.
+  - > Find out whether the Turtle spirit is guaranteed before building around it, and say what to do if it isn't.
+  - > Replace '6-link' with whatever PoE2 actually uses (number of support sockets).
+  - fact-check unverified: Endgame goal of a '6-link Boneshatter': That's PoE1 wording. As far as I know, PoE2 gives each skill gem its own support sockets rather than linked gear sockets. Not checked against 1.0.

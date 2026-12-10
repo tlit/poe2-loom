@@ -1,0 +1,319 @@
+{
+ "leg": 2,
+ "stage": "Scaffold",
+ "persona": "guide-writer",
+ "personaName": "The League-Start Guide Writer",
+ "build": {
+  "title": "The Sentry's Ledger: Flameblast on the Solar Orb",
+  "pitch": "An Acolyte of Chayula who places Solar Orb on the boss and then channels Flameblast centred on the orb from a safe distance. Each 10-stage release lays a big Ignite that the next release overwrites, and The Sentry's ignite speed converts the tail that overwriting would waste into damage, up to the point where the Ignite ends just as the next one lands (×1.61).",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Waking Dream, Chayula's Gift, Choice of Power, Unravelling (option: Your Chaos Damage also contributes to Flammability and Ignite Magnitudes)",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Waking Dream",
+    "why": "Grants Into the Breach, the source of the Flames of Chayula (a Flame every 1.21–1.4 s within 8.5 m, cached page). It is also required for Unravelling (1.0 line 759). It reserves Spirit (L15): see the Spirit line in defences."
+   },
+   {
+    "order": 2,
+    "node": "Chayula's Gift",
+    "why": "Moved up from 4th because it is the floor's mitigation layer and Unravelling is upside only. It doubles Chaos Resistance, adds +10% maximum, and in 1.0 takes 20% of Physical Damage as Chaos (line 763). At 40% base Chaos Resistance, doubled to 80%, the converted fifth of a Physical hit is cut to 4% of the hit. The engine never spends it."
+   },
+   {
+    "order": 3,
+    "node": "Choice of Power",
+    "why": "Makes every Flame Purple and gives Remnants 50% increased effect. A Purple Flame adds 7% extra Chaos per stack ('breach flame chaos addition % [7]', Into the Breach page). The cost is the Life and Mana leech flames (20% each), which would have helped the Mana ledger. This node is upside only: it feeds Unravelling."
+   },
+   {
+    "order": 4,
+    "node": "Unravelling",
+    "why": "Take the option 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes' (line 761). Purple Chaos on the Flameblast hit then adds to Ignite magnitude, about ×1.28 at 4 stacks. That needs pickups at −70% move speed while channelling (L16, about 60% pickup), so the floor leaves it out (L18, L19)."
+   }
+  ],
+  "engine": "DAMAGE: Flameblast, cast centred on Solar Orb ('Flameblast can target a Solar Orb to be centred on the Orb', cached Solar Orb page). In 1.0 Flameblast has no cooldown (line 896) and 10% more Magnitude of Damaging Ailments per Stage (line 639). At gem 20 it deals 244–367 Fire (305.5 average) with 75% more damage per Stage, up to 10 Stages. The floor reads the stage multipliers conservatively as ×7.75 for damage and ×1.9 for ailments (1 + per-stage × 9), not ×8.5 or ×2.0 (L18). CYCLE: 10 stages at 0.25 s each is 2.5 s, plus a 0.6 s end animation, so 3.1 s per release. Recasting the orb costs 0.8 s every 10 s, so the timeline is 3 releases plus 1 orb cast per 10.1 s. OVERWRITE: Ignite lasts 5 s (line 543) and is 20%/s of the final Fire Hit (cached Ignite page, L17). Each release overwrites the last Ignite after 3.1 s, so with no speed 1.9 s of every Ignite is wasted. Any Ignite speed up to 5 / 3.1 = ×1.61 is therefore pure damage. The Sentry gives 10% faster per Ignite inflicted recently (line 502). Floor deposits on a lone boss: Solar Orb's guaranteed 1 m ignite once per 1.4 s pulse plus one release per 3.1 s is about 4 in a 4 s window ('recently' = 4 s is from memory). The floor takes counter 3, so ×1.3. At ×1.3 the Ignite lasts 3.85 s, longer than the 3.9 s gap around an orb recast minus a rounding error. FLOOR SHEET (gem-only, no tree or gear increases, boss at 0% Fire Resistance): hit 305.5 × 7.75 = 2,368, × 0.8 Searing Flame II = 1,894, × 1.1 Uhtred's Rite at 50% uptime = 2,084 per release. Ignite 0.2 × 2,084 = 417/s, × 1.75 Searing Flame II = 729, × 1.9 stages = 1,386, × 1.3 Fire Exposure (−30% res, line 548) = 1,801, × 1.3 Sentry = 2,341, × 0.9 for interrupts = 2,107, × 0.99 orb-recast gap = 2,086 Ignite DPS. Hits: 2,084 × 1.3 Exposure × 3 releases × 0.9 / 10.1 s = 724 DPS. FLOOR ≈ 2,810 DPS. Each +100% increased Fire or Spell damage from the tree and gear multiplies the whole sheet, so the planned +150% gives about 7,000 (owed by the next leg's tree pricing). The orb is not the damage. It is the anchor that puts the explosion on the boss while you stand back, the guaranteed ignite deposit for The Sentry, and the pack-clear tool.",
+  "skills": [
+   {
+    "name": "Flameblast",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Searing Flame II",
+     "Fire Exposure",
+     "Uhtred's Rite",
+     "Ignite III"
+    ],
+    "why": "The payoff, centred on Solar Orb. Searing Flame II: ×0.8 hit, ×1.75 Ignite magnitude (line 1298), which nets ×1.4 on the Ignite share. Fire Exposure: exposure on Igniting for 8 s, and in 1.0 Exposure is −30% (line 548). That is ×1.3 against a 0% resistance boss and more against a resistant one, so ×1.3 is the minimum. Uhtred's Rite: 20% more if a Life Flask was used in the past 8 s (line 1323), priced at ×1.1 because the flask-charge ledger for a lone boss is not settled. Ignite III: 50% more Flammability Magnitude, which is the ignite-chance insurance for the first day-one test, and 30% faster (line 1231). If that 30% adds to The Sentry's speed, the total is 1.6, close to the ×1.61 ceiling: ×1.23 upside, not floor. Elemental Penetration is cut (see handoff). Gem move: none, all four stay on Flameblast from the moment Flameblast is socketed."
+   },
+   {
+    "name": "Solar Orb",
+    "role": "utility",
+    "set": 1,
+    "supports": [
+     "Ignite I"
+    ],
+    "why": "Costs 0 Mana, has a 0.8 s cast, can be cast while moving, lasts 10 s (cached page, unchanged: not in the 1.0 notes). It anchors Flameblast and lays a guaranteed 1 m ignite as though dealing 287–430 at gem 20. Read the level table, not the header's 468–701: header and table disagree by a factor of 1.63, so the floor takes the table (L18). That ignite is the floor's Sentry deposit, and it fills the counter instantly in packs. Ignite I (30% more Flammability, 20% faster, line 1229) is priced as clear only: pulse ignites on packs. No other socket earns a floor number (L9)."
+   },
+   {
+    "name": "Into the Breach",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by Waking Dream. Persistent and reserves Spirit (L15). No supports: Remnant Potency would only raise the upside line, and each support raises the Spirit cost. Drop order if Spirit runs short: Ghost Dance goes first, Into the Breach last."
+   },
+   {
+    "name": "Ghost Dance",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "From memory, not looked up this leg: the Monk's Persistent Evasion-and-Energy-Shield buff. It is a second mitigation layer the engine never spends. The next leg should check its 1.0 page and Spirit cost, or replace it."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "The Sentry (Gothic Quarterstaff), a 1.0 copy with 'your ignites deal Damage 10% faster per Ignite you have inflicted recently, up to a maximum of 200%'",
+    "why": "×1.3 at the floor's counter of 3, and up to ×1.61 (the overwrite ceiling) if the counter reaches 6. Past ×1.61 the Ignite expires before the next release, so most of the 200% cap is unusable with a 3.1 s cycle. Level 11 and cheap, so it is the levelling and early-maps weapon. Swap test: a rare caster Staff with + levels to Fire Spell Skills and increased Spell Damage. From memory, about ×1.9 against The Sentry's ×1.3–1.61. Take the staff if one drops and the sheet agrees. This is not required (L7): the build runs without The Sentry at 1/1.3 of the floor.",
+    "required": false
+   },
+   {
+    "slot": "helmet",
+    "name": "The Hollow Mask",
+    "why": "Kept for a new reason. It is no longer a flask-charge engine: Ancient Blooms on a lone boss were never priced. It gives 80–100% increased Reservation Efficiency of Remnant Skills, roughly halving Into the Breach's Spirit cost. It also gives 15% additional Physical Damage Reduction (a mitigation layer never spent) and +60–80 maximum Life. Its −10% to all Elemental Resistances must be covered on the rings.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Evasion/Energy Shield body armour: +maximum Life, % increased Evasion and Energy Shield, Chaos Resistance, one Elemental Resistance",
+    "why": "Pool and the Chaos Resistance that Chayula's Gift doubles.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: + levels to Fire Spell Skills (memory), increased Mana Regeneration Rate, increased Spell or Fire Damage, +Spirit",
+    "why": "Levels on Flameblast multiply the whole sheet, and regeneration carries the Mana ledger.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: increased Fire Damage, increased Mana Regeneration Rate, Elemental Resistances",
+    "why": "Covers the Hollow Mask's −10% resistances and feeds the regeneration ledger.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: Chaos Resistance, maximum Life or Mana, Elemental Resistances",
+    "why": "Every 1% Chaos Resistance counts double under Chayula's Gift.",
+    "required": false
+   },
+   {
+    "slot": "belt",
+    "name": "Rare belt: maximum Life, Life Flask charges gained per second if the mod exists in 1.0, Resistances",
+    "why": "Uhtred's Rite needs one Life Flask press per 8 s, about 1.25 charges per second at 10 charges per use (memory). A passive charge source moves Uhtred's Rite from ×1.1 to ×1.2.",
+    "required": false
+   },
+   {
+    "slot": "gloves",
+    "name": "Rare Evasion/Energy Shield gloves: Life, Resistances, Cast Speed if available",
+    "why": "Cast speed shortens stage time. Keep the cycle at or above Ignite duration ÷ speed, or the Ignite expires between releases.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare Evasion/Energy Shield boots: Movement Speed, Life, Resistances",
+    "why": "Repositioning between releases.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "The Uhtred's Rite trigger: press once every 8 s.",
+    "required": false
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Covers the channel deficit, and Uhtred's Rite's second line gives 20% Mana Cost Efficiency if a Mana Flask was used in the past 8 s (line 1323).",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "increased Spell Damage / increased Fire Damage",
+    "why": "Raises the final hit, so it raises the Ignite once (L17). Each +100% is another whole floor.",
+    "nodes": []
+   },
+   {
+    "keyword": "Ignite Magnitude",
+    "why": "A direct multiplier on about 74% of the floor.",
+    "nodes": []
+   },
+   {
+    "keyword": "Ignite Speed / ignites deal damage faster",
+    "why": "Line 796: 8 new nodes in the Mercenary section. Worth it only until total speed reaches ×1.61, so check what The Sentry's counter reaches first.",
+    "nodes": []
+   },
+   {
+    "keyword": "Mana Regeneration Rate",
+    "why": "Flameblast's channel is the only spender.",
+    "nodes": []
+   },
+   {
+    "keyword": "Chaos Resistance",
+    "why": "Doubled by Chayula's Gift.",
+    "nodes": []
+   },
+   {
+    "keyword": "Stun Threshold / Ailment Threshold",
+    "why": "Keeps the channel alive. Interruption, not damage (L5).",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Chayula's Gift: 20% of Physical taken as Chaos at doubled Chaos Resistance. At 40% base, doubled to 80%, the Chaos part of a Physical hit is cut to 4% of the hit. Never spent.",
+   "The Hollow Mask: 15% additional Physical Damage Reduction. Never spent.",
+   "Largest survivable hit (L5), with a target pool of about 3,200 Life plus 1,500 ES = 4,700 before evasion and armour. Physical hit taken = 0.8 × 0.85 + 0.2 × 0.2 = 0.72 of raw, so about 6,500 raw Physical. Elemental at 75% resistance: about 18,800 raw. The pool is a target for the next leg to build, not yet a gear sum.",
+   "Not rooted: Flameblast channels at −70% move speed. Dodge cost: a dodge-roll ends the channel. Rule: release first if at 5 or more Stages, then roll. Priced at one interrupt per 15 s, losing about 1.5 s of stages, so ×0.9 in the floor. The running Ignite (3.85 s) keeps ticking through the roll.",
+   "Spirit line (L15), from memory, not read this leg: about 100 Spirit. Into the Breach is about 30, halved by The Hollow Mask to about 15. Ghost Dance about 30. Roughly 55 Spirit left for the next leg to spend or bank.",
+   "Mana ledger (L13), estimated, to be rechecked: Flameblast costs 57.5 Mana/s at gem 20 × about 2.07 for four support cost multipliers = about 119/s while channelling, or 96/s averaged over the cycle (2.5 s of 3.1 s). Solar Orb costs 0. Uhtred's Rite's Mana Flask line (×0.8 cost) brings this to about 77/s. Income: about 1,000 Mana × 4%/s base regeneration (memory) × 2 with +100% increased = 80/s. Net about +3/s with flask discipline; without the Mana Flask about −16/s, which empties 1,000 Mana in about 60 s."
+  ],
+  "progression": {
+   "levelling": "Acts 1–2: Solar Orb from gem level 1, recast under packs, with Ignite I. Equip The Sentry at level 11 if a 1.0 copy drops, otherwise any quarterstaff or staff with added fire. Flameblast from its first availability: in 1.0 it has no cooldown (line 896). Primer for The Sentry's counter at every stage: the orb's guaranteed ignite. Searing Flame I before II, Ignite I or II before III. Gem move: Ignite I stays on Solar Orb. When Flameblast arrives, its sockets fill in this order: Searing Flame, Fire Exposure, Uhtred's Rite, Ignite III.",
+   "earlyMaps": "Order: rings and amulet with Mana Regeneration and Resistances; The Hollow Mask; then Life and Chaos Resistance on the body.",
+   "endgame": "Compare a rare caster Staff (+ Fire Spell levels, Spell Damage) against The Sentry on the sheet. Then path the Ignite Magnitude and Spell/Fire increase nodes, and add Ignite Speed nodes only up to ×1.61 total."
+  },
+  "playstyle": "What you press: (1) Solar Orb under the boss, recast when it fades (every 10 s) or when the boss walks off it. (2) Hold Flameblast targeting the orb. The explosion grows on the orb, not on you, so you stand at range. Release at 10 Stages (about 2.5 s; from memory, the Stage count shows on the buff bar). (3) Life Flask once every 8 s, Mana Flask when the globe drops under half. (4) If a slam is coming: release first, then roll. Packs: orb into the pack, one short Flameblast, walk on.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "The biggest assumption, and the first day-one test (L20): does a 10-Stage Flameblast release ignite a pinnacle-sized boss every time? Ignite chance comes from total Flammability Magnitude against the target (cached Ignite page), and a pinnacle's threshold is unknown. Test it on the highest-tier boss available: count ignites per 10 releases. Fallback if fewer than 8 of 10 ignite: move Searing Flame II to Solar Orb, whose ignite is guaranteed, and use Flameblast as a hit nuke. Expected loss: about 55% of the floor.",
+   "Solar Orb's ignite: the header (468–701) and the level table (287–430 at gem 20) disagree by ×1.63. The floor uses the table.",
+   "Flameblast stage readings: ×7.75 damage and ×1.9 ailments are the conservative readings. ×8.5 and ×2.0 would add about +12%.",
+   "The Sentry counter: 'recently' = 4 s is from memory. If orb ignites count only once per pulse, the counter sits at 3–4. If they reapply continuously, it saturates at the ×1.61 ceiling.",
+   "Fire Exposure's −30% may be reduced against some bosses (memory). The floor assumes the full value at 0% boss resistance."
+  ],
+  "evidence": [
+   {
+    "claim": "The Sentry: your ignites deal Damage 10% faster per Ignite inflicted recently, max 200%; existing items unaffected",
+    "source": "Version_1.0.0.txt line 502",
+    "rank": "released"
+   },
+   {
+    "claim": "Flameblast: no cooldown in 1.0; 10% more Magnitude of Damaging Ailments per Stage",
+    "source": "Version_1.0.0.txt lines 896, 639",
+    "rank": "released"
+   },
+   {
+    "claim": "Flameblast gem 20: 244–367 Fire, 75% more damage per Stage, 10 Stages, 0.25 s cast, 0.6 s end animation, castable while moving at −70% speed, 57.5 Mana/s",
+    "source": "node tools/poe2db.mjs page \"Flameblast\" (only lines 639/896 changed)",
+    "rank": "released"
+   },
+   {
+    "claim": "Flameblast can target a Solar Orb to be centred on it; Solar Orb costs 0 Mana, 10 s, ignite 287–430 at gem 20 by the level table",
+    "source": "node tools/poe2db.mjs page \"Solar Orb\"; not named in the 1.0 notes",
+    "rank": "released"
+   },
+   {
+    "claim": "Fire Exposure inflicts Exposure for 8 s on Igniting; Exposure is −30% in 1.0",
+    "source": "poe2db Fire Exposure page; Version_1.0.0.txt line 548",
+    "rank": "released"
+   },
+   {
+    "claim": "Elemental Penetration penetrates on Hits; Ignite magnitude excludes target-side modifiers",
+    "source": "poe2db Elemental Penetration and Ignite pages",
+    "rank": "released"
+   },
+   {
+    "claim": "Ignite base duration 5 s; Ignite is 20%/s of the final Fire Hit",
+    "source": "Version_1.0.0.txt line 543; cached Ignite page",
+    "rank": "released"
+   },
+   {
+    "claim": "Searing Flame II ×0.8 hit / ×1.75 Ignite; Ignite III 50% more Flammability, 30% faster; Ignite I 30% / 20%; Uhtred's Rite 20% more after a Life Flask in 8 s and 20% Mana Cost Efficiency after a Mana Flask",
+    "source": "Version_1.0.0.txt lines 1298, 1231, 1229, 1323",
+    "rank": "released"
+   },
+   {
+    "claim": "Into the Breach is Persistent, a Flame every 1.21–1.4 s within 8.5 m, Purple adds 7% Chaos per stack",
+    "source": "node tools/poe2db.mjs page \"Into the Breach\"",
+    "rank": "released"
+   },
+   {
+    "claim": "The Hollow Mask: 80–100% increased Reservation Efficiency of Remnant Skills, 15% additional Physical Damage Reduction, −10% all Elemental Resistances",
+    "source": "node tools/poe2db.mjs page \"The Hollow Mask\"; not named in 1.0 notes",
+    "rank": "released"
+   },
+   {
+    "claim": "Unravelling's Chaos-into-Ignite option; Chayula's Gift 20% Physical taken as Chaos",
+    "source": "Version_1.0.0.txt lines 759–763",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L2: Elemental Penetration checked against its page and cut, because it acts on Hits and the target-side reduction never reaches Ignite magnitude.",
+   "L3: one timeline of 3 releases plus 1 orb cast per 10.1 s. The Sentry's speed is valued only up to the ×1.61 overwrite ceiling.",
+   "L5: largest-hit figure, and a dodge rule with its cost priced (×0.9).",
+   "L8: Stage count to watch on screen, and a flask rule.",
+   "L9: every Flameblast socket is a floor multiplier. The orb keeps only Ignite I (clear).",
+   "L10: the sheet sums from its own parts; Exposure is stated against 0% boss resistance.",
+   "L13: Mana ledger, and the pool's lifetime without the flask.",
+   "L15: Spirit line and drop order (memory-ranked).",
+   "L17: Uhtred's Rite and Searing Flame enter the hit once and flow into Ignite.",
+   "L18: the conservative stage readings and the Solar Orb level table. Unravelling and Ignite III's speed stay out of the floor.",
+   "L20: ignite chance against a pinnacle is the first day-one test.",
+   "L1: no support appears on two skills."
+  ],
+  "inCharacter": "Right, let's set out the shop properly. The orb is the shop counter and Flameblast is what earns the money. The Sentry makes sure nothing is wasted between sales, but only up to 1.61 times: past that the Ignite runs out before the next release lands. We have one honest number, about 2,800 before any tree point, and one test to run on day one before anyone buys anything."
+ },
+ "handoff": {
+  "kept": [
+   "The Sentry: the overwrite insight holds and is now priced. Its value is ×1.3 at floor, up to ×1.61.",
+   "Solar Orb: kept as anchor, guaranteed ignite deposit and pack clear. Its 0-Mana, castable-while-moving cast and Flameblast's ability to target it justify the slot.",
+   "Searing Flame II, Uhtred's Rite and Ignite III: moved to Flameblast, where the big Ignite is.",
+   "Waking Dream, Choice of Power, Unravelling and Chayula's Gift: Gift moved to second because it is floor defence and Unravelling is upside.",
+   "The Hollow Mask: now kept for Remnant reservation efficiency and 15% additional Physical Damage Reduction, not flask income."
+  ],
+  "changed": [
+   {
+    "what": "Main damage: Solar Orb's ignite became Flameblast centred on Solar Orb",
+    "why": "The orb's ignite at gem 20 is 287–430 by the level table. A 10-Stage Flameblast Ignite is about 12× larger, and 1.0 removed its cooldown."
+   },
+   {
+    "what": "Solar Orb ignite base: 468–701 replaced by 287–430",
+    "why": "The page's level table at gem 20 disagrees with its header by ×1.63. L18 says take the conservative reading."
+   },
+   {
+    "what": "The Sentry is no longer required",
+    "why": "With a 3.1 s release cycle only ×1.61 of its 200% is usable. A rare caster Staff may beat it, so it becomes the default and a swap test."
+   },
+   {
+    "what": "The biggest assumption is now Flameblast's ignite chance on a pinnacle",
+    "why": "The Sentry counter is upside now: the floor counts 3 deposits, from the guaranteed orb ignite."
+   }
+  ],
+  "added": [
+   "Flameblast with Searing Flame II, Fire Exposure, Uhtred's Rite and Ignite III",
+   "Ignite I on Solar Orb",
+   "Ghost Dance (memory-ranked)",
+   "Full rare gear list with mods",
+   "Floor sheet of about 2,810 gem-only DPS",
+   "Mana ledger, Spirit line, largest-hit figure and dodge rule"
+  ],
+  "cut": [
+   {
+    "what": "Elemental Penetration",
+    "why": "It penetrates on Hits. Ignite magnitude excludes target-side modifiers (cached Ignite page), and the Hit is only about 26% of the floor. Fire Exposure's −30% reaches both the Hit and the Ignite."
+   },
+   {
+    "what": "The Hollow Mask's Ancient Blooms as Uhtred's Rite's flask source",
+    "why": "Bloom income on a lone boss was never priced. Uhtred's Rite is now priced at ×1.1 until a passive Life Flask charge source is found."
+   }
+  ],
+  "forNext": "Price the tree. The floor is about 2,810 gem-only, and each +100% Spell or Fire increase adds another whole floor, so name the real nodes and the total. Settle three things from pages, not memory: Into the Breach's and Ghost Dance's Spirit costs, the Life Flask charge-per-second source that lifts Uhtred's Rite to ×1.2, and the four supports' real cost multipliers for the Mana ledger."
+ },
+ "run": {
+  "secs": 259,
+  "lookups": 5,
+  "cost": 0.9742090999999999,
+  "agent": "claude"
+ }
+}

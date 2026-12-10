@@ -1,0 +1,105 @@
+# poe2db: Thawing_Charm
+# source: https://poe2db.tw/us/Thawing_Charm
+# fetched: 2026-12-09T18:29:18.857Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
+
+- utility_charm_freeze_immunity buff
+- utility_charm_chill_immunity buff
+- Thawing Charm FourCharm1
+- Unique /1
+Thawing Charm
+All Freeze has been removed from you, and you cannot be Frozen
+BuffGroupsID
+31
+IsBuffDefinition
+1
+BuffMergeModesID
+3
+## Buff Related /1
+tbl | code | mod
+UtilityFlaskBuffs | | Immune to Freeze
+Thawing Charm
+All Chill has been removed from you, and you cannot be Chilled.
+BuffGroupsID
+31
+IsBuffDefinition
+1
+BuffMergeModesID
+3
+Thawing Charm
+Charms
+Lasts 3 Second
+Consumes 40 of 40 Charges on use
+Currently has 40 Charges
+Grants Immunity to Freeze
+Requires: Level 12
+Used when you become Frozen
+Used automatically when condition is met. Can only hold charges while in belt. Refill at Wells or by killing monsters.
+DropLevel
+12
+BaseType
+Thawing Charm
+Class
+Charms
+Flags
+CanBeCorrupted, CanHaveAspects
+Type
+Metadata/Items/Flasks/FourCharm1
+Tags
+utility_flask, flask
+Icon
+Art/2DItems/Charms/Basetypes/ThawingCharm
+## Used when you become Frozen
+FamilyFlaskEnchantmentDomainsFlask (2)GenerationTypeUnique (3)Stats
+- local flask use on affected by freeze 1 — 1 Local
+Base.base_level
+1
+Base.tag
+default, flask, utility_flask
+Base.x_size
+1
+Base.y_size
+2
+Base.description_text
+ItemDescriptionFlask, ItemDescriptionFlaskUtility1
+Quality.max_quality
+20
+Charges.max_charges
+2
+Mods.stat_description_list
+Data/StatDescriptions/stat_descriptions.csd
+Mods.enable_rarity
+normal, magic, unique
+Mods.disable_rarity
+rare
+Mods.inventory_type
+Flask
+Usable.use_type
+Usable
+Usable.action
+flask
+## Unique /1
+Charms
+Nascent Hope Thawing Charm
+Charms
+Requires: Level 12
+Used when you become Frozen
+(20—25)% Chance to gain a Charge when you kill an enemy
+Energy Shield Recharge starts on use
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

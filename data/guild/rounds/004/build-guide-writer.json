@@ -1,0 +1,269 @@
+{
+ "id": "004-guide-writer",
+ "round": 4,
+ "persona": "guide-writer",
+ "personaName": "The League-Start Guide Writer",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "Serpent's Parry: the No-Unique Wind Serpent Amazon",
+  "pitch": "A spear-and-buckler Huntress who catches a hit with Parry, cashes the Parried debuff into Frenzy Charges with Disengage, then spends them on one huge Wind Serpent's Fury thrust that sends a serpent down the same line for every charge. 1.0 doubled the serpent's damage (line 987), so a skill almost nobody ran is now a proper boss button, and every piece of it works on rares from a vendor.",
+  "class": "Huntress",
+  "ascendancy": "Amazon. Notables in order: 1) Penetrate: your spear gains Added Physical Damage equal to 25% of the Accuracy Rating on the weapon, so accuracy rolls on the spear become damage. 2) Predatory Instinct: Reveals Weaknesses on Rare and Unique enemies, and you deal 50% more damage to an enemy with an Open Weakness, so it is a boss and rare multiplier. 3) In for the Kill: 40% increased Skill Speed and 20% increased Movement Speed while an enemy with an Open Weakness is in your Presence (near you), which shortens the slow 40%-speed thrust. 4) Critical Strike: Chance to Hit can exceed 100%, and you gain Critical Hit Chance equal to 25% of the excess. That makes Sniper's Mark, which needs a Critical Hit, reliable. I skip Elemental Surge and Surging Avatar on purpose: they add elemental damage, and Brutality I halves elemental damage.",
+  "engine": "Wind Serpent's Fury (WSF) does the damage. It consumes all your Frenzy Charges and makes one 10-metre spear thrust (598% at gem 20). For each charge consumed, a Wind Serpent follows in the thrust's wake down the same 10 m × 1.7 m line for 258–398% at gem levels 13–20 (line 987; it was 129–199%). A boss standing in the line takes the thrust plus every serpent. The charges come from two places, and neither needs kills. 1) Parry (granted by the buckler) blocks the next hit you take and applies Parried, a 2-second debuff under which the target takes 50% more Attack Damage. Disengage then consumes Parried, sending out a shockwave and giving you 1–3 Frenzy Charges (3 at gem 20) on a 1.5 s cooldown. 2) Sniper's Mark (6 s cooldown): the next Critical Hit on the marked enemy consumes the mark, adds critical damage and grants 3 Frenzy Charges on a Unique (line 866). So the order is: Parry gives Parried, Disengage turns it into charges, and WSF spends them while Parried's 50% more is still up. Heightened Charges gives each consumption a 25% chance to be doubled (line 1223), which works out to about 3.75 serpents per 3 charges on average. Because WSF itself consumes the charges, the support sits on the gem that does the consuming (L12 satisfied, but still tested on day one). Penetrate turns weapon accuracy into flat physical damage, and Brutality I adds 25% of damage as extra physical.",
+  "skills": [
+   {
+    "name": "Wind Serpent's Fury",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Brutality I",
+     "Heightened Charges",
+     "Perpetual Charge"
+    ],
+    "why": "The payoff button, from character level 52 (it is a tier-13 gem). Brutality I: gain 25% of damage as extra physical, with 50% less elemental damage. That costs us nothing, because the build is pure physical and takes no elemental ascendancy nodes. Heightened Charges: 25% chance per consumption to double the benefit, so more serpents. Perpetual Charge is poe2db's top recommendation for this gem, but I have not read its text, so its effect is left out of the maths until the day-one test. If it is not a charge-consumption support, put Brutality II in that socket only if it has no elemental downside, otherwise leave it empty."
+   },
+   {
+    "name": "Parry",
+    "role": "utility",
+    "set": 1,
+    "supports": [],
+    "why": "The primer, from Act 1, because any buckler grants it. Hold it as a hit comes in: it blocks that hit and applies Parried (target takes 50% more Attack Damage for 2 s). It also earns its keep as a defence. In 1.0 it scales 65–171% with gem level and gains added damage from the buckler's Armour and Evasion (lines 1031–1032). No supports are listed: Shattering Parry is new in 1.0 (line 1107) and I have not read it, so that socket stays empty until I have."
+   },
+   {
+    "name": "Disengage",
+    "role": "trigger",
+    "set": 1,
+    "supports": [],
+    "why": "The charge generator. You jump back and strike, and if the target is Parried it consumes the debuff for a shockwave and 1–3 Frenzy Charges. It can be used during other skills, on a 1.5 s cooldown. The jump back also puts you at thrust range for WSF. Supports are left empty on purpose until I have checked their 'Supports …' lines against Disengage's tags (Melee, Strike, Travel)."
+   },
+   {
+    "name": "Sniper's Mark",
+    "role": "single-target",
+    "set": 1,
+    "supports": [],
+    "why": "The refill that needs neither kills nor the boss hitting you: mark the boss, and the next Critical Hit grants 3 Frenzy Charges on a Unique, 2 on a Rare. Critical Strike on the Amazon tree supplies the crit chance. This is my answer to lesson L13."
+   },
+   {
+    "name": "Explosive Spear",
+    "role": "clear",
+    "set": 1,
+    "supports": [],
+    "why": "Levelling only, Acts 1 to level 52, then removed from the bar. It consumes a Frenzy Charge if you have one to explode at once, so while levelling it plays the same Parry → Disengage → spend loop WSF will use later. It must come off the bar once WSF is in, because it would eat WSF's charges."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Spear: % increased Physical Damage, Adds Physical Damage, + to Accuracy Rating (local, which Penetrate turns into damage), Attack Speed",
+    "why": "All the damage scales from this. Accuracy on the weapon counts twice: it is extra flat damage through Penetrate, and excess hit chance becomes crit through Critical Strike.",
+    "required": true
+   },
+   {
+    "slot": "offhand",
+    "name": "Rare Buckler: Evasion, Life, resistances",
+    "why": "Parry requires a buckler, and Parry is the primer. Its Armour and Evasion also add to Parry's damage in 1.0.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "Rare Evasion helmet: Life, Chaos Resistance, Accuracy",
+    "why": "Life, the chaos resistance target, and accuracy for the crit conversion.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Evasion body armour: Life, Evasion, resistances",
+    "why": "The main evasion layer.",
+    "required": false
+   },
+   {
+    "slot": "gloves",
+    "name": "Rare gloves: Attack Speed, Accuracy, Adds Physical Damage, Life Leech",
+    "why": "Speed shortens the slow thrust. Leech is the recovery layer. Read any glove's restriction lines before swapping, so the Leech is not cancelled.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare boots: Movement Speed, Life, resistances",
+    "why": "Movement plus resistance capping.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: + to Level of all Melee Skills if it rolls, Accuracy, Life",
+    "why": "Gem levels raise both the thrust and serpent percentages.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: Chaos Resistance, Accuracy, Life, Mana Regeneration",
+    "why": "Chaos resistance to +30%, plus mana for the 69-mana thrust.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: elemental resistances, Accuracy",
+    "why": "Resistance cap.",
+    "required": false
+   },
+   {
+    "slot": "belt",
+    "name": "Rare belt: Life, Chaos Resistance, Flask charges",
+    "why": "Life and chaos resistance.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Burst recovery.",
+    "required": false
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "The thrust costs 38–69 Mana. This is the levelling and early-map mana answer.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing or Stone-type charm for whichever ailment hurts you most",
+    "why": "Answers freeze and stun while you stand in a Parry.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "maximum Frenzy Charges",
+    "why": "Every extra charge is another serpent. In 1.0 only the notables that gave +2 still exist, and they now give +1 (line 806), so plan on 3 base (memory) + 1 = 4, not more.",
+    "nodes": []
+   },
+   {
+    "keyword": "Spear / Physical Damage with Spears",
+    "why": "Main scaling for both thrust and serpents.",
+    "nodes": []
+   },
+   {
+    "keyword": "Accuracy Rating",
+    "why": "Penetrate damage and Critical Strike's crit chance both feed on it.",
+    "nodes": []
+   },
+   {
+    "keyword": "Critical Hit Chance",
+    "why": "Makes Sniper's Mark consume reliably, which is the no-adds refill.",
+    "nodes": []
+   },
+   {
+    "keyword": "Block / Parry",
+    "why": "The defence and the primer are the same button. 1.0 added many Huntress passives (line 787) that may include Parry nodes.",
+    "nodes": []
+   },
+   {
+    "keyword": "Evasion Rating",
+    "why": "Main avoidance layer.",
+    "nodes": []
+   },
+   {
+    "keyword": "Skill Speed / Attack Speed",
+    "why": "WSF attacks at 40% of base speed, so speed helps a lot.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Parry block: Parry blocks the next Hit you take, including projectiles within 1.5 m. On a boss slam that is roughly one big hit cancelled every 2–3 s cycle. Note that Parrying builds Heavy Stun on you. Heavy Stun is the long stun when your stun bar fills, so aim for about 1,500 Stun Threshold by early maps and do not take Dance with Death, whose 1.0 version (line 805) stuns you if you are hit mid-Parry.",
+   "Evasion: about 6,000 Evasion Rating by early maps, around 50% chance to evade hits that are not parried (speculative, from rough PoE2 scaling).",
+   "Life and recovery: about 3,500 Life in early maps and 5,000+ by endgame. Named recovery source: 6–8% physical attack damage leeched as life from gloves, amulet and tree, plus a Life Flask.",
+   "Ailments: elemental resistances capped at 75%, plus a charm for freeze or stun. Parried enemies are knocked off balance, so you take fewer follow-up hits.",
+   "Chaos resistance: +30% by early maps (helmet, ring, belt), +50% at endgame.",
+   "Mana: WSF costs up to 69 Mana. Use a Mana Flask, plus Mana Regeneration on rings, so the engine never runs dry."
+  ],
+  "progression": {
+   "levelling": "Act 1: take any spear and any buckler. Buttons: Explosive Spear, Parry, Disengage. The loop starts here: Parry a hit, Disengage to turn Parried into Frenzy Charges, then Explosive Spear consumes a charge to explode at once. That is the same primer you will use all game. Act 2 trial: Penetrate. Level 22: add Sniper's Mark. Level 52: replace Explosive Spear with Wind Serpent's Fury, socket Brutality I and Heightened Charges, and take Predatory Instinct with the next trial. Upgrade order: spear physical damage and accuracy, then buckler evasion, then life and resistances. Rough figure at Act 3: about 1,000 per charged Explosive Spear explosion on a levelling rare (speculative).",
+   "earlyMaps": "Rare spear with about 90 average physical and +150 local accuracy. With about 150% increased physical from the tree and Brutality I, that is roughly 400 damage per 100% of the skill. Gem level 17 gives about 494% for the thrust and about 330% per serpent. One press with 3 charges (about 3.75 serpents on average) is about 1,975 + 4,950 = 6,900 damage, or about 15,600 with Parried (×1.5) and Predatory Instinct (×1.5). One cycle is Parry 0.75 s, then Disengage, then WSF, about 2.6 s in all, for about 6,000 boss DPS. Floor with no Parry (the boss is not hitting you): one Sniper's Mark refill every 6 s, so 6,900 × 1.5 / 6 s, about 1,700 DPS. Clearing: one 10 m line of thrust plus serpents. Packs hit you constantly, so Parry procs keep charges topped up. All figures are speculative.",
+   "endgame": "Spear with about 300 average physical and high accuracy, about 250% increased physical, gem 20 (598% thrust, 398% serpent), 4 maximum charges, and Critical Strike online. That is about 1,750 per 100%, so one press with 4 charges is about 10,500 + 5 × 7,000 = 45,500, or about 102,000 with both multipliers. At a cycle of about 2.3 s with In for the Kill, that is about 40,000 boss DPS. Floor with no Parry: about 11,000. Upgrades in order: spear, then a + Melee Skill level amulet, then attack speed gloves, then the jewel slot. No unique is ever required."
+  },
+  "playstyle": "Four buttons plus flasks: Parry (hold briefly as a hit lands), Disengage (tap), Wind Serpent's Fury (tap), Sniper's Mark (tap on rares and bosses). Bosses: Mark, Parry, Disengage, Thrust, then repeat. It feels like a matador: you catch the blow, hop back, and run the boss through with a spear and a trail of serpents. Maps: walk, Parry whatever swings at you, Disengage, and thrust down the corridor.",
+  "budget": "low",
+  "difficulty": 3,
+  "risks": [
+   "Wind Serpent's Fury knocks enemies back (200% more against Uniques). If bosses can be pushed out of the 10 m line, later serpents might miss. Day-one test: thrust at a boss and count serpent hits.",
+   "Parry needs the boss to hit you. Against bosses that rarely melee you, DPS falls to the Sniper's Mark floor (about a quarter of the full figure).",
+   "Heightened Charges doubling serpents is my reading of 'Benefits from Consuming Charges'. Test: 3 charges, count serpents over 20 presses. If it is never more than 3, swap the support.",
+   "Perpetual Charge's effect has not been read. Its multiplier is left out of all the maths.",
+   "Maximum Frenzy Charges of 3 base + 1 notable comes from memory plus line 806, and no 1.0 tree is imported to confirm it.",
+   "Amazon may be fairly popular in 1.0: poe.ninja showed no class breakdown, so I could not check. The skill itself, a tier-13 Frenzy consumer nobody ran before the buff, is what makes the build off-meta."
+  ],
+  "evidence": [
+   {
+    "claim": "Wind Serpent's Fury serpent now deals 258–398% at gem levels 13–20 (was 129–199%)",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 987",
+    "rank": "released"
+   },
+   {
+    "claim": "WSF consumes all Frenzy Charges, one serpent per charge, requires a Spear and 1 charge; thrust 388–598%, 40% of base attack speed, tier 13 (character level 52)",
+    "source": "node tools/poe2db.mjs page \"Wind Serpent's Fury\" (pre-1.0 page)",
+    "rank": "released"
+   },
+   {
+    "claim": "Sniper's Mark grants 3 Frenzy Charges when consumed on a Unique monster, 2 on a Rare, 1 on Normal or Magic; it is consumed by the next Critical Hit; 6 s cooldown",
+    "source": "Version_1.0.0.txt line 866 plus poe2db Sniper's Mark page",
+    "rank": "released"
+   },
+   {
+    "claim": "Disengage consumes Parried to release a shockwave and grant 1–3 Frenzy Charges; 1.5 s cooldown; usable while using other skills",
+    "source": "poe2db Disengage page; 1.0 change to Added Attack Time at line 975",
+    "rank": "released"
+   },
+   {
+    "claim": "Parry requires a Buckler and blocks the next hit; Parried makes targets take 50% more Attack Damage for 2 s; in 1.0 it scales 65–171% and adds damage from the shield's Armour and Evasion",
+    "source": "poe2db Parry page; Version_1.0.0.txt lines 1031–1032",
+    "rank": "released"
+   },
+   {
+    "claim": "Heightened Charges: Benefits from Consuming Charges have 25% chance to be doubled",
+    "source": "Version_1.0.0.txt line 1223",
+    "rank": "released"
+   },
+   {
+    "claim": "Brutality I: gain 25% of damage as extra Physical, deal 50% less Elemental",
+    "source": "Version_1.0.0.txt line 1157",
+    "rank": "released"
+   },
+   {
+    "claim": "Maximum charge nodes removed from the tree except former +2 notables, which now give +1",
+    "source": "Version_1.0.0.txt line 806",
+    "rank": "released"
+   },
+   {
+    "claim": "Amazon notables Penetrate, Critical Strike, Predatory Instinct and In for the Kill as worded",
+    "source": "poe2db Amazon page (pre-1.0; no 1.0 Amazon changes found in the patch notes)",
+    "rank": "released"
+   },
+   {
+    "claim": "Base maximum Frenzy Charges is 3 and spears are one-handed with a buckler",
+    "source": "memory",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "L2: every stat is cited to a patch line or cached page, and max charges are recounted after line 806 (3 + 1 = 4).",
+   "L3: damage is thrust + serpents per charge, per press, divided by the real cycle time, with a figure for each stage in the progression text.",
+   "L5: Parry block, Evasion, Life with Leech, ailment charm, +30% chaos by early maps, and a Stun Threshold target because Parry builds Heavy Stun on you.",
+   "L6: the primer (Parry, which applies Parried) is named for every stage and exists from Act 1. Explosive Spear trains the same loop while levelling.",
+   "L7, L10: no uniques; only the spear and buckler are required, because the build cannot exist without them. Flasks and charms are unflagged.",
+   "L8: buttons come first with one count (4). Parried, Open Weakness, Heavy Stun and Presence are glossed, and each notable has a one-line 'what it does here'.",
+   "L9, L12: only supports whose effects I read are counted. Heightened Charges sits on WSF, the gem that consumes charges. Perpetual Charge and Shattering Parry are listed as unread and kept out of the maths.",
+   "L11: Explosive Spear is marked levelling-only with the exact level it leaves the bar, and why (it eats charges). The day-one tests (serpent count, knockback misses) can each change the plan.",
+   "L13: the no-adds floor is given (Sniper's Mark every 6 s, about 1,700 early and 11,000 endgame), along with the refill that needs no kills.",
+   "L4: Elemental Surge notables are skipped because Brutality I would halve them.",
+   "L1: each support is used once."
+  ],
+  "inCharacter": "Right, step one is lovely and simple: buy any spear and any buckler from the Act 1 vendor and you already have the whole loop, catch, hop, stab. No uniques, no trading, and every upgrade is a rare you'd pick up anyway, in a clear order. Wind Serpent's Fury sat on the shelf for a whole cycle, and 1.0 doubled its serpents, so this is the one I'd start the league on."
+ },
+ "run": {
+  "secs": 186,
+  "lookups": 13,
+  "cost": 0.9486649,
+  "agent": "claude"
+ }
+}

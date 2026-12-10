@@ -1,0 +1,470 @@
+{
+ "nodes": [
+  {
+   "id": "killing-palm",
+   "label": "Killing Palm",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Dashing quarterstaff strike that finishes weak enemies; the map button and charge source",
+   "detail": [
+    "Socket set straight from the screenshot",
+    "1.0: capped at 2–4 extra targets for gem levels 1–20 (line 995)",
+    "Rapid Attacks II drops to 20% increased Attack Speed (line 1278)",
+    "Rage III and Ancestral Call II 'Supports…' lines are unverified (poe2db 522)"
+   ],
+   "supports": [
+    "Rapid Attacks II",
+    "Charge Profusion II",
+    "Rage III",
+    "Ancestral Call II"
+   ]
+  },
+  {
+   "id": "power-charges",
+   "label": "Power Charges",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "The fuel: banked with Killing Palm, spent by Hollow Form for extra copies",
+   "detail": [
+    "Charge Profusion II: 30%+ chance of an extra charge",
+    "1.0 rhythm: fill the bank first, then channel to spend it",
+    "The build hopes for about 5–6 charges, but 1.0 tree data suggests about 4"
+   ]
+  },
+  {
+   "id": "hollow-form-technique",
+   "label": "Hollow Form Technique",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "First Martial Artist pick, via the 10% Additional Power Charge chance small node",
+   "detail": [
+    "The judge says this matches the guide's small nodes exactly",
+    "Grants the Hollow Form skill"
+   ]
+  },
+  {
+   "id": "max-charge-notables",
+   "label": "Overflowing Power",
+   "type": "passive",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Maximum Power Charge notables; in 1.0 only the old +2 one survives, now as +1",
+   "detail": [
+    "The build also names Lust for Power, The Power Within and Gift of the Plains",
+    "Line 806: the +2 notables become +1 and loose max-charge sources are removed",
+    "Fact-check: the other three are +1 nodes, so they are gone in 1.0"
+   ]
+  },
+  {
+   "id": "hollow-form",
+   "label": "Hollow Form",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Hold to channel: copies appear and each performs the socketed Whirling Assault once",
+   "detail": [
+    "Consuming a Power Charge creates extra copies (poe2db, pre-1.0)",
+    "1.0: 'You cannot gain Power Charges while using this Skill' (line 769)",
+    "Supercritical replaces Blindside, which is removed (line 1149)",
+    "Whether supports apply to the copies is unverified (day-one test 3)"
+   ],
+   "supports": [
+    "Heavy Swing",
+    "Heightened Charges",
+    "Magnified Area II",
+    "Supercritical"
+   ]
+  },
+  {
+   "id": "whirling-assault",
+   "label": "Whirling Assault",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Socketed attack the copies perform; slower in 1.0, and quality gives Stun Buildup",
+   "detail": [
+    "1.0: 1.5 seconds added attack time and no Area per level (line 1001)",
+    "Physical hits, so Heavy Swing matches"
+   ]
+  },
+  {
+   "id": "hollow-copies",
+   "label": "Hollow copies",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Ghost copies that spin once and vanish; the copy rate is untested",
+   "detail": [
+    "The build guesses about 2 copies a second",
+    "Day-one test 2: count copies with 0 charges and with a full bank"
+   ]
+  },
+  {
+   "id": "well-of-power",
+   "label": "Well of Power",
+   "type": "passive",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Instilled amulet: 5% Mana per charge consumed, plus a crit bonus after consuming",
+   "detail": [
+    "From the screenshot: covers most of the mana for the channel",
+    "20% increased Critical Damage Bonus if you've consumed a charge Recently",
+    "Figures come from the 0.5 tree"
+   ]
+  },
+  {
+   "id": "way-of-the-stonefist",
+   "label": "Way of the Stonefist",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Turns Lochtonial Caress into its Stone-Fist version; mods cut in 1.0",
+   "detail": [
+    "Taken via the Evasion and Energy Shield small node",
+    "1.0: crit +2%, Area 22%, per-level stats halved (lines 770–774)"
+   ]
+  },
+  {
+   "id": "lochtonial-caress",
+   "label": "Lochtonial Caress",
+   "type": "gear",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Stone-Fist gloves: 5–10% chance to grant a Power Charge to Allies in your Presence on Hit",
+   "detail": [
+    "Runeforge it at the Verisium Anvil and reroll until the Power Charge line is 8% or more",
+    "Whether 'Allies' includes you is unknown (day-one test 1)",
+    "An upgrade, not required: rare Evasion/ES gloves come first"
+   ]
+  },
+  {
+   "id": "es-evasion",
+   "label": "Evasion / Energy Shield",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "The guide's defence order; about 2.5–3k ES, 10–12k Evasion, 1.8k Life",
+   "detail": [
+    "Runic Ward from the runeforged gloves is only 23 on the base",
+    "Chaos resistance target is 0% early and 20% at endgame",
+    "No answer to physical hits that land; stun threshold has no number"
+   ]
+  },
+  {
+   "id": "wind-dancer",
+   "label": "Wind Dancer",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Spirit buff: extra Evasion while you aren't hit; sockets left empty on purpose",
+   "detail": [
+    "1.0: 40% more damage per Stage (line 692)",
+    "1.0: the gust no longer counts as melee (line 1028)"
+   ],
+   "supports": []
+  },
+  {
+   "id": "way-of-the-mountain",
+   "label": "Way of the Mountain",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Provisional 4th pick; the author doesn't know what a Mountain's Teaching gives",
+   "detail": [
+    "Taken via the Immobilisation Buildup node",
+    "Fallback is Martial Adept, which the build also calls weak",
+    "Day-one test 4"
+   ]
+  },
+  {
+   "id": "hollow-focus",
+   "label": "Hollow Focus Technique",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "missing: the guide's 4th ascendancy pick, a partner to Hollow Form",
+   "detail": [
+    "The judge rates replacing it with Way of the Mountain as worse"
+   ]
+  },
+  {
+   "id": "rend",
+   "label": "Rend",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "missing: a skill in the guide's setup that the build never uses",
+   "detail": [
+    "The judge also lists Pounce, Charge Regulation and the weapon-set split as missed"
+   ],
+   "supports": []
+  },
+  {
+   "id": "ghost-dance",
+   "label": "Ghost Dance",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "missing: the guide's extra defence layer for an Evasion/ES character",
+   "detail": [
+    "Would fill the gap for hits that land, which several critics raised"
+   ]
+  },
+  {
+   "id": "boss-damage",
+   "label": "Boss damage",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "About 12–14k averaged boss DPS by the author's own untested maths",
+   "detail": [
+    "About 10.8k while channelling, assuming 2 copies a second and 3 hits each",
+    "Spin time is left out; bosses with no adds refill charges slowly"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "killing-palm",
+   "to": "power-charges",
+   "kind": "enables",
+   "label": "banks charges"
+  },
+  {
+   "from": "hollow-form-technique",
+   "to": "power-charges",
+   "kind": "scales",
+   "label": "+10% extra charge"
+  },
+  {
+   "from": "max-charge-notables",
+   "to": "power-charges",
+   "kind": "scales",
+   "label": "bigger bank"
+  },
+  {
+   "from": "way-of-the-stonefist",
+   "to": "lochtonial-caress",
+   "kind": "converts",
+   "label": "Stone-Fist version"
+  },
+  {
+   "from": "lochtonial-caress",
+   "to": "power-charges",
+   "kind": "sustains",
+   "label": "charge on Hit?"
+  },
+  {
+   "from": "hollow-form-technique",
+   "to": "hollow-form",
+   "kind": "enables",
+   "label": "grants skill"
+  },
+  {
+   "from": "power-charges",
+   "to": "hollow-form",
+   "kind": "triggers",
+   "label": "consumed for copies"
+  },
+  {
+   "from": "hollow-form",
+   "to": "power-charges",
+   "kind": "conflicts",
+   "label": "no gain while channelling"
+  },
+  {
+   "from": "hollow-form",
+   "to": "hollow-copies",
+   "kind": "triggers",
+   "label": "spawns copies"
+  },
+  {
+   "from": "whirling-assault",
+   "to": "hollow-copies",
+   "kind": "enables",
+   "label": "socketed attack"
+  },
+  {
+   "from": "hollow-copies",
+   "to": "boss-damage",
+   "kind": "enables",
+   "label": "copies deal damage"
+  },
+  {
+   "from": "well-of-power",
+   "to": "hollow-form",
+   "kind": "sustains",
+   "label": "mana per charge"
+  },
+  {
+   "from": "well-of-power",
+   "to": "boss-damage",
+   "kind": "scales",
+   "label": "crit bonus"
+  },
+  {
+   "from": "hollow-focus",
+   "to": "hollow-form",
+   "kind": "scales",
+   "label": "guide's 4th pick"
+  },
+  {
+   "from": "way-of-the-mountain",
+   "to": "boss-damage",
+   "kind": "scales",
+   "label": "unknown gain"
+  },
+  {
+   "from": "rend",
+   "to": "boss-damage",
+   "kind": "scales",
+   "label": "guide's extra skill"
+  },
+  {
+   "from": "way-of-the-stonefist",
+   "to": "es-evasion",
+   "kind": "scales",
+   "label": "ES per 2 levels"
+  },
+  {
+   "from": "wind-dancer",
+   "to": "es-evasion",
+   "kind": "scales",
+   "label": "Evasion while unhit"
+  },
+  {
+   "from": "ghost-dance",
+   "to": "es-evasion",
+   "kind": "scales",
+   "label": "missing layer"
+  }
+ ],
+ "groups": [
+  {
+   "id": "from-screenshots",
+   "label": "From the screenshots",
+   "note": "Hollow Form with Whirling Assault, Killing Palm, Well of Power, the Stone-Fist Lochtonial and the ES/Evasion order",
+   "nodes": [
+    "hollow-form",
+    "whirling-assault",
+    "killing-palm",
+    "well-of-power",
+    "way-of-the-stonefist",
+    "lochtonial-caress",
+    "es-evasion"
+   ]
+  },
+  {
+   "id": "charge-bank",
+   "label": "Charge bank",
+   "note": "Where the Power Charges come from and how many fit",
+   "nodes": [
+    "power-charges",
+    "hollow-form-technique",
+    "max-charge-notables"
+   ]
+  },
+  {
+   "id": "copies-payoff",
+   "label": "Copies and payoff",
+   "note": "",
+   "nodes": [
+    "hollow-copies",
+    "boss-damage",
+    "rend"
+   ]
+  },
+  {
+   "id": "open-picks",
+   "label": "Open picks",
+   "note": "The fourth ascendancy choice and missing defences",
+   "nodes": [
+    "way-of-the-mountain",
+    "hollow-focus",
+    "wind-dancer",
+    "ghost-dance"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Max-charge notables are gone",
+   "detail": "The Off-Meta Alchemist's fact-check shows that Lust for Power, The Power Within and Gift of the Plains are +1 nodes, which line 806 removes, so only Overflowing Power remains, at +1. The Pinnacle Bosser, Diablo Convert and Hardcore Survivalist agree that '5–6 charges' is really about 4.",
+   "severity": "high",
+   "source": "critics",
+   "factcheck": true,
+   "nodes": [
+    "max-charge-notables",
+    "power-charges"
+   ]
+  },
+  {
+   "title": "Chaos resistance far too low",
+   "detail": "Every critic flagged the 0% early and 20% endgame chaos target as the lowest in the round, for a channeller that stands still on an ES pool. The Hardcore Survivalist and Guide Writer add that 1.8k Life under 2.5–3k ES, with 23 Runic Ward, is a thin pool.",
+   "severity": "high",
+   "source": "critics",
+   "factcheck": false,
+   "nodes": [
+    "es-evasion"
+   ]
+  },
+  {
+   "title": "Mountain instead of Hollow Focus",
+   "detail": "The judge rates Way of the Mountain as worse than the guide's Hollow Focus Technique and lists Hollow Focus as missed. Fresh Exile, the Diablo Convert and the Guide Writer all object to spending points on a pick the author admits is a mystery.",
+   "severity": "high",
+   "source": "both",
+   "factcheck": false,
+   "nodes": [
+    "way-of-the-mountain",
+    "hollow-focus"
+   ]
+  },
+  {
+   "title": "Supercritical without crit maths",
+   "detail": "The Diablo Convert, Guide Writer and Off-Meta Alchemist note that 20% less crit chance is taken with no stated crit chance, so it may be a net loss. The Juiced Farmer and Hardcore Survivalist add that line 1313 only gives the 75% bonus; the 20% downside comes from the cached pre-1.0 page.",
+   "severity": "medium",
+   "source": "critics",
+   "factcheck": false,
+   "nodes": [
+    "hollow-form"
+   ]
+  },
+  {
+   "title": "Rend, Pounce, Ghost Dance missed",
+   "detail": "The judge lists Rend, Pounce, Ghost Dance, Charge Regulation and the weapon-set split as parts of the guide this build never reached. Ghost Dance would also answer the critics' 'no layer against hits that land' complaint.",
+   "severity": "medium",
+   "source": "guide",
+   "factcheck": false,
+   "nodes": [
+    "rend",
+    "ghost-dance"
+   ]
+  },
+  {
+   "title": "Boss DPS rests on guesses",
+   "detail": "The Pinnacle Bosser says the 10.8k figure leaves out spin time on top of an untested copy rate. The Juiced Farmer and Guide Writer note that bosses with no adds are listed as a risk with no fix, so re-banking with Killing Palm stalls.",
+   "severity": "medium",
+   "source": "critics",
+   "factcheck": false,
+   "nodes": [
+    "boss-damage",
+    "killing-palm",
+    "hollow-copies"
+   ]
+  }
+ ],
+ "beyond": [
+  {
+   "title": "Max-charge notables as targets",
+   "detail": "The build names maximum Power Charge notables as tree targets, which the guide does not. Each extra charge means more copies per channel. In 1.0 they are +1 at best and mostly removed, so check which ones survive on the 1.0 tree before pathing.",
+   "value": "low",
+   "nodes": [
+    "max-charge-notables",
+    "power-charges"
+   ]
+  }
+ ]
+}

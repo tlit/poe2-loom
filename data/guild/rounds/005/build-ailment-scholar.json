@@ -1,0 +1,299 @@
+{
+ "id": "005-ailment-scholar",
+ "round": 5,
+ "persona": "ailment-scholar",
+ "personaName": "The Ailment Scholar",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "The Last Breath Ledger: Chaos-Fed Flameblast Ignite Chayula",
+  "pitch": "In 1.0 Flameblast has no cooldown, and it releases one huge 10-stage fire nova whose Ignite does the killing. The Acolyte's purple Flames of Chayula add Chaos damage to that hit, and the new Unravelling choice lets that Chaos count towards Ignite magnitude. The self-ignite loop then cashes in each old Ignite just before the next release overwrites it, so a consumption that would normally cost damage costs almost nothing.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Waking Dream, then Choice of Power, then Unravelling (choice: Your Chaos Damage also contributes to Flammability and Ignite Magnitudes), then Chayula's Gift",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Waking Dream",
+    "why": "Grants Into the Breach, the source of Flames of Chayula, which are Remnants. Every Flame you pick up both stacks the Chaos buff and triggers Explosive Transmutation. 1.0 makes it the prerequisite for Unravelling (patch line 759)."
+   },
+   {
+    "order": 2,
+    "node": "Choice of Power",
+    "why": "All Flames are Purple: a stacking buff of 7% of damage as extra Chaos for 8 s, up to 10 stacks. Its 50% increased Remnant effect makes that 10.5% per stack. At 4 stacks on a boss plus the 4% small node, Flameblast gains 46% of its damage as extra Chaos; with 10 stacks in maps it is 109%. The 50% extra pickup range is a downside here (see playstyle)."
+   },
+   {
+    "order": 3,
+    "node": "Unravelling",
+    "why": "The 1.0 multi-choice (lines 759–761). Take 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes'. The purple Chaos then joins the Fire in the Ignite base. At 4 stacks the Ignite base goes from 6,908 to 9,450 per release, ×1.37. At 10 stacks in maps it is about ×1.8. This node is the reason for the Choice of Power above it."
+   },
+   {
+    "order": 4,
+    "node": "Chayula's Gift",
+    "why": "+10% maximum Chaos Resistance and Chaos Resistance doubled, and in 1.0 also 20% of Physical damage taken as Chaos (line 763). With the Hollow Mask's +13% Chaos, about 40% from the tree doubles to the 85% cap, so a fifth of every physical hit is taken against 85% resistance."
+   }
+  ],
+  "engine": "Damage. Flameblast (gem 20: 244–367 Fire, 75% more damage per stage, 10 stages, cached page) is channelled to 10 stages and released. In 1.0 its 10 s cooldown is gone (line 896, released), so it can be released again at once. One release is a single Hit. Its Fire part plus the purple extra Chaos sets one big Ignite, because Unravelling lets the Chaos count. The Ignite lasts 5 s in 1.0 (line 543), and 4 s under Ignite II's 25% faster damage. A release comes every 2.27 s, so the Ignite never drops. Main damage feeds the loop. Each release Ignites the boss, so Fireflower hits you for 100 Fire. That Fire hit uses a Ruby Charm (Used when you take Fire damage from a Hit; 20 of 40 charges). The charm use sets off Bijouborne's Cast on Charm Use, which recasts Flammability on the boss. The Ignite is also the fuel for Elemental Discharge. The loop feeds main damage back. Purple Flames of Chayula are the Chaos that Unravelling turns into Ignite magnitude. Ancient Blooms from The Hollow Mask's Wildwood's Gifts restore 5 charm, 5 life-flask and 5 mana-flask charges per pickup (hidden stats on the cached page). That keeps the Ruby charged and both flasks running. Picking up any Remnant triggers Explosive Transmutation at the Remnant's spot (1.8 m radius). Elemental Discharge there consumes the Ignite and deals Fire scaled by the gem level (1.0, line 1193). The scholar's point: Ignites do not stack, and each release overwrites the old one. So the old Ignite's last 0.3 s is worth almost nothing, and consuming it then turns a dying Ignite into a free Discharge. A pickup 2 s earlier would throw away 2 s of a 13k/s Ignite. That is why the playstyle says where to pick up.",
+  "skills": [
+   {
+    "name": "Flameblast",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Searing Flame II",
+     "Ignite II",
+     "Burgeon II"
+    ],
+    "why": "The 10-stage release is both the boss Hit and the source of the Ignite. Searing Flame II: 20% less Hit damage, 75% more Ignite magnitude (line 1298). Ignite II: 40% more Flammability magnitude, so the boss is reliably Ignited, and Ignites deal damage 25% faster (line 1230). Burgeon II: 20% more damage per second channelled, up to 40% (cached page). At a 1.67 s channel that is ×1.33. Stopped at three supports on purpose: Ignite II and Burgeon II are each 120% cost multipliers, and the mana line below is already break-even."
+   },
+   {
+    "name": "Explosive Transmutation",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Elemental Discharge"
+    ],
+    "why": "The theme's consumer. It triggers on every Remnant pickup and costs 7–30 Ward (cached page). Elemental Discharge stops it Igniting and makes it consume Ignite to trigger Discharge, with a 1 s cooldown. Its explosion is only 1.8 m round the Remnant, so a pickup away from the boss consumes nothing. That is the timing lever."
+   },
+   {
+    "name": "Wildwood's Gifts",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by The Hollow Mask at level 2: one Ancient Bloom every 1.39 s within 8.5 m. Each Bloom restores 5 charm, 5 life-flask and 5 mana-flask charges. This is the charm and flask engine on a lone boss."
+   },
+   {
+    "name": "Into the Breach",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by Waking Dream. It makes the Flames of Chayula that Choice of Power turns Purple."
+   },
+   {
+    "name": "Cast on Charm Use",
+    "role": "trigger",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by Bijouborne. It holds Flammability, so every Ruby Charm use, which is every Fireflower self-hit, puts the curse back on the boss. The curse is not counted in the DPS below."
+   },
+   {
+    "name": "Flammability",
+    "role": "utility",
+    "set": 1,
+    "supports": [],
+    "why": "Socketed in Cast on Charm Use. Its value is not counted in the maths until a day-one test shows its 1.0 numbers. Its job is to keep Flammability on the boss for the first release after a phase change."
+   },
+   {
+    "name": "Incinerate",
+    "role": "clear",
+    "set": 1,
+    "supports": [],
+    "why": "The levelling stand-in (L6) until Flameblast at level 52. In 1.0 it deals 39–201.4 Fire per second at gem levels 9–20 (line 905) and Ignites on its own. Searing Flame II, Ignite II and Burgeon II go here while levelling, then move to Flameblast at 52 (gem move: all three, same order). Drop Incinerate after the move."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "amulet",
+    "name": "Fireflower",
+    "why": "Take 100 Fire Damage when you Ignite an Enemy: the self-hit that uses the Ruby Charm. +1–4 to Level of all Fire Skills lifts Flameblast past gem 20 (not counted in the maths). 30–40% increased Mana Regeneration Rate is half of what keeps the channel running.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "The Hollow Mask (Runemastered for 54 Runic Ward if the runeforge keeps its mods)",
+    "why": "Grants Wildwood's Gifts. Also +60–80 Life, 15% additional Physical Damage Reduction and +13% Chaos Resistance (doubled by Chayula's Gift). Its −10% all Elemental Resistances must be covered on rings and boots.",
+    "required": true
+   },
+   {
+    "slot": "belt",
+    "name": "Bijouborne",
+    "why": "Cast on Charm Use, +2 Charm Slots, and two lines of 20–30% increased Charm Charges gained: 40–60% more charges from every Bloom.",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Empire's Grasp (Runemastered for 49 Runic Ward)",
+    "why": "In this build it is the armour piece: 396–475 Armour and 30–50 Life on kill. Its 1.0 rebalance removes the 10–20% Global Physical Damage (line 395), which costs this build nothing. Flameblast does not knock back, so 'Knockback direction is reversed' and the new Sundered Armour clause do nothing here. I say so rather than inventing a pull.",
+    "required": true
+   },
+   {
+    "slot": "weapon",
+    "name": "Rare Staff: +Level of all Fire Spell Skills, increased Fire Damage, increased Cast Speed",
+    "why": "Gem levels and cast speed are the two biggest Flameblast stats on gear. Any caster staff will do; one with +3 fire spell levels is the upgrade.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Armour or Armour/Energy Shield chest with Stone Runes, +Life, Fire Resistance",
+    "why": "Stone Runes add +140 Stun and Ailment Threshold each (line 1377), which matters for a build that stands still for 1.67 s at a time.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: Fire and Cold Resistance, Life, Mana",
+    "why": "Covers the Hollow Mask's −10% resistances.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: Lightning Resistance, Life, increased Mana Regeneration Rate",
+    "why": "Fills the mana gap described below.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare boots: Movement Speed, Life, Resistances",
+    "why": "Getting to Blooms between releases.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Ruby Charm",
+    "why": "Used when you take Fire damage from a Hit, so Fireflower uses it. +25% Fire Resistance for 4 s, cut by Bijouborne's 10–50% reduced duration. Each use triggers Cast on Charm Use.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Ruby Charm",
+    "why": "A second one, so a release still triggers Cast on Charm Use when the first is short of its 20 charges.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Kept running by Blooms (5 charges each). This is the lone-boss recovery.",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Covers the channel's mana deficit; refilled by Blooms.",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "increased Magnitude of Ignite",
+    "why": "Multiplies the main damage directly. 60% from the tree is priced in.",
+    "nodes": []
+   },
+   {
+    "keyword": "Ignite Speed",
+    "why": "1.0 adds 8 new Ignite Speed and Fire Damage notables in the Mercenary area (line 796). Faster Ignite is more DPS, and with a 2.27 s cycle the shorter duration costs nothing.",
+    "nodes": []
+   },
+   {
+    "keyword": "increased Fire Damage",
+    "why": "Raises the Hit, and so the Ignite base. 150% from Fire and Spell damage combined is priced in.",
+    "nodes": []
+   },
+   {
+    "keyword": "increased Cast Speed",
+    "why": "Fewer seconds per 10 stages. 25% is priced in. Note that it also raises Flameblast's mana per second.",
+    "nodes": []
+   },
+   {
+    "keyword": "increased Mana Regeneration Rate",
+    "why": "The channel is mana break-even at 80% from the tree.",
+    "nodes": []
+   },
+   {
+    "keyword": "Chaos Resistance",
+    "why": "Chayula's Gift doubles it. About 40% from tree and gear reaches the cap.",
+    "nodes": []
+   },
+   {
+    "keyword": "increased Armour / Stun Threshold",
+    "why": "The layer that never gets spent, and stun safety while channelling.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Life about 5,000 at endgame (tree plus Hollow Mask 60–80 plus rares). This is the pool.",
+   "Armour about 2,500 (Empire's Grasp 396–475 base with 150–200% local, plus body) and 15% additional Physical Damage Reduction from the Hollow Mask. Nothing ever spends this layer.",
+   "Chaos Resistance 85% (capped via Chayula's Gift), and 20% of Physical taken as Chaos (1.0 Chayula's Gift).",
+   "Fire Resistance 75%, plus Ruby Charm +25% Fire Resistance for 2–3.6 s after each release (raises resistance towards the cap). Fireflower's self-hit is about 25 after resistance.",
+   "Stone Runes: +140 Stun and Ailment Threshold each (line 1377). This answers Heavy Stun interrupting the channel.",
+   "Lone-boss recovery: a Life Flask fed 5 charges per Bloom. One Bloom every 1.39 s is about 3.6 charges/s, so roughly one flask every 3 s (charges per use from memory). Life on kill is not counted."
+  ],
+  "progression": {
+   "levelling": "Acts 1–3: Incinerate with Searing Flame II, Ignite II and Burgeon II as soon as they drop. Incinerate Ignites on its own, so the Ignite primer is there from Act 1. Wear The Hollow Mask from level 5 for Blooms and flask charges. First trial: Waking Dream, then Choice of Power. Second trial: Unravelling (Chaos contributes to Ignite). From then on the purple Chaos feeds Incinerate's Ignites. Fireflower, Bijouborne and Empire's Grasp come in at levels 44–52, which is when Explosive Transmutation and Elemental Discharge (Ward from the runemastered pieces) and the Ruby Charm with Cast on Charm Use start.",
+   "earlyMaps": "Level 52+: Flameblast. Move all three supports from Incinerate in the same order; Incinerate leaves the bar. Gem 16–17 (139–209 to 160–241 base), with no quality ailment bonus counted and about 80% increased Fire Damage. Roughly 1,600 Hit plus 3,500 Ignite per 10-stage release on bosses, so about 3–4k boss DPS. Chayula's Gift with the third trial.",
+   "endgame": "Gem 20 Flameblast with 20% quality, 150% increased Fire/Spell, 60% increased Ignite magnitude, 25% cast speed. One-timeline boss figures are in the playstyle. Upgrades: +3 fire-spell staff, Fireflower rolled +4, and Ignite Speed notables from the Mercenary area."
+  },
+  "playstyle": "WHAT YOU PRESS: hold Flameblast for about 1.67 s (10 stages; the nova ring stops growing at 6 m), then release. Repeat. That is one button plus dodge roll and two flasks; everything else is automatic. ON SCREEN: Flameblast's stage counter sits on your buff bar (memory: a number climbing to 10). The purple Flames of Chayula stack shows as a buff with a count; aim to hold 4 or more on bosses. WHERE TO PICK UP (the consumption rule): Blooms and Flames are picked up by walking over them. Choice of Power's +50% range makes this easier to trigger by accident. Pick up anything that is NOT under the boss freely: Explosive Transmutation goes off there, hits nothing, and the Ignite is safe. For anything at the boss's feet, step onto it only during the last stage before you release. That spends the old Ignite on Elemental Discharge just before the new release overwrites it. Default: if unsure, leave a boss-side Remnant until your next release. FLASK RULE: press Life at 60% Life, and Mana whenever the orb is below a third mid-channel. Blooms refill both. ONE TIMELINE, BOSS (pre-mitigation, gem 20, 4 purple stacks). Cycle = 2.5 s base channel ÷ (1.2 quality × 1.25 cast speed) = 1.67 s, plus 0.6 s release animation = 2.27 s. Hit = 305.5 avg × 8.5 (10 stages × 75%, additive per stage; memory) × 1.33 Burgeon II = 3,454 base. Fire 3,454 × 2.5 = 8,635. Chaos 3,454 × 0.46 × 2.0 generic = 3,178. Both ×0.8 Searing Flame II = 9,450 per release, so Hit DPS = 4,160. Ignite base 20%/s of the Hit (memory) = 1,890, × 1.75 Searing × 2.0 Flameblast quality (10% more ailment magnitude per stage × 10, read as additive: speculative) × 1.25 Ignite II faster × 1.6 increased magnitude = 13,230/s. With 100% uptime and one consumption every second cycle, costing 0.3 s of 4.54 s, that is ×0.93 = 12,300. TOTAL about 16.5k boss DPS. Elemental Discharge is upside and not counted, because its 1.0 numbers are unknown. FLOOR (0 purple stacks, quality term ×1.0, no Discharge): Hit 3,140 + Ignite 4,990 = about 8.1k. RESOURCES (net income on a lone boss). Mana: Flameblast 57.5/s × 1.2 × 1.2 (two 120% supports) × 1.5 (cast speed raises cost) = 124/s while channelling, × 74% channel share = 92/s average. Regen: 1,200 Mana × 4% (memory) × (1 + 0.35 Fireflower + 0.8 tree) = 103/s. Net +11/s; Searing Flame's cost multiplier, if any, is unread and could turn it to about −10/s, which the Bloom-fed Mana Flask covers. Ward: about 103 from the two runemastered pieces, 30 per Explosive Transmutation at gem 20, so 3 explosions per full bar. Recharge rate is unknown (memory), so all Discharge damage stays out of the floor. Life: Fireflower is about 0.5 self-hits/s × 25 after resistance = −13/s against a Bloom-fed flask. Charm charges: each Bloom gives 5 × 1.5 (Bijouborne) = 7.5 charges every 1.39 s = 5.4/s. The Ruby wants 20 per release, every 2.27 s = 8.8/s, so one Ruby fires on about 60% of releases. The second Ruby makes up the rest; when neither has charges, Flammability waits for the next one. FEEL: a slow, deliberate breathe-in, breathe-out caster. A 6 m sunburst, purple sparks, boss-side pickups timed like a metronome.",
+  "budget": "mid",
+  "difficulty": 4,
+  "risks": [
+   "Flameblast's 1.0 quality line ('10% more Magnitude of Damaging Ailments per Stage', line 639) is priced as ×2.0 at 10 stages. If it compounds it is ×2.59 (about +3.8k). If it applies only once it is ×1.1, and endgame drops to about 10k.",
+   "Whether Fireflower's self-damage counts as 'Fire damage from a Hit' for Ruby Charm is unconfirmed. If not, Cast on Charm Use needs a charm with another condition, and Flammability falls back to a manual cast (one more button).",
+   "Spirit is not confirmed: about 110–115 available (memory: about 100 from the campaign, plus Fireflower 10–15). Explosive Transmutation 30, Wildwood's Gifts after the mask's 80–100% efficiency perhaps 10–15, Into the Breach and Cast on Charm Use unknown. Drop order if it does not fit: Cast on Charm Use's curse first, then Explosive Transmutation (the loop's damage is upside, not floor), never Into the Breach.",
+   "How fast Flames of Chayula appear on a lone boss is from memory. The 4-stack boss figure is an estimate; at 0 stacks Unravelling adds only the 4% node, and DPS falls to about 13k.",
+   "Elemental Discharge's 1.0 rescale (line 1193) has no published numbers yet.",
+   "Base Ignite at 20% of the Hit per second is from memory, not from a 1.0 line."
+  ],
+  "evidence": [
+   {
+    "claim": "Flameblast's cooldown is removed in 1.0",
+    "source": "data/poe2db/pre/Version_1.0.0.txt line 896",
+    "rank": "released"
+   },
+   {
+    "claim": "Flameblast gem 20: 244–367 Fire, 75% more damage per stage, 10 stages, 57.5 Mana per second, 0.25 s cast; quality gives more Cast Speed and (1.0) 10% more Magnitude of Damaging Ailments per Stage",
+    "source": "node tools/poe2db.mjs page \"Flameblast\" (pre-1.0 page) + line 639",
+    "rank": "released"
+   },
+   {
+    "claim": "Unravelling becomes a multi-choice that requires Waking Dream; one option is 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes'; Chayula's Gift adds 20% of Physical taken as Chaos",
+    "source": "Version_1.0.0.txt lines 759–763",
+    "rank": "released"
+   },
+   {
+    "claim": "Choice of Power: 50% increased Remnant effect, all Flames Purple; Purple Flames give 7% of damage as extra Chaos for 8 s, up to 10 stacks",
+    "source": "data/poe2db/pre/Flame_of_Chayula.txt and Acolyte_of_Chayula.txt (pre-1.0)",
+    "rank": "released"
+   },
+   {
+    "claim": "Ignite base duration 5 s in 1.0; Ignite II is 40% more Flammability Magnitude and Ignites deal damage 25% faster; Searing Flame II is 20% less Hit damage and 75% more Ignite Magnitude",
+    "source": "Version_1.0.0.txt lines 543, 1230, 1298",
+    "rank": "released"
+   },
+   {
+    "claim": "Burgeon II: 20% more damage per second channelled, up to 40%; 120% cost multiplier",
+    "source": "data/poe2db/pre/Burgeon_II.txt",
+    "rank": "released"
+   },
+   {
+    "claim": "Explosive Transmutation triggers on Remnant pickup, explodes 1.8 m at the Remnant's location and costs 7–30 Ward; Elemental Discharge consumes Ignite with a 1 s cooldown and in 1.0 scales by the supported gem's level",
+    "source": "Explosive_Transmutation.txt, Elemental_Discharge.txt, Version_1.0.0.txt line 1193",
+    "rank": "released"
+   },
+   {
+    "claim": "Wildwood's Gifts: a Bloom every 1.39 s at level 2; each restores 5 charm, life-flask and mana-flask charges. Ruby Charm uses 20 of 40 charges when you take Fire damage from a Hit. Fireflower: 100 Fire taken per Ignite. Empire's Grasp loses Global Physical Damage in 1.0",
+    "source": "Wildwood's_Gifts.txt, Ruby_Charm.txt, Fireflower.txt, Version_1.0.0.txt lines 394–396",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L3: one timeline. The 2.27 s cycle includes the release animation; Ignite and Hit are separate lines; purple stacks are priced at a 4-stack hover, not 10.",
+   "L5: Armour plus 15% Physical Damage Reduction is never spent; Stone Runes are named; recovery is the Bloom-fed Life Flask, not Life on kill.",
+   "L8: the stage counter and the purple stack count are on screen (marked memory); there is a flask rule; the gem move at 52 is given; the consumption rule has a default.",
+   "L2/L9: every support was read (Searing Flame II from line 1298, Ignite II from line 1230, Burgeon II from its cached page) and its downside counted: Searing's 20% less Hit is in the Hit sum, and the two 120% cost multipliers are in the mana line.",
+   "L6: Incinerate Ignites from Act 1, so the primer comes before Flameblast.",
+   "L10: notables used at each stage come before it (Unravelling at trial 2, before maps).",
+   "L11/L13: floor DPS given, net Mana, Ward, Life and charm income per second given, and day-one tests (quality-line maths, Ruby trigger, Flame rate) are ones that change the plan.",
+   "L14: the central design rule. Elemental Discharge consumes the Ignite, so it is only allowed in the last 0.3 s before an overwrite, and the cost (×0.93) is in the total.",
+   "L15: Spirit line and drop order given; early-maps numbers quoted at gem 16–17.",
+   "L4: no support halves Fire or Ignite. Searing Flame II's less Hit is accepted because the build is sold on the Ignite.",
+   "L12: Elemental Discharge goes on Explosive Transmutation, the gem that actually hits and consumes; its damage is left out until tested.",
+   "L1: each support appears once.",
+   "L7: partly broken on purpose. The four theme uniques are required by the round; everything else is rare."
+  ],
+  "inCharacter": "One reads Unravelling's new line twice: 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes.' Choice of Power has been making Chaos all along, and now it lands in the Ignite base instead of leaving it, ×1.37 on a boss, by my count. Elemental Discharge is the trap the other drafts fell into. A consumed Ignite is gone, so I spend only the one the next release would overwrite anyway, and I do not count it twice."
+ },
+ "run": {
+  "secs": 321,
+  "lookups": 12,
+  "cost": 1.3876987,
+  "agent": "claude"
+ }
+}

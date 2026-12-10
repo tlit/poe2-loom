@@ -1,0 +1,335 @@
+{
+ "round": 2,
+ "persona": "alchemist",
+ "personaName": "The Off-Meta Alchemist",
+ "kind": "streamer",
+ "reviews": [
+  {
+   "build": "002-bosser",
+   "scores": {
+    "fun": 4,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 8,
+   "plaudits": [
+    "It finally shows the maths properly. The stage bonus is worked out as one multiplier (1 + 0.4 × 4 = 2.6), Crushing Impacts is averaged to about ×1.1 with an uptime estimate, and Mountain Splitter is honestly cut to +0.2.",
+    "The best use of line 808 in the round. Surpassing Aftershock chance turns each 100% into a whole extra full-stage hit, and the build names that as the steepest stat to buy.",
+    "Steadfast II, Stone Runes and a Thawing Charm make a real three-part answer to Freeze during the channel. This is the death last round's builds ignored.",
+    "The rare mace comes first, and the Hymn is costed as an 18% upgrade that only counts if the dummy test passes. That is the right humility for this build."
+   ],
+   "criticisms": [
+    "There is hits-per-release maths but no release cadence. Supercharged Slam has its own fixed attack time, a 1 s minimum channel, and channel time per stage that attack speed cannot modify. Without seconds per release, 3.7× gem base is not yet a boss DPS figure.",
+    "The engine text breaks off mid-sentence ('falls to about 4.65 + 5×2.6 ... precisely:'). A newcomer will stumble on that line in the middle of the maths.",
+    "Mountain Splitter is offered as a later swap, but the evidence wording says 'non-Fissure Slam'. Whether Supercharged Slam's staged Aftershocks interact with it at all is unchecked.",
+    "The 40% Heavy Stun uptime on pinnacles is a guess, and that guess underpins both Crushing Impacts and Boneshatter's charges. Quality now gives only 100% more Stun Buildup instead of 300%, so 40% could be generous."
+   ],
+   "suggestions": [
+    "Add a line on seconds per 4-stage release (about 1 s base channel plus stages, unscalable by attack speed) and divide by it to give per-second boss damage.",
+    "Fix the broken sentence in the engine paragraph.",
+    "If tree Stun Buildup is scarce on the 1.0 tree, swap Fist of War II for something that adds stun buildup.",
+    "Count Boneshatter's own hit and Heavy Swing's 35% more in the boss total. Right now the finisher adds nothing to the number."
+   ],
+   "factcheck": [
+    {
+     "claim": "Supercharged Slam: 40% more Damage with Hits per stage, 1 Aftershock per stage, and the Aftershock section repeats the 40% per stage",
+     "verdict": "ok",
+     "note": "poe2db page (pre-1.0) lists '40% more Damage with Hits for each stage' under both Impact and Aftershock, plus 'Releases 1 Aftershock per Stage' and 'Maximum 3 Stages', with +1 from quality."
+    },
+    {
+     "claim": "Quality stun buildup cut to 100% more (line 679), and the skill can be charged while moving (line 931)",
+     "verdict": "ok",
+     "note": "Both lines read in full in Version_1.0.0.txt."
+    },
+    {
+     "claim": "Steadfast II: 100% more Ailment Threshold and 50% more Stun Threshold while channelling",
+     "verdict": "ok",
+     "note": "poe2db page matches word for word (pre-1.0 numbers). It also has a 110% cost multiplier, which the build does not mention."
+    }
+   ],
+   "comment": "Oh, this is lovely: an extra Aftershock is a whole extra copy of the 2.6× slam, so each 100% of chance is pure gold. Now tell me how many seconds one release takes, and I'll believe the boss number."
+  },
+  {
+   "build": "002-diablo",
+   "scores": {
+    "fun": 4,
+    "power": 2,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 2,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "Generator, spender, ultimate and dash in four buttons is a clean, readable loop. Rolling Slam now primes from Act 1, so the Boneshatter primer gap is gone.",
+    "Every support appears once, and whole patch lines are carried over: Hammer of the Gods drops to 20% chance not to consume Glory, Leap Slam gets a 0.65 s minimum, and Boneshatter's attack time changes.",
+    "Timing the Hammer to land inside the Heavy Stun window is a genuinely smart answer to the 2.5 s fall that cannot be scaled."
+   ],
+   "criticisms": [
+    "Impact Shockwave cannot go on Rolling Slam. It supports Melee Strike and Wind Attack skills only (poe2db lists Boneshatter, Disengage and similar). Rolling Slam is a Slam, so that socket is empty in practice.",
+    "Boss damage of '350–450% of weapon damage per second' rests on two unchecked guesses: priming a pinnacle in 8 s, and one Heavy Stun filling 20 Glory. If either fails, the ultimate rarely fires.",
+    "Brutality II on Hammer of the Gods assumes the hammer is all Physical. If any part of it is Elemental, that 50% less lands on your biggest hit.",
+    "No defence layer is above 'speculative, not calculated', and the 10k Armour target has no source behind it."
+   ],
+   "suggestions": [
+    "Move Impact Shockwave to Boneshatter, its intended home. Give Rolling Slam Magnified Area I or a Physical damage support instead.",
+    "Read the Hammer of the Gods gem for its damage type before keeping Brutality II on it. Heavy Swing (35% more Melee Physical) is a safer pick if it is Physical melee.",
+    "Add Infernal Cry as an optional fifth button so the 1.0 Empowered-Slam Aftershock stats work for you.",
+    "Give a Glory figure for one Unique Heavy Stun, or call the Hammer an every-second-window button."
+   ],
+   "factcheck": [
+    {
+     "claim": "Impact Shockwave on Rolling Slam, 'a slam that actually causes Heavy Stuns'",
+     "verdict": "wrong",
+     "note": "The poe2db Impact Shockwave page says 'Supports Melee Strike Skills and Wind Attack Skills'. Rolling Slam is a Slam."
+    },
+    {
+     "claim": "Hammer of the Gods: 20% chance not to consume Glory, and the Hammerfall duration cannot be scaled",
+     "verdict": "ok",
+     "note": "Lines 651 and 922, read in full."
+    },
+    {
+     "claim": "Rolling Slam gets 20% more Area of Effect in place of Break Armour",
+     "verdict": "ok",
+     "note": "Line 667: '20% more Area of Effect (previously Break Armour equal to 40% of Physical Damage Dealt)'."
+    }
+   ],
+   "comment": "A tidy Barbarian rotation, but one support socket holds a gem that doesn't fit the skill, and the ultimate depends on a Glory guess. Fix the socket and measure the Glory, and it's a perfectly honest starter."
+  },
+  {
+   "build": "002-farmer",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 4
+   },
+   "overall": 6,
+   "plaudits": [
+    "A clever damage-type split from one bow. Lightning Arrow converts the Physical, Spiral Volley keeps it, and Brutality I's downside has nothing left to halve. That is a real alchemist's trick.",
+    "Spiral Volley maths is right: (1 + 0.6 × charges) × 2, with the 10% doubling chance noted. The Sniper's Mark pop rates by crit chance are exactly the kind of costing I want.",
+    "Recovery without corpses from a Body Rune, and Briskwrap is costed as an upgrade (about 30% fewer charges without it)."
+   ],
+   "criticisms": [
+    "Lightning Penetration no longer exists in 1.0. Line 1240 says it 'Can no longer be obtained' and existing copies become Elemental Penetration. Lightning Arrow's core support is a phantom.",
+    "Lightning Arrow's third socket is left 'open', so the main clear skill runs one real support.",
+    "Leech on Lightning Arrow only applies to the arrow's 20% leftover Physical. The beams are 100% converted, so mapping recovery rests almost entirely on the flask.",
+    "Evasion at about 60–65% is an estimate with no armour or tree figures behind it. Without Briskwrap there is no second mitigation layer beyond Life."
+   ],
+   "suggestions": [
+    "Replace Lightning Penetration with Elemental Penetration (new in 1.0, numbers unknown), or with a Lightning damage support if Elemental Penetration is weak.",
+    "Fill the third Lightning Arrow socket now, for example Magnified Area I or another area support not used elsewhere, so the main clear skill is fully kitted.",
+    "Add a cheap second layer before Briskwrap: Stun Threshold plus a Wind Dancer-style evasion buff, or 'Deflection Rating' as a tree keyword."
+   ],
+   "factcheck": [
+    {
+     "claim": "Lightning Penetration: 30% Lightning Resistance penetration, used on Lightning Arrow",
+     "verdict": "wrong",
+     "note": "Version_1.0.0.txt line 1240: 'Lighting Penetration: Can no longer be obtained, existing items have been converted into the new Elemental Penetration Support.'"
+    },
+    {
+     "claim": "Spiral Volley: 60% more per Frenzy Charge, 2 chains per charge, +0.4 s Added Attack Time",
+     "verdict": "ok",
+     "note": "Line 867, read in full. Line 676 cuts the doubling chance to 10%, which the build already carries."
+    },
+    {
+     "claim": "Electrocute support no longer prevents Shock",
+     "verdict": "ok",
+     "note": "Line 1191: 'No longer has Supported Skills cannot inflict Shock.'"
+    }
+   ],
+   "comment": "The one-bow, two-damage-types trick is delicious, and I'm a little jealous. But the penetration gem has been turned into a different one in 1.0, so the main button is a support short."
+  },
+  {
+   "build": "002-fresh",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 2,
+    "clarity": 4,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "Finding that the Fire-Infused Comet deals Fire, then using the Cold-to-Elemental Penetration conversion to cover both rocks, is real detective work.",
+    "The cast-time maths is now correct: Comet's +1 s is gone (line 899), so cast speed scales the whole 2.4 s, and Spell Echo's 30% less is applied in the right place.",
+    "Avoiding Supercritical and Controlled Destruction because they starve Tempest Caller shows the L4 lesson really took."
+   ],
+   "criticisms": [
+    "Defence is still mostly Energy Shield at a guessed 3,000, and three of the eight 'layers' (Chill, Freeze, Force of Will sharing the Comet mana pool) are not mitigation.",
+    "The boss combo is Frost Bomb, Living Bomb, Comet, which is three casts before damage, about 1.9 s per Comet pair, all standing still. There is no boss damage-per-second figure (L3).",
+    "Comet is listed as the pack button 'on big packs' while also being single-target. With roughly 1 s per rock it is slow for maps, so Frostbolt carries all of the clear on one support."
+   ],
+   "suggestions": [
+    "Take Indomitable Will once its numbers are confirmed. It turns the Energy Shield and Mana pools into Stun and Ailment Threshold, which protects the long cast.",
+    "Give a rough boss figure: Comet average × 2 per ~1.9 s, with Exposure and an estimate of Elemental Storm procs.",
+    "Add a second support to Frostbolt that isn't used elsewhere, to strengthen mapping."
+   ],
+   "factcheck": [
+    {
+     "claim": "Comet: 2.4 s base cast time and no more +1 s to Total Cast Time",
+     "verdict": "ok",
+     "note": "Line 899, read in full."
+    },
+    {
+     "claim": "Cold Penetration has been converted into Elemental Penetration",
+     "verdict": "ok",
+     "note": "Line 1168. Fire Penetration (1209) and Lightning Penetration (1240) were converted the same way."
+    },
+    {
+     "claim": "Rapid Casting III: 10% increased Cast Speed for each different Spell cast in the last 8 s",
+     "verdict": "ok",
+     "note": "poe2db page wording matches (pre-1.0). Whether a triggered Elemental Storm counts as 'Cast' is still unverified, as the build says."
+    }
+   ],
+   "comment": "You found the secret yourself: the big rock is secretly a fire rock! The maths is honest now. Give me a boss number and a real second layer, and the giant rock earns its keep."
+  },
+  {
+   "build": "002-guide-writer",
+   "scores": {
+    "fun": 3,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 5,
+    "originality": 3,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "The best read of line 919 in the round. Cracks can now stack on a standing boss, and that is correctly named as the main 1.0 gain.",
+    "The multiplier chain is averaged and labelled as a floor, with honest 1.0x–1.5x bounds on Ancestral Empowerment. That is good uncertainty handling.",
+    "Handedness is settled with sources (Plated and Crown Mace are one-handed), and the staged progression needs no uniques. It's very newcomer-friendly."
+   ],
+   "criticisms": [
+    "Fist of War III cannot go on Boneshatter. poe2db says it 'Supports Slams you use yourself', and Boneshatter is a Strike, so the finisher has an empty socket.",
+    "The 'about 6.3 impact units per swing' assumes every crack erupts on the boss. Cracks are limited to 2–4 (+2 from quality) and detonate on a timer, so sustained output is capped by the Limit divided by the detonation time, not by swing speed.",
+    "Armour Break is averaged at 80% uptime with Armour Breaker as the only source. That is a lot of button time on a pinnacle and is not costed against Earthquake swings."
+   ],
+   "suggestions": [
+    "Replace Fist of War III on Boneshatter with Heavy Swing (35% more Melee Physical, 10% less Attack Speed). It is a Melee Attack support and fits the finisher.",
+    "Move Fist of War III onto Earthquake (it is a Slam) in place of Magnified Area I on bosses, or keep it as a boss-only swap.",
+    "Express crack throughput as 'Limit eruptions per detonation window' once the 1.0 detonation time is known."
+   ],
+   "factcheck": [
+    {
+     "claim": "Fist of War III on Boneshatter gives a free Ancestral Boost every 10 s",
+     "verdict": "wrong",
+     "note": "The poe2db page says it 'Supports Slams you use yourself'. The 10 s cooldown is right (1.0 change), but Boneshatter is a Strike."
+    },
+    {
+     "claim": "Earthquake can lay Jagged Ground on an existing patch, eruption is a detonation time, attack speed 100% of base plus 0.2 s added",
+     "verdict": "ok",
+     "note": "Line 919, read in full, including the lost 100% increased Jagged Ground magnitude, which the build carries."
+    },
+    {
+     "claim": "Earthbreaker 35% Surpassing Aftershock chance",
+     "verdict": "ok",
+     "note": "Line 604."
+    }
+   ],
+   "comment": "Stacked cracks under a standing boss is exactly the kind of quiet interaction I love to see someone notice. Shame about the Fist of War socket, because Boneshatter isn't a slam, darling."
+  },
+  {
+   "build": "002-returner",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 5,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "Ice Armour on allies, then a Roar that consumes Freeze 'on enemies and allies', is the most alchemist-flavoured interaction in the round. It comes from a bug-fix line (1662) nobody else read.",
+    "Cutting Brutality II and Feeding Frenzy II for exactly the right reasons, and putting the Spirit tables in the open, makes this an honest rebuild.",
+    "The Ice Armour uptime is costed (4 s duration on a 6 s cooldown, about 67%, then 3 s with Commandment). This matches the 1.0 numbers."
+   ],
+   "criticisms": [
+    "The whole signature rests on 'treated as Frozen' counting for a Consume effect. 'Treated as Frozen for other effects' might cover only conditional bonuses, not being consumed. It is untested, as the build admits, but the fallback paragraph breaks off mid-thought ('swap Commandment for Minion Mastery's place... no').",
+    "There is no boss damage figure. You get ~640 per blast, but how many armoured allies a Roar hits is open. With 3 Frost Mages' worth of armour only on a few skeletons, it may be 2–4 blasts.",
+    "Personal defences are thin: Life at 4–4.5k as a guess and 1,500 Armour, while the Covenant drains the little Energy Shield you have."
+   ],
+   "suggestions": [
+    "Write the fallback cleanly: a Brute-only variant with Minion Mastery moved, and give its expected loss.",
+    "Give a blasts-per-Roar estimate. Count which minions the Frost Mage targets and how many are in range when the Roar fires.",
+    "Add a personal layer that does not depend on the army, such as Armour on every slot plus a block-capable Focus, or a Mana-to-Life keyword."
+   ],
+   "factcheck": [
+    {
+     "claim": "Ice Armour makes its targets 'treated as Frozen for other effects' (line 1662)",
+     "verdict": "ok",
+     "note": "Line 1662 says exactly that, as a bug fix."
+    },
+    {
+     "claim": "Ice Armour cooldown 6 s, duration 4 s; Roar 326–489 Cold at gem 20, cooldown 3 s, Brutes 20% more damage",
+     "verdict": "ok",
+     "note": "Lines 950–951. The previous cooldown was 12 s, not 6 s as the uptime paragraph implies, but the 1.0 figures are right."
+    },
+    {
+     "claim": "Shattering Roar 'Consumes Freeze on enemies and allies'",
+     "verdict": "unverified",
+     "note": "Grep of the cached Skeletal Brute poe2db page for 'Consum' and 'Freeze' returned nothing. The Command's own text may be on a sub-page. Unconfirmed."
+    }
+   ],
+   "comment": "Frozen allies as bombs, a real alchemist's dream, and I'm cheering. Now tell me how many skeletons each Roar actually pops, and finish that fallback sentence."
+  },
+  {
+   "build": "002-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 5,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 4
+   },
+   "overall": 7,
+   "plaudits": [
+    "Three layers that need no charges (Block with Turtle Charm, Armour, Wooden Wall at 30%), each with a number. The 49% expected-damage sum at 60% Block is exactly the costing I want.",
+    "The Biting Gale is costed as a bonus layer, and the Molten Tenet / Brutality I clash is flagged and sized. Whole lines were read.",
+    "Turtle spirit plus Boneshatter charges feeding Deflection is a neat loop few would assemble."
+   ],
+   "criticisms": [
+    "Boss damage is low, and the build says so: about 4–6k averaged DPS. That is honest, but on a pinnacle with enrage it is close to unplayable.",
+    "The Turtle spirit from Answered Call is unconfirmed as a choice, and it is load-bearing for the 'charge every 6 s' recovery of Deflection.",
+    "Ancestral Warrior Totem has no supports, so its contribution to boss damage and its value as the body for Wooden Wall are both unscaled."
+   ],
+   "suggestions": [
+    "Socket Heavy Swing on Boneshatter in place of Concentrated Area for 35% more Melee Physical on the Shockwave payoff.",
+    "Add Totem Life supports or keywords. Wooden Wall is only as good as the totem's pool.",
+    "Fill the 'fourth notable' with something checked against the 1.0 ascendancy page."
+   ],
+   "factcheck": [
+    {
+     "claim": "The Biting Gale: 70–100% Armour, +60–80 Life, 10–15% Elemental Resistances, Deflect all Hits while you have Endurance Charges, -10% Deflection prevention, lose a charge per damaging deflected Hit",
+     "verdict": "ok",
+     "note": "Line 265, read in full."
+    },
+    {
+     "claim": "Turtle Charm 15% damage from blocked hits; Wooden Wall 30% to totem; Turtle spirit gives an Endurance Charge every 6 s",
+     "verdict": "ok",
+     "note": "Lines 592, 593 and 598."
+    },
+    {
+     "claim": "Rolling Slam loses Armour Break for 20% more Area",
+     "verdict": "ok",
+     "note": "Line 667."
+    }
+   ],
+   "comment": "A turtle that pays its taxes: every layer is costed and none of them depends on charges. It's clever bookkeeping. I just wish its shell hit a little harder."
+  }
+ ],
+ "run": {
+  "secs": 110,
+  "lookups": 6,
+  "cost": 0.9887895000000001,
+  "agent": "claude"
+ }
+}

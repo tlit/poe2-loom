@@ -1,0 +1,186 @@
+# poe2db: Conductivity
+# source: https://poe2db.tw/us/Conductivity
+# fetched: 2026-12-10T01:24:47.222Z
+# stats on this page are: PRE-1.0 (live unknown; 1.0.0 not released yet)
+
+- Conductivity SkillGemConductivity
+- Supported By /53
+- curse_lightning_weakness buff
+Conductivity
+Spell
+AoE, Lightning, Duration, Curse, Repeatable
+Level: (1—20)
+Cost: (41—178) Mana
+Cast Time: 0.70 sec
+Requires: Level (1—90), (4—157) Int
+Curse all targets in an area after a short delay, lowering their Lightning Resistance.
+Curse applies after 1.5 seconds delay
+Curse radius is (1.5—3.1) metres
+Curse inflicts (-29—-23)% to Lightning Resistance
+Curse duration is (6—7.4) seconds
+base deal no damage [1]
+can perform skill while moving [1]
+movement speed +% final while performing action [-70]
+movement speed acceleration +% per second while performing action [160]
+movement speed while performing action locked duration % [50]
+Additional Effects From Quality:
+(0—10)% increased Curse Magnitudes
+(0—50)% faster Curse Activation
+Skills can be managed in the Skills Panel.
+Show hidden stats
+## Recommended Support Gems /4
+Tier | Gems
+1 | Magnified Area I, Impending Doom, Prolonged Duration I
+2 | Focused Curse, Abiding Hex
+3 | Cursed Ground
+4 | Burning Inscription
+## Level Effect /40
+Level | Requires Level | Int | Mana | Curse duration is 6 seconds | Curse radius is 1.5 metres | Curse inflicts -23% to Lightning Resistance
+1 | 0 | 4 | 41 | 6 | 1.5 | -23
+2 | 3 | 9 | 46 | 6.2 | 1.6 | -23
+3 | 6 | 14 | 52 | 6.2 | 1.7 | -23
+4 | 10 | 21 | 57 | 6.2 | 1.8 | -24
+5 | 14 | 28 | 63 | 6.4 | 1.8 | -24
+6 | 18 | 35 | 69 | 6.4 | 1.9 | -24
+7 | 22 | 41 | 76 | 6.4 | 2 | -25
+8 | 26 | 48 | 82 | 6.6 | 2.1 | -25
+9 | 31 | 57 | 89 | 6.6 | 2.2 | -25
+10 | 36 | 65 | 96 | 6.6 | 2.3 | -26
+11 | 41 | 74 | 103 | 6.8 | 2.3 | -26
+12 | 46 | 82 | 110 | 6.8 | 2.4 | -26
+13 | 52 | 92 | 118 | 6.8 | 2.5 | -27
+14 | 58 | 103 | 126 | 7 | 2.6 | -27
+15 | 64 | 113 | 134 | 7 | 2.7 | -27
+16 | 66 | 116 | 142 | 7 | 2.8 | -28
+17 | 72 | 126 | 151 | 7.2 | 2.8 | -28
+18 | 78 | 137 | 160 | 7.2 | 2.9 | -28
+19 | 84 | 147 | 169 | 7.2 | 3 | -29
+20 | 90 | 157 | 178 | 7.4 | 3.1 | -29
+21 | | | 188 | 7.4 | 3.2 | -29
+22 | | | 198 | 7.4 | 3.3 | -30
+23 | | | 208 | 7.6 | 3.4 | -30
+24 | | | 219 | 7.6 | 3.4 | -30
+25 | | | 230 | 7.6 | 3.5 | -31
+26 | | | 241 | 7.8 | 3.6 | -31
+27 | | | 253 | 7.8 | 3.7 | -31
+28 | | | 265 | 7.8 | 3.8 | -32
+29 | | | 277 | 8 | 3.9 | -32
+30 | | | 289 | 8 | 3.9 | -32
+31 | | | 302 | 8 | 4 | -33
+32 | | | 316 | 8.2 | 4 | -33
+33 | | | 329 | 8.2 | 4.1 | -33
+34 | | | 344 | 8.2 | 4.1 | -34
+35 | | | 358 | 8.4 | 4.2 | -34
+36 | | | 373 | 8.4 | 4.2 | -34
+37 | | | 388 | 8.4 | 4.2 | -35
+38 | | | 404 | 8.6 | 4.3 | -35
+39 | | | 420 | 8.6 | 4.3 | -35
+40 | | | 437 | 8.6 | 4.4 | -36
+Acronym
+Resistance, Curse
+Id
+Conductivity
+BaseType
+Conductivity
+Class
+Skill Gems
+TargetTypes
+Ground, Enemy, , ,
+Type
+Spell, Area, Duration, Trappable, Totemable, Mineable, Multicastable, Triggerable, Lightning, Cascadable, AppliesCurse, Unleashable, AreaSpell, UsableWhileMoving
+BuffIcon
+ItemType
+Metadata/Items/Gems/SkillGemConductivity
+ActiveSkillsCode
+conductivity
+## Version history /2
+Version | Changes
+0.3.0 | - Flammability, Conductivity and Hypothermia have been combined into a single gem: Elemental Weakness. Existing copies of these gems have been updated but will not receive updated item art.
+0.2.0 | - Conductivity now causes Cursed enemies to have -25% to Lightning Resistance at Gem level 7 (previously -32%), scaling up to -29% at Gem level 20 (previously -36%).
+## Supported By /53
+Efficiency ISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+Efficiency IISupports any skill, making it cost less to use. Cannot support skills which reserve Spirit.
+LifetapSupports any Skill, turning its Mana cost into a Life cost. Does not support Skills which reserve Spirit.
+Atalui's BloodlettingSupports any Skill, turning a portion of its Mana cost into a Life cost. Does not support Skills which reserve Spirit. Supported Skills Gain a portion of their Life cost as extra Physical Damage.
+Compressed Duration ISupports any skill that has a duration making that duration shorter.
+Compressed Duration IISupports any skill that has a duration making that duration shorter.
+Prolonged Duration ISupports any skill that has a duration, making that duration longer.
+Prolonged Duration IISupports any skill that has a duration, making that duration longer.
+Uhtred's ExodusSupports Skills which can gain levels, granting them many additional levels provided no other supports are used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's OmenSupports Skills which can gain levels, granting them additional levels provided exactly one other support is used with the supported Skill. Does not support skills which do not have levels.
+Uhtred's AugurySupports Skills which can gain levels, granting them additional levels provided exactly two other supports are used with the supported Skill. Does not support skills which do not have levels.
+MobilitySupports skills that can be used while moving, allowing you to move faster while using them.
+Slow PotencySupports any skill, causing inflicted Slows to be more powerful.
+DeliberationSupports skills that can be used while moving, causing you to move slower while using them, but granting more damage in exchange.
+InhibitorSupports any Skill you use or Trigger yourself. Supported Skills cannot consume Charges or Infusion by any means. Cannot Support Skills which require Charges or Infusion to be used.
+Magnified Area ISupports any skill with an area of effect, making it larger.
+Magnified Area IISupports any skill with an area of effect, making it larger.
+Oisín's OathSupports Skills which Hit enemies, causing their Mana Leech to recover based on Elemental damage instead of Physical damage.
+Rapid Casting ISupports Spells, causing them to cast faster.
+Rapid Casting IISupports Spells, causing them to cast faster.
+Rapid Casting IIISupports Spells, causing them to cast faster for each different Spell you've cast in the last eight seconds.
+Concentrated AreaSupports any skill with an area of effect, causing that area to be smaller but any area damage it deals to be higher.
+Spell EchoSupports Cascadable Spells you use yourself. Supported Spells Echo.
+Arcane SurgeSupports Spells you cast yourself, tracking the mana you spend to cast them. Spending enough mana grants a burst of Mana Regeneration and Cast Speed.
+ExpandSupports Spells you cast yourself, Sealing them over time. The Seals are broken when cast, increasing area of effect. Cannot support Channelling Skills or Skills with a Cooldown or which already gain Seals.
+UnleashSupports Repeatable Spells you cast yourself, Sealing them over time. The Seals are broken when cast, each causing the Spell to Repeat. Cannot support skills with a Cooldown or which already gain Seals.
+Zarokh's RevoltSupports Repeatable Spells you cast yourself, Sealing them over time and giving them a moderate Cooldown. The Seals are broken when cast, each causing the Spell to Repeat. Cannot support skills which already have a Cooldown or gain seals.
+Impending DoomSupports Curse skills you cast yourself, causing them to trigger Doom Blast on Cursed enemies when the Curse expires.
+Hex BloomSupports Curses, spreading their effects when a Cursed enemy dies.
+Heightened CurseSupports Curse Skills, magnifying their power.
+Decaying HexSupports Curse skills. Supported skill Trigger Profane Decay on each target they curse to inflict a damaging Debuff.
+Focused CurseSupports Curse skills, causing them to Curse enemies more quickly after being cast.
+Ritualistic CurseSupports Curse skills, causing them to cover a larger area but take longer to Curse enemies.
+Lightning MasterySupports Lightning skills, granting them an additional level. Does not support skills which do not have levels.
+Spell CascadeSupports Cascadable Spells, causing them to Cascade to either side of the target area, along a randomly chosen axis.
+Cursed GroundSupports Curse Skills. Supported Curse Skills create areas which Curse Enemies so long as they are within them.
+Doedre's UndoingSupports Curse Skills. Supported Skills create an area which Curses Enemies within it, and spawns Witchtoads in that area. Witchtoads leap at enemies that get close, and seek out Cursed enemies with higher aggression. Dark Consequences will be Triggered when they hit enemies with their leap, violently exploding the Witchtoad.
+Burning Inscription
+Potent ExposureSupports Skills which apply Exposure to Enemies, increasing the effect of applied Exposure.
+Considered CastingSupports Spell Skills that Hit Enemies and you cast yourself, boosting Damage at the cost of Cast Speed.
+ExpanseSupports any Skill that you use yourself, granting it significantly higher Area of Effect but causing it to gain a long cooldown. Cannot support Skills which already have a cooldown.
+Profanity ISupports Skills you use yourself. Supported Skills consume a Corpse on use, dealing more Chaos Damage if they do.
+Profanity IISupports Skills you use yourself. Supported Skills consume many Corpses on use, dealing more Chaos Damage per Corpse consumed.
+Abiding HexSupports Curse Skills you cast yourself. Supported Skills will consume Power Charges on use, gaining significant Curse duration if they do. Cannot Support Skills which consume Power Charges.
+CatharsisSupports any Skill you use yourself, causing supported Skill to detonate Volatility that is present on you. Supported Skill can only be used while you have a certain amount of Volatility and cannot support Skills which already have another Condition.
+Kalisa's CrescendoSupports Curse Skills. Enemies Cursed by Supported Skills are Pacified for the final portion of the Supported Curse's duration.
+Atziri's AllureSupports Curse Spells you cast yourself, causing those Curses to ignore the usual Curse Limit, but be reflected back to you when inflicted.
+Atziri's Call[DNT-UNUSED] Supports Spells you use yourself which Hit enemies. On Critical Hit with supported Spells, Trigger Atziri's Storm at the location of the nearest enemy.
+Zarokh's RefrainSupports Cascadable Spells you cast yourself. Supported Spells Echo thrice, but are given a Cooldown. Cannot support skills which already have a Cooldown.
+Hayoxi's FulminationSupports Curse Skills, giving them a short cooldown but causing them to create areas which Curse enemies so long as they are within them. Cursed areas from Supported Skills gather power before erupting in a column of annihilating light after a moderate delay.
+Trickster's ShardSupports non-instant Spells you cast yourself. Supported Spells will Trigger Fragment Self, creating a Fractured Mimic which will cast that Spell if you get enough of them.
+Esh's ProwessSupports Lightning Skills that Hit, granting them an additional level and causing them to only roll the minimum or maximum value for Lightning damage. Does not Support Skills which do not have levels.
+Tul's AvalancheSupports Cascadable Spells you cast yourself, Sealing them when you Block, The Seals are broken when used, each making the Spell Echo. Cannot support skills with a Cooldown or which already gain Seals.
+Conductivity
+Curse inflicts lowered Lightning Resistance.
+lightning_damage_resistance_%_from_curse
+IsSkillBuff
+1
+BuffGroupsID
+31
+IsBuffDefinition
+1
+BuffMergeModesID
+6
+## Buff Related /1
+tbl | code | mod
+CurseTypes | Conductivity |
+##
+Codelightning damage resistance % from curseIsPublic0IsLocal0IsWeaponLocal0IsProxiedIsParty0IsVirtual0IsScalable1StatSemantics1
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

@@ -1,0 +1,315 @@
+{
+ "id": "005-pinnacle-racer",
+ "round": 5,
+ "persona": "pinnacle-racer",
+ "personaName": "The Pinnacle Racer",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "Thunderbloom Relay: Power-Remnant Falling Thunder Chayula",
+  "pitch": "A quarterstaff Acolyte of Chayula who banks Power Charges from Siphoning Strike and from remnants that Powertread turns into Power Charges, then cashes them into one big Falling Thunder slam: a cone plus 12 piercing lightning projectiles. The chaos share of every slam ignites through Unravelling, so the slam that hits the boss also starts the Fireflower and Ruby Charm chain, and that chain keeps Conductivity on the boss to lower its lightning resistance for the next slam.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Waking Dream, then Unravelling (the 'Chaos Damage also contributes to Flammability and Ignite Magnitudes' option), then Chayula's Gift, then Sap of Nightmares",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Waking Dream",
+    "why": "Grants Into the Breach. A Flame of Chayula appears within 8.5 m of you every 1.21–1.4 s. Purple flames add extra chaos damage ('breach flame chaos addition % [7]' on the gem page), and every Flame is a remnant: it can roll into a Power Charge remnant (Powertread) and it fires Explosive Transmutation when picked up. Unravelling requires it in 1.0 (line 759)."
+   },
+   {
+    "order": 2,
+    "node": "Unravelling",
+    "why": "Take the 1.0 option 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes' (line 761). Falling Thunder deals lightning and chaos, no fire, so this node is the only reason the slam can Ignite. Without it Fireflower never fires and the loop is off. This is the most important point in the tree."
+   },
+   {
+    "order": 3,
+    "node": "Chayula's Gift",
+    "why": "+10% to maximum Chaos Resistance, Chaos Resistance doubled, and in 1.0 20% of Physical Damage taken as Chaos (line 763). With the gear's chaos resistance doubled to the 85% cap, this moves a fifth of physical hits into a nearly capped resistance. It is the build's second mitigation layer, on top of armour."
+   },
+   {
+    "order": 4,
+    "node": "Sap of Nightmares",
+    "why": "Leech also recovers from Chaos damage. The flames' life and mana leech then works on the ~19% chaos share of each slam, which gives a recovery source that works on a lone boss and tops up mana. Open question (L15): Herald of the Dreamer would add chaos explosions in maps, but its Spirit cost is unknown and Spirit is already tight."
+   }
+  ],
+  "engine": "Falling Thunder does the damage. It slams a 4 m cone (437% at gem 20, 60% converted to lightning), then consumes every Power Charge to fire 3 piercing lightning projectiles per charge (100% conversion, 50% more damage per charge, 100% more if any charge was consumed). The charges come from two sources. (1) Siphoning Strike dashes in and consumes the Shock that Falling Thunder's lightning applied (1.0: +20% Shock magnitude, line 637) to grant a Power Charge, plus a 30% chance at a second from Charge Profusion I. (2) Powertread (1.0, line 292) turns 20% of all remnants into Power Charge remnants: Ancient Blooms from The Hollow Mask, Flames of Chayula from Into the Breach and Runic Ward remnants from Remnants of Kalguur. The loop works like this. Flames of Chayula and the 4% node add extra chaos, and Unravelling lets that chaos Ignite. Each Ignite makes Fireflower deal 100 Fire damage to you. That damage uses a Ruby Charm ('Used when you take Fire damage from a Hit', 20 of 40 charges). Each Ruby use gives Bijouborne's Cast on Charm Use 2 Energy per charge, so 40 × 1.72 = 68.8 Energy against Conductivity's cap of 70 (0.7 s cast). Conductivity then gives the boss −29% Lightning Resistance for 7.4 s, which feeds the next slam. Blooms refill the charms (5 charges each, +up to 60% from Bijouborne) and the mana flask that pays for the slams. Every remnant pickup fires Explosive Transmutation at the remnant's spot, paid with Runic Ward. That Ward comes from Remnants of Kalguur, which Falling Thunder triggers by stunning or Immobilising (1.0 line 1007). Elemental Discharge on Transmutation consumes Ignites in packs to set off a Fire discharge. The next slam re-Ignites, which fires Fireflower again and uses another charm. Knockback on Falling Thunder, reversed by Empire's Grasp, pulls the pack onto you, where your remnants spawn, so the pickups explode inside it.",
+  "skills": [
+   {
+    "name": "Falling Thunder",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Heft",
+     "Elemental Penetration",
+     "Knockback"
+    ],
+    "why": "Main damage for bosses and packs. Heft (read): 30% more maximum Physical Hit damage, applied before conversion; the weapon is about 60% physical, so I count ×1.10. Elemental Penetration (read): penetrates 30% of elemental resistance but has a 120% cost multiplier (mana is counted below). Conductivity already takes the boss to about 0% resistance, so the floor counts it at ×1.0 and ×1.3 only if penetration can go below zero. Knockback (read): knocks back on Hit with 40% more distance; Empire's Grasp reverses it into a pull. The other sockets are left empty until their pages are read."
+   },
+   {
+    "name": "Siphoning Strike",
+    "role": "single-target",
+    "set": 1,
+    "supports": [
+     "Charge Profusion I"
+    ],
+    "why": "The boss's Power Charge source and a second movement skill. It dashes in and consumes Shock for a Power Charge; Charge Profusion I (read) gives a 30% chance of an extra charge, so 1.3 charges per consumed Shock. Its own damage is counted as 0."
+   },
+   {
+    "name": "Conductivity",
+    "role": "trigger",
+    "set": 1,
+    "supports": [],
+    "why": "Socketed in Cast on Charm Use. Cast time 0.70 s gives a cap of 70 Energy. Effect: −23 to −29% Lightning Resistance, a 1.5 s delay before it applies, 7.4 s duration at gem 20 (page read)."
+   },
+   {
+    "name": "Cast on Charm Use",
+    "role": "trigger",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by Bijouborne. 2 Energy per charge used; at gem 20 it has +57% Energy gained, and quality adds +15%. One Ruby use (20 charges) gives 68.8 Energy, 1.2 short of the cap. One small 'increased Energy' node on the tree makes every use trigger. Until then the floor counts every second use."
+   },
+   {
+    "name": "Explosive Transmutation",
+    "role": "clear",
+    "set": 1,
+    "supports": [
+     "Elemental Discharge"
+    ],
+    "why": "Each remnant pickup triggers an explosion at the remnant's spot, costing 7–30 Ward (30% Ward efficiency at 20% quality, so ~23). Elemental Discharge (read; in 1.0 it scales with gem level, not Intelligence, line 1193) consumes the Ignites on hit, then 1 s cooldown. Counted for packs only; worth 0 in the boss floor."
+   },
+   {
+    "name": "Remnants of Kalguur",
+    "role": "utility",
+    "set": 1,
+    "supports": [],
+    "why": "Runic Ward source: 50% chance on stunning or, in 1.0, Immobilising (once every 3 s), 25% on kill, up to 205 Ward each, can overflow. It is a remnant skill, so The Hollow Mask's 80–100% reservation efficiency applies."
+   },
+   {
+    "name": "Wildwood's Gifts",
+    "role": "utility",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by The Hollow Mask. One Ancient Bloom every ~1.21 s within 8.5 m; each restores 5 charm, 5 life flask and 5 mana flask charges. Left without supports so the charges land at once."
+   },
+   {
+    "name": "Into the Breach",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by Waking Dream. Flames of Chayula give extra chaos (which becomes the Ignite) and leech. They also count as remnants for Powertread and for Transmutation."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "Rare Quarterstaff (Hefty or Skullcrusher; 1.25 attacks per second in 1.0, line 1409): % increased Physical damage, added Lightning, attack speed, +level of Melee skills",
+    "why": "Falling Thunder requires a quarterstaff. The floor assumes about 450 average base damage per hit; that is my estimate for a good endgame rare.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "The Hollow Mask (Runemastered Hewn Mask for 54 base Runic Ward)",
+    "why": "Grants Wildwood's Gifts. 15% additional Physical Damage Reduction, +60–80 Life, 80–100% reservation efficiency for remnant skills. The runeforged base gives Kalguur's Ward a pool to fill. Drawback: −10% to all Elemental Resistances. No 1.0 change in the notes.",
+    "required": true
+   },
+   {
+    "slot": "amulet",
+    "name": "Fireflower",
+    "why": "'Take 100 Fire Damage when you Ignite an Enemy' starts the charm chain. Also +10–15 Spirit and 30–40% increased Mana Regeneration. Its +1–4 to Fire skills does nothing here. No 1.0 change in the notes.",
+    "required": true
+   },
+   {
+    "slot": "belt",
+    "name": "Bijouborne",
+    "why": "Cast on Charm Use, +2 Charm Slots on top of the implicit (1–2 in 1.0, line 1492), and 20–30% increased Charm Charges gained twice. Its 10–50% reduced charm duration does not matter: Rubies are only used as a trigger.",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Empire's Grasp",
+    "why": "Knockback direction is reversed, so Falling Thunder's Knockback support pulls packs into the cone and onto my remnants; this has a real knockback source (L19). Also ~1,300 armour. A new 1.0 copy loses the 10–20% global Physical (line 394) and its Sundered Armour needs Fully Broken Armour, which this build never applies, so that line is ignored.",
+    "required": true
+   },
+   {
+    "slot": "boots",
+    "name": "Powertread (1.0 copy)",
+    "why": "20% of remnants become Power Charge remnants, plus the Power Leylines skill and +1 to maximum Power Charges. Line 295: existing items are not changed, so it must be a 1.0 drop. It is an upgrade: with rare movement-speed boots, Siphoning Strike alone feeds the slam (see risks for the loss).",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare armour/evasion body with Stone Runes",
+    "why": "+140 Stun and Ailment Threshold per Stone Rune (line 1377). Falling Thunder plants you for 0.83 s.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: Lightning damage, maximum Mana, resistances",
+    "why": "Makes up The Hollow Mask's −10% to all Elemental Resistances.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: resistances, Life, mana leech if available",
+    "why": "Resistance cap and mana top-up.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Ruby Charm ×2",
+    "why": "Used when you take Fire damage from a Hit (20 of 40 charges); each use is 68.8 Energy for Cast on Charm Use. Their +25% Fire Resistance is not counted as defence, because resistances are already capped (L19).",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Third charm: a stun or freeze answer of your choice",
+    "why": "Spare slot from Bijouborne.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "Blooms add 5 charges each.",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Blooms add 5 charges each. Covers the slam's mana cost (see playstyle).",
+    "required": true
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Power Charge",
+    "why": "More charges per Shock consumed and per remnant. Line 806 removed the extra maximum-charge sources; Overflowing Power remains at +1.",
+    "nodes": [
+     "Thirst for Power",
+     "Overflowing Power",
+     "Well of Power"
+    ]
+   },
+   {
+    "keyword": "Lightning Damage / Quarterstaff",
+    "why": "Scales the cone and the projectiles.",
+    "nodes": []
+   },
+   {
+    "keyword": "Shock Chance / Magnitude",
+    "why": "More Shocks for Siphoning Strike to consume on the boss.",
+    "nodes": []
+   },
+   {
+    "keyword": "Charm Charges gained / increased Energy",
+    "why": "One small Energy node gets each Ruby use over the 70 cap; more charges means more Rubies.",
+    "nodes": []
+   },
+   {
+    "keyword": "Remnant Effect",
+    "why": "Bigger Flame chaos addition means a bigger Ignite; bigger Blooms mean more refills.",
+    "nodes": []
+   },
+   {
+    "keyword": "Armour / Stun Threshold",
+    "why": "Layer to stack with Empire's Grasp and Stone Runes.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Pool: about 4,800 Life (estimate), plus a Runic Ward overflow pool of a few hundred banked in maps. The 54 Ward from the Runemastered Hollow Mask lets Kalguur overflow.",
+   "Armour: about 3,000 (Empire's Grasp ~1,300 plus the body), plus 15% additional Physical Damage Reduction from The Hollow Mask. The loop never spends these.",
+   "Chaos: Chayula's Gift doubles Chaos Resistance and raises its cap to 85%, and in 1.0 takes 20% of Physical damage as Chaos.",
+   "Stun and ailments: Stone Runes, +140 Stun and Ailment Threshold each (line 1377).",
+   "Boss recovery without kills: Blooms add ~2.3 life-flask charges per second from pickups. Flames of Chayula give life leech, and Sap of Nightmares lets the chaos share of every slam leech too.",
+   "Fireflower costs about 100 Fire per Ignite, at most ~1.2 per second, so about 30 damage per second after 75% resistance. Not significant."
+  ],
+  "progression": {
+   "levelling": "Acts 1–3: Falling Thunder for everything; uncharged cones clear well. Add Siphoning Strike as soon as you have it: Falling Thunder applies the Shock, so it charges from the first act. Remnants of Kalguur and Explosive Transmutation go in when Spirit allows. The first lab gives Waking Dream. The loop has no Ignite until Unravelling, and there is no stand-in, because Fireflower (level 52) and Bijouborne (level 44) are not equipped yet anyway.",
+   "earlyMaps": "Second lab: Unravelling (Ignite option), with Fireflower, Bijouborne, two Rubies, The Hollow Mask and Empire's Grasp, all of which are common uniques. The loop is on. Rare movement-speed boots: Siphoning Strike gives every charge, banked at 3. Third lab: Chayula's Gift.",
+   "endgame": "Powertread (1.0 copy) makes remnants a second Power Charge source. Overflowing Power (+1) brings the bank to 4 before the boots and 5 with them; the floor below uses 4. Fourth lab: Sap of Nightmares. Runemaster The Hollow Mask for the Ward base, then raise Explosive Transmutation's quality."
+  },
+  "playstyle": "WHAT YOU PRESS. Maps: Falling Thunder at every pack while moving; Siphoning Strike to jump to the next one; walk over the purple and red orbs you pass. Boss: Falling Thunder, Siphoning Strike, Falling Thunder, Siphoning Strike, … When 4 Power Charges show on the buff bar, slam once facing the boss's centre. That is 2 buttons plus dodge roll; the charm, Conductivity and the explosions happen on their own. ON SCREEN. Power Charges: the count on the buff bar (blue, from memory). Conductivity: a curse icon over the boss, about 1.5 s after the first Ignite. Runic Ward: its own bar (in 1.0 its screen effects are always on, line 1574). FLASK RULE: tap mana whenever it is below half; the Blooms refill it. PICKUP RULE: for 5 s after a charged slam, do not pick up remnants under the boss, because Elemental Discharge would eat the big Ignite (L14). Gather the ones behind you instead. TIMELINE, boss floor (one figure, defined once). Assumptions: weapon about 450 average per hit, Falling Thunder at gem 20 437%, +400% increased damage, 40% crit chance at +200% bonus (×1.8), Heft ×1.10, Elemental Penetration ×1.0, boss Lightning Resistance 25% before Conductivity (about 0 after), 25% chaos addition at 25% chaos resistance (×1.19). One cone hit = 23k. Charged slam with 4 charges, on the conservative reading (additive 50% per charge, ×3.0, times the 100% more, ×2 = ×6), counting only 6 of 12 projectiles as landing: 6 × 23k × 6 + 23k = 851k. Charges: each Siphoning Strike gives 1.3 × 60% Shock-on-boss = 0.78; remnants give 1.83/s × 20% × 70% collected = 0.26/s, × 1.25 with Thirst for Power = 0.33/s. Each Siphoning Strike plus filler slam pair (0.8 s + 0.83 s) gives 0.78 + 0.54 = 1.32 charges, so 3 pairs reach 3.96, rounded to 4 with no overflow (L3). Cycle: 3 pairs (4.9 s) + the charged slam (0.83 s) = 5.7 s, dealing 851k + 3 × 23k = 920k, so 161k. At 85% uptime while moving that is about 137k hit damage per second. Add about 3k of Ignite (chaos share only, crit not counted, fire resistance applied once, minus losses to Discharge). Floor: 140k per second. Optimistic: quality reads as an extra 30% per charge (×1.4 on the charged slam), 10 of 12 projectiles land, and penetration goes below zero (×1.3): about 350k. Kill time on a pinnacle boss with ~30M HP (assumed): about 3.6 minutes at the floor, about 1.5 minutes optimistic. NET RESOURCES on a lone boss. Mana: spend about 80/s (0.7 slams/s × 91 with Elemental Penetration's cost; 0.53 Siphoning Strikes/s × about 30, an estimate). Income: about 34/s regeneration with Fireflower, about 70/s from Bloom-fed mana flasks (from memory), about 25/s from Well of Power (5% of 700 per charge, 4 charges per 5.7 s). Net +49/s; in maps about +20/s. Runic Ward: income 0.167/s × 205 × 70% collected = 24/s; spend 1.28 pickups/s × 23 = 29/s, so −5/s. Map overflow covers about 60 s of that; after it runs out, some explosions do not fire, which is why Transmutation is 0 in the floor (L13). Charm charges: 0.46 Blooms collected/s × 5 × 1.6 = 3.7/s per Ruby, so one use every 5.4 s each. Two Rubies give 0.37 uses/s; counting every second one, that is a Conductivity cast every 5.4 s against its 7.4 s duration, so it stays up.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "Unravelling's Ignite option (line 761) is the loop's only path into Ignite. If chaos below a Flammability threshold rarely ignites a pinnacle boss, Fireflower fires less; Conductivity's 7.4 s duration absorbs gaps. Day-one test 1: count Rubies used per minute on a dummy.",
+   "Falling Thunder's 30% per charge at quality (line 989) is either on top of the 50% or replaces part of it. The floor uses neither; ×1.4 if it is on top. Day-one test 2: compare a charged slam at 0% and 20% quality on a dummy.",
+   "How many of the 12 piercing projectiles land on a large boss is not known; the floor counts half. Test 3: count projectile hits.",
+   "Siphoning Strike's cooldown and Shock-consume rate on a pinnacle are not confirmed. If Shock lands 30% instead of 60%, the cycle grows to about 8 s and the floor drops to about 105k.",
+   "Without Powertread (the boots are an upgrade): remnant charges go, the cycle is about 6.2 s, and the floor is about 128k (about −9%).",
+   "Spirit: Transmutation 30, Kalguur about 15 after The Hollow Mask's efficiency; Into the Breach, Wildwood's Gifts and Cast on Charm Use reservations were not read. Drop order if short: Remnants of Kalguur first (Transmutation is 0 on bosses anyway), then Cast on Charm Use (lose Conductivity: about ×0.8). Spirit upgrade: a corrupted Hollow Mask or a Spirit roll on the body armour.",
+   "Cast on Charm Use is 68.8 Energy against a cap of 70. If no tree Energy node is reachable, every second Ruby use triggers; Conductivity still stays up.",
+   "Elemental Discharge and the Ignite on bosses: Transmutation's explosions happen where the remnant was picked up, and Blooms and Flames spawn near me, not the boss (L19). So on bosses Discharge counts as 0, and the pickup rule protects the Ignite.",
+   "Ancient Blooms count as remnants for Transmutation and Powertread on the gem tag and the player's 0.5 observation; 1.0 behaviour is unverified."
+  ],
+  "evidence": [
+   {
+    "claim": "Unravelling now requires Waking Dream, and one option makes Chaos Damage contribute to Flammability and Ignite Magnitudes",
+    "source": "data/poe2db/pre/Version_1.0.0.txt lines 759–761",
+    "rank": "released"
+   },
+   {
+    "claim": "Powertread: 20% chance for Remnants to be Power Charge remnants, Power Leylines skill; existing items not affected",
+    "source": "Version_1.0.0.txt lines 291–295; poe2db page Powertread",
+    "rank": "released"
+   },
+   {
+    "claim": "Falling Thunder: 50% more per charge consumed, 100% more if any consumed, 3 piercing projectiles per charge, 60% attack speed, 437% at gem 20; 1.0 quality is 30% more per charge and Shocks get +20% magnitude",
+    "source": "poe2db page Falling Thunder (pre-1.0) + Version_1.0.0.txt lines 637, 989",
+    "rank": "released"
+   },
+   {
+    "claim": "Chayula's Gift now also takes 20% of Physical as Chaos; Inner Turmoil removed",
+    "source": "Version_1.0.0.txt lines 763–764",
+    "rank": "released"
+   },
+   {
+    "claim": "Elemental Discharge is no longer Int-scaled and scales with gem level; Empire's Grasp loses global Physical and gains Sundered Armour on new copies",
+    "source": "Version_1.0.0.txt lines 394, 1193",
+    "rank": "released"
+   },
+   {
+    "claim": "Remnants of Kalguur also triggers on Immobilise in 1.0, 205 Ward per remnant at gem 20; Explosive Transmutation costs 7–30 Ward with a 0.5 s × 5 cooldown",
+    "source": "Version_1.0.0.txt line 1007; poe2db pages Remnants of Kalguur, Explosive Transmutation",
+    "rank": "released"
+   },
+   {
+    "claim": "Cast on Charm Use: 2 Energy per charge, cap of 10 per 0.1 s cast time; Conductivity 0.70 s, −29% Lightning Resistance, 7.4 s; Ruby Charm 20 of 40 charges, used when you take Fire damage from a Hit",
+    "source": "poe2db pages Cast on Charm Use, Conductivity, Ruby Charm (pre-1.0, not in 1.0 notes)",
+    "rank": "released"
+   },
+   {
+    "claim": "Fireflower's self-hit triggers Ruby Charms; Fireflower, Bijouborne and The Hollow Mask are unchanged in 1.0",
+    "source": "player's 0.5 observation (build memory); no matching lines in Version_1.0.0.txt",
+    "rank": "memory"
+   },
+   {
+    "claim": "Thirst for Power exists in 1.0; only Overflowing Power remains as a maximum-charge source",
+    "source": "tree-search on the 0.5 tree (no 1.0 tree imported) + Version_1.0.0.txt line 806",
+    "rank": "leaked"
+   }
+  ],
+  "lessonsApplied": [
+   "L3: one timeline, the 4-charge bank ordered so charges do not overflow, pack-only effects counted as clear",
+   "L5: armour, the chaos-resistance shift and Stone Runes as layers the loop never spends; leech and Bloom flasks for lone-boss recovery",
+   "L8: on-screen cues, flask rule, pickup rule",
+   "L10: one floor (140k) defined once and used everywhere",
+   "L13: net mana, Ward, charm charges and Energy; Transmutation is 0 on bosses because of the Ward deficit",
+   "L16: Cast on Charm Use is 68.8 against a cap of 70, so every second trigger is the floor",
+   "L18: conservative reading in the headline; quality and projectile tests come first",
+   "L19: knockback source named for Empire's Grasp; Ruby's fire resistance not counted; explosions spawn near me, not the boss",
+   "L9: every socketed support's page was read. I left Falling Thunder's empty sockets empty rather than count unread supports",
+   "L15: Spirit unknowns with a drop order; four notables",
+   "L7: Powertread is an upgrade, with the loss without it priced",
+   "L14: the Ignite consumption rule",
+   "L1: no duplicate supports"
+  ],
+  "inCharacter": "00:00 Conductivity's up. 00:05 four charges. 00:06 851k in one slam, then I'm already dashing. The floor's 140k and I'll tell you so: that's 3.6 minutes on a 30-million-HP boss, no fake 'standing still' numbers. The whole timeline runs off one loop: the slam's Shock pays for the charges, its Ignite pays for the curse, and no setup is needed."
+ },
+ "run": {
+  "secs": 375,
+  "lookups": 20,
+  "cost": 1.6279004000000001,
+  "agent": "claude"
+ }
+}

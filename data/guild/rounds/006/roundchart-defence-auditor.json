@@ -1,0 +1,556 @@
+{
+ "nodes": [
+  {
+   "id": "waking-dream",
+   "label": "Waking Dream",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Grants Into the Breach; red/blue Flames leech while levelling",
+   "detail": [
+    "A Flame of Chayula appears every 1.21–1.4 s within 8.5 m and lasts 25 s",
+    "Required for Unravelling (line 759)"
+   ]
+  },
+  {
+   "id": "into-the-breach",
+   "label": "Into the Breach",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Drops a Flame every ~1.22 s; walking over it collects the buff",
+   "detail": [
+    "Gem 19 at character level 84: +47% Flame effect",
+    "Spirit cost unread"
+   ],
+   "supports": [
+    "Remnant Potency I",
+    "Harmonic Remnants II"
+   ]
+  },
+  {
+   "id": "choice-of-power",
+   "label": "Choice of Power",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "All Flames Purple, +50% Remnant effect, +50% collection range",
+   "detail": [
+    "Purple: 7% of damage as extra Chaos per stack for 8 s, up to 10 stacks",
+    "Its +50% effect on Ancient Blooms is not counted"
+   ]
+  },
+  {
+   "id": "purple-flames",
+   "label": "Purple Flames",
+   "type": "resource",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "~15.5% extra Chaos per stack if the effect bonuses add; 4 held = 62%",
+   "detail": [
+    "7% × 2.22 if Choice of Power, gem and Potency stack additively (unread)",
+    "Without the scaling: 4 stacks = 28% and the floor falls to ~3.9k"
+   ]
+  },
+  {
+   "id": "living-bomb",
+   "label": "Living Bomb",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Seed pops at 200% Ailment Threshold and leaves a Fire Infusion",
+   "detail": [
+    "601 average explosion at gem 20; 1 seed per enemy in 1.0",
+    "Pop time on a pinnacle is unknown: day-one test 1"
+   ],
+   "supports": [
+    "Elemental Focus"
+   ]
+  },
+  {
+   "id": "fire-infusion",
+   "label": "Fire Infusion",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Collected from any distance; next Firestorm 100% more and double bolts",
+   "detail": [
+    "Line 895: auto-collected; line 903: 100% more damage",
+    "Firestorm's quality: 20% chance not to remove it",
+    "Takes 4.4k to 7.1k (50% infused) or 9.8k (100%)"
+   ]
+  },
+  {
+   "id": "firestorm",
+   "label": "Firestorm",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "133–200 Fire per bolt, 0.2 s cadence, 6 s storm left on the boss",
+   "detail": [
+    "1.4 s cast; storm stays where cast",
+    "Concentrated Area shrinks 3 m to 2.12 m so every bolt lands",
+    "~97% of boss damage"
+   ],
+   "supports": [
+    "Concentrated Area",
+    "Controlled Destruction",
+    "Elemental Penetration",
+    "Ignite II"
+   ]
+  },
+  {
+   "id": "unravelling",
+   "label": "Unravelling",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Chaos damage also counts toward Flammability and Ignite magnitudes",
+   "detail": [
+    "Fed by the Purple Chaos: 38% of each bolt's base",
+    "Ignite base ×1.62 (166.5 → 269.5)"
+   ]
+  },
+  {
+   "id": "ignite",
+   "label": "Ignite",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "~125 DPS at full uptime; its real job is firing Fireflower",
+   "detail": [
+    "Chance per bolt on a pinnacle unread: day-one test 2",
+    "Not counted in the floor"
+   ]
+  },
+  {
+   "id": "fireflower",
+   "label": "Fireflower",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Take 100 Fire Damage per Ignite: the self-hit that uses the Rubies",
+   "detail": [
+    "+10–15 Spirit, 30–40% increased Mana Regeneration",
+    "~25 Life per Ignite after resistance"
+   ]
+  },
+  {
+   "id": "ruby-charm",
+   "label": "Ruby Charm",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Two Rubies fire on one self-hit for 104 Energy against a 70 cap",
+   "detail": [
+    "Used when you take Fire damage from a Hit (20 of 40 charges)",
+    "Worst case one event per ~18 s with Blooms split four ways"
+   ]
+  },
+  {
+   "id": "wildwoods-gifts",
+   "label": "Wildwood's Gifts",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Granted by The Hollow Mask: a Bloom every ~1.38 s, 5 charges",
+   "detail": [
+    "Refills Rubies, Life and Mana Flasks with no kills",
+    "Spirit cost unread"
+   ],
+   "supports": []
+  },
+  {
+   "id": "the-hollow-mask",
+   "label": "The Hollow Mask",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Grants Wildwood's Gifts; 15% extra Physical reduction, +13% Chaos Res",
+   "detail": [
+    "−10% to all Elemental Resistances, covered by rare gloves",
+    "Corruption slot free for +20–30 Spirit"
+   ]
+  },
+  {
+   "id": "cast-on-charm-use",
+   "label": "Cast on Charm Use",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Bijouborne's level 11 trigger: charm charges fill Energy, casts curse",
+   "detail": [
+    "Holds Flammability (0.7 s cast, 70 Energy cap)",
+    "Priced at zero in the floor"
+   ],
+   "supports": [
+    "Flammability"
+   ]
+  },
+  {
+   "id": "bijouborne",
+   "label": "Bijouborne",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Grants level 11 Cast on Charm Use, +2 charm slots",
+   "detail": [
+    "20–30% increased Charm Charges gained",
+    "Aim for 50% reduced Charm Effect Duration (re-arm benefit unread)"
+   ]
+  },
+  {
+   "id": "chayulas-gift",
+   "label": "Chayula's Gift",
+   "type": "defence",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "20% of Physical taken as Chaos; Chaos Res doubled to the 85% cap",
+   "detail": [
+    "43% Chaos Res from gear doubles to 85%",
+    "Largest raw Physical hit survived ~7,700 from full"
+   ]
+  },
+  {
+   "id": "armour-layer",
+   "label": "Armour and Stone Runes",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "~1,800 Armour never spent, +280 Stun Threshold from two Stone Runes",
+   "detail": [
+    "Sum of sources; base values from memory",
+    "Little against slams, more against packs and Fireflower"
+   ]
+  },
+  {
+   "id": "boss-dps",
+   "label": "Boss DPS",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Floor 4.4k uninfused; 7.1k at 50% infused, 9.8k at 100%",
+   "detail": [
+    "1,158 per hit × 3.77 hits/s, 83.7% bolt uptime",
+    "Everything above 4.4k waits on the seed-pop test"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "waking-dream",
+   "to": "into-the-breach",
+   "kind": "enables",
+   "label": "grants"
+  },
+  {
+   "from": "waking-dream",
+   "to": "unravelling",
+   "kind": "requires",
+   "label": "prerequisite"
+  },
+  {
+   "from": "into-the-breach",
+   "to": "purple-flames",
+   "kind": "enables",
+   "label": "drops Flames"
+  },
+  {
+   "from": "choice-of-power",
+   "to": "purple-flames",
+   "kind": "converts",
+   "label": "all Purple"
+  },
+  {
+   "from": "purple-flames",
+   "to": "firestorm",
+   "kind": "scales",
+   "label": "extra Chaos"
+  },
+  {
+   "from": "purple-flames",
+   "to": "unravelling",
+   "kind": "enables",
+   "label": "Chaos source"
+  },
+  {
+   "from": "unravelling",
+   "to": "ignite",
+   "kind": "scales",
+   "label": "Chaos into Ignite"
+  },
+  {
+   "from": "living-bomb",
+   "to": "fire-infusion",
+   "kind": "triggers",
+   "label": "seed pops"
+  },
+  {
+   "from": "firestorm",
+   "to": "living-bomb",
+   "kind": "enables",
+   "label": "fills threshold"
+  },
+  {
+   "from": "fire-infusion",
+   "to": "firestorm",
+   "kind": "scales",
+   "label": "100% more"
+  },
+  {
+   "from": "firestorm",
+   "to": "ignite",
+   "kind": "triggers",
+   "label": "bolts Ignite"
+  },
+  {
+   "from": "ignite",
+   "to": "fireflower",
+   "kind": "triggers",
+   "label": "self-hit"
+  },
+  {
+   "from": "fireflower",
+   "to": "ruby-charm",
+   "kind": "triggers",
+   "label": "Fire hit uses"
+  },
+  {
+   "from": "ruby-charm",
+   "to": "cast-on-charm-use",
+   "kind": "triggers",
+   "label": "104 Energy"
+  },
+  {
+   "from": "bijouborne",
+   "to": "cast-on-charm-use",
+   "kind": "enables",
+   "label": "grants"
+  },
+  {
+   "from": "cast-on-charm-use",
+   "to": "firestorm",
+   "kind": "scales",
+   "label": "−23% Fire Res"
+  },
+  {
+   "from": "the-hollow-mask",
+   "to": "wildwoods-gifts",
+   "kind": "enables",
+   "label": "grants"
+  },
+  {
+   "from": "wildwoods-gifts",
+   "to": "ruby-charm",
+   "kind": "sustains",
+   "label": "Bloom charges"
+  },
+  {
+   "from": "firestorm",
+   "to": "boss-dps",
+   "kind": "enables",
+   "label": "97% of damage"
+  },
+  {
+   "from": "ignite",
+   "to": "boss-dps",
+   "kind": "scales",
+   "label": "~125 DPS"
+  },
+  {
+   "from": "the-hollow-mask",
+   "to": "chayulas-gift",
+   "kind": "scales",
+   "label": "+13% Chaos Res"
+  }
+ ],
+ "groups": [
+  {
+   "id": "purple-feed",
+   "label": "Purple Flame feed",
+   "note": "",
+   "nodes": [
+    "waking-dream",
+    "into-the-breach",
+    "choice-of-power",
+    "purple-flames",
+    "unravelling"
+   ]
+  },
+  {
+   "id": "storm-engine",
+   "label": "Infused storm engine",
+   "note": "",
+   "nodes": [
+    "firestorm",
+    "living-bomb",
+    "fire-infusion",
+    "boss-dps"
+   ]
+  },
+  {
+   "id": "curse-loop",
+   "label": "Self-ignite curse loop",
+   "note": "",
+   "nodes": [
+    "ignite",
+    "fireflower",
+    "ruby-charm",
+    "cast-on-charm-use",
+    "bijouborne",
+    "wildwoods-gifts",
+    "the-hollow-mask"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Never-spent defences",
+   "note": "",
+   "nodes": [
+    "chayulas-gift",
+    "armour-layer"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "Floor of 4.4k is weak",
+   "detail": "All four critics called 4.4k the lowest floor of the round for a mid-budget endgame build. Everything above it rests on the seed-pop time against a pinnacle Ailment Threshold, which nobody can test before launch.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "boss-dps",
+    "fire-infusion",
+    "living-bomb"
+   ]
+  },
+  {
+   "title": "Ignite II earns ×1.0",
+   "detail": "The Off-Meta Alchemist, The Attack Savant, The Crit Engineer and The Trigger Architect all point out that Ignite II adds ~125 DPS and only feeds a curse loop the floor does not price. By L9 it should be a damage support until test 2 proves the loop, and its 120% cost is still in the Mana ledger.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Trigger Architect"
+   ],
+   "nodes": [
+    "firestorm",
+    "ignite"
+   ]
+  },
+  {
+   "title": "Curse may stack on nothing",
+   "detail": "The Off-Meta Alchemist and The Crit Engineer note that Elemental Penetration already takes the remembered 30% Fire Res to 0. If penetration cannot go below 0, Flammability adds nothing and the whole Bijouborne, Ruby and Fireflower chain buys nothing.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Crit Engineer",
+    "The Attack Savant"
+   ],
+   "nodes": [
+    "cast-on-charm-use",
+    "bijouborne",
+    "fireflower"
+   ]
+  },
+  {
+   "title": "Curse up only ~41%",
+   "detail": "The Trigger Architect and The Off-Meta Alchemist work the worst case of one charm event per ~18 s into about 41% curse uptime, yet the pitch sells it as automatic. The Trigger Architect adds that the second Ruby buys latency, not curses, when charges are the limit.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Trigger Architect",
+    "The Off-Meta Alchemist"
+   ],
+   "nodes": [
+    "ruby-charm",
+    "cast-on-charm-use",
+    "wildwoods-gifts"
+   ]
+  },
+  {
+   "title": "Purple stacking is unread",
+   "detail": "The Attack Savant and The Crit Engineer note that 15.5% per stack assumes the gem's 47%, Choice of Power's 50% and Potency's 25% simply add. The floor uses it while test 3 admits a drop to 3.9k without it.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Attack Savant",
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "purple-flames",
+    "choice-of-power"
+   ]
+  },
+  {
+   "title": "Duration cut may not re-arm",
+   "detail": "The Crit Engineer says Bijouborne's 50% reduced Charm Effect Duration only helps if a charm cannot fire while its buff runs, which is unread. At one event per 18 s the duration does not matter anyway.",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "bijouborne"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Best defence sheet",
+   "detail": "All four critics praised the slam maths: a 10k Physical hit worked through Chayula's Gift, 15% PDR and Armour to ~6,840 taken, a largest survivable hit of ~7,700, and short mobile casts that leave 77% of the cycle free to walk.",
+   "value": "high",
+   "by": [
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Trigger Architect",
+    "The Off-Meta Alchemist"
+   ],
+   "nodes": [
+    "chayulas-gift",
+    "armour-layer",
+    "the-hollow-mask"
+   ]
+  },
+  {
+   "title": "Plant the storm, walk free",
+   "detail": "The Off-Meta Alchemist liked that the storm rains without you, so collecting Purple stacks costs no DPS (L14). The Trigger Architect praised the infused hit rate being capped by geometry rather than simply doubled.",
+   "value": "high",
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Trigger Architect",
+    "The Crit Engineer"
+   ],
+   "nodes": [
+    "firestorm",
+    "purple-flames",
+    "into-the-breach"
+   ]
+  },
+  {
+   "title": "Honest floor, right first test",
+   "detail": "Every critic noted that the floor prices neither the Infusion nor the Ignite, and that the seed-pop test comes first because it moves the headline most (L18, L20).",
+   "value": "medium",
+   "by": [
+    "The Attack Savant",
+    "The Crit Engineer",
+    "The Trigger Architect",
+    "The Off-Meta Alchemist"
+   ],
+   "nodes": [
+    "living-bomb",
+    "fire-infusion",
+    "boss-dps"
+   ]
+  }
+ ]
+}

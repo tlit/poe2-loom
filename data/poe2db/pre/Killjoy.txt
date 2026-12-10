@@ -1,0 +1,148 @@
+# poe2db: Killjoy
+# source: https://poe2db.tw/us/Killjoy
+# fetched: 2026-12-07T18:35:01.043Z
+# stats on this page are: PRE-1.0 (live 0.5.5e; 1.0.0 not released yet)
+
+- Killjoy Unique
+- Fists of Stone
+## Killjoy
+Killjoy
+Linen Wraps
+Gloves
+Quality: +20%
+Evasion Rating: (35-44)
+Energy Shield: (15-19)
+Requires: Level 16, 13 Dex, 13 Int
+(30—60)% increased Evasion and Energy Shield
++(30—50) to maximum Life
+(20—30)% increased Critical Damage Bonus
+Flasks do not recover Life
+On-Kill Effects happen twice
+"Stitches? Wouldn't that defeat the purpose?"
+- Jeffry, Torturer's Apprentice
+## Unique Runeforging /1
+Runemastered Linen WrapsEvasion Rating: 37
+Energy Shield: 12
+Runic Ward: 23
+Requires: Level 38, 27 Dex, 27 Int
+Cost: Verisium 150, Medved's Crest of the Circle 1
+## Vaal Orb Corrupted Enchantment /9
+111Evasion Energy Shield(15—25)% increased Evasion and Energy Shield
+Item LevelLocalWeight1(15—25)% increased Evasion and Energy Shield Evasion Energy Shield 1
+Close
+111(10—20)% reduced Attribute Requirements
+Item LevelLocalWeight1(10—20)% reduced Attribute Requirements 1
+Close
+111Damage Elemental FireDamage Penetrates (10—15)% Fire Resistance
+Item LevelGlobalWeight1Damage Penetrates (10—15)% Fire Resistance Damage Elemental Fire 1
+Close
+111Damage Elemental ColdDamage Penetrates (10—15)% Cold Resistance
+Item LevelGlobalWeight1Damage Penetrates (10—15)% Cold Resistance Damage Elemental Cold 1
+Close
+111Damage Elemental LightningDamage Penetrates (10—15)% Lightning Resistance
+Item LevelGlobalWeight1Damage Penetrates (10—15)% Lightning Resistance Damage Elemental Lightning 1
+Close
+111Break (10—15)% increased Armour
+Item LevelGlobalWeight1Break (10—15)% increased Armour 1
+Close
+111(5—10)% increased Quantity of Gold Dropped by Slain Enemies
+Item LevelGlobalWeight1(5—10)% increased Quantity of Gold Dropped by Slain Enemies 1
+Close
+111+1 to Maximum Frenzy Charges
+Item LevelGlobalWeight1+1 to Maximum Frenzy Charges 1
+Close
+111Attack+1 to Level of all Melee Skills
+Item LevelGlobalWeight1+1 to Level of all Melee Skills Attack 1
+Close
+91Total
+## Version history /1
+Version | Changes
+0.1.1 | * The Killjoy Unique Gloves now provides 20-30% increased Critical Damage.
+The Market
+Acronym
+Kill, Evasion, Life, Energy
+Icon
+Art/2DItems/Armours/Gloves/Uniques/Killjoy
+Release Version
+Version 0.1.0
+BaseType
+Linen Wraps
+## (30—60)% increased Evasion and Energy Shield
+FamilyDefencesPercentDomainsItem (1)GenerationTypeUnique (3)Stats
+- local evasion and energy shield +% 30 — 60 Local
+Craft Tagsdefences Evasion Energy Shield
+## +(30—50) to maximum Life
+FamilyIncreasedLifeDomainsItem (1)GenerationTypeUnique (3)Stats
+- base maximum life 30 — 50 Global
+Craft Tagsresource Life
+## Flasks do not recover Life
+FamilyFlaskLifeRecoveryDomainsItem (1)GenerationTypeUnique (3)Stats
+- base life flasks do not recover life 1 — 1 Global
+## On-Kill Effects happen twice
+FamilyDoubleOnKillEffectsDomainsItem (1)GenerationTypeUnique (3)Stats
+- on kill effects occur twice 1 — 1 Global
+## (20—30)% increased Critical Damage Bonus
+FamilyCriticalStrikeMultiplierDomainsItem (1)GenerationTypeUnique (3)Stats
+- base critical strike multiplier + 20 — 30 Global
+Craft TagsDamage Critical
+Killjoy
+Fists of Stone
+Gloves
+Quality: +20%
+Ward: (36-60)
+Requires: Level 1
+Has +3 to Evasion Rating per player level
+Has +1 to maximum Energy Shield per player level
+local level requirement override [1]
++(30—50) to maximum Runic Ward
+(6—7)% less damage taken while on Low Life
++(1—2)% to Critical Hit Chance
+On-Kill Effects happen twice
+Recover 1% of maximum Runic Ward on Kill
+Unmodifiable
+"Stitches? Wouldn't that defeat the purpose?"
+- Jeffry, Torturer's Apprentice
+## Has +3 to Evasion Rating per player level
+Has +1 to maximum Energy Shield per player level
+local level requirement override [1]
+FamilyHandWrapsImplicitLocalBaseEvasionAndEnergyShieldDomainsItem (1)GenerationTypeUnique (3)Stats
+- local level requirement override 1 — 1 Local
+- local hand wraps energy shield per level 1 — 1 Local
+- local hand wraps evasion rating per level 3 — 3 Local
+##
+FamilyHandWrapsImplicitLocalBaseEvasionAndEnergyShieldDomainsItem (1)GenerationTypeUnique (3)
+## +(30—50) to maximum Runic Ward
+FamilyLocalRunicWardDomainsItem (1)GenerationTypeUnique (3)Stats
+- local ward 30 — 50 Local
+Craft Tagsrunic_ward
+## (6—7)% less damage taken while on Low Life
+FamilyDamageTakenDomainsItem (1)GenerationTypeUnique (3)Stats
+- hand wraps damage taken +% final on low life -7 — -6 Global
+## Recover 1% of maximum Runic Ward on Kill
+FamilyWardPercentOnKillDomainsItem (1)GenerationTypeUnique (3)Stats
+- ward % gained on kill 1 — 1 Global
+Craft Tagsrunic_ward
+## On-Kill Effects happen twice
+FamilyDoubleOnKillEffectsDomainsItem (1)GenerationTypeUnique (3)Stats
+- on kill effects occur twice 1 — 1 Global
+## +(1—2)% to Critical Hit Chance
+FamilyBaseCriticalHitChanceDomainsItem (1)GenerationTypeUnique (3)Stats
+- additional base critical strike chance 100 — 200 Global
+Craft TagsCritical
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+## Sites
+- poedb.tw
+- tlidb.com
+- poe2db.tw
+- paldb.cc
+## News
+- GGG Tracker
+- Concurrent Players
+## About Site
+- Privacy
+- Disclaimers
+- Patreon
+## Community
+- /u/chuanhsing
+Copyright &copy; 2014-2026 PoE2DB.

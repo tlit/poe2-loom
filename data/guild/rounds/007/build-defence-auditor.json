@@ -1,0 +1,499 @@
+{
+ "id": "007-defence-auditor",
+ "round": 7,
+ "persona": "defence-auditor",
+ "personaName": "The Defence Auditor → The Resource Alchemist → The League-Start Guide Writer → The Ailment Scholar",
+ "kind": "streamer",
+ "relay": [
+  {
+   "leg": 1,
+   "stage": "Spark",
+   "persona": "defence-auditor",
+   "personaName": "The Defence Auditor",
+   "handoff": {
+    "kept": [
+     "From the brief's proven synergies: Ignite that is overwritten every cycle, so Ignite speed is pure damage. It is the whole engine now, through The Sentry.",
+     "Unravelling's Chaos-into-Ignite option fed by Choice of Power's Purple Flames: the named Chaos source.",
+     "Chayula's Gift as the layer the engine never spends."
+    ],
+    "changed": [
+     {
+      "what": "The main skill went from Firestorm/Flameblast spells to the Glacial Cascade quarterstaff attack on The Sentry",
+      "why": "The Sentry's 1.0 line gives up to 200% faster Ignite, the biggest Ignite multiplier available. A multi-burst attack is what fills its 'inflicted recently' stack on a lone boss."
+     }
+    ],
+    "added": [
+     "The Sentry (required)",
+     "Glacial Cascade with Searing Flame II, Ignite III and Uhtred's Rite",
+     "Blue Flame Bracers as an optional Cold-to-Ignite piece"
+    ],
+    "cut": [
+     {
+      "what": "Fireflower, The Hollow Mask, Bijouborne, Empire's Grasp, Explosive Transmutation, Elemental Discharge (the self-ignite loop)",
+      "why": "The engine never needs to hit itself or trigger on charms. Each piece only fed loops that rounds 5–6 priced at or near zero."
+     },
+     {
+      "what": "Living Bomb's Fire Infusion into Firestorm",
+      "why": "There is no Firestorm. It would be a second damage skill on the same timeline for a small share (L3)."
+     }
+    ],
+    "forNext": "The weakest part is the Hit: The Sentry's 25–50 base Fire behind a 374% Final Burst is small, so the floor rests on added flat Fire from rings, amulet and gloves and on Ignite Magnitude. Price that Hit, then give the timeline floor with the Sentry stack at the measured-ignite-count fallback (about 135% faster) as well as at 200%. Also give the Spirit line for Into the Breach, the flask budget for Uhtred's Rite, and the largest survivable hit while swinging at −70% speed."
+   },
+   "cost": 0.7944374000000001
+  },
+  {
+   "leg": 2,
+   "stage": "Scaffold",
+   "persona": "resource-alchemist",
+   "personaName": "The Resource Alchemist",
+   "handoff": {
+    "kept": [
+     "The Sentry and Glacial Cascade engine: the overwrite rule holds (a 1.52 s Ignite against a 0.71 s swing), so Ignite speed is pure damage.",
+     "Searing Flame II and Ignite III: both priced at their 1.0 values.",
+     "The ascendancy path in order: Waking Dream, Choice of Power, Unravelling (Chaos into Ignite), Chayula's Gift.",
+     "Blue Flame Bracers: now priced at ×1.2 through the quality Cold."
+    ],
+    "changed": [
+     {
+      "what": "Glacial Cascade socket 3: Uhtred's Rite becomes Fire Exposure",
+      "why": "Uhtred's Rite supports only skills with Cooldowns (cached page). Fire Exposure gives −30% Fire Resistance on Ignite, ×1.3."
+     },
+     {
+      "what": "Blue Flame Bracers kept, with a price",
+      "why": "They turn the 20% gained as Cold, and any added Physical, into Ignite base."
+     },
+     {
+      "what": "Ignite-speed assumption",
+      "why": "Added Rapid Attacks II to feed the stack; the stack fallback is kept at 134%."
+     }
+    ],
+    "added": [
+     "Rapid Attacks II on Glacial Cascade",
+     "Remnant Potency II and Clarity II on Into the Breach, with a Spirit drop order",
+     "A full rare gear plan, a Mana Flask and the mana ledger",
+     "The floor sheet: about 1.2k on the plain Sentry, about 3.6k on the Runemastered Sentry",
+     "The largest survivable hit (about 7,650 Physical) and the priced dodge-roll",
+     "The levelling stand-in (Cold Glacial Cascade with its Freeze-consume)"
+    ],
+    "cut": [
+     {
+      "what": "Uhtred's Rite",
+      "why": "It cannot support a skill with no cooldown, so the slot was worth zero."
+     },
+     {
+      "what": "Uhtred's Life Flask timing",
+      "why": "There is no longer anything for it to pay."
+     }
+    ],
+    "forNext": "The Hit is still thin: about 1.2k floor on the plain Sentry. The build's ceiling depends on whether a Runeforged or Runemastered Sentry keeps the 1.0 Ignite-speed line, and on the Ignite count per second on a pinnacle. Make those the first two day-one tests, and price socket 5 plus a real 1.0 tree path for Ignite Magnitude and Fire increases."
+   },
+   "cost": 0.9092551
+  },
+  {
+   "leg": 3,
+   "stage": "Armour",
+   "persona": "guide-writer",
+   "personaName": "The League-Start Guide Writer",
+   "handoff": {
+    "kept": [
+     "The Sentry + Glacial Cascade engine and the 1.2k floor sheet: the arithmetic rechecks, and none of my changes touch it",
+     "The four Glacial Cascade supports: each is a priced multiplier at its 1.0 value",
+     "Clarity II, now priced from its page (+20 Spirit, 50% regeneration)",
+     "Blue Flame Bracers, which now also carry Fire and Cold Resistance in the defence plan",
+     "The ascendancy order and the priced dodge-roll"
+    ],
+    "changed": [
+     {
+      "what": "Remnant Potency II → Remnant Potency I on Into the Breach",
+      "why": "Line 1287 renames it Remnant Resonance with 40% only after 5 s, which Flames picked up nearby rarely reach. Potency I is a flat 25% (line 1286)."
+     },
+     {
+      "what": "Mana ledger from −40/s to −17/s",
+      "why": "Clarity II's 50% increased regeneration was read from its page instead of being left unread."
+     },
+     {
+      "what": "Ring suffixes from Fire Resistance to Chaos Resistance",
+      "why": "The Sentry and the Bracers already put Fire above the cap, and Chayula's Gift doubles Chaos Resistance."
+     }
+    ],
+    "added": [
+     "Evasion and Deflection layer (Afterimage, Deflection-from-Evasion nodes), never spent by the engine and kept out of the largest-hit line",
+     "Tree keywords with notables (0.5 names): Fulmination, Arsonist, Burnout, Slow Burn, Burning Nature, Total Incineration, Strong Chin, Engineered Blaze",
+     "Thawing Charm, the Spirit line, flask rules, the gem-move line, day-one tests 1 and 2",
+     "Largest-hit figures for Fire and Chaos, and the Frostflame Skill noted as upside"
+    ],
+    "cut": [
+     {
+      "what": "Remnant Potency II",
+      "why": "No longer exists under that name in 1.0, and its replacement's 5-second condition rarely triggers here."
+     },
+     {
+      "what": "Frostfire and Eternal Flame I as socket-5 candidates",
+      "why": "Frostfire fights the Final Burst for the same Freeze. Ignite duration is wasted when every Ignite is overwritten."
+     }
+    ],
+    "forNext": "The Hit is still thin (1.2k floor). Socket 5 on Glacial Cascade is open and must hold a priced multiplier. The tree keywords are 0.5 names that still need checking against a 1.0 tree. Day-one test 1 (the boss's Ignite timer) decides whether Fulmination or Ignite speed comes first."
+   },
+   "cost": 0.7975942
+  },
+  {
+   "leg": 4,
+   "stage": "Finish",
+   "persona": "ailment-scholar",
+   "personaName": "The Ailment Scholar",
+   "handoff": {
+    "kept": [
+     "Glacial Cascade on The Sentry: a pure Fire Hit with nothing lost to conversion, and a self-refreshing Ignite that turns all its speed into damage.",
+     "Searing Flame II, Ignite III, Fire Exposure, Rapid Attacks II: each is priced on the sheet.",
+     "Into the Breach with Remnant Potency I and Clarity II, and the Spirit drop order.",
+     "The ascendancy path (Waking Dream, Choice of Power, Unravelling Ignite option, Chayula's Gift) and the largest-hit line.",
+     "The gear plan, flask rules, Thawing Charm and both day-one tests."
+    ],
+    "changed": [
+     {
+      "what": "Rapid Attacks II ×1.25 → ×1.2; attack rate 1.4 → 1.344 swings/s",
+      "why": "Line 1278 says 20% increased; the earlier legs cited 20% but multiplied by 1.25."
+     },
+     {
+      "what": "Floor rebuilt: separate Hit and Ignite lines, about 1.44k in total (no-tree 640, full count 1.69k)",
+      "why": "The old 1.2k left out the Final Burst's own Hit (the largest share), and it rested on 13 Ignites per 4 s, a larger tree estimate and 40 ring Fire. The count is now built from swings (10), and rings and tree are priced low."
+     },
+     {
+      "what": "Levelling stand-in",
+      "why": "Both parts of Glacial Cascade carry 'never freeze' (cached page), so the Final Burst cannot consume a Freeze it makes itself."
+     },
+     {
+      "what": "Mana ledger −17/s → −12/s, fallback −65/s → −36/s",
+      "why": "Cost multipliers are now read from the gem pages (Fire Exposure and Ignite III ×1.2 each; the other two list none) at the corrected swing rate."
+     },
+     {
+      "what": "Timer gauge: 2.2 s at the floor and 1.5 s at the full count (was 1.9 s and 1.5 s)",
+      "why": "Follows from 5 s / (1 + speed) at the corrected count."
+     },
+     {
+      "what": "Frostfire's rejection reason",
+      "why": "It is not that it competes with the Final Burst for Freeze; there is no Freeze for either to consume."
+     }
+    ],
+    "added": [
+     "The Final Burst and wave-burst Hit damage per second, as their own lines.",
+     "The Sentry's 100% increased Flammability Magnitude and 12% crit, from its page.",
+     "The no-tree floor, the endgame fallback (about 2k) if the Runemastered Sentry fails test 2, and the Freeze-consume (×4.45) as a research item.",
+     "Exposure −30% now cited to line 547, and the support cost multipliers to their pages."
+    ],
+    "cut": [
+     {
+      "what": "Socket-5 candidates as 'open for a priced multiplier'",
+      "why": "Nothing read prices above zero (Controlled Destruction is for Spells only; Elemental Penetration overlaps the Exposure), so the socket stays empty until a day-one reading prices one."
+     },
+     {
+      "what": "The 'bursts Freeze, Final Burst consumes it' levelling plan",
+      "why": "The skill cannot Freeze."
+     }
+    ],
+    "forNext": "The weakest part is still the Ignite count against a pinnacle (10 versus 20 Ignites per 4 s), and whether a Runemastered Sentry keeps the 1.0 line. Both are day-one tests. Two leads are worth pricing. The new Order of the Keepers companion uses socketed Quarterstaff Attacks, so a Keeper swinging Glacial Cascade might feed the count, if its Ignites count as yours. A Freeze primer would unlock the Final Burst's 345% more."
+   },
+   "cost": 1.081355
+  }
+ ],
+ "build": {
+  "title": "The Sentry's Ledger: Overclocked-Ignite Glacial Cascade Chayula",
+  "pitch": "In 1.0, The Sentry is a level-11 quarterstaff that makes your Ignites deal damage 10% faster for each Ignite you inflicted recently, up to 200%. Glacial Cascade's Fire bursts keep that count fed. Each new Ignite replaces the last well before it runs out, so every point of Ignite speed is pure damage. The Final Burst's large Fire Hit counts as well, and this ledger keeps it on a separate line from the Ignite. Evasion, Deflection, doubled Chaos Resistance and Fire Resistance over the cap keep a slow-walking swinger standing.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Waking Dream, Choice of Power, Unravelling (option: 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes'), Chayula's Gift",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Waking Dream",
+    "why": "Grants Into the Breach: a Flame of Chayula appears within 8.5 m every 1.21–1.4 s, and each Flame grants 7% of damage as extra Chaos (cached page). In 1.0, Unravelling requires this node (line 759). Into the Breach is Persistent, so it reserves Spirit (see the Spirit line, L15)."
+   },
+   {
+    "order": 2,
+    "node": "Choice of Power",
+    "why": "Turns Flames Purple: about 10.5% extra Chaos per stack, and Remnant Potency I's 25% raises that further. This is the named Chaos source that Unravelling converts (L19). Because the stack count on a boss is unmeasured, it is upside only and stays out of the floor (L18)."
+   },
+   {
+    "order": 3,
+    "node": "Unravelling",
+    "why": "Take the 1.0 option 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes' (line 761). At about 4 Purple stacks (+42–46% extra Chaos), the Ignite base rises by about ×1.4, and so does the Flammability that fills The Sentry's count. Upside line only."
+   },
+   {
+    "order": 4,
+    "node": "Chayula's Gift",
+    "why": "+10% maximum Chaos Resistance, and Chaos Resistance is doubled (cached page): 38% from gear becomes 76%. 1.0 adds '20% of Physical Damage taken as Chaos Damage' (line 763). This is the layer the engine never spends that the largest-hit line counts."
+   }
+  ],
+  "engine": "Glacial Cascade on The Sentry. The Sentry has 'No Physical Damage' and adds 25–32 to 40–50 Fire (cached page), so every burst is a pure Fire Hit. Glacial Cascade's Physical-to-Cold conversion has nothing to convert, so nothing is lost. The Final Burst (374% Attack Damage at gem 20, cached table) is the strongest Hit. The cached Ignite page says only that the base Magnitude is 20% per second of the Hit's final Fire damage; it does not say which Ignite deals damage when several overlap. The floor credits only the Final Burst's Ignite, and the weaker wave bursts are counted only as fuel for The Sentry's 'Ignites inflicted recently' count: 10% faster per Ignite, up to 200% (line 502). The Sentry's own 100% increased Flammability Magnitude and Ignite III's 50% more (line 1231) make Igniting likely. Ignite III also adds 30% faster. Ignite lasts 5 s in 1.0 (line 543). At the floor's count of 10 Ignites in 4 s, it is 230% speed and lasts 2.17 s. At the full count of 20, it is 330% speed and lasts 1.52 s. A swing comes every 0.744 s (1.4 base × 0.8 × 1.2 from Rapid Attacks II = 1.344 per second), so every Ignite is replaced before its tail runs out, and Ignite speed is pure damage. Searing Flame II gives ×1.75 Ignite Magnitude and ×0.8 Hit (line 1298). The ×0.8 sits inside the Hit, so the Ignite inherits it once (L17). Fire Exposure applies −30% Fire Resistance on Ignite (lines 547 and 549). Blue Flame Bracers let Cold count towards Ignite (line 208), so the Cold that quality adds as 20% gained (line 992) also feeds the Ignite base. CORRECTION: both parts of Glacial Cascade have 'never freeze' (cached page), so the Final Burst's Freeze-consume (345% more at gem 20, line 992) needs an outside Freeze source. The build has none, so the floor ignores it. Hit damage and Ignite damage are kept on separate lines and only added at the end.",
+  "skills": [
+   {
+    "name": "Glacial Cascade",
+    "role": "main",
+    "set": 1,
+    "supports": [
+     "Searing Flame II",
+     "Ignite III",
+     "Fire Exposure",
+     "Rapid Attacks II"
+    ],
+    "why": "This is the single-target skill and the clear skill. Searing Flame II: ×1.75 Ignite, ×0.8 Hit (line 1298); net about ×1.2 on the floor even after the Hit loss. Ignite III: +30% Ignite speed and 50% more Flammability (line 1231), and its pages show ×1.2 cost. Fire Exposure: −30% Fire Resistance, ×1.3 on both the Ignite and the Fire Hit, and its page shows ×1.2 cost. Rapid Attacks II: 20% increased Attack Speed (line 1278). CORRECTED: the earlier legs multiplied by 1.25. It gives ×1.2 on Hit damage per second and more Ignites for the count, but nothing on the Ignite's own damage per second. Socket 5 is left empty on purpose (L9). A support the floor prices at zero does not earn a socket. Frostfire consumes Freeze, and nothing here freezes. Eternal Flame I adds duration that is never used. Elemental Penetration would help only the Hit share, and the Exposure already answers resistance. Fill socket 5 only when a day-one reading prices a candidate."
+   },
+   {
+    "name": "Into the Breach",
+    "role": "buff",
+    "set": 1,
+    "supports": [
+     "Remnant Potency I",
+     "Clarity II"
+    ],
+    "why": "Granted by Waking Dream; it is the source of the Purple Chaos. Remnant Potency I gives 25% increased Remnant Effect (line 1286). Remnant Potency II is now Remnant Resonance and only works 'after 5 seconds' (line 1287), which Flames picked up within 8.5 m rarely reach, so it is out. Clarity II gives 50% increased Mana Regeneration and reserves 20 Spirit (cached page). Drop order is in the Spirit line."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "weapon",
+    "name": "The Sentry (Gothic Quarterstaff, 1.4 APS, 12% crit): must be a 1.0 copy with 'your ignites deal Damage 10% faster per Ignite you have inflicted recently, up to a maximum of 200%', Divined to 30% Fire Resistance",
+    "why": "The engine. Line 502 says 'Existing items are unaffected', so only a 1.0 copy works. It also brings 100% increased Flammability Magnitude (cached page, untouched by the notes) and +20–30% Fire Resistance (line 503). The Runemastered version (118–196 Fire, cached Runeforging table) is the endgame upgrade, if the new line survives runeforging (day-one test 2).",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Blue Flame Bracers (1.0 version)",
+    "why": "Cold counts towards Flammability and Ignite (line 208), so quality's 20% gained as Cold gives ×1.2 on the Ignite base. Also 120–160% increased Armour and ES, and 20–30% Fire and Cold Resistance after a Divine (line 211). Frostflame (line 210) is upside: its damage and Spirit cost are unread. Without the Bracers the floor's Ignite line drops by 1/1.2 (to about 470 per second).",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: Adds Fire Damage to Attacks, Chaos Resistance, Cold or Lightning Resistance, Life, Mana",
+    "why": "Flat Fire carries the Hit. The floor counts only 10 average added Fire per ring (memory, deliberately low). The Sentry and Bracers already put Fire over the cap, so the suffixes go to Chaos Resistance, which Chayula's Gift doubles.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: same as ring1",
+    "why": "The second flat Fire source, 10 average in the floor.",
+    "required": false
+   },
+   {
+    "slot": "amulet",
+    "name": "Rare amulet: +Spirit, increased Fire or Elemental Damage, Mana Regeneration, Life",
+    "why": "Spirit decides whether both Into the Breach supports run. Mana regeneration closes the mana ledger.",
+    "required": false
+   },
+   {
+    "slot": "body",
+    "name": "Rare Evasion/Energy Shield body armour: Life, Evasion, ES, Chaos Resistance, +Spirit if it rolls",
+    "why": "The largest pool piece. Evasion feeds both evade chance and Deflection.",
+    "required": false
+   },
+   {
+    "slot": "helmet",
+    "name": "Rare Evasion/ES helmet: Life, Resistances, Mana Regeneration",
+    "why": "Pool and mana.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare Evasion/ES boots: Movement Speed, Life, Resistances",
+    "why": "Glacial Cascade slows you by 70% while swinging (cached page). Walking speed between swings decides how fast you reach Flames and leave bad ground.",
+    "required": false
+   },
+   {
+    "slot": "belt",
+    "name": "Rare belt: Life, Flask charges gained, Resistances",
+    "why": "Keeps both flasks topped up.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Life Flask",
+    "why": "The main Life recovery: the build has no leech. Rule: press below 60% Life, or straight after a slam lands.",
+    "required": false
+   },
+   {
+    "slot": "flask2",
+    "name": "Mana Flask",
+    "why": "Covers the −12 mana/s deficit (ledger in defences). Rule: press at half globe; expect about one press every 90 s on a boss.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Thawing Charm (Freeze immunity on use; from memory, check in game)",
+    "why": "A Frozen swinger loses swings and the Ignite count. This mitigation layer is never spent by the engine. 1.0 allows up to 6 Charm slots (line 548), so it costs nothing to carry. The trigger is from memory and is not part of any number.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Ignites you inflict deal Damage faster",
+    "why": "Every point is damage, because each Ignite is replaced before its tail runs out. These are 0.5-tree names; line 796 moves Ignite Speed nodes into the Mercenary section, so recheck them on the 1.0 tree. Upside only.",
+    "nodes": [
+     "Arsonist",
+     "Burnout"
+    ]
+   },
+   {
+    "keyword": "Flammability Magnitude",
+    "why": "The Ignite count is the biggest assumption: 10 or 20 Ignites in 4 s is the gap between 230% and 330% speed. Take Fulmination first if day-one test 1 shows the timer above 2 s (0.5 name; its Hit bonus against Ignited enemies is memory).",
+    "nodes": [
+     "Fulmination"
+    ]
+   },
+   {
+    "keyword": "Ignite Magnitude",
+    "why": "The floor assumes +40% from the tree (estimate, memory). Slow Burn's duration half is wasted.",
+    "nodes": [
+     "Slow Burn"
+    ]
+   },
+   {
+    "keyword": "Fire Damage / Damage with Hits against Ignited Enemies",
+    "why": "Increases to the Hit carry into both lines, Hit and Ignite. The floor assumes +100% (estimate, memory).",
+    "nodes": [
+     "Burning Nature",
+     "Total Incineration",
+     "Pyromancer"
+    ]
+   },
+   {
+    "keyword": "increased Evasion Rating / Deflection Rating equal to % of Evasion Rating",
+    "why": "Defence the engine never spends. 0.5 tree: 8% Deflection small nodes.",
+    "nodes": [
+     "Afterimage",
+     "Escape Velocity"
+    ]
+   },
+   {
+    "keyword": "Stun Threshold",
+    "why": "Stops heavy-stun interruptions. It does not reduce damage (L5).",
+    "nodes": [
+     "Strong Chin"
+    ]
+   },
+   {
+    "keyword": "Mana Regeneration Rate",
+    "why": "Turns the −12/s ledger positive so the Mana Flask is spare.",
+    "nodes": []
+   },
+   {
+    "keyword": "Engineered Blaze (clear)",
+    "why": "Gives up to 40% Area after Igniting enemies. It is a clear-only bonus and is priced at zero on a boss.",
+    "nodes": [
+     "Engineered Blaze"
+    ]
+   }
+  ],
+  "defences": [
+   "What you press: hold Glacial Cascade and dodge-roll the big slams. Cost of a roll: about one swing (0.744 s) of Hit damage, while the Ignite already on the boss (2.17 s at the floor's count) keeps ticking through it. One roll every 5 s costs about 15% of Hit damage per second and almost nothing on the Ignite. The floor takes ×0.95 overall for this.",
+   "Largest raw hit you survive while swinging (L5): pool 4,500 Life + 2,000 ES = 6,500 (rare rolls, estimate). Physical: 80% is taken as Physical and 20% as Chaos at 76% resistance, so 0.848 of the hit lands: about 7,650. Fire at 75%: about 26,000. Chaos at 76%: about 27,000. Armour, Evasion and Deflection are left out.",
+   "Chayula's Gift (never spent): Chaos Resistance doubled to about 76% (85% maximum), and 20% of Physical taken as Chaos (line 763).",
+   "Evasion and Deflection (never spent): about 5,000 Evasion from Evasion/ES gear and Afterimage, and Deflection Rating of about 1,600 from the 8% nodes (estimate, 0.5 tree). These are chances, so they stay out of the largest-hit line.",
+   "Elemental Resistances: The Sentry's +20–30% plus the Bracers' +20–30% puts Fire over the cap from two pieces; the rings carry Chaos Resistance instead.",
+   "Ailments: Thawing Charm against Freeze (memory). Strong Chin for Stun Threshold (0.5 name).",
+   "Recovery: the Life Flask (below 60%) and ES recharge. The engine spends no Life.",
+   "Spirit line (L15): Into the Breach's reservation is unread (call it X; the critics' HasReservation finding stands). Clarity II's 20 is on its page; Remnant Potency I's surcharge is unread. Budget: about 100 from the campaign (memory) plus +Spirit on the amulet and body. Drop order: Clarity II first (the ledger becomes −36/s and a full pool lasts about 33 s, about two Mana Flask presses a minute), then Remnant Potency I, never the skill itself.",
+   "Mana ledger (L13, lone boss, recomputed): 63 cost at gem 20 × 1.2 (Fire Exposure, cached) × 1.2 (Ignite III, cached) = 91 per swing; neither Searing Flame II nor Rapid Attacks II lists a cost multiplier on its page. 91 × 1.344 swings/s = 122/s spent. Income: 4% of 1,200 = 48/s (memory) × (1 + 0.8 from gear and tree + 0.5 from Clarity II) = 110/s. Net −12/s, so a full pool lasts about 100 s. The Mana Flask covers the rest."
+  ],
+  "progression": {
+   "levelling": "Before level 11: any quarterstaff and plain Glacial Cascade. Its Final Burst is 120–241% Attack Damage (gem 1–11) and needs no setup. CORRECTED: the earlier legs' 'bursts Freeze, Final Burst consumes it' stand-in is wrong. Both parts carry 'never freeze' (cached page; 0.1.1 fixed a bug that let them Freeze), so do not plan around the consume. At level 11, put on The Sentry. Gem move: take any Cold or Physical supports off Glacial Cascade, and socket Searing Flame II, Ignite III and Fire Exposure, then add Rapid Attacks II when you have it. Take Waking Dream at the first trial and Choice of Power at the second.",
+   "earlyMaps": "Plain Sentry (Divined to 30% Fire Resistance), all four supports, and rare rings with added Fire and Chaos Resistance; add Blue Flame Bracers when found. Take Unravelling (Ignite option) and Chayula's Gift. Tree: Fulmination first if day-one test 1 reads the timer above 2 s, otherwise Ignite Magnitude; then Afterimage and Deflection. Floor about 1.4k on a boss; largest Physical hit about 7,650.",
+   "endgame": "Runemastered Sentry (118–196 Fire) if day-one test 2 passes: flat Fire goes from 57 to 177 (×3.1), and the floor becomes about 4.5k. Then add a +Spirit amulet so both Into the Breach supports run, and build up to 4,500 Life and 2,000 ES. Test-gated upside: Purple Chaos through Unravelling (about ×1.4 on the Ignite line), the full 20-Ignite count (×1.43 on the Ignite line), and crits from The Sentry's 12% base."
+  },
+  "playstyle": "One button. Hold Glacial Cascade so the wave runs through the boss, and step into Purple Flames when they are one step away (never walk off the boss to reach one). Roll out of slams: the Ignite keeps burning through the roll. Mana Flask at half globe, Life Flask below 60%. The gauge to watch is the boss's Ignite timer in its debuff row (assumed from memory that it shows): about 2.2 s means the floor's 10-Ignite count, about 1.5 s means the full 200%. It feels like a slow-walking sweeper: two kinds of numbers on screen, big Final Burst hits and a fast-burning Ignite underneath.",
+  "budget": "mid",
+  "difficulty": 2,
+  "risks": [
+   "FLOOR SHEET (one timeline, lone pinnacle, plain Sentry, boss at 0% Fire and Cold Resistance (memory), 1.344 swings/s). Flat Fire 37 (Sentry, read) + 20 (two rings, memory, deliberately low) = 57. FINAL BURST HIT: 57 × 3.74 = 213 × 2.0 (tree +100%, estimate) = 426 × 0.8 (Searing Flame II) = 341 Fire, plus 20% as Cold = 68. 341 × 1.3 (Exposure) + 68 = 511 per swing × 1.344 × 0.95 (rolls) = 652/s. ONE WAVE BURST PER SWING (conservative): 57 × 1.25 × 2.0 × 0.8 = 114 Fire + 23 Cold → 171 × 1.344 × 0.95 = 218/s. IGNITE: (341 + 68 Cold via Bracers) = 409 × 0.2 = 82/s × 1.75 (Searing Flame II) × 1.4 (tree magnitude, estimate) = 200 × 2.3 (100% Sentry at 10 Ignites in 4 s + 30% Ignite III, additive) = 461 × 1.3 (Exposure) × 0.95 = 569/s. TOTAL FLOOR: 652 + 218 + 569 = about 1,440 DPS (1.4k). With no tree at all: about 640. At the full 20-Ignite count: about 1,690. The earlier legs' 1.2k was Ignite-only, with ×1.25 attack speed and a larger tree and ring guess. This sheet corrects all three.",
+   "DAY-ONE TEST 1 (biggest assumption): how many Ignites per 4 s land on a lone pinnacle. Watch the boss's Ignite timer over 10 swings. Under 1.7 s: the count is near 20, so take Arsonist/Burnout-style speed next. Over 2.2 s: under 10 Ignites, so take Fulmination first; at only the Final Burst igniting (about 5 per 4 s) the Ignite line drops to about 450/s and the floor to about 1.3k.",
+   "DAY-ONE TEST 2: whether a Runeforged or Runemastered Sentry keeps the 1.0 line ('Existing items are unaffected', line 502). The whole endgame step (about 4.5k) depends on it. If it fails, the endgame is the plain Sentry with better rings and tree: about 2k.",
+   "The Final Burst's Freeze-consume (345% more, line 992) is unpriced: Glacial Cascade cannot Freeze. A Freeze primer would multiply the Final Burst by 4.45, and the Ignite by the same, but only on the swings that consume it. Research item, not floor.",
+   "Whether The Sentry's 200% and Ignite III's 30% add or multiply is unread. The additive reading is the lower one.",
+   "Into the Breach's Spirit cost is unread. If it overflows, drop Clarity II first (−36 mana/s, covered by the flask).",
+   "The tree figures (+100% increases, +40% magnitude) and the ring values are memory; the no-tree floor of about 640 is printed so the risk is visible. The boss's resistance at 0% is memory; at 20% Fire Resistance the Fire lines drop by about 15%."
+  ],
+  "evidence": [
+   {
+    "claim": "The Sentry: Ignites 10% faster per Ignite inflicted recently, up to 200%; existing items unaffected; +20–30% Fire Resistance via Divine",
+    "source": "Version_1.0.0.txt lines 501–503",
+    "rank": "released"
+   },
+   {
+    "claim": "The Sentry: 1.4 APS, 12% crit, adds 25–32 to 40–50 Fire, No Physical Damage, 100% increased Flammability Magnitude; Runemastered base 118–196 Fire",
+    "source": "node tools/poe2db.mjs page \"The Sentry\" (not changed by the notes beyond lines 502–503)",
+    "rank": "released"
+   },
+   {
+    "claim": "Glacial Cascade: Final Burst 374% Attack Damage at gem 20; both parts 'never freeze'; −70% movement speed while swinging; cost 63 at gem 20",
+    "source": "node tools/poe2db.mjs page \"Glacial Cascade\"",
+    "rank": "released"
+   },
+   {
+    "claim": "Glacial Cascade 1.0: 80% base attack speed; 20% gained as extra Cold at 20% quality; the Final Burst's Freeze-consume is 345% more at gem 20",
+    "source": "Version_1.0.0.txt line 992",
+    "rank": "released"
+   },
+   {
+    "claim": "Ignite base Magnitude is 20% per second of the Hit's final Fire damage",
+    "source": "node tools/poe2db.mjs page \"Ignite\"",
+    "rank": "released"
+   },
+   {
+    "claim": "Ignite base duration is 5 s; Exposure is −30% to Elemental Resistances",
+    "source": "Version_1.0.0.txt lines 543, 547",
+    "rank": "released"
+   },
+   {
+    "claim": "Searing Flame II 75% more Ignite and 20% less Hit; Ignite III 50% more Flammability and 30% faster; Rapid Attacks II 20% increased Attack Speed",
+    "source": "Version_1.0.0.txt lines 1298, 1231, 1278",
+    "rank": "released"
+   },
+   {
+    "claim": "Cost multipliers: Fire Exposure 120%, Ignite III 120%; Searing Flame II and Rapid Attacks II list none",
+    "source": "node tools/poe2db.mjs page (each support)",
+    "rank": "released"
+   },
+   {
+    "claim": "Blue Flame Bracers 1.0: Cold contributes to Flammability and Ignite; 20–30% Fire and Cold Resistance; Frostflame Skill",
+    "source": "Version_1.0.0.txt lines 207–211",
+    "rank": "released"
+   },
+   {
+    "claim": "Unravelling requires Waking Dream and has the Chaos-into-Ignite option; Chayula's Gift doubles Chaos Resistance, +10% maximum, and adds 20% Physical taken as Chaos",
+    "source": "Version_1.0.0.txt lines 759–763; poe2db page \"Chayula's Gift\"",
+    "rank": "released"
+   },
+   {
+    "claim": "Remnant Potency I is 25%; Remnant Potency II is renamed Remnant Resonance (40% after 5 s)",
+    "source": "Version_1.0.0.txt lines 1286–1287",
+    "rank": "released"
+   },
+   {
+    "claim": "Controlled Destruction is for Spells only (ruled out for socket 5); Fire Penetration is gone",
+    "source": "Version_1.0.0.txt lines 1172, 1209",
+    "rank": "released"
+   },
+   {
+    "claim": "Tree notables, ring values, 4% base mana regeneration, about 100 campaign Spirit, pinnacle at 0% resistance, 'recently' = 4 s, Thawing Charm trigger, the boss Ignite timer as a gauge",
+    "source": "memory and the 0.5 tree",
+    "rank": "memory"
+   }
+  ],
+  "lessonsApplied": [
+   "L17: the Ignite is rebuilt as 0.2 × the final Final Burst Hit, with Searing Flame II's ×0.8 inside the Hit once. Gem figures are gem 20 from the cached table; none are extrapolated.",
+   "L3 and L10: one timeline at 1.344 swings/s. Corrected Rapid Attacks II from ×1.25 to ×1.2, and recomputed the Sentry count from swings in 4 s (10, not 13). The Hit and Ignite lines are kept apart and summed only at the end.",
+   "L13: the mana ledger now uses the cost multipliers read from the gem pages (×1.2 × 1.2), no longer guesses: −12/s with Clarity II, −36/s without it.",
+   "L5: largest raw hit while swinging: about 7,650 Physical. The dodge roll is priced at ×0.95.",
+   "L6: removed a primer that cannot work. Glacial Cascade has 'never freeze', so the levelling plan no longer leans on its Freeze-consume.",
+   "L9 and L11: socket 5 is left empty rather than filled with a zero-priced support. Both day-one tests change the plan.",
+   "L18: Purple Chaos, Unravelling, tree speed nodes, crits and the Freeze-consume are upside only. The no-tree floor is printed.",
+   "L15: Spirit line with a drop order. L2: every gem and support was checked against the notes. L1: no support is used twice. L8: flask rules and the timer gauge, marked as memory.",
+   "L20: the Ignite count against a pinnacle is the first day-one test, before any Sentry speed beyond the floor's 100% is counted."
+  ],
+  "inCharacter": "I read line 992 twice, then the gem page: the Final Burst's big multiplier needs a Freeze, and this skill has 'never freeze' on both parts, so that consume is worth nothing here and the levelling plan that relied on it has gone. The ledger is honest now: about 650 Hit and 570 Ignite per second from the Final Burst, plus 220 from the wave, never added into one blurred number, with Rapid Attacks II at its real 20%. Watch the boss's Ignite timer on day one. It tells you whether The Sentry is counting 10 Ignites or 20."
+ },
+ "run": {
+  "secs": 706,
+  "lookups": 34,
+  "cost": 3.5826417,
+  "agent": "claude"
+ }
+}

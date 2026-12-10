@@ -1,0 +1,188 @@
+{
+ "round": 4,
+ "persona": "diablo",
+ "personaName": "The Diablo Convert",
+ "kind": "noob",
+ "reviews": [
+  {
+   "build": "004-alchemist",
+   "scores": {
+    "fun": 4,
+    "power": 3,
+    "survivability": 3,
+    "clarity": 3,
+    "originality": 5,
+    "budget": 3
+   },
+   "overall": 6,
+   "plaudits": [
+    "The idea is easy to follow even for me: you pay Life, Vitality Siphon gives it back, and Blood Reservoir stores three times what came back and turns it into a damage cloud. It reads like a Diablo ultimate you charge up by playing.",
+    "The buttons come first: hold Exsanguinate, press Vulnerability once and press Reservoir when it is full. That is three buttons, and only one is held.",
+    "The build is honest about its weak spot. It loses about 130 Life per second on a lone boss, it says so, and it names a flask and regeneration to cover it.",
+    "Rathpith Globe uses one stat, maximum Life, for both the cost and the damage. That is the kind of 'set bonus' logic I understand straight away."
+   ],
+   "criticisms": [
+    "Grasping Wounds is the fourth notable in the ascendancy order, and early maps already rely on it to fill the bank from boss hits. Then the endgame section says 'Then add Grasping Wounds'. I can't tell when I actually get it.",
+    "The fallback numbers don't line up. Without Rathpith, the gear section says boss DPS is about 600–900, but early maps (also without Rathpith) says 2–3k. Which one should I expect?",
+    "The engine section admits that how Blood Reservoir is pressed is 'from my memory'. I'm not sure whether I switch it on, hold it or tap it. That is the one ultimate-style button, so I need certainty there.",
+    "The boss range is huge (7.4k to 19k), and it hangs on three unknowns: whether the bank keeps storing while it burns, what its cooldown is, and whether increases scale it. I can't tell whether it's strong or a dud.",
+    "I have to stand inside a 3 m circle around the boss to cash in the bank. On a caster that sounds scary, and nobody tells me what to do when the boss jumps away.",
+    "Rathpith Globe arrives at level 75, so the real build only starts very late. In Diablo the build comes online when the set drops. Here I'm waiting for one item and also juggling a life deficit."
+   ],
+   "suggestions": [
+    "Pick one place for Grasping Wounds in the order and make early maps match it. If it really comes fourth, take it out of the early-maps bank-filling plan.",
+    "Give a single figure for boss DPS without Rathpith and use it everywhere.",
+    "Put 'Day one, first thing: work out how Blood Reservoir is pressed' at the top of the playstyle section, with what you'll do if it turns out to be a timed cooldown instead.",
+    "Add a line on what to do when the boss leaves your 3 m cloud, for example 'pop it only when the boss is in a slam animation'."
+   ],
+   "factcheck": [
+    {
+     "claim": "Grasping Wounds is taken fourth, but the bank relies on it from early maps",
+     "verdict": "unverified",
+     "note": "The build contradicts itself: the ascendancy order, early maps and endgame each say something different about when Grasping Wounds arrives."
+    }
+   ],
+   "comment": "Spend blood, bank blood, explode blood: that's basically a Diablo Necro ultimate and I'm in. I just need to know whether the big button is a toggle or a tap before I trust 122k of anything."
+  },
+  {
+   "build": "004-bosser",
+   "scores": {
+    "fun": 3,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "One held button and a flask. Pact, the Demon Magus and the Hounds all run themselves. This is the closest thing to Diablo in the round.",
+    "No uniques at all, every slot is a rare with Mana on it, and the stat priority is obvious: Mana, then Mana Regeneration.",
+    "The maths is a ladder I can actually follow (332 → 1,247 → 2,868 → 8,518 per cast). It also gives a floor of about 7,570 DPS that only needs regeneration, so I'm never waiting on kills.",
+    "Putting Flammability inside the Demon Magus is explained in plain words, and it comes with a stand-in for before you get the Magus: cast it yourself."
+   ],
+   "criticisms": [
+    "'High Mana' decides almost a third of the damage, and the build says itself that it doesn't know what High Mana means. If it means a near-full orb, the playstyle becomes: watch the orb, stop casting, wait. That isn't one-button any more.",
+    "'Watch the Mana orb, not the boss' sounds like a chore rather than fun. Fireball on its own is also a pretty plain button. It works, but it doesn't feel big.",
+    "The whole engine rests on Fireball hitting twice (projectile plus explosion). If it only hits once, that's −43%, and it's a guess.",
+    "The Hounds and the Magus count as decoys with no number, so the defence comes down to about 3,000 Energy Shield and resistances. For a caster who walks at 70% less speed while casting, that's thin.",
+    "Flammability, Fire Penetration and Thawing Charm are all names from memory. Even I can tell that's a lot of 'probably'."
+   ],
+   "suggestions": [
+    "Put the High Mana test at the top of the build as the first thing to do on day one, and spell out the fallback rhythm (how many casts, then a flask) in button terms.",
+    "Add a real second defensive pool or a number for Evasion or Armour. The decoys alone aren't a layer.",
+    "Give the Hounds' charge-and-explode Command a button as an optional burst 'ultimate'. A newcomer would enjoy having one."
+   ],
+   "factcheck": [],
+   "comment": "This is the one I'd actually be able to play on day one: hold Fireball, drink the blue potion. It needs a bigger boom to feel like an ultimate, though, and someone has to tell me what 'High Mana' is."
+  },
+  {
+   "build": "004-farmer",
+   "scores": {
+    "fun": 5,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 7,
+   "plaudits": [
+    "Hold one button and walk while lightning chains across the screen. That's the Diablo fantasy exactly, and it looks the most fun of the five.",
+    "Planting 15 bolts and then setting them off with your own chains is a clear, satisfying boss move, and it works with no adds because the bolts are the chain targets.",
+    "No uniques, all rares, and the only required item is the crossbow, which makes sense.",
+    "The day-one tests are concrete and could change the plan: hold the button for 10 s and watch the mana bar, and count the explosions."
+   ],
+   "criticisms": [
+    "The mana risk scares me. If 'pay on use' means every shot, at 8 shots a second the main button might not be pressable at all. The answer is a 'Mana Leech ring', but that isn't worked out with any numbers.",
+    "The offhand gear line reads like a leftover draft ('Rare quiver-free offhand is impossible...'). Just say the slot is empty because the crossbow is two-handed.",
+    "Witchbane and No Mercy confused me. The bar is 30% of the boss's life and has to be broken before the 40% kicks in. The ×1.2 average is a guess, and I couldn't tell when it actually pays off.",
+    "Before Stormblast Bolts arrives, bosses just get the plain gun and there's no figure for that stage, so I don't know how bad levelling feels.",
+    "Herald of Thunder's wording is from memory and it's listed as a core clear piece. If it changed, the clear loses its explosions."
+   ],
+   "suggestions": [
+    "Work out mana cost per second against regeneration for the worst case (paying per shot), and name a concrete fix with a number, for example Mana Leech percentage plus regeneration.",
+    "Pick between Rapid Clip and Measured Ammo Conservation now, with a default, so a newcomer isn't left holding two supports that fight each other.",
+    "Give one DPS figure for the levelling and early stage before Stormblast, and replace the offhand placeholder with 'empty: two-handed'."
+   ],
+   "factcheck": [],
+   "comment": "This is a Diablo Rogue with a lightning crossbow and I love it. Hold, walk, watch the screen pop. Prove on day one that the gun doesn't empty my mana bar in two seconds and I'm sold."
+  },
+  {
+   "build": "004-guide-writer",
+   "scores": {
+    "fun": 3,
+    "power": 4,
+    "survivability": 3,
+    "clarity": 4,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 6,
+   "plaudits": [
+    "A spear thrust with a trail of serpents is a great visual and feels like a real ultimate.",
+    "'Buy any spear and buckler in Act 1 and you already have the loop' is the best opening line for a newcomer in this round.",
+    "Every stage has a DPS figure plus a floor for when the boss doesn't hit you. I can see exactly how much I lose when Parry doesn't happen.",
+    "Explosive Spear comes with the exact level it leaves the bar and the reason why (it eats charges). That cleared up what would have confused me."
+   ],
+   "criticisms": [
+    "Four buttons, plus timing a Parry as the hit lands. That's a fighting-game rhythm, not one-button play. If I mistime Parry, the whole cycle falls apart.",
+    "The no-Parry floor depends on Sniper's Mark getting a Critical Hit. But the crit comes from Critical Strike, the fourth ascendancy notable, and the build has no crit gear. Early on, how does a 6 s mark actually get set off?",
+    "There are a lot of empty sockets: Parry, Disengage and Sniper's Mark have none, and Perpetual Charge is 'unread'. It feels unfinished, like a Diablo build with half the aspects missing.",
+    "Knockback might push the boss out of the serpents' line. If it does, the big number shrinks, and I'd only learn that on day one.",
+    "The floor is about a quarter of the full figure (1,700 against 6,000 early), so bosses that don't melee you will feel really weak."
+   ],
+   "suggestions": [
+    "Read Perpetual Charge and fill or swap that socket before release, and give Disengage at least one checked support.",
+    "Add a line on how Sniper's Mark gets its crit before Critical Strike arrives, or give a crit chance target on gear.",
+    "Tell me plainly what happens when I miss a Parry: for example, 'just thrust with whatever charges you have'."
+   ],
+   "factcheck": [
+    {
+     "claim": "The no-Parry floor is one Sniper's Mark refill every 6 s from early maps",
+     "verdict": "unverified",
+     "note": "The mark is consumed by a Critical Hit, but the crit source (the Critical Strike notable) comes fourth and there's no early crit chance on gear, so the early floor may be lower than stated."
+    }
+   ],
+   "comment": "The serpent thrust looks like a proper ultimate and the 'vendor spear and buckler' start is lovely. But catch, hop, mark, stab is a lot of timing for a guy who just wants to hold one button."
+  },
+  {
+   "build": "004-survivalist",
+   "scores": {
+    "fun": 3,
+    "power": 2,
+    "survivability": 5,
+    "clarity": 3,
+    "originality": 4,
+    "budget": 5
+   },
+   "overall": 5,
+   "plaudits": [
+    "The defences are the best in the round: block, Armour and Evasion, Life, 560 Stun and Ailment Threshold from Stone Runes, regeneration, and chaos at +30%, each with a number.",
+    "Two buttons and nothing channelled. 'Take the swing on the Targe, then hit back for two seconds' is easy to picture.",
+    "It explains the change to Retaliate clearly: a sliver of stun bar pays the same 40% as a full one. Even I got that.",
+    "No uniques, and any Targe and any mace will do."
+   ],
+   "criticisms": [
+    "The damage is very low. Early maps is about 1,930 boss DPS and the high-end mace stage is about 7,000. The other builds here say 10–40k. In Diablo terms this is a tank with no damage.",
+    "Levelling says to put Retaliate I on Armour Breaker, but the final setup has Retaliate I on Parry and Retaliate II on Armour Breaker. When do I move it, and what replaces it?",
+    "The first ascendancy notable, Smith's Masterwork, is 'from memory, unconfirmed', and notables 3 and 4 are 'pick on day one'. Half the class identity is blank.",
+    "The build says itself that Armour Explosion, the fun fire-blast part, adds almost nothing on bosses. So bosses are just a slow mace swing.",
+    "The build may not even exist if the Targe doesn't grant Parry, and the cached page still says Bucklers. That's a big 'if' for the key item."
+   ],
+   "suggestions": [
+    "Find a real boss multiplier: a crit or Armour Break notable from the 1.0 tree, or a second hitting skill that benefits from the Parried window.",
+    "Write a gem-swap line, such as 'at level X, move Retaliate I from Armour Breaker to Parry and put Retaliate II on Armour Breaker'.",
+    "Give a 'recommended if the screen shows it' pick for ascendancy points 3 and 4, so newcomers aren't left choosing blind."
+   ],
+   "factcheck": [],
+   "comment": "You can't kill this guy, but he can't kill much either. It's a Diablo Barbarian with every defensive aspect and no damage aspects. Safe, clear, and I'd fall asleep on the boss."
+  }
+ ],
+ "run": {
+  "secs": 56,
+  "lookups": 0,
+  "cost": 0.5887233000000001,
+  "agent": "claude"
+ }
+}

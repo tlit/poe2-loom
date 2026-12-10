@@ -1,0 +1,595 @@
+{
+ "title": "Line lab: port-run",
+ "nodes": [
+  {
+   "id": "flame-breath",
+   "label": "Flame Breath",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Wyvern channel that ignites the pack every tick; 6 s cooldown in 1.0",
+   "detail": [
+    "1.0: cooldown 6 s (was 10), -30% move speed while channelling (was -40%)",
+    "1.0 fix: no longer scales with melee damage",
+    "Needs a Talisman",
+    "100% Physical to Fire, 200% more Flammability, 60% less Ignite Magnitude, Ignites compound",
+    "Best host for Withering Touch: Purple Flames give its hits Chaos"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "fireflower",
+   "label": "Fireflower",
+   "type": "gear",
+   "era": "both",
+   "confidence": "solid",
+   "summary": "Take 100 Fire Damage when you Ignite an enemy",
+   "detail": [
+    "Not in the 1.0 notes",
+    "Procs scale with pack size and how often Ignites are stripped and reapplied",
+    "+1-4 to Fire skills, +10-15 Spirit"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "ruby-charms",
+   "label": "Ruby Charm",
+   "type": "gear",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Fires on Fire damage from a Hit; heals with a flat Life recovery mod",
+   "detail": [
+    "Base: 4 s, uses 20 of 40 charges, +25% Fire Resistance",
+    "Trigger is \"Fire damage from a Hit\": Fireflower must count as a Hit (test)",
+    "1.0: up to 6 Charm Slots (was 3), so 3-5 Rubies"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "bijouborne",
+   "label": "Bijouborne",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "+2 Charm Slots, 10-50% reduced Charm duration, Cast on Charm Use",
+   "detail": [
+    "Implicit belt slots 1-2 in 1.0 (was 1-3), so 3-4 with Bijouborne",
+    "Two lines of 20-30% increased Charm Charges gained",
+    "poe2db card has no charges-to-Life Flask line"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "coc-use",
+   "label": "Cast on Charm Use",
+   "type": "skill",
+   "era": "both",
+   "confidence": "solid",
+   "summary": "2 Energy per charge used; Ruby use = 40 Energy",
+   "detail": [
+    "Max Energy = 10 per 0.1 s of socketed base cast time",
+    "A 1 s spell needs 100 Energy: about 2.5 Ruby uses",
+    "Pick a short-cast spell so it fires often"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "hollow-mask",
+   "label": "The Hollow Mask",
+   "type": "gear",
+   "era": "both",
+   "confidence": "solid",
+   "summary": "Ancient Blooms, 15% Phys DR, -10% all Elemental Res",
+   "detail": [
+    "Grants Wildwood's Gifts: a Bloom within 8.5 m every 1.21-1.4 s",
+    "Blooms restore 5 Charm, Life and Mana Flask charges",
+    "Remnants you create affect Allies in your Presence as well as you when collected",
+    "80-100% increased Reservation Efficiency of Remnant skills",
+    "Not in the 1.0 notes"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "blooms",
+   "label": "Ancient Blooms",
+   "type": "resource",
+   "era": "both",
+   "confidence": "likely",
+   "summary": "Steady pickups on bosses; each fires Transmutation (player-confirmed, pre-1.0)",
+   "detail": [
+    "Wildwood's Gifts is Remnant-tagged; the player has seen Bloom pickups fire Transmutation (0.5.5e)",
+    "Blast element unknown: Transmutation's damage depends on Remnant type; assumed Physical (speculative) as the skill and helm carry no element tags",
+    "Recheck the trigger and element on day one of 1.0"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "repulsion",
+   "label": "Blasphemy + Repulsion",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Hit pops the curse: physical attack wave, knockback, stun",
+   "detail": [
+    "Blasphemy: 60 Spirit per curse, curses 41-47% less magnitude",
+    "Curse delay 1.5 s; after a pop, no re-curse for 1 s",
+    "Wave: 0.5 s cooldown, 5 uses, 1.5 m, 200% more knockback distance",
+    "1.0: Ward cost ~66% lower but now costs Ward per Explosion; duration 8-9 s",
+    "Attack-tagged wave: should trigger Verisium Manifestations"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "empires-grasp",
+   "label": "Empire's Grasp",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Reversed knockback packs the cone; Sunder line needs a new 1.0 drop",
+   "detail": [
+    "1.0: lost 10-20% Global Physical Damage",
+    "1.0: Sundered Armour on knocking back Fully Broken targets",
+    "Existing items do not get the change"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "sundered",
+   "label": "Sundered Armour",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "More Physical damage taken from Hits: scales Repulsion and the Transmutation blast, not Ignite",
+   "detail": [
+    "Fully Broken 25% + Sundered 25% increased Physical damage taken",
+    "Needs Fully Broken first; Armour Break left the tree in 1.0",
+    "Uul-Netol's Embrace now breaks only 5% of Chaos",
+    "Scales: Repulsion explosion (Physical Attack damage) and Explosive Transmutation blasts from Runic Ward Remnants (Physical)",
+    "Does not scale: Flame Breath (100% Physical converted to Fire), Ignite (damage over time, not a Hit), Chaos from Purple Flames",
+    "Unknown: Verisium Manifestation projectiles (poe2db gives no damage type)"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "kalguur",
+   "label": "Remnants of Kalguur",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "1.0: 50% chance per Immobilise, plus 25% on kill",
+   "detail": [
+    "Was: on Stun, no more than once every 3 s. Whether the limiter stays is unknown",
+    "Heavy Stun is an Immobilise",
+    "Each Remnant grants Runic Ward"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "ward",
+   "label": "Runic Ward",
+   "type": "resource",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Pays for Repulsion pops, Transmutation blasts and Manifestations",
+   "detail": [
+    "1.0 adds a per-explosion Ward cost to Repulsion",
+    "Explosive Transmutation 7-30 Ward per blast, Manifest Rune 7-30"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "purple-flames",
+   "label": "Purple Flames",
+   "type": "ascendancy",
+   "era": "both",
+   "confidence": "likely",
+   "summary": "7% extra Chaos per stack, 10 stacks; +50% Remnant pickup range",
+   "detail": [
+    "Choice of Power: 50% increased Remnant effect, 50% further pickup",
+    "Not removed in the 1.0 notes"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "unravelling",
+   "label": "Unravelling: Ignite option",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Chaos also counts for Flammability and Ignite Magnitude",
+   "detail": [
+    "1.0: Unravelling is a pick-one and needs Waking Dream",
+    "With 70% extra Chaos, this is a large Ignite multiplier"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "transmutation",
+   "label": "Explosive Transmutation",
+   "type": "skill",
+   "era": "both",
+   "confidence": "solid",
+   "summary": "Picking up a Remnant fires a blast; 0.5 s cooldown, 5 uses",
+   "detail": [
+    "30 Spirit; 1.8 m blast; type depends on the Remnant",
+    "Spell: can take Elemental Discharge"
+   ],
+   "cards": [
+    "plan10"
+   ],
+   "supports": [
+    "Elemental Discharge"
+   ]
+  },
+  {
+   "id": "discharge",
+   "label": "Elemental Discharge",
+   "type": "support",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Consumes Ignite on hit: the strip that lets Flame Breath re-ignite",
+   "detail": [
+    "1.0: scales with the supported gem's level, not Intelligence; no Cost",
+    "Discharge itself has a 1 s cooldown",
+    "Unknown: does it still consume Ignites while on cooldown?",
+    "Supported skill cannot Ignite"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "manifestations",
+   "label": "Verisium Manifestations",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Attack hits summon up to 10 attackers that enemies ignore",
+   "detail": [
+    "30 Spirit; 0.5 s cooldown, 5 uses; 8 s",
+    "Their attacks are Physical, but The Hollow Mask shares your Remnants with Allies in your Presence when you collect them, so Purple Flame stacks give them extra Chaos",
+    "Only Manifestations inside your Presence at the moment of pickup get the buff; buff and Manifestation both last 8 s"
+   ],
+   "cards": [
+    "plan10"
+   ],
+   "supports": [
+    "Withering Touch",
+    "Rapid Attacks I"
+   ]
+  },
+  {
+   "id": "withered",
+   "label": "Withered",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "1.0: 5% increased DoT taken per stack, 10 stacks = 50%",
+   "detail": [
+    "Was chaos taken; now boosts Ignite directly",
+    "Withering Touch lost its 25% less damage",
+    "Chance scales with Chaos dealt vs Ailment Threshold"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "ignite-dps",
+   "label": "Ignite damage",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Compounding Ignite, 5 s base, Withered and Chaos-fed magnitude",
+   "detail": [],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "sustain",
+   "label": "Life loop",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Self-hit to Ruby charm heal, net positive if Fire res is capped",
+   "detail": [
+    "At 75% Fire res each Fireflower hit is 25 Life before other mitigation"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  },
+  {
+   "id": "spirit-gap",
+   "label": "Spirit budget",
+   "type": "gap",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "About 135-150 Spirit of reservations before Fireflower's 10-15",
+   "detail": [
+    "Blasphemy 60, Transmutation 30, Kalguur 30 (cheaper with Hollow Mask), Manifestations 30"
+   ],
+   "cards": [
+    "plan10"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "flame-breath",
+   "to": "ignite-dps",
+   "kind": "enables",
+   "label": "ignites every tick"
+  },
+  {
+   "from": "flame-breath",
+   "to": "fireflower",
+   "kind": "triggers",
+   "label": "each Ignite"
+  },
+  {
+   "from": "fireflower",
+   "to": "ruby-charms",
+   "kind": "triggers",
+   "label": "if it is a Hit"
+  },
+  {
+   "from": "ruby-charms",
+   "to": "sustain",
+   "kind": "sustains",
+   "label": "flat Life"
+  },
+  {
+   "from": "ruby-charms",
+   "to": "coc-use",
+   "kind": "triggers",
+   "label": "40 Energy per use"
+  },
+  {
+   "from": "bijouborne",
+   "to": "ruby-charms",
+   "kind": "enables",
+   "label": "more slots, shorter lockout"
+  },
+  {
+   "from": "bijouborne",
+   "to": "coc-use",
+   "kind": "enables",
+   "label": "grants it"
+  },
+  {
+   "from": "hollow-mask",
+   "to": "blooms",
+   "kind": "enables",
+   "label": "every ~1.3 s"
+  },
+  {
+   "from": "blooms",
+   "to": "ruby-charms",
+   "kind": "sustains",
+   "label": "5 charm charges"
+  },
+  {
+   "from": "repulsion",
+   "to": "empires-grasp",
+   "kind": "triggers",
+   "label": "knockback"
+  },
+  {
+   "from": "empires-grasp",
+   "to": "flame-breath",
+   "kind": "scales",
+   "label": "packs the cone"
+  },
+  {
+   "from": "empires-grasp",
+   "to": "sundered",
+   "kind": "enables",
+   "label": "if Fully Broken"
+  },
+  {
+   "from": "sundered",
+   "to": "ignite-dps",
+   "kind": "conflicts",
+   "label": "Physical only"
+  },
+  {
+   "from": "repulsion",
+   "to": "kalguur",
+   "kind": "enables",
+   "label": "Heavy Stun"
+  },
+  {
+   "from": "repulsion",
+   "to": "manifestations",
+   "kind": "triggers",
+   "label": "attack hits"
+  },
+  {
+   "from": "kalguur",
+   "to": "ward",
+   "kind": "sustains",
+   "label": ""
+  },
+  {
+   "from": "ward",
+   "to": "repulsion",
+   "kind": "requires",
+   "label": "cost per pop"
+  },
+  {
+   "from": "kalguur",
+   "to": "transmutation",
+   "kind": "triggers",
+   "label": "Remnant pickup"
+  },
+  {
+   "from": "purple-flames",
+   "to": "transmutation",
+   "kind": "enables",
+   "label": "+50% pickup range"
+  },
+  {
+   "from": "purple-flames",
+   "to": "unravelling",
+   "kind": "scales",
+   "label": "up to 70% Chaos"
+  },
+  {
+   "from": "unravelling",
+   "to": "ignite-dps",
+   "kind": "scales",
+   "label": "Chaos to magnitude"
+  },
+  {
+   "from": "transmutation",
+   "to": "discharge",
+   "kind": "enables",
+   "label": "spell host"
+  },
+  {
+   "from": "discharge",
+   "to": "flame-breath",
+   "kind": "enables",
+   "label": "strip, re-ignite"
+  },
+  {
+   "from": "manifestations",
+   "to": "withered",
+   "kind": "enables",
+   "label": "needs Chaos"
+  },
+  {
+   "from": "flame-breath",
+   "to": "withered",
+   "kind": "enables",
+   "label": "Withering Touch here"
+  },
+  {
+   "from": "withered",
+   "to": "ignite-dps",
+   "kind": "scales",
+   "label": "+50% DoT taken"
+  },
+  {
+   "from": "spirit-gap",
+   "to": "repulsion",
+   "kind": "requires",
+   "label": ""
+  },
+  {
+   "from": "hollow-mask",
+   "to": "manifestations",
+   "kind": "enables",
+   "label": "shares Purple Flames"
+  },
+  {
+   "from": "purple-flames",
+   "to": "manifestations",
+   "kind": "scales",
+   "label": "Chaos if in Presence"
+  },
+  {
+   "from": "sundered",
+   "to": "repulsion",
+   "kind": "scales",
+   "label": "Physical Hit"
+  },
+  {
+   "from": "sundered",
+   "to": "transmutation",
+   "kind": "scales",
+   "label": "Physical blast"
+  },
+  {
+   "kind": "triggers",
+   "from": "blooms",
+   "to": "transmutation",
+   "label": "Remnant pickup (Physical?)"
+  }
+ ],
+ "groups": [
+  {
+   "id": "ignite-loop",
+   "label": "Self-ignite loop",
+   "nodes": [
+    "flame-breath",
+    "fireflower",
+    "discharge"
+   ],
+   "note": "Flame Breath ignites, Fireflower turns each Ignite into a self-hit, Elemental Discharge strips the Ignite so the next tick ignites again."
+  },
+  {
+   "id": "charm-engine",
+   "label": "Charm sustain",
+   "nodes": [
+    "ruby-charms",
+    "bijouborne",
+    "coc-use"
+   ],
+   "note": "Every Fireflower hit can fire a Ruby Charm: flat Life back, and 40 Energy for Cast on Charm Use."
+  },
+  {
+   "id": "remnant-economy",
+   "label": "Remnant and Ward economy",
+   "nodes": [
+    "kalguur",
+    "ward",
+    "transmutation",
+    "hollow-mask",
+    "blooms"
+   ],
+   "note": "Immobilises and Ancient Blooms make Remnants; pickups pay Ward and fire Explosive Transmutation."
+  },
+  {
+   "id": "curse-pull",
+   "label": "Curse and pull",
+   "nodes": [
+    "repulsion",
+    "empires-grasp",
+    "sundered"
+   ],
+   "note": "Blasphemy Repulsion pops on hit and Empire's Grasp reverses the knockback, packing enemies into the breath cone."
+  },
+  {
+   "id": "chaos-wither",
+   "label": "Chaos and Withered",
+   "nodes": [
+    "purple-flames",
+    "unravelling",
+    "manifestations",
+    "withered"
+   ],
+   "note": "Purple Flames Chaos feeds Ignite Magnitude through Unravelling and drives Withered, which is 50% more DoT taken in 1.0."
+  }
+ ]
+}

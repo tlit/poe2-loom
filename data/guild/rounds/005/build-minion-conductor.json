@@ -1,0 +1,338 @@
+{
+ "id": "005-minion-conductor",
+ "round": 5,
+ "persona": "minion-conductor",
+ "personaName": "The Minion Conductor",
+ "kind": "streamer",
+ "revisedFrom": null,
+ "build": {
+  "title": "Two Flames, One Dreamer: Keeper of the Flame Conductor",
+  "pitch": "The Keeper of the Flame is a companion added to Acolyte of Chayula in 1.0. It does the heavy hitting with three different quarterstaff attacks, while the player's self-ignite loop works as its quartermaster: Flame Training, Ancient Blooms shared through The Hollow Mask, and a Flammability curse that casts itself. The exciting part is that the feed runs both ways: your hits train the Keeper, its hits train you, your Chaos ignites, the ignites pay for the charms, and Dreamer's Path swaps you onto the Keeper's spot in the middle of the pack.",
+  "class": "Monk",
+  "ascendancy": "Acolyte of Chayula: Order of the Keepers, Shared Teachings, Waking Dream, Unravelling (the 'Chaos contributes to Flammability and Ignite Magnitudes' option)",
+  "ascendancyPath": [
+   {
+    "order": 1,
+    "node": "Order of the Keepers",
+    "why": "Grants the Keeper of the Flame, a reviving Companion that uses socketed Quarterstaff Attacks, which cost no Mana, and deals 20% more damage per different socketed skill (cached Keeper of the Flame page). With 3 skills that is 1.2^3 = ×1.73. It is the main damage, so it comes first."
+   },
+   {
+    "order": 2,
+    "node": "Shared Teachings",
+    "why": "Your melee hits give the Keeper Flame Training, and its melee hits give you Flame Training: extra Chaos damage with Attacks per stack (line 758; the stack size is not published). It also grants Dreamer's Path: a 1 s cooldown instant spell that moves you to the Keeper and blows up your old body for 531–797 Chaos. The Keeper is sacrificed and revives after a delay (cached page). This is the two-way link."
+   },
+   {
+    "order": 3,
+    "node": "Waking Dream",
+    "why": "The required step to Unravelling (line 759). It grants Into the Breach. From memory, that makes Flames of Chayula Remnants, which become extra pickups for Explosive Transmutation (speculative)."
+   },
+   {
+    "order": 4,
+    "node": "Unravelling",
+    "why": "Pick the option 'Your Chaos Damage also contributes to Flammability and Ignite Magnitudes' (line 761). The Chaos you gain from Flame Training now ignites, so the Keeper's hits raise your ignite chance and every ignite fires Fireflower. Before this point you ignite with plain added Fire."
+   }
+  ],
+  "engine": "THE ARMY: the Keeper of the Flame carries Falling Thunder, Whirling Assault and Ice Strike (×1.73 more for three different skills). It fights next to you, costs no Mana per attack, and is about 70% of boss damage. THE FEED, PLAYER TO MINION: you hold Tempest Flurry, and every one of your melee hits stacks Flame Training on the Keeper. THE FEED, MINION TO PLAYER: every Keeper melee hit stacks Flame Training on you, which adds Chaos to your attacks. With Unravelling that Chaos counts towards Flammability and Ignite Magnitude, so you ignite more often and harder. THE SELF-IGNITE LOOP: each ignite you inflict makes Fireflower hit you for 100 Fire. That Fire Hit fires your Ruby Charms (+25% Fire Resistance for 4 s; 'Used when you take Fire damage from a Hit'). Through Bijouborne, each charm use gives Cast on Charm Use 2 Energy per charge spent, and when it fills it casts Flammability (−23 to −29% Fire Resistance on the pack or boss). Lower Fire Resistance on the target means bigger ignites, more ignites and more Fireflower hits. THE PICKUP LOOP: Wildwood's Gifts (from The Hollow Mask) spawns an Ancient Bloom within 8.5 m every 1.21 s at gem 20, and each bloom restores 5 charm, Life flask and Mana flask charges. That pays for the Rubies and the flasks. The Hollow Mask makes Remnants you create 'affect Allies in your Presence as well', so the Keeper should share the Remnant buffs (whether Blooms count as Remnants you create is a day-one test). Every pickup sets off Explosive Transmutation (30 Ward at gem 20, 0.5 s cooldown). Its explosion is a Spell Hit supported by Elemental Discharge, which consumes the ignite to fire a Fire Discharge. In 1.0 the Discharge scales with gem level, not Intelligence (line 1193). EMPIRE'S GRASP reverses knockback, so anything you knock back is pulled into the Keeper's Whirling Assault instead of out of it. Its armour holds the melee line.",
+  "skills": [
+   {
+    "name": "Keeper of the Flame",
+    "role": "minion",
+    "set": 1,
+    "supports": [],
+    "why": "The meta companion. It holds the three attacks below. 20% more per different socketed skill (cached page). Spirit cost not published: day-one test."
+   },
+   {
+    "name": "Falling Thunder",
+    "role": "main",
+    "set": 1,
+    "supports": [],
+    "why": "Socketed in the Keeper. A big strike, and the first 'different skill' for the ×1.2. In 1.0 it gets 30% more damage per Power Charge at 20% quality (line 989), but whether the Keeper has charges to spend is unknown, so it is counted at zero charges."
+   },
+   {
+    "name": "Whirling Assault",
+    "role": "main",
+    "set": 1,
+    "supports": [],
+    "why": "Socketed in the Keeper. A spin that catches the pack Empire's Grasp drags in. Second ×1.2."
+   },
+   {
+    "name": "Ice Strike",
+    "role": "main",
+    "set": 1,
+    "supports": [],
+    "why": "Socketed in the Keeper. Third ×1.2. The Keeper's element does not matter to the loop, because only YOUR ignites fire Fireflower. Its Freeze is a free defence."
+   },
+   {
+    "name": "Tempest Flurry",
+    "role": "trigger",
+    "set": 1,
+    "supports": [],
+    "why": "Your held button. Fast melee hits put Flame Training on the Keeper, carry your Chaos and Fire into ignites, and are about 25% of boss damage. 1.0: the third and fourth strikes deal 15% more (line 998). No supports listed, because I have not read their 1.0 pages; slot them on day one after reading them."
+   },
+   {
+    "name": "Dreamer's Path",
+    "role": "movement",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by Shared Teachings. Instant, 1 s cooldown, 531–797 Chaos at gem 20. You take the Keeper's spot in the pack, and the explosion is your Chaos hit, so it ignites (Unravelling) and fires Fireflower. It sacrifices the Keeper until it revives, so on bosses use it only to dodge."
+   },
+   {
+    "name": "Explosive Transmutation",
+    "role": "trigger",
+    "set": 1,
+    "supports": [
+     "Elemental Discharge"
+    ],
+    "why": "Persistent, 30 Spirit. A Bloom or Remnant pickup triggers an explosion (Fire: 116–174 at gem 20; costs up to 30 Ward). Elemental Discharge turns it into the ignite consumer: no ignites of its own, consumes the Ignite to fire a 1 s-cooldown Discharge."
+   },
+   {
+    "name": "Wildwood's Gifts",
+    "role": "buff",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by The Hollow Mask. A Bloom every 1.21 s within 8.5 m, each restoring 5 charm, Life and Mana flask charges. This is the income the whole ledger rests on."
+   },
+   {
+    "name": "Cast on Charm Use",
+    "role": "trigger",
+    "set": 1,
+    "supports": [],
+    "why": "Granted by Bijouborne at level 11. 2 Energy per charm charge used, and it casts the socketed Flammability when full (70 Energy for a 0.7 s spell)."
+   },
+   {
+    "name": "Flammability",
+    "role": "utility",
+    "set": 1,
+    "supports": [],
+    "why": "Socketed in Cast on Charm Use. −23 to −29% Fire Resistance, 6–7.4 s duration. Keep it at a gem level where the cost is about 90 Mana or less: going from −29% to about −25% is worth halving the 178 Mana cost at gem 20."
+   }
+  ],
+  "gear": [
+   {
+    "slot": "amulet",
+    "name": "Fireflower",
+    "why": "Take 100 Fire Damage when you Ignite an Enemy: this starts the charm chain. Also +10–15 Spirit, +1–4 to Fire skills and 30–40% Mana Regeneration. No 1.0 change found in the patch notes.",
+    "required": true
+   },
+   {
+    "slot": "helmet",
+    "name": "The Hollow Mask",
+    "why": "Wildwood's Gifts, Remnants shared with Allies in your Presence (the Keeper), 80–100% Reservation Efficiency of Remnant Skills, +60–80 Life, 15% additional Physical Damage Reduction. The −10% elemental resistances must be made up elsewhere. No 1.0 change found.",
+    "required": true
+   },
+   {
+    "slot": "belt",
+    "name": "Bijouborne",
+    "why": "Cast on Charm Use, +2 Charm Slots for three or more charms, 20–30% increased Charm Charges gained (two separate lines), +50–100 Mana. 10–50% reduced charm duration is fine: shorter Rubies are used more often, which means more Energy. No 1.0 change found.",
+    "required": true
+   },
+   {
+    "slot": "gloves",
+    "name": "Empire's Grasp",
+    "why": "Knockback reversed pulls packs into the Keeper, and the armour holds the melee line. 1.0 removes the 10–20% Global Physical Damage and adds Sundered Armour on knocking back enemies with Fully Broken Armour, for new copies only (line 394–396). Nothing here breaks armour, so the Sundered line is not counted.",
+    "required": true
+   },
+   {
+    "slot": "weapon",
+    "name": "Rare quarterstaff (Gothic or Runemastered Gothic Quarterstaff as the upgrade: 1.5 aps and 13% crit in 1.0, line 1417), any quarterstaff to start: Adds Fire damage, attack speed, +Runic Ward",
+    "why": "Your Tempest Flurry and your Ward pool (quarterstaves can roll Runic Ward, per the cached Runic Ward page). Whether the Keeper uses your weapon or its own is unknown.",
+    "required": true
+   },
+   {
+    "slot": "body",
+    "name": "Rare armour/evasion body: Life, resistances, two Stone Runes",
+    "why": "Stone Runes give +140 Stun and Ailment Threshold each (line 1377), for a melee player standing in the pack.",
+    "required": false
+   },
+   {
+    "slot": "boots",
+    "name": "Rare boots: movement speed, Life, resistances",
+    "why": "Walking onto Blooms is your income.",
+    "required": false
+   },
+   {
+    "slot": "ring1",
+    "name": "Rare ring: Fire Resistance, Life, Mana",
+    "why": "Covers the Hollow Mask's −10% and puts Fire to 75% before the Ruby's +25% pushes it above the cap, which reduces Fireflower damage.",
+    "required": false
+   },
+   {
+    "slot": "ring2",
+    "name": "Rare ring: Life, Chaos Resistance, Mana Regeneration",
+    "why": "Mana for Flurry plus Flammability.",
+    "required": false
+   },
+   {
+    "slot": "charm",
+    "name": "Ruby Charm",
+    "why": "Used when you take Fire damage from a Hit; 20 of 40 charges, +25% Fire Resistance for 4 s.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Ruby Charm",
+    "why": "A second Ruby doubles the Energy and the Flammability uptime.",
+    "required": true
+   },
+   {
+    "slot": "charm",
+    "name": "Any third charm suited to the content (Thawing Charm for freeze maps)",
+    "why": "Bijouborne's spare slot. Fill it only if its trigger fits; it also gives Energy when used.",
+    "required": false
+   },
+   {
+    "slot": "flask1",
+    "name": "Ultimate Life Flask",
+    "why": "Lone-boss recovery, refilled by Blooms.",
+    "required": true
+   },
+   {
+    "slot": "flask2",
+    "name": "Ultimate Mana Flask",
+    "why": "Covers the Mana deficit when Flammability fires twice in quick succession.",
+    "required": false
+   }
+  ],
+  "keywords": [
+   {
+    "keyword": "Companion Damage / Minion Damage",
+    "why": "The Keeper does about 70% of boss damage, and every increase is ×0.7 on the total.",
+    "nodes": []
+   },
+   {
+    "keyword": "Minion Life / Companion Life",
+    "why": "Every second the Keeper is dead or reviving, both Flame Training feeds stop.",
+    "nodes": []
+   },
+   {
+    "keyword": "Ignite Magnitude / Flammability Magnitude",
+    "why": "Your ignites drive Fireflower and the Discharge, and Chaos now counts towards both.",
+    "nodes": []
+   },
+   {
+    "keyword": "Chaos Damage",
+    "why": "It scales your Flame Training Chaos twice: as a hit and as ignite magnitude.",
+    "nodes": []
+   },
+   {
+    "keyword": "Charm Charges gained / Charm Effect",
+    "why": "Each extra charge is 2 Energy towards a Flammability cast.",
+    "nodes": []
+   },
+   {
+    "keyword": "Spirit",
+    "why": "The Keeper, Explosive Transmutation, Cast on Charm Use and Wildwood's Gifts all reserve Spirit.",
+    "nodes": []
+   },
+   {
+    "keyword": "Runic Ward",
+    "why": "Explosive Transmutation spends it, and a bigger pool means more explosions before it runs dry.",
+    "nodes": []
+   },
+   {
+    "keyword": "Armour / Stun Threshold",
+    "why": "You fight in melee next to your companion.",
+    "nodes": []
+   }
+  ],
+  "defences": [
+   "Armour: Empire's Grasp base 396–475 with 150–200% increased, about 1,100–1,400 on the gloves alone; aim for about 5,000 total with the body armour (rough). The engine never spends it.",
+   "15% additional Physical Damage Reduction from The Hollow Mask. It is never spent.",
+   "Fire Resistance 75% plus a Ruby's +25% while active. Max resistance still caps it, so the Ruby's real value is keeping you at cap after the Hollow Mask's −10%. Fireflower's 100 Fire arrives as about 25 per ignite.",
+   "Runic Ward about 300–400 (staff, plus whatever else rolls it; speculative): a death-save that absorbs a would-be fatal hit. Explosive Transmutation spends it, so it is NOT counted as a full layer.",
+   "Stun and ailment: two Stone Runes for +280 Stun and Ailment Threshold (line 1377). Ice Strike's Freezes on the Keeper's targets are a bonus.",
+   "Pool: about 4,500–5,000 Life at endgame (rough).",
+   "Lone-boss recovery: each Bloom restores 5 Life flask charges. Walking onto about 0.4 Blooms/s gives 2 charges/s, roughly one Life flask every 5 s, which is about 200 Life/s (rough flask figure from memory). Life on Kill and the Keeper as a decoy are not counted."
+  ],
+  "progression": {
+   "levelling": "Act 1: Tempest Flurry with Adds Fire damage on the staff, so you ignite with plain Fire from the start; no Chaos is needed yet. The Hollow Mask is level 5, so put it on as soon as you have one, and Blooms are your flask refills from then on. First lab: Order of the Keepers, with Falling Thunder in the Keeper (one skill, ×1.2), then Whirling Assault when you get it. Second lab: Shared Teachings, and Flame Training starts both ways. Explosive Transmutation goes on once Spirit allows its 30, without Elemental Discharge yet if Spirit or sockets are short. Bijouborne at 44 brings Ruby Charms and Cast on Charm Use; the Rubies only fire once Fireflower arrives. Fireflower and Empire's Grasp at 52 complete the loop. Primer at every stage: your own Fire-damage Flurry.",
+   "earlyMaps": "Third lab: Waking Dream; fourth: Unravelling (the ignite option). Keeper has 3 skills (×1.73). Elemental Discharge on Explosive Transmutation. Flammability in Cast on Charm Use at a low gem level. Rare gear only, except the five loop uniques. Rough damage: about 5–7k boss DPS (speculative). Keeper about 3.5–5k, your Flurry and ignite about 1.5–2k, explosions plus Discharge about 0.2k.",
+   "endgame": "Gothic Quarterstaff with Fire and attack speed, Companion and Ignite Magnitude clusters on the tree, Stone Runes in the body armour, a corrupted Hollow Mask with +20–30 Spirit as the luxury (not required). Boss timeline, per 20 s with one Dreamer's Path dodge, rough and speculative. Keeper: about 9k DPS while alive; alive about 17 of 20 s if revive takes about 3 s (unknown), so about 7.6k averaged. Tempest Flurry hit plus ignite: about 4k while you swing; you lose about 4 of 20 s walking to Blooms, so about 3.2k. Explosive Transmutation: 145 average ×2 increased = about 290 per pickup ×0.4/s, about 0.12k. Elemental Discharge: capped at one per second, but only fires on a pickup, so about 0.4/s at a few hundred each, about 0.1k. Dreamer's Path: 664 average ×2.5 = 1.7k once per 20 s, about 0.08k. Total about 11k on one timeline. Floor (Keeper reviving, Ward empty): your Flurry alone at about 4k."
+  },
+  "playstyle": "WHAT YOU PRESS: hold Tempest Flurry next to your Keeper. Walk over the glowing Ancient Blooms (they are revealed within 5 m; watch for them around your feet). Press Dreamer's Path to dodge a boss slam or to jump into a pack the Keeper has already reached. Press the Life flask below 60% or after a big hit. That is two buttons plus a flask; the Rubies, Flammability, explosions and Discharges fire on their own. WHAT YOU SEE: Ward is the screen-edge effect (on by default in 1.0, line 1574). When it fades, explosions stop until it regenerates. Flame Training should show as a stacking buff icon on you (from memory; check on day one). The Keeper's portrait greys out while it revives. Do NOT press Dreamer's Path during that time on a boss. DEFAULT VS SWAP: by default, use Dreamer's Path on bosses only to dodge. Swap to using it on cooldown in maps, where the Keeper reviving costs little and the explosion clears. It feels like fighting next to a sparring partner, who is the stronger of the two.",
+  "budget": "mid",
+  "difficulty": 3,
+  "risks": [
+   "Keeper of the Flame's Spirit cost is not published. Spirit line, assuming about 100 from quests (memory) +12 Fireflower = 112: Explosive Transmutation 30, Wildwood's Gifts (unknown, halved by the mask's 80–100% efficiency), Cast on Charm Use (unknown), Keeper (unknown). Drop order if it does not fit: 1) Cast on Charm Use (cast Flammability by hand, about −1.5% DPS, plus one more button); 2) the corrupted +Spirit mask becomes a requirement. Never drop the Keeper, Wildwood's Gifts or Explosive Transmutation.",
+   "Flame Training's per-stack value and its maximum stacks are not published. If they are tiny, Unravelling's ignite option adds little and you ignite mostly from Fire; the loop still runs.",
+   "Whether The Hollow Mask's 'Remnants you create' covers Ancient Blooms (and so feeds the Keeper) is unconfirmed.",
+   "Fireflower's 100 Fire must count as a Hit for the Ruby Charm's 'Fire damage from a Hit'. The player's main build relies on the same assumption; it is unconfirmed.",
+   "Keeper revive delay after Dreamer's Path is unknown, and it decides how often you may press it on bosses.",
+   "Whether the Keeper can use Power Charges for Falling Thunder's 1.0 bonus is unknown; it is counted at zero.",
+   "Cast on Charm Use's triggered Flammability is assumed to pay its Mana cost. If it does not, the Mana ledger improves."
+  ],
+  "evidence": [
+   {
+    "claim": "Order of the Keepers grants a Keeper of the Flame Companion that uses socketed Quarterstaff Attacks; Shared Teachings grants Dreamer's Path and two-way Flame Training (extra Chaos with Attacks per stack)",
+    "source": "data/poe2db/pre/Version_1.0.0.txt lines 757–758",
+    "rank": "released"
+   },
+   {
+    "claim": "Keeper of the Flame: socketed Attacks do not cost Mana; Minion deals 20% more Damage per different socketed Skill",
+    "source": "node tools/poe2db.mjs page \"Keeper of the Flame\" (cached 2026-12-10)",
+    "rank": "leaked"
+   },
+   {
+    "claim": "Dreamer's Path: Spell, instant, 1 s cooldown, 531–797 Chaos, sacrifices the Keeper, which revives after a short delay",
+    "source": "node tools/poe2db.mjs page \"Dreamer's Path\"",
+    "rank": "leaked"
+   },
+   {
+    "claim": "Unravelling now requires Waking Dream and has an option where Chaos Damage contributes to Flammability and Ignite Magnitudes",
+    "source": "Version_1.0.0.txt lines 759–761",
+    "rank": "released"
+   },
+   {
+    "claim": "Empire's Grasp loses 10–20% Global Physical Damage and gains Sundered Armour on knocking back Fully Broken Armour enemies; existing items unchanged",
+    "source": "Version_1.0.0.txt lines 394–396",
+    "rank": "released"
+   },
+   {
+    "claim": "Elemental Discharge now scales with gem level instead of Intelligence; it consumes Ignite on hit and has a 1 s cooldown",
+    "source": "Version_1.0.0.txt line 1193; cached Elemental_Discharge page",
+    "rank": "released"
+   },
+   {
+    "claim": "Explosive Transmutation: 30 Spirit, triggers on picking up a Remnant, costs up to 30 Ward, 0.5 s cooldown, Fire 116–174 at gem 20; Runic Ward regenerates 5% per second",
+    "source": "cached Explosive_Transmutation and Runic_Ward pages",
+    "rank": "leaked"
+   },
+   {
+    "claim": "Fireflower, The Hollow Mask, Bijouborne and Wildwood's Gifts have no 1.0 changes listed",
+    "source": "text search of Version_1.0.0.txt for each name (no hits)",
+    "rank": "released"
+   },
+   {
+    "claim": "Ruby Charm: used on a Fire Hit, 20 of 40 charges, +25% Fire Resistance, 4 s; Cast on Charm Use: 2 Energy per charge, 10 max Energy per 0.1 s cast time; Flammability: 0.7 s, −23 to −29% Fire Resistance, cost 41–178 Mana",
+    "source": "cached Ruby_Charm, Cast_on_Charm_Use, Flammability pages",
+    "rank": "leaked"
+   },
+   {
+    "claim": "Tempest Flurry's third and fourth strikes deal 15% more; Falling Thunder gains 30% more per Power Charge at 20% quality",
+    "source": "Version_1.0.0.txt lines 998, 989",
+    "rank": "released"
+   }
+  ],
+  "lessonsApplied": [
+   "L3: one 20 s boss timeline. The Keeper is counted only for the seconds it is alive, the Flurry only while I am not walking to Blooms, and Elemental Discharge only at the pickup rate (0.4/s), not at its 1 s cap. Clear-only effects (Dreamer's Path spam, extra Remnants from kills) are left out of boss DPS.",
+   "L5: armour about 5,000 plus 15% additional Physical Damage Reduction, both never spent; Stone Runes for stun; lone-boss recovery is Bloom-fed flask charges. The Keeper as a decoy is not counted.",
+   "L8: the Ward screen effect, the Flame Training icon, the Keeper's grey portrait, a flask rule (below 60%), and a default for Dreamer's Path (dodge only on bosses) with the reason to swap.",
+   "L2/L9: searched the 1.0 notes for every loop piece and quoted line numbers. I socket no support I have not read: Elemental Discharge is the only one, and its 'cannot inflict Ignite' downside is harmless on Explosive Transmutation, which is not my igniter.",
+   "L10: Shared Teachings (the Flame Training source) is taken before Unravelling (which converts that Chaos to ignite), and Waking Dream comes before Unravelling as required. The quarterstaff is 'any quarterstaff', with Gothic as the upgrade.",
+   "L6: the ignite primer at every stage is my own Fire-damage Flurry; Unravelling's Chaos is a multiplier, not the primer.",
+   "L13: ledgers on a lone boss. Life: about 2 ignites/s × 25 Fire after resistance = −50/s against about +200/s from Bloom-fed flasks, so +150 net, and 5,000 Life lasts about 100 s with no Blooms. Ward: about 350 pool × 5% = +17.5/s against 0.4 explosions × 30 = −12/s, so +5.5 net. In maps it falls to about 0.6 explosions/s once the bank is gone. Charm charges: each Ruby spends 5/s while firing against about 2.5/s from Blooms (+25%), so the 40-charge bank lasts about 16 s, then each Ruby fires every 8 s, giving two Flammability casts per 8 s across two Rubies. Mana: about 22/s regen plus Bloom-fed Mana flask against Flurry (about 25/s, to confirm on day one) plus Flammability at about 11/s, roughly break-even. Floor DPS: about 4k.",
+   "L15: a Spirit line with a drop order, and the gem-20 Dreamer's Path and Explosive Transmutation numbers are quoted for endgame only.",
+   "L1/L4: each support is used once; nothing halves Fire, Chaos or ignite.",
+   "L7: rare-gear baseline; the corrupted Spirit mask is an upgrade. The five loop uniques are required by the round's theme.",
+   "L11: buttons come before the maths, no dropped skills are listed, and every day-one test (Keeper Spirit, Bloom sharing, revive delay, Fireflower as a Hit) could change the plan.",
+   "L12/L14: Elemental Discharge sits on Explosive Transmutation, the gem that actually hits. The consumed Ignite is counted only once per explosion, and Flurry re-ignites within about 0.5 s, so the loss is small."
+  ],
+  "inCharacter": "Every general wants a lieutenant who gets stronger when the general fights, and Chayula finally gave us one. I hold the line with Flurry, the Keeper takes the heavy blows, and every hit one of us lands trains the other. The fire I swallow from Fireflower comes back as a curse on the enemy, the Blooms at my feet resupply the whole camp, and when the boss swings I simply trade places with my second."
+ },
+ "run": {
+  "secs": 243,
+  "lookups": 15,
+  "cost": 1.1019709,
+  "agent": "claude"
+ }
+}

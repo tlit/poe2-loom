@@ -1,0 +1,528 @@
+{
+ "nodes": [
+  {
+   "id": "crossbow",
+   "label": "Rare Crossbow",
+   "type": "gear",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Two-handed crossbow; every bolt, beam and explosion scales off its damage",
+   "detail": [
+    "Construct Crossbow implicit: Loads an additional Bolt (new items only)",
+    "Mods: % Physical, Adds Lightning, Attack Speed, +Projectile levels",
+    "Only required item; any rare crossbow works"
+   ]
+  },
+  {
+   "id": "galvanic-rounds",
+   "label": "Galvanic Rounds",
+   "type": "skill",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Held clip skill; bolts Shock and give off beams that chain twice",
+   "detail": [
+    "1.0: 30–190% attack damage, 400% more Shock chance (patch line 892)",
+    "Fires at 400% attack speed, 15–19 bolts per clip (pre-1.0 page)",
+    "Usable while moving; Tier 5 gem in 1.0"
+   ],
+   "supports": [
+    "Chain II",
+    "Rapid Clip",
+    "Measured Ammo Conservation"
+   ]
+  },
+  {
+   "id": "lightning-beams",
+   "label": "Lightning Beams",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Each bolt hit gives off beams for the same damage that chain twice",
+   "detail": [
+    "Chain from pack to pack in maps",
+    "On a lone boss the chain targets are lodged Stormblast Bolts",
+    "Whether beams pick bolts over the boss is unconfirmed"
+   ]
+  },
+  {
+   "id": "stormblast-bolts",
+   "label": "Stormblast Bolts",
+   "type": "skill",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "3 bolts per shot, 5-shot clip; bolts lodge in the ground for 10 s",
+   "detail": [
+    "At most 30 active (pre-1.0 page)",
+    "Tier 11 gem: arrives in early maps",
+    "Tapped before a boss; Galvanic reloads in the background"
+   ],
+   "supports": [
+    "Lightning Penetration",
+    "Fresh Clip",
+    "Concentrated Area"
+   ]
+  },
+  {
+   "id": "detonation",
+   "label": "Bolt Detonation",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Lodged bolts explode for 267–632% when a Galvanic chain hits them",
+   "detail": [
+    "Patch line 893: 'such as when chained to from Galvanic Rounds'",
+    "30% Detonator bonus left out: unconfirmed for beams",
+    "Each hit chains twice, so at most 2 detonations per hit"
+   ]
+  },
+  {
+   "id": "shock",
+   "label": "Shock",
+   "type": "mechanic",
+   "era": "one",
+   "confidence": "solid",
+   "summary": "Applied by every bolt and beam; more damage taken",
+   "detail": [
+    "400% more chance to Shock on Galvanic Rounds",
+    "Left out of the DPS model"
+   ]
+  },
+  {
+   "id": "herald-of-thunder",
+   "label": "Herald of Thunder",
+   "type": "skill",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Persistent buff: lightning bursts when Shocked enemies die",
+   "detail": [
+    "1.0 wording from memory, unchecked",
+    "Core clear piece in maps"
+   ],
+   "supports": []
+  },
+  {
+   "id": "witchbane",
+   "label": "Witchbane",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Concentration bar = 30% max Life, broken by 100% of damage dealt",
+   "detail": [
+    "Pre-1.0 page; only Sorcery Ward changes in 1.0",
+    "Prerequisite for No Mercy"
+   ]
+  },
+  {
+   "id": "no-mercy",
+   "label": "No Mercy",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Up to 40% more damage as Concentration is lost; ×1.2 average assumed",
+   "detail": [
+    "Bar is 30% of a pinnacle boss's Life, so slow to reach full",
+    "×1.2 fight average is a guess"
+   ]
+  },
+  {
+   "id": "pitiless-killer",
+   "label": "Pitiless Killer",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Culling Strike: low-life enemies die at once",
+   "detail": [
+    "First lab: speeds the campaign"
+   ]
+  },
+  {
+   "id": "zealous-inquisition",
+   "label": "Zealous Inquisition",
+   "type": "ascendancy",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "10% chance killed enemies explode for 100% max Life as Physical",
+   "detail": [
+    "Fourth lab; cascades through juiced packs"
+   ]
+  },
+  {
+   "id": "mana-cost",
+   "label": "Per-use Mana Cost",
+   "type": "resource",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "1.0 ammo skills pay on use: maybe every shot at 8 shots/s",
+   "detail": [
+    "Patch line 876",
+    "Fallback: Mana Leech ring, Mana Flask, regen nodes",
+    "No numbered mana budget given"
+   ]
+  },
+  {
+   "id": "boss-recovery",
+   "label": "Boss Recovery",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "Missing: only a Life Flask on bosses; Life on Kill does nothing there",
+   "detail": [
+    "No regeneration, leech or block figure",
+    "Life on Kill ~30 per kill covers maps only"
+   ]
+  },
+  {
+   "id": "armour-evasion",
+   "label": "Armour/Evasion + Life",
+   "type": "defence",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "~6k Armour, ~6k Evasion, 3.8k–5k Life; no mitigation % given",
+   "detail": [
+    "Obsessive Rituals skipped to avoid 50% less",
+    "Chaos res +30% → +50%"
+   ]
+  },
+  {
+   "id": "stun-threshold",
+   "label": "Stun Threshold",
+   "type": "defence",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "~2,500 target for the aiming stance; not checked on the 1.0 tree",
+   "detail": [
+    "Being stunned costs whole clips"
+   ]
+  },
+  {
+   "id": "map-clear",
+   "label": "Chain-Reaction Clear",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "likely",
+   "summary": "Hold one button and walk: beams, culls and corpse blasts clear packs",
+   "detail": [
+    "Galvanic beams + Herald + Pitiless Killer + Zealous Inquisition"
+   ]
+  },
+  {
+   "id": "boss-burst",
+   "label": "Boss Burst",
+   "type": "payoff",
+   "era": "one",
+   "confidence": "speculative",
+   "summary": "~14k floor from Galvanic; ~32k claimed with detonations",
+   "detail": [
+    "Assumes 10 of 15 bolts detonate per 4.5 s cycle",
+    "Stormblast setup time not removed from Galvanic uptime"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "crossbow",
+   "to": "galvanic-rounds",
+   "kind": "scales",
+   "label": "attack damage"
+  },
+  {
+   "from": "crossbow",
+   "to": "stormblast-bolts",
+   "kind": "scales",
+   "label": "attack damage"
+  },
+  {
+   "from": "mana-cost",
+   "to": "galvanic-rounds",
+   "kind": "requires",
+   "label": "cost per use"
+  },
+  {
+   "from": "galvanic-rounds",
+   "to": "lightning-beams",
+   "kind": "triggers",
+   "label": "each hit"
+  },
+  {
+   "from": "galvanic-rounds",
+   "to": "shock",
+   "kind": "enables",
+   "label": "400% more chance"
+  },
+  {
+   "from": "lightning-beams",
+   "to": "shock",
+   "kind": "enables",
+   "label": "beams Shock"
+  },
+  {
+   "from": "stormblast-bolts",
+   "to": "detonation",
+   "kind": "enables",
+   "label": "lodged bolts"
+  },
+  {
+   "from": "lightning-beams",
+   "to": "detonation",
+   "kind": "triggers",
+   "label": "chain into bolts"
+  },
+  {
+   "from": "shock",
+   "to": "herald-of-thunder",
+   "kind": "enables",
+   "label": "Shocked kills"
+  },
+  {
+   "from": "witchbane",
+   "to": "no-mercy",
+   "kind": "enables",
+   "label": "breaks Concentration"
+  },
+  {
+   "from": "galvanic-rounds",
+   "to": "witchbane",
+   "kind": "enables",
+   "label": "steady hits"
+  },
+  {
+   "from": "no-mercy",
+   "to": "boss-burst",
+   "kind": "scales",
+   "label": "up to 40% more"
+  },
+  {
+   "from": "detonation",
+   "to": "boss-burst",
+   "kind": "scales",
+   "label": "267–632% explosions"
+  },
+  {
+   "from": "galvanic-rounds",
+   "to": "boss-burst",
+   "kind": "scales",
+   "label": "14k floor"
+  },
+  {
+   "from": "lightning-beams",
+   "to": "map-clear",
+   "kind": "enables",
+   "label": "pack to pack"
+  },
+  {
+   "from": "herald-of-thunder",
+   "to": "map-clear",
+   "kind": "scales",
+   "label": "death bursts"
+  },
+  {
+   "from": "pitiless-killer",
+   "to": "map-clear",
+   "kind": "scales",
+   "label": "Culling Strike"
+  },
+  {
+   "from": "zealous-inquisition",
+   "to": "map-clear",
+   "kind": "scales",
+   "label": "corpse explosions"
+  },
+  {
+   "from": "stun-threshold",
+   "to": "boss-burst",
+   "kind": "sustains",
+   "label": "keeps aiming"
+  },
+  {
+   "from": "boss-recovery",
+   "to": "boss-burst",
+   "kind": "sustains",
+   "label": "survive the fight"
+  }
+ ],
+ "groups": [
+  {
+   "id": "engine",
+   "label": "Lightning Engine",
+   "note": "",
+   "nodes": [
+    "crossbow",
+    "galvanic-rounds",
+    "lightning-beams",
+    "shock",
+    "mana-cost"
+   ]
+  },
+  {
+   "id": "boss-setup",
+   "label": "Boss Detonation",
+   "note": "",
+   "nodes": [
+    "stormblast-bolts",
+    "detonation",
+    "witchbane",
+    "no-mercy"
+   ]
+  },
+  {
+   "id": "clear",
+   "label": "Map Clear",
+   "note": "",
+   "nodes": [
+    "herald-of-thunder",
+    "pitiless-killer",
+    "zealous-inquisition"
+   ]
+  },
+  {
+   "id": "defences",
+   "label": "Defences",
+   "note": "",
+   "nodes": [
+    "armour-evasion",
+    "stun-threshold",
+    "boss-recovery"
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "title": "10 of 15 detonations unbacked",
+   "detail": "Beams chain twice, so one hit detonates at most 2 bolts, and the 10-per-cycle figure is the build's biggest multiplier with nothing behind it. The Off-Meta Alchemist, Pinnacle Bosser and Hardcore Survivalist want detonations per second from beam hops, with 14k shown as the floor and 32k as upside.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "detonation",
+    "boss-burst"
+   ]
+  },
+  {
+   "title": "Setup seconds counted twice",
+   "detail": "The 5 Stormblast shots take time when Galvanic Rounds is not firing, yet 17.5k of explosions is added on top of a full 14k Galvanic stream. The Pinnacle Bosser and Returning Casual would remove about 1 s of Galvanic uptime per cycle.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "boss-burst",
+    "stormblast-bolts"
+   ]
+  },
+  {
+   "title": "Per-shot mana could stall",
+   "detail": "Line 876 makes ammo skills pay on use, so at 8 shots/s the main button may drain mana, and the only fix is one ring mod with no mana budget. Raised by The League-Start Guide Writer, Diablo Convert, Fresh Exile and Hardcore Survivalist.",
+   "severity": "high",
+   "factcheck": false,
+   "by": [
+    "The League-Start Guide Writer",
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The Hardcore Survivalist"
+   ],
+   "nodes": [
+    "mana-cost",
+    "galvanic-rounds"
+   ]
+  },
+  {
+   "title": "Boss recovery missing",
+   "detail": "Life on Kill does nothing on a lone boss, leaving only a Life Flask, with no regeneration, leech or mitigation figure. The Hardcore Survivalist, Pinnacle Bosser, Off-Meta Alchemist and League-Start Guide Writer call these the thinnest defences of the round.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Hardcore Survivalist",
+    "The Pinnacle Bosser",
+    "The Off-Meta Alchemist",
+    "The League-Start Guide Writer"
+   ],
+   "nodes": [
+    "boss-recovery",
+    "armour-evasion"
+   ]
+  },
+  {
+   "title": "Weak Stormblast sockets",
+   "detail": "Concentrated Area shrinks the explosions, so bolts beside a boss reach it less often, and Fresh Clip adds about 5% while Lightning Penetration is unchecked. The Pinnacle Bosser and League-Start Guide Writer flag two of three sockets as weak.",
+   "severity": "medium",
+   "factcheck": false,
+   "by": [
+    "The Pinnacle Bosser",
+    "The League-Start Guide Writer"
+   ],
+   "nodes": [
+    "stormblast-bolts"
+   ]
+  },
+  {
+   "title": "Galvanic supports oversold",
+   "detail": "Chain II adds chains to the bolt, which has no second target on a lone boss, and Rapid Clip's 38% assumes a full reload every 4 s that Conservation stretches. The Off-Meta Alchemist and Pinnacle Bosser raised this; Fresh Exile and Returning Casual want one support picked for them.",
+   "severity": "low",
+   "factcheck": false,
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "Fresh Exile",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "galvanic-rounds",
+    "no-mercy"
+   ]
+  }
+ ],
+ "praise": [
+  {
+   "title": "Own bolts as chain targets",
+   "detail": "Every critic liked line 893 being turned into a boss plan: lay Stormblast Bolts, then let Galvanic Rounds' beams chain into and detonate them, so the beams need no adds. The Off-Meta Alchemist called it the cleverest interaction on the board.",
+   "value": "high",
+   "by": [
+    "The Off-Meta Alchemist",
+    "The Pinnacle Bosser",
+    "The League-Start Guide Writer",
+    "The Diablo Convert",
+    "Fresh Exile"
+   ],
+   "nodes": [
+    "detonation",
+    "lightning-beams",
+    "stormblast-bolts"
+   ]
+  },
+  {
+   "title": "Hold one button, walk",
+   "detail": "The Diablo Convert, Fresh Exile and Returning Casual loved holding one button while beams hop across the screen, with Culling Strike sparing them from chasing slivers of life.",
+   "value": "high",
+   "by": [
+    "The Diablo Convert",
+    "Fresh Exile",
+    "The Returning Casual"
+   ],
+   "nodes": [
+    "galvanic-rounds",
+    "map-clear",
+    "pitiless-killer"
+   ]
+  },
+  {
+   "title": "Honest floor and tests",
+   "detail": "The Pinnacle Bosser, Hardcore Survivalist and League-Start Guide Writer praised the stated 14k floor without detonation, the Detonator bonus left out, and day-one tests that could change the plan.",
+   "value": "medium",
+   "by": [
+    "The Pinnacle Bosser",
+    "The Hardcore Survivalist",
+    "The League-Start Guide Writer"
+   ],
+   "nodes": [
+    "boss-burst",
+    "mana-cost"
+   ]
+  }
+ ]
+}
